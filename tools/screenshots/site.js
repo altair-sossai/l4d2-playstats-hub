@@ -2,6 +2,7 @@ const { Runner } = require('./runner');
 const live = require('./live');
 const { fillChampionships, slugs } = require('./championships');
 const { fillBans, bannedPlayers, banReason } = require('./bans');
+const { fillConnections } = require('./connections');
 const { sleep } = require('./cdp');
 
 const phone = 390;
@@ -129,6 +130,8 @@ function shots(vars, lang) {
     const adminPage = (name, path, extra = {}) => ({ name, path, height: adminHeight, full: true, ...extra, before: [hideFloating, ...(extra.before || [])] });
     const adminModal = (name, path, open, extra = {}) => ({ name, path, height: modalHeight, ...extra, before: [hideFloating, open, { sleep: 800 }, ...(extra.before || [])] });
     const editFirst = attribute => `$('[${attribute}]').not('[${attribute}=""]').first().click()`;
+    const pickedPlayer = `#pp-modal .pp-player[data-community-id="${player}"]`;
+    const pickGift = [`$('#gm-modal .gm-pick-player').click()`, { sleep: 800 }, `$('#pp-modal .pp-search').val('${player}').trigger('input')`, { wait: pickedPlayer }, `$('${pickedPlayer}').click()`, { sleep: 1000 }];
     const forcedImport = vars.forced.slice(0, -1).map(([id, name]) => `"${steam2(id)}" "${name.replace(/"/g, '')}"`).join('\n');
     const [forcedId, forcedName] = vars.forced[vars.forced.length - 1] || [player, 'Player'];
     const [newAdminId, newAdminName] = vars.newAdmin;
@@ -161,8 +164,8 @@ function shots(vars, lang) {
         { name: 'skins-details', user: player, path: '/skins', height: 1400, before: [hideFloating, `$('#sk-shop .sk-card.sk-open').not('.sk-owned').first().click()`, { sleep: 800 }], clip: '#sk-modal .modal-content', from: '#sk-modal .sk-modal-tags', padding: 0 },
         { name: 'skins-buy', user: player, path: '/skins', height: 900, before: [`$('#sk-only-affordable').prop('checked', true).trigger('change')`, { sleep: 500 }, `$('#sk-shop .sk-card:visible').not('.sk-owned').find('.sk-buy').first().click()`, { sleep: 800 }] },
         { name: 'skins-bought', user: player, height: 900, before: [`$('.sk-confirm-buy').click()`, { sleep: 2500 }] },
-        { name: 'skins-mine', user: player, path: '/skins#mine', height: 900, before: [`$('a[data-target="#sk-mine"]').tab('show')`, { sleep: 500 }] },
-        { name: 'skins-gift', user: admin, path: '/skins', height: 900, before: [`$('#sk-shop .sk-card.sk-open').first().click()`, { sleep: 800 }, `$('#sk-modal .sk-admin-gift:visible').first().click()`, { sleep: 1000 }, `$('#gm-modal .gm-player-id').val('https://steamcommunity.com/profiles/${player}').trigger('input')`] },
+        { name: 'skins-mine', user: player, path: '/skins', height: 900, before: [`$('a[data-target="#sk-mine"]').tab('show')`, { sleep: 500 }] },
+        { name: 'skins-gift', user: admin, path: '/skins', height: 900, before: [`$('#sk-shop .sk-card.sk-open').first().click()`, { sleep: 800 }, `$('#sk-modal .sk-admin-gift:visible').first().click()`, { sleep: 1000 }, ...pickGift] },
         { name: 'player', path: `/player/${player}`, full: true, maxHeight: 1080 },
         { name: 'player-campaigns', path: `/player/${player}`, before: [tab('campaigns')], full: true, maxHeight: 1100 },
         { name: 'player-skins', path: `/player/${player}`, before: [tab('skins')], full: true, maxHeight: 1000 },
@@ -221,7 +224,7 @@ function shots(vars, lang) {
         adminPage('admin-chat-bans', '/admin/chat-bans'),
         adminPage('admin-chat-bans-limits', '/admin/chat-bans?tab=limits'),
         adminPage('admin-remote-commands', '/admin/remote-commands'),
-        adminPage('admin-player-connections', `/admin/player-connections?communityId=${player}`),
+        adminPage('admin-player-connections', `/admin/player-connections?communityId=${player}`, { before: [{ run: runner => fillConnections(runner, player) }, { go: `/admin/player-connections?communityId=${player}` }, hideFloating] }),
         adminPage('admin-anti-cheat', '/admin/anti-cheat', { before: [{ run: fillAntiCheat }, { go: '/admin/anti-cheat' }, hideFloating] }),
         adminPage('admin-anti-cheat-page', '/admin/anti-cheat?tab=page'),
         adminPage('admin-backup', '/admin/backup', { before: [fillBackup] }),

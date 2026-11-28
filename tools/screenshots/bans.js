@@ -1,3 +1,5 @@
+const { call, connect } = require('./game-api');
+
 const text = {
     en: { aim: 'Aimbot', team: 'Killed the team on purpose', quit: 'Left three matches in a row', offend: 'Offended other players', evade: 'Second account of a banned player' },
     pt: { aim: 'Aimbot', team: 'Matou a equipe de propósito', quit: 'Abandonou três partidas seguidas', offend: 'Ofendeu outros jogadores', evade: 'Segunda conta de um jogador banido' },
@@ -8,21 +10,6 @@ const minutesInADay = 1440;
 const sharedAddress = '198.51.100.40';
 const firstPlayer = 20;
 const playerCount = 8;
-
-async function call(runner, path, body) {
-    const response = await fetch(runner.context.base + path, {
-        method: 'POST',
-        headers: { Authorization: runner.context.tokens[0], 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-    });
-
-    if (!response.ok)
-        throw new Error(`POST ${path} answered ${response.status}`);
-}
-
-function connect(runner, [communityId, name]) {
-    return call(runner, '/api/game-info/player-connection-info', { communityId, ipAddress: sharedAddress, name });
-}
 
 async function fillBans(runner, players) {
     const words = text[runner.context.lang];
@@ -35,7 +22,7 @@ async function fillBans(runner, players) {
         [players[0], 0, words.aim, 'sm_ban', true]
     ];
 
-    await connect(runner, players[0]);
+    await connect(runner, sharedAddress, players[0]);
 
     for (const [[player, name], minutes, reason, command, byAdministrator] of bans) {
         await call(runner, '/api/bans', {
@@ -49,8 +36,8 @@ async function fillBans(runner, players) {
         });
     }
 
-    await connect(runner, players[5]);
-    await connect(runner, players[6]);
+    await connect(runner, sharedAddress, players[5]);
+    await connect(runner, sharedAddress, players[6]);
 }
 
 module.exports = {
