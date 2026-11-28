@@ -248,7 +248,7 @@ Status: `done` (same content and look), `adapted` (present, changed for the stat
 | Add modal: reason | `Web/Views/ChatBans/Index.cshtml:165` | done |  |
 | Add modal: recent senders with avatar, name, last message and "Already banned" | `Web/Views/ChatBans/Index.cshtml:169`, `:284` | done |  |
 | Success and error messages, then reload | `Web/Views/ChatBans/Index.cshtml:201` | done |  |
-| Styles (`_AdminStyles`, reason clamp, round avatar) | `Web/Views/ChatBans/Index.cshtml:16` | done |  |
+| Styles (`_AdminStyles`, reason clamp, round avatar) | `Web/Views/ChatBans/Index.cshtml:16` | adapted | The avatar is square with rounded corners, like every player photo (November 2026). |
 
 ## Chat bans API and rules
 

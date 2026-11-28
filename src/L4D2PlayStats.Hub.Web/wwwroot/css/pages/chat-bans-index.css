@@ -9,7 +9,7 @@
 .cb-details-avatar {
     width: 96px !important;
     height: 96px !important;
-    border-radius: 50% !important;
+    border-radius: 5px !important;
 }
 
 @media (min-width: 768px) {
