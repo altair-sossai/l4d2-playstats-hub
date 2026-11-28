@@ -86,7 +86,7 @@ Situação: `done` (mesmo conteúdo e visual), `adapted` (presente, alterado pel
 | Ainda sem ranking: os seis primeiros do último ranking | Index.cshtml:60-65, Views/Home/_LastRankingTopSix.cshtml | done | |
 | Sem ranking e sem histórico: a mensagem "Não existem dados no momento..." | Index.cshtml:66-71 | done | |
 | Seis primeiros: troféu, cabeçalho, período de referência | _LastRankingTopSix.cshtml:36-61 | adapted | O texto do período cobre uma temporada de qualquer duração. |
-| Seis primeiros: um painel por jogador (destacado se for o jogador logado), rótulo de posição por cor, nome, avatar redondo, vitórias e derrotas, rótulos de taxa de vitória, MVP de SI, MVP de CI, jogos e rage quit | _LastRankingTopSix.cshtml:63-111 | done | Os tank wipes foram adicionados depois. |
+| Seis primeiros: um painel por jogador (destacado se for o jogador logado), rótulo de posição por cor, nome, avatar redondo, vitórias e derrotas, rótulos de taxa de vitória, MVP de SI, MVP de CI, jogos e rage quit | _LastRankingTopSix.cshtml:63-111 | adapted | Os tank wipes foram adicionados depois. O avatar é quadrado com cantos arredondados, como toda foto de jogador (novembro de 2026). |
 | Seis primeiros: botão "Veja o ranking completo" | _LastRankingTopSix.cshtml:113-115 | done | Abre essa temporada na visão geral da lista de jogadores. |
 | Com o módulo de ranking desligado | (novo) | adapted | Uma página curta de boas-vindas; o site antigo não tinha módulos. |
 | Seletor de período | (novo) | adapted | Acréscimo do hub acima da tabela, no estilo da página de histórico. A temporada atual é o padrão; ele também oferece as outras temporadas do ano atual, um item por ano e todo o período. Um ano e todo o período mostram a mesma tabela sem as colunas de patente e XP, que pertencem a uma temporada. |
@@ -170,7 +170,7 @@ O site antigo ganhou esta página com os modos de uso do plugin de anti-cheat 1.
 | Modal de adição: "Escolher jogador" abre o seletor de jogadores | Index.cshtml:280-283, :478-496 | done | |
 | Modal de adição: "Este jogador já está nesta lista." e Salvar desabilitado | Index.cshtml:425-436 | done | |
 | Mensagens de sucesso e de erro, depois o recarregamento | Index.cshtml:498-520 | done | |
-| Estilos (`_AdminStyles`, cartões dos modos, cabeçalho da lista, prévia, avatar redondo) | Index.cshtml:24-118 | done | |
+| Estilos (`_AdminStyles`, cartões dos modos, cabeçalho da lista, prévia, avatar redondo) | Index.cshtml:24-118 | adapted | O avatar é quadrado com cantos arredondados, como toda foto de jogador (novembro de 2026). |
 | Painel "Página do Anti-Cheat" com os endereços do serviço e do download | novo | done | A página do hub que já existia, mantida abaixo das listas. |
 
 ## API de acesso ao Anti-Cheat e regras

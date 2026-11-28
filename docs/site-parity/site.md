@@ -86,7 +86,7 @@ Status: `done` (same content and look), `adapted` (present, changed for the stat
 | With no ranking yet: the top six of the last ranking | Index.cshtml:60-65, Views/Home/_LastRankingTopSix.cshtml | done | |
 | With no ranking and no history: the message "There is no ranking data at the moment..." | Index.cshtml:66-71 | done | |
 | Top six: trophy, header, reference period | _LastRankingTopSix.cshtml:36-61 | adapted | The period text covers a season of any length. |
-| Top six: one panel per player (highlighted if it is the signed-in player), place label by colour, name, round avatar, wins and losses, labels for win rate, SI MVP, CI MVP, games and rage quit | _LastRankingTopSix.cshtml:63-111 | done | Tank wipes were added after it. |
+| Top six: one panel per player (highlighted if it is the signed-in player), place label by colour, name, round avatar, wins and losses, labels for win rate, SI MVP, CI MVP, games and rage quit | _LastRankingTopSix.cshtml:63-111 | adapted | Tank wipes were added after it. The avatar is square with rounded corners, like every player photo (November 2026). |
 | Top six: "View full ranking" button | _LastRankingTopSix.cshtml:113-115 | done | Opens that season in the overview of the players list. |
 | With the ranking module off | (new) | adapted | A short welcome page; the old site had no modules. |
 | Period selector | (new) | adapted | Hub addition above the table, in the style of the history page. The current season is the default; it also offers the other seasons of the current year, one entry per year and all time. A year and all time show the same table without the patent and XP columns, which belong to a season. |
@@ -170,7 +170,7 @@ The old site added this page with the usage modes of the anti-cheat plugin 1.5.0
 | Add modal: "Pick a player" opens the player picker | Index.cshtml:280-283, :478-496 | done | |
 | Add modal: "This player is already on this list." and Save disabled | Index.cshtml:425-436 | done | |
 | Success and error messages, then reload | Index.cshtml:498-520 | done | |
-| Styles (`_AdminStyles`, mode cards, list header, preview, round avatar) | Index.cshtml:24-118 | done | |
+| Styles (`_AdminStyles`, mode cards, list header, preview, round avatar) | Index.cshtml:24-118 | adapted | The avatar is square with rounded corners, like every player photo (November 2026). |
 | Panel "Anti-Cheat page" with the service and download addresses | new | done | The hub page that already existed, kept below the lists. |
 
 ## Anti-Cheat access API and rules

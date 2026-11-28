@@ -248,7 +248,7 @@ Estado: `done` (mismo contenido y aspecto), `adapted` (presente, cambiado por el
 | Modal para añadir: motivo | `Web/Views/ChatBans/Index.cshtml:165` | done |  |
 | Modal para añadir: remitentes recientes con avatar, nombre, último mensaje y "Ya baneado" | `Web/Views/ChatBans/Index.cshtml:169`, `:284` | done |  |
 | Mensajes de éxito y de error, y después recarga | `Web/Views/ChatBans/Index.cshtml:201` | done |  |
-| Estilos (`_AdminStyles`, recorte del motivo, avatar redondo) | `Web/Views/ChatBans/Index.cshtml:16` | done |  |
+| Estilos (`_AdminStyles`, recorte del motivo, avatar redondo) | `Web/Views/ChatBans/Index.cshtml:16` | adapted | El avatar es cuadrado con esquinas redondeadas, como toda foto de jugador (noviembre de 2026). |
 
 ## API y reglas de los baneos de chat
 
