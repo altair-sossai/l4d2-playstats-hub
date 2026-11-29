@@ -15,6 +15,13 @@ public static class BanReportExtensions
         return administrator || report.PublishedAtUtc != null || (viewerId != null && report.RequestedBy == viewerId);
     }
 
+    public static bool CanReopen(this BanReport report, DateTime now)
+    {
+        var ended = report.Status is BanReportStatus.Superseded or BanReportStatus.Rejected or BanReportStatus.AwaitingDecision;
+
+        return ended && report.VotingStartedAtUtc != null && report.VotingEndsAtUtc > now;
+    }
+
     public static bool IsApprovedBy(this BanReport report, BanReportTally tally)
     {
         return tally.Approves(report.MinimumVotes, report.MinimumPercent);

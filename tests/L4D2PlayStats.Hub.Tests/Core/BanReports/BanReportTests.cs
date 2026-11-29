@@ -439,6 +439,67 @@ public class BanReportTests
     }
 
     [TestMethod]
+    public async Task AVoteWaitsForItsDeadlineWhateverTheVotesAndTheBans()
+    {
+        using var hub = await CreateAsync();
+
+        var report = await VotingAsync(hub);
+
+        foreach (var voter in new[] { Alice, Second, Third })
+            await VoteAsync(hub, report.Id, voter, true);
+
+        await hub.RunAsync(services => services.GetRequiredService<IBanService>().CaptureAsync(new GameBanCommand { Player = Accused.ToString(), Minutes = 10080, Reason = "Trolling" }, "Server"));
+
+        hub.Clock.Advance(TimeSpan.FromHours(71));
+
+        Assert.AreEqual(0, await RefreshAsync(hub));
+        Assert.AreEqual(BanReportStatus.Voting, (await FindAsync(hub, report.Id)).Status);
+
+        hub.Clock.Advance(TimeSpan.FromHours(1));
+
+        Assert.AreEqual(1, await RefreshAsync(hub));
+        Assert.AreEqual(BanReportStatus.AwaitingDecision, (await FindAsync(hub, report.Id)).Status);
+    }
+
+    [TestMethod]
+    public async Task AVoteThatEndedEarlyIsOpenedAgainUntilItsDeadline()
+    {
+        using var hub = await CreateAsync();
+
+        var report = await VotingAsync(hub);
+
+        await VoteAsync(hub, report.Id, Second, true);
+        await hub.RunAsync(services => Reports(services).CloseVoteAsync(report.Id, Administrator));
+
+        var closed = await FindAsync(hub, report.Id);
+        var own = await Assert.ThrowsExactlyAsync<BanReportException>(() => hub.RunAsync(services => Reports(services).ReopenVoteAsync(report.Id, new BanActor(Accused, "Accused"))));
+
+        await hub.RunAsync(services => Reports(services).ReopenVoteAsync(report.Id, Administrator));
+
+        var reopened = await FindAsync(hub, report.Id);
+        var twice = await Assert.ThrowsExactlyAsync<BanReportException>(() => hub.RunAsync(services => Reports(services).ReopenVoteAsync(report.Id, Administrator)));
+
+        Assert.AreEqual(BanReportStatus.Rejected, closed.Status);
+        Assert.AreEqual(CoreConsts.BanReportOwnDecisionMessage, own.Message);
+        Assert.AreEqual(CoreConsts.BanReportNotReopenMessage, twice.Message);
+        Assert.AreEqual(BanReportStatus.Voting, reopened.Status);
+        Assert.AreEqual(Accused, reopened.OpenCommunityId);
+        Assert.AreEqual(report.VotingEndsAtUtc, reopened.VotingEndsAtUtc);
+        Assert.IsNull(reopened.ClosedAtUtc);
+        Assert.IsNull(reopened.VotingClosedAtUtc);
+        Assert.AreEqual(new BanReportTally(1, 0), await TallyAsync(hub, report.Id));
+        Assert.AreEqual("The vote on the ban of {0} was opened again and goes on until its deadline.", (await TextsAsync(hub, Stranger, false)).First());
+
+        await VoteAsync(hub, report.Id, Third, false);
+        hub.Clock.Advance(TimeSpan.FromHours(72));
+        await RefreshAsync(hub);
+
+        var late = await Assert.ThrowsExactlyAsync<BanReportException>(() => hub.RunAsync(services => Reports(services).ReopenVoteAsync(report.Id, Administrator)));
+
+        Assert.AreEqual(CoreConsts.BanReportNotReopenMessage, late.Message);
+    }
+
+    [TestMethod]
     public async Task TheAdministrationSeesTheVotersThatShareAnAddress()
     {
         using var hub = await CreateAsync();

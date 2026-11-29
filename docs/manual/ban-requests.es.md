@@ -60,11 +60,12 @@ La votación aprueba el baneo cuando tiene el mínimo de votos y el porcentaje a
 | **Banear ahora** / **Aplicar el baneo** | Banea con lo que elijas, publica la solicitud y avisa a todos. El baneo lleva a la solicitud. |
 | **Rechazar** | Pregunta por qué. Lo lee quien la hizo. |
 | **Cerrar la votación ahora** | Cuenta los votos dados hasta aquí. |
+| **Reabrir la votación** | Para una votación que terminó antes del plazo: mantiene los votos y continúa hasta el final del plazo. |
 | **Impedir que … pida baneos** | Abre la ventana de banear con el jugador y **Pedir el baneo de un jugador** elegidos. También puedes rechazar sus solicitudes pendientes. |
 
 En la pestaña **Votos**, los **Detalles** de un voto también muestran a los administradores las **Cuentas relacionadas**: votantes, el jugador y quien lo pidió que comparten una dirección IP. **Anular**, en la misma ventana, quita un voto de la cuenta, y **Contar otra vez** lo devuelve.
 
-Un administrador no decide una solicitud sobre sí mismo. Una solicitud se cierra sola cuando el jugador es baneado de otra forma.
+Un administrador no decide una solicitud sobre sí mismo. Una solicitud que espera a la administración se cierra sola cuando el jugador es baneado de otra forma. Una votación en curso no: continúa hasta el final del plazo, sean cuales sean los votos, salvo que un administrador la cierre.
 
 ## Configuración
 

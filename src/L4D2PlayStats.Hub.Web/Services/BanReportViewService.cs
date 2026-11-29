@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.BanReports;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Enums;
@@ -28,6 +29,7 @@ public class BanReportViewService(
     IPlayerMatchService playerMatchService,
     ISettingsService settingsService,
     ISiteClock siteClock,
+    IClock clock,
     ICurrentUser currentUser) : IBanReportViewService
 {
     public async Task<BanReportsIndexModel> IndexAsync(bool ask, long? player, int openPage, int closedPage, int minePage, CancellationToken cancellationToken = default)
@@ -81,6 +83,7 @@ public class BanReportViewService(
             SignedIn = me != null,
             Administrator = administrator,
             Decides = administrator && report.Status.IsOpen() && report.CommunityId != me,
+            Reopens = administrator && report.CommunityId != me && report.CanReopen(clock.UtcNow),
             Requested = me != null && report.RequestedBy == me,
             RequesterBlocked = administrator && await banService.IsBannedAsync(report.RequestedBy, BanScopes.BanRequests, cancellationToken),
             TimeZone = await siteClock.ZoneAsync(cancellationToken)

@@ -21,6 +21,7 @@ public class BanReportPageModel
     public required bool SignedIn { get; init; }
     public required bool Administrator { get; init; }
     public required bool Decides { get; init; }
+    public required bool Reopens { get; init; }
     public required bool Requested { get; init; }
     public required bool RequesterBlocked { get; init; }
     public required TimeZoneInfo TimeZone { get; init; }

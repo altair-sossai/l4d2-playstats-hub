@@ -200,6 +200,36 @@ public class BanReportService(
         }
     }
 
+    public async Task ReopenVoteAsync(int reportId, BanActor actor, CancellationToken cancellationToken = default)
+    {
+        await using (await hubState.LockAsync(cancellationToken))
+        {
+            var report = await Reports().FirstOrDefaultAsync(item => item.Id == reportId, cancellationToken) ?? throw new BanReportException(AppConsts.BanReportNotFoundMessage);
+            var now = clock.UtcNow;
+
+            if (report.CommunityId == actor.CommunityId)
+                throw new BanReportException(AppConsts.BanReportOwnDecisionMessage);
+
+            if (!report.CanReopen(now))
+                throw new BanReportException(AppConsts.BanReportNotReopenMessage);
+
+            if (await Reports().AnyAsync(item => item.OpenCommunityId == report.CommunityId && item.Id != report.Id, cancellationToken))
+                throw new BanReportException(AppConsts.BanReportAlreadyOpenMessage);
+
+            report.Status = BanReportStatus.Voting;
+            report.OpenCommunityId = report.CommunityId;
+            report.VotingClosedAtUtc = null;
+            report.VotingPausedAtUtc = await pauseService.IsPausedAsync(SiteAction.BanVotes, cancellationToken) ? now : null;
+            report.ClosedAtUtc = null;
+            report.ClosedBy = null;
+            report.ClosedByName = null;
+            report.Decision = null;
+            notifications.SendEveryone(Message(report, "The vote on the ban of {0} was opened again and goes on until its deadline.", report.CommunityId));
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+    }
+
     public async Task<int> ApplyRulesAsync(BanActor actor, CancellationToken cancellationToken = default)
     {
         await using (await hubState.LockAsync(cancellationToken))
@@ -297,7 +327,7 @@ public class BanReportService(
             {
                 Pause(report, paused, now);
 
-                if (await SupersededAsync(report, cancellationToken))
+                if (report.Status != BanReportStatus.Voting && await SupersededAsync(report, cancellationToken))
                 {
                     Close(report, BanReportStatus.Superseded, new BanActor(null, null), null);
                     notifications.Send(report.RequestedBy, Message(report, "Your request for the ban of {0} was closed: the player is already banned.", report.CommunityId));

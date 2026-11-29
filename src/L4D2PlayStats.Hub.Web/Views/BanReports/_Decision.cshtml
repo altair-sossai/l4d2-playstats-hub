@@ -9,6 +9,12 @@
         <span class="glyphicon glyphicon-wrench"></span> @L["Decide"] <span class="caret"></span>
     </button>
     <ul class="dropdown-menu dropdown-menu-right">
+        @if (Model.Reopens)
+        {
+            <li>
+                <a href="#ban-report-reopen-modal" data-toggle="modal"><span class="glyphicon glyphicon-repeat"></span> @L["Open the vote again"]</a>
+            </li>
+        }
         @if (Model.Decides)
         {
             @if (pending)
@@ -51,6 +57,32 @@
         }
     </ul>
 </div>
+
+@if (Model.Reopens)
+{
+    <div class="modal fade" id="ban-report-reopen-modal" tabindex="-1" role="dialog" aria-labelledby="ban-report-reopen-title">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "reopen")">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="ban-report-reopen-title">@L["Open the vote again"]</h4>
+                </div>
+                <div class="modal-body">
+                    <p>@L["Open the vote again? The votes already given stay, and it goes on until {0}. Everyone is notified.", Display.DateTime(report.VotingEndsAtUtc!.Value, Model.TimeZone)]</p>
+                    @await Html.PartialAsync("_BanReportTally", Model.Tally)
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="glyphicon glyphicon-repeat"></span> @L["Open the vote again"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
 
 @if (Model.Decides)
 {

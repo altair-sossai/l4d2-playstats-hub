@@ -34,6 +34,7 @@ public static partial class AppConsts
     public const string BanReportScopesMessage = "Choose what the ban blocks.";
     public const string BanReportEndMessage = "Choose when the ban ends: a date in the future, or permanent.";
     public const string BanReportHoursMessage = "Choose how many hours the vote lasts.";
+    public const string BanReportNotReopenMessage = "This vote cannot be opened again.";
     public const string BanReportNotVotingMessage = "This request is not open for votes.";
     public const string BanReportVotesPausedMessage = "The votes on bans are paused right now.";
     public const string BanReportAccusedVoteMessage = "You cannot vote on a request about yourself.";

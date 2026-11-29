@@ -70,6 +70,12 @@ public class BanReportsAdminController(
         return Run(reportId, () => reportService.CloseVoteAsync(reportId, currentUser.BanActor(), cancellationToken));
     }
 
+    [HttpPost("{reportId:int}/reopen")]
+    public Task<IActionResult> Reopen(int reportId, CancellationToken cancellationToken)
+    {
+        return Run(reportId, () => reportService.ReopenVoteAsync(reportId, currentUser.BanActor(), cancellationToken));
+    }
+
     [HttpPost("{reportId:int}/ban")]
     public Task<IActionResult> Ban(int reportId, BanReportDecisionForm form, CancellationToken cancellationToken)
     {

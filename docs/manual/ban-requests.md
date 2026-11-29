@@ -60,11 +60,12 @@ The vote approves the ban when it has the minimum of votes and the percentage in
 | **Ban now** / **Apply the ban** | Bans with what you choose, publishes the request and tells everyone. The ban leads to the request. |
 | **Refuse** | Asks why. Who asked reads it. |
 | **End the vote now** | Counts the votes given until now. |
+| **Open the vote again** | For a vote that ended before its deadline: keeps the votes and goes on until the deadline. |
 | **Block … from asking for bans** | Opens the ban window with the player and **Ask for the ban of a player** chosen. You can also refuse the pending requests of that player. |
 
 In the **Votes** tab, the **Details** of a vote also show the administrators the **Related accounts**: voters, the player and who asked that share an IP address. **Annul**, in the same window, takes a vote out of the count, and **Count again** puts it back.
 
-An administrator does not decide a request about themselves. A request closes by itself when the player is banned in another way.
+An administrator does not decide a request about themselves. A request that waits for the administration closes by itself when the player is banned in another way. A vote in progress does not: it goes on until its deadline, whatever the votes, unless an administrator ends it.
 
 ## Settings
 

@@ -60,11 +60,12 @@ A votação aprova o banimento quando tem o mínimo de votos e a porcentagem a f
 | **Banir agora** / **Aplicar o banimento** | Bane com o que você escolher, publica o pedido e avisa todos. O banimento leva ao pedido. |
 | **Recusar** | Pergunta por quê. Quem pediu lê. |
 | **Encerrar a votação agora** | Conta os votos dados até aqui. |
+| **Reabrir a votação** | Para uma votação que terminou antes do prazo: mantém os votos e continua até o fim do prazo. |
 | **Impedir … de pedir banimentos** | Abre a janela de banir com o jogador e **Pedir o banimento de um jogador** escolhidos. Você também pode recusar os pedidos pendentes dele. |
 
 Na aba **Votos**, os **Detalhes** de um voto também mostram aos administradores as **Contas relacionadas**: votantes, o jogador e quem pediu que compartilham um endereço IP. **Anular**, na mesma janela, tira um voto da conta, e **Contar de novo** o devolve.
 
-Um administrador não decide um pedido sobre si mesmo. Um pedido se encerra sozinho quando o jogador é banido de outra forma.
+Um administrador não decide um pedido sobre si mesmo. Um pedido que espera a administração se encerra sozinho quando o jogador é banido de outra forma. Uma votação em andamento não: ela continua até o fim do prazo, quaisquer que sejam os votos, a não ser que um administrador a encerre.
 
 ## Configurações
 

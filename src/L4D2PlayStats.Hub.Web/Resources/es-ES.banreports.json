@@ -183,5 +183,9 @@
   "When you save, the votes in progress start to use the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed.": "Al guardar, las votaciones en curso pasan a usar el mínimo de votos y el porcentaje de arriba. Hay que marcarlo cada vez. Una votación sobre ti no se cambia.",
   "Votes in progress changed: {0}.": "Votaciones en curso cambiadas: {0}.",
   "With fewer votes than this the vote does not approve the ban. The votes in progress keep theirs, unless you choose to change them below.": "Con menos votos que esto, la votación no aprueba el baneo. Las votaciones en curso mantienen el suyo, salvo que elijas cambiarlas abajo.",
-  "Percentage of votes in favor needed to approve the ban. The votes in progress keep theirs, unless you choose to change them below.": "Porcentaje de votos a favor necesario para aprobar el baneo. Las votaciones en curso mantienen el suyo, salvo que elijas cambiarlas abajo."
+  "Percentage of votes in favor needed to approve the ban. The votes in progress keep theirs, unless you choose to change them below.": "Porcentaje de votos a favor necesario para aprobar el baneo. Las votaciones en curso mantienen el suyo, salvo que elijas cambiarlas abajo.",
+  "This vote cannot be opened again.": "Esta votación no se puede reabrir.",
+  "The vote on the ban of {0} was opened again and goes on until its deadline.": "La votación del baneo de {0} se reabrió y continúa hasta el final del plazo.",
+  "Open the vote again": "Reabrir la votación",
+  "Open the vote again? The votes already given stay, and it goes on until {0}. Everyone is notified.": "¿Reabrir la votación? Los votos ya dados se mantienen, y continúa hasta {0}. Todos reciben un aviso."
 }

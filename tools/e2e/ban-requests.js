@@ -293,6 +293,15 @@ function banRequestChecks(context) {
                 await browser.submit('#ban-report-close-modal [type=submit]');
                 await ok(browser, 'Ending the vote');
                 expect(await says(browser, 'Waiting for a decision'), 'The approved vote does not wait for the administration');
+                await browser.click('a[href="#ban-report-reopen-modal"]', { settle: 100 });
+                await browser.modalShown('#ban-report-reopen-modal');
+                await browser.submit('#ban-report-reopen-modal [type=submit]');
+                await ok(browser, 'Opening the vote again');
+                expect(await browser.eval(`!!document.querySelector('a[href="#ban-report-close-modal"]')`) && await tally(browser) === '3-1', 'The vote was not opened again with its votes');
+                await browser.click('a[href="#ban-report-close-modal"]', { settle: 100 });
+                await browser.modalShown('#ban-report-close-modal');
+                await browser.submit('#ban-report-close-modal [type=submit]');
+                await ok(browser, 'Ending the vote again');
                 expect(await browser.eval(`!document.querySelector('.player-ban')`), 'The vote banned the player by itself');
 
                 await browser.click('a[href="#ban-report-ban-modal"]', { settle: 100 });
