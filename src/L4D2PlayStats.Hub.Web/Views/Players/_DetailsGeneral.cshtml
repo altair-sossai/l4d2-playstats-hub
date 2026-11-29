@@ -1,5 +1,6 @@
 @model PlayerDetailsModel
 @inject ISettingsService Settings
+@inject ICurrentUser CurrentUser
 
 @{
     var firstPlayerRanking = Model.FirstPlayerRanking;
@@ -102,6 +103,10 @@
             <th>@L["Name"]:</th>
             <td data-label="@L["Name"]:">
                 @firstPlayer.MainName
+                @if (CurrentUser.ItIsMe(firstPlayer.CommunityId))
+                {
+                    <a class="btn btn-link btn-xs" href="@AppConsts.NameRequestsUrl" title="@L["Ask for a new name"]" data-toggle="tooltip" data-placement="bottom">@L["Change name"]</a>
+                }
                 @if (secondPlayer != null)
                 {
                     <br/>

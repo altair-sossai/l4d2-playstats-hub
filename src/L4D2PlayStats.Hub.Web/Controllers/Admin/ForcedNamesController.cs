@@ -1,4 +1,6 @@
+using L4D2PlayStats.Hub.Core.Modules.Players;
 using L4D2PlayStats.Hub.Core.Modules.Players.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Players.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
@@ -12,18 +14,22 @@ using Microsoft.AspNetCore.Mvc;
 namespace L4D2PlayStats.Hub.Web.Controllers.Admin;
 
 [Route("admin/forced-names")]
-public class ForcedNamesController(IForcedNameService forcedNameService, IRelatedAccountsService relatedAccountsService, ICurrentUser currentUser) : AdminControllerBase
+public class ForcedNamesController(IForcedNameService forcedNameService, INameRequestService nameRequestService, IRelatedAccountsService relatedAccountsService, ICurrentUser currentUser) : AdminControllerBase
 {
     [HttpGet("")]
-    public async Task<IActionResult> Index(string? q, int page = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(string? q, int page = 1, int requestsPage = 1, CancellationToken cancellationToken = default)
     {
         var names = await forcedNameService.PageAsync(PlayerSearch.Of(q), page, AppConsts.ForcedNamesPageSize, cancellationToken);
+        var requests = await nameRequestService.PageAsync(PlayerSearch.Of(q), requestsPage, AppConsts.NameRequestsPageSize, cancellationToken);
 
         return View(new ForcedNamesViewModel
         {
             Names = new PagedListModel<ForcedNameEntry>(names),
+            Requests = new PagedListModel<NameRequest>(requests),
+            PendingRequests = await nameRequestService.PendingAsync(cancellationToken),
             Search = q?.Trim(),
-            ReturnUrl = ForcedNameUrls.Page(q, names.Number)
+            ReturnUrl = ForcedNameUrls.Page(q, names.Number),
+            RequestsReturnUrl = ForcedNameUrls.Requests(q, requests.Number)
         });
     }
 
@@ -62,6 +68,18 @@ public class ForcedNamesController(IForcedNameService forcedNameService, IRelate
             TempData[AppConsts.ForcedNameRemovedTempData] = true;
 
         return Back(form.ReturnUrl, AppConsts.ForcedNamesUrl);
+    }
+
+    [HttpPost("requests/{requestId:int}/approve")]
+    public Task<IActionResult> ApproveRequest(int requestId, string? returnUrl, CancellationToken cancellationToken)
+    {
+        return RunAsync<NameRequestException>(() => nameRequestService.ApproveAsync(requestId, currentUser.CommunityId, cancellationToken), () => Back(returnUrl, ForcedNameUrls.Requests(null, 1)));
+    }
+
+    [HttpPost("requests/{requestId:int}/refuse")]
+    public Task<IActionResult> RefuseRequest(int requestId, string? returnUrl, CancellationToken cancellationToken)
+    {
+        return RunAsync<NameRequestException>(() => nameRequestService.RefuseAsync(requestId, currentUser.CommunityId, cancellationToken), () => Back(returnUrl, ForcedNameUrls.Requests(null, 1)));
     }
 
     [HttpPost("import")]

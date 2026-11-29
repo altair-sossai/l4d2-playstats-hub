@@ -1,5 +1,6 @@
 @model PlayerNotFoundModel
 @inject ISettingsService Settings
+@inject ICurrentUser CurrentUser
 
 @{
     var playerName = Model.Name ?? Model.CommunityId.ToString();
@@ -76,7 +77,10 @@
                 {
                     <tr>
                         <th>@L["Name"]:</th>
-                        <td data-label="@L["Name"]:">@Model.Name</td>
+                        <td data-label="@L["Name"]:">@(Model.Name)@if (CurrentUser.ItIsMe(Model.CommunityId))
+                            {
+                                <a class="btn btn-link btn-xs" href="@AppConsts.NameRequestsUrl" title="@L["Ask for a new name"]" data-toggle="tooltip" data-placement="bottom">@L["Change name"]</a>
+                            }</td>
                     </tr>
                 }
                 <tr>

@@ -58,6 +58,9 @@ public static partial class AppConsts
     public const string ForcedNamesUrl = "/admin/forced-names";
     public const string ForcedNamesApiRoute = "api/forced-names";
     public const int ForcedNamesPageSize = 20;
+    public const string ForcedNamesListTab = "names";
+    public const string ForcedNamesRequestsTab = "requests";
+    public const string ForcedNamesRequestsPageQuery = "requestsPage";
     public const string AdminPageQuery = "page";
     public const string GameModesSeenPageQuery = "seenPage";
     public const string CommunityBlockedPageQuery = "blockedPage";

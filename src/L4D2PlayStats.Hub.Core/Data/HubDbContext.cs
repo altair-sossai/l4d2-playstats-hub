@@ -30,6 +30,7 @@ public class HubDbContext(DbContextOptions<HubDbContext> options) : DbContext(op
     public DbSet<Match> Matches => Set<Match>();
     public DbSet<MatchPlayer> MatchPlayers => Set<MatchPlayer>();
     public DbSet<PlayerProfile> PlayerProfiles => Set<PlayerProfile>();
+    public DbSet<NameRequest> NameRequests => Set<NameRequest>();
     public DbSet<Punishment> Punishments => Set<Punishment>();
     public DbSet<SkinAuthor> SkinAuthors => Set<SkinAuthor>();
     public DbSet<AntiCheatAccessSetting> AntiCheatAccessSettings => Set<AntiCheatAccessSetting>();

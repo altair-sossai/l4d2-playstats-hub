@@ -116,3 +116,10 @@ The list has 20 players per page and a search by name or Steam ID. **Add** opens
 The forced names are part of the player registry of the site: each one is kept on the profile of the player, with who set it and when, and adding, editing or removing one changes the [name of the player](players.md#the-player-name) on every page at once. The page, the import and the list read by the game servers work as before.
 
 The game servers read the list from `GET <site>/api/forced-names` with their token, as described in [Connecting a game server](../game-server.md).
+
+### Name requests
+
+A signed in player asks for a new name in **My name**, in the settings menu at the top, or with **Change name** next to the name on their own page. The page lists the requests of the player with their status; **Ask for a new name** opens a window with the name, and **Cancel the request** takes a waiting request back. A player has one waiting request at a time, and can ask again after it is answered.
+
+The administrators are [notified](notifications.md) and answer on the **Name requests** tab of **Forced names**, with 20 requests per page, the waiting ones first and the same search. **Approve** puts the player on the list of forced names with the requested name, and **Refuse** keeps the current name. Both ask for a confirmation, and the player is notified. The name only changes after the approval.
+

@@ -16,6 +16,8 @@ public static partial class AppConsts
     public const string PlayerSortParameter = "sort";
     public const string PlayerAscendingParameter = "asc";
     public const string PlayerPageParameter = "page";
+    public const string NameRequestsUrl = "/name-requests";
+    public const int NameRequestsPageSize = 20;
     public const string PlayerSearchUrl = "/api/admin/players/search";
     public const int PlayerSearchDelayInMilliseconds = 300;
     public const string PlayerPickerModalItem = "PlayerPickerModal";

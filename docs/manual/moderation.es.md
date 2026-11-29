@@ -116,3 +116,10 @@ La lista muestra 20 jugadores por página y tiene búsqueda por nombre o Steam I
 Los nombres forzados forman parte del registro de jugadores del sitio: cada uno se guarda en el perfil del jugador, con quién lo definió y cuándo, y agregar, editar o quitar uno cambia el [nombre del jugador](players.es.md#el-nombre-del-jugador) en todas las páginas al instante. La página, la importación y la lista que leen los servidores de juego funcionan como antes.
 
 Los servidores de juego leen la lista en `GET <sitio>/api/forced-names` con su token, como se describe en [Conectar un servidor de juego](../game-server.es.md).
+
+### Solicitudes de nombre
+
+Un jugador que entró con Steam pide un nuevo nombre en **Mi nombre**, en el menú de configuración de arriba, o en **Cambiar nombre**, junto al nombre en su propia página. La página lista las solicitudes del jugador con su estado; **Pedir un nuevo nombre** abre una ventana con el nombre, y **Cancelar la solicitud** retira una solicitud en espera. Un jugador tiene una solicitud en espera a la vez, y puede pedir de nuevo después de la respuesta.
+
+Los administradores reciben un [aviso](notifications.es.md) y responden en la pestaña **Solicitudes de nombre** de **Nombres forzados**, con 20 solicitudes por página, las que están en espera primero y la misma búsqueda. **Aprobar** pone al jugador en la lista de nombres forzados con el nombre pedido, y **Rechazar** conserva el nombre actual. Los dos piden confirmación, y el jugador recibe un aviso. El nombre solo cambia después de la aprobación.
+

@@ -30,7 +30,7 @@ Un empate no da victoria ni derrota, solo los puntos de MVP y de tank wipe.
 Empezó una temporada nueva. La temporada pasada está en el selector de período del ranking y de **Más > Jugadores** mientras sea del año actual; para un año anterior, elige ese año, o abre la temporada desde su dirección.
 
 **Mi nombre es viejo o está mal.**
-El sitio muestra un solo nombre en todas partes: el nombre que forzó un administrador; si no, el que más usaste en todas tus partidas, de todas las temporadas; si no, tu nombre de Steam. Tus otros nombres están en **Nombres anteriores**, en tu página. Consulta [Jugadores > El nombre del jugador](players.es.md#el-nombre-del-jugador).
+El sitio muestra un solo nombre en todas partes: el nombre que forzó un administrador; si no, el que más usaste en todas tus partidas, de todas las temporadas; si no, tu nombre de Steam. Tus otros nombres están en **Nombres anteriores**, en tu página. Para usar otro nombre, pídelo en **Mi nombre**, en el menú de configuración: cambia cuando un administrador aprueba la solicitud. Consulta [Jugadores > El nombre del jugador](players.es.md#el-nombre-del-jugador).
 
 **¿Cómo consigo estrellas?**
 Una estrella por cada premio de MVP de SI y de MVP de CI en una partida del ranking. Consulta [Tienda de skins de armas > Estrellas](skin-shop.es.md#estrellas).

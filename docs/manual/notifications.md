@@ -59,6 +59,8 @@ The text of each notification is shown in the language the player chose, and the
 | An account shares an IP address with a banned account (see [Bans](bans.md#related-accounts-and-alerts)) | The administrators. |
 | A player is blocked from voting in the community ranking, or unblocked | That player. |
 | A forced name is set or removed | That player. |
+| A player asks for a new name, or cancels the request | The administrators. |
+| A request for a new name is approved or refused | The player who asked. |
 | A skin is given as a gift or refunded | That player. |
 | A new season starts | Everyone. The first season, created when the site is set up, does not send it. |
 | The automatic backup fails, or its check fails | The administrators. A backup started by hand shows its result on the screen instead. |

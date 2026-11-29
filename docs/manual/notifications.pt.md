@@ -59,6 +59,8 @@ O texto de cada notificação aparece no idioma escolhido pelo jogador, e os jog
 | Uma conta compartilha um endereço IP com uma conta banida (veja [Banimentos](bans.pt.md#contas-relacionadas-e-alertas)) | Os administradores. |
 | Um jogador é bloqueado de votar no ranking da comunidade, ou desbloqueado | Esse jogador. |
 | Um nome forçado é definido ou removido | Esse jogador. |
+| Um jogador pede um novo nome, ou cancela o pedido | Os administradores. |
+| Um pedido de um novo nome é aprovado ou recusado | O jogador que pediu. |
 | Uma skin é dada de presente ou reembolsada | Esse jogador. |
 | Uma nova temporada começa | Todos. A primeira temporada, criada na configuração do site, não envia esse aviso. |
 | O backup automático falha, ou a verificação dele falha | Os administradores. Um backup iniciado à mão mostra o resultado na tela. |

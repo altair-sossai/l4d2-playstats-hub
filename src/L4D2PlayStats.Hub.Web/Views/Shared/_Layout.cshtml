@@ -306,6 +306,12 @@
                         @if (CurrentUser.IsAuthenticated)
                         {
                             <li>
+                                <a href="@AppConsts.NameRequestsUrl">
+                                    <img src="~/imgs/menu/players.svg" alt="@L["My name"]" title="@L["My name"]" class="img-responsive img-header-icon">
+                                    @L["My name"]
+                                </a>
+                            </li>
+                            <li>
                                 <form id="logout-form" method="post" action="/logout?returnUrl=@returnUrl" style="display: none">
                                     @Html.AntiForgeryToken()
                                 </form>

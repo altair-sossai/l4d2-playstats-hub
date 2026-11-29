@@ -46,7 +46,7 @@ When the community ranking module is on, a box under the avatar shows the positi
 
 The site shows one name for each player, the same on every page: the rankings, the player page, the matches and their statistics, the live server and its chat, the community ranking, the in-game pages, the searches, the APIs and the administration. It is chosen in this order:
 
-1. The [forced name](moderation.md#forced-names), when an administrator set one.
+1. The [forced name](moderation.md#forced-names), when an administrator set one or approved the [request](moderation.md#name-requests) of the player.
 2. The name the player used most often in all the matches on the site, of every season.
 3. The name of the Steam profile, when the site has a [Steam Web API key](administration.md#site).
 4. The last name seen on a game server.

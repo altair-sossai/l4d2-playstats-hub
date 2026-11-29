@@ -30,7 +30,7 @@ A draw gives no win or loss, only the MVP and tank wipe points.
 A new season started. The past season is in the period selector of the ranking and of **More > Players** while it is from the current year; for an earlier year, choose that year, or open the season from its address.
 
 **My name is old or wrong.**
-The site shows one name everywhere: the name an administrator forced, otherwise the name you used most often in all your matches, of every season, otherwise your Steam name. Your other names are under **Previous names** on your page. See [Players > The player name](players.md#the-player-name).
+The site shows one name everywhere: the name an administrator forced, otherwise the name you used most often in all your matches, of every season, otherwise your Steam name. Your other names are under **Previous names** on your page. To use another name, ask for it in **My name**, in the settings menu: it changes when an administrator approves the request. See [Players > The player name](players.md#the-player-name).
 
 **How do I get stars?**
 One star for each SI MVP and each CI MVP award in a ranked match. See [Weapon skin shop > Stars](skin-shop.md#stars).

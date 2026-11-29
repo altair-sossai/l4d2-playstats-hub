@@ -2,6 +2,8 @@
   "Bans.Active": "Active",
   "Bans.Vote": "Vote",
   "ChampionshipStatus.Draft": "Draft",
+  "NameRequest.Approved": "Approved",
+  "NameRequest.Refused": "Refused",
   "Rarity.Common": "Common",
   "Rarity.Epic": "Epic",
   "Rarity.Legendary": "Legendary",

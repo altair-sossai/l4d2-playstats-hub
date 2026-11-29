@@ -1,0 +1,14 @@
+@model NameRequestStatus
+
+@switch (Model)
+{
+    case NameRequestStatus.Pending:
+        <span class="label label-warning">@L["Waiting"]</span>
+        break;
+    case NameRequestStatus.Approved:
+        <span class="label label-success">@L["NameRequest.Approved"]</span>
+        break;
+    default:
+        <span class="label label-danger">@L["NameRequest.Refused"]</span>
+        break;
+}

@@ -59,6 +59,8 @@ El texto de cada notificación se muestra en el idioma que eligió el jugador, y
 | Una cuenta comparte una dirección IP con una cuenta baneada (ver [Baneos](bans.es.md#cuentas-relacionadas-y-alertas)) | Los administradores. |
 | Un jugador es bloqueado para votar en el ranking de la comunidad, o desbloqueado | Ese jugador. |
 | Se define o se quita un nombre forzado | Ese jugador. |
+| Un jugador pide un nuevo nombre, o cancela la solicitud | Los administradores. |
+| Se aprueba o se rechaza una solicitud de un nuevo nombre | El jugador que la pidió. |
 | Se regala o se reembolsa una skin | Ese jugador. |
 | Empieza una nueva temporada | Todos. La primera temporada, creada al configurar el sitio, no envía este aviso. |
 | La copia de seguridad automática falla, o falla su verificación | Los administradores. Una copia iniciada a mano muestra su resultado en la pantalla. |

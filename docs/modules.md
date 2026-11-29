@@ -277,7 +277,7 @@ Manual: [Game server commands](manual/commands.md).
 
 ### Forced names
 
-Administrators give a player a fixed name, used on every page of the site and, with the `l4d2_forced_names` plugin, in the game.
+Administrators give a player a fixed name, used on every page of the site and, with the `l4d2_forced_names` plugin, in the game. Players ask for a new name on the site, and the administrators approve or refuse it.
 
 ![The forced names](images/en/admin-forced-names.webp)
 

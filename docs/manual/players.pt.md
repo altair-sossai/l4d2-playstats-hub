@@ -46,7 +46,7 @@ Quando o módulo do ranking da comunidade está ligado, um quadro embaixo do ava
 
 O site mostra um nome para cada jogador, o mesmo em todas as páginas: os rankings, a página do jogador, as partidas e suas estatísticas, o servidor ao vivo e seu chat, o ranking da comunidade, as páginas do jogo, as buscas, as APIs e a administração. Ele é escolhido nesta ordem:
 
-1. O [nome forçado](moderation.pt.md#nomes-forçados), quando um administrador definiu um.
+1. O [nome forçado](moderation.pt.md#nomes-forçados), quando um administrador definiu um ou aprovou o [pedido](moderation.pt.md#pedidos-de-nome) do jogador.
 2. O nome que o jogador mais usou em todas as partidas do site, de todas as temporadas.
 3. O nome do perfil Steam, quando o site tem uma [chave da Steam Web API](administration.pt.md#site).
 4. O último nome visto em um servidor de jogo.
