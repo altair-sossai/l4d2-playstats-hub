@@ -44,3 +44,10 @@
     margin-top: 6px;
     overflow-wrap: anywhere;
 }
+
+@media screen and (max-width: 700px) {
+    #table-bans .slim {
+        width: 1px;
+        white-space: nowrap;
+    }
+}

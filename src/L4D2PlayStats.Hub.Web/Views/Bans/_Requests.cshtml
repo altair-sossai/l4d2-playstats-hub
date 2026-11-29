@@ -8,12 +8,12 @@
 }
 else
 {
-    <table class="table table-striped table-hover table-bordered table-condensed admin-table" style="margin-bottom: 0">
+    <table class="table table-striped table-hover table-bordered table-condensed admin-table ban-report-table" style="margin-bottom: 0">
         <thead>
         <tr>
             <th colspan="2">@L["Player"]</th>
             <th class="hide-mobile">@L["Requested by"]</th>
-            <th class="text-center">@(Model.Tab == AppConsts.BanReportsOpenTab ? L["Votes"] : L["Status"])</th>
+            <th class="text-center hide-mobile">@(Model.Tab == AppConsts.BanReportsOpenTab ? L["Votes"] : L["Status"])</th>
             <th></th>
         </tr>
         </thead>
@@ -22,6 +22,7 @@ else
         {
             var report = row.Report;
             var voting = report.Status == BanReportStatus.Voting;
+            var progress = new BanReportProgressModel(report, row.Tally, Model.Tab != AppConsts.BanReportsOpenTab);
 
             <tr class="ban-report-row" data-report-id="@report.Id" data-community-id="@report.CommunityId">
                 <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
@@ -30,13 +31,14 @@ else
                 <td class="vertical-align-middle ban-report-excerpt">
                     <a href="@PlayerUrls.Details(report.CommunityId)">@row.Name</a>
                     <small class="ban-report-sub hide-mobile">@report.Reason.Truncate(AppConsts.BanReportExcerptLength)</small>
+                    <div class="ban-report-phone">@await Html.PartialAsync("_BanReportProgress", progress)</div>
                 </td>
                 <td class="vertical-align-middle hide-mobile">
                     @row.Requester
                     <small class="ban-report-sub">@Display.DateTime(report.CreatedAtUtc, Model.TimeZone)</small>
                 </td>
-                <td class="text-center vertical-align-middle">
-                    @await Html.PartialAsync("_BanReportProgress", new BanReportProgressModel(report, row.Tally, Model.Tab != AppConsts.BanReportsOpenTab))
+                <td class="text-center vertical-align-middle hide-mobile">
+                    @await Html.PartialAsync("_BanReportProgress", progress)
                 </td>
                 <td class="text-center vertical-align-middle slim">
                     <a class="btn btn-sm btn-@(voting ? "success" : "default")" href="@BanReportUrls.Details(report.Id)">

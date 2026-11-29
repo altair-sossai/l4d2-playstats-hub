@@ -25,3 +25,23 @@
     width: auto;
     display: inline-block;
 }
+
+.ban-scopes-phone {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .ban-scopes-phone {
+        display: block;
+        margin-top: 2px;
+    }
+
+    .ban-filter {
+        width: 100%;
+    }
+
+    .ban-table .slim {
+        width: 1px;
+        white-space: nowrap;
+    }
+}

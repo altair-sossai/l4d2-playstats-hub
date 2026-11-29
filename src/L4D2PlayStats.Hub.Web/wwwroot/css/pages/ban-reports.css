@@ -116,3 +116,24 @@
     gap: 10px;
     white-space: nowrap;
 }
+
+.ban-report-phone {
+    display: none;
+}
+
+@media screen and (max-width: 700px) {
+    .ban-report-phone {
+        display: block;
+        margin-top: 2px;
+    }
+
+        .ban-report-phone .ban-report-state {
+            flex-flow: row wrap;
+            gap: 2px 8px;
+        }
+
+    .ban-report-table .slim {
+        width: 1px;
+        white-space: nowrap;
+    }
+}

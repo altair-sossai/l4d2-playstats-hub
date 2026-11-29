@@ -1,0 +1,10 @@
+@model BanScopeSummaryModel
+@{
+    var scopes = Model.Scopes.Each().ToList();
+    var hidden = scopes.Skip(Model.Shown).ToList();
+}
+@await Html.PartialAsync("_BanScopeLabels", scopes.Take(Model.Shown).Join())
+@if (hidden.Count > 0)
+{
+    <span class="label label-default ban-scope-more" title="@string.Join(", ", hidden.Select(scope => L[BanTexts.Label(scope)].Value))">+@hidden.Count</span>
+}

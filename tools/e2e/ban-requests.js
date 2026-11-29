@@ -350,8 +350,14 @@ function banRequestChecks(context) {
                 await browser.fill({ '#ban-player': scoped.id, '#ban-add-reason': 'E2E scopes' });
                 await browser.submit('#ban-add-modal [type=submit]');
                 await ok(browser, 'Banning from four things');
-                expect(await browser.eval(`document.querySelectorAll('.ban-row[data-community-id="${scoped.id}"] .ban-scope').length`) === 4, 'The list does not show what the ban blocks');
+                expect(await browser.eval(`document.querySelector('.ban-row[data-community-id="${scoped.id}"] template').content.querySelectorAll('.ban-scope').length`) === 4 && await browser.eval(`document.querySelector('.ban-row[data-community-id="${scoped.id}"] .ban-what .ban-scope-more').innerText`) === '+1', 'The list does not show what the ban blocks');
                 await shot(browser, context, 'ban-scopes-list');
+                await as(browser, fixtures.admin, '/admin/bans', phone);
+
+                const small = await browser.eval(`(() => { const row = document.querySelector('.ban-row[data-community-id="${scoped.id}"]'); return { name: row.querySelector('.ban-player').getBoundingClientRect().width, tags: Array.from(row.querySelectorAll('td .label')).filter(label => label.getBoundingClientRect().width > 0).length, height: row.getBoundingClientRect().height }; })()`);
+
+                expect(small.name > 150 && small.tags === 2 && small.height < 90, `A ban from many things on a phone shows ${JSON.stringify(small)}`);
+                await noHorizontalScroll(browser, 'The bans with many tags');
 
                 for (const [address, selector, text] of [['/name-requests', '[data-banned-from="NameRequests"]', 'You cannot ask for a new name.'], ['/skins', '[data-banned-from="SkinPurchases"]', 'You can no longer buy skins.']]) {
                     await as(browser, scoped.id, address);
@@ -366,7 +372,7 @@ function banRequestChecks(context) {
                 await as(browser, fixtures.admin, '/admin/bans');
                 await browser.eval(`$('.ban-filter').val('SkinPurchases').trigger('change')`);
                 await browser.until(`location.search.includes('blocks=SkinPurchases') && document.querySelector('.ban-filter') && document.readyState === 'complete'`, 'the filtered list');
-                expect(await browser.eval(`Array.from(document.querySelectorAll('#tab-active .ban-row')).every(row => row.innerText.includes('Skin purchases')) && !!document.querySelector('.ban-row[data-community-id="${scoped.id}"]')`), 'The filter does not show only the chosen bans');
+                expect(await browser.eval(`Array.from(document.querySelectorAll('#tab-active .ban-row')).every(row => row.querySelector('template').content.textContent.includes('Skin purchases')) && !!document.querySelector('.ban-row[data-community-id="${scoped.id}"]')`), 'The filter does not show only the chosen bans');
                 await openDetails(browser, `.ban-row[data-community-id="${scoped.id}"]`);
                 await browser.click('#details-modal [data-ban-edit]', { settle: 100 });
                 await browser.modalShown('#ban-edit-modal');

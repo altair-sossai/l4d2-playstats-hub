@@ -3,7 +3,7 @@
     <thead>
     <tr>
         <th colspan="2">@L["Player"]</th>
-        <th>@L["Ban.Noun"]</th>
+        <th class="hide-mobile">@L["Ban.Noun"]</th>
         <th class="text-center hide-mobile">@(Model.Ended ? L["Ended"] : L["Ends"])</th>
         <th></th>
     </tr>
@@ -20,10 +20,11 @@
             <td class="vertical-align-middle ban-player">
                 <a href="@PlayerUrls.Details(ban.CommunityId)" target="_blank">@name</a>
                 <span class="ban-sub hide-mobile">@SteamIds.DisplaySteamId(ban.CommunityId)</span>
+                <div class="ban-scopes-phone">@await Html.PartialAsync("_BanScopeSummary", new BanScopeSummaryModel(ban.Scopes, AppConsts.BanScopesShownOnPhone))</div>
             </td>
-            <td class="vertical-align-middle ban-what">
-                @await Html.PartialAsync("_BanScopeLabels", ban.Scopes)
-                <span class="ban-sub ban-reason hide-mobile">@(string.IsNullOrWhiteSpace(ban.Reason) ? L["No reason given"].Value : ban.Reason)</span>
+            <td class="vertical-align-middle ban-what hide-mobile">
+                @await Html.PartialAsync("_BanScopeSummary", new BanScopeSummaryModel(ban.Scopes, AppConsts.BanScopesShown))
+                <span class="ban-sub ban-reason">@(string.IsNullOrWhiteSpace(ban.Reason) ? L["No reason given"].Value : ban.Reason)</span>
             </td>
             <td class="text-center vertical-align-middle hide-mobile">
                 @if (ban.LiftedAtUtc != null)
