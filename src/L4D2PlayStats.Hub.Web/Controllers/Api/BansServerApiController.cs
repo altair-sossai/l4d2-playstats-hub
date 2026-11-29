@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
@@ -25,7 +26,7 @@ public class BansServerApiController(IBanService banService, ISiteClock siteCloc
         if (communityId == null)
             return BadRequest(new { error = AppConsts.BanBadRequestMessage });
 
-        return await ResultAsync(communityId.Value, await banService.ActiveAsync(communityId.Value, cancellationToken), cancellationToken);
+        return await ResultAsync(communityId.Value, await banService.ActiveAsync(communityId.Value, BanScopes.Servers, cancellationToken), cancellationToken);
     }
 
     [HttpPost("connections")]

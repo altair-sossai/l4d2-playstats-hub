@@ -55,7 +55,11 @@ El texto de cada notificación se muestra en el idioma que eligió el jugador, y
 | Un jugador pasa a ser administrador | Ese jugador. |
 | Se da o se quita un castigo | Ese jugador. |
 | Se da o se quita un baneo del chat | Ese jugador. |
-| Se banea a un jugador de los servidores, o se levanta el baneo | Ese jugador. |
+| Lo que impide un [baneo](bans.es.md#qué-impide-un-baneo) se impide o se permite otra vez | Ese jugador. |
+| Un jugador pide el baneo de otro, o cancela la solicitud | Los administradores. |
+| Una solicitud de baneo se rechaza | Quien la hizo, con el motivo; todos, cuando la votación ya estaba abierta. |
+| Una votación de baneo se abre o termina, o un jugador es baneado después de una solicitud | Todos. Una votación aprobada también avisa a los administradores. |
+| Una solicitud de baneo se cierra porque el jugador fue baneado de otra forma | Quien la hizo. |
 | Una cuenta comparte una dirección IP con una cuenta baneada (ver [Baneos](bans.es.md#cuentas-relacionadas-y-alertas)) | Los administradores. |
 | Un jugador es bloqueado para votar en el ranking de la comunidad, o desbloqueado | Ese jugador. |
 | Se define o se quita un nombre forzado | Ese jugador. |

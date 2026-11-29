@@ -37,6 +37,7 @@ Pages for players and pages for administrators are marked in the list below. The
 | [Championships](championships.md) | Everyone | Championships with round robin and knockout stages: teams, draft, brackets, dates proposed by the captains, results and statistics. |
 | [Notifications](notifications.md) | Everyone | The bell in the top bar, the notifications page, and who is told about each event. |
 | [Bans](bans.md) | Everyone | The players banned from the game servers: the public list, the warning on the player page, the bans given in the game, related accounts and alerts. |
+| [Ban requests](ban-requests.md) | Everyone | Asking for the ban of a player, who sees a request, the vote and what the administration decides. |
 | [Pages inside the game](in-game-pages.md) | Everyone | The light pages that `!ranking`, `!comandos` and `!commands` can open inside Left 4 Dead 2. |
 | [Game server commands](commands.md) | Everyone | The Commands page: every command of the game server with examples, and the catalogs its text comes from. |
 | [Languages, themes and phones](languages-and-themes.md) | Everyone | The three languages, the dark and light themes, and the layout on a phone. |
@@ -47,7 +48,8 @@ Pages for players and pages for administrators are marked in the list below. The
 |---|---|---|
 | [Administration](administration.md) | Administrators | The overview, game servers, modules, settings, administrators and backup. |
 | [Game modes and campaigns](game-modes-and-campaigns.md) | Administrators | Which matches count for the ranking, and which maps form a match. |
-| [Moderation](moderation.md) | Administrators | Punishments, chat bans, remote commands, player connections and forced names. |
+| [Pausing actions](pauses.md) | Administrators | Stopping votes, purchases, requests, messages or commands while the module stays visible, and the read-only mode. |
+| [Moderation](moderation.md) | Administrators | Punishments, site chat, remote commands, player connections and forced names. |
 | [Backups and updates](backups-and-updates.md) | Administrators | What to back up, how to restore, and how to update. |
 | [Questions and problems](faq.md) | Everyone | Common questions and what to do when something does not work. |
 

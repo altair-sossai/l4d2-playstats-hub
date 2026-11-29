@@ -2,7 +2,7 @@
 
 🌐 [English](bans.md) | **Português** | [Español](bans.es.md)
 
-O módulo Banimentos guarda no site os jogadores banidos dos servidores. Os banimentos dados no jogo com os comandos de sempre do SourceMod chegam sozinhos, os administradores também podem banir pelo site, e os servidores consultam o site sobre cada jogador que se conecta. Todos podem ver quem está banido, por quê e quando o banimento termina.
+Os banimentos do site são uma lista só: cada um diz o que o jogador não pode mais fazer, como entrar nos servidores ou escrever no chat do site. O módulo Banimentos guarda os jogadores banidos dos servidores. Os banimentos dados no jogo com os comandos de sempre do SourceMod chegam sozinhos, os administradores também podem banir pelo site, e os servidores consultam o site sobre cada jogador que se conecta. Todos podem ver quem está banido, por quê e quando o banimento termina.
 
 [Voltar ao manual](README.pt.md)
 
@@ -10,6 +10,7 @@ O módulo Banimentos guarda no site os jogadores banidos dos servidores. Os bani
 
 - [Ligando o módulo](#ligando-o-módulo)
 - [Para jogadores](#para-jogadores)
+- [O que um banimento impede](#o-que-um-banimento-impede)
 - [Para administradores](#para-administradores)
 - [Banimentos dados no jogo](#banimentos-dados-no-jogo)
 - [Como os servidores aplicam os banimentos](#como-os-servidores-aplicam-os-banimentos)
@@ -18,7 +19,7 @@ O módulo Banimentos guarda no site os jogadores banidos dos servidores. Os bani
 
 ## Ligando o módulo
 
-O módulo vem desligado em um site novo. Ligue **Banimentos** em **Administração → Módulos** e instale o plugin `l4d2_bans` em cada servidor (veja [Conectando um servidor](../game-server.pt.md)). Sem o plugin a lista existe no site, mas os servidores não enviam os banimentos nem verificam os jogadores.
+O módulo vem desligado em um site novo. Ligue **Banimentos** em **Administração → Módulos** e instale o plugin `l4d2_bans` em cada servidor (veja [Conectando um servidor](../game-server.pt.md)). Sem o plugin a lista existe no site, mas os servidores não enviam os banimentos nem verificam os jogadores. Com o módulo desligado, **Administração → Banimentos** continua para o que os outros módulos impedem, e a lista pública, a importação, os alertas e os servidores ficam desligados.
 
 ## Para jogadores
 
@@ -38,25 +39,44 @@ Um jogador conectado ao site é avisado no sino quando é banido e quando o bani
 
 Os endereços IP, as contas relacionadas e os alertas nunca aparecem para o público: só os administradores os veem.
 
+## O que um banimento impede
+
+Um banimento diz o que o jogador não pode mais fazer. Escolha um ou mais:
+
+| Opção | O que impede | Aparece quando |
+|---|---|---|
+| Entrar nos servidores de jogo | Jogar nos servidores. Só este é público. | Banimentos está ligado |
+| Escrever no chat do site | Escrever no chat do jogo pela página ao vivo. Não silencia o jogador dentro do jogo. | Chat do site está ligado |
+| Votar no ranking da comunidade | Votar em quem joga melhor. Você também pode excluir os votos já dados. | Ranking da comunidade está ligado |
+| Pedir o banimento de um jogador | Abrir [pedidos de banimento](ban-requests.pt.md). Você também pode recusar os pendentes. | Pedidos de banimento está ligado |
+| Votar em banimentos | Votar nos pedidos de banimento. | Pedidos de banimento está ligado |
+| Pedir um nome novo | Pedir outro nome. | Sempre |
+| Comprar skins | Comprar skins. O jogador mantém e equipa as que tem. | Loja de skins está ligada |
+| Pedir para participar dos campeonatos | Pedir uma vaga. A administração ainda pode adicionar o jogador. | Campeonatos está ligado |
+
+Um jogador tem um banimento ativo para cada uma delas, então uma semana sem chat e um banimento permanente dos servidores são dois banimentos, cada um com seu motivo e seu fim. Todo banimento guarda o histórico. O jogador lê o motivo e o fim na página do que está impedido, e todos os próprios banimentos no topo da página de banimentos.
+
 ## Para administradores
 
 ![Os banimentos na área de administração](../images/pt/admin-bans.webp)
 
-**Administração → Banimentos** (`/admin/bans`) tem três abas:
+**Administração → Banimentos** (`/admin/bans`) tem estas abas:
 
 | Aba | O que mostra |
 |---|---|
-| Ativos | Os banimentos em vigor, com o jogador, o motivo, o dia, o fim, quem baniu (um administrador, **Servidor** para um banimento dado pelo console ou por um plugin, **Votação**, ou **Importado**, com o comando e o servidor embaixo) e as **Tentativas** do jogador de entrar depois do banimento. |
-| Encerrados | Os banimentos que expiraram ou foram retirados, com quem os retirou e por quê. Nada é apagado: este é o histórico. |
-| Alertas | Contas que compartilham um endereço IP com uma conta banida e não foram banidas. Veja [Contas relacionadas e alertas](#contas-relacionadas-e-alertas). |
+| Ativos | Os banimentos em vigor, com o jogador, o que impede, o motivo e o fim. **Detalhes** abre uma janela com tudo sobre o banimento: o dia, quem baniu (um administrador, **Servidor** para um banimento dado pelo console ou por um plugin, **Votação**, ou **Importado**, com o comando e o servidor embaixo) e as **Tentativas** do jogador de entrar depois do banimento. |
+| Encerrados | Os banimentos que expiraram ou foram retirados. **Detalhes** diz quem os retirou e por quê. Nada é apagado: este é o histórico. |
+| Alertas | Contas que compartilham um endereço IP com uma conta banida e não foram banidas. **Detalhes** tem os botões de banir e ignorar. Veja [Contas relacionadas e alertas](#contas-relacionadas-e-alertas). |
 
-A busca no topo filtra as abas Ativos e Encerrados por nome, Steam ID ou motivo.
+Os pedidos dos jogadores têm uma página própria, **Pedidos de banimento**, quando [esse módulo](ban-requests.pt.md) está ligado.
+
+A busca no topo filtra as abas Ativos e Encerrados por nome, Steam ID ou motivo, e a lista ao lado mostra só os banimentos que impedem uma coisa.
 
 | Botão | O que faz |
 |---|---|
-| **Adicionar** | Abre a janela **Banir um jogador**: o jogador (um Steam ID, um link de perfil ou **Buscar jogador**), a duração e o motivo. A duração é **Permanente**, 1 hora, 1 dia, 3 dias, 1 semana, 2 semanas, 1 mês, 3 meses, 1 ano, todas contadas a partir de agora, ou **Até uma data**, um dia e horário no fuso do site. Um jogador que já está banido não pode ser banido de novo: edite o banimento. |
-| **Editar** | Muda o fim e o motivo de um banimento ativo. |
-| **Desbanir** | Retira o banimento na hora. O motivo que você escrever fica no histórico e só os administradores o veem. |
+| **Adicionar** | Abre a janela **Banir um jogador**: o jogador (um Steam ID, um link de perfil ou **Buscar jogador**), [o que impede](#o-que-um-banimento-impede), a duração e o motivo. A duração é **Permanente**, 1 hora, 1 dia, 3 dias, 1 semana, 2 semanas, 1 mês, 3 meses, 1 ano, todas contadas a partir de agora, ou **Até uma data**, um dia e horário no fuso do site. Um jogador já banido de uma das opções não pode ser banido dela de novo: edite esse banimento. |
+| **Detalhes** → **Editar** | Muda o que um banimento ativo impede, o fim e o motivo. |
+| **Detalhes** → **Desbanir** | Retira o banimento na hora. O motivo que você escrever fica no histórico e só os administradores o veem. |
 | **Importar** | Lê um arquivo `banned_user.cfg`. Veja [Importando o banned_user.cfg](#importando-o-banned_usercfg). |
 
 ![Banindo um jogador](../images/pt/admin-bans-add.webp)
@@ -73,9 +93,9 @@ O plugin `l4d2_bans` não acrescenta comandos. Ele escuta os banimentos do Sourc
 | `sm_addban <minutos> <steamid> [motivo]` | O mesmo, para um jogador que não está no servidor. |
 | Uma votação de banimento (`sm_voteban`) | Um banimento mostrado como **Votação**. |
 | Um plugin que bane, como o `l4d2_mix` quando um jogador abandona o mix | Um banimento mostrado como **Servidor**, com o comando do plugin. É um banimento normal, listado como os outros. |
-| `sm_unban <steamid>` | Retira o banimento ativo do jogador. |
+| `sm_unban <steamid>` | Libera o acesso aos servidores. O que mais o banimento impede continua impedido. |
 
-Banir de novo um jogador que já está banido substitui o fim e o motivo do banimento ativo. Só os banimentos por Steam ID são guardados; um banimento por endereço IP (`sm_banip`) é aplicado pelo servidor, mas não chega ao site.
+Banir de novo um jogador que já está banido dos servidores substitui o fim e o motivo desse banimento. Quando o banimento também impede outras coisas, elas seguem em um banimento próprio, com o motivo e o fim que tinham. Só os banimentos por Steam ID são guardados; um banimento por endereço IP (`sm_banip`) é aplicado pelo servidor, mas não chega ao site.
 
 O servidor continua aplicando os próprios banimentos como antes, então um banimento dado com o site fora do ar continua valendo naquele servidor. O plugin guarda os banimentos que o site não recebeu e os envia de novo a cada minuto.
 
@@ -91,9 +111,9 @@ Se o site não responder, o jogador entra, exceto pelos banimentos que o própri
 
 O site sabe quais contas Steam se conectaram do mesmo endereço IP (veja [Conexões de jogadores](moderation.pt.md)).
 
-Quando você bane um jogador pelo site e ele tem contas relacionadas, uma janela as lista e pergunta se elas também devem ser banidas, com a mesma duração e o mesmo motivo. Desmarque uma conta para deixá-la de fora; contas que já estão banidas aparecem marcadas e não podem ser escolhidas.
+Quando você bane um jogador pelo site e ele tem contas relacionadas, uma janela as lista e pergunta se elas também devem ser banidas, com as mesmas opções, a mesma duração e o mesmo motivo. Desmarque uma conta para deixá-la de fora; contas que já estão banidas aparecem marcadas e não podem ser escolhidas.
 
-Um alerta é criado, e os administradores são avisados no sino, quando:
+Só os banimentos dos servidores geram alertas. Um alerta é criado, e os administradores são avisados no sino, quando:
 
 - uma conta se conecta do endereço de uma conta banida depois do banimento, ou o jogador banido se conecta de um endereço novo onde outras contas jogaram;
 - um banimento chega de um servidor, ou é importado, e o jogador já compartilha um endereço com outras contas.

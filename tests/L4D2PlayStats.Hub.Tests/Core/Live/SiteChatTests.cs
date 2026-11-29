@@ -1,4 +1,6 @@
+using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 using L4D2PlayStats.Hub.Core.Modules.Administrators.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
@@ -8,7 +10,6 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
-using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Core.Live;
 
@@ -174,11 +175,11 @@ public class SiteChatTests
 
         var credentials = await hub.CreateServerAsync();
 
-        await hub.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(Alice, "Alice", "Spam", Admin, "Admin"));
+        await hub.RunAsync(services => services.BanAsync(Alice, BanScopes.SiteChat, "Spam", "Alice", Admin, "Admin"));
 
         var banned = await SendAsync(hub, credentials.Server, Alice, "hello");
 
-        await hub.RunAsync(services => services.GetRequiredService<IChatBanService>().RemoveAsync(Alice));
+        await hub.RunAsync(services => services.UnbanAsync(Alice, BanScopes.SiteChat));
 
         var unbanned = await SendAsync(hub, credentials.Server, Alice, "hello");
 
@@ -195,7 +196,7 @@ public class SiteChatTests
         var first = await hub.CreateServerAsync("First");
         var second = await hub.CreateServerAsync("Second");
 
-        await hub.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(Alice, "Alice", null, Admin, "Admin"));
+        await hub.RunAsync(services => services.BanAsync(Alice, BanScopes.SiteChat, null, "Alice", Admin, "Admin"));
 
         var onFirst = await SendAsync(hub, first.Server, Alice, "hello");
         var onSecond = await SendAsync(hub, second.Server, Alice, "hello");
@@ -261,7 +262,7 @@ public class SiteChatTests
         hub.Clock.Advance(TimeSpan.FromMinutes(1));
         await SendAsync(hub, first.Server, Alice, "two");
         await SendAsync(hub, second.Server, Bob, "three");
-        await hub.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(Bob, "Bob", null, Admin, "Admin"));
+        await hub.RunAsync(services => services.BanAsync(Bob, BanScopes.SiteChat, null, "Bob", Admin, "Admin"));
 
         var senders = await hub.RunAsync(services => services.GetRequiredService<ISiteChatService>().RecentSendersAsync());
 

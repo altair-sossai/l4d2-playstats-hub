@@ -16,6 +16,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 - [Ranking da comunidade](#ranking-da-comunidade)
 - [Campeonatos](#campeonatos)
 - [Banimentos](#banimentos)
+- [Pedidos de banimento](#pedidos-de-banimento)
 - [Anti-Cheat](#anti-cheat)
 - [Sempre ligado](#sempre-ligado)
   - [Servidores de jogo e envio das estatísticas](#servidores-de-jogo-e-envio-das-estatísticas)
@@ -38,6 +39,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Ranking da comunidade](#ranking-da-comunidade) | Um segundo ranking, votado pelos jogadores. | Desligado | | Nenhum |
 | [Campeonatos](#campeonatos) | Campeonatos com equipes, draft, fases e resultados. | Desligado | | Nenhum além das estatísticas |
 | [Banimentos](#banimentos) | Os jogadores banidos dos servidores de jogo. | Desligado | | `l4d2_bans` |
+| [Pedidos de banimento](#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado | Banimentos | |
 | [Anti-Cheat](#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado | | O plugin do Anti-Cheat, um projeto separado |
 
 Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os seis plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
@@ -110,12 +112,10 @@ Com o módulo desligado, a primeira página mostra um pequeno texto de boas-vind
 | Para que serve | Permite que jogadores conectados com a Steam escrevam no chat de um servidor de jogo pela página ao vivo. |
 | Padrão | Desligado |
 | Precisa de | O módulo [Servidor ao vivo](#servidor-ao-vivo) e o `l4d2_gameinfo_sync`. |
-| Manual | [Servidor ao vivo > Escrevendo no chat pelo site](manual/live-server.pt.md#escrevendo-no-chat-pelo-site), [Moderação > Banimentos do chat](manual/moderation.pt.md#banimentos-do-chat) |
+| Manual | [Servidor ao vivo > Escrevendo no chat pelo site](manual/live-server.pt.md#escrevendo-no-chat-pelo-site), [Moderação > Chat do site](manual/moderation.pt.md#chat-do-site) |
 
 - **Jogadores** conectados com a Steam escrevem na caixa abaixo do chat da página ao vivo. A mensagem aparece no jogo.
 - **Administradores** banem um jogador do chat do site e definem as pausas entre as mensagens e o tamanho delas. Um banimento do chat não silencia o jogador dentro do jogo e não é um banimento do servidor: isso é o módulo [Banimentos](#banimentos).
-
-![Os banimentos do chat](images/pt/admin-chat-bans.webp)
 
 ## Comandos remotos
 
@@ -227,6 +227,18 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 ![Os banimentos na área de administração](images/pt/admin-bans.webp)
 
 ![Os alertas de contas relacionadas](images/pt/admin-bans-alerts.webp)
+
+## Pedidos de banimento
+
+| | |
+|---|---|
+| Para que serve | Permite que os jogadores peçam o banimento de alguém com ou contra quem jogaram, e que a comunidade vote. |
+| Padrão | Desligado |
+| Precisa de | O módulo [Banimentos](#banimentos). |
+| Manual | [Pedidos de banimento](manual/ban-requests.pt.md) |
+
+- **Jogadores** logados com a Steam escrevem um pedido com um motivo, acompanham e votam sim ou não quando a administração abre uma votação.
+- **Administradores** leem cada pedido primeiro: recusam, banem na hora ou abrem uma votação, veem as contas relacionadas entre os votantes, anulam votos e impedem quem abusa.
 
 ## Anti-Cheat
 

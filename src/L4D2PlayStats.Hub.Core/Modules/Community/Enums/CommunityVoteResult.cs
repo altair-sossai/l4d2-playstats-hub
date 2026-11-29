@@ -7,5 +7,6 @@ public enum CommunityVoteResult
     TooFewMatches,
     LimitReached,
     NotOffered,
-    Blocked
+    Blocked,
+    Paused
 }

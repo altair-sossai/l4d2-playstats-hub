@@ -1,6 +1,7 @@
 @model LiveServerViewModel
 @inject ICurrentUser CurrentUser
 @inject ISettingsService ChatSettings
+@inject IActionPauseService Pauses
 
 @{
     var card = Model.Card;
@@ -89,10 +90,13 @@
                 {
                     <p class="text-danger" style="margin: 0">
                         <strong>@L["You have been banned from the chat."]</strong>
-                        @if (!string.IsNullOrWhiteSpace(chatBan.Reason))
-                        {
-                            <text> @L["Reason"]: @chatBan.Reason</text>
-                        }
+                        @await Html.PartialAsync("_BanReason", chatBan)
+                    </p>
+                }
+                else if (!Model.Administrator && await Pauses.IsPausedAsync(SiteAction.SiteChat))
+                {
+                    <p class="text-warning" style="margin: 0">
+                        <span class="glyphicon glyphicon-pause"></span> <strong>@L[PauseTexts.Paused(SiteAction.SiteChat)]</strong> @((await Pauses.ActiveAsync(SiteAction.SiteChat))?.Message)
                     </p>
                 }
                 else if (CurrentUser.IsAuthenticated)

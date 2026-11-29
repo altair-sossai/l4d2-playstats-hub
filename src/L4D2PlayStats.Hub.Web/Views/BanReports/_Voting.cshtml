@@ -1,0 +1,60 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model BanReportPageModel
+@{
+    var report = Model.Report;
+    var voted = report.VotingStartedAtUtc != null;
+    var voting = report.Status == BanReportStatus.Voting;
+    var mine = Model.MyVote is { AnnulledAtUtc: null } ? Model.MyVote : null;
+    var url = BanReportUrls.Details(report.Id);
+}
+<div class="panel panel-default ban-report-voting">
+    <div class="panel-heading">
+        <h3 class="panel-title">@(voting ? L["Should this player be banned?"] : voted ? L["Result of the vote"] : L["Ban applied"])</h3>
+    </div>
+    <div class="panel-body">
+        @await Html.PartialAsync("_Proposal", Model)
+
+        @if (voted)
+        {
+            @await Html.PartialAsync("_BanReportTally", Model.Tally)
+        }
+
+        @if (voting && !Model.SignedIn)
+        {
+            <a class="btn btn-default btn-block" href="/login?returnUrl=@Uri.EscapeDataString(url)" rel="nofollow">
+                <img src="~/imgs/steam.png" alt="" class="img-header-icon"> @L["Sign in with Steam to vote."]
+            </a>
+        }
+        else if (voting && Model.VoteObstacle != null)
+        {
+            if (Model.VoteObstacle != CoreConsts.BanReportVotesPausedMessage)
+            {
+                <p class="text-muted">@L[Model.VoteObstacle]</p>
+            }
+        }
+        else if (voting && Model.MyVote?.AnnulledAtUtc != null)
+        {
+            <p class="text-danger">@L[CoreConsts.BanReportVoteAnnulledMessage]</p>
+        }
+        else if (voting)
+        {
+            <form method="post" asp-antiforgery="true" action="@url/vote" class="ban-report-ballot">
+                <button class="btn btn-lg btn-danger@(mine?.InFavor == true ? " active" : null)" type="submit" name="inFavor" value="true">
+                    <span class="glyphicon glyphicon-@(mine?.InFavor == true ? "ok" : "thumbs-up")"></span> @L["Yes, ban"]
+                </button>
+                <button class="btn btn-lg btn-success@(mine?.InFavor == false ? " active" : null)" type="submit" name="inFavor" value="false">
+                    <span class="glyphicon glyphicon-@(mine?.InFavor == false ? "ok" : "thumbs-down")"></span> @L["No, do not ban"]
+                </button>
+            </form>
+            <small class="text-muted">@(mine == null ? L["One vote per player. You can change it until the vote ends."] : mine.InFavor ? L["You voted in favor. You can change it until the vote ends."] : L["You voted against. You can change it until the vote ends."])</small>
+        }
+
+        @if (voting)
+        {
+            <p class="text-muted ban-report-until">
+                <span class="glyphicon glyphicon-time"></span>
+                @(report.VotingPausedAtUtc != null ? L["Paused"] : L["until {0}", Display.DateTime(report.VotingEndsAtUtc!.Value, Model.TimeZone)]) · @L["needs {0} votes and {1}% in favor", report.MinimumVotes, report.MinimumPercent]
+            </p>
+        }
+    </div>
+</div>

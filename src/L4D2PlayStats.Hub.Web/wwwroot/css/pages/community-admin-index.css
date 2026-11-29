@@ -6,7 +6,13 @@
         margin-left: 4px;
     }
 
-.ca-actions form {
-    display: inline-block;
-    margin: 2px;
+@media screen and (max-width: 700px) {
+    .ca-tabs {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .ca-tabs > li > a {
+            padding: 8px 10px;
+        }
 }

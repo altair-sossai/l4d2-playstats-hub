@@ -4,9 +4,13 @@ using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Models;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Players.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
@@ -15,7 +19,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Players.Services;
 
-public class NameRequestService(HubDbContext dbContext, HubState hubState, IClock clock, IForcedNameService forcedNameService, IForcedNameStore forcedNameStore, INotificationService notifications) : INameRequestService
+public class NameRequestService(HubDbContext dbContext, HubState hubState, IClock clock, IForcedNameService forcedNameService, IForcedNameStore forcedNameStore, IActionPauseService pauseService, IBanService banService, INotificationService notifications) : INameRequestService
 {
     public Task<Page<NameRequest>> PageAsync(PlayerSearch search, int page, int size, CancellationToken cancellationToken = default)
     {
@@ -45,6 +49,12 @@ public class NameRequestService(HubDbContext dbContext, HubState hubState, ICloc
 
     public async Task AskAsync(long communityId, string? name, CancellationToken cancellationToken = default)
     {
+        if (await pauseService.IsPausedAsync(SiteAction.NameRequests, cancellationToken))
+            throw new NameRequestException(AppConsts.NameRequestsPausedMessage);
+
+        if (await banService.IsBannedAsync(communityId, BanScopes.NameRequests, cancellationToken))
+            throw new NameRequestException(AppConsts.NameRequestsBannedMessage);
+
         var clean = Text.Clip(name, AppConsts.ForcedNameMaxLength) ?? throw new NameRequestException("Write the name you want to use.");
 
         if (forcedNameStore.Find(communityId) == clean)

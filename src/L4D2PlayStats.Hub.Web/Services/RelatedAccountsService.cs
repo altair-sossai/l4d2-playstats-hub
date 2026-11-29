@@ -1,7 +1,8 @@
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
@@ -13,8 +14,6 @@ namespace L4D2PlayStats.Hub.Web.Services;
 
 public class RelatedAccountsService(
     IPlayerConnectionService playerConnectionService,
-    ICommunityModerationService moderationService,
-    IChatBanService chatBanService,
     IForcedNameStore forcedNames,
     IAntiCheatAccessService antiCheatAccessService,
     IBanService banService,
@@ -55,23 +54,25 @@ public class RelatedAccountsService(
         switch (list?.Trim().ToLowerInvariant())
         {
             case AppConsts.RelatedVoterBlocksList:
-                var blocked = new HashSet<long>();
-
-                foreach (var id in ids)
-                    if (await moderationService.IsBlockedAsync(id, cancellationToken))
-                        blocked.Add(id);
-
-                return blocked;
-            case AppConsts.RelatedChatBansList:
-                return await chatBanService.BannedAsync(ids, cancellationToken);
-            case AppConsts.RelatedBansList:
-                return await banService.BannedAsync(ids, cancellationToken);
+                return await banService.BannedAsync(ids, BanScopes.CommunityVotes, cancellationToken);
             case AppConsts.RelatedForcedNamesList:
                 return [.. ids.Where(id => forcedNames.Find(id) != null)];
+            case { } name when name.StartsWith(AppConsts.RelatedBansListPrefix, StringComparison.Ordinal) && int.TryParse(name[AppConsts.RelatedBansListPrefix.Length..], out var scopes):
+                return await BannedFromAllAsync(ids, (BanScopes)scopes, cancellationToken);
             case { } name when name.StartsWith(AppConsts.RelatedAntiCheatListPrefix, StringComparison.Ordinal) && AntiCheatAccessNames.TryParseList(name[AppConsts.RelatedAntiCheatListPrefix.Length..], out var accessList):
                 return [.. await antiCheatAccessService.IdsAsync(accessList, cancellationToken)];
             default:
                 return [];
         }
+    }
+
+    private async Task<HashSet<long>> BannedFromAllAsync(List<long> ids, BanScopes scopes, CancellationToken cancellationToken)
+    {
+        HashSet<long> banned = [.. ids];
+
+        foreach (var scope in scopes.Each())
+            banned.IntersectWith(await banService.BannedAsync(ids, scope, cancellationToken));
+
+        return banned;
     }
 }

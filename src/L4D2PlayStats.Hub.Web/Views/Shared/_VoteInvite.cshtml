@@ -2,8 +2,9 @@
 @model VoteInviteModel
 @inject ICurrentUser CurrentUser
 @inject L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts.ICommunityVoteService CommunityVotes
+@inject IActionPauseService Pauses
 @{
-    if (InGameBrowser.IsInGame(Context))
+    if (InGameBrowser.IsInGame(Context) || await Pauses.IsPausedAsync(SiteAction.CommunityVotes))
         return;
 
     if (CurrentUser.CommunityId is { } voterId && !await CommunityVotes.CanVoteAsync(voterId))

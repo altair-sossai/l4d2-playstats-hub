@@ -55,7 +55,11 @@ O texto de cada notificação aparece no idioma escolhido pelo jogador, e os jog
 | Um jogador vira administrador | Esse jogador. |
 | Uma punição é dada ou removida | Esse jogador. |
 | Um banimento do chat é dado ou removido | Esse jogador. |
-| Um jogador é banido dos servidores, ou o banimento é retirado | Esse jogador. |
+| O que um [banimento](bans.pt.md#o-que-um-banimento-impede) impede é impedido ou liberado de novo | Esse jogador. |
+| Um jogador pede o banimento de outro, ou cancela o pedido | Os administradores. |
+| Um pedido de banimento é recusado | Quem pediu, com o motivo; todos, quando a votação já estava aberta. |
+| Uma votação de banimento abre ou termina, ou um jogador é banido depois de um pedido | Todos. Uma votação aprovada também avisa os administradores. |
+| Um pedido de banimento é encerrado porque o jogador foi banido de outra forma | Quem pediu. |
 | Uma conta compartilha um endereço IP com uma conta banida (veja [Banimentos](bans.pt.md#contas-relacionadas-e-alertas)) | Os administradores. |
 | Um jogador é bloqueado de votar no ranking da comunidade, ou desbloqueado | Esse jogador. |
 | Um nome forçado é definido ou removido | Esse jogador. |

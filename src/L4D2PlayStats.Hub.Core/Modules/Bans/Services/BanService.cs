@@ -9,11 +9,9 @@ using L4D2PlayStats.Hub.Core.Modules.Bans.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Notifications.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Models;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
-using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -35,35 +33,45 @@ public class BanService(
         return dbContext.Set<Ban>().AsNoTracking().FirstOrDefaultAsync(ban => ban.Id == banId, cancellationToken);
     }
 
-    public Task<Ban?> ActiveAsync(long communityId, CancellationToken cancellationToken = default)
+    public Task<Ban?> ActiveAsync(long communityId, BanScopes scopes, CancellationToken cancellationToken = default)
     {
-        return Active().AsNoTracking().Where(ban => ban.CommunityId == communityId).OrderBy(ban => ban.CreatedAtUtc).FirstOrDefaultAsync(cancellationToken);
+        return Active().AsNoTracking().From(scopes).Where(ban => ban.CommunityId == communityId).OrderBy(ban => ban.CreatedAtUtc).FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<HashSet<long>> BannedAsync(IReadOnlyCollection<long> communityIds, CancellationToken cancellationToken = default)
+    public Task<List<Ban>> ActiveListAsync(long communityId, CancellationToken cancellationToken = default)
+    {
+        return Active().AsNoTracking().Where(ban => ban.CommunityId == communityId).OrderBy(ban => ban.CreatedAtUtc).ThenBy(ban => ban.Id).ToListAsync(cancellationToken);
+    }
+
+    public Task<bool> IsBannedAsync(long communityId, BanScopes scope, CancellationToken cancellationToken = default)
+    {
+        return Active().From(scope).AnyAsync(ban => ban.CommunityId == communityId, cancellationToken);
+    }
+
+    public async Task<HashSet<long>> BannedAsync(IReadOnlyCollection<long> communityIds, BanScopes scopes, CancellationToken cancellationToken = default)
     {
         List<long> ids = [.. communityIds.Distinct()];
 
         if (ids.Count == 0)
             return [];
 
-        var banned = await Active().AsNoTracking().Where(ban => ids.Contains(ban.CommunityId)).Select(ban => ban.CommunityId).ToListAsync(cancellationToken);
+        var banned = await Active().AsNoTracking().From(scopes).Where(ban => ids.Contains(ban.CommunityId)).Select(ban => ban.CommunityId).ToListAsync(cancellationToken);
 
         return [.. banned];
     }
 
-    public Task<Page<Ban>> PageAsync(PlayerSearch search, BanListFilter filter, int page, int size, CancellationToken cancellationToken = default)
+    public Task<Page<Ban>> PageAsync(BanListQuery query, int page, int size, CancellationToken cancellationToken = default)
     {
-        return search
-            .Apply(Filtered(filter), ban => ban.CommunityId, ban => ban.Name, ban => ban.Reason)
+        return query.Search
+            .Apply(Filtered(query), ban => ban.CommunityId, ban => ban.Name, ban => ban.Reason)
             .OrderByDescending(ban => ban.CreatedAtUtc)
             .ThenByDescending(ban => ban.Id)
             .ToPageAsync(page, size, cancellationToken);
     }
 
-    public Task<int> CountAsync(BanListFilter filter, CancellationToken cancellationToken = default)
+    public Task<int> CountAsync(BanListQuery query, CancellationToken cancellationToken = default)
     {
-        return Filtered(filter).CountAsync(cancellationToken);
+        return Filtered(query).CountAsync(cancellationToken);
     }
 
     public Task<List<Ban>> HistoryAsync(long communityId, CancellationToken cancellationToken = default)
@@ -86,7 +94,13 @@ public class BanService(
         if (request.EndsAtUtc <= now)
             return BanSaveResult.InvalidEnd;
 
-        if (await Active().AnyAsync(ban => ban.CommunityId == request.CommunityId, cancellationToken))
+        if (request.Scopes == BanScopes.None)
+            return BanSaveResult.InvalidScopes;
+
+        var blocked = request.Scopes & await BlockedAsync(request.CommunityId, null, cancellationToken);
+        var scopes = request.Scopes & ~blocked;
+
+        if (scopes == BanScopes.None || (blocked != BanScopes.None && !request.OnlyMissingScopes))
             return BanSaveResult.AlreadyBanned;
 
         var ban = new Ban
@@ -94,8 +108,10 @@ public class BanService(
             CommunityId = request.CommunityId,
             Name = Text.Clip(request.Name, AppConsts.LivePlayerNameMaxLength) ?? Text.Clip(await playerNameService.RealNameAsync(request.CommunityId, cancellationToken), AppConsts.LivePlayerNameMaxLength),
             Reason = Text.Clip(request.Reason, AppConsts.BanReasonMaxLength),
+            Scopes = scopes,
             Source = BanSource.Site,
             RelatedToBanId = request.RelatedToBanId,
+            ReportId = request.ReportId,
             CreatedByCommunityId = actor.CommunityId,
             CreatedByName = Text.Clip(actor.Name, AppConsts.LivePlayerNameMaxLength),
             CreatedAtUtc = now,
@@ -103,15 +119,18 @@ public class BanService(
         };
 
         dbContext.Set<Ban>().Add(ban);
-        Banned(ban);
+        Notify(ban.CommunityId, BanNotices.Banned(scopes));
         await dbContext.SaveChangesAsync(cancellationToken);
-        await alertService.ResolveAsync(ban.CommunityId, actor.CommunityId, cancellationToken);
-        await SyncAsync(ban.CommunityId, actor, cancellationToken);
+
+        if (scopes.HasFlag(BanScopes.Servers))
+            await alertService.ResolveAsync(ban.CommunityId, actor.CommunityId, cancellationToken);
+
+        await SyncAsync(ban.CommunityId, scopes, actor, cancellationToken);
 
         return BanSaveResult.Saved;
     }
 
-    public async Task<BanSaveResult> EditAsync(int banId, DateTime? endsAtUtc, string? reason, BanActor actor, CancellationToken cancellationToken = default)
+    public async Task<BanSaveResult> EditAsync(int banId, BanScopes scopes, DateTime? endsAtUtc, string? reason, BanActor actor, CancellationToken cancellationToken = default)
     {
         var now = clock.UtcNow;
         var ban = await Active().FirstOrDefaultAsync(item => item.Id == banId, cancellationToken);
@@ -122,11 +141,22 @@ public class BanService(
         if (endsAtUtc <= now)
             return BanSaveResult.InvalidEnd;
 
+        if (scopes == BanScopes.None)
+            return BanSaveResult.InvalidScopes;
+
+        if ((scopes & await BlockedAsync(ban.CommunityId, ban.Id, cancellationToken)) != BanScopes.None)
+            return BanSaveResult.AlreadyBanned;
+
+        var before = ban.Scopes;
+
+        ban.Scopes = scopes;
         ban.EndsAtUtc = endsAtUtc;
         ban.Reason = Text.Clip(reason, AppConsts.BanReasonMaxLength);
         Updated(ban, actor);
+        Notify(ban.CommunityId, BanNotices.Banned(scopes & ~before));
+        Notify(ban.CommunityId, BanNotices.Lifted(before & ~scopes));
         await dbContext.SaveChangesAsync(cancellationToken);
-        await SyncAsync(ban.CommunityId, actor, cancellationToken);
+        await SyncAsync(ban.CommunityId, before | scopes, actor, cancellationToken);
 
         return BanSaveResult.Saved;
     }
@@ -138,9 +168,19 @@ public class BanService(
         if (ban == null)
             return false;
 
-        Lift(ban, Text.Clip(reason, AppConsts.BanLiftReasonMaxLength), actor);
+        Lift(ban, reason, actor);
         await dbContext.SaveChangesAsync(cancellationToken);
-        await SyncAsync(ban.CommunityId, actor, cancellationToken);
+        await SyncAsync(ban.CommunityId, ban.Scopes, actor, cancellationToken);
+
+        return true;
+    }
+
+    public async Task<bool> LiftScopeAsync(long communityId, BanScopes scope, string? reason, BanActor actor, CancellationToken cancellationToken = default)
+    {
+        if (!await LiftAsync(communityId, scope, reason, actor, cancellationToken))
+            return false;
+
+        await SyncAsync(communityId, scope, actor, cancellationToken);
 
         return true;
     }
@@ -155,7 +195,7 @@ public class BanService(
         var now = clock.UtcNow;
         var actor = new BanActor(SteamIdParser.Parse(command.AdminCommunityId), command.AdminName);
         var endsAt = command.Minutes == 0 ? (DateTime?)null : now.AddMinutes(command.Minutes);
-        var ban = await Active().FirstOrDefaultAsync(item => item.CommunityId == communityId.Value, cancellationToken);
+        var ban = await Active().From(BanScopes.Servers).FirstOrDefaultAsync(item => item.CommunityId == communityId.Value, cancellationToken);
         var created = ban == null;
 
         if (ban == null)
@@ -163,6 +203,7 @@ public class BanService(
             ban = new Ban
             {
                 CommunityId = communityId.Value,
+                Scopes = BanScopes.Servers,
                 Source = BanSource.Game,
                 GameServerName = Text.Clip(serverName, AppConsts.GameServerNameMaxLength),
                 CreatedByCommunityId = actor.CommunityId,
@@ -171,10 +212,13 @@ public class BanService(
             };
 
             dbContext.Set<Ban>().Add(ban);
-            Banned(ban);
+            Notify(ban.CommunityId, BanNotices.Banned(ban.Scopes));
         }
         else
+        {
+            Narrow(ban, BanScopes.Servers);
             Updated(ban, actor);
+        }
 
         ban.Name = Text.Clip(command.Name, AppConsts.LivePlayerNameMaxLength) ?? ban.Name ?? Text.Clip(await playerNameService.RealNameAsync(communityId.Value, cancellationToken), AppConsts.LivePlayerNameMaxLength);
         ban.Reason = Text.Clip(command.Reason, AppConsts.BanReasonMaxLength);
@@ -197,21 +241,14 @@ public class BanService(
         if (command == null || communityId == null)
             return false;
 
-        var bans = await Active().Where(ban => ban.CommunityId == communityId.Value).ToListAsync(cancellationToken);
         var actor = new BanActor(SteamIdParser.Parse(command.AdminCommunityId), command.AdminName);
 
-        foreach (var ban in bans)
-            Lift(ban, null, actor);
-
-        if (bans.Count > 0)
-            await dbContext.SaveChangesAsync(cancellationToken);
-
-        return bans.Count > 0;
+        return await LiftAsync(communityId.Value, BanScopes.Servers, null, actor, cancellationToken);
     }
 
     public async Task<Ban?> AttemptAsync(long communityId, CancellationToken cancellationToken = default)
     {
-        var ban = await Active().Where(item => item.CommunityId == communityId).OrderBy(item => item.CreatedAtUtc).FirstOrDefaultAsync(cancellationToken);
+        var ban = await Active().From(BanScopes.Servers).Where(item => item.CommunityId == communityId).OrderBy(item => item.CreatedAtUtc).FirstOrDefaultAsync(cancellationToken);
 
         if (ban == null)
             return null;
@@ -229,7 +266,7 @@ public class BanService(
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var now = clock.UtcNow;
         var ids = file.Bans.Select(item => item.CommunityId).ToList();
-        var banned = await BannedAsync(ids, cancellationToken);
+        var banned = await BannedAsync(ids, BanScopes.Servers, cancellationToken);
         var added = new List<Ban>();
         var unchanged = 0;
 
@@ -249,6 +286,7 @@ public class BanService(
                 CommunityId = imported.CommunityId,
                 Name = imported.Name ?? Text.Clip(await playerNameService.RealNameAsync(imported.CommunityId, cancellationToken), AppConsts.LivePlayerNameMaxLength),
                 Reason = imported.Reason,
+                Scopes = BanScopes.Servers,
                 Source = BanSource.Import,
                 CreatedByCommunityId = actor.CommunityId,
                 CreatedByName = Text.Clip(actor.Name, AppConsts.LivePlayerNameMaxLength),
@@ -277,17 +315,74 @@ public class BanService(
         return dbContext.Set<Ban>().Active(clock.UtcNow);
     }
 
-    private IQueryable<Ban> Filtered(BanListFilter filter)
+    private IQueryable<Ban> Filtered(BanListQuery query)
     {
         var bans = dbContext.Set<Ban>().AsNoTracking();
         var now = clock.UtcNow;
 
-        return filter == BanListFilter.Active ? bans.Active(now) : bans.Ended(now);
+        if (query.Scopes != BanScopes.None)
+            bans = bans.From(query.Scopes);
+
+        return query.Filter == BanListFilter.Active ? bans.Active(now) : bans.Ended(now);
     }
 
-    private void Banned(Ban ban)
+    private async Task<BanScopes> BlockedAsync(long communityId, int? exceptBanId, CancellationToken cancellationToken)
     {
-        notifications.Send(ban.CommunityId, new NotificationMessage(NotificationTopic.Bans, "You were banned from the game servers. The bans page shows the reason and when it ends.", AppConsts.BansPath));
+        var scopes = await Active().AsNoTracking().Where(ban => ban.CommunityId == communityId && ban.Id != exceptBanId).Select(ban => ban.Scopes).ToListAsync(cancellationToken);
+
+        return scopes.Join();
+    }
+
+    private async Task<bool> LiftAsync(long communityId, BanScopes scope, string? reason, BanActor actor, CancellationToken cancellationToken)
+    {
+        var bans = await Active().From(scope).Where(ban => ban.CommunityId == communityId).ToListAsync(cancellationToken);
+
+        foreach (var ban in bans)
+        {
+            Narrow(ban, scope);
+            Lift(ban, reason, actor);
+        }
+
+        if (bans.Count > 0)
+            await dbContext.SaveChangesAsync(cancellationToken);
+
+        return bans.Count > 0;
+    }
+
+    private void Narrow(Ban ban, BanScopes scope)
+    {
+        var others = ban.Scopes & ~scope;
+
+        if (others == BanScopes.None)
+            return;
+
+        ban.Scopes &= scope;
+
+        dbContext.Set<Ban>().Add(new Ban
+        {
+            CommunityId = ban.CommunityId,
+            Name = ban.Name,
+            Reason = ban.Reason,
+            Scopes = others,
+            Source = ban.Source,
+            Command = ban.Command,
+            GameServerName = ban.GameServerName,
+            RelatedToBanId = ban.RelatedToBanId,
+            ReportId = ban.ReportId,
+            CreatedByCommunityId = ban.CreatedByCommunityId,
+            CreatedByName = ban.CreatedByName,
+            CreatedAtUtc = ban.CreatedAtUtc,
+            EndsAtUtc = ban.EndsAtUtc,
+            UpdatedByCommunityId = ban.UpdatedByCommunityId,
+            UpdatedByName = ban.UpdatedByName,
+            UpdatedAtUtc = ban.UpdatedAtUtc
+        });
+    }
+
+    private void Notify(long communityId, IEnumerable<NotificationMessage> messages)
+    {
+        foreach (var message in messages)
+            notifications.Send(communityId, message);
     }
 
     private void Updated(Ban ban, BanActor actor)
@@ -302,13 +397,13 @@ public class BanService(
         ban.LiftedByCommunityId = actor.CommunityId;
         ban.LiftedByName = Text.Clip(actor.Name, AppConsts.LivePlayerNameMaxLength);
         ban.LiftedAtUtc = clock.UtcNow;
-        ban.LiftReason = reason;
-        notifications.Send(ban.CommunityId, new NotificationMessage(NotificationTopic.Bans, "Your ban from the game servers was lifted. You can play again.", null));
+        ban.LiftReason = Text.Clip(reason, AppConsts.BanLiftReasonMaxLength);
+        Notify(ban.CommunityId, BanNotices.Lifted(ban.Scopes));
     }
 
-    private async Task SyncAsync(long communityId, BanActor actor, CancellationToken cancellationToken)
+    private async Task SyncAsync(long communityId, BanScopes scopes, BanActor actor, CancellationToken cancellationToken)
     {
-        if (actor.CommunityId is { } administrator)
+        if (scopes.HasFlag(BanScopes.Servers) && actor.CommunityId is { } administrator)
             await remoteCommandService.QueueInternalAsync(administrator, actor.Name, $"{AppConsts.BanSyncCommand} {communityId}", cancellationToken);
     }
 }

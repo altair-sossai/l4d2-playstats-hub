@@ -13,6 +13,7 @@ public class ModuleSettings
     public bool AntiCheat { get; set; }
     public bool Championships { get; set; }
     public bool Bans { get; set; }
+    public bool BanRequests { get; set; }
 
     public bool IsEnabled(HubModule module)
     {
@@ -27,6 +28,7 @@ public class ModuleSettings
             HubModule.AntiCheat => AntiCheat,
             HubModule.Championships => Championships,
             HubModule.Bans => Bans,
+            HubModule.BanRequests => BanRequests && Bans,
             _ => false
         };
     }

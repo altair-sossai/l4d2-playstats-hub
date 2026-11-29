@@ -1,0 +1,11 @@
+@media (min-width: 768px) {
+    .cb-limits {
+        display: flex;
+    }
+
+        .cb-limits > div {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+}

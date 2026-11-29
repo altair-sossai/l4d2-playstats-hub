@@ -2,7 +2,7 @@
 
 🌐 [English](bans.md) | [Português](bans.pt.md) | **Español**
 
-El módulo Baneos guarda en el sitio a los jugadores baneados de los servidores. Los baneos dados en el juego con los comandos de siempre de SourceMod llegan solos, los administradores también pueden banear desde el sitio, y los servidores consultan al sitio sobre cada jugador que se conecta. Todos pueden ver quién está baneado, por qué y cuándo termina el baneo.
+Los baneos del sitio son una sola lista: cada uno dice qué ya no puede hacer el jugador, como entrar en los servidores o escribir en el chat del sitio. El módulo Baneos guarda a los jugadores baneados de los servidores. Los baneos dados en el juego con los comandos de siempre de SourceMod llegan solos, los administradores también pueden banear desde el sitio, y los servidores consultan al sitio sobre cada jugador que se conecta. Todos pueden ver quién está baneado, por qué y cuándo termina el baneo.
 
 [Volver al manual](README.es.md)
 
@@ -10,6 +10,7 @@ El módulo Baneos guarda en el sitio a los jugadores baneados de los servidores.
 
 - [Encender el módulo](#encender-el-módulo)
 - [Para jugadores](#para-jugadores)
+- [Qué impide un baneo](#qué-impide-un-baneo)
 - [Para administradores](#para-administradores)
 - [Baneos dados en el juego](#baneos-dados-en-el-juego)
 - [Cómo los servidores aplican los baneos](#cómo-los-servidores-aplican-los-baneos)
@@ -18,7 +19,7 @@ El módulo Baneos guarda en el sitio a los jugadores baneados de los servidores.
 
 ## Encender el módulo
 
-El módulo viene apagado en un sitio nuevo. Enciende **Baneos** en **Administración → Módulos** e instala el plugin `l4d2_bans` en cada servidor (ver [Conectar un servidor](../game-server.es.md)). Sin el plugin la lista existe en el sitio, pero los servidores no envían sus baneos ni revisan a los jugadores.
+El módulo viene apagado en un sitio nuevo. Enciende **Baneos** en **Administración → Módulos** e instala el plugin `l4d2_bans` en cada servidor (ver [Conectar un servidor](../game-server.es.md)). Sin el plugin la lista existe en el sitio, pero los servidores no envían sus baneos ni revisan a los jugadores. Con el módulo apagado, **Administración → Baneos** sigue para lo que impiden los otros módulos, y la lista pública, la importación, las alertas y los servidores quedan apagados.
 
 ## Para jugadores
 
@@ -38,25 +39,44 @@ Un jugador conectado al sitio recibe aviso en la campana cuando es baneado y cua
 
 Las direcciones IP, las cuentas relacionadas y las alertas nunca se muestran al público: solo los administradores las ven.
 
+## Qué impide un baneo
+
+Un baneo dice qué ya no puede hacer el jugador. Elige uno o más:
+
+| Opción | Qué impide | Aparece cuando |
+|---|---|---|
+| Entrar en los servidores de juego | Jugar en los servidores. Solo este es público. | Baneos está activado |
+| Escribir en el chat del sitio | Escribir en el chat del juego desde la página en vivo. No silencia al jugador dentro del juego. | Chat del sitio está activado |
+| Votar en el ranking de la comunidad | Votar quién juega mejor. También puedes eliminar los votos ya dados. | Ranking de la comunidad está activado |
+| Pedir el baneo de un jugador | Abrir [solicitudes de baneo](ban-requests.es.md). También puedes rechazar las pendientes. | Solicitudes de baneo está activado |
+| Votar en baneos | Votar en las solicitudes de baneo. | Solicitudes de baneo está activado |
+| Pedir un nombre nuevo | Pedir otro nombre. | Siempre |
+| Comprar skins | Comprar skins. El jugador conserva y equipa las que tiene. | Tienda de skins está activada |
+| Pedir participar en los campeonatos | Pedir una plaza. La administración aún puede añadir al jugador. | Campeonatos está activado |
+
+Un jugador tiene un baneo activo para cada una, así que una semana sin chat y un baneo permanente de los servidores son dos baneos, cada uno con su motivo y su final. Cada baneo guarda su historial. El jugador lee el motivo y el final en la página de lo que está impedido, y todos sus baneos arriba en la página de baneos.
+
 ## Para administradores
 
 ![Los baneos en el área de administración](../images/es/admin-bans.webp)
 
-**Administración → Baneos** (`/admin/bans`) tiene tres pestañas:
+**Administración → Baneos** (`/admin/bans`) tiene estas pestañas:
 
 | Pestaña | Qué muestra |
 |---|---|
-| Activos | Los baneos vigentes, con el jugador, el motivo, el día, el fin, quién baneó (un administrador, **Servidor** para un baneo dado desde la consola o por un plugin, **Votación**, o **Importado**, con el comando y el servidor debajo) y los **Intentos** del jugador de entrar después del baneo. |
-| Terminados | Los baneos que expiraron o fueron levantados, con quién los levantó y por qué. Nada se borra: este es el historial. |
-| Alertas | Cuentas que comparten una dirección IP con una cuenta baneada y no fueron baneadas. Ver [Cuentas relacionadas y alertas](#cuentas-relacionadas-y-alertas). |
+| Activos | Los baneos vigentes, con el jugador, qué impide, el motivo y el fin. **Detalles** abre una ventana con todo sobre el baneo: el día, quién baneó (un administrador, **Servidor** para un baneo dado desde la consola o por un plugin, **Votación**, o **Importado**, con el comando y el servidor debajo) y los **Intentos** del jugador de entrar después del baneo. |
+| Terminados | Los baneos que expiraron o fueron levantados. **Detalles** dice quién los levantó y por qué. Nada se borra: este es el historial. |
+| Alertas | Cuentas que comparten una dirección IP con una cuenta baneada y no fueron baneadas. **Detalles** tiene los botones para banear e ignorar. Ver [Cuentas relacionadas y alertas](#cuentas-relacionadas-y-alertas). |
 
-La búsqueda de arriba filtra las pestañas Activos y Terminados por nombre, Steam ID o motivo.
+Las solicitudes de los jugadores tienen su propia página, **Solicitudes de baneo**, cuando [ese módulo](ban-requests.es.md) está activado.
+
+La búsqueda de arriba filtra las pestañas Activos y Terminados por nombre, Steam ID o motivo, y la lista de al lado muestra solo los baneos que impiden una cosa.
 
 | Botón | Qué hace |
 |---|---|
-| **Añadir** | Abre la ventana **Banear a un jugador**: el jugador (un Steam ID, un enlace de perfil o **Buscar jugador**), la duración y el motivo. La duración es **Permanente**, 1 hora, 1 día, 3 días, 1 semana, 2 semanas, 1 mes, 3 meses, 1 año, todas contadas desde ahora, o **Hasta una fecha**, un día y hora en la zona horaria del sitio. Un jugador que ya está baneado no puede ser baneado otra vez: edita el baneo. |
-| **Editar** | Cambia el fin y el motivo de un baneo activo. |
-| **Desbanear** | Levanta el baneo al instante. El motivo que escribas queda en el historial y solo lo ven los administradores. |
+| **Añadir** | Abre la ventana **Banear a un jugador**: el jugador (un Steam ID, un enlace de perfil o **Buscar jugador**), [qué impide](#qué-impide-un-baneo), la duración y el motivo. La duración es **Permanente**, 1 hora, 1 día, 3 días, 1 semana, 2 semanas, 1 mes, 3 meses, 1 año, todas contadas desde ahora, o **Hasta una fecha**, un día y hora en la zona horaria del sitio. Un jugador ya baneado de una de las opciones no puede ser baneado de ella otra vez: edita ese baneo. |
+| **Detalles** → **Editar** | Cambia qué impide un baneo activo, su fin y su motivo. |
+| **Detalles** → **Desbanear** | Levanta el baneo al instante. El motivo que escribas queda en el historial y solo lo ven los administradores. |
 | **Importar** | Lee un archivo `banned_user.cfg`. Ver [Importar banned_user.cfg](#importar-banned_usercfg). |
 
 ![Banear a un jugador](../images/es/admin-bans-add.webp)
@@ -73,9 +93,9 @@ El plugin `l4d2_bans` no añade comandos. Escucha los baneos de SourceMod, así 
 | `sm_addban <minutos> <steamid> [motivo]` | Lo mismo, para un jugador que no está en el servidor. |
 | Una votación de baneo (`sm_voteban`) | Un baneo mostrado como **Votación**. |
 | Un plugin que banea, como `l4d2_mix` cuando un jugador abandona el mix | Un baneo mostrado como **Servidor**, con el comando del plugin. Es un baneo normal, listado como los demás. |
-| `sm_unban <steamid>` | Levanta el baneo activo del jugador. |
+| `sm_unban <steamid>` | Libera el acceso a los servidores. Lo demás que impide el baneo sigue impedido. |
 
-Banear otra vez a un jugador que ya está baneado reemplaza el fin y el motivo del baneo activo. Solo se guardan los baneos por Steam ID; un baneo por dirección IP (`sm_banip`) lo aplica el servidor, pero no llega al sitio.
+Banear otra vez a un jugador que ya está baneado de los servidores reemplaza el fin y el motivo de ese baneo. Cuando el baneo también impide otras cosas, siguen en un baneo propio, con el motivo y el fin que tenían. Solo se guardan los baneos por Steam ID; un baneo por dirección IP (`sm_banip`) lo aplica el servidor, pero no llega al sitio.
 
 El servidor sigue aplicando sus propios baneos como antes, así que un baneo dado con el sitio caído sigue valiendo en ese servidor. El plugin guarda los baneos que el sitio no recibió y los envía de nuevo cada minuto.
 
@@ -91,9 +111,9 @@ Si el sitio no responde, el jugador entra, salvo por los baneos que el propio se
 
 El sitio sabe qué cuentas de Steam se conectaron desde la misma dirección IP (ver [Conexiones de jugadores](moderation.es.md)).
 
-Cuando baneas a un jugador desde el sitio y ese jugador tiene cuentas relacionadas, una ventana las lista y pregunta si también deben ser baneadas, con la misma duración y el mismo motivo. Desmarca una cuenta para dejarla fuera; las cuentas que ya están baneadas aparecen marcadas y no se pueden elegir.
+Cuando baneas a un jugador desde el sitio y ese jugador tiene cuentas relacionadas, una ventana las lista y pregunta si también deben ser baneadas, con las mismas opciones, la misma duración y el mismo motivo. Desmarca una cuenta para dejarla fuera; las cuentas que ya están baneadas aparecen marcadas y no se pueden elegir.
 
-Se crea una alerta, y los administradores reciben aviso en la campana, cuando:
+Solo los baneos de los servidores generan alertas. Se crea una alerta, y los administradores reciben aviso en la campana, cuando:
 
 - una cuenta se conecta desde la dirección de una cuenta baneada después del baneo, o el jugador baneado se conecta desde una dirección nueva donde jugaron otras cuentas;
 - un baneo llega de un servidor, o se importa, y el jugador ya comparte una dirección con otras cuentas.

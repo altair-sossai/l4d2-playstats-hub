@@ -35,7 +35,7 @@ Status: `done` (same content and look), `adapted` (present, changed for the stat
 | `/server/players` partial | `Web/Controllers/ServerController.cs:40` | adapted | Now `/servers/{publicId}/players`, with the same redirect. |
 | `/server/feed?after=` partial, 204 when nothing is new | `Web/Controllers/ServerController.cs:48` | adapted | Now `/servers/{publicId}/feed?after=`, still 204 when nothing is new, with the same redirect. `after` is the feed sequence instead of the item ticks (see "New items appended"). |
 | `/connect` redirects to `steam://connect/<ip>` | `Web/Controllers/ConnectController.cs:8` | done | Already in `SiteController`: goes to the server with most players, or to `/servers` when no server has an address. |
-| `/chat-bans` administrator page | `Web/Controllers/ChatBansController.cs:17` | adapted | Now `/admin/chat-bans`, as every administrator page of the hub. `/chat-bans` redirects there permanently, keeping the query string. |
+| `/chat-bans` administrator page | `Web/Controllers/ChatBansController.cs:17` | adapted | Now `/admin/site-chat` (recent senders and limits) and `/admin/bans` (the bans, with the others). `/chat-bans` redirects there permanently, keeping the query string. |
 | Menu item "Server" active (`ViewBag.Server`) | `Web/Controllers/ServerController.cs:19` | done |  |
 | Menu items "Admin" and "Chat Bans" active | `Web/Controllers/ChatBansController.cs:20` | done |  |
 

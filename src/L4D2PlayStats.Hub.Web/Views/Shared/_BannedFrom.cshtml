@@ -1,0 +1,13 @@
+@model BanScopes
+@inject IBanViewService BanViews
+@{
+    var ban = await BanViews.OwnAsync(Model, Context.RequestAborted);
+}
+@if (ban != null)
+{
+    <div class="alert alert-danger banned-from" data-banned-from="@Model">
+        <span class="glyphicon glyphicon-ban-circle"></span>
+        <strong>@L[BanTexts.Blocked(Model)]</strong>
+        @await Html.PartialAsync("_BanReason", ban)
+    </div>
+}

@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
@@ -97,8 +98,8 @@ public class NotificationEventTests
         await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().RemoveAsync(season.Id, Player));
         await hub.RunAsync(services => services.GetRequiredService<IForcedNameService>().SaveAsync(Player, "The Boss", Admin));
         await hub.RunAsync(services => services.GetRequiredService<IForcedNameService>().DeleteAsync(Player));
-        await hub.RunAsync(services => services.GetRequiredService<ICommunityModerationService>().BlockAsync(Player, Admin));
-        await hub.RunAsync(services => services.GetRequiredService<ICommunityModerationService>().UnblockAsync(Player));
+        await hub.RunAsync(services => services.BanAsync(Player, BanScopes.CommunityVotes));
+        await hub.RunAsync(services => services.UnbanAsync(Player, BanScopes.CommunityVotes));
 
         CollectionAssert.AreEqual(new[]
         {

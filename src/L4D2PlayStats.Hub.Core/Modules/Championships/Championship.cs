@@ -26,6 +26,7 @@ public class Championship
     public bool Substitutes { get; set; }
     public bool JoinRequests { get; set; }
     public ChampionshipDraftMethod DraftMethod { get; set; }
+    public bool CaptainsPaused { get; set; }
     public bool AutoLinkMatches { get; set; } = true;
     public int AutoLinkHours { get; set; } = AppConsts.ChampionshipDefaultAutoLinkHours;
     public int AutoCloseMinutes { get; set; } = AppConsts.ChampionshipDefaultAutoCloseMinutes;

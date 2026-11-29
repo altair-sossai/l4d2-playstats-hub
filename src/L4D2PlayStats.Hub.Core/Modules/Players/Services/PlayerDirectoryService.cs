@@ -13,18 +13,25 @@ namespace L4D2PlayStats.Hub.Core.Modules.Players.Services;
 
 public class PlayerDirectoryService(HubDbContext dbContext, IRankingService rankingService) : IPlayerDirectoryService
 {
-    public async Task<Page<PlayerDirectoryEntry>> SearchAsync(string? term, int page, CancellationToken cancellationToken = default)
+    public async Task<Page<PlayerDirectoryEntry>> SearchAsync(string? term, int page, IReadOnlyCollection<long>? among = null, CancellationToken cancellationToken = default)
     {
         var search = PlayerSearch.Of(term);
         var size = AppConsts.PlayerDirectoryPageSize;
         var profiles = dbContext.PlayerProfiles.AsNoTracking().Where(profile => profile.CommunityId > AppConsts.SteamCommunityIdBase);
+
+        if (among != null)
+        {
+            List<long> ids = [.. among];
+
+            profiles = profiles.Where(profile => ids.Contains(profile.CommunityId));
+        }
 
         if (search.CommunityId != null)
         {
             var communityId = search.CommunityId.Value;
             var found = await PageAsync(profiles.Where(profile => profile.CommunityId == communityId), 1, size, cancellationToken);
 
-            return found.Total > 0 ? found : new Page<PlayerDirectoryEntry>([new PlayerDirectoryEntry(communityId, false)], 1, size, 1);
+            return found.Total > 0 || among != null ? found : new Page<PlayerDirectoryEntry>([new PlayerDirectoryEntry(communityId, false)], 1, size, 1);
         }
 
         return await PageAsync(search.IsEmpty ? profiles : profiles.Where(Filter(search)), page, size, cancellationToken);

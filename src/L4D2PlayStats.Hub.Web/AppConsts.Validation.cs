@@ -8,7 +8,6 @@ public static partial class AppConsts
     public const string ErrorTempData = "Error";
     public const string TokenTempData = "Token";
     public const string LiveSavedTempData = "LiveSaved";
-    public const string LimitsSavedTempData = "LimitsSaved";
     public const string ReprocessedTempData = "Reprocessed";
     public const string RemovedTempData = "Removed";
     public const string BlockedTempData = "Blocked";

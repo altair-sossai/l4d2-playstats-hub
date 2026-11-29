@@ -37,6 +37,7 @@ As páginas para jogadores e para administradores estão indicadas na lista abai
 | [Campeonatos](championships.pt.md) | Todos | Campeonatos com fases de pontos corridos e mata-mata: equipes, draft, chaves, datas propostas pelos capitães, resultados e estatísticas. |
 | [Notificações](notifications.pt.md) | Todos | O sino na barra do topo, a página de notificações e quem é avisado de cada evento. |
 | [Banimentos](bans.pt.md) | Todos | Os jogadores banidos dos servidores: a lista pública, o aviso na página do jogador, os banimentos dados no jogo, contas relacionadas e alertas. |
+| [Pedidos de banimento](ban-requests.pt.md) | Todos | Pedir o banimento de um jogador, quem vê um pedido, a votação e o que a administração decide. |
 | [Páginas dentro do jogo](in-game-pages.pt.md) | Todos | As páginas leves que o `!ranking`, o `!comandos` e o `!commands` podem abrir dentro do Left 4 Dead 2. |
 | [Comandos do servidor de jogo](commands.pt.md) | Todos | A página Comandos: todos os comandos do servidor de jogo com exemplos, e os catálogos de onde vem o seu texto. |
 | [Idiomas, temas e celulares](languages-and-themes.pt.md) | Todos | Os três idiomas, o tema escuro e o tema claro, e o layout no celular. |
@@ -47,7 +48,8 @@ As páginas para jogadores e para administradores estão indicadas na lista abai
 |---|---|---|
 | [Administração](administration.pt.md) | Administradores | A visão geral, os servidores de jogo, os módulos, as configurações, os administradores e o backup. |
 | [Modos de jogo e campanhas](game-modes-and-campaigns.pt.md) | Administradores | Quais partidas contam para o ranking e quais mapas formam uma partida. |
-| [Moderação](moderation.pt.md) | Administradores | Punições, banimentos do chat, comandos remotos, conexões de jogadores e nomes forçados. |
+| [Pausando ações](pauses.pt.md) | Administradores | Parar votos, compras, pedidos, mensagens ou comandos com o módulo visível, e o modo somente leitura. |
+| [Moderação](moderation.pt.md) | Administradores | Punições, chat do site, comandos remotos, conexões de jogadores e nomes forçados. |
 | [Backups e atualizações](backups-and-updates.pt.md) | Administradores | O que guardar no backup, como restaurar e como atualizar. |
 | [Dúvidas e problemas](faq.pt.md) | Todos | Dúvidas comuns e o que fazer quando algo não funciona. |
 

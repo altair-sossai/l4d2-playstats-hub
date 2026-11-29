@@ -16,6 +16,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 - [Ranking de la comunidad](#ranking-de-la-comunidad)
 - [Campeonatos](#campeonatos)
 - [Baneos](#baneos)
+- [Solicitudes de baneo](#solicitudes-de-baneo)
 - [Anti-Cheat](#anti-cheat)
 - [Siempre activo](#siempre-activo)
   - [Servidores de juego y envío de estadísticas](#servidores-de-juego-y-envío-de-estadísticas)
@@ -38,6 +39,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Ranking de la comunidad](#ranking-de-la-comunidad) | Un segundo ranking, votado por los jugadores. | Desactivado | | Ninguno |
 | [Campeonatos](#campeonatos) | Campeonatos con equipos, draft, fases y resultados. | Desactivado | | Ninguno además de las estadísticas |
 | [Baneos](#baneos) | Los jugadores baneados de los servidores de juego. | Desactivado | | `l4d2_bans` |
+| [Solicitudes de baneo](#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado | Baneos | |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
 Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los seis plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
@@ -110,12 +112,10 @@ Con el módulo desactivado, la primera página muestra un breve texto de bienven
 | Para qué sirve | Permite que los jugadores que iniciaron sesión escriban en el chat de un servidor de juego desde la página en vivo. |
 | Por defecto | Desactivado |
 | Necesita | El módulo [Servidor en vivo](#servidor-en-vivo) y `l4d2_gameinfo_sync`. |
-| Manual | [Servidor en vivo > Escribir en el chat desde el sitio](manual/live-server.es.md#escribir-en-el-chat-desde-el-sitio), [Moderación > Baneos del chat](manual/moderation.es.md#baneos-del-chat) |
+| Manual | [Servidor en vivo > Escribir en el chat desde el sitio](manual/live-server.es.md#escribir-en-el-chat-desde-el-sitio), [Moderación > Chat del sitio](manual/moderation.es.md#chat-del-sitio) |
 
 - **Jugadores** que iniciaron sesión con Steam escriben en el cuadro bajo el chat de la página en vivo. El mensaje aparece en el juego.
 - **Administradores** banean a un jugador del chat del sitio y definen las pausas entre mensajes y su tamaño. Un baneo del chat no silencia al jugador dentro del juego y no es un baneo del servidor: eso es el módulo [Baneos](#baneos).
-
-![Los baneos del chat](images/es/admin-chat-bans.webp)
 
 ## Comandos remotos
 
@@ -227,6 +227,18 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 ![Los baneos en el área de administración](images/es/admin-bans.webp)
 
 ![Las alertas de cuentas relacionadas](images/es/admin-bans-alerts.webp)
+
+## Solicitudes de baneo
+
+| | |
+|---|---|
+| Para qué sirve | Permite que los jugadores pidan el baneo de alguien con o contra quien jugaron, y que la comunidad vote. |
+| Por defecto | Desactivado |
+| Necesita | El módulo [Baneos](#baneos). |
+| Manual | [Solicitudes de baneo](manual/ban-requests.es.md) |
+
+- **Jugadores** con sesión de Steam escriben una solicitud con un motivo, la siguen y votan sí o no cuando la administración abre una votación.
+- **Administradores** leen cada solicitud primero: la rechazan, banean al momento o abren una votación, ven las cuentas relacionadas entre los votantes, anulan votos e impiden a quien abusa.
 
 ## Anti-Cheat
 

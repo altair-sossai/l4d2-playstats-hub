@@ -6,6 +6,8 @@ using L4D2PlayStats.Hub.Core.Modules.Administrators.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -18,6 +20,7 @@ public class RemoteCommandService(
     HubDbContext dbContext,
     ILiveServerStore store,
     ISettingsService settingsService,
+    IActionPauseService pauseService,
     IAdministratorService administratorService,
     IClock clock) : IRemoteCommandService
 {
@@ -32,6 +35,9 @@ public class RemoteCommandService(
         var serverCommand = ServerCommand.Parse(command);
         if (serverCommand == null)
             return new RemoteCommandResult(RemoteCommandStatus.InvalidCommand);
+
+        if (await pauseService.IsPausedAsync(SiteAction.RemoteCommands, cancellationToken))
+            return new RemoteCommandResult(RemoteCommandStatus.Paused);
 
         var log = new RemoteCommandLog
         {

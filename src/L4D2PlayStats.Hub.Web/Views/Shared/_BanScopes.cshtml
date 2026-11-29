@@ -1,0 +1,13 @@
+@model BanScopesModel
+<div class="form-group ban-scopes" data-ban-scopes-group="@Model.Prefix">
+    <label>@L["Block from"] @FieldHelp.Tip(L["What the player can no longer do until the ban ends. Choose at least one."])</label>
+    @foreach (var scope in Model.Available.Each())
+    {
+        <div class="checkbox" style="margin: 0 0 4px">
+            <label for="@Model.Prefix-@scope">
+                <input type="checkbox" id="@Model.Prefix-@scope" name="scopes" value="@scope" data-ban-scope="@((int)scope)" checked="@Model.Selected.HasFlag(scope)">
+                @L[BanTexts.Action(scope)]
+            </label>
+        </div>
+    }
+</div>

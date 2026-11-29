@@ -1,4 +1,5 @@
 using System.Net;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -20,40 +21,19 @@ public class LiveAdminTests
         await factory.CompleteSetupAsync();
         await factory.EnableAsync();
 
-        var add = await LiveWebFactory.SendJsonAsync(client, "/admin/chat-bans", HttpMethod.Post, "/api/chat-bans", $$"""{"communityId":"{{Alice}}","name":"AliceTheSpammer","reason":"Flooding the chat"}""");
-        var listed = await client.GetStringAsync("/admin/chat-bans");
-        var ban = await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().FindAsync(Alice));
+        var add = await LiveWebFactory.SendJsonAsync(client, "/admin/site-chat", HttpMethod.Post, "/api/chat-bans", $$"""{"communityId":"{{Alice}}","name":"AliceTheSpammer","reason":"Flooding the chat"}""");
+        var listed = await client.GetStringAsync("/admin/bans?blocks=SiteChat");
+        var ban = await factory.RunAsync(services => services.BanOfAsync(Alice, BanScopes.SiteChat));
 
-        var remove = await LiveWebFactory.SendJsonAsync(client, "/admin/chat-bans", HttpMethod.Delete, $"/api/chat-bans/{Alice}", null);
-        var after = await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().ListAsync());
+        var remove = await LiveWebFactory.SendJsonAsync(client, "/admin/site-chat", HttpMethod.Delete, $"/api/chat-bans/{Alice}", null);
+        var after = await factory.RunAsync(services => services.BanOfAsync(Alice, BanScopes.SiteChat));
 
         Assert.AreEqual(HttpStatusCode.OK, add.StatusCode);
         Assert.Contains("AliceTheSpammer", listed);
         Assert.Contains("Flooding the chat", listed);
         Assert.AreEqual(HubWebFactory.Administrator, ban!.CreatedByCommunityId);
         Assert.AreEqual(HttpStatusCode.NoContent, remove.StatusCode);
-        Assert.IsEmpty(after);
-    }
-
-    [TestMethod]
-    public async Task TheChatBansPageListsWhoWroteRecently()
-    {
-        using var factory = new LiveWebFactory();
-        using var client = factory.Client(HubWebFactory.Administrator);
-
-        await factory.CompleteSetupAsync();
-        await factory.EnableAsync();
-
-        var credentials = await factory.CreateServerAsync();
-
-        await factory.RunAsync(services => services.GetRequiredService<ISiteChatService>().SendAsync(credentials.Server, new SiteChatUser(Alice, "AliceTheChatter"), "buy my skins"));
-
-        var page = await client.GetStringAsync("/admin/chat-bans");
-        var senders = await client.GetStringAsync("/api/chat-bans/recent-senders");
-
-        Assert.Contains("cb-recent", page);
-        Assert.Contains("AliceTheChatter", senders);
-        Assert.Contains("buy my skins", senders);
+        Assert.IsNull(after);
     }
 
     [TestMethod]
@@ -100,7 +80,8 @@ public class LiveAdminTests
         var live = await client.WithScriptsAsync("/servers");
 
         Assert.DoesNotContain("command-builder.js", withoutServers);
-        Assert.Contains("onclick=\"terminal.show()\"", page);
+        Assert.Contains("data-target=\"#remote-command-modal\"", page);
+        Assert.Contains("data-terminal", page);
         Assert.Contains("command-builder.js", page);
         Assert.Contains("'!forcematch'", page);
         Assert.Contains("id=\"command\" name=\"command\"", page);
@@ -132,7 +113,7 @@ public class LiveAdminTests
     }
 
     [TestMethod]
-    [DataRow("/admin/chat-bans")]
+    [DataRow("/admin/site-chat")]
     [DataRow("/admin/remote-commands")]
     [DataRow("/admin/player-connections")]
     public async Task OnlyAnAdministratorOpensTheLiveAdminPages(string path)
@@ -187,17 +168,17 @@ public class LiveAdminTests
 
         await factory.EnableAsync(true, false, false);
 
-        var chatBans = await client.GetAsync("/admin/chat-bans");
+        var chatBans = await client.GetAsync("/admin/site-chat");
         var remoteCommands = await client.GetAsync("/admin/remote-commands");
         var connections = await client.GetAsync("/admin/player-connections");
         var off = await client.GetStringAsync("/admin");
 
-        Assert.Contains("/admin/chat-bans", on);
+        Assert.Contains("/admin/site-chat", on);
         Assert.Contains("/admin/remote-commands", on);
         Assert.AreEqual(HttpStatusCode.NotFound, chatBans.StatusCode);
         Assert.AreEqual(HttpStatusCode.NotFound, remoteCommands.StatusCode);
         Assert.AreEqual(HttpStatusCode.OK, connections.StatusCode);
-        Assert.DoesNotContain("/admin/chat-bans", off);
+        Assert.DoesNotContain("/admin/site-chat", off);
         Assert.DoesNotContain("/admin/remote-commands", off);
         Assert.Contains("/admin/player-connections", off);
     }

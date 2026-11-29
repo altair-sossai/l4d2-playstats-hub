@@ -1,3 +1,5 @@
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
@@ -19,7 +21,7 @@ public class LiveViewService(
     ICampaignService campaignService,
     ISettingsService settingsService,
     ISiteClock siteClock,
-    IChatBanService chatBanService,
+    IBanService banService,
     ICurrentUser currentUser,
     ICampaignImageService campaignImageService) : ILiveViewService
 {
@@ -90,7 +92,7 @@ public class LiveViewService(
             Feed = await FeedAsync(server, 0, cancellationToken),
             ChatEnabled = chatEnabled,
             RemoteCommandsEnabled = modules.IsEnabled(HubModule.RemoteCommands),
-            ChatBan = chatEnabled && communityId != null ? await chatBanService.FindAsync(communityId.Value, cancellationToken) : null,
+            ChatBan = chatEnabled && communityId != null ? await banService.ActiveAsync(communityId.Value, BanScopes.SiteChat, cancellationToken) : null,
             Administrator = await currentUser.IsAdministratorAsync(),
             SiteName = site.Name
         };

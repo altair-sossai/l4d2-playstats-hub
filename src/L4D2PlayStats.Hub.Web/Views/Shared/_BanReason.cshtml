@@ -1,0 +1,10 @@
+@model Ban
+@inject ISiteClock SiteClock
+@if (!string.IsNullOrWhiteSpace(Model.Reason))
+{
+    <span class="ban-reason-text">@L["Reason"]: @Model.Reason</span>
+}
+@if (Model.EndsAtUtc != null)
+{
+    <span class="ban-reason-ends">@L["Ends"]: @Display.DateTime(Model.EndsAtUtc.Value, await SiteClock.ZoneAsync())</span>
+}

@@ -120,6 +120,7 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.Substitutes = form.Substitutes;
         championship.JoinRequests = form.JoinRequests;
         championship.DraftMethod = Enum.IsDefined(form.DraftMethod) ? form.DraftMethod : ChampionshipDraftMethod.Manual;
+        championship.CaptainsPaused = form.CaptainsPaused;
         championship.AutoLinkMatches = form.AutoLinkMatches;
         championship.AutoLinkHours = Math.Clamp(form.AutoLinkHours, 1, AppConsts.ChampionshipMaxAutoLinkHours);
         championship.AutoCloseMinutes = Math.Clamp(form.AutoCloseMinutes, AppConsts.ChampionshipMinAutoCloseMinutes, AppConsts.ChampionshipMaxAutoCloseMinutes);

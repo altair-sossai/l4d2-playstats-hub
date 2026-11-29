@@ -1,0 +1,103 @@
+@model BanReportPageModel
+@{
+    var report = Model.Report;
+    var pending = report.Status == BanReportStatus.Pending;
+    var tabList = new List<AdminTab> { new(AppConsts.BanReportsRequestTab, L["Request"].Value, "inbox") };
+
+    if (Model.Votes != null)
+        tabList.Add(new AdminTab(AppConsts.BanReportsVotesTab, L["Votes"].Value, "thumbs-up", Model.Votes.TotalItems));
+
+    var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], tabList.Select(tab => tab.Key).ToArray()));
+
+    ViewData["PageMetadata"] = new PageMetadata
+    {
+        Title = L["Request for the ban of {0}", Model.Name],
+        Description = L["The reason, the votes and the decision of this request."],
+        Image = $"{AppConsts.AvatarUrl}{report.CommunityId}",
+        ImageAlt = Model.Name,
+        NoIndex = true
+    };
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/ban-reports.css" asp-append-version="true"/>
+}
+
+<ol class="breadcrumb">
+    <li><a href="@(Model.Administrator ? AppConsts.BanReportsAdminUrl : AppConsts.BanReportsUrl)">@L["Ban requests"]</a></li>
+    <li class="active">@Model.Name</li>
+</ol>
+
+<div class="ban-report-head">
+    <img src="@AppConsts.AvatarUrl@report.CommunityId" alt="" onerror="imgOnError(this)"/>
+    <div class="ban-report-title">
+        <h3><a href="@PlayerUrls.Details(report.CommunityId)">@Model.Name</a></h3>
+        @await Html.PartialAsync("_BanReportStatus", report.Status)
+    </div>
+    @if (Model.Administrator)
+    {
+        @await Html.PartialAsync("_Decision", Model)
+    }
+</div>
+
+@await Html.PartialAsync("_ActionPaused", SiteAction.BanVotes)
+
+@if (tabList.Count > 1)
+{
+    @await Html.PartialAsync("_AdminTabs", tabs)
+}
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BanReportsRequestTab)" id="@AdminTabs.PaneId(AppConsts.BanReportsRequestTab)">
+        <div class="row">
+            <div class="col-md-7">
+                <div class="panel panel-default ban-report">
+                    <div class="panel-body">
+                        <div class="ban-report-reason">@LinkedText.Of(report.Reason)</div>
+                        <p class="ban-report-by">
+                            <span>@L["Requested by"] @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(report.RequestedBy, Model.Requester))</span>
+                            @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel("ban-report-details", L["Request for the ban of {0}", Model.Name].Value))
+                        </p>
+                        @if (!string.IsNullOrWhiteSpace(report.Decision))
+                        {
+                            <div class="alert alert-info ban-report-answer"><strong>@L["Answer of the administration"]:</strong> @report.Decision</div>
+                        }
+                        @if (Model.Requested && pending)
+                        {
+                            <p class="text-muted">@L["Your request is waiting for the administration. Only you and the administrators see it."]</p>
+                            <form method="post" asp-antiforgery="true" action="@BanReportUrls.Details(report.Id)/cancel" data-confirm="@L["Cancel your request for this ban?"]">
+                                <button class="btn btn-danger btn-sm" type="submit">
+                                    <span class="glyphicon glyphicon-remove"></span> @L["Cancel the request"]
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+                <template id="ban-report-details">@await Html.PartialAsync("_RequestDetails", Model)</template>
+            </div>
+            @if (report.VotingStartedAtUtc != null || report.Status == BanReportStatus.Banned)
+            {
+                <div class="col-md-5">
+                    @await Html.PartialAsync("_Voting", Model)
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (Model.Votes != null)
+    {
+        <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BanReportsVotesTab)" id="@AdminTabs.PaneId(AppConsts.BanReportsVotesTab)">
+            @await Html.PartialAsync("_Votes", Model)
+        </div>
+    }
+</div>
+
+@await Html.PartialAsync("_DetailsModal")
+
+@section Scripts {
+    <script src="~/js/pages/ban-form.js" asp-append-version="true"></script>
+    <script src="~/js/pages/ban-reports-details.js" asp-append-version="true"></script>
+}

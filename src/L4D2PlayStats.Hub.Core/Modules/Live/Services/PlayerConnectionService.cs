@@ -54,6 +54,23 @@ public class PlayerConnectionService(HubDbContext dbContext, IClock clock, ISett
         return Group(connections.Where(c => c.CommunityId != communityId));
     }
 
+    public async Task<Dictionary<long, HashSet<long>>> SharedAsync(IReadOnlyCollection<long> communityIds, CancellationToken cancellationToken = default)
+    {
+        List<long> ids = [.. communityIds.Distinct()];
+
+        var connections = await dbContext.Set<PlayerConnection>()
+            .AsNoTracking()
+            .Where(c => ids.Contains(c.CommunityId))
+            .Select(c => new { c.IpAddress, c.CommunityId })
+            .ToListAsync(cancellationToken);
+
+        return connections
+            .GroupBy(c => c.IpAddress)
+            .SelectMany(group => group.SelectMany(one => group.Where(other => other.CommunityId != one.CommunityId).Select(other => (one.CommunityId, Other: other.CommunityId))))
+            .GroupBy(pair => pair.CommunityId)
+            .ToDictionary(group => group.Key, group => group.Select(pair => pair.Other).ToHashSet());
+    }
+
     public async Task<PlayerConnectionDetails> DetailsAsync(long communityId, CancellationToken cancellationToken = default)
     {
         var connections = await SameAddressAsync(communityId, cancellationToken);

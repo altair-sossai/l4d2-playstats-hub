@@ -1,0 +1,76 @@
+@model BanReportPageModel
+@{
+    var report = Model.Report;
+    var votes = Model.Votes!;
+    var moderate = Model.Decides && report.Status == BanReportStatus.Voting;
+    var pagination = PaginationModel.Of(votes, number => BanReportUrls.Votes(report.Id, number));
+}
+@if (votes.TotalItems == 0)
+{
+    <div class="admin-empty">@L["Nobody has voted yet."]</div>
+}
+else
+{
+    <table class="table table-striped table-hover table-bordered table-condensed admin-table" style="margin-bottom: 0">
+        <thead>
+        <tr>
+            <th>@L["Player"]</th>
+            <th class="text-center">@L["BanReport.Vote"]</th>
+            <th class="text-center hide-mobile">@L["Date"]</th>
+            @if (Model.Administrator)
+            {
+                <th></th>
+            }
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var row in votes.Items)
+        {
+            var vote = row.Vote;
+            var date = Display.DateTime(vote.ChangedAtUtc ?? vote.CreatedAtUtc, Model.TimeZone);
+
+            <tr class="ban-report-vote-row@(vote.AnnulledAtUtc == null ? null : " text-muted")" data-voter-id="@vote.VoterId">
+                <td class="vertical-align-middle ban-report-excerpt">
+                    @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(vote.VoterId, row.Name))
+                    @if (row.Related.Count > 0)
+                    {
+                        <span class="label label-warning" title="@string.Join(", ", row.Related)"><span class="glyphicon glyphicon-link"></span> @row.Related.Count</span>
+                    }
+                </td>
+                <td class="text-center vertical-align-middle">@await Html.PartialAsync("_BanReportVote", vote)</td>
+                <td class="text-center vertical-align-middle hide-mobile">@date</td>
+                @if (Model.Administrator)
+                {
+                    var details = new List<DetailsRow>
+                    {
+                        new(L["Player"].Value, $"{row.Name} · {SteamIds.DisplaySteamId(vote.VoterId)}"),
+                        new(L["Date"].Value, date),
+                        new(L["Related accounts"].Value, row.Related.Count == 0 ? "—" : string.Join(", ", row.Related))
+                    };
+
+                    <td class="text-center vertical-align-middle slim">
+                        @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"vote-details-{vote.Id}", row.Name))
+                        <template id="vote-details-@vote.Id">
+                            @await Html.PartialAsync("_DetailsList", details)
+                            @if (moderate)
+                            {
+                                <div class="details-actions">
+                                    <form method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, $"votes/{vote.Id}/annul")" data-confirm="@(vote.AnnulledAtUtc == null ? L["Annul this vote? It no longer counts and the player cannot vote again on this request."] : L["Count this vote again?"])">
+                                        <input type="hidden" name="annulled" value="@(vote.AnnulledAtUtc == null ? "true" : "false")">
+                                        <input type="hidden" name="page" value="@votes.Page">
+                                        <button class="btn btn-@(vote.AnnulledAtUtc == null ? "warning" : "default")" type="submit">
+                                            <span class="glyphicon glyphicon-@(vote.AnnulledAtUtc == null ? "ban-circle" : "repeat")"></span> @(vote.AnnulledAtUtc == null ? L["Annul"] : L["Count again"])
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                        </template>
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @await Html.PartialAsync("_Pagination", pagination)
+}

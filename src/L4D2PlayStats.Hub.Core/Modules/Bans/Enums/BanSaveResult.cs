@@ -5,6 +5,7 @@ public enum BanSaveResult
     Saved,
     InvalidPlayer,
     InvalidEnd,
+    InvalidScopes,
     AlreadyBanned,
     NotFound
 }

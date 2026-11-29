@@ -45,6 +45,13 @@
 
 <p class="admin-lead">@L["Here you manage your team in the championship. What the other players see is on the page of the championship; what only you, as {0}, can do is here.", Model.Captain ? L["captain"].Value : L["vice-captain"].Value]</p>
 
+@if (championship.CaptainsPaused)
+{
+    <div class="alert alert-warning action-paused" data-paused="@SiteAction.ChampionshipCaptains">
+        <span class="glyphicon glyphicon-pause"></span> <strong>@L[PauseTexts.Paused(SiteAction.ChampionshipCaptains)]</strong>
+    </div>
+}
+
 @if (Model.Tasks.Count > 0)
 {
     <div class="alert alert-warning championship-tasks">

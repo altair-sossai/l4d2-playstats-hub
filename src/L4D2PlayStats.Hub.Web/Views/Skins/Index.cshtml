@@ -3,6 +3,8 @@
 @inject ICurrentUser CurrentUser
 @inject ISettingsService SiteSettingsService
 @inject SkinThumbnailStore SkinThumbnails
+@inject IActionPauseService Pauses
+@inject IBanViewService BanViews
 
 @{
     var culture = CultureInfo.CurrentUICulture;
@@ -19,6 +21,8 @@
     };
 
     var wallet = Model.Wallet;
+    var purchasesBlocked = await Pauses.IsPausedAsync(SiteAction.SkinPurchases) || await BanViews.OwnAsync(BanScopes.SkinPurchases) != null;
+    var equipmentPaused = await Pauses.IsPausedAsync(SiteAction.SkinEquipment);
     var season = Model.Season;
     var authors = Model.Authors(culture);
     var loginUrl = $"/login?returnUrl={Uri.EscapeDataString(AppConsts.SkinShopUrl)}";
@@ -37,6 +41,10 @@
 }
 
 @Html.AntiForgeryToken()
+
+@await Html.PartialAsync("_ActionPaused", SiteAction.SkinPurchases)
+@await Html.PartialAsync("_ActionPaused", SiteAction.SkinEquipment)
+@await Html.PartialAsync("_BannedFrom", BanScopes.SkinPurchases)
 
 <div class="sk-hero">
     <div class="sk-hero-main">
@@ -160,7 +168,7 @@
 
         if (Model.IsEquipped(skin))
         {
-            <button data-confirm="@L["Take off the skin of this weapon? It goes back to the default look, and you can equip the skin again later."]" type="button" class="btn btn-default btn-sm @blockClass sk-action sk-unequip" data-weapon="@skin.Weapon" data-weapon-name="@WeaponName(skin.Weapon)">
+            <button data-confirm="@L["Take off the skin of this weapon? It goes back to the default look, and you can equip the skin again later."]" type="button" class="btn btn-default btn-sm @blockClass sk-action sk-unequip" disabled="@equipmentPaused" data-weapon="@skin.Weapon" data-weapon-name="@WeaponName(skin.Weapon)">
                 <span class="glyphicon glyphicon-repeat"></span> @L["Back to default"]
             </button>
             return;
@@ -168,13 +176,13 @@
 
         if (Model.Owns(skin))
         {
-            <button data-confirm="@L["Equip this skin? It replaces the skin you use on this weapon from the next map."]" type="button" class="btn btn-success btn-sm @blockClass sk-action sk-equip" data-skin="@skin.Id" data-title="@title" data-weapon-name="@WeaponName(skin.Weapon)">
+            <button data-confirm="@L["Equip this skin? It replaces the skin you use on this weapon from the next map."]" type="button" class="btn btn-success btn-sm @blockClass sk-action sk-equip" disabled="@equipmentPaused" data-skin="@skin.Id" data-title="@title" data-weapon-name="@WeaponName(skin.Weapon)">
                 <span class="glyphicon glyphicon-ok"></span> @L["Equip"]
             </button>
             return;
         }
 
-        if (Model.Wallet == null)
+        if (Model.Wallet == null || purchasesBlocked)
         {
             <button type="button" class="btn btn-default btn-sm @blockClass sk-action" disabled>@string.Format(L["Buy for {0} ⭐"].Value, skin.Price.ToString("N0", culture))</button>
             return;
@@ -707,6 +715,8 @@
                     "StarsUnavailable": @Json.Serialize(L["We could not check your stars right now. Try again in a moment. No stars were spent."].Value),
                     "Busy": @Json.Serialize(L["Too many operations at the same time. Try again. No stars were spent."].Value),
                     "NotOwned": @Json.Serialize(L["You do not own this skin yet."].Value),
+                    "Paused": @Json.Serialize(L["The administration paused this. No stars were spent."].Value),
+                    "Banned": @Json.Serialize(L["You can no longer buy skins."].Value),
                     "SkinNotFound": @Json.Serialize(L["This skin is no longer available."].Value),
                     "Generic": @Json.Serialize(L["Something went wrong. Reload the page to check whether the operation went through before trying again."].Value)
                 }

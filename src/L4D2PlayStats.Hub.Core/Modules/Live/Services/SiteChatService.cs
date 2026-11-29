@@ -1,8 +1,12 @@
 using L4D2PlayStats.Hub.Core.Modules.Administrators.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Settings;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -12,9 +16,10 @@ namespace L4D2PlayStats.Hub.Core.Modules.Live.Services;
 
 public class SiteChatService(
     ILiveServerStore store,
-    IChatBanService chatBanService,
+    IBanService banService,
     IAdministratorService administratorService,
     ISettingsService settingsService,
+    IActionPauseService pauseService,
     IRemoteCommandService remoteCommandService) : ISiteChatService
 {
     public async Task<SiteChatResult> SendAsync(GameServer server, SiteChatUser user, string? message, CancellationToken cancellationToken = default)
@@ -23,11 +28,14 @@ public class SiteChatService(
         if (!modules.IsEnabled(HubModule.SiteChat))
             return SiteChatResult.Failed(SiteChatError.Disabled);
 
-        var ban = await chatBanService.FindAsync(user.CommunityId, cancellationToken);
+        var ban = await banService.ActiveAsync(user.CommunityId, BanScopes.SiteChat, cancellationToken);
         if (ban != null)
             return SiteChatResult.Failed(SiteChatError.Banned, ban.Reason);
 
         var administrator = await administratorService.IsAdministratorAsync(user.CommunityId, cancellationToken);
+        if (!administrator && await pauseService.IsPausedAsync(SiteAction.SiteChat, cancellationToken))
+            return SiteChatResult.Failed(SiteChatError.Paused);
+
         var state = store.For(server.Id);
         var limits = await settingsService.GetAsync<SiteChatSettings>(cancellationToken);
         var result = state.AddSiteMessage(user, message, administrator, limits);
@@ -48,7 +56,7 @@ public class SiteChatService(
             .Take(AppConsts.SiteChatRecentSenders)
             .ToList();
 
-        var banned = await chatBanService.BannedAsync([.. latest.Select(message => message.UserId)], cancellationToken);
+        var banned = await banService.BannedAsync([.. latest.Select(message => message.UserId)], BanScopes.SiteChat, cancellationToken);
 
         return [.. latest.Select(message => new RecentChatSender(message.UserId, message.Name, message.Text, message.When, banned.Contains(message.UserId)))];
     }

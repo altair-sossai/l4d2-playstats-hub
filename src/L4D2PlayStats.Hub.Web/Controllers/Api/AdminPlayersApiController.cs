@@ -19,7 +19,7 @@ public class AdminPlayersApiController(
     [HttpGet("search")]
     public async Task<IActionResult> SearchAsync([FromQuery] string? q, [FromQuery] int page, CancellationToken cancellationToken)
     {
-        var result = await playerDirectoryService.SearchAsync(q, page, cancellationToken);
+        var result = await playerDirectoryService.SearchAsync(q, page, null, cancellationToken);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
 
         return Ok(new PlayerSearchPageResult(result, timeZone));

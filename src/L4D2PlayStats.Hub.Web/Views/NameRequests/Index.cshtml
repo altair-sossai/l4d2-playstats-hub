@@ -1,5 +1,8 @@
 @model L4D2PlayStats.Hub.Web.Models.Players.NameRequestsModel
+@inject IActionPauseService Pauses
+@inject IBanViewService BanViews
 @{
+    var blocked = await Pauses.IsPausedAsync(SiteAction.NameRequests) || await BanViews.OwnAsync(BanScopes.NameRequests) != null;
     ViewData["Title"] = L["My name"].Value;
     var pagination = PaginationModel.Of(Model.Requests, number => AdminListUrls.Page(AppConsts.NameRequestsUrl, number));
 }
@@ -15,9 +18,12 @@
 
 <p class="text-muted">@L["Your name on the site is {0}. Ask for a new one here: it is used on the servers and on the site after an administrator approves the request.", Model.Name]</p>
 
+@await Html.PartialAsync("_ActionPaused", SiteAction.NameRequests)
+@await Html.PartialAsync("_BannedFrom", BanScopes.NameRequests)
+
 <div class="admin-toolbar">
     <div class="admin-toolbar-actions">
-        <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#name-request-modal" disabled="@Model.Pending" title="@(Model.Pending ? L["You already have a request waiting for the administration."].Value : null)">
+        <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#name-request-modal" disabled="@(Model.Pending || blocked)" title="@(Model.Pending ? L["You already have a request waiting for the administration."].Value : null)">
             <span class="glyphicon glyphicon-plus"></span> @L["Ask for a new name"]
         </button>
     </div>

@@ -255,23 +255,6 @@ public class AntiCheatPagesTests
         Assert.AreEqual(1, calls);
     }
 
-    [TestMethod]
-    public async Task TheChatBanFormPreviewsThePlayerOfTheTypedSteamId()
-    {
-        using var factory = new LiveWebFactory();
-        using var client = factory.Client(HubWebFactory.Administrator);
-
-        await factory.CompleteSetupAsync();
-        await factory.EnableAsync();
-
-        var page = await client.GetStringAsync("/admin/chat-bans");
-        var script = await client.GetStringAsync("/js/pages/chat-bans-index.js");
-
-        Assert.Contains("\"lookupUrl\": \"/api/admin/players/lookup\"", page);
-        Assert.Contains("<script src=\"/js/pages/chat-bans-index.js", page);
-        Assert.Contains("$.getJSON(lookupUrl, { id: value })", script);
-    }
-
     private static WebApplicationFactory<Program> WithSteam(HubWebFactory factory, Func<Uri, HttpResponseMessage> route)
     {
         var handler = new RoutingHttpMessageHandler(route);

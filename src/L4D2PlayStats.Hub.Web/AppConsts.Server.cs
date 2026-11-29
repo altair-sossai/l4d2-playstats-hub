@@ -17,10 +17,12 @@ public static partial class AppConsts
     public const int LiveHubLongPollingTimeoutInSeconds = 50;
     public const string ProxyBufferingHeader = "X-Accel-Buffering";
     public const string ProxyBufferingDisabled = "no";
-    public const int ChatBansPageSize = 20;
     public const string ServersUrl = "/servers";
     public const string ServersApiUrl = "/api/servers";
     public const string ChatBansUrl = "/admin/chat-bans";
+    public const string SiteChatAdminUrl = "/admin/site-chat";
+    public const string SiteChatMessagesTab = "messages";
+    public const string SiteChatLimitsTab = "limits";
     public const string PlayerUrlPrefix = $"{PlayerUrl}/";
     public const string AvatarUrl = "/avatar/";
     public const string CopyIconLight = "copy-light.png";

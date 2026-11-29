@@ -1,4 +1,5 @@
 @model CommunityRankingSettings
+@inject IActionPauseService Pauses
 
 <link rel="stylesheet" href="~/css/pages/community-how-it-works.css" asp-append-version="true"/>
 
@@ -78,9 +79,12 @@
                 <a class="btn btn-default" href="@AppConsts.CommunityVotesPage">
                     <span class="glyphicon glyphicon-transfer"></span> @L["See the latest votes"]
                 </a>
-                <a class="btn btn-success" href="@AppConsts.CommunityVotePage">
-                    <span class="glyphicon glyphicon-thumbs-up"></span> @L["Vote now"]
-                </a>
+                @if (!await Pauses.IsPausedAsync(SiteAction.CommunityVotes))
+                {
+                    <a class="btn btn-success" href="@AppConsts.CommunityVotePage">
+                        <span class="glyphicon glyphicon-thumbs-up"></span> @L["Vote now"]
+                    </a>
+                }
             </div>
         </div>
     </div>

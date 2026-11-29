@@ -2,6 +2,22 @@ namespace L4D2PlayStats.Hub.Web.Helpers;
 
 public static class BanDurations
 {
+    public static string Label(int minutes)
+    {
+        return minutes switch
+        {
+            60 => "1 hour",
+            1440 => "1 day",
+            4320 => "3 days",
+            10080 => "1 week",
+            20160 => "2 weeks",
+            43200 => "1 month",
+            129600 => "3 months",
+            525600 => "1 year",
+            _ => "Permanent"
+        };
+    }
+
     public static bool IsValid(string? duration)
     {
         return duration == AppConsts.BanPermanentDuration

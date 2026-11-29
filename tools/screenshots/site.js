@@ -41,7 +41,7 @@ async function discover(runner) {
 
     await page.goto(runner.url('/admin/community?tab=voters'), 300);
 
-    const voters = await page.evaluate(`Array.from(document.querySelectorAll('[data-block-voter]')).map(button => button.getAttribute('data-block-voter'))`);
+    const voters = await page.evaluate(`Array.from(document.querySelectorAll('.ca-voter-row')).map(row => row.getAttribute('data-community-id'))`);
 
     vars.blocked = voters.filter(id => ![vars.player, vars.voter, vars.admin].includes(id)).slice(2, 4);
     vars.forced = runner.context.livePlayers.slice(10, 17);
@@ -65,7 +65,7 @@ async function blockVoters(runner, players) {
         const token = $('input[name="__RequestVerificationToken"]').first().val();
 
         for (const id of ${JSON.stringify(players)})
-            await $.post('/admin/community/voters/block', { communityId: id, removeVotes: 'false', returnUrl: '/admin/community?tab=blocked', __RequestVerificationToken: token });
+            await $.post('/admin/community/voters/block', { communityId: id, removeVotes: 'false', returnUrl: '/admin/community?tab=voters', __RequestVerificationToken: token });
 
         return true;
     })()`);
@@ -215,14 +215,13 @@ function shots(vars, lang) {
         adminPage('admin-skins-prices', '/admin/skins/prices', { maxHeight: 1100 }),
         adminPage('admin-community', '/admin/community', { maxHeight: 1400 }),
         adminPage('admin-community-voters', '/admin/community?tab=voters', { maxHeight: 1500 }),
-        adminModal('admin-community-block', '/admin/community?tab=voters', `$('[data-block-voter]').first().click()`),
-        adminPage('admin-community-blocked', '/admin/community?tab=blocked'),
-        adminModal('admin-chat-bans-add', '/admin/chat-bans', `$('.cb-add').click()`, {
-            before: [`$('#cb-add-player').val(${JSON.stringify(vars.banned)}).trigger('input'); $('#cb-add-reason').val('Spam in the chat during matches')`, { sleep: 600 }],
-            after: [{ eval: `$('.cb-add-save').click()`, confirm: true }, { sleep: 1500 }]
-        }),
-        adminPage('admin-chat-bans', '/admin/chat-bans'),
-        adminPage('admin-chat-bans-limits', '/admin/chat-bans?tab=limits'),
+        adminModal('admin-community-block', '/admin/community?tab=voters', `$($('.ca-voter-row template').first().html()).find('[data-block-voter]').appendTo('body').click().remove()`),
+        adminPage('admin-site-chat', '/admin/site-chat'),
+        adminPage('admin-site-chat-limits', '/admin/site-chat?tab=limits'),
+        adminPage('admin-bans-chat', '/admin/bans?blocks=SiteChat'),
+        adminPage('admin-bans-requests', '/admin/bans/requests'),
+        adminPage('admin-bans-settings', '/admin/bans/requests?tab=settings'),
+        adminPage('ban-requests', '/bans/requests'),
         adminPage('admin-remote-commands', '/admin/remote-commands'),
         adminPage('admin-player-connections', `/admin/player-connections?communityId=${player}`, { before: [{ run: runner => fillConnections(runner, player) }, { go: `/admin/player-connections?communityId=${player}` }, hideFloating] }),
         adminPage('admin-anti-cheat', '/admin/anti-cheat', { before: [{ run: fillAntiCheat }, { go: '/admin/anti-cheat' }, hideFloating] }),

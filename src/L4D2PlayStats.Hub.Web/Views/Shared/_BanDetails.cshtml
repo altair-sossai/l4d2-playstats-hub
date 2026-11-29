@@ -1,6 +1,7 @@
 @model BanDetailsModel
 @{
     var ban = Model.Ban;
+    var active = ban.LiftedAtUtc == null && (ban.EndsAtUtc == null || ban.EndsAtUtc > DateTime.UtcNow);
 }
 <div class="details-player">
     <img src="@AppConsts.AvatarUrl@ban.CommunityId" alt="" onerror="imgOnError(this)"/>
@@ -10,6 +11,13 @@
     </div>
 </div>
 <dl class="details-list">
+    @if (Model.Administration)
+    {
+        <div>
+            <dt>@L["Blocked from"]</dt>
+            <dd>@await Html.PartialAsync("_BanScopeLabels", ban.Scopes)</dd>
+        </div>
+    }
     <div>
         <dt>@L["Reason"]</dt>
         <dd>@(string.IsNullOrWhiteSpace(ban.Reason) ? L["No reason given"].Value : ban.Reason)</dd>
@@ -31,11 +39,57 @@
             }
         </dd>
     </div>
-    <div>
-        <dt>@L["Banned by"]</dt>
-        <dd>@await Html.PartialAsync("_BanOrigin", ban)</dd>
-    </div>
+    @if (!Model.Administration || ban.Source != BanSource.Site || !string.IsNullOrWhiteSpace(ban.CreatedByName))
+    {
+        <div>
+            <dt>@L["Banned by"]</dt>
+            <dd>@await Html.PartialAsync("_BanOrigin", ban)</dd>
+        </div>
+    }
+    @if (Model.Administration && ban.Scopes.HasFlag(BanScopes.Servers))
+    {
+        <div>
+            <dt>@L["Attempts"]</dt>
+            <dd>@Display.Number(ban.Attempts)@(ban.LastAttemptAtUtc == null ? null : $" · {Display.DateTime(ban.LastAttemptAtUtc.Value, Model.TimeZone)}")</dd>
+        </div>
+    }
+    @if (Model.Administration && ban.UpdatedAtUtc != null)
+    {
+        <div>
+            <dt>@L["Changed on"]</dt>
+            <dd>@Display.DateTime(ban.UpdatedAtUtc.Value, Model.TimeZone)@(string.IsNullOrWhiteSpace(ban.UpdatedByName) ? null : $", {L["by {0}", DisplayNames.Apply(ban.UpdatedByCommunityId, ban.UpdatedByName)!].Value}")</dd>
+        </div>
+    }
+    @if (Model.Administration && ban.LiftedAtUtc != null)
+    {
+        <div>
+            <dt>@L["Lifted"]</dt>
+            <dd>@Display.DateTime(ban.LiftedAtUtc.Value, Model.TimeZone)@(string.IsNullOrWhiteSpace(ban.LiftedByName) ? null : $", {L["by {0}", DisplayNames.Apply(ban.LiftedByCommunityId, ban.LiftedByName)!].Value}")</dd>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(ban.LiftReason))
+        {
+            <div>
+                <dt>@L["Why"]</dt>
+                <dd>@ban.LiftReason</dd>
+            </div>
+        }
+    }
 </dl>
-<a class="btn btn-default btn-block" href="@PlayerUrls.Details(ban.CommunityId)">
-    <span class="glyphicon glyphicon-user"></span> @L["Player profile"]
-</a>
+<div class="details-actions">
+    @if (Model.Administration && active)
+    {
+        <button class="btn btn-default" type="button" data-ban-edit="@ban.Id" data-ban-name="@Model.Name" data-ban-reason="@ban.Reason" data-ban-scopes="@((int)ban.Scopes)" data-ban-ends="@ChampionshipDates.Input(ban.EndsAtUtc, Model.TimeZone)">
+            <span class="glyphicon glyphicon-pencil"></span> @L["Edit"]
+        </button>
+        <button class="btn btn-danger" type="button" data-ban-lift="@ban.Id" data-ban-name="@Model.Name">
+            <span class="glyphicon glyphicon-ok-circle"></span> @L["Unban"]
+        </button>
+    }
+    @if (ban.ReportId != null)
+    {
+        @await Html.PartialAsync("_BanRequestLink", ban.ReportId.Value)
+    }
+    <a class="btn btn-default" href="@PlayerUrls.Details(ban.CommunityId)">
+        <span class="glyphicon glyphicon-user"></span> @L["Player profile"]
+    </a>
+</div>

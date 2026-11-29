@@ -4,6 +4,8 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
@@ -15,6 +17,7 @@ using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
 namespace L4D2PlayStats.Hub.Web.Controllers;
 
@@ -31,6 +34,7 @@ public class ChampionshipCaptainController(
     IChampionshipSeriesService seriesService,
     IChampionshipScheduleService scheduleService,
     IChampionshipFlagService flagService,
+    IActionPauseService pauseService,
     ISiteClock siteClock,
     IClock clock,
     ICurrentUser currentUser) : HubControllerBase
@@ -140,6 +144,14 @@ public class ChampionshipCaptainController(
         return (championship, championship.Teams.FirstOrDefault(team => team.IsLeader(currentUser.CommunityId.Value)));
     }
 
+    private async Task ActAsync(Championship championship, ChampionshipTeam team, Func<ChampionshipTeam, Task> action)
+    {
+        if (championship.CaptainsPaused || await pauseService.IsPausedAsync(SiteAction.ChampionshipCaptains, HttpContext.RequestAborted))
+            throw new ChampionshipException(CoreConsts.CaptainsPausedMessage);
+
+        await action(team);
+    }
+
     private async Task<IActionResult> Act(string slug, string tab, Func<ChampionshipTeam, Task> action)
     {
         var (championship, team) = await FindAsync(slug, HttpContext.RequestAborted);
@@ -147,6 +159,6 @@ public class ChampionshipCaptainController(
         if (championship == null || team == null)
             return NotFound();
 
-        return await RunAsync<ChampionshipException>(() => action(team), () => Redirect(AdminTabs.Url(ChampionshipUrls.Captain(championship.Slug), tab)));
+        return await RunAsync<ChampionshipException>(() => ActAsync(championship, team, action), () => Redirect(AdminTabs.Url(ChampionshipUrls.Captain(championship.Slug), tab)));
     }
 }

@@ -7,14 +7,21 @@
 .ban-avatar {
     width: 40px;
     border-radius: 5px;
+    margin: 2px;
 }
 
-.ban-reason {
+.ban-player {
     overflow-wrap: anywhere;
 }
 
-@media (min-width: 768px) {
-    .ban-reason {
-        max-width: 320px;
-    }
+.ban-reason {
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ban-filter {
+    width: auto;
+    display: inline-block;
 }

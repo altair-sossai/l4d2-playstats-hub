@@ -214,7 +214,7 @@ public partial class AdminListsTests
 
         using var client = factory.Client(HubWebFactory.Administrator);
 
-        foreach (var page in new[] { "/admin/settings", "/admin/modules", "/admin/servers?tab=live", $"/admin/servers/{credentials.Server.Id}", "/admin/community", "/admin/backup?tab=storage", "/admin/chat-bans?tab=limits", "/admin/anti-cheat?tab=page", "/admin/skins/settings" })
+        foreach (var page in new[] { "/admin/settings", "/admin/modules", "/admin/servers?tab=live", $"/admin/servers/{credentials.Server.Id}", "/admin/community", "/admin/backup?tab=storage", "/admin/site-chat?tab=limits", "/admin/anti-cheat?tab=page", "/admin/skins/settings" })
         {
             var html = await client.GetStringAsync(page);
 
@@ -242,9 +242,8 @@ public partial class AdminListsTests
             ["/admin/campaigns"] = "campaign-edit-modal",
             ["/admin/game-modes"] = "rule-edit-modal",
             ["/admin/forced-names"] = "fn-edit-modal",
-            ["/admin/chat-bans"] = "cb-add-modal",
-            ["/admin/anti-cheat"] = "aca-add-modal",
-            ["/admin/community?tab=blocked"] = "ca-block-add-modal"
+            ["/admin/bans"] = "ban-add-modal",
+            ["/admin/anti-cheat"] = "aca-add-modal"
         };
 
         foreach (var (page, modal) in pages)

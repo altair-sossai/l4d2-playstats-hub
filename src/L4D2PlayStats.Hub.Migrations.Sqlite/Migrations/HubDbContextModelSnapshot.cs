@@ -118,6 +118,142 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.ToTable("AntiCheatWhitelist", (string)null);
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("BanEndsAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("BanMinutes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BanReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ClosedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("ClosedBy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ClosedByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Decision")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MinimumPercent")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MinimumVotes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("OpenCommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("OpenedBy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("OpenedByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("PublishedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("RequestedBy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RequestedByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Scopes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("VotingClosedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("VotingEndsAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("VotingPausedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("VotingStartedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OpenCommunityId")
+                        .IsUnique();
+
+                    b.HasIndex("RequestedBy", "Status");
+
+                    b.HasIndex("Status", "CreatedAtUtc");
+
+                    b.ToTable("BanReports", (string)null);
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReportVote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("AnnulledAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("AnnulledBy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ChangedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("InFavor")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ReportId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("VoterId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReportId", "VoterId")
+                        .IsUnique();
+
+                    b.ToTable("BanReportVotes", (string)null);
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Bans.Ban", b =>
                 {
                     b.Property<int>("Id")
@@ -177,6 +313,12 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("RelatedToBanId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ReportId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Scopes")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Source")
@@ -302,6 +444,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<string>("CancelReason")
                         .HasMaxLength(300)
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("CaptainsPaused")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");
@@ -1063,22 +1208,6 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.ToTable("CommunityVote");
                 });
 
-            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Community.CommunityVoterBlock", b =>
-                {
-                    b.Property<long>("CommunityId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("BlockedAtUtc")
-                        .HasColumnType("TEXT");
-
-                    b.Property<long?>("BlockedBy")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("CommunityId");
-
-                    b.ToTable("CommunityVoterBlock");
-                });
-
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.GameModes.GameConfiguration", b =>
                 {
                     b.Property<int>("Id")
@@ -1138,37 +1267,6 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("GameModeRules");
-                });
-
-            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Live.ChatBan", b =>
-                {
-                    b.Property<long>("CommunityId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("CreatedAtUtc")
-                        .HasColumnType("TEXT");
-
-                    b.Property<long?>("CreatedByCommunityId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("CreatedByName")
-                        .HasMaxLength(100)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Name")
-                        .HasMaxLength(100)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Reason")
-                        .HasMaxLength(300)
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime?>("UpdatedAtUtc")
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("CommunityId");
-
-                    b.ToTable("ChatBans", (string)null);
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Live.PlayerConnection", b =>
@@ -1996,6 +2094,15 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.ToTable("StatisticsFiles");
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReportVote", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReport", null)
+                        .WithMany("Votes")
+                        .HasForeignKey("ReportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Bans.BanAlert", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Bans.Ban", null)
@@ -2279,6 +2386,11 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Navigation("GameServer");
 
                     b.Navigation("Match");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReport", b =>
+                {
+                    b.Navigation("Votes");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Campaigns.Campaign", b =>

@@ -92,7 +92,7 @@ La puntuación es permanente. No vuelve a empezar con la temporada.
 
 ## Para administradores
 
-**Administración > Ranking de la comunidad** tiene arriba los totales de votos y de jugadores evaluados y cuatro pestañas: **Configuración**, **Votantes**, **Votantes bloqueados** y **Mantenimiento**, que tiene **Reconstruir las puntuaciones** y **Reiniciar el ranking de la comunidad**. La dirección guarda la pestaña y la página abiertas, así que recargar o abrir un enlace vuelve al mismo lugar.
+**Administración > Ranking de la comunidad** tiene arriba los totales de votos y de jugadores evaluados y cuatro pestañas: **Configuración**, **Votantes**, **Pausa** y **Mantenimiento**, que tiene **Reconstruir las puntuaciones** y **Reiniciar el ranking de la comunidad**. La dirección guarda la pestaña y la página abiertas, así que recargar o abrir un enlace vuelve al mismo lugar.
 
 ![Los ajustes del ranking de la comunidad](../images/es/admin-community.webp)
 
@@ -115,15 +115,15 @@ Las puntuaciones se calculan de nuevo con todos los votos en cada voto nuevo. **
 
 En el panel rojo **Reiniciar el ranking de la comunidad**, **Borrar todos los votos y empezar de nuevo** borra todos los votos y todas las puntuaciones, y el ranking de la comunidad vuelve a empezar desde cero; los ajustes se conservan. Una ventana muestra cuántos votos y jugadores se borrarán y pide confirmación (**Sí, borrar todo**), ya que no se puede deshacer.
 
-**Votantes** lista a todos los que votaron, con su cantidad de votos y su último voto, 20 por página, los que tienen más votos primero; **Ver votos** abre, en una pestaña nueva, los últimos votos de ese votante. **Quitar votos** elimina todos los votos de un votante y reconstruye las puntuaciones sin ellos, por ejemplo cuando alguien votó de mala fe. El campo acepta al votante en cualquier formato de Steam ID o como enlace del perfil, y el botón de búsqueda junto a él abre la [búsqueda de jugadores](administration.es.md#la-búsqueda-de-jugadores).
+**Votantes** lista a todos los que votaron, con su cantidad de votos y su último voto, 20 por página, los que tienen más votos primero. **Detalles** abre una ventana con los botones de ese votante: **Ver votos** abre, en una pestaña nueva, los últimos votos, **Quitar votos** los elimina todos y reconstruye las puntuaciones sin ellos, por ejemplo cuando alguien votó de mala fe, y **Bloquear** impide votar. El botón **Quitar votos** encima de la lista hace lo mismo con cualquier jugador: el campo acepta al votante en cualquier formato de Steam ID o como enlace del perfil, y el botón de búsqueda junto a él abre la [búsqueda de jugadores](administration.es.md#la-búsqueda-de-jugadores).
 
 ![La pestaña Votantes](../images/es/admin-community-voters.webp)
 
-**Bloquear** impide votar a un votante, desde el mismo campo o desde la fila del votante. Abre una ventana con dos opciones: **Solo bloquear** mantiene los votos ya dados, y **Bloquear y eliminar los votos** también los elimina y calcula las puntuaciones de nuevo sin ellos. La página de votación de un votante bloqueado pasa a decir que ya no puede votar porque los administradores revisaron las votaciones y bloquearon sus votos, y cualquier respuesta que envíe es rechazada. **Votantes bloqueados** lista a todos los que están bloqueados, desde cuándo, 20 por página, con **Desbloquear** para dejarlos votar de nuevo; los votos eliminados al bloquear no vuelven. **Añadir**, en esa pestaña, abre la ventana **Bloquear a un jugador**: bloquea a cualquiera elegido en el campo o con la búsqueda de jugadores, también a quien todavía no votó, y **Eliminar también los votos que ya dio** borra también sus votos. **Guardar** bloquea al jugador. Si el jugador tiene [cuentas relacionadas](moderation.es.md#incluir-las-cuentas-relacionadas), toda forma de bloquear pregunta antes si también hay que bloquearlas.
+**Bloquear** impide votar a un votante. Abre una ventana con dos opciones: **Solo bloquear** mantiene los votos ya dados, y **Bloquear y eliminar los votos** también los elimina y calcula las puntuaciones de nuevo sin ellos. La página de votación de un votante bloqueado pasa a decir que ya no puede votar porque los administradores revisaron las votaciones y bloquearon sus votos, y cualquier respuesta que envíe es rechazada. Un bloqueo es un [baneo](bans.es.md#qué-impide-un-baneo) de votar en el ranking de la comunidad: **Votantes bloqueados** abre la lista en la página de baneos, donde puede tener motivo y final, se puede añadir a cualquiera, incluso a quien nunca votó, y se puede retirar. Los votos eliminados al bloquear no vuelven.
+
+**Votos permitidos**, en la pestaña **Pausa**, [pausa](pauses.es.md) la votación: el ranking, los últimos votos y `!mix` continúan.
 
 ![Bloquear a un votante](../images/es/admin-community-block.webp)
-
-![La pestaña Votantes bloqueados](../images/es/admin-community-blocked.webp)
 
 Para eliminar un solo voto, abre **Últimos votos** o las pestañas **Votos recibidos** y **Votos hechos** de la página de un jugador con la sesión iniciada como administrador. Cada voto pasa a tener un botón rojo que lo elimina, y las puntuaciones se calculan de nuevo sin él, y un botón amarillo que bloquea al jugador que lo dio. Los administradores siempre ven quién votó, incluso con **Mostrar quién votó en los últimos votos** desactivado.
 

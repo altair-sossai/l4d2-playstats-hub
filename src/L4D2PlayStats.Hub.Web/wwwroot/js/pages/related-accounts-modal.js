@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var texts = relatedAccountsModalConfig.texts;
     var url = relatedAccountsModalConfig.values.relatedAccountsUrl;
     var antiCheatPrefix = relatedAccountsModalConfig.values.antiCheatPrefix;
+    var prefixes = [antiCheatPrefix, relatedAccountsModalConfig.values.bansPrefix];
     var $modal = $('#ra-modal');
     var $list = $modal.find('.ra-list');
     var accounts = [];
@@ -11,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var callback = null;
 
     function text(group, list) {
-        var key = list.indexOf(antiCheatPrefix) === 0 ? antiCheatPrefix : list;
+        var key = $.grep(prefixes, function (prefix) { return list.indexOf(prefix) === 0; })[0] || list;
 
         return texts[group][key] || texts[group][antiCheatPrefix];
     }

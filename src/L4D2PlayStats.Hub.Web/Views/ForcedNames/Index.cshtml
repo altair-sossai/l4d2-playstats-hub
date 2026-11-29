@@ -8,8 +8,9 @@
     var tabs = new AdminTabsModel(
     [
         new AdminTab(AppConsts.ForcedNamesListTab, L["Forced names"].Value, "tag", Model.Names.TotalItems),
-        new AdminTab(AppConsts.ForcedNamesRequestsTab, L["Name requests"].Value, "inbox", Model.PendingRequests)
-    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ForcedNamesListTab, AppConsts.ForcedNamesRequestsTab));
+        new AdminTab(AppConsts.ForcedNamesRequestsTab, L["Name requests"].Value, "inbox", Model.PendingRequests),
+        new AdminTab(AppConsts.PauseTab, L["Pause"].Value, "pause")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ForcedNamesListTab, AppConsts.ForcedNamesRequestsTab, AppConsts.PauseTab));
 }
 
 @section Styles {
@@ -168,6 +169,10 @@
 
             @await Html.PartialAsync("_Pagination", requestsPagination)
         }
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PauseTab)" id="@AdminTabs.PaneId(AppConsts.PauseTab)">
+        @await Html.PartialAsync("_PauseForm", new PauseTabModel(AdminTabs.Url(AppConsts.ForcedNamesUrl, AppConsts.PauseTab), SiteAction.NameRequests))
     </div>
 </div>
 

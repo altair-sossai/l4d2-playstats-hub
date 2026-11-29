@@ -1,0 +1,5 @@
+@model BanScopes
+@foreach (var scope in Model.Each())
+{
+    <span class="label label-@BanTexts.Style(scope) ban-scope">@L[BanTexts.Label(scope)]</span>
+}

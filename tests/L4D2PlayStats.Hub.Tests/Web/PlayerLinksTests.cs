@@ -1,4 +1,5 @@
 using System.Net;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models.Events;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
@@ -70,11 +71,13 @@ public class PlayerLinksTests
         await factory.SaveAsync(new ModuleSettings { Ranking = false, LiveServer = true, SiteChat = true });
 
         var administrators = await client.GetStringAsync("/admin/administrators");
-        var chatBans = await client.GetStringAsync("/admin/chat-bans");
+        await factory.RunAsync(services => services.BanAsync(HubWebFactory.Player, BanScopes.SiteChat));
+
+        var bans = await client.GetStringAsync("/admin/bans");
 
         Assert.Contains($"href=\"/player/{HubWebFactory.Administrator}\"", administrators);
         Assert.DoesNotContain($"href=\"https://steamcommunity.com/profiles/{HubWebFactory.Administrator}\"", administrators);
-        Assert.Contains("\"playerUrl\": \"/player/\"", chatBans);
+        Assert.Contains($"href=\"/player/{HubWebFactory.Player}\"", bans);
     }
 
     [TestMethod]

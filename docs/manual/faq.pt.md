@@ -56,7 +56,22 @@ Ele conta as notificações que você ainda não abriu. Abra-as ou use **Marcar 
 **Fui expulso do servidor com uma mensagem dizendo que estou banido.**
 A mensagem diz o motivo e quando o banimento termina, e **Mais > Banimentos** lista todos os banimentos. Banimentos não podem ser contestados pelo site; fale com os administradores da comunidade. Veja [Banimentos](bans.pt.md#para-jogadores).
 
+**Como peço o banimento de um jogador?**
+Na página do jogador, **Pedir banimento**. Você precisa estar logado e ter jogado com ou contra ele. Veja [Pedidos de banimento](ban-requests.pt.md#pedindo-um-banimento).
+
+**O botão de pedir banimento está desativado.**
+Passe o mouse sobre ele para ler o motivo: já existe um pedido aberto, você chegou ao limite de pedidos abertos, vocês nunca jogaram juntos, ou o jogador já está banido. Veja [Pedindo um banimento](ban-requests.pt.md#pedindo-um-banimento).
+
+**Não consigo votar, comprar ou pedir algo, e a página diz que está pausado.**
+A administração pausou para todos. O aviso diz quando reabre, se houver uma data.
+
 ## Para administradores
+
+**Quero parar os votos do ranking da comunidade e manter o ranking no site.**
+Use uma [pausa](pauses.pt.md) em vez de desligar o módulo. O mesmo vale para compras, pedidos de nome, pedidos de banimento, o chat e os comandos remotos.
+
+**Para onde foram os banimentos do chat e os votantes bloqueados?**
+Para **Administração > Banimentos**, com os outros banimentos. Escolha **Chat do site** ou **Votos da comunidade** na lista ao lado da busca. Veja [O que um banimento impede](bans.pt.md#o-que-um-banimento-impede).
 
 **Como eu adiciono outro administrador?**
 Em [Administração > Administradores](administration.pt.md#administradores), com o SteamID64 dele. Se você não conseguir mais fazer login, use `playstats-hub add-admin <SteamID64>` no Linux.

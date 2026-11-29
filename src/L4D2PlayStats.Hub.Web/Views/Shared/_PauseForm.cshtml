@@ -1,0 +1,48 @@
+@model PauseTabModel
+@inject IActionPauseService Pauses
+@inject ISiteClock SiteClock
+@{
+    var timeZone = await SiteClock.ZoneAsync();
+}
+<form method="post" asp-antiforgery="true" action="@AppConsts.PausesAdminUrl" id="pause-form" data-confirm="@L["Save this change? It applies at once for everyone."]">
+    <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+    @for (var index = 0; index < Model.Actions.Length; index++)
+    {
+        var action = Model.Actions[index];
+        var pause = await Pauses.OwnAsync(action);
+        var id = $"pause-{action}";
+
+        <div class="panel panel-default" id="@id">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L[PauseTexts.Title(action)]</h3>
+            </div>
+            <div class="panel-body">
+                <p class="text-muted">@L[PauseTexts.Help(action)]</p>
+                <input type="hidden" name="Pauses[@index].Action" value="@action">
+                <div class="checkbox">
+                    <label for="@id-allowed">
+                        <input type="checkbox" id="@id-allowed" name="Pauses[@index].Allowed" value="true" checked="@(pause == null)">
+                        <input type="hidden" name="Pauses[@index].Allowed" value="false">
+                        @L[PauseTexts.Allowed(action)]
+                    </label>
+                </div>
+                <div class="row">
+                    <div class="col-sm-8">
+                        <div class="form-group">
+                            <label for="@id-message">@L["Reason of the pause"] @FieldHelp.Tip(L["Optional. The players read it while this is off."])</label>
+                            <input class="form-control" id="@id-message" name="Pauses[@index].Message" type="text" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.PauseMessageMaxLength" value="@pause?.Message" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label for="@id-reopens">@L["Reopens on"] @FieldHelp.Tip(L["Optional, in the time zone of the site. On this date it is allowed again by itself."])</label>
+                            <input class="form-control" id="@id-reopens" name="Pauses[@index].ReopensAt" type="datetime-local" value="@ChampionshipDates.Input(pause?.ReopensAtUtc, timeZone)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @await Html.PartialAsync("_FormSaveButton")
+</form>

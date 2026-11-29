@@ -1,4 +1,8 @@
 @model CommunityVotesViewModel
+@inject IActionPauseService Pauses
+@{
+    var votesPaused = await Pauses.IsPausedAsync(SiteAction.CommunityVotes);
+}
 
 @{
     ViewData["PageMetadata"] = new PageMetadata
@@ -25,9 +29,12 @@
         <a class="btn btn-sm btn-default" href="/community">
             <span class="glyphicon glyphicon-list"></span> @L["Community ranking"]
         </a>
-        <a class="btn btn-sm btn-success" href="@AppConsts.CommunityVotePage">
-            <span class="glyphicon glyphicon-thumbs-up"></span> @L["Vote now"]
-        </a>
+        @if (!votesPaused)
+        {
+            <a class="btn btn-sm btn-success" href="@AppConsts.CommunityVotePage">
+                <span class="glyphicon glyphicon-thumbs-up"></span> @L["Vote now"]
+            </a>
+        }
     </div>
 </div>
 
@@ -125,9 +132,12 @@
 {
     <div class="jumbotron text-center">
         <p>@L["There are no votes to show yet."]</p>
-        <a class="btn btn-success btn-lg" href="@AppConsts.CommunityVotePage">
-            <span class="glyphicon glyphicon-thumbs-up"></span> @L["Vote now"]
-        </a>
+        @if (!votesPaused)
+        {
+            <a class="btn btn-success btn-lg" href="@AppConsts.CommunityVotePage">
+                <span class="glyphicon glyphicon-thumbs-up"></span> @L["Vote now"]
+            </a>
+        }
     </div>
 }
 else

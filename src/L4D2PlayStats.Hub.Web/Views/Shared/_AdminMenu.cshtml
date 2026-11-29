@@ -25,11 +25,13 @@
 
     servers.Add((AppConsts.ForcedNamesUrl, L["Forced names"].Value, L["Forced names"].Value, "tag"));
 
-    if (modules.IsEnabled(HubModule.Bans))
-        servers.Add((AppConsts.BansAdminUrl, L["Bans"].Value, L["Bans"].Value, "~/imgs/menu/bans.svg"));
+    servers.Add((AppConsts.BansAdminUrl, L["Bans"].Value, L["Bans"].Value, "~/imgs/menu/bans.svg"));
+
+    if (modules.IsEnabled(HubModule.BanRequests))
+        servers.Add((AppConsts.BanReportsAdminUrl, L["Ban requests"].Value, L["Ban requests"].Value, "inbox"));
 
     if (modules.IsEnabled(HubModule.SiteChat))
-        servers.Add((AppConsts.ChatBansUrl, L["Chat bans"].Value, L["Chat bans"].Value, "~/imgs/menu/chat-bans.svg"));
+        servers.Add((AppConsts.SiteChatAdminUrl, L["Site chat"].Value, L["Site chat"].Value, "~/imgs/menu/chat-bans.svg"));
 
     var ranking = new List<(string Url, string Title, string Page, string Icon)>
     {

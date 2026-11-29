@@ -54,6 +54,15 @@
         return deferred.promise();
     };
 
+    Hub.showModal = function (modal) {
+        var $details = $('#details-modal');
+
+        if ($details.hasClass('in'))
+            $details.one('hidden.bs.modal', function () { $(modal).modal('show'); }).modal('hide');
+        else
+            $(modal).modal('show');
+    };
+
     function confirmSettings($element) {
         return {
             text: $element.attr('data-confirm'),

@@ -1,0 +1,109 @@
+.ban-report-reason {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    margin-bottom: 15px;
+}
+
+.ban-report-reason a {
+    text-decoration: underline;
+}
+
+.ban-report-excerpt {
+    overflow-wrap: anywhere;
+}
+
+.ban-report-progress {
+    margin-bottom: 5px;
+}
+
+.ban-report-counts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.ban-report-ballot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.ban-report-ballot .btn {
+    flex: 1 1 150px;
+}
+
+.ban-report-proposal {
+    margin-bottom: 15px;
+}
+
+.ban-report-ban-reason {
+    display: block;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.ban-report-avatar {
+    width: 40px;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+.ban-report-sub {
+    display: block;
+    opacity: .7;
+}
+
+.ban-report-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+    .ban-report-head > img {
+        width: 56px;
+        border-radius: 5px;
+    }
+
+.ban-report-title {
+    flex: 1 1 150px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .ban-report-title h3 {
+        margin: 0 0 4px;
+    }
+
+.ban-report-decision .dropdown-menu {
+    max-width: calc(100vw - 30px);
+}
+
+    .ban-report-decision .dropdown-menu > li > a {
+        white-space: normal;
+    }
+
+.ban-report-by {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+}
+
+.ban-report-answer {
+    margin: 15px 0 0;
+}
+
+.ban-report-until {
+    margin: 12px 0 0;
+}
+
+.ban-report-sign-in {
+    white-space: normal;
+}

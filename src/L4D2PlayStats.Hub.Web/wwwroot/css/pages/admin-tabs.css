@@ -5,3 +5,14 @@
     .admin-tabs .badge {
         margin-left: 4px;
     }
+
+@media screen and (max-width: 700px) {
+    .admin-tabs {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+        .admin-tabs > li > a {
+            padding: 8px 10px;
+        }
+}

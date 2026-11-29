@@ -1,0 +1,14 @@
+@model BanReportPageModel
+@{
+    var report = Model.Report;
+    var ends = report.BanEndsAtUtc != null ? L["until {0}", Display.DateTime(report.BanEndsAtUtc.Value, Model.TimeZone)].Value : L[BanDurations.Label(report.BanMinutes ?? 0)].Value;
+}
+<div class="ban-report-proposal">
+    <strong>@(report.Status == BanReportStatus.Banned ? L["Ban applied"] : L["Proposed ban"]):</strong>
+    @await Html.PartialAsync("_BanScopeLabels", report.Scopes)
+    <span>@ends</span>
+    @if (!string.IsNullOrWhiteSpace(report.BanReason))
+    {
+        <span class="ban-report-ban-reason">@report.BanReason</span>
+    }
+</div>

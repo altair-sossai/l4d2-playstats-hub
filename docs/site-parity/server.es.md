@@ -35,7 +35,7 @@ Estado: `done` (mismo contenido y aspecto), `adapted` (presente, cambiado por el
 | Parcial `/server/players` | `Web/Controllers/ServerController.cs:40` | adapted | Ahora `/servers/{publicId}/players`, con la misma redirección. |
 | Parcial `/server/feed?after=`, 204 cuando no hay nada nuevo | `Web/Controllers/ServerController.cs:48` | adapted | Ahora `/servers/{publicId}/feed?after=`, que sigue respondiendo 204 cuando no hay nada nuevo, con la misma redirección. `after` es la secuencia del feed en lugar de los ticks del elemento (ver "Elementos nuevos añadidos"). |
 | `/connect` redirige a `steam://connect/<ip>` | `Web/Controllers/ConnectController.cs:8` | done | Ya está en `SiteController`: va al servidor con más jugadores, o a `/servers` cuando ningún servidor tiene dirección. |
-| Página de administrador `/chat-bans` | `Web/Controllers/ChatBansController.cs:17` | adapted | Ahora `/admin/chat-bans`, como todas las páginas de administrador del hub. `/chat-bans` redirige allí de forma permanente, conservando la query string. |
+| Página de administrador `/chat-bans` | `Web/Controllers/ChatBansController.cs:17` | adapted | Ahora `/admin/site-chat` (mensajes recientes y límites) y `/admin/bans` (los baneos, con los demás). `/chat-bans` redirige allí de forma permanente, conservando la query string. |
 | Elemento del menú "Servidor" activo (`ViewBag.Server`) | `Web/Controllers/ServerController.cs:19` | done |  |
 | Elementos del menú "Admin" y "Baneos del chat" activos | `Web/Controllers/ChatBansController.cs:20` | done |  |
 

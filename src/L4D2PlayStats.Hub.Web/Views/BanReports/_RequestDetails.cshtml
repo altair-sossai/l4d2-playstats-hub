@@ -1,0 +1,24 @@
+@model BanReportPageModel
+@{
+    var report = Model.Report;
+    var rows = new List<DetailsRow>
+    {
+        new(L["Player"].Value, $"{Model.Name} · {SteamIds.DisplaySteamId(report.CommunityId)}"),
+        new(L["Requested by"].Value, Model.Requester),
+        new(L["Date"].Value, Display.DateTime(report.CreatedAtUtc, Model.TimeZone)),
+        new(L["Matches of the two"].Value, Model.Encounters.LastAt == null ? L["No match found"].Value : L["{0} together, {1} against, the last on {2}", Model.Encounters.Together, Model.Encounters.Against, Model.Encounters.LastAt.Value.ToString(AppConsts.ShortDateFormat, CultureInfo.CurrentCulture)].Value)
+    };
+
+    if (report.VotingStartedAtUtc != null)
+    {
+        rows.Add(new DetailsRow(L["Vote opened by"].Value, $"{DisplayNames.Apply(report.OpenedBy, report.OpenedByName) ?? "—"}, {Display.DateTime(report.VotingStartedAtUtc.Value, Model.TimeZone)}"));
+        rows.Add(new DetailsRow(L["To approve"].Value, L["{0} votes, {1}% in favor", report.MinimumVotes, report.MinimumPercent].Value));
+    }
+
+    if (report.VotingClosedAtUtc != null)
+        rows.Add(new DetailsRow(L["The vote ended on"].Value, Display.DateTime(report.VotingClosedAtUtc.Value, Model.TimeZone)));
+
+    if (report.ClosedAtUtc != null)
+        rows.Add(new DetailsRow(L["Closed on"].Value, report.ClosedByName == null ? Display.DateTime(report.ClosedAtUtc.Value, Model.TimeZone) : $"{Display.DateTime(report.ClosedAtUtc.Value, Model.TimeZone)}, {L["by {0}", DisplayNames.Apply(report.ClosedBy, report.ClosedByName)!].Value}"));
+}
+@await Html.PartialAsync("_DetailsList", rows)

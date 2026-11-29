@@ -1,0 +1,19 @@
+@model long
+@inject IBanReportViewService BanReports
+@{
+    var button = await BanReports.ButtonAsync(Model, Context.RequestAborted);
+}
+@if (button is { Obstacle: null })
+{
+    <a class="btn btn-default btn-sm btn-block ban-report-button" href="@button.Url" style="margin-top: 5px">
+        <span class="glyphicon glyphicon-flag"></span> @L["Ask for a ban"]
+    </a>
+}
+else if (button != null)
+{
+    <span style="display: block; margin-top: 5px" data-toggle="tooltip" data-container="body" title="@L[button.Obstacle!]">
+        <button class="btn btn-default btn-sm btn-block ban-report-button" type="button" disabled style="pointer-events: none">
+            <span class="glyphicon glyphicon-flag"></span> @L["Ask for a ban"]
+        </button>
+    </span>
+}

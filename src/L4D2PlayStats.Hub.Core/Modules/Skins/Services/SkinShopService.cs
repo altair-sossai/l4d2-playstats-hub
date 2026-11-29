@@ -5,9 +5,13 @@ using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Models;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Enums;
@@ -24,6 +28,8 @@ public class SkinShopService(
     IClock clock,
     ISkinStarsService skinStarsService,
     ISkinService skinService,
+    IActionPauseService pauseService,
+    IBanService banService,
     ILogger<SkinShopService> logger,
     INotificationService notifications) : ISkinShopService
 {
@@ -125,6 +131,12 @@ public class SkinShopService(
     {
         return LockedAsync(async () =>
         {
+            if (await pauseService.IsPausedAsync(SiteAction.SkinPurchases, cancellationToken))
+                return SkinShopResult.Of(SkinShopStatus.Paused);
+
+            if (await banService.IsBannedAsync(communityId, BanScopes.SkinPurchases, cancellationToken))
+                return SkinShopResult.Of(SkinShopStatus.Banned);
+
             var skin = await skinService.FindAsync(skinId, cancellationToken);
             if (skin is not { Available: true })
                 return SkinShopResult.Of(SkinShopStatus.SkinNotFound);
@@ -168,6 +180,9 @@ public class SkinShopService(
     {
         return LockedAsync(async () =>
         {
+            if (await pauseService.IsPausedAsync(SiteAction.SkinEquipment, cancellationToken))
+                return SkinShopResult.Of(SkinShopStatus.Paused);
+
             var skin = await skinService.FindAsync(skinId, cancellationToken);
             if (skin == null)
                 return SkinShopResult.Of(SkinShopStatus.SkinNotFound);
@@ -186,6 +201,9 @@ public class SkinShopService(
     {
         return LockedAsync(async () =>
         {
+            if (await pauseService.IsPausedAsync(SiteAction.SkinEquipment, cancellationToken))
+                return SkinShopResult.Of(SkinShopStatus.Paused);
+
             var name = weapon?.Trim();
 
             if (string.IsNullOrEmpty(name) || !await dbContext.Set<Skin>().AnyAsync(skin => skin.Weapon == name, cancellationToken))

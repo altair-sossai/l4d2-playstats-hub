@@ -1,0 +1,29 @@
+@model BanReportStatus
+
+@switch (Model)
+{
+    case BanReportStatus.Pending:
+        <span class="label label-warning">@L["BanReport.Pending"]</span>
+        break;
+    case BanReportStatus.Voting:
+        <span class="label label-info">@L["BanReport.Voting"]</span>
+        break;
+    case BanReportStatus.AwaitingDecision:
+        <span class="label label-primary">@L["BanReport.AwaitingDecision"]</span>
+        break;
+    case BanReportStatus.Banned:
+        <span class="label label-danger">@L["BanReport.Banned"]</span>
+        break;
+    case BanReportStatus.Rejected:
+        <span class="label label-success">@L["BanReport.Rejected"]</span>
+        break;
+    case BanReportStatus.Cancelled:
+        <span class="label label-default">@L["BanReport.Cancelled"]</span>
+        break;
+    case BanReportStatus.Superseded:
+        <span class="label label-default">@L["BanReport.Superseded"]</span>
+        break;
+    default:
+        <span class="label label-default">@L["BanReport.Refused"]</span>
+        break;
+}

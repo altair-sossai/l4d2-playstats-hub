@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const fixtures = require('./fixtures');
 const { sleep } = require('./browser');
-const { detailsOnAPhone } = require('./phone');
+const { closeDetails, detailsOnAPhone, openDetails } = require('./phone');
 
 const desktop = 1280;
 const phone = 390;
@@ -114,7 +114,8 @@ function banChecks(context) {
                 expect((await successText(browser)).includes('The ban was saved'), 'Banning shows no confirmation');
                 expect(await browser.eval(`document.querySelector('.ban-row[data-community-id="${player}"] .ban-reason').innerText.includes('E2E wallhack')`), 'The active list does not show the reason');
 
-                await browser.click(`.ban-row[data-community-id="${player}"] [data-ban-edit]`, { settle: 100 });
+                await openDetails(browser, `.ban-row[data-community-id="${player}"]`);
+                await browser.click('#details-modal [data-ban-edit]', { settle: 100 });
                 await browser.modalShown('#ban-edit-modal');
                 expect(await browser.eval(`$('#ban-edit-reason').val() === 'E2E wallhack' && $('#ban-edit-duration').val() === 'custom' && !!$('#ban-edit-ends').val()`), 'The edit window does not bring the reason and the end of the ban');
                 await browser.fill({ '#ban-edit-duration': 'custom', '#ban-edit-ends': '2099-03-04T05:06', '#ban-edit-reason': 'E2E aimbot' });
@@ -125,7 +126,8 @@ function banChecks(context) {
 
                 expect(edited.includes('E2E aimbot') && edited.includes('2099'), `The edited ban shows "${edited}"`);
 
-                await browser.click(`.ban-row[data-community-id="${player}"] [data-ban-lift]`, { settle: 100 });
+                await openDetails(browser, `.ban-row[data-community-id="${player}"]`);
+                await browser.click('#details-modal [data-ban-lift]', { settle: 100 });
                 await browser.modalShown('#ban-lift-modal');
                 await browser.fill({ '#ban-lift-reason': 'E2E mistake' });
                 await browser.submit('#ban-lift-modal [type=submit]');
@@ -133,7 +135,8 @@ function banChecks(context) {
 
                 expect(!(await rows(browser, 'active')).includes(player), 'The lifted ban is still on the active list');
                 await browser.click('.admin-tabs a[data-admin-tab="ended"]', { settle: 300 });
-                expect(await browser.eval(`$('#tab-ended').is(':visible') && document.querySelector('#tab-ended .ban-ended-row[data-community-id="${player}"]').innerText.includes('E2E mistake')`), 'The Ended tab does not show the lifted ban with the reason');
+                expect(await browser.eval(`$('#tab-ended').is(':visible')`) && (await openDetails(browser, `#tab-ended .ban-ended-row[data-community-id="${player}"]`)).includes('E2E mistake'), 'The Ended tab does not show the lifted ban with the reason');
+                await closeDetails(browser);
                 expect(await browser.eval(`location.search.includes('tab=ended')`), 'Opening the Ended tab does not keep it in the address');
                 await shot(browser, context, 'bans-admin-ended');
 
@@ -193,7 +196,7 @@ function banChecks(context) {
                 await as(browser, fixtures.admin, desktop, '/admin/bans?tab=alerts');
                 await ok(browser, 'The alerts tab');
                 expect(await browser.eval(`$('#tab-alerts').is(':visible')`), 'The address with tab=alerts does not open the Alerts tab');
-                expect(await browser.eval(`document.querySelector('.ban-row[data-community-id="${banned}"]').innerText.includes('Server')`), 'The ban of the game server does not say it came from the server');
+                expect(await browser.eval(`document.querySelector('.ban-row[data-community-id="${banned}"] template').content.textContent.includes('Server')`), 'The ban of the game server does not say it came from the server');
 
                 const alerts = await rows(browser, 'alerts');
 
@@ -201,7 +204,8 @@ function banChecks(context) {
                 expect(await browser.eval(`document.querySelector('.admin-tabs a[data-admin-tab="alerts"] .badge').innerText.trim()`) === '2', 'The Alerts tab does not count the two alerts');
                 await shot(browser, context, 'bans-admin-alerts');
 
-                await openAdd(browser, `.ban-alert-row[data-community-id="${first}"] [data-ban-add]`);
+                await openDetails(browser, `.ban-alert-row[data-community-id="${first}"]`);
+                await openAdd(browser, '#details-modal [data-ban-add]');
                 expect(await browser.eval(`$('#ban-player').val() === ${quote(first)} && $('#ban-add-reason').val().startsWith('Related account of') && $('#ban-add-duration').val() === '0' && !!$('#ban-related-to').val()`), 'Banning from an alert does not fill the player, the reason, the duration and the banned account');
                 const loaded = browser.page.waitFor('Page.loadEventFired');
 
@@ -224,7 +228,8 @@ function banChecks(context) {
 
                 await browser.open('/admin/bans?tab=alerts');
                 expect(!(await rows(browser, 'alerts')).includes(first), 'The alert of the banned account is still on the list');
-                await browser.submit(`.ban-alert-row[data-community-id="${second}"] form`);
+                await openDetails(browser, `.ban-alert-row[data-community-id="${second}"]`);
+                await browser.submit('#details-modal form');
                 await ok(browser, 'Ignoring an alert');
                 expect(await browser.eval(`location.search.includes('tab=alerts')`), 'Ignoring an alert did not go back to the Alerts tab');
                 expect((await rows(browser, 'alerts')).length === 0, 'The ignored alert is still on the list');
@@ -248,7 +253,7 @@ function banChecks(context) {
                 await ok(browser, 'Importing banned_user.cfg');
 
                 expect((await successText(browser)).includes('1 added') || (await browser.eval(`document.querySelector('.alert-warning') && document.querySelector('.alert-warning').innerText.includes('1 added')`)), 'The import does not say one ban was added');
-                expect(await browser.eval(`document.querySelector('.ban-row[data-community-id="${imported}"]').innerText.includes('Imported')`), 'The imported ban is not on the list as imported');
+                expect(await browser.eval(`document.querySelector('.ban-row[data-community-id="${imported}"] template').content.textContent.includes('Imported')`), 'The imported ban is not on the list as imported');
             }
         },
         {

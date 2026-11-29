@@ -15,5 +15,6 @@ public static partial class AppConsts
     public const string BanFileLinePattern = @"^\s*banid\s+(\d+)\s+(\S+)";
     public const string BanFileDateFormat = "yyyy-MM-dd";
     public const string BansPath = "/bans";
+    public const string BanReportsPath = "/bans/requests";
     public const string BansAlertsPath = "/admin/bans?tab=alerts";
 }

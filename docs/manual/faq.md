@@ -56,7 +56,22 @@ It counts the notifications you did not open yet. Open them, or use **Mark all a
 **I was kicked from the server with a message that I am banned.**
 The message tells the reason and when the ban ends, and **More > Bans** lists every ban. Bans cannot be contested on the site; talk to the administrators of the community. See [Bans](bans.md#for-players).
 
+**How do I ask for the ban of a player?**
+On the page of the player, **Ask for a ban**. You need to be signed in and to have played with or against them. See [Ban requests](ban-requests.md#asking-for-a-ban).
+
+**The button to ask for a ban is disabled.**
+Hold the mouse over it to read why: there is already an open request, you reached your limit of open requests, you never played together, or the player is already banned. See [Asking for a ban](ban-requests.md#asking-for-a-ban).
+
+**I cannot vote, buy or ask for something, and the page says it is paused.**
+The administration paused it for everyone. The warning says when it opens again, if there is a date.
+
 ## For administrators
+
+**I want to stop the votes of the community ranking and keep the ranking on the site.**
+Use a [pause](pauses.md) instead of turning off the module. The same goes for purchases, name requests, ban requests, the chat and the remote commands.
+
+**Where did the chat bans and the blocked voters go?**
+To **Administration > Bans**, with the other bans. Choose **Site chat** or **Community votes** in the list next to the search. See [What a ban blocks](bans.md#what-a-ban-blocks).
 
 **How do I add another administrator?**
 In [Administration > Administrators](administration.md#administrators), with their SteamID64. If you cannot sign in any more, use `playstats-hub add-admin <SteamID64>` on Linux.

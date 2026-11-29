@@ -1,14 +1,18 @@
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 
-public class ChampionshipJoinService(HubDbContext dbContext, IClock clock, IChampionshipLogService log, IChampionshipNotificationService notify) : IChampionshipJoinService
+public class ChampionshipJoinService(HubDbContext dbContext, IClock clock, IActionPauseService pauseService, IBanService banService, IChampionshipLogService log, IChampionshipNotificationService notify) : IChampionshipJoinService
 {
     public bool IsOpen(Championship championship)
     {
@@ -31,6 +35,12 @@ public class ChampionshipJoinService(HubDbContext dbContext, IClock clock, ICham
 
     public async Task<ChampionshipJoinRequest> AskAsync(int championshipId, long communityId, string? message, CancellationToken cancellationToken = default)
     {
+        if (await pauseService.IsPausedAsync(SiteAction.ChampionshipRequests, cancellationToken))
+            throw new ChampionshipException(AppConsts.ChampionshipRequestsPausedMessage);
+
+        if (await banService.IsBannedAsync(communityId, BanScopes.Championships, cancellationToken))
+            throw new ChampionshipException(AppConsts.ChampionshipsBannedMessage);
+
         var championship = await Load(championshipId, cancellationToken);
 
         if (championship.Participants.Any(participant => participant.CommunityId == communityId))

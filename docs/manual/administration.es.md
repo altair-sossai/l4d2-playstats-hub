@@ -12,7 +12,7 @@ Esta página cubre la vista general, los servidores de juego, los módulos, la c
 | Modos de juego, Campañas | [Modos de juego y campañas](game-modes-and-campaigns.es.md) |
 | Compras, Precios, Catálogo, Ajustes de la tienda | [Tienda de skins de armas > Para administradores](skin-shop.es.md#para-administradores) |
 | Ranking de la comunidad | [Ranking de la comunidad > Para administradores](community-ranking.es.md#para-administradores) |
-| Baneos de chat, Comandos remotos, Conexiones de jugadores, Nombres forzados | [Moderación](moderation.es.md) |
+| Chat del sitio, Comandos remotos, Conexiones de jugadores, Nombres forzados | [Moderación](moderation.es.md) |
 | Ajustes del Anti-Cheat | [Anti-Cheat > Para administradores](anti-cheat.es.md#para-administradores) |
 | Campeonatos | [Campeonatos > Para administradores](championships.es.md#para-administradores) |
 | Baneos | [Baneos > Para administradores](bans.es.md#para-administradores) |
@@ -38,7 +38,7 @@ Todas las páginas de administración tienen el mismo menú a la izquierda, con 
 | Grupo | Páginas |
 |---|---|
 | Sitio | Vista general, Configuración, Módulos, Administradores, Copia de seguridad |
-| Servidores de juego | Servidores de juego, Comandos remotos, Conexiones de jugadores, Nombres forzados, Baneos, Baneos de chat |
+| Servidores de juego | Servidores de juego, Comandos remotos, Conexiones de jugadores, Nombres forzados, Baneos, Chat del sitio |
 | Ranking | Modos de juego, Campañas, Patentes, Ranking de la comunidad |
 | Campeonatos | Campeonatos |
 | Tienda de skins | Compras, Precios, Catálogo, Ajustes de la tienda |
@@ -102,15 +102,18 @@ El núcleo siempre está activado: el registro de servidores de juego, la subida
 |---|---|---|---|---|
 | Ranking y estadísticas | Ranking, partidas, jugadores, patentes, castigos y las páginas dentro del juego. | | Activado | La primera página muestra un texto corto de bienvenida. Las partidas se siguen construyendo a partir de los archivos, sin que se vean. Los enlaces de jugador siguen abriendo la [página básica del jugador](players.es.md#un-jugador-sin-estadísticas), con el perfil de Steam, pero sin estadísticas. |
 | Servidor en vivo | La partida en curso en cada servidor. | | Activado | No hay elemento **Servidor** en el menú. Los datos en vivo de los plugins se rechazan. Las cuentas relacionadas y las conexiones de jugadores no se muestran, elijas lo que elijas en [Privacidad](#privacidad). |
-| Chat del sitio | Escribir en el chat del juego desde la página en vivo, y los baneos del chat. | Servidor en vivo | Desactivado | No hay cuadro de chat en la página en vivo ni página **Baneos de chat**. |
+| Chat del sitio | Escribir en el chat del juego desde la página en vivo, los límites y los baneos del chat. | Servidor en vivo | Desactivado | No hay cuadro de chat en la página en vivo ni página **Chat del sitio**. |
 | Comandos remotos | Comandos que los administradores envían desde el sitio a un servidor de juego. | Servidor en vivo | Desactivado | No hay página **Comandos remotos** ni terminal en la página en vivo. |
 | Tienda de skins de armas | Estrellas, compras, regalos y skins equipadas. | Ranking | Desactivado | No hay elemento **Skins** en el menú, ni estrellas en la barra del menú, ni pestaña Skins en la página del jugador. El servidor de juego no recibe skins. |
 | Ranking de la comunidad | Votación por parejas y su ranking. | | Desactivado | No hay elemento **Comunidad** en el menú. |
 | Anti-Cheat | La página con la descarga y las instrucciones del Anti-Cheat, y quién debe usar el Anti-Cheat en los servidores de juego. | | Desactivado | No hay elemento **Anti-Cheat** en el menú ni página **Ajustes del Anti-Cheat**. El plugin de anti-cheat no recibe modo ni listas del sitio. |
 | Campeonatos | Campeonatos con participantes, equipos, draft, fases, cuadros, fechas y resultados. | | Desactivado | No hay elemento **Campeonatos** en el menú ni página **Campeonatos** en la administración. |
-| Baneos | Los jugadores baneados de los servidores, los baneos dados en el juego y las alertas de cuentas relacionadas. | | Desactivado | No hay elemento **Baneos** en el menú **Más**, ni aviso en las páginas de los jugadores, ni página **Baneos** en la administración. Los servidores dejan entrar a todos. |
+| Baneos | Los jugadores baneados de los servidores, los baneos dados en el juego y las alertas de cuentas relacionadas. | | Desactivado | No hay elemento **Baneos** en el menú **Más**, ni aviso en las páginas de los jugadores, ni importación, ni alertas. La página **Baneos** de la administración sigue para lo que impiden los otros módulos. Los servidores dejan entrar a todos. |
+| Solicitudes de baneo | Los jugadores [piden un baneo](ban-requests.es.md), y la comunidad vota. | Baneos | Desactivado | No hay página **Solicitudes de baneo** ni botón en las páginas de los jugadores. El tiempo de las votaciones se detiene. |
 
 Un módulo cuyo requisito está desactivado se comporta como desactivado, aunque su propia casilla esté marcada.
+
+Para detener una acción y mantener visible el módulo, usa una [pausa](pauses.es.md). **Modo de solo lectura**, debajo de los módulos, pausa todas las acciones de los jugadores.
 
 ## Configuración
 

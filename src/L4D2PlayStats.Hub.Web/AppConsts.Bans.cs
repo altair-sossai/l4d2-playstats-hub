@@ -12,6 +12,8 @@ public static partial class AppConsts
     public const string BansAlertsTab = "alerts";
     public const string BansEndedPageQuery = "endedPage";
     public const string BansAlertsPageQuery = "alertsPage";
+    public const string BansScopeQuery = "blocks";
+    public const string BansAddQuery = "add";
     public const string BanPermanentDuration = "0";
     public const string BanCustomDuration = "custom";
     public const string BanVoteCommand = "sm_voteban";
@@ -20,9 +22,12 @@ public static partial class AppConsts
     public const string BanLiftedTempData = "BanLifted";
     public const string BanAlertIgnoredTempData = "BanAlertIgnored";
     public const string BansImportedTempData = "BansImported";
-    public const string BanAlreadyActiveMessage = "This player is already banned. Edit the ban on the list instead.";
+    public const string BanAlreadyActiveMessage = "Another active ban of this player already blocks part of what you chose. Edit that ban on the list instead.";
     public const string BanInvalidEndMessage = "Choose when the ban ends: a date in the future, or permanent.";
     public const string BanNotFoundMessage = "This ban is no longer active.";
+    public const string BanInvalidScopesMessage = "Choose what the ban blocks.";
+    public const string BanRequestsRefusedTempData = "BanRequestsRefused";
+    public const string BanBlockedRefusal = "The administration blocked you from asking for bans.";
     public const string BanAlertNotFoundMessage = "This alert was already handled.";
     public const string BanBadRequestMessage = "A valid player is required";
     public const string BanDateFormat = "yyyy-MM-dd HH:mm";

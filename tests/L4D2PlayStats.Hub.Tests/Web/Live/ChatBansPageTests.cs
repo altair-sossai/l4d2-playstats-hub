@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Settings;
@@ -13,7 +14,7 @@ namespace L4D2PlayStats.Hub.Tests.Web.Live;
 public class ChatBansPageTests
 {
     private const long Alice = 76561198000000001;
-    private const string Page = "/admin/chat-bans";
+    private const string Page = "/admin/site-chat";
     private const string Api = "/api/chat-bans";
 
     [TestMethod]
@@ -25,7 +26,7 @@ public class ChatBansPageTests
         await factory.CompleteSetupAsync();
         await factory.EnableAsync();
 
-        var response = await HubWebFactory.PostFormAsync(client, Page, "/admin/chat-bans/limits", new Dictionary<string, string>
+        var response = await HubWebFactory.PostFormAsync(client, Page, "/admin/site-chat/limits", new Dictionary<string, string>
         {
             ["GlobalCooldownInSeconds"] = "5",
             ["UserCooldownInSeconds"] = "-3",
@@ -51,7 +52,7 @@ public class ChatBansPageTests
         await factory.CompleteSetupAsync();
         await factory.EnableAsync();
 
-        var response = await player.PostAsync("/admin/chat-bans/limits", new FormUrlEncodedContent(new Dictionary<string, string> { ["GlobalCooldownInSeconds"] = "0" }));
+        var response = await player.PostAsync("/admin/site-chat/limits", new FormUrlEncodedContent(new Dictionary<string, string> { ["GlobalCooldownInSeconds"] = "0" }));
         var limits = await factory.RunAsync(services => services.GetRequiredService<ISettingsService>().GetAsync<SiteChatSettings>());
 
         Assert.AreNotEqual(HttpStatusCode.OK, response.StatusCode);
@@ -59,35 +60,33 @@ public class ChatBansPageTests
     }
 
     [TestMethod]
-    public async Task ThePageListsTheBansWithEverythingTheDetailsNeed()
+    public async Task ThePageListsWhoWroteRecentlyAndLeadsToTheBans()
     {
         using var factory = new LiveWebFactory();
         using var client = factory.Client(HubWebFactory.Administrator);
 
         await factory.CompleteSetupAsync();
         await factory.EnableAsync();
-        await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(Alice, "AliceTheSpammer", "Flooding the chat", HubWebFactory.Administrator, "TheAdmin"));
 
-        var page = await client.GetStringAsync(Page);
+        var credentials = await factory.CreateServerAsync();
 
-        Assert.Contains("data-community-id=\"76561198000000001\"", page);
-        Assert.Contains("data-name=\"AliceTheSpammer\"", page);
-        Assert.Contains("data-avatar=\"/avatar/76561198000000001\"", page);
-        Assert.Contains("data-steam-id=\"STEAM_1:1:19867136\"", page);
-        Assert.Contains("data-profile-url=\"https://steamcommunity.com/profiles/76561198000000001\"", page);
-        Assert.Contains("data-reason=\"Flooding the chat\"", page);
-        Assert.Contains("data-banned-by=\"TheAdmin\"", page);
-        Assert.Contains("by TheAdmin", page);
+        await factory.RunAsync(services => services.GetRequiredService<ISiteChatService>().SendAsync(credentials.Server, new SiteChatUser(Alice, "AliceTheChatter"), "buy my skins"));
+        factory.Clock.Advance(TimeSpan.FromMinutes(1));
+        await factory.RunAsync(services => services.GetRequiredService<ISiteChatService>().SendAsync(credentials.Server, new SiteChatUser(Alice + 1, "BobTheChatter"), "hello"));
+        await factory.RunAsync(services => services.BanAsync(Alice, BanScopes.SiteChat, "Flooding the chat", "AliceTheChatter"));
+
+        var page = System.Net.WebUtility.HtmlDecode(await client.GetStringAsync(Page));
+
+        Assert.Contains("buy my skins", page);
+        Assert.Contains("BobTheChatter", page);
+        Assert.Contains($"/admin/bans?add={Alice + 1}&blocks=SiteChat", page);
+        Assert.DoesNotContain($"/admin/bans?add={Alice}&blocks=SiteChat", page);
         Assert.Contains("players banned from the chat", page);
-        Assert.Contains("id=\"cb-details-modal\"", page);
-        Assert.Contains("id=\"cb-add-modal\"", page);
-        Assert.Contains("id=\"pp-modal\"", page);
-        Assert.Contains("Showing 1&#x2013;1 of 1", page);
-        Assert.DoesNotContain("bootstrap.bundle", page);
+        Assert.Contains("id=\"pause-SiteChat\"", page);
     }
 
     [TestMethod]
-    public async Task TheSearchLooksAtNameSteamIdAndReasonAndThePagesHaveTwentyBans()
+    public async Task TheOldAddressesLeadToTheBansOfTheChat()
     {
         using var factory = new LiveWebFactory();
         using var client = factory.Client(HubWebFactory.Administrator);
@@ -95,40 +94,32 @@ public class ChatBansPageTests
         await factory.CompleteSetupAsync();
         await factory.EnableAsync();
 
-        await factory.RunAsync(async services =>
+        foreach (var old in new[] { "/admin/chat-bans", "/chat-bans" })
         {
-            var bans = services.GetRequiredService<IChatBanService>();
+            var response = await client.GetAsync(old);
 
-            for (var index = 0; index < 25; index++)
-            {
-                factory.Clock.Advance(TimeSpan.FromMinutes(1));
+            Assert.AreEqual(HttpStatusCode.MovedPermanently, response.StatusCode);
+            Assert.AreEqual("/admin/bans?blocks=SiteChat", response.Headers.Location?.OriginalString);
+        }
+    }
 
-                await bans.SaveAsync(Alice + index, $"Banned{index:00}Player", index == 7 ? "Selling accounts" : null, HubWebFactory.Administrator, "TheAdmin");
-            }
-        });
+    [TestMethod]
+    public async Task TheBansOfTheChatAreOnTheBansPageEvenWithTheBansModuleOff()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client(HubWebFactory.Administrator);
 
-        var first = await client.GetStringAsync(Page);
-        var second = await client.GetStringAsync($"{Page}?page=2");
-        var byName = await client.GetStringAsync($"{Page}?q=banned03");
-        var byReason = await client.GetStringAsync($"{Page}?q=selling");
-        var bySteamId = await client.GetStringAsync($"{Page}?q={Alice + 11}");
-        var nothing = await client.GetStringAsync($"{Page}?q=nobody");
+        await factory.CompleteSetupAsync();
+        await factory.EnableAsync();
+        await factory.RunAsync(services => services.BanAsync(Alice, BanScopes.SiteChat, "Flooding the chat", "AliceTheSpammer"));
 
-        Assert.Contains("Showing 1&#x2013;20 of 25", first);
-        Assert.Contains("Banned24Player", first);
-        Assert.DoesNotContain("Banned04Player", first);
-        Assert.Contains("Showing 21&#x2013;25 of 25", second);
-        Assert.Contains("Banned04Player", second);
-        Assert.Contains("/admin/chat-bans?page=2", first);
-        Assert.Contains("Banned03Player", byName);
-        Assert.DoesNotContain("Banned04Player", byName);
-        Assert.Contains("Banned07Player", byReason);
-        Assert.Contains("Selling accounts", byReason);
-        Assert.Contains("No reason given", byName);
-        Assert.Contains("Banned11Player", bySteamId);
-        Assert.DoesNotContain("Banned12Player", bySteamId);
-        Assert.Contains("No chat bans found.", nothing);
-        Assert.Contains("Clear filters", nothing);
+        var page = await client.GetStringAsync("/admin/bans?blocks=SiteChat");
+
+        Assert.Contains("AliceTheSpammer", page);
+        Assert.Contains("Flooding the chat", page);
+        Assert.Contains("id=\"ban-add-SiteChat\"", page);
+        Assert.DoesNotContain("id=\"ban-add-Servers\"", page);
+        Assert.DoesNotContain("ban-import-modal", page);
     }
 
     [TestMethod]
@@ -149,7 +140,7 @@ public class ChatBansPageTests
         var created = await byUrl.Content.ReadFromJsonAsync<JsonElement>();
         var error = await invalid.Content.ReadFromJsonAsync<JsonElement>();
         var list = await client.GetFromJsonAsync<JsonElement>(Api);
-        var alice = await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().FindAsync(Alice));
+        var alice = await factory.RunAsync(services => services.BanOfAsync(Alice, BanScopes.SiteChat));
 
         Assert.AreEqual(HttpStatusCode.OK, byUrl.StatusCode);
         Assert.AreEqual("76561198000000001", created.GetProperty("communityId").GetString());
@@ -179,7 +170,7 @@ public class ChatBansPageTests
         await factory.RunAsync(services => services.GetRequiredService<ISiteChatService>().SendAsync(credentials.Server, new SiteChatUser(Alice, "AliceTheChatter"), "buy my skins"));
         factory.Clock.Advance(TimeSpan.FromMinutes(1));
         await factory.RunAsync(services => services.GetRequiredService<ISiteChatService>().SendAsync(credentials.Server, new SiteChatUser(Alice + 1, "BobTheChatter"), "hello"));
-        await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(Alice, "AliceTheChatter", null, HubWebFactory.Administrator, "TheAdmin"));
+        await factory.RunAsync(services => services.BanAsync(Alice, BanScopes.SiteChat, null, "AliceTheChatter", HubWebFactory.Administrator, "TheAdmin"));
 
         var senders = await client.GetFromJsonAsync<JsonElement>($"{Api}/recent-senders");
 
@@ -211,7 +202,7 @@ public class ChatBansPageTests
         var listAsPlayer = await player.GetAsync(Api);
         var pageAsPlayer = await player.GetAsync(Page);
         var asVisitor = await visitor.GetAsync($"{Api}/recent-senders");
-        var bans = await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().ListAsync());
+        var bans = await factory.RunAsync(services => services.BanOfAsync(Alice, BanScopes.SiteChat));
 
         await factory.EnableAsync(true, false);
 
@@ -222,7 +213,7 @@ public class ChatBansPageTests
         Assert.AreEqual(HttpStatusCode.Forbidden, listAsPlayer.StatusCode);
         Assert.AreEqual(HttpStatusCode.Forbidden, pageAsPlayer.StatusCode);
         Assert.IsFalse(asVisitor.IsSuccessStatusCode);
-        Assert.IsEmpty(bans);
+        Assert.IsNull(bans);
         Assert.AreEqual(HttpStatusCode.NotFound, moduleOff.StatusCode);
     }
 }

@@ -76,6 +76,42 @@ public class ChampionshipCaptainTests
     }
 
     [TestMethod]
+    public async Task APauseStopsTheCaptainsAndNotTheAdministration()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+
+        var (championship, _) = await SetupAsync(factory, ChampionshipDraftMethod.Snake, false);
+
+        await factory.RunAsync(services => services.GetRequiredService<IChampionshipDraftService>().DrawOrderAsync(championship.Id, HubWebFactory.Administrator));
+
+        var loaded = await ChampionshipWeb.LoadAsync(factory, championship.Id);
+        var first = ChampionshipDraftService.OnTheClock(loaded)!;
+        var free = ChampionshipDraftService.Free(loaded);
+        var area = $"/championships/{championship.Slug}/captain";
+
+        using var captain = factory.Client(first.CaptainCommunityId);
+        using var admin = factory.Client(HubWebFactory.Administrator);
+
+        await PauseAsync(factory, championship.Id, true);
+        await HubWebFactory.PostFormAsync(captain, area, $"{area}/draft/pick", new Dictionary<string, string> { ["communityId"] = free[0].ToString() });
+
+        var refused = await captain.GetStringAsync($"{area}?tab=draft");
+
+        Assert.IsEmpty((await ChampionshipWeb.LoadAsync(factory, championship.Id)).DraftPicks);
+        Assert.Contains("The actions of the captains are paused right now.", refused);
+        Assert.Contains("data-paused=\"ChampionshipCaptains\"", refused);
+
+        await HubWebFactory.PostFormAsync(admin, $"/admin/championships/{championship.Id}?tab=draft", $"/admin/championships/{championship.Id}/draft/pick", new Dictionary<string, string> { ["communityId"] = free[0].ToString() });
+
+        Assert.HasCount(1, (await ChampionshipWeb.LoadAsync(factory, championship.Id)).DraftPicks);
+        Assert.Contains("name=\"CaptainsPaused\" value=\"true\" checked=\"checked\"", await admin.GetStringAsync($"/admin/championships/{championship.Id}?tab=settings"));
+
+        await PauseAsync(factory, championship.Id, false);
+
+        Assert.DoesNotContain("data-paused", await captain.GetStringAsync(area));
+    }
+
+    [TestMethod]
     public async Task APendingFlagIsNotServedByTheAddressOfTheChampionshipImages()
     {
         using var factory = await ChampionshipWeb.FactoryAsync();
@@ -327,5 +363,10 @@ public class ChampionshipCaptainTests
     private static Task<HttpResponseMessage> PostMultipartAsync(HttpClient client, string formPage, string action, Dictionary<string, string> fields, byte[]? file, string? fileName)
     {
         return HubWebFactory.PostMultipartAsync(client, formPage, action, fields.Select(field => (field.Key, field.Value)), file == null ? [] : [("flag", fileName!, file)]);
+    }
+
+    private static Task PauseAsync(HubWebFactory factory, int championshipId, bool paused)
+    {
+        return factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Championships.Where(championship => championship.Id == championshipId).ExecuteUpdateAsync(update => update.SetProperty(championship => championship.CaptainsPaused, paused)));
     }
 }

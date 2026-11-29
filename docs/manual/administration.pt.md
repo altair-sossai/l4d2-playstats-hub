@@ -12,7 +12,7 @@ Esta página cobre a visão geral, os servidores de jogo, os módulos, as config
 | Modos de jogo, Campanhas | [Modos de jogo e campanhas](game-modes-and-campaigns.pt.md) |
 | Compras, Preços, Catálogo, Configurações da loja | [Loja de skins de armas > Para administradores](skin-shop.pt.md#para-administradores) |
 | Ranking da comunidade | [Ranking da comunidade > Para administradores](community-ranking.pt.md#para-administradores) |
-| Bans de chat, Comandos remotos, Conexões de jogadores, Nomes forçados | [Moderação](moderation.pt.md) |
+| Chat do site, Comandos remotos, Conexões de jogadores, Nomes forçados | [Moderação](moderation.pt.md) |
 | Configurações do Anti-Cheat | [Anti-Cheat > Para administradores](anti-cheat.pt.md#para-administradores) |
 | Campeonatos | [Campeonatos > Para administradores](championships.pt.md#para-administradores) |
 | Banimentos | [Banimentos > Para administradores](bans.pt.md#para-administradores) |
@@ -38,7 +38,7 @@ Todas as páginas da administração têm o mesmo menu à esquerda, com a págin
 | Grupo | Páginas |
 |---|---|
 | Site | Visão geral, Configurações, Módulos, Administradores, Backup |
-| Servidores de jogo | Servidores de jogo, Comandos remotos, Conexões de jogadores, Nomes forçados, Banimentos, Bans de chat |
+| Servidores de jogo | Servidores de jogo, Comandos remotos, Conexões de jogadores, Nomes forçados, Banimentos, Chat do site |
 | Ranking | Modos de jogo, Campanhas, Patentes, Ranking da comunidade |
 | Campeonatos | Campeonatos |
 | Loja de skins | Compras, Preços, Catálogo, Configurações da loja |
@@ -102,15 +102,18 @@ O núcleo está sempre ligado: cadastro de servidores de jogo, envio de estatís
 |---|---|---|---|---|
 | Ranking e estatísticas | Ranking, partidas, jogadores, patentes, punições e as páginas dentro do jogo. | | Ligado | A primeira página mostra um texto curto de boas-vindas. As partidas continuam sendo montadas a partir dos arquivos, sem aparecer. Os links de jogador continuam abrindo a [página básica do jogador](players.pt.md#um-jogador-sem-estatísticas), com o perfil Steam, mas sem estatísticas. |
 | Servidor ao vivo | A partida em andamento em cada servidor. | | Ligado | Sem o item **Servidor** no menu. Os dados ao vivo dos plugins são recusados. As contas relacionadas e as conexões de jogadores não aparecem, seja qual for a escolha em [Privacidade](#privacidade). |
-| Chat do site | Escrever no chat do jogo pela página ao vivo, e os banimentos do chat. | Servidor ao vivo | Desligado | Sem caixa de chat na página ao vivo e sem a página **Bans de chat**. |
+| Chat do site | Escrever no chat do jogo pela página ao vivo, os limites e os banimentos do chat. | Servidor ao vivo | Desligado | Sem caixa de chat na página ao vivo e sem a página **Chat do site**. |
 | Comandos remotos | Comandos enviados pelos administradores do site para um servidor de jogo. | Servidor ao vivo | Desligado | Sem a página **Comandos remotos** e sem terminal na página ao vivo. |
 | Loja de skins de armas | Estrelas, compras, presentes e skins equipadas. | Ranking | Desligado | Sem o item **Skins** no menu, sem estrelas na barra do menu, sem a aba Skins na página do jogador. O servidor de jogo não recebe skins. |
 | Ranking da comunidade | Votação em duplas e o ranking dela. | | Desligado | Sem o item **Comunidade** no menu. |
 | Anti-Cheat | A página com o download e as instruções do Anti-Cheat, e quem precisa usar o Anti-Cheat nos servidores de jogo. | | Desligado | Sem o item **Anti-Cheat** no menu e sem a página **Configurações do Anti-Cheat**. O plugin de anti-cheat não recebe modo nem listas do site. |
 | Campeonatos | Campeonatos com participantes, equipes, draft, fases, chaves, datas e resultados. | | Desligado | Sem o item **Campeonatos** no menu e sem a página **Campeonatos** na administração. |
-| Banimentos | Os jogadores banidos dos servidores, os banimentos dados no jogo e os alertas de contas relacionadas. | | Desligado | Sem o item **Banimentos** no menu **Mais**, sem o aviso nas páginas dos jogadores e sem a página **Banimentos** na administração. Os servidores deixam todos entrarem. |
+| Banimentos | Os jogadores banidos dos servidores, os banimentos dados no jogo e os alertas de contas relacionadas. | | Desligado | Sem o item **Banimentos** no menu **Mais**, sem o aviso nas páginas dos jogadores, sem importação e sem alertas. A página **Banimentos** da administração continua para o que os outros módulos impedem. Os servidores deixam todos entrarem. |
+| Pedidos de banimento | Os jogadores [pedem um banimento](ban-requests.pt.md), e a comunidade vota. | Banimentos | Desligado | Sem a página **Pedidos de banimento** e sem o botão nas páginas dos jogadores. O tempo das votações para. |
 
 Um módulo cujo requisito está desligado se comporta como desligado, mesmo com a própria caixa marcada.
+
+Para parar uma ação e manter o módulo visível, use uma [pausa](pauses.pt.md). **Modo somente leitura**, abaixo dos módulos, pausa todas as ações dos jogadores.
 
 ## Configurações
 

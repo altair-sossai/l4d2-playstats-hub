@@ -9,7 +9,7 @@ The tools an administrator has to deal with players: punishments in the ranking,
 ## Contents
 
 - [Punishments](#punishments)
-- [Chat bans](#chat-bans)
+- [Site chat](#site-chat)
 - [Remote commands](#remote-commands)
 - [Player connections](#player-connections)
 - [Forced names](#forced-names)
@@ -29,25 +29,14 @@ A punishment takes experience away from a player in one season.
 
 Punishments need the ranking module.
 
-## Chat bans
+## Site chat
 
-With the site chat module on, signed-in players can write in the chat of a game server from the [live server page](live-server.md#writing-in-the-chat-from-the-site). **Administration > Chat bans** stops a player from doing that. Its panel **Limits of the messages sent from the site** sets the seconds between any two messages on a game server (15 by default), the seconds between two messages of the same player (30) and the maximum characters per message (200, which is also the most the game chat takes). 0 turns a pause off, and administrators are not held by the pauses.
+With the site chat module on, signed-in players can write in the chat of a game server from the [live server page](live-server.md#writing-in-the-chat-from-the-site). **Administration > Site chat** has two tabs:
 
-![The chat bans](../images/en/admin-chat-bans.webp)
+- **Recent chat senders** lists who wrote in the site chat in the last hour, with the last message. **Ban** opens the [ban window](bans.md#what-a-ban-blocks) with the player and **Write in the site chat** chosen.
+- **Limits** sets the seconds between any two messages on a game server (15 by default), the seconds between two messages of the same player (30) and the maximum characters per message (200, which is also the most the game chat takes). 0 turns a limit off, and administrators are not held by them. The same tab [pauses](pauses.md) the messages.
 
-![The limits of the messages sent from the site](../images/en/admin-chat-bans-limits.webp)
-
-The page lists every ban, with the player, the date, the reason and who banned. Search by name, Steam ID or reason. Click a ban to see its details, change the reason and **Save** it, or remove it.
-
-**Add**, on the right of the search, opens a window that asks for the player and a reason:
-
-![Adding a chat ban](../images/en/admin-chat-bans-add.webp)
-
-- Type a Steam ID in any format or a profile link, or choose from the list. **Recent chat senders** lists who wrote in the site chat in the last hour, so the player who just misbehaved is one click away. When you type an ID instead, the name and the photo of the player show under the field after a moment.
-- The reason is optional, up to 300 characters. The banned player sees it in place of the chat box.
-- If the player has [related accounts](#including-the-related-accounts) that are not banned yet, **Save** first asks whether to ban them too, with the same reason.
-
-A ban applies to the site chat of every game server. It does not mute the player inside the game; that is done with the tools of the game server.
+The players banned from the chat are on the [bans page](bans.md#for-administrators), with the other bans. The banned player sees the reason and the end in place of the chat box. A ban applies to the site chat of every game server and does not mute the player inside the game; that is done with the tools of the game server.
 
 ## Remote commands
 
@@ -55,7 +44,7 @@ With the remote commands module on, administrators can send SourceMod commands f
 
 ![Remote commands and the audit log](../images/en/admin-remote-commands.webp)
 
-1. Choose the server.
+1. Click **Send a command** and choose the server.
 2. Type the command: `sm_command`, `!command` or `/command`, with its arguments. `!forcestart` and `/forcestart` are sent as `sm_forcestart`. A command cannot contain `;` and has at most 256 characters.
    Or click the terminal button next to the box: it lists the commands of the live page terminal with what each one does, and asks for each argument step by step (match mode, campaign, team, duration, reason; the player name is typed, since this page does not list who is connected). The built command fills the box, and you can still edit it before sending.
 3. Click **Send**.
@@ -91,9 +80,9 @@ When you add a player to a list of the site, the site checks whether the account
 
 The accounts that are already on the list are shown greyed out, with a label such as **Already banned**, and are not changed. Without related accounts, or with all of them already on the list, nothing is asked. The window appears when:
 
-- banning a player from the [site chat](#chat-bans): the related accounts get the same reason;
+- banning a player, whatever the [ban blocks](bans.md#what-a-ban-blocks): the related accounts get the same choices, end and reason;
 - adding a [forced name](#forced-names): they get the same name (editing a name already on the list does not ask);
-- blocking a voter of the [community ranking](community-ranking.md#for-administrators), from any **Block** button or from the **Block a player** window: with **Block and delete the votes** or **Also delete the votes they already gave**, their votes are deleted too;
+- blocking a voter of the [community ranking](community-ranking.md#for-administrators), from any **Block** button: with **Block and delete the votes**, their votes are deleted too;
 - adding a player to an [Anti-Cheat list](anti-cheat.md#for-administrators).
 
 After a block or a forced name, the message on the page says how many related accounts were included. The site only includes accounts that really share an address with the player. The list of administrators does not ask on purpose: sharing an address does not prove that two accounts belong to the same person, and an administrator is always chosen one by one.

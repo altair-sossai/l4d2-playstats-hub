@@ -1,14 +1,19 @@
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.BanReports.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Bans;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Bans;
@@ -18,23 +23,27 @@ using Microsoft.AspNetCore.Mvc;
 namespace L4D2PlayStats.Hub.Web.Controllers.Admin;
 
 [Route("admin/bans")]
-[RequireModule(HubModule.Bans)]
 public class BansAdminController(
     IBanService banService,
     IBanAlertService alertService,
+    IBanReportService banReportService,
+    ICommunityRankingService communityRankingService,
     IRelatedAccountsService relatedAccountsService,
+    ISettingsService settingsService,
     ISiteClock siteClock,
     IClock clock,
     ICurrentUser currentUser) : AdminControllerBase
 {
     [HttpGet("")]
-    public async Task<IActionResult> Index(string? q, string? tab, int page = 1, int endedPage = 1, int alertsPage = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(string? q, string? tab, BanScopes blocks = BanScopes.None, int page = 1, int endedPage = 1, int alertsPage = 1, CancellationToken cancellationToken = default)
     {
+        var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
+        var available = modules.AvailableBanScopes();
         var search = PlayerSearch.Of(q);
-        var active = await banService.PageAsync(search, BanListFilter.Active, page, AppConsts.BansPageSize, cancellationToken);
-        var ended = await banService.PageAsync(search, BanListFilter.Ended, endedPage, AppConsts.BansPageSize, cancellationToken);
+        var scope = blocks & available;
+        var active = await banService.PageAsync(new BanListQuery(search, BanListFilter.Active, scope), page, AppConsts.BansPageSize, cancellationToken);
+        var ended = await banService.PageAsync(new BanListQuery(search, BanListFilter.Ended, scope), endedPage, AppConsts.BansPageSize, cancellationToken);
         var alerts = await alertService.PageAsync(alertsPage, AppConsts.BansPageSize, cancellationToken);
-        var selected = AdminTabs.Active(tab, AppConsts.BansActiveTab, AppConsts.BansEndedTab, AppConsts.BansAlertsTab);
         var term = q?.Trim();
 
         return View(new BansAdminModel
@@ -42,11 +51,13 @@ public class BansAdminController(
             Active = new PagedListModel<Ban>(active),
             Ended = new PagedListModel<Ban>(ended),
             Alerts = new PagedListModel<BanAlertEntry>(alerts),
-            ActiveCount = await banService.CountAsync(BanListFilter.Active, cancellationToken),
-            Tab = selected,
+            ActiveCount = await banService.CountAsync(new BanListQuery(PlayerSearch.Of(null), BanListFilter.Active), cancellationToken),
+            Available = available,
+            Scope = scope,
+            Tab = AdminTabs.Active(tab, AppConsts.BansActiveTab, AppConsts.BansEndedTab, AppConsts.BansAlertsTab),
             Search = term,
-            ReturnUrl = BanUrls.Admin(term, AppConsts.BansActiveTab, active.Number),
-            AlertsReturnUrl = BanUrls.Admin(term, AppConsts.BansAlertsTab, alerts.Number),
+            ReturnUrl = BanUrls.Admin(term, AppConsts.BansActiveTab, active.Number, scope),
+            AlertsReturnUrl = BanUrls.Admin(term, AppConsts.BansAlertsTab, alerts.Number, scope),
             TimeZone = await siteClock.ZoneAsync(cancellationToken)
         });
     }
@@ -66,7 +77,8 @@ public class BansAdminController(
         }
 
         var communityId = SteamIdParser.Parse(form.CommunityId)!.Value;
-        var result = await banService.AddAsync(new BanRequest(communityId, form.Name, endsAt, form.Reason, form.RelatedToBanId), Actor(), cancellationToken);
+        var scopes = form.Scopes.Join() & await AvailableAsync(cancellationToken);
+        var result = await banService.AddAsync(new BanRequest(communityId, form.Name, endsAt, form.Reason, form.RelatedToBanId) { Scopes = scopes }, currentUser.BanActor(), cancellationToken);
 
         if (result != BanSaveResult.Saved)
         {
@@ -74,15 +86,17 @@ public class BansAdminController(
             return Back(form.ReturnUrl, AppConsts.BansAdminUrl);
         }
 
-        var main = await banService.ActiveAsync(communityId, cancellationToken);
-        var related = 0;
+        var main = await banService.ActiveAsync(communityId, scopes, cancellationToken);
+        var accounts = new List<long> { communityId };
 
         foreach (var relatedId in await relatedAccountsService.ValidAsync(communityId, form.RelatedIds, cancellationToken))
-            if (await banService.AddAsync(new BanRequest(relatedId, null, endsAt, form.Reason, main?.Id), Actor(), cancellationToken) == BanSaveResult.Saved)
-                related++;
+            if (await banService.AddAsync(new BanRequest(relatedId, null, endsAt, form.Reason, main?.Id) { Scopes = scopes, OnlyMissingScopes = true }, currentUser.BanActor(), cancellationToken) == BanSaveResult.Saved)
+                accounts.Add(relatedId);
 
-        if (related > 0)
-            TempData[AppConsts.RelatedLinkedTempData] = related;
+        await ClearAsync(form, scopes, accounts, cancellationToken);
+
+        if (accounts.Count > 1)
+            TempData[AppConsts.RelatedLinkedTempData] = accounts.Count - 1;
 
         TempData[AppConsts.BanSavedTempData] = true;
 
@@ -103,7 +117,10 @@ public class BansAdminController(
             return Back(form.ReturnUrl, AppConsts.BansAdminUrl);
         }
 
-        var result = await banService.EditAsync(form.Id, endsAt, form.Reason, Actor(), cancellationToken);
+        var available = await AvailableAsync(cancellationToken);
+        var ban = await banService.FindAsync(form.Id, cancellationToken);
+        var scopes = (form.Scopes.Join() & available) | ((ban?.Scopes ?? BanScopes.None) & ~available);
+        var result = await banService.EditAsync(form.Id, scopes, endsAt, form.Reason, currentUser.BanActor(), cancellationToken);
 
         if (result == BanSaveResult.Saved)
             TempData[AppConsts.BanSavedTempData] = true;
@@ -116,7 +133,7 @@ public class BansAdminController(
     [HttpPost("lift")]
     public async Task<IActionResult> Lift(BanLiftForm form, CancellationToken cancellationToken)
     {
-        if (await banService.LiftAsync(form.Id, form.Reason, Actor(), cancellationToken))
+        if (await banService.LiftAsync(form.Id, form.Reason, currentUser.BanActor(), cancellationToken))
             TempData[AppConsts.BanLiftedTempData] = true;
         else
             Error(AppConsts.BanNotFoundMessage);
@@ -125,6 +142,7 @@ public class BansAdminController(
     }
 
     [HttpPost("alerts/ignore")]
+    [RequireModule(HubModule.Bans)]
     public async Task<IActionResult> Ignore(BanAlertForm form, CancellationToken cancellationToken)
     {
         if (await alertService.IgnoreAsync(form.Id, currentUser.CommunityId, cancellationToken))
@@ -136,18 +154,44 @@ public class BansAdminController(
     }
 
     [HttpPost("import")]
+    [RequireModule(HubModule.Bans)]
     public async Task<IActionResult> Import(string? text, CancellationToken cancellationToken)
     {
-        var import = await banService.ImportAsync(text, Actor(), cancellationToken);
+        var import = await banService.ImportAsync(text, currentUser.BanActor(), cancellationToken);
 
         TempData[AppConsts.BansImportedTempData] = new[] { import.Added, import.Unchanged, import.Invalid.Count };
 
         return Redirect(AppConsts.BansAdminUrl);
     }
 
-    private BanActor Actor()
+    private async Task ClearAsync(BanForm form, BanScopes scopes, List<long> accounts, CancellationToken cancellationToken)
     {
-        return new BanActor(currentUser.CommunityId, currentUser.Name);
+        if (form.RemoveVotes && scopes.HasFlag(BanScopes.CommunityVotes))
+        {
+            var removed = 0;
+
+            foreach (var account in accounts)
+                removed += await communityRankingService.RemoveVoterAsync(account, cancellationToken);
+
+            TempData[AppConsts.RemovedTempData] = removed;
+        }
+
+        if (form.RefuseRequests && scopes.HasFlag(BanScopes.BanRequests))
+        {
+            var refused = 0;
+
+            foreach (var account in accounts)
+                refused += await banReportService.RefusePendingOfAsync(account, AppConsts.BanBlockedRefusal, currentUser.BanActor(), cancellationToken);
+
+            TempData[AppConsts.BanRequestsRefusedTempData] = refused;
+        }
+    }
+
+    private async Task<BanScopes> AvailableAsync(CancellationToken cancellationToken)
+    {
+        var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
+
+        return modules.AvailableBanScopes();
     }
 
     private static string Message(BanSaveResult result)
@@ -156,6 +200,7 @@ public class BansAdminController(
         {
             BanSaveResult.InvalidPlayer => AppConsts.InvalidSteamIdMessage,
             BanSaveResult.InvalidEnd => AppConsts.BanInvalidEndMessage,
+            BanSaveResult.InvalidScopes => AppConsts.BanInvalidScopesMessage,
             BanSaveResult.AlreadyBanned => AppConsts.BanAlreadyActiveMessage,
             _ => AppConsts.BanNotFoundMessage
         };

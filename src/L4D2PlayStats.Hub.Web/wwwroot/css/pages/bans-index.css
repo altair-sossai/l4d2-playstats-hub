@@ -19,3 +19,13 @@
 .bans-reason {
     overflow-wrap: anywhere;
 }
+
+.bans-mine {
+    max-width: 720px;
+    margin: 0 auto 15px;
+}
+
+.bans-mine-row {
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}

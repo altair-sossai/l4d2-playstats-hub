@@ -8,5 +8,7 @@ public enum SkinShopStatus
     NotOwned,
     InsufficientStars,
     StarsUnavailable,
-    Busy
+    Busy,
+    Paused,
+    Banned
 }

@@ -1,0 +1,60 @@
+@model BansAdminModel
+<table class="table table-striped table-hover table-bordered table-condensed admin-table ban-table" style="margin-bottom: 0">
+    <thead>
+    <tr>
+        <th colspan="2">@L["Account"]</th>
+        <th>@L["Related to"]</th>
+        <th class="text-center hide-mobile">@L["Found on"]</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var entry in Model.Alerts.Items)
+    {
+        var name = DisplayNames.Apply(entry.Alert.CommunityId, entry.Name ?? entry.Alert.CommunityId.ToString());
+        var bannedName = DisplayNames.Apply(entry.Ban.CommunityId, entry.Ban.Name ?? entry.Ban.CommunityId.ToString());
+        var ends = entry.Ban.EndsAtUtc == null ? L["Banned permanently"].Value : L["Banned until {0}", Display.DateTime(entry.Ban.EndsAtUtc.Value, Model.TimeZone)].Value;
+        var found = Display.DateTime(entry.Alert.CreatedAtUtc, Model.TimeZone);
+        var rows = new List<DetailsRow>
+        {
+            new(L["Related to"].Value, bannedName),
+            new(L["Ban.Noun"].Value, ends),
+            new(L["Reason"].Value, string.IsNullOrWhiteSpace(entry.Ban.Reason) ? L["No reason given"].Value : entry.Ban.Reason),
+            new(L["Found on"].Value, found)
+        };
+
+        <tr class="ban-alert-row" data-alert-id="@entry.Alert.Id" data-community-id="@entry.Alert.CommunityId">
+            <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
+                <img src="@AppConsts.AvatarUrl@entry.Alert.CommunityId" alt="@name" class="ban-avatar" onerror="imgOnError(this)"/>
+            </td>
+            <td class="vertical-align-middle ban-player">
+                <a href="@PlayerUrls.Details(entry.Alert.CommunityId)" target="_blank">@name</a>
+                <span class="ban-sub hide-mobile">@SteamIds.DisplaySteamId(entry.Alert.CommunityId)</span>
+            </td>
+            <td class="vertical-align-middle ban-player">
+                <a href="@PlayerUrls.Details(entry.Ban.CommunityId)" target="_blank">@bannedName</a>
+                <span class="ban-sub hide-mobile">@ends</span>
+            </td>
+            <td class="text-center vertical-align-middle hide-mobile">@found</td>
+            <td class="text-center vertical-align-middle slim">
+                @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"alert-details-{entry.Alert.Id}", name))
+                <template id="alert-details-@entry.Alert.Id">
+                    @await Html.PartialAsync("_DetailsList", rows)
+                    <div class="details-actions">
+                        <button class="btn btn-danger" type="button" data-ban-add="@entry.Alert.CommunityId" data-ban-name="@name" data-ban-related-to="@entry.Ban.Id" data-ban-reason="@L["Related account of {0}", bannedName]" data-ban-scopes="@((int)BanScopes.Servers)" data-ban-ends="@ChampionshipDates.Input(entry.Ban.EndsAtUtc, Model.TimeZone)">
+                            <span class="glyphicon glyphicon-ban-circle"></span> @L["Ban"]
+                        </button>
+                        <form method="post" asp-antiforgery="true" action="@AppConsts.BansAdminUrl/alerts/ignore" data-confirm="@L["Ignore this alert? The account stays unbanned and this alert is not shown again."]">
+                            <input type="hidden" name="id" value="@entry.Alert.Id">
+                            <input type="hidden" name="returnUrl" value="@Model.AlertsReturnUrl">
+                            <button class="btn btn-default" type="submit">
+                                <span class="glyphicon glyphicon-eye-close"></span> @L["Ignore"]
+                            </button>
+                        </form>
+                    </div>
+                </template>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

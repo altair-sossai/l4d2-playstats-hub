@@ -1,0 +1,160 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model BanReportsAdminModel
+@{
+    ViewData["Title"] = L["Ban requests"].Value;
+    var settings = Model.Settings;
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.BanReportsListTab, L["Requests"].Value, "inbox", Model.Waiting),
+        new AdminTab(AppConsts.BanReportsSettingsTab, L["Settings"].Value, "cog"),
+        new AdminTab(AppConsts.PauseTab, L["Pause"].Value, "pause")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.BanReportsListTab, AppConsts.BanReportsSettingsTab, AppConsts.PauseTab));
+    var pagination = PaginationModel.Of(Model.Requests, number => BanReportUrls.AdminPage(Model.Search, number));
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/ban-reports.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3>@L["Ban requests"]</h3>
+</div>
+
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BanReportsListTab)" id="@AdminTabs.PaneId(AppConsts.BanReportsListTab)">
+        <p class="text-muted">@L["What the players asked for. Open a request to read it and refuse it, ban the player or open a vote. Nobody else sees a request before that."]</p>
+
+        <div class="admin-toolbar">
+            <form method="get" class="admin-filters" action="@AppConsts.BanReportsAdminUrl">
+                <div class="input-group admin-search">
+                    <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or reason"]" aria-label="@L["Name, Steam ID or reason"]">
+                    <span class="input-group-btn">
+                        <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
+                            <span class="glyphicon glyphicon-search"></span>
+                        </button>
+                    </span>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Search))
+                {
+                    <a class="btn btn-link" href="@AppConsts.BanReportsAdminUrl">@L["Clear filters"]</a>
+                }
+            </form>
+        </div>
+
+        @if (Model.Requests.TotalItems == 0)
+        {
+            <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No ban requests yet."] : L["No ban request matches the search."])</div>
+        }
+        else
+        {
+            <table class="table table-striped table-hover table-bordered table-condensed admin-table" style="margin-bottom: 0">
+                <thead>
+                <tr>
+                    <th colspan="2">@L["Player"]</th>
+                    <th class="hide-mobile">@L["Requested by"]</th>
+                    <th class="text-center">@L["Status"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var request in Model.Requests.Items)
+                {
+                    var name = DisplayNames.Apply(request.CommunityId, request.Name ?? request.CommunityId.ToString());
+                    var requester = DisplayNames.Apply(request.RequestedBy, request.RequestedByName ?? request.RequestedBy.ToString());
+
+                    <tr class="ban-request-row" data-request-id="@request.Id" data-community-id="@request.CommunityId">
+                        <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
+                            <img src="@AppConsts.AvatarUrl@request.CommunityId" alt="@name" class="ban-report-avatar" onerror="imgOnError(this)"/>
+                        </td>
+                        <td class="vertical-align-middle ban-report-excerpt">
+                            <a href="@PlayerUrls.Details(request.CommunityId)" target="_blank">@name</a>
+                            <small class="ban-report-sub hide-mobile">@request.Reason.Truncate(AppConsts.BanReportExcerptLength)</small>
+                        </td>
+                        <td class="vertical-align-middle hide-mobile">
+                            @requester
+                            <small class="ban-report-sub">@Display.DateTime(request.CreatedAtUtc, Model.TimeZone)</small>
+                        </td>
+                        <td class="text-center vertical-align-middle">@await Html.PartialAsync("_BanReportStatus", request.Status)</td>
+                        <td class="text-center vertical-align-middle slim">
+                            <a class="btn btn-sm btn-@(request.Status.IsOpen() ? "primary" : "default")" href="@BanReportUrls.Details(request.Id)">
+                                <span class="glyphicon glyphicon-eye-open"></span> @L["Open"]
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+
+            @await Html.PartialAsync("_Pagination", pagination)
+        }
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BanReportsSettingsTab)" id="@AdminTabs.PaneId(AppConsts.BanReportsSettingsTab)">
+        <form method="post" asp-antiforgery="true" action="@AppConsts.BanReportsAdminUrl/settings" data-confirm="@L["Save the settings of the ban requests?"]">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["Ban requests"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label for="OpenPerPlayer">@L["Open requests per player"] @FieldHelp.Tip(L["How many requests the same player can have open at once. When one is closed, the player can open another."])</label>
+                                <input class="form-control" id="OpenPerPlayer" name="OpenPerPlayer" type="number" min="1" max="@CoreConsts.BanReportMaxOpenPerPlayer" value="@settings.OpenPerPlayer">
+                            </div>
+                            <div class="form-group">
+                                <label for="MinimumMatchesToAsk">@L["Minimum matches to ask for a ban"] @FieldHelp.Tip(L["Matches of all seasons. 0 for no minimum: the player still needs at least one match with or against the other player."])</label>
+                                <input class="form-control" id="MinimumMatchesToAsk" name="MinimumMatchesToAsk" type="number" min="0" value="@settings.MinimumMatchesToAsk">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0">
+                                <label for="DaysBetween">@L["Days before asking again about the same player"] @FieldHelp.Tip(L["After a request is refused or the vote does not approve it, nobody can ask for the ban of that player for this many days. 0 for no wait."])</label>
+                                <input class="form-control" id="DaysBetween" name="DaysBetween" type="number" min="0" max="@CoreConsts.BanReportMaxDaysBetween" value="@settings.DaysBetween">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["Voting"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label for="VotingHours">@L["Hours of a vote"] @FieldHelp.Tip(L["Suggested when you open a vote; you can change it for each one."])</label>
+                                <input class="form-control" id="VotingHours" name="VotingHours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" value="@settings.VotingHours">
+                            </div>
+                            <div class="form-group">
+                                <label for="MinimumVotes">@L["Minimum votes"] @FieldHelp.Tip(L["With fewer votes than this the vote does not approve the ban. It is fixed when the vote opens."])</label>
+                                <input class="form-control" id="MinimumVotes" name="MinimumVotes" type="number" min="1" value="@settings.MinimumVotes">
+                            </div>
+                            <div class="form-group">
+                                <label for="MinimumPercent">@L["Votes in favor to approve (%)"] @FieldHelp.Tip(L["Percentage of votes in favor needed to approve the ban. It is fixed when the vote opens."])</label>
+                                <input class="form-control" id="MinimumPercent" name="MinimumPercent" type="number" min="1" max="@CoreConsts.BanReportMaxPercent" value="@settings.MinimumPercent">
+                            </div>
+                            <div class="form-group">
+                                <label for="MinimumMatchesToVote">@L["Minimum matches to vote"] @FieldHelp.Tip(L["A player needs at least this many matches, counted over all seasons, ranked or not, to vote."])</label>
+                                <input class="form-control" id="MinimumMatchesToVote" name="MinimumMatchesToVote" type="number" min="0" value="@settings.MinimumMatchesToVote">
+                            </div>
+                            <div class="checkbox" style="margin-bottom: 0">
+                                <label for="ShowVoterNames">
+                                    <input id="ShowVoterNames" name="ShowVoterNames" type="checkbox" value="true" checked="@settings.ShowVoterNames">
+                                    <input name="ShowVoterNames" type="hidden" value="false">
+                                    @L["Show who voted and how"] @FieldHelp.Tip(L["When it is off, everyone sees only the totals. The administrators always see the votes."])
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @await Html.PartialAsync("_FormSaveButton")
+        </form>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PauseTab)" id="@AdminTabs.PaneId(AppConsts.PauseTab)">
+        @await Html.PartialAsync("_PauseForm", new PauseTabModel(AdminTabs.Url(AppConsts.BanReportsAdminUrl, AppConsts.PauseTab), SiteAction.BanRequests, SiteAction.BanVotes))
+    </div>
+</div>

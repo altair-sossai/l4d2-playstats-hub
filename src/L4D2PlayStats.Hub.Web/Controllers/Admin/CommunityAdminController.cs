@@ -1,13 +1,18 @@
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community;
 using L4D2PlayStats.Hub.Core.Modules.Community.Models;
 using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Community;
@@ -25,11 +30,12 @@ public class CommunityAdminController(
     ISettingsService settingsService,
     ICommunityRankingService communityRankingService,
     ICommunityModerationService moderationService,
+    IBanService banService,
     IRelatedAccountsService relatedAccountsService,
     ICurrentUser currentUser) : AdminControllerBase
 {
     [HttpGet("")]
-    public async Task<IActionResult> Index(int page = 1, int blockedPage = 1, string? tab = null, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(int page = 1, string? tab = null, CancellationToken cancellationToken = default)
     {
         var size = AppConsts.CommunityVotersPageSize;
 
@@ -37,8 +43,8 @@ public class CommunityAdminController(
         {
             Settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken),
             Voters = new PagedListModel<CommunityVoter>(await communityRankingService.VotersAsync(page, size, cancellationToken)),
-            Blocked = new PagedListModel<CommunityBlockedVoter>(await moderationService.BlockedAsync(blockedPage, size, cancellationToken)),
-            Tab = CommunityAdminUrls.Tab(tab, page, blockedPage),
+            Blocked = await banService.CountAsync(new BanListQuery(PlayerSearch.Of(null), BanListFilter.Active, BanScopes.CommunityVotes), cancellationToken),
+            Tab = CommunityAdminUrls.Tab(tab, page),
             Votes = await dbContext.Set<CommunityVote>().CountAsync(cancellationToken),
             RatedPlayers = await dbContext.Set<CommunityRating>().CountAsync(cancellationToken)
         };
@@ -90,13 +96,13 @@ public class CommunityAdminController(
 
         var voterId = SteamIdParser.Parse(form.CommunityId)!.Value;
         var related = await relatedAccountsService.ValidAsync(voterId, form.RelatedIds, cancellationToken);
-        var blocked = await moderationService.BlockAsync(voterId, currentUser.CommunityId, cancellationToken);
+        var blocked = await BlockAsync(voterId, cancellationToken);
         var relatedBlocked = 0;
         var removed = form.RemoveVotes ? await communityRankingService.RemoveVoterAsync(voterId, cancellationToken) : (int?)null;
 
         foreach (var relatedId in related)
         {
-            if (await moderationService.BlockAsync(relatedId, currentUser.CommunityId, cancellationToken))
+            if (await BlockAsync(relatedId, cancellationToken))
                 relatedBlocked++;
 
             if (form.RemoveVotes)
@@ -120,10 +126,10 @@ public class CommunityAdminController(
     [HttpPost("voters/unblock")]
     public async Task<IActionResult> UnblockVoter(PlayerForm form, CancellationToken cancellationToken)
     {
-        if (await ValidAsync(form, cancellationToken) && await moderationService.UnblockAsync(SteamIdParser.Parse(form.CommunityId)!.Value, cancellationToken))
+        if (await ValidAsync(form, cancellationToken) && await banService.LiftScopeAsync(SteamIdParser.Parse(form.CommunityId)!.Value, BanScopes.CommunityVotes, null, currentUser.BanActor(), cancellationToken))
             TempData[AppConsts.UnblockedTempData] = true;
 
-        return BackToTab(form.ReturnUrl, AppConsts.CommunityBlockedTab);
+        return BackToTab(form.ReturnUrl, AppConsts.CommunityVotersTab);
     }
 
     [HttpPost("votes/delete")]
@@ -135,6 +141,11 @@ public class CommunityAdminController(
             TempData[AppConsts.VoteRemovedTempData] = removed;
 
         return BackToTab(returnUrl, AppConsts.CommunityVotersTab);
+    }
+
+    private async Task<bool> BlockAsync(long voterId, CancellationToken cancellationToken)
+    {
+        return await banService.AddAsync(new BanRequest(voterId, null, null, null) { Scopes = BanScopes.CommunityVotes }, currentUser.BanActor(), cancellationToken) == BanSaveResult.Saved;
     }
 
     private IActionResult BackToTab(string? returnUrl, string tab)

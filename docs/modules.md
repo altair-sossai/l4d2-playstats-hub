@@ -16,6 +16,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 - [Community ranking](#community-ranking)
 - [Championships](#championships)
 - [Bans](#bans)
+- [Ban requests](#ban-requests)
 - [Anti-Cheat](#anti-cheat)
 - [Always on](#always-on)
   - [Game servers and statistics upload](#game-servers-and-statistics-upload)
@@ -38,6 +39,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Community ranking](#community-ranking) | A second ranking, voted by the players. | Off | | None |
 | [Championships](#championships) | Championships with teams, draft, stages and results. | Off | | None besides the statistics |
 | [Bans](#bans) | The players banned from the game servers. | Off | | `l4d2_bans` |
+| [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
 Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The six plugins of this repository are described in [the plugins guide](../plugins/README.md).
@@ -110,12 +112,10 @@ With the module off, the first page shows a short welcome text and the matches a
 | What it is for | Lets signed-in players write in the chat of a game server from the live page. |
 | Default | Off |
 | Needs | The [Live server](#live-server) module and `l4d2_gameinfo_sync`. |
-| Manual | [Live server > Writing in the chat from the site](manual/live-server.md#writing-in-the-chat-from-the-site), [Moderation > Chat bans](manual/moderation.md#chat-bans) |
+| Manual | [Live server > Writing in the chat from the site](manual/live-server.md#writing-in-the-chat-from-the-site), [Moderation > Site chat](manual/moderation.md#site-chat) |
 
 - **Players** signed in with Steam write in the box under the chat of the live page. The message appears in the game.
 - **Administrators** ban a player from the site chat and set the pauses between messages and their size. A chat ban does not mute the player inside the game, and is not a ban from the game server: that is the [Bans](#bans) module.
-
-![The chat bans](images/en/admin-chat-bans.webp)
 
 ## Remote commands
 
@@ -227,6 +227,18 @@ The games are normal matches of the server: they count for the ranking like any 
 ![The bans in the administration area](images/en/admin-bans.webp)
 
 ![The alerts of related accounts](images/en/admin-bans-alerts.webp)
+
+## Ban requests
+
+| | |
+|---|---|
+| What it is for | Lets players ask for the ban of someone they played with or against, and the community vote on it. |
+| Default | Off |
+| Needs | The [Bans](#bans) module. |
+| Manual | [Ban requests](manual/ban-requests.md) |
+
+- **Players** signed in with Steam write a request with a reason, follow it, and vote yes or no when the administration opens a vote.
+- **Administrators** read each request first: they refuse it, ban at once or open a vote, see the related accounts among the voters, annul votes, and block who abuses.
 
 ## Anti-Cheat
 

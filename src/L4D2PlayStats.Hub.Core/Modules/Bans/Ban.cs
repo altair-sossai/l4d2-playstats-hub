@@ -8,10 +8,12 @@ public class Ban
     public long CommunityId { get; set; }
     public string? Name { get; set; }
     public string? Reason { get; set; }
+    public BanScopes Scopes { get; set; }
     public BanSource Source { get; set; }
     public string? Command { get; set; }
     public string? GameServerName { get; set; }
     public int? RelatedToBanId { get; set; }
+    public int? ReportId { get; set; }
     public long? CreatedByCommunityId { get; set; }
     public string? CreatedByName { get; set; }
     public DateTime CreatedAtUtc { get; set; }

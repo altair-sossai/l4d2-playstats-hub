@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -25,7 +26,7 @@ public class BansServerApiTests
         var created = await server.PostAsJsonAsync("/api/bans", new { player = "STEAM_1:1:19867136", name = "Alice", minutes = 90, reason = "Rage quit", command = "sm_ban", adminCommunityId = Admin.ToString(), adminName = "Admin" });
         var answer = await JsonAsync(created);
         var status = await JsonAsync(await server.GetAsync($"/api/bans/{Alice}"));
-        var ban = await factory.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(Alice));
+        var ban = await factory.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(Alice, BanScopes.Servers));
 
         Assert.AreEqual(HttpStatusCode.OK, created.StatusCode);
         Assert.IsTrue(answer.GetProperty("banned").GetBoolean());
@@ -110,7 +111,7 @@ public class BansServerApiTests
         using var server = factory.ServerClient(credentials);
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
-        await HubWebFactory.PostFormAsync(administrator, "/admin/bans", "/admin/bans/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["duration"] = "60" });
+        await HubWebFactory.PostFormAsync(administrator, "/admin/bans", "/admin/bans/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["duration"] = "60" });
 
         var command = await JsonAsync(await server.GetAsync("/api/game-info/server-command/dequeue"));
 

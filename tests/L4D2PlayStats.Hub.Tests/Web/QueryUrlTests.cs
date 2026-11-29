@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Web.Helpers;
 using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
@@ -39,7 +40,8 @@ public class QueryUrlTests
     {
         Assert.AreEqual("/admin/community?tab=voters", CommunityAdminUrls.Voters(1));
         Assert.AreEqual("/admin/community?tab=voters&page=2", CommunityAdminUrls.Voters(2));
-        Assert.AreEqual("/admin/community?tab=blocked&blockedPage=3", CommunityAdminUrls.Blocked(3));
+        Assert.AreEqual("/admin/bans?blocks=CommunityVotes", BanUrls.Admin(null, WebConsts.BansActiveTab, 1, BanScopes.CommunityVotes));
+        Assert.AreEqual("/admin/bans?add=76561198000000001&blocks=SiteChat", BanUrls.Add(76561198000000001, BanScopes.SiteChat));
         Assert.AreEqual("/admin/community?tab=settings", CommunityAdminUrls.Of(WebConsts.CommunitySettingsTab));
         Assert.AreEqual("/admin/forced-names?q=Ellis&page=2", ForcedNameUrls.Page(" Ellis ", 2));
         Assert.AreEqual("/admin/forced-names", ForcedNameUrls.Page(null, 1));

@@ -1,6 +1,7 @@
 const fixtures = require('./fixtures');
 const { championshipChecks } = require('./championships');
 const { banChecks } = require('./bans');
+const { banRequestChecks } = require('./ban-requests');
 const { sleep } = require('./browser');
 
 const phone = 390;
@@ -13,7 +14,7 @@ const languages = [
     { culture: 'es-ES', matches: 'Últimas partidas' },
     { culture: 'en-US', matches: 'Last matches' }
 ];
-const phonePages = ['/', '/championships', '/players', '/matches', '/matches/1', '/matches/1/statistics/1', `/player/${fixtures.players[0].id}`, `/player/${fixtures.unknownPlayer}`, '/community', '/community/votes', '/servers', '/patents', '/history', '/skins', '/anti-cheat', '/bans', '/commands'];
+const phonePages = ['/', '/championships', '/players', '/matches', '/matches/1', '/matches/1/statistics/1', `/player/${fixtures.players[0].id}`, `/player/${fixtures.unknownPlayer}`, '/community', '/community/votes', '/servers', '/patents', '/history', '/skins', '/anti-cheat', '/bans', '/bans/requests', '/commands'];
 const adminPages = [
     { path: '/admin', help: false },
     { path: '/admin/servers' },
@@ -28,7 +29,7 @@ const adminPages = [
     { path: '/admin/skins/settings' },
     { path: '/admin/skins/prices' },
     { path: '/admin/community' },
-    { path: '/admin/chat-bans' },
+    { path: '/admin/site-chat' },
     { path: '/admin/bans' },
     { path: '/admin/remote-commands' },
     { path: '/admin/player-connections' },
@@ -114,7 +115,7 @@ async function postLive(context, path, body, method = 'PUT') {
     expect(response.ok, `${method} ${path} answered ${response.status}`);
 }
 
-const chatBanIds = `Array.from(document.querySelectorAll('.cb-ban')).map(item => item.getAttribute('data-community-id'))`;
+const chatBanIds = `Array.from(document.querySelectorAll('#tab-active .ban-row')).map(item => item.getAttribute('data-community-id'))`;
 
 function checks(context) {
     return [
@@ -481,7 +482,9 @@ function checks(context) {
             name: 'admin-remote-commands',
             run: async browser => {
                 await at(browser, fixtures.admin, desktop, '/admin/remote-commands');
-                await browser.click('button[onclick="terminal.show()"]', { settle: 0 });
+                await browser.click('[data-target="#remote-command-modal"]', { settle: 0 });
+                await browser.modalShown('#remote-command-modal');
+                await browser.click('[data-terminal]', { settle: 0 });
                 await browser.modalShown('#terminal');
 
                 expect(await browser.eval(`${commandOptions}.length`) > 10, 'The command builder lists no commands');
@@ -492,7 +495,7 @@ function checks(context) {
 
                 expect(options.length > 0 && !options.includes('!aac'), `The command builder shows no options for !aac: ${options.join(', ')}`);
                 await browser.eval(`${commandOptions}.first().click()`);
-                await browser.modalHidden('#terminal');
+                await browser.modalShown('#remote-command-modal');
 
                 const command = await browser.eval(`document.querySelector('#command').value`);
 
@@ -504,13 +507,13 @@ function checks(context) {
         {
             name: 'admin-chat-limits',
             run: async browser => {
-                await at(browser, fixtures.admin, desktop, '/admin/chat-bans');
+                await at(browser, fixtures.admin, desktop, '/admin/site-chat?tab=limits');
 
                 const values = { '#GlobalCooldownInSeconds': '3', '#UserCooldownInSeconds': '7', '#MaxMessageLength': '150' };
 
                 await browser.fill(values);
                 await browser.submit('#GlobalCooldownInSeconds');
-                expect(await browser.eval('location.pathname') === '/admin/chat-bans', 'Saving the chat limits did not return to the chat bans');
+                expect(await browser.eval('location.pathname') === '/admin/site-chat', 'Saving the chat limits did not return to the site chat');
                 expect(await browser.eval(`!!document.querySelector('.alert-success')`), 'Saving the chat limits shows no confirmation');
 
                 const saved = await browser.eval(`Object.fromEntries(${quote(Object.keys(values))}.map(selector => [selector, document.querySelector(selector).value]))`);
@@ -527,23 +530,24 @@ function checks(context) {
                 for (const player of [main, alternate])
                     await postLive(context, '/api/game-info/player-connection-info', { communityId: player.id, ipAddress: '198.51.100.77', name: player.name }, 'POST');
 
-                await at(browser, fixtures.admin, desktop, '/admin/chat-bans');
-                await browser.click('.cb-add', { settle: 0 });
-                await browser.modalShown('#cb-add-modal');
-                await browser.fill({ '#cb-add-player': main.id });
-                await browser.click('.cb-add-save', { settle: 0 });
+                await at(browser, fixtures.admin, desktop, '/admin/bans?blocks=SiteChat');
+                await browser.click('button[data-ban-add=""]', { settle: 0 });
+                await browser.modalShown('#ban-add-modal');
+                expect(await browser.eval(`document.querySelector('#ban-add-SiteChat').checked && !document.querySelector('#ban-add-Servers').checked`), 'Adding a ban with the filter of the chat does not choose the chat');
+                await browser.fill({ '#ban-player': main.id });
+                await browser.click('#ban-add-modal [type=submit]', { settle: 0 });
                 await browser.modalShown('#ra-modal');
 
                 const offered = await browser.eval(`Array.from(document.querySelectorAll('#ra-modal .ra-list input:checked')).map(input => input.getAttribute('data-community-id'))`);
 
                 expect(offered.length === 1 && offered[0] === alternate.id, `Banning ${main.name} offered the related accounts ${JSON.stringify(offered)} instead of ${alternate.name}`);
                 await browser.click('#ra-modal [data-dismiss="modal"]', { settle: 0 });
-                await browser.modalShown('#cb-add-modal');
-                expect(await browser.eval(`!document.querySelector('#cb-add-modal .cb-add-save').disabled && ${chatBanIds}.length === 0`), 'Closing the related accounts window did not go back to the ban window without saving');
+                await browser.modalShown('#ban-add-modal');
+                expect(await browser.eval(`${chatBanIds}.length === 0`), 'Closing the related accounts window did not go back to the ban window without saving');
 
                 const loaded = browser.page.waitFor('Page.loadEventFired');
 
-                await browser.click('.cb-add-save', { settle: 0 });
+                await browser.click('#ban-add-modal [type=submit]', { settle: 0 });
                 await browser.modalShown('#ra-modal');
                 await browser.click('#ra-modal .ra-all', { settle: 0 });
                 await loaded;
@@ -678,7 +682,8 @@ function checks(context) {
             }
         },
         ...championshipChecks(context),
-        ...banChecks(context)
+        ...banChecks(context),
+        ...banRequestChecks(context)
     ];
 }
 

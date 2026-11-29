@@ -37,6 +37,7 @@ La lista de abajo indica qué páginas son para jugadores y cuáles para adminis
 | [Campeonatos](championships.es.md) | Todos | Campeonatos con fases de liga y eliminatoria: equipos, draft, cuadros, fechas propuestas por los capitanes, resultados y estadísticas. |
 | [Notificaciones](notifications.es.md) | Todos | La campana en la barra superior, la página de notificaciones y quién recibe aviso de cada evento. |
 | [Baneos](bans.es.md) | Todos | Los jugadores baneados de los servidores: la lista pública, el aviso en la página del jugador, los baneos dados en el juego, cuentas relacionadas y alertas. |
+| [Solicitudes de baneo](ban-requests.es.md) | Todos | Pedir el baneo de un jugador, quién ve una solicitud, la votación y lo que decide la administración. |
 | [Páginas dentro del juego](in-game-pages.es.md) | Todos | Las páginas ligeras que `!ranking`, `!comandos` y `!commands` pueden abrir dentro de Left 4 Dead 2. |
 | [Comandos del servidor de juego](commands.es.md) | Todos | La página Comandos: todos los comandos del servidor de juego con ejemplos, y los catálogos de los que sale su texto. |
 | [Idiomas, temas y teléfonos](languages-and-themes.es.md) | Todos | Los tres idiomas, los temas oscuro y claro, y el diseño en el teléfono. |
@@ -47,7 +48,8 @@ La lista de abajo indica qué páginas son para jugadores y cuáles para adminis
 |---|---|---|
 | [Administración](administration.es.md) | Administradores | La vista general, los servidores de juego, los módulos, la configuración, los administradores y la copia de seguridad. |
 | [Modos de juego y campañas](game-modes-and-campaigns.es.md) | Administradores | Qué partidas cuentan para el ranking y qué mapas forman una partida. |
-| [Moderación](moderation.es.md) | Administradores | Castigos, baneos del chat, comandos remotos, conexiones de jugadores y nombres forzados. |
+| [Pausar acciones](pauses.es.md) | Administradores | Detener votos, compras, solicitudes, mensajes o comandos con el módulo visible, y el modo de solo lectura. |
+| [Moderación](moderation.es.md) | Administradores | Castigos, chat del sitio, comandos remotos, conexiones de jugadores y nombres forzados. |
 | [Copias de seguridad y actualizaciones](backups-and-updates.es.md) | Administradores | Qué respaldar, cómo restaurar y cómo actualizar. |
 | [Preguntas y problemas](faq.es.md) | Todos | Preguntas frecuentes y qué hacer cuando algo no funciona. |
 

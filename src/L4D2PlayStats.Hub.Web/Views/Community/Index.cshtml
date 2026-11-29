@@ -25,6 +25,8 @@
     <small>@L["Built from the votes of the players. It does not reset with the season."]</small>
 </div>
 
+@await Html.PartialAsync("_ActionPaused", SiteAction.CommunityVotes)
+
 @await Html.PartialAsync("_VoteInvite", new VoteInviteModel(false, true))
 
 @await Html.PartialAsync("_HowItWorks", Model.Settings)

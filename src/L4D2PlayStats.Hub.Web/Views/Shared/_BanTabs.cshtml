@@ -1,0 +1,12 @@
+@model bool
+@inject ISettingsService Settings
+@{
+    var modules = await Settings.GetAsync<ModuleSettings>();
+}
+@if (modules.IsEnabled(HubModule.BanRequests))
+{
+    <ul class="nav nav-pills ban-tabs">
+        <li class="@(Model ? "" : "active")"><a href="@AppConsts.BansUrl"><span class="glyphicon glyphicon-ban-circle"></span> @L["Bans"]</a></li>
+        <li class="@(Model ? "active" : "")"><a href="@AppConsts.BanReportsUrl"><span class="glyphicon glyphicon-inbox"></span> @L["Ban requests"]</a></li>
+    </ul>
+}

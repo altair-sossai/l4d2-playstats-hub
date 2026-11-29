@@ -12,7 +12,7 @@ This page covers the overview, the game servers, the modules, the settings, the 
 | Game modes, Campaigns | [Game modes and campaigns](game-modes-and-campaigns.md) |
 | Purchases, Prices, Catalog, Shop settings | [Weapon skin shop > For administrators](skin-shop.md#for-administrators) |
 | Community ranking | [Community ranking > For administrators](community-ranking.md#for-administrators) |
-| Chat bans, Remote commands, Player connections, Forced names | [Moderation](moderation.md) |
+| Site chat, Remote commands, Player connections, Forced names | [Moderation](moderation.md) |
 | Anti-Cheat settings | [Anti-Cheat > For administrators](anti-cheat.md#for-administrators) |
 | Championships | [Championships > For administrators](championships.md#for-administrators) |
 | Bans | [Bans > For administrators](bans.md#for-administrators) |
@@ -38,7 +38,7 @@ Every administration page has the same menu on the left, with the page you are o
 | Group | Pages |
 |---|---|
 | Site | Overview, Settings, Modules, Administrators, Backup |
-| Game servers | Game servers, Remote commands, Player connections, Forced names, Bans, Chat bans |
+| Game servers | Game servers, Remote commands, Player connections, Forced names, Bans, Site chat |
 | Ranking | Game modes, Campaigns, Patents, Community ranking |
 | Championships | Championships |
 | Skin shop | Purchases, Prices, Catalog, Shop settings |
@@ -102,15 +102,18 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 |---|---|---|---|---|
 | Ranking and statistics | Ranking, matches, players, patents, punishments and the pages inside the game. | | On | The first page shows a short welcome text. Matches are still built from the files, out of sight. The player links still open the [basic player page](players.md#a-player-without-statistics), with the Steam profile, but without statistics. |
 | Live server | The match in progress on each server. | | On | No **Server** menu item. The plugins' live data is refused. The related accounts and player connections are not shown, whatever [Privacy](#privacy) says. |
-| Site chat | Writing in the game chat from the live page, and chat bans. | Live server | Off | No chat box on the live page and no **Chat bans** page. |
+| Site chat | Writing in the game chat from the live page, its limits and the chat bans. | Live server | Off | No chat box on the live page and no **Site chat** page. |
 | Remote commands | Commands sent by administrators from the site to a game server. | Live server | Off | No **Remote commands** page and no terminal on the live page. |
 | Weapon skin shop | Stars, purchases, gifts and equipped skins. | Ranking | Off | No **Skins** menu item, no stars in the menu bar, no Skins tab on the player page. The game server gets no skins. |
 | Community ranking | Pairwise voting and its ranking. | | Off | No **Community** menu item. |
 | Anti-Cheat | The page with the Anti-Cheat download and instructions, and who must use the Anti-Cheat on the game servers. | | Off | No **Anti-Cheat** menu item and no **Anti-Cheat settings** page. The anti-cheat plugin gets no mode or lists from the site. |
 | Championships | Championships with participants, teams, draft, stages, brackets, dates and results. | | Off | No **Championships** menu item and no **Championships** page in the administration. |
-| Bans | The players banned from the game servers, the bans given in the game, and the alerts of related accounts. | | Off | No **Bans** item in the **More** menu, no warning on the player pages and no **Bans** page in the administration. The game servers let everyone in. |
+| Bans | The players banned from the game servers, the bans given in the game, and the alerts of related accounts. | | Off | No **Bans** item in the **More** menu, no warning on the player pages, no import and no alerts. The **Bans** page of the administration stays for what the other modules block. The game servers let everyone in. |
+| Ban requests | Players [ask for a ban](ban-requests.md), and the community votes on it. | Bans | Off | No **Ban requests** page and no button on the player pages. The time of the votes stops. |
 
 A module whose requirement is off behaves as off, even when its own box is ticked.
+
+To stop one action and keep the module visible, use a [pause](pauses.md). **Read-only mode**, under the modules, pauses every action of the players.
 
 ## Settings
 

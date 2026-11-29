@@ -6,5 +6,6 @@ public enum SiteChatError
     EmptyMessage,
     MessageTooLong,
     RateLimited,
-    Banned
+    Banned,
+    Paused
 }

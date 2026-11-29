@@ -9,7 +9,7 @@ As ferramentas que um administrador tem para lidar com os jogadores: punições 
 ## Conteúdo
 
 - [Punições](#punições)
-- [Banimentos do chat](#banimentos-do-chat)
+- [Chat do site](#chat-do-site)
 - [Comandos remotos](#comandos-remotos)
 - [Conexões de jogadores](#conexões-de-jogadores)
 - [Nomes forçados](#nomes-forçados)
@@ -29,25 +29,14 @@ Uma punição tira experiência de um jogador em uma temporada.
 
 As punições precisam do módulo de ranking.
 
-## Banimentos do chat
+## Chat do site
 
-Com o módulo de chat do site ligado, os jogadores logados podem escrever no chat de um servidor de jogo pela [página do servidor ao vivo](live-server.pt.md#escrevendo-no-chat-pelo-site). **Administração > Bans de chat** impede um jogador de fazer isso. O painel **Limites das mensagens enviadas pelo site** define os segundos entre duas mensagens quaisquer num servidor de jogo (15 por padrão), os segundos entre duas mensagens do mesmo jogador (30) e o máximo de caracteres por mensagem (200, que também é o máximo que o chat do jogo aceita). 0 desliga uma pausa, e os administradores não estão sujeitos às pausas.
+Com o módulo de chat do site ligado, os jogadores logados podem escrever no chat de um servidor de jogo pela [página do servidor ao vivo](live-server.pt.md#escrevendo-no-chat-pelo-site). **Administração > Chat do site** tem duas abas:
 
-![Os banimentos do chat](../images/pt/admin-chat-bans.webp)
+- **Últimas mensagens no chat** lista quem escreveu no chat do site na última hora, com a última mensagem. **Banir** abre a [janela de banir](bans.pt.md#o-que-um-banimento-impede) com o jogador e **Escrever no chat do site** escolhidos.
+- **Limites** define os segundos entre duas mensagens quaisquer num servidor de jogo (15 por padrão), os segundos entre duas mensagens do mesmo jogador (30) e o máximo de caracteres por mensagem (200, que também é o máximo que o chat do jogo aceita). 0 desliga um limite, e os administradores não estão sujeitos a eles. A mesma aba [pausa](pauses.pt.md) as mensagens.
 
-![Os limites das mensagens enviadas pelo site](../images/pt/admin-chat-bans-limits.webp)
-
-A página lista todos os banimentos, com o jogador, a data, o motivo e quem baniu. Busque por nome, Steam ID ou motivo. Clique em um banimento para ver os detalhes, mudar o motivo e **Salvar**, ou removê-lo.
-
-**Adicionar**, à direita da busca, abre uma janela que pede o jogador e um motivo:
-
-![Adicionando um banimento do chat](../images/pt/admin-chat-bans-add.webp)
-
-- Digite um Steam ID em qualquer formato ou um link de perfil, ou escolha na lista. **Últimas mensagens no chat** lista quem escreveu no chat do site na última hora, então o jogador que acabou de se comportar mal está a um clique. Quando você digita um ID, o nome e a foto do jogador aparecem abaixo do campo depois de um instante.
-- O motivo é opcional, com até 300 caracteres. O jogador banido vê o motivo no lugar da caixa de chat.
-- Se o jogador tem [contas relacionadas](#incluindo-as-contas-relacionadas) que ainda não estão banidas, **Salvar** pergunta antes se deve bani-las também, com o mesmo motivo.
-
-Um banimento vale para o chat do site de todos os servidores de jogo. Ele não silencia o jogador dentro do jogo; isso é feito com as ferramentas do servidor de jogo.
+Os jogadores banidos do chat ficam na [página de banimentos](bans.pt.md#para-administradores), com os outros banimentos. O jogador banido vê o motivo e o fim no lugar da caixa de chat. Um banimento vale para o chat do site de todos os servidores de jogo e não silencia o jogador dentro do jogo; isso é feito com as ferramentas do servidor de jogo.
 
 ## Comandos remotos
 
@@ -55,7 +44,7 @@ Com o módulo de comandos remotos ligado, os administradores podem enviar comand
 
 ![Os comandos remotos e o registro de auditoria](../images/pt/admin-remote-commands.webp)
 
-1. Escolha o servidor.
+1. Clique em **Enviar um comando** e escolha o servidor.
 2. Digite o comando: `sm_command`, `!command` ou `/command`, com os argumentos. `!forcestart` e `/forcestart` são enviados como `sm_forcestart`. Um comando não pode conter `;` e tem no máximo 256 caracteres.
    Ou clique no botão do terminal ao lado da caixa: ele lista os comandos do terminal da página ao vivo com o que cada um faz e pede cada argumento passo a passo (modo de jogo, campanha, time, duração, motivo; o nome do jogador é digitado, já que esta página não lista quem está conectado). O comando montado preenche a caixa, e você ainda pode editá-lo antes de enviar.
 3. Clique em **Enviar**.
@@ -91,9 +80,9 @@ Quando você adiciona um jogador a uma lista do site, o site verifica se a conta
 
 As contas que já estão na lista aparecem esmaecidas, com uma etiqueta como **Já banido**, e não são alteradas. Sem contas relacionadas, ou com todas elas já na lista, nada é perguntado. A janela aparece ao:
 
-- banir um jogador do [chat do site](#banimentos-do-chat): as contas relacionadas recebem o mesmo motivo;
+- banir um jogador, seja o que for que o [banimento impede](bans.pt.md#o-que-um-banimento-impede): as contas relacionadas recebem as mesmas opções, o mesmo fim e o mesmo motivo;
 - adicionar um [nome forçado](#nomes-forçados): elas recebem o mesmo nome (editar um nome que já está na lista não pergunta);
-- bloquear um votante do [ranking da comunidade](community-ranking.pt.md#para-administradores), por qualquer botão **Bloquear** ou pela janela **Bloquear um jogador**: com **Bloquear e excluir os votos** ou **Excluir também os votos que ele já deu**, os votos delas também são excluídos;
+- bloquear um votante do [ranking da comunidade](community-ranking.pt.md#para-administradores), por qualquer botão **Bloquear**: com **Bloquear e excluir os votos**, os votos delas também são excluídos;
 - adicionar um jogador a uma [lista do Anti-Cheat](anti-cheat.pt.md#para-administradores).
 
 Depois de um bloqueio ou de um nome forçado, a mensagem na página diz quantas contas relacionadas foram incluídas. O site só inclui contas que realmente compartilham um endereço com o jogador. A lista de administradores não pergunta de propósito: compartilhar um endereço não prova que duas contas são da mesma pessoa, e um administrador é sempre escolhido um a um.

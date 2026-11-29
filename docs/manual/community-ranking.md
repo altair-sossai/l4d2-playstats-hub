@@ -92,7 +92,7 @@ The rating is permanent. It does not start again with the season.
 
 ## For administrators
 
-**Administration > Community ranking** has the totals of votes and rated players on top and four tabs: **Settings**, **Voters**, **Blocked voters** and **Maintenance**, which holds **Rebuild the ratings** and **Reset the community ranking**. The address keeps the open tab and page, so a reload or a link opens the same place.
+**Administration > Community ranking** has the totals of votes and rated players on top and four tabs: **Settings**, **Voters**, **Pause** and **Maintenance**, which holds **Rebuild the ratings** and **Reset the community ranking**. The address keeps the open tab and page, so a reload or a link opens the same place.
 
 ![The community ranking settings](../images/en/admin-community.webp)
 
@@ -115,15 +115,15 @@ The ratings are calculated again from every vote after each new vote. **Rebuild 
 
 In the red **Reset the community ranking** panel, **Delete all votes and start again** deletes every vote and every rating, so the community ranking starts again from zero; the settings are kept. A window shows how many votes and players will be deleted and asks for confirmation (**Yes, delete everything**), since it cannot be undone.
 
-**Voters** lists everybody who voted, with their number of votes and their last vote, 20 per page, the most votes first; **See votes** opens, in a new tab, the latest votes of that voter. **Remove votes** deletes all the votes of one voter and rebuilds the ratings without them, for example when someone voted in bad faith. The field takes the voter in any Steam ID format or as a profile link, and the search button next to it opens the [player search](administration.md#the-player-search).
+**Voters** lists everybody who voted, with their number of votes and their last vote, 20 per page, the most votes first. **Details** opens a window with the buttons of that voter: **See votes** opens, in a new tab, the latest votes, **Remove votes** deletes all of them and rebuilds the ratings without them, for example when someone voted in bad faith, and **Block** stops the voter. The **Remove votes** button above the list does the same for any player: its field takes the voter in any Steam ID format or as a profile link, and the search button next to it opens the [player search](administration.md#the-player-search).
 
 ![The Voters tab](../images/en/admin-community-voters.webp)
 
-**Block** stops a voter from voting, from the same field or from the voter's row. It opens a window with two choices: **Only block** keeps the votes already given, and **Block and delete the votes** also deletes them and calculates the ratings again without them. The voting page of a blocked voter then says they can no longer vote because the administrators reviewed the votes and blocked theirs, and any answer they send is refused. **Blocked voters** lists everybody who is blocked, since when, 20 per page, with **Unblock** to let them vote again; the votes deleted when blocking do not come back. **Add**, on that tab, opens the window **Block a player**: it blocks anyone chosen in the field or with the player search, also someone who has not voted yet, and **Also delete the votes they already gave** deletes their votes too. **Save** blocks the player. If the player has [related accounts](moderation.md#including-the-related-accounts), every way of blocking first asks whether to block them too.
+**Block** stops a voter from voting. It opens a window with two choices: **Only block** keeps the votes already given, and **Block and delete the votes** also deletes them and calculates the ratings again without them. The voting page of a blocked voter then says they can no longer vote because the administrators reviewed the votes and blocked theirs, and any answer they send is refused. A block is a [ban](bans.md#what-a-ban-blocks) from voting in the community ranking: **Blocked voters** opens the list on the bans page, where it can have a reason and an end, anyone can be added, even a player who never voted, and it can be lifted. The votes deleted when blocking do not come back.
+
+**Votes allowed**, in the **Pause** tab, [pauses](pauses.md) the voting: the ranking, the latest votes and `!mix` go on.
 
 ![Blocking a voter](../images/en/admin-community-block.webp)
-
-![The Blocked voters tab](../images/en/admin-community-blocked.webp)
 
 To delete a single vote, open **Latest votes** or the **Votes received** and **Votes cast** tabs of a player page while signed in as an administrator. Each vote then has a red button that deletes it, and the ratings are calculated again without it, and a yellow button that blocks the player who gave it. Administrators always see who voted, even when **Show who voted in the latest votes** is off.
 

@@ -1,0 +1,9 @@
+@model BanReportTally
+<div class="progress ban-report-progress" title="@L["{0} in favor, {1} against", Model.Yes, Model.No]">
+    <div class="progress-bar progress-bar-danger" style="width: @(Model.YesPercent)%"></div>
+    <div class="progress-bar progress-bar-success" style="width: @(Model.NoPercent)%"></div>
+</div>
+<div class="ban-report-counts">
+    <span class="text-danger"><span class="glyphicon glyphicon-thumbs-up"></span> @L["In favor"]: <strong>@Model.Yes</strong> (@Model.YesPercent%)</span>
+    <span class="text-success"><span class="glyphicon glyphicon-thumbs-down"></span> @L["Against"]: <strong>@Model.No</strong> (@Model.NoPercent%)</span>
+</div>

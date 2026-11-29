@@ -1,0 +1,13 @@
+@model BanReportVote
+@if (Model.AnnulledAtUtc != null)
+{
+    <span class="label label-default">@L["Annulled"]</span>
+}
+else if (Model.InFavor)
+{
+    <span class="label label-danger">@L["In favor"]</span>
+}
+else
+{
+    <span class="label label-success">@L["Against"]</span>
+}

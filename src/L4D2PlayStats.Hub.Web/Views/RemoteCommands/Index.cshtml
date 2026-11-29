@@ -1,7 +1,14 @@
 @model RemoteCommandsViewModel
+@inject IActionPauseService Pauses
 
 @{
+    var paused = await Pauses.IsPausedAsync(SiteAction.RemoteCommands);
     ViewData["Title"] = L["Remote commands"].Value;
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.RemoteCommandsTab, L["Audit log"].Value, "list"),
+        new AdminTab(AppConsts.PauseTab, L["Pause"].Value, "pause")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.RemoteCommandsTab, AppConsts.PauseTab));
 
     var culture = CultureInfo.CurrentUICulture;
     var pagination = PaginationModel.Of(Model.Logs, number => AdminListUrls.Page(AppConsts.RemoteCommandsUrl, number));
@@ -9,6 +16,7 @@
 
 @section Styles {
     @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
     <link rel="stylesheet" href="~/css/pages/remote-commands-index.css" asp-append-version="true"/>
 }
 
@@ -32,54 +40,7 @@
     </div>
 }
 
-<div class="panel panel-default">
-    <div class="panel-heading">
-        <h3 class="panel-title">@L["Send a command to a game server"]</h3>
-    </div>
-    <div class="panel-body">
-        @if (Model.Servers.Count == 0)
-        {
-            <p class="text-muted" style="margin: 0">@L["No game server available yet."]</p>
-        }
-        else
-        {
-            <form method="post" asp-antiforgery="true" action="/admin/remote-commands" data-confirm="@L["Send this command to the server now?"]">
-                <div class="row">
-                    <div class="col-sm-4">
-                        <div class="form-group">
-                            <label for="serverId">@L["Server"] @FieldHelp.Tip(L["The game server that runs the command. Only enabled game servers are listed."])</label>
-                            <select class="form-control" id="serverId" name="serverId" required>
-                                @foreach (var server in Model.Servers)
-                                {
-                                    <option value="@server.Id">@server.Name</option>
-                                }
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-sm-8">
-                        <div class="form-group">
-                            <label for="command">@L["Command"] @FieldHelp.More(L["A SourceMod command with its arguments, such as sm_forcestart. !command and /command also work."], L["Command"], L["Type the command as you would in the game: sm_command, !command or /command, with its arguments. !forcestart and /forcestart are sent as sm_forcestart.\nA command cannot contain ; and has at most 256 characters.\nThe command is queued: the game server asks the site for queued commands on its next check and runs it. If no game server picks it up within 5 minutes, it is dropped.\nEvery command is recorded in the audit log below, with who sent it and whether it was delivered."])</label>
-                            <div class="input-group">
-                                <input class="form-control rc-command" id="command" name="command" required maxlength="@L4D2PlayStats.Hub.Core.AppConsts.ServerCommandMaxLength" placeholder="sm_forcestart"/>
-                                <span class="input-group-btn">
-                                    <button class="btn btn-info" type="button" onclick="terminal.show()" data-toggle="tooltip" data-placement="top" data-container="body" title="@L["Build the command step by step"]">
-                                        <img src="~/imgs/icons/terminal.png" alt="@L["Terminal"]" class="icon"/>
-                                    </button>
-                                    <button class="btn btn-primary" type="submit">@L["Send"]</button>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <p class="help-block" style="margin-bottom: 0">@L["SourceMod commands only: sm_command, !command or /command. Every command is recorded below."] @L["The terminal button builds the command step by step, and you can still edit it before sending."]</p>
-            </form>
-        }
-    </div>
-</div>
-
-<div class="admin-header">
-    <h3>@L["Audit log"]</h3>
-</div>
+@await Html.PartialAsync("_ActionPaused", SiteAction.RemoteCommands)
 
 <div class="admin-stats">
     <div>
@@ -92,44 +53,108 @@
     </div>
 </div>
 
-<div class="admin-list">
-    @if (Model.Logs.TotalItems == 0)
-    {
-        <div class="admin-empty">@L["No command was sent yet."]</div>
-    }
-    @foreach (var log in Model.Logs.Items)
-    {
-        var administrator = DisplayNames.Apply(log.AdministratorCommunityId, log.AdministratorName) ?? log.AdministratorCommunityId.ToString();
+@await Html.PartialAsync("_AdminTabs", tabs)
 
-        <div class="admin-item rc-log">
-            <img class="admin-avatar" src="@($"{AppConsts.AvatarUrl}{log.AdministratorCommunityId}")" alt="@administrator" onerror="imgOnError(this)"/>
-            <div class="admin-main">
-                <div class="admin-title">
-                    <code>@log.Command</code>
-                </div>
-                <small>
-                    @L["Administrator"]:
-                    <a href="@PlayerUrls.Details(log.AdministratorCommunityId)" target="_blank">@administrator</a>
-                    · @L["Server"]: @log.GameServerName
-                </small>
-            </div>
-            <div class="admin-side">
-                <strong>@Display.DateTime(log.CreatedAtUtc, Model.TimeZone)</strong>
-                @if (log.DeliveredAtUtc != null)
-                {
-                    <small>
-                        <span class="label label-success">@L["Delivered"]</span> @Display.DateTime(log.DeliveredAtUtc.Value, Model.TimeZone)
-                    </small>
-                }
-                else
-                {
-                    <small>
-                        <span class="label label-default">@L["Not delivered"]</span>
-                    </small>
-                }
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.RemoteCommandsTab)" id="@AdminTabs.PaneId(AppConsts.RemoteCommandsTab)">
+        <div class="admin-toolbar">
+            <p class="text-muted">@(Model.Servers.Count == 0 ? L["No game server available yet."] : L["SourceMod commands only: sm_command, !command or /command. Every command is recorded below."])</p>
+            <div class="admin-toolbar-actions">
+                <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#remote-command-modal" disabled="@(paused || Model.Servers.Count == 0)">
+                    <span class="glyphicon glyphicon-console"></span> @L["Send a command"]
+                </button>
             </div>
         </div>
-    }
+
+        <div class="admin-list">
+            @if (Model.Logs.TotalItems == 0)
+            {
+                <div class="admin-empty">@L["No command was sent yet."]</div>
+            }
+            @foreach (var log in Model.Logs.Items)
+            {
+                var administrator = DisplayNames.Apply(log.AdministratorCommunityId, log.AdministratorName) ?? log.AdministratorCommunityId.ToString();
+
+                <div class="admin-item rc-log">
+                    <img class="admin-avatar" src="@($"{AppConsts.AvatarUrl}{log.AdministratorCommunityId}")" alt="@administrator" onerror="imgOnError(this)"/>
+                    <div class="admin-main">
+                        <div class="admin-title">
+                            <code>@log.Command</code>
+                        </div>
+                        <small>
+                            @L["Administrator"]:
+                            <a href="@PlayerUrls.Details(log.AdministratorCommunityId)" target="_blank">@administrator</a>
+                            · @L["Server"]: @log.GameServerName
+                        </small>
+                    </div>
+                    <div class="admin-side">
+                        <strong>@Display.DateTime(log.CreatedAtUtc, Model.TimeZone)</strong>
+                        @if (log.DeliveredAtUtc != null)
+                        {
+                            <small>
+                                <span class="label label-success">@L["Delivered"]</span> @Display.DateTime(log.DeliveredAtUtc.Value, Model.TimeZone)
+                            </small>
+                        }
+                        else
+                        {
+                            <small>
+                                <span class="label label-default">@L["Not delivered"]</span>
+                            </small>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        @await Html.PartialAsync("_Pagination", pagination)
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PauseTab)" id="@AdminTabs.PaneId(AppConsts.PauseTab)">
+        @await Html.PartialAsync("_PauseForm", new PauseTabModel(AdminTabs.Url(AppConsts.RemoteCommandsUrl, AppConsts.PauseTab), SiteAction.RemoteCommands))
+    </div>
 </div>
 
-@await Html.PartialAsync("_Pagination", pagination)
+@if (Model.Servers.Count > 0)
+{
+    <div class="modal fade" id="remote-command-modal" tabindex="-1" role="dialog" aria-labelledby="remote-command-title">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" method="post" asp-antiforgery="true" action="/admin/remote-commands" data-confirm="@L["Send this command to the server now?"]">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="remote-command-title">@L["Send a command to a game server"]</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="serverId">@L["Server"] @FieldHelp.Tip(L["The game server that runs the command. Only enabled game servers are listed."])</label>
+                        <select class="form-control" id="serverId" name="serverId" required>
+                            @foreach (var server in Model.Servers)
+                            {
+                                <option value="@server.Id">@server.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0">
+                        <label for="command">@L["Command"] @FieldHelp.More(L["A SourceMod command with its arguments, such as sm_forcestart. !command and /command also work."], L["Command"], L["Type the command as you would in the game: sm_command, !command or /command, with its arguments. !forcestart and /forcestart are sent as sm_forcestart.\nA command cannot contain ; and has at most 256 characters.\nThe command is queued: the game server asks the site for queued commands on its next check and runs it. If no game server picks it up within 5 minutes, it is dropped.\nEvery command is recorded in the audit log below, with who sent it and whether it was delivered."])</label>
+                        <div class="input-group">
+                            <input class="form-control rc-command" id="command" name="command" required maxlength="@L4D2PlayStats.Hub.Core.AppConsts.ServerCommandMaxLength" placeholder="sm_forcestart" autocomplete="off"/>
+                            <span class="input-group-btn">
+                                <button class="btn btn-info" type="button" data-terminal title="@L["Build the command step by step"]">
+                                    <img src="~/imgs/icons/terminal.png" alt="@L["Terminal"]" class="icon"/>
+                                </button>
+                            </span>
+                        </div>
+                        <span class="help-block" style="margin-bottom: 0">@L["The terminal button builds the command step by step, and you can still edit it before sending."]</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="glyphicon glyphicon-send"></span> @L["Send"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

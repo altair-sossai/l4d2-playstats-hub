@@ -56,7 +56,22 @@ Cuenta las notificaciones que aún no abriste. Ábrelas o usa **Marcar todas com
 **Me expulsaron del servidor con un mensaje de que estoy baneado.**
 El mensaje dice el motivo y cuándo termina el baneo, y **Más > Baneos** lista todos los baneos. Los baneos no se pueden disputar en el sitio; habla con los administradores de la comunidad. Ver [Baneos](bans.es.md#para-jugadores).
 
+**¿Cómo pido el baneo de un jugador?**
+En la página del jugador, **Pedir un baneo**. Necesitas tener la sesión iniciada y haber jugado con o contra él. Mira [Solicitudes de baneo](ban-requests.es.md#pedir-un-baneo).
+
+**El botón para pedir un baneo está desactivado.**
+Pasa el ratón por encima para leer el motivo: ya hay una solicitud abierta, llegaste al límite de solicitudes abiertas, nunca jugaron juntos, o el jugador ya está baneado. Mira [Pedir un baneo](ban-requests.es.md#pedir-un-baneo).
+
+**No puedo votar, comprar o pedir algo, y la página dice que está en pausa.**
+La administración lo pausó para todos. El aviso dice cuándo se reabre, si hay una fecha.
+
 ## Para administradores
+
+**Quiero detener los votos del ranking de la comunidad y mantener el ranking en el sitio.**
+Usa una [pausa](pauses.es.md) en vez de desactivar el módulo. Lo mismo vale para las compras, las solicitudes de nombre, las solicitudes de baneo, el chat y los comandos remotos.
+
+**¿Adónde fueron los baneos del chat y los votantes bloqueados?**
+A **Administración > Baneos**, con los demás baneos. Elige **Chat del sitio** o **Votos de la comunidad** en la lista junto a la búsqueda. Mira [Qué impide un baneo](bans.es.md#qué-impide-un-baneo).
 
 **¿Cómo agrego otro administrador?**
 En [Administración > Administradores](administration.es.md#administradores), con su SteamID64. Si ya no puedes iniciar sesión, usa `playstats-hub add-admin <SteamID64>` en Linux.

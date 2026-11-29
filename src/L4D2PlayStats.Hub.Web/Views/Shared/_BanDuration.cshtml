@@ -1,0 +1,22 @@
+@model string
+<div class="row">
+    <div class="col-sm-6">
+        <div class="form-group">
+            <label for="@Model-duration">@L["Duration"] @FieldHelp.Tip(L["Counted from now. Permanent bans never end; choose a date to end the ban on a day and time of the site's time zone."])</label>
+            <select class="form-control ban-duration" id="@Model-duration" name="duration" data-ban-ends="#@Model-ends">
+                <option value="@AppConsts.BanPermanentDuration">@L["Permanent"]</option>
+                @foreach (var minutes in AppConsts.BanDurationsInMinutes)
+                {
+                    <option value="@minutes">@L[BanDurations.Label(minutes)]</option>
+                }
+                <option value="@AppConsts.BanCustomDuration">@L["Until a date"]</option>
+            </select>
+        </div>
+    </div>
+    <div class="col-sm-6 ban-ends-group">
+        <div class="form-group">
+            <label for="@Model-ends">@L["Ends at"]</label>
+            <input type="datetime-local" class="form-control" id="@Model-ends" name="endsAt">
+        </div>
+    </div>
+</div>

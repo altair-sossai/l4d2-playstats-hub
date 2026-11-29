@@ -1,0 +1,49 @@
+@model BanTableModel
+<table class="table table-striped table-hover table-bordered table-condensed admin-table ban-table" style="margin-bottom: 0">
+    <thead>
+    <tr>
+        <th colspan="2">@L["Player"]</th>
+        <th>@L["Ban.Noun"]</th>
+        <th class="text-center hide-mobile">@(Model.Ended ? L["Ended"] : L["Ends"])</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var ban in Model.Bans)
+    {
+        var name = DisplayNames.Apply(ban.CommunityId, ban.Name ?? ban.CommunityId.ToString());
+
+        <tr class="@(Model.Ended ? "ban-ended-row" : "ban-row")" data-ban-id="@ban.Id" data-community-id="@ban.CommunityId">
+            <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
+                <img src="@AppConsts.AvatarUrl@ban.CommunityId" alt="@name" class="ban-avatar" onerror="imgOnError(this)"/>
+            </td>
+            <td class="vertical-align-middle ban-player">
+                <a href="@PlayerUrls.Details(ban.CommunityId)" target="_blank">@name</a>
+                <span class="ban-sub hide-mobile">@SteamIds.DisplaySteamId(ban.CommunityId)</span>
+            </td>
+            <td class="vertical-align-middle ban-what">
+                @await Html.PartialAsync("_BanScopeLabels", ban.Scopes)
+                <span class="ban-sub ban-reason hide-mobile">@(string.IsNullOrWhiteSpace(ban.Reason) ? L["No reason given"].Value : ban.Reason)</span>
+            </td>
+            <td class="text-center vertical-align-middle hide-mobile">
+                @if (ban.LiftedAtUtc != null)
+                {
+                    <span class="label label-success">@L["Lifted"]</span>
+                }
+                else if (ban.EndsAtUtc == null)
+                {
+                    <span class="label label-danger">@L["Permanent"]</span>
+                }
+                else
+                {
+                    @Display.DateTime(ban.EndsAtUtc.Value, Model.TimeZone)
+                }
+            </td>
+            <td class="text-center vertical-align-middle slim">
+                @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"ban-details-{ban.Id}", name))
+                <template id="ban-details-@ban.Id">@await Html.PartialAsync("_BanDetails", new BanDetailsModel(ban, name, Model.TimeZone, true))</template>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

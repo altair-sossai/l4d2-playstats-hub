@@ -1,0 +1,133 @@
+@model SiteChatAdminModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+
+@{
+    ViewData["Title"] = L["Site chat"].Value;
+    var bansUrl = BanUrls.Admin(null, AppConsts.BansActiveTab, 1, BanScopes.SiteChat);
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.SiteChatMessagesTab, L["Recent chat senders"].Value, "comment", Model.Senders.Count),
+        new AdminTab(AppConsts.SiteChatLimitsTab, L["Limits"].Value, "dashboard"),
+        new AdminTab(AppConsts.PauseTab, L["Pause"].Value, "pause")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.SiteChatMessagesTab, AppConsts.SiteChatLimitsTab, AppConsts.PauseTab));
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/site-chat-admin-index.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3>@L["Site chat"]</h3>
+    <a class="btn btn-default" href="@bansUrl">
+        <span class="glyphicon glyphicon-ban-circle"></span> @L["Players banned from the chat"]
+    </a>
+</div>
+
+<p class="text-muted">@L["Signed-in players write in the chat of a game server from its live page. A player banned from the chat is on the bans page, with the other bans."]</p>
+
+<div class="admin-stats">
+    <div>
+        <strong><a href="@bansUrl">@Display.Number(Model.Banned)</a></strong>
+        <small>@L["players banned from the chat"]</small>
+    </div>
+</div>
+
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.SiteChatMessagesTab)" id="@AdminTabs.PaneId(AppConsts.SiteChatMessagesTab)">
+        <p class="text-muted">@L["Who wrote in the site chat in the last hour, with their last message."]</p>
+        @if (Model.Senders.Count == 0)
+        {
+            <div class="admin-empty">@L["Nobody sent a message recently."]</div>
+        }
+        else
+        {
+            <table class="table table-striped table-hover table-bordered table-condensed admin-table" style="margin-bottom: 0">
+                <thead>
+                <tr>
+                    <th colspan="2">@L["Player"]</th>
+                    <th>@L["Message"]</th>
+                    <th class="text-center hide-mobile">@L["Date"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var sender in Model.Senders)
+                {
+                    var name = DisplayNames.Apply(long.Parse(sender.CommunityId), sender.Name);
+
+                    <tr data-community-id="@sender.CommunityId">
+                        <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
+                            <img src="@sender.AvatarUrl" alt="@name" style="width: 40px; border-radius: 5px" onerror="imgOnError(this)"/>
+                        </td>
+                        <td class="vertical-align-middle" data-label="@L["Player"]">
+                            <a href="@PlayerUrls.Details(long.Parse(sender.CommunityId))" target="_blank">@name</a>
+                            @if (sender.AlreadyBanned)
+                            {
+                                <span class="label label-danger">@L["Banned"]</span>
+                            }
+                        </td>
+                        <td class="vertical-align-middle" style="overflow-wrap: anywhere">@sender.Message</td>
+                        <td class="text-center vertical-align-middle hide-mobile">@Display.DateTime(sender.When, Model.TimeZone)</td>
+                        <td class="text-center vertical-align-middle slim admin-actions admin-row-actions">
+                            @if (!sender.AlreadyBanned)
+                            {
+                                <a class="btn btn-xs btn-danger" href="@BanUrls.Add(long.Parse(sender.CommunityId), BanScopes.SiteChat)">
+                                    <span class="glyphicon glyphicon-ban-circle"></span> @L["Ban"]
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.SiteChatLimitsTab)" id="@AdminTabs.PaneId(AppConsts.SiteChatLimitsTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <form method="post" action="@AppConsts.SiteChatAdminUrl/limits" data-confirm="@L["Save the limits of the chat? They apply at once to every message."]">
+                    @Html.AntiForgeryToken()
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">
+                                <span class="glyphicon glyphicon-time"></span> @L["Limits of the messages sent from the site"]
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row cb-limits">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="GlobalCooldownInSeconds">@L["Seconds between any two messages"] @FieldHelp.More(L["After any message from the site, nobody can send another one to the same game server for this many seconds."], L["Seconds between any two messages"], L["It is a pause shared by everyone on the same game server, so the game chat is not flooded when many people write at once. Each game server has its own pause.\nAdministrators are not held by it.\n0 turns it off."])</label>
+                                        <input class="form-control" id="GlobalCooldownInSeconds" name="GlobalCooldownInSeconds" type="number" min="0" max="@CoreConsts.SiteChatMaxCooldownInSeconds" value="@Model.Limits.GlobalCooldownInSeconds">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="UserCooldownInSeconds">@L["Seconds between two messages of the same player"] @FieldHelp.More(L["After sending a message, the same player waits this many seconds before sending another one to that game server."], L["Seconds between two messages of the same player"], L["It stops one player from sending a message after another. It works together with the pause between any two messages: a message goes out only when both pauses are over.\nAdministrators are not held by it.\n0 turns it off."])</label>
+                                        <input class="form-control" id="UserCooldownInSeconds" name="UserCooldownInSeconds" type="number" min="0" max="@CoreConsts.SiteChatMaxCooldownInSeconds" value="@Model.Limits.UserCooldownInSeconds">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="MaxMessageLength">@L["Maximum characters per message"] @FieldHelp.Tip(L["Longer messages are refused. The game chat does not take more than 200 characters."])</label>
+                                        <input class="form-control" id="MaxMessageLength" name="MaxMessageLength" type="number" min="@CoreConsts.SiteChatMinMessageLength" max="@CoreConsts.SiteChatMaxMessageLength" value="@Model.Limits.MaxMessageLength">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @await Html.PartialAsync("_FormSaveButton")
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PauseTab)" id="@AdminTabs.PaneId(AppConsts.PauseTab)">
+        @await Html.PartialAsync("_PauseForm", new PauseTabModel(AdminTabs.Url(AppConsts.SiteChatAdminUrl, AppConsts.PauseTab), SiteAction.SiteChat))
+    </div>
+</div>

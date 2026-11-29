@@ -1,0 +1,176 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model BanReportPageModel
+@{
+    var report = Model.Report;
+    var pending = report.Status == BanReportStatus.Pending;
+}
+<div class="dropdown ban-report-decision">
+    <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <span class="glyphicon glyphicon-wrench"></span> @L["Decide"] <span class="caret"></span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-right">
+        @if (Model.Decides)
+        {
+            @if (pending)
+            {
+                <li>
+                    <a href="#ban-report-open-modal" data-toggle="modal"><span class="glyphicon glyphicon-thumbs-up"></span> @L["Open a vote"]</a>
+                </li>
+            }
+            @if (report.Status == BanReportStatus.Voting)
+            {
+                <li>
+                    <a href="#ban-report-close-modal" data-toggle="modal"><span class="glyphicon glyphicon-stop"></span> @L["End the vote now"]</a>
+                </li>
+            }
+            <li>
+                <a href="#ban-report-ban-modal" data-toggle="modal"><span class="glyphicon glyphicon-ban-circle"></span> @(report.Status == BanReportStatus.AwaitingDecision ? L["Apply the ban"] : L["Ban now"])</a>
+            </li>
+            <li>
+                <a href="#ban-report-refuse-modal" data-toggle="modal"><span class="glyphicon glyphicon-remove"></span> @L["Refuse"]</a>
+            </li>
+            <li role="separator" class="divider"></li>
+        }
+        else if (report.Status.IsOpen())
+        {
+            <li class="disabled">
+                <a>@L[CoreConsts.BanReportOwnDecisionMessage]</a>
+            </li>
+        }
+        @if (Model.RequesterBlocked)
+        {
+            <li class="disabled">
+                <a>@L["{0} is blocked from asking for bans", Model.Requester]</a>
+            </li>
+        }
+        else
+        {
+            <li>
+                <a class="ban-report-block" href="@BanUrls.Add(report.RequestedBy, BanScopes.BanRequests)"><span class="glyphicon glyphicon-lock"></span> @L["Block {0} from asking for bans", Model.Requester]</a>
+            </li>
+        }
+    </ul>
+</div>
+
+@if (Model.Decides)
+{
+    @if (report.Status == BanReportStatus.Voting)
+    {
+        <div class="modal fade" id="ban-report-close-modal" tabindex="-1" role="dialog" aria-labelledby="ban-report-close-title">
+            <div class="modal-dialog" role="document">
+                <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "close")">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="ban-report-close-title">@L["End the vote now"]</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p>@L["End the vote now? The votes given until now decide the result."]</p>
+                        @await Html.PartialAsync("_BanReportTally", Model.Tally)
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-stop"></span> @L["End the vote now"]
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+
+    @if (pending)
+    {
+        <div class="modal fade" id="ban-report-open-modal" tabindex="-1" role="dialog" aria-labelledby="ban-report-open-title">
+            <div class="modal-dialog" role="document">
+                <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "open")" data-ban-form data-confirm="@L["Open the vote? The request becomes public and everyone is notified."]">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="ban-report-open-title">@L["Open a vote"]</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-muted">@L["Everyone reads the request, who made it and the ban you propose here."]</p>
+                        <div class="form-group">
+                            <label for="ban-report-hours">@L["Hours of a vote"]</label>
+                            <input class="form-control" id="ban-report-hours" name="hours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" required value="@Model.Settings.VotingHours">
+                        </div>
+                        @await Html.PartialAsync("_BanScopes", new BanScopesModel("ban-report-open", Model.Available, report.Scopes))
+                        @await Html.PartialAsync("_BanDuration", "ban-report-open")
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label for="ban-report-open-reason">@L["Reason of the ban"] @FieldHelp.Tip(L["Optional, up to 300 characters. It becomes the reason of the ban if it is applied."])</label>
+                            <textarea class="form-control" id="ban-report-open-reason" name="reason" rows="2" maxlength="@CoreConsts.BanReasonMaxLength"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-thumbs-up"></span> @L["Open a vote"]
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+
+    <div class="modal fade" id="ban-report-ban-modal" tabindex="-1" role="dialog" aria-labelledby="ban-report-ban-title">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "ban")" data-ban-form data-confirm="@L["Ban this player? What you chose is blocked at once, and the player is told about it."]">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="ban-report-ban-title">@L["Ban {0}", Model.Name]</h4>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">@L["The request becomes public and everyone is notified of the ban."]</p>
+                    @await Html.PartialAsync("_BanScopes", new BanScopesModel("ban-report-ban", Model.Available, report.Scopes))
+                    <div data-ban-minutes="@(report.BanMinutes ?? 0)" data-ban-custom="@ChampionshipDates.Input(report.BanEndsAtUtc, Model.TimeZone)" data-ban-select="#ban-report-ban-duration">
+                        @await Html.PartialAsync("_BanDuration", "ban-report-ban")
+                    </div>
+                    <div class="form-group">
+                        <label for="ban-report-ban-reason">@L["Reason of the ban"] @FieldHelp.Tip(L["Optional, up to 300 characters. The player reads it. When the ban is from the game servers, everyone sees it on the bans page and on the player page."])</label>
+                        <textarea class="form-control" id="ban-report-ban-reason" name="reason" rows="2" maxlength="@CoreConsts.BanReasonMaxLength">@report.BanReason</textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0">
+                        <label for="ban-report-note">@L["Answer of the administration"] @FieldHelp.Tip(L["Optional. Everyone reads it on the page of the request."])</label>
+                        <textarea class="form-control" id="ban-report-note" name="note" rows="2" maxlength="@CoreConsts.BanReportDecisionMaxLength"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-danger">
+                        <span class="glyphicon glyphicon-ban-circle"></span> @L["Ban"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ban-report-refuse-modal" tabindex="-1" role="dialog" aria-labelledby="ban-report-refuse-title">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "refuse")" data-confirm="@L["Refuse this request? Who asked is told why."]">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="ban-report-refuse-title">@L["Refuse the request"]</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group" style="margin-bottom: 0">
+                        <label for="ban-report-refusal">@L["Why"] @FieldHelp.Tip(L["Who asked reads it. If the vote was already open, everyone reads it."])</label>
+                        <textarea class="form-control" id="ban-report-refusal" name="reason" rows="3" required maxlength="@CoreConsts.BanReportDecisionMaxLength"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-danger">
+                        <span class="glyphicon glyphicon-remove"></span> @L["Refuse"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

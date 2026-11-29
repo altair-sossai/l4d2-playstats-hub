@@ -1,0 +1,84 @@
+# Pedidos de banimento
+
+🌐 [English](ban-requests.md) | **Português** | [Español](ban-requests.es.md)
+
+Os jogadores logados com a Steam pedem o banimento de um jogador. A administração lê cada pedido primeiro e o recusa, bane na hora ou abre uma votação de sim ou não para todos.
+
+[Voltar ao manual](README.pt.md)
+
+## Conteúdo
+
+- [Ligando o módulo](#ligando-o-módulo)
+- [Pedindo um banimento](#pedindo-um-banimento)
+- [Quem vê um pedido](#quem-vê-um-pedido)
+- [Votação](#votação)
+- [Para administradores](#para-administradores)
+- [Configurações](#configurações)
+
+## Ligando o módulo
+
+Ligue **Pedidos de banimento** em **Administração → Módulos**. Ele precisa do módulo [Banimentos](bans.pt.md) e vem desligado em um site novo.
+
+## Pedindo um banimento
+
+Abra a página do jogador e escolha **Pedir banimento**, ou abra **Mais → Banimentos → Pedidos de banimento** e use o mesmo botão. Escolha o jogador e escreva o motivo: ele é obrigatório, com até 2000 caracteres, e os links ficam clicáveis.
+
+Você pode pedir um banimento quando:
+
+- está logado e jogou ao menos uma partida com ou contra aquele jogador, em qualquer temporada;
+- não há pedido aberto sobre aquele jogador: só existe um por vez;
+- tem menos pedidos abertos do que o limite, 2 por padrão;
+- o jogador não está banido dos servidores de jogo;
+- nenhum pedido sobre aquele jogador foi recusado ou rejeitado nos últimos dias, 30 por padrão;
+- a administração não impediu você de pedir.
+
+**Meus pedidos** lista os seus. Enquanto um pedido aguarda a administração, você pode cancelá-lo.
+
+## Quem vê um pedido
+
+| Situação | Quem vê |
+|---|---|
+| Aguardando análise, ou cancelado | Só quem pediu e os administradores. |
+| Recusado na análise | Só quem pediu e os administradores, com o motivo da recusa. |
+| Em votação, aguardando decisão, banido, ou não aprovado na votação | Todos, com o jogador, quem pediu, o motivo completo, as partidas dos dois, quem decidiu, o placar, os votos e a resposta da administração. |
+
+## Votação
+
+Quando uma votação abre, todos recebem uma notificação. A página do pedido mostra o banimento proposto (o que ele impede e por quanto tempo), e cada jogador responde **Sim, banir** ou **Não, não banir**, sem texto. É um voto por jogador, que pode ser mudado até o fim da votação.
+
+O jogador do pedido não vota. Um jogador banido dos servidores de jogo, impedido de votar em banimentos, ou com menos partidas do que o mínimo também não vota.
+
+A votação aprova o banimento quando tem o mínimo de votos e a porcentagem a favor, ambos escritos na página. Uma votação aprovada não bane sozinha: a administração aplica o banimento ou recusa.
+
+## Para administradores
+
+**Administração → Pedidos de banimento** lista os pedidos, primeiro os que esperam você. Abra um e use o botão **Decidir**:
+
+| Opção | O que faz |
+|---|---|
+| **Abrir votação** | Pergunta quantas horas, o que o banimento impede, por quanto tempo e o motivo, e publica o pedido. |
+| **Banir agora** / **Aplicar o banimento** | Bane com o que você escolher, publica o pedido e avisa todos. O banimento leva ao pedido. |
+| **Recusar** | Pergunta por quê. Quem pediu lê. |
+| **Encerrar a votação agora** | Conta os votos dados até aqui. |
+| **Impedir … de pedir banimentos** | Abre a janela de banir com o jogador e **Pedir o banimento de um jogador** escolhidos. Você também pode recusar os pedidos pendentes dele. |
+
+Na aba **Votos**, os **Detalhes** de um voto também mostram aos administradores as **Contas relacionadas**: votantes, o jogador e quem pediu que compartilham um endereço IP. **Anular**, na mesma janela, tira um voto da conta, e **Contar de novo** o devolve.
+
+Um administrador não decide um pedido sobre si mesmo. Um pedido se encerra sozinho quando o jogador é banido de outra forma.
+
+## Configurações
+
+A aba **Configurações** de **Administração → Pedidos de banimento**:
+
+| Configuração | Padrão |
+|---|---|
+| Pedidos abertos por jogador | 2 |
+| Mínimo de partidas para pedir um banimento | 0 (uma partida com ou contra o jogador é sempre necessária) |
+| Dias antes de pedir de novo sobre o mesmo jogador | 30 |
+| Horas de uma votação | 72 |
+| Mínimo de votos | 10 |
+| Votos a favor para aprovar | 60% |
+| Mínimo de partidas para votar | 1 |
+| Mostrar quem votou e como | Ligado |
+
+A aba **Pausa** [pausa](pauses.pt.md) os pedidos ou os votos. Com os votos pausados, o tempo que falta em cada votação para.

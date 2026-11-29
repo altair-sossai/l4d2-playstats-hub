@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -120,7 +121,7 @@ public class SiteChatPageTests
         await factory.CompleteSetupAsync();
         await factory.EnableAsync();
         await factory.CreateServerAsync();
-        await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(HubWebFactory.Player, "Player", "Too much spam", HubWebFactory.Administrator, "Admin"));
+        await factory.RunAsync(services => services.BanAsync(HubWebFactory.Player, BanScopes.SiteChat, "Too much spam", "Player", HubWebFactory.Administrator, "Admin"));
 
         var page = await client.GetStringAsync(LivePage);
 

@@ -1,12 +1,16 @@
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Community.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Community.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Community.Models;
 using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Settings;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
@@ -21,11 +25,13 @@ public class CommunityVoteService(
     ISeasonService seasonService,
     ICommunityPlayerService playerService,
     ICommunityRatingService ratingService,
-    ICommunityRandomService random) : ICommunityVoteService
+    ICommunityRandomService random,
+    IBanService banService,
+    IActionPauseService pauseService) : ICommunityVoteService
 {
     public async Task<bool> CanVoteAsync(long voterId, CancellationToken cancellationToken = default)
     {
-        if (await IsBlockedAsync(voterId, cancellationToken))
+        if (await pauseService.IsPausedAsync(SiteAction.CommunityVotes, cancellationToken) || await IsBlockedAsync(voterId, cancellationToken))
             return false;
 
         var settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken);
@@ -40,8 +46,11 @@ public class CommunityVoteService(
     {
         var settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken);
 
-        if (await IsBlockedAsync(voterId, cancellationToken))
-            return Ballot(CommunityBallotStatus.Blocked, settings, 0, 0);
+        if (await pauseService.IsPausedAsync(SiteAction.CommunityVotes, cancellationToken))
+            return Ballot(CommunityBallotStatus.Paused, settings, 0, 0);
+
+        if (await banService.ActiveAsync(voterId, BanScopes.CommunityVotes, cancellationToken) is { } ban)
+            return new CommunityBallot { Status = CommunityBallotStatus.Blocked, Ban = ban };
 
         var matches = await playerService.MatchesAsync(voterId, cancellationToken);
 
@@ -70,6 +79,9 @@ public class CommunityVoteService(
     {
         if (!Enum.IsDefined(outcome))
             return CommunityVoteResult.InvalidOutcome;
+
+        if (await pauseService.IsPausedAsync(SiteAction.CommunityVotes, cancellationToken))
+            return CommunityVoteResult.Paused;
 
         var settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken);
         var pair = new CommunityPair(leftPlayerId, rightPlayerId);
@@ -189,7 +201,7 @@ public class CommunityVoteService(
 
     private Task<bool> IsBlockedAsync(long voterId, CancellationToken cancellationToken)
     {
-        return dbContext.Set<CommunityVoterBlock>().AnyAsync(b => b.CommunityId == voterId, cancellationToken);
+        return banService.IsBannedAsync(voterId, BanScopes.CommunityVotes, cancellationToken);
     }
 
     private async Task<DateTime> TodayAsync(CancellationToken cancellationToken)

@@ -1,7 +1,7 @@
-using System.Linq.Expressions;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,8 +9,6 @@ namespace L4D2PlayStats.Hub.Core.Modules.Community.Services;
 
 public class CommunityPlayerService(HubDbContext dbContext, IPlayerNameService playerNameService) : ICommunityPlayerService
 {
-    private static readonly Expression<Func<MatchPlayer, bool>> TookPart = p => p.TeamA || p.TeamB || p.Win || p.Loss || p.Draws > 0 || p.RageQuits > 0;
-
     public Task<int> MatchesAsync(long communityId, CancellationToken cancellationToken = default)
     {
         return Played().CountAsync(p => p.CommunityId == communityId, cancellationToken);
@@ -82,6 +80,6 @@ public class CommunityPlayerService(HubDbContext dbContext, IPlayerNameService p
 
     private IQueryable<MatchPlayer> Played()
     {
-        return dbContext.MatchPlayers.AsNoTracking().Where(TookPart);
+        return dbContext.MatchPlayers.AsNoTracking().TookPart();
     }
 }

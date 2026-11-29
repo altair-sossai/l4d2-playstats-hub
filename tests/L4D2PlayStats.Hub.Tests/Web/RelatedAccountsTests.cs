@@ -1,6 +1,8 @@
 using System.Net;
 using System.Text.Json;
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Bans;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Community;
 using L4D2PlayStats.Hub.Core.Modules.Community.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Live;
@@ -35,13 +37,13 @@ public class RelatedAccountsTests
 
         await factory.CompleteSetupAsync();
         await SeedAsync(factory);
-        await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(Second, "Second", null, HubWebFactory.Administrator, "Admin"));
+        await factory.RunAsync(services => services.BanAsync(Second, BanScopes.SiteChat, null, "Second", HubWebFactory.Administrator, "Admin"));
 
-        var related = await JsonAsync(administrator, $"{Api}?id={SteamIds.SteamId(Main)}&list=chat-bans");
+        var related = await JsonAsync(administrator, $"{Api}?id={SteamIds.SteamId(Main)}&list=bans-2");
         var otherList = await JsonAsync(administrator, $"{Api}?id={Main}&list=forced-names");
-        var alone = await JsonAsync(administrator, $"{Api}?id={Stranger}&list=chat-bans");
-        var invalid = await administrator.GetAsync($"{Api}?id=12&list=chat-bans");
-        var asPlayer = await player.GetAsync($"{Api}?id={Main}&list=chat-bans");
+        var alone = await JsonAsync(administrator, $"{Api}?id={Stranger}&list=bans-2");
+        var invalid = await administrator.GetAsync($"{Api}?id=12&list=bans-2");
+        var asPlayer = await player.GetAsync($"{Api}?id={Main}&list=bans-2");
 
         var accounts = related.GetProperty("accounts").EnumerateArray().ToList();
 
@@ -110,10 +112,9 @@ public class RelatedAccountsTests
             ["returnUrl"] = page
         });
         var admin = await administrator.GetStringAsync(page);
-        var blocked = await site.Factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Set<CommunityVoterBlock>().Select(block => block.CommunityId).OrderBy(id => id).ToListAsync());
+        var blocked = await site.Factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Set<Ban>().Where(ban => ban.Scopes == BanScopes.CommunityVotes).Select(ban => ban.CommunityId).OrderBy(id => id).ToListAsync());
 
         Assert.Contains("data-related-accounts=\"voter-blocks\" data-related-accounts-player=\"#ca-block-id\"", form);
-        Assert.Contains("data-related-accounts=\"voter-blocks\" data-related-accounts-player=\"#ca-block-player\"", form);
         Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
         Assert.Contains("The voter was blocked and can no longer vote.", admin);
         Assert.Contains("Related accounts included: 1.", admin);
@@ -129,11 +130,11 @@ public class RelatedAccountsTests
         await factory.CompleteSetupAsync();
         await factory.SaveAsync(new ModuleSettings { LiveServer = true, SiteChat = true, AntiCheat = true });
 
-        var chatBans = await administrator.GetStringAsync("/admin/chat-bans");
+        var chatBans = await administrator.GetStringAsync("/admin/bans");
         var antiCheat = await administrator.GetStringAsync("/admin/anti-cheat");
 
         Assert.Contains("id=\"ra-modal\"", chatBans);
-        Assert.Contains("\"relatedList\": \"chat-bans\"", chatBans);
+        Assert.Contains("data-related-accounts=\"bans-\"", chatBans);
         Assert.Contains("id=\"ra-modal\"", antiCheat);
         Assert.Contains("\"relatedList\": \"anti-cheat-required\"", antiCheat);
     }

@@ -3,6 +3,8 @@ using System.Text.RegularExpressions;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
+using L4D2PlayStats.Hub.Core.Modules.Bans;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Community;
 using L4D2PlayStats.Hub.Core.Modules.Community.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live;
@@ -178,20 +180,19 @@ public partial class PaginationTests
             var now = DateTime.UtcNow;
 
             for (var index = 0; index < 25; index++)
-                dbContext.Set<CommunityVoterBlock>().Add(new CommunityVoterBlock { CommunityId = PagingSamples.CommunityId(index), BlockedAtUtc = now.AddMinutes(-index) });
+                dbContext.Set<Ban>().Add(new Ban { CommunityId = PagingSamples.CommunityId(index), Scopes = BanScopes.CommunityVotes, CreatedAtUtc = now.AddMinutes(-index) });
 
             await dbContext.SaveChangesAsync();
         });
 
-        var first = WebUtility.HtmlDecode(await client.GetStringAsync("/admin/community?tab=blocked"));
-        var second = WebUtility.HtmlDecode(await client.GetStringAsync("/admin/community?blockedPage=2"));
+        var first = WebUtility.HtmlDecode(await client.GetStringAsync("/admin/bans?blocks=CommunityVotes"));
+        var second = WebUtility.HtmlDecode(await client.GetStringAsync("/admin/bans?blocks=CommunityVotes&page=2"));
 
-        Assert.Contains("/admin/community?tab=blocked&blockedPage=2", first);
-        Assert.Contains($"name=\"communityId\" value=\"{PagingSamples.CommunityId(0)}\"", first);
-        Assert.DoesNotContain($"name=\"communityId\" value=\"{PagingSamples.CommunityId(20)}\"", first);
-        Assert.Contains($"name=\"communityId\" value=\"{PagingSamples.CommunityId(24)}\"", second);
-        Assert.DoesNotContain($"name=\"communityId\" value=\"{PagingSamples.CommunityId(0)}\"", second);
-        Assert.Contains("class=\"tab-pane active\" id=\"ca-blocked\"", second);
+        Assert.Contains("/admin/bans?blocks=CommunityVotes&page=2", first);
+        Assert.Contains($"data-community-id=\"{PagingSamples.CommunityId(0)}\"", first);
+        Assert.DoesNotContain($"data-community-id=\"{PagingSamples.CommunityId(20)}\"", first);
+        Assert.Contains($"data-community-id=\"{PagingSamples.CommunityId(24)}\"", second);
+        Assert.DoesNotContain($"data-community-id=\"{PagingSamples.CommunityId(0)}\"", second);
     }
 
     [TestMethod]

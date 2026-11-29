@@ -2,9 +2,11 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Settings;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
+using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
@@ -134,6 +136,7 @@ public class ServersController(
             SiteChatError.RateLimited => localizer["Too many messages. Please wait a moment."].Value,
             SiteChatError.Banned when !string.IsNullOrWhiteSpace(result.Reason) => $"{localizer["You have been banned from the chat."].Value} {localizer["Reason"].Value}: {result.Reason}",
             SiteChatError.Banned => localizer["You have been banned from the chat."].Value,
+            SiteChatError.Paused => localizer[PauseTexts.Paused(SiteAction.SiteChat)].Value,
             _ => localizer["The chat is turned off."].Value
         };
     }

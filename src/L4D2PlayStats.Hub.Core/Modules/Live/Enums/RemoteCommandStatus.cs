@@ -5,5 +5,6 @@ public enum RemoteCommandStatus
     Queued,
     ModuleDisabled,
     NotAdministrator,
-    InvalidCommand
+    InvalidCommand,
+    Paused
 }

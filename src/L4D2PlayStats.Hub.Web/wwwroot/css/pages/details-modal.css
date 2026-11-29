@@ -54,3 +54,19 @@
         white-space: nowrap;
     }
 }
+
+.details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+    .details-actions > .btn,
+    .details-actions > form {
+        flex: 1 1 130px;
+    }
+
+    .details-actions > form > .btn {
+        width: 100%;
+    }

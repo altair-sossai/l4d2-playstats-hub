@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Bans;
 using L4D2PlayStats.Hub.Core.Modules.Community;
 using L4D2PlayStats.Hub.Core.Modules.Community.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Community.Models;
@@ -40,16 +41,13 @@ public class CommunityModerationTests
         if (next != null)
             await PostWithTokenAsync(voter, ballot, next, nameof(CommunityVoteOutcome.Right));
 
-        var offers = await site.Factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Set<CommunityOffer>().CountAsync());
-
         Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
         Assert.Contains("The voter was blocked and can no longer vote.", admin);
         Assert.Contains("Blocked voters", admin);
-        Assert.Contains($"name=\"communityId\" value=\"{site.Voter}\"", admin);
+        Assert.Contains("/admin/bans?blocks=CommunityVotes", admin);
         Assert.Contains(BlockedMessage, Ballot(ballot));
         Assert.IsNull(CommunityWebSite.Pair(ballot));
         Assert.HasCount(1, await site.VotesAsync());
-        Assert.AreEqual(0, offers);
     }
 
     [TestMethod]
@@ -75,7 +73,6 @@ public class CommunityModerationTests
         Assert.Contains(BlockedMessage, Ballot(blocked));
         Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
         Assert.Contains("The voter was unblocked and can vote again.", admin);
-        Assert.Contains("Nobody is blocked from voting.", admin);
         Assert.DoesNotContain(BlockedMessage, Ballot(ballot));
         Assert.HasCount(1, await site.VotesAsync());
     }
@@ -174,7 +171,7 @@ public class CommunityModerationTests
         await HubWebFactory.PostFormAsync(voter, CommunityWebSite.VotePage, "/admin/community/votes/delete", new Dictionary<string, string> { ["voteId"] = vote.Id.ToString() });
         await HubWebFactory.PostFormAsync(voter, CommunityWebSite.VotePage, "/admin/community/voters/block", new Dictionary<string, string> { ["communityId"] = pair.Left.ToString() });
 
-        var blocks = await site.Factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Set<CommunityVoterBlock>().CountAsync());
+        var blocks = await site.Factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Set<Ban>().CountAsync());
 
         Assert.HasCount(1, await site.VotesAsync());
         Assert.AreEqual(0, blocks);
@@ -231,7 +228,7 @@ public class CommunityModerationTests
     }
 
     [TestMethod]
-    public async Task APlayerWhoNeverVotedCanBeBlockedFromTheBlockedTab()
+    public async Task APlayerWhoNeverVotedCanBeBlockedFromTheBansPage()
     {
         using var site = new CommunityWebSite();
 
@@ -240,16 +237,13 @@ public class CommunityModerationTests
         using var voter = site.Factory.Client(site.Voter);
         using var administrator = site.Factory.Client(HubWebFactory.Administrator);
 
-        var tab = await administrator.GetStringAsync("/admin/community?tab=blocked");
-        var response = await HubWebFactory.PostFormAsync(administrator, AdminPage, "/admin/community/voters/block", new Dictionary<string, string> { ["communityId"] = site.Voter.ToString(), ["removeVotes"] = "false", ["returnUrl"] = "/admin/community?tab=blocked" });
-        var admin = await administrator.GetStringAsync("/admin/community?tab=blocked");
+        var response = await HubWebFactory.PostFormAsync(administrator, "/admin/bans", "/admin/bans/save", new Dictionary<string, string> { ["communityId"] = site.Voter.ToString(), ["scopes"] = "CommunityVotes", ["duration"] = "0", ["reason"] = "Votes for friends", ["removeVotes"] = "true", ["returnUrl"] = "/admin/bans?blocks=CommunityVotes" });
+        var admin = await administrator.GetStringAsync("/admin/bans?blocks=CommunityVotes");
+        var ballot = await voter.GetStringAsync(CommunityWebSite.VotePage);
 
-        Assert.Contains("data-player-picker=\"#ca-block-player\"", tab);
-        Assert.Contains("id=\"ca-block-add-modal\"", tab);
-        Assert.Contains("name=\"returnUrl\" value=\"/admin/community?tab=blocked\"", tab);
-        Assert.AreEqual("/admin/community?tab=blocked", response.Headers.Location?.OriginalString);
-        Assert.Contains("The voter was blocked and can no longer vote.", admin);
-        Assert.Contains($"href=\"/community/votes?voter={site.Voter}\"", admin);
+        Assert.AreEqual("/admin/bans?blocks=CommunityVotes", response.Headers.Location?.OriginalString);
+        Assert.Contains($"data-community-id=\"{site.Voter}\"", admin);
+        Assert.Contains("Votes for friends", ballot);
         Assert.Contains(BlockedMessage, Ballot(await voter.GetStringAsync(CommunityWebSite.VotePage)));
     }
 

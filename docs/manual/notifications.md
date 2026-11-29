@@ -55,7 +55,11 @@ The text of each notification is shown in the language the player chose, and the
 | A player becomes an administrator | That player. |
 | A punishment is given or removed | That player. |
 | A chat ban is given or removed | That player. |
-| A player is banned from the game servers, or the ban is lifted | That player. |
+| What a [ban](bans.md#what-a-ban-blocks) blocks is blocked or allowed again | That player. |
+| A player asks for the ban of another, or cancels the request | The administrators. |
+| A ban request is refused | Who asked, with the reason; everyone, when the vote was already open. |
+| A vote on a ban opens or ends, or a player is banned after a request | Everyone. An approved vote also tells the administrators. |
+| A ban request is closed because the player was banned in another way | Who asked. |
 | An account shares an IP address with a banned account (see [Bans](bans.md#related-accounts-and-alerts)) | The administrators. |
 | A player is blocked from voting in the community ranking, or unblocked | That player. |
 | A forced name is set or removed | That player. |

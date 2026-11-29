@@ -1,4 +1,6 @@
 @model ChampionshipPageModel
+@inject IActionPauseService Pauses
+@inject IBanViewService BanViews
 @{
     var championship = Model.Championship;
     var url = Model.Url;
@@ -125,6 +127,14 @@
                     else if (request is { Status: ChampionshipJoinRequestStatus.Refused })
                     {
                         <p class="championship-join-state text-danger"><span class="glyphicon glyphicon-ban-circle"></span> @L["The administration refused your request to join this championship."]</p>
+                    }
+                    else if (await Pauses.IsPausedAsync(SiteAction.ChampionshipRequests))
+                    {
+                        <p class="championship-join-state text-muted"><span class="glyphicon glyphicon-pause"></span> @L[PauseTexts.Paused(SiteAction.ChampionshipRequests)]</p>
+                    }
+                    else if (await BanViews.OwnAsync(BanScopes.Championships) != null)
+                    {
+                        @await Html.PartialAsync("_BannedFrom", BanScopes.Championships)
                     }
                     else if (!Model.JoinOpen)
                     {

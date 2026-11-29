@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
@@ -73,7 +74,7 @@ public class BansSecurityTests
         using var factory = await CreateAsync();
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
-        var response = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Target.ToString(), ["duration"] = "0", ["returnUrl"] = "https://evil.example.com/" });
+        var response = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Target.ToString(), ["duration"] = "0", ["returnUrl"] = "https://evil.example.com/" });
         var protocolRelative = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/lift", new Dictionary<string, string> { ["id"] = "999", ["returnUrl"] = "//evil.example.com/" });
 
         Assert.AreEqual(Admin, response.Headers.Location!.OriginalString);
@@ -134,7 +135,7 @@ public class BansSecurityTests
 
     private static Task<L4D2PlayStats.Hub.Core.Modules.Bans.Ban?> ActiveAsync(HubWebFactory factory, long communityId)
     {
-        return factory.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(communityId));
+        return factory.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(communityId, BanScopes.Servers));
     }
 
     private static Task ConnectAsync(HubWebFactory factory, long communityId, string address)

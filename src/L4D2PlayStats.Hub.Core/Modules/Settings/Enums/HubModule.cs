@@ -10,5 +10,6 @@ public enum HubModule
     RemoteCommands,
     AntiCheat,
     Championships,
-    Bans
+    Bans,
+    BanRequests
 }

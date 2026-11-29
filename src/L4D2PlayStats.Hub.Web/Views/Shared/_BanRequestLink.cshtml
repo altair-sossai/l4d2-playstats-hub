@@ -1,0 +1,11 @@
+@model int
+@inject ISettingsService Settings
+@{
+    var modules = await Settings.GetAsync<ModuleSettings>();
+}
+@if (modules.IsEnabled(HubModule.BanRequests))
+{
+    <a class="btn btn-default" href="@BanReportUrls.Details(Model)">
+        <span class="glyphicon glyphicon-inbox"></span> @L["See the request"]
+    </a>
+}

@@ -1,0 +1,21 @@
+@model SiteAction
+@inject IActionPauseService Pauses
+@inject ISiteClock SiteClock
+@{
+    var pause = await Pauses.OwnAsync(Model);
+}
+@if (pause != null)
+{
+    <div class="alert alert-warning action-paused" data-paused="@Model">
+        <span class="glyphicon glyphicon-pause"></span>
+        <strong>@L[PauseTexts.Paused(Model)]</strong>
+        @if (!string.IsNullOrWhiteSpace(pause.Message))
+        {
+            <span>@pause.Message</span>
+        }
+        @if (pause.ReopensAtUtc != null)
+        {
+            <span>@L["It opens again on {0}.", Display.DateTime(pause.ReopensAtUtc.Value, await SiteClock.ZoneAsync())]</span>
+        }
+    </div>
+}

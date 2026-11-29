@@ -148,6 +148,13 @@
                     <input type="time" class="form-control" id="suggestedTime" name="suggestedTime" value="@ChampionshipDates.TimeInput(championship.SuggestedMinute)">
                 </div>
             </div>
+            <div class="checkbox" style="margin-top: 0">
+                <label for="CaptainsPaused">
+                    <input type="checkbox" id="CaptainsPaused" name="CaptainsPaused" value="true" checked="@championship.CaptainsPaused">
+                    <input type="hidden" name="CaptainsPaused" value="false">
+                    @L["Pause the actions of the captains"] @FieldHelp.Tip(L["The captain area stays visible, and the captains cannot pick in the draft, veto, choose campaigns, propose dates or change the team. The administration can still do all of it."])
+                </label>
+            </div>
             <div class="checkbox" style="margin: 0">
                 <label for="AntiCheatRequired">
                     <input type="checkbox" id="AntiCheatRequired" name="AntiCheatRequired" value="true" checked="@championship.AntiCheatRequired">

@@ -1,0 +1,129 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model BanReportsIndexModel
+@inject ISettingsService Settings
+@{
+    var site = await Settings.GetAsync<SiteSettings>();
+    var tabList = new List<AdminTab>
+    {
+        new(AppConsts.BanReportsOpenTab, L["In progress"].Value, "thumbs-up", Model.Open.TotalItems),
+        new(AppConsts.BanReportsClosedTab, L["Closed"].Value, "time", Model.Closed.TotalItems)
+    };
+
+    if (Model.SignedIn)
+        tabList.Add(new AdminTab(AppConsts.BanReportsMineTab, L["My requests"].Value, "user", Model.Mine.TotalItems));
+
+    var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Model.Tab, tabList.Select(tab => tab.Key).ToArray()));
+
+    ViewData["PageMetadata"] = new PageMetadata
+    {
+        Title = L["Ban requests"],
+        Description = L["The requests for a ban of {0}, the votes of the community and what the administration decided.", site.Name]
+    };
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/ban-reports.css" asp-append-version="true"/>
+}
+
+<h4 class="text-center">@L["Ban requests"]</h4>
+
+@await Html.PartialAsync("_BanTabs", true)
+
+<p class="text-center text-muted">@L["Saw someone break the rules in a match? Ask for a ban and say why. The administration reads the request and can refuse it, ban the player or open a vote for everyone."]</p>
+
+@await Html.PartialAsync("_ActionPaused", SiteAction.BanRequests)
+@await Html.PartialAsync("_ActionPaused", SiteAction.BanVotes)
+
+<div class="admin-toolbar">
+    <div class="admin-toolbar-actions">
+        @if (!Model.SignedIn)
+        {
+            <a class="btn btn-default ban-report-sign-in" href="/login?returnUrl=@Uri.EscapeDataString(AppConsts.BanReportsUrl)" rel="nofollow">
+                <img src="~/imgs/steam.png" alt="" class="img-header-icon"> @L["Sign in with Steam to ask for a ban or vote"]
+            </a>
+        }
+        else
+        {
+            <button class="btn btn-danger" type="button" data-toggle="modal" data-target="#ban-report-modal" disabled="@(Model.Obstacle != null)">
+                <span class="glyphicon glyphicon-flag"></span> @L["Ask for a ban"]
+            </button>
+        }
+    </div>
+</div>
+
+@if (Model.Obstacle != null && Model.Obstacle != CoreConsts.BanReportPausedMessage)
+{
+    <div class="alert alert-info">@L[Model.Obstacle]</div>
+}
+else if (Model.PlayerObstacle != null && Model.PlayerObstacle != CoreConsts.BanReportPausedMessage)
+{
+    <div class="alert alert-warning"><strong>@Model.PlayerName</strong>: @L[Model.PlayerObstacle]</div>
+}
+
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BanReportsOpenTab)" id="@AdminTabs.PaneId(AppConsts.BanReportsOpenTab)">
+        @await Html.PartialAsync("_List", new BanReportListModel(Model.Open, AppConsts.BanReportsOpenTab, L["No request is being voted right now."].Value, Model.TimeZone))
+    </div>
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BanReportsClosedTab)" id="@AdminTabs.PaneId(AppConsts.BanReportsClosedTab)">
+        @await Html.PartialAsync("_List", new BanReportListModel(Model.Closed, AppConsts.BanReportsClosedTab, L["No request was closed yet."].Value, Model.TimeZone))
+    </div>
+    @if (Model.SignedIn)
+    {
+        <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BanReportsMineTab)" id="@AdminTabs.PaneId(AppConsts.BanReportsMineTab)">
+            @await Html.PartialAsync("_List", new BanReportListModel(Model.Mine, AppConsts.BanReportsMineTab, L["You have not asked for a ban yet."].Value, Model.TimeZone))
+        </div>
+    }
+</div>
+
+@if (Model.SignedIn && Model.Obstacle == null)
+{
+    <div class="modal fade" id="ban-report-modal" tabindex="-1" role="dialog" aria-labelledby="ban-report-title" data-open="@(Model.Player != null && Model.PlayerObstacle == null ? "true" : "false")">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.BanReportsUrl" data-confirm="@L["Send this request to the administration? If it goes to a vote, everyone reads it with your name."]">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="ban-report-title">@L["Ask for a ban"]</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="ban-report-name">@L["Player"] @FieldHelp.Tip(L["Only players you have played with or against."])</label>
+                        <input type="hidden" id="ban-report-player" name="communityId" value="@(Model.PlayerObstacle == null ? Model.Player : null)">
+                        <div class="input-group">
+                            <input class="form-control" id="ban-report-name" type="text" required autocomplete="off" inputmode="none" placeholder="@L["Choose the player"]" value="@(Model.PlayerObstacle == null ? Model.PlayerName : null)">
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-default" data-player-picker="#ban-report-player" data-player-picker-name="#ban-report-name" data-player-picker-source="@AppConsts.BanReportPlayersUrl" data-player-picker-hint="@L["Players you have played with or against, the most recent first."]" title="@L["Search for a player"]" aria-label="@L["Search for a player"]">
+                                    <span class="glyphicon glyphicon-search"></span>
+                                </button>
+                            </span>
+                        </div>
+                        <div class="alert alert-warning ban-report-obstacle" style="display: none; margin: 10px 0 0"></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0">
+                        <label for="ban-report-reason">@L["Reason"] @FieldHelp.Tip(L["Say what happened, when and on which map. Links to clips and screenshots help."])</label>
+                        <textarea class="form-control" id="ban-report-reason" name="reason" rows="8" required maxlength="@CoreConsts.BanReportReasonMaxLength"></textarea>
+                        <span class="help-block"><span class="ban-report-length">0</span> / @CoreConsts.BanReportReasonMaxLength</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-danger">
+                        <span class="glyphicon glyphicon-send"></span> @L["Send the request"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("_PlayerPickerModal")
+}
+
+@section Scripts {
+    <script type="application/json" id="ban-reports-config">{ "values": { "checkUrl": @Json.Serialize(AppConsts.BanReportCheckUrl) } }</script>
+    <script src="~/js/pages/ban-reports.js" asp-append-version="true"></script>
+}

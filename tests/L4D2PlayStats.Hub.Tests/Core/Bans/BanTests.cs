@@ -67,7 +67,7 @@ public class BanTests
 
         hub.Clock.Advance(TimeSpan.FromHours(2));
 
-        var ended = await hub.RunAsync(services => services.GetRequiredService<IBanService>().PageAsync(PlayerSearch.Of(null), BanListFilter.Ended, 1, 20));
+        var ended = await hub.RunAsync(services => services.GetRequiredService<IBanService>().PageAsync(new BanListQuery(PlayerSearch.Of(null), BanListFilter.Ended), 1, 20));
 
         Assert.IsNull(await ActiveAsync(hub, Alice));
         Assert.IsNotNull(await ActiveAsync(hub, Bob));
@@ -88,7 +88,7 @@ public class BanTests
 
         hub.Clock.Advance(TimeSpan.FromMinutes(5));
 
-        var edited = await hub.RunAsync(services => services.GetRequiredService<IBanService>().EditAsync(ban!.Id, endsAt, "Toxic", new BanActor(Bob, "Bob")));
+        var edited = await hub.RunAsync(services => services.GetRequiredService<IBanService>().EditAsync(ban!.Id, BanScopes.Servers, endsAt, "Toxic", new BanActor(Bob, "Bob")));
         var afterEdit = await ActiveAsync(hub, Alice);
         var lifted = await hub.RunAsync(services => services.GetRequiredService<IBanService>().LiftAsync(ban!.Id, " Appeal accepted ", Administrator));
         var liftedAgain = await hub.RunAsync(services => services.GetRequiredService<IBanService>().LiftAsync(ban!.Id, null, Administrator));
@@ -272,7 +272,7 @@ public class BanTests
 
         async Task<List<long>> SearchAsync(string term)
         {
-            var page = await hub.RunAsync(services => services.GetRequiredService<IBanService>().PageAsync(PlayerSearch.Of(term), BanListFilter.Active, 1, 20));
+            var page = await hub.RunAsync(services => services.GetRequiredService<IBanService>().PageAsync(new BanListQuery(PlayerSearch.Of(term), BanListFilter.Active), 1, 20));
 
             return [.. page.Items.Select(ban => ban.CommunityId)];
         }
@@ -289,7 +289,7 @@ public class BanTests
 
     internal static Task<Ban?> ActiveAsync(TestHub hub, long communityId)
     {
-        return hub.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(communityId));
+        return hub.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(communityId, BanScopes.Servers));
     }
 
     internal static Task<Ban?> CaptureAsync(TestHub hub, GameBanCommand command)
@@ -304,7 +304,7 @@ public class BanTests
 
     private static Task<int> CountAsync(TestHub hub, BanListFilter filter)
     {
-        return hub.RunAsync(services => services.GetRequiredService<IBanService>().CountAsync(filter));
+        return hub.RunAsync(services => services.GetRequiredService<IBanService>().CountAsync(new BanListQuery(PlayerSearch.Of(null), filter)));
     }
 
     private static async Task<List<string>> TextsAsync(TestHub hub, long communityId)

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
@@ -45,7 +46,7 @@ public class LiveParityPageTests
         Assert.AreEqual("/servers/test-server/feed?after=3", feed.Headers.Location!.OriginalString);
         Assert.AreEqual(HttpStatusCode.NotFound, other.StatusCode);
         Assert.AreEqual(HttpStatusCode.MovedPermanently, chatBans.StatusCode);
-        Assert.AreEqual("/admin/chat-bans?q=alice", chatBans.Headers.Location!.OriginalString);
+        Assert.AreEqual("/admin/bans?q=alice&blocks=SiteChat", chatBans.Headers.Location!.OriginalString);
         Assert.AreEqual(HttpStatusCode.Redirect, gameInfo.StatusCode);
         Assert.AreEqual("/api/servers/test-server/game-info", gameInfo.Headers.Location!.OriginalString);
         Assert.AreEqual("/api/servers/test-server/game-info/scoreboard", scoreboard.Headers.Location!.OriginalString);
@@ -333,7 +334,7 @@ public class LiveParityPageTests
         var page = await client.GetStringAsync("/servers/test-server");
         var token = HubWebFactory.Token(page);
 
-        await factory.RunAsync(services => services.GetRequiredService<IChatBanService>().SaveAsync(HubWebFactory.Player, "Player", "Too much spam", HubWebFactory.Administrator, "Admin"));
+        await factory.RunAsync(services => services.BanAsync(HubWebFactory.Player, BanScopes.SiteChat, "Too much spam", "Player", HubWebFactory.Administrator, "Admin"));
 
         var response = await client.PostAsync("/servers/test-server/chat", new FormUrlEncodedContent(new Dictionary<string, string> { ["message"] = "hello", ["__RequestVerificationToken"] = token }));
         var body = await response.Content.ReadFromJsonAsync<JsonElement>();

@@ -11,7 +11,7 @@ public partial class AdminMenuTests
     private static readonly string[] EveryItem =
     [
         "/admin", "/admin/settings", "/admin/modules", "/admin/administrators", "/admin/backup",
-        "/admin/servers", "/admin/remote-commands", "/admin/player-connections", "/admin/forced-names", "/admin/chat-bans",
+        "/admin/servers", "/admin/remote-commands", "/admin/player-connections", "/admin/forced-names", "/admin/site-chat",
         "/admin/game-modes", "/admin/campaigns", "/admin/patents", "/admin/community", "/admin/championships",
         "/admin/skins", "/admin/skins/prices", "/admin/skins/catalog", "/admin/skins/settings",
         "/admin/anti-cheat"
@@ -19,7 +19,7 @@ public partial class AdminMenuTests
 
     private static readonly string[] OptionalItems =
     [
-        "/admin/remote-commands", "/admin/player-connections", "/admin/chat-bans", "/admin/community", "/admin/championships",
+        "/admin/remote-commands", "/admin/player-connections", "/admin/site-chat", "/admin/community", "/admin/championships",
         "/admin/skins", "/admin/skins/prices", "/admin/skins/catalog", "/admin/skins/settings", "/admin/anti-cheat"
     ];
 
@@ -47,7 +47,7 @@ public partial class AdminMenuTests
             ["/admin/remote-commands"] = "/admin/remote-commands",
             ["/admin/player-connections"] = "/admin/player-connections",
             ["/admin/forced-names"] = "/admin/forced-names",
-            ["/admin/chat-bans"] = "/admin/chat-bans",
+            ["/admin/site-chat"] = "/admin/site-chat",
             ["/admin/game-modes"] = "/admin/game-modes",
             ["/admin/campaigns"] = "/admin/campaigns",
             ["/admin/patents"] = "/admin/patents",
@@ -129,7 +129,7 @@ public partial class AdminMenuTests
         using var player = factory.Client(HubWebFactory.Player);
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
-        foreach (var page in new[] { "/admin", "/admin/servers", "/admin/chat-bans", "/admin/skins", "/admin/anti-cheat" })
+        foreach (var page in new[] { "/admin", "/admin/servers", "/admin/site-chat", "/admin/skins", "/admin/anti-cheat" })
         {
             var forbidden = await player.GetAsync(page);
             var unauthorized = await anonymous.GetAsync(page);
@@ -161,10 +161,10 @@ public partial class AdminMenuTests
         var home = await administrator.GetStringAsync("/");
 
         Assert.IsTrue(AdminLink("<li>").IsMatch(home));
-        Assert.DoesNotContain("href=\"/admin/chat-bans\"", home);
+        Assert.DoesNotContain("href=\"/admin/site-chat\"", home);
         Assert.DoesNotContain("href=\"/admin\"", await player.GetStringAsync("/"));
 
-        foreach (var page in new[] { "/admin", "/admin/chat-bans", "/admin/anti-cheat", "/admin/skins/prices" })
+        foreach (var page in new[] { "/admin", "/admin/site-chat", "/admin/anti-cheat", "/admin/skins/prices" })
             Assert.IsTrue(AdminLink("<li class=\"active\">").IsMatch(await administrator.GetStringAsync(page)), page);
     }
 

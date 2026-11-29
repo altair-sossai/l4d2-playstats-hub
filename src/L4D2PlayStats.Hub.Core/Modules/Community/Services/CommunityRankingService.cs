@@ -3,6 +3,8 @@ using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Community.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Community.Models;
@@ -20,7 +22,8 @@ public class CommunityRankingService(
     HubState hubState,
     ISettingsService settingsService,
     ICommunityPlayerService playerService,
-    ICommunityRatingService ratingService) : ICommunityRankingService
+    ICommunityRatingService ratingService,
+    IBanService banService) : ICommunityRankingService
 {
     public async Task<IReadOnlyList<CommunityRankingEntry>> ListAsync(CancellationToken cancellationToken = default)
     {
@@ -132,11 +135,7 @@ public class CommunityRankingService(
         List<long> ids = [.. voters.Items.Select(voter => voter.VoterId)];
         var names = await playerService.NamesAsync(ids, cancellationToken);
 
-        var blocked = await dbContext.Set<CommunityVoterBlock>()
-            .AsNoTracking()
-            .Where(b => ids.Contains(b.CommunityId))
-            .Select(b => b.CommunityId)
-            .ToListAsync(cancellationToken);
+        var blocked = await banService.BannedAsync(ids, BanScopes.CommunityVotes, cancellationToken);
 
         return voters.Map(voter => new CommunityVoter(voter.VoterId, names[voter.VoterId], voter.Votes, voter.LastVoteAtUtc, blocked.Contains(voter.VoterId)));
     }

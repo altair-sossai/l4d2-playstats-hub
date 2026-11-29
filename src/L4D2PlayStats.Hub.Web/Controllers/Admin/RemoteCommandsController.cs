@@ -1,9 +1,11 @@
 using L4D2PlayStats.Hub.Core.Modules.Live;
 using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
+using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
@@ -56,6 +58,8 @@ public class RemoteCommandsController(
             TempData[AppConsts.QueuedTempData] = result.Log!.Command;
         else if (result.Status == RemoteCommandStatus.InvalidCommand)
             Error(AppConsts.InvalidRemoteCommandMessage);
+        else if (result.Status == RemoteCommandStatus.Paused)
+            Error(PauseTexts.Paused(SiteAction.RemoteCommands));
         else
             return NotFound();
 

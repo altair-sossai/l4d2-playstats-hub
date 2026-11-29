@@ -114,7 +114,7 @@ public class BanAlertService(HubDbContext dbContext, IClock clock, ISettingsServ
 
     private IQueryable<BanAlert> Open()
     {
-        var active = dbContext.Set<Ban>().Active(clock.UtcNow).Select(ban => ban.Id);
+        var active = dbContext.Set<Ban>().Active(clock.UtcNow).From(BanScopes.Servers).Select(ban => ban.Id);
 
         return dbContext.Set<BanAlert>().AsNoTracking().Where(alert => alert.Status == BanAlertStatus.Open && active.Contains(alert.BanId));
     }
@@ -167,6 +167,7 @@ public class BanAlertService(HubDbContext dbContext, IClock clock, ISettingsServ
         var bans = await dbContext.Set<Ban>()
             .AsNoTracking()
             .Active(clock.UtcNow)
+            .From(BanScopes.Servers)
             .Where(ban => communityIds.Contains(ban.CommunityId))
             .ToListAsync(cancellationToken);
 

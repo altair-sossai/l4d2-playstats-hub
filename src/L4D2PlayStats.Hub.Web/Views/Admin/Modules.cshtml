@@ -1,6 +1,11 @@
 @model ModuleSettings
 @{
     ViewData["Title"] = L["Modules"].Value;
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.ModulesTab, L["Modules"].Value, "th-large"),
+        new AdminTab(AppConsts.PauseTab, L["Read-only mode"].Value, "pause")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ModulesTab, AppConsts.PauseTab));
 }
 
 @section Styles {
@@ -12,17 +17,27 @@
     <h3>@L["Modules"]</h3>
 </div>
 
-<p class="admin-lead">@L["A module that is off disappears from the menu and its pages stop answering."]</p>
+@await Html.PartialAsync("_AdminTabs", tabs)
 
-<div class="row">
-    <div class="col-md-8">
-        <form method="post" asp-antiforgery="true" action="/admin/modules" data-confirm="@L["Save the modules? A module turned off hides its pages and menu items, and its data is kept."]">
-            <div class="panel panel-default">
-                <div class="panel-body">
-                    <partial name="_ModuleSwitches" model="Model"/>
-                </div>
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ModulesTab)" id="@AdminTabs.PaneId(AppConsts.ModulesTab)">
+        <p class="admin-lead">@L["A module that is off disappears from the menu and its pages stop answering."]</p>
+
+        <div class="row">
+            <div class="col-md-8">
+                <form method="post" asp-antiforgery="true" action="/admin/modules" data-confirm="@L["Save the modules? A module turned off hides its pages and menu items, and its data is kept."]">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <partial name="_ModuleSwitches" model="Model"/>
+                        </div>
+                    </div>
+                    @await Html.PartialAsync("_FormSaveButton")
+                </form>
             </div>
-            @await Html.PartialAsync("_FormSaveButton")
-        </form>
+        </div>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PauseTab)" id="@AdminTabs.PaneId(AppConsts.PauseTab)">
+        @await Html.PartialAsync("_PauseForm", new PauseTabModel(AdminTabs.Url(AppConsts.AdminModulesUrl, AppConsts.PauseTab), SiteAction.Everything))
     </div>
 </div>

@@ -1,0 +1,84 @@
+# Ban requests
+
+🌐 **English** | [Português](ban-requests.pt.md) | [Español](ban-requests.es.md)
+
+Players signed in with Steam ask for the ban of a player. The administration reads each request first and refuses it, bans at once or opens a vote of yes or no for everyone.
+
+[Back to the manual](README.md)
+
+## Contents
+
+- [Turning it on](#turning-it-on)
+- [Asking for a ban](#asking-for-a-ban)
+- [Who sees a request](#who-sees-a-request)
+- [Voting](#voting)
+- [For administrators](#for-administrators)
+- [Settings](#settings)
+
+## Turning it on
+
+Turn on **Ban requests** in **Administration → Modules**. It needs the [Bans](bans.md) module and is off on a new site.
+
+## Asking for a ban
+
+Open the page of the player and choose **Ask for a ban**, or open **More → Bans → Ban requests** and use the same button there. Choose the player and write the reason: it is mandatory, up to 2000 characters, and the links become clickable.
+
+You can ask for a ban when:
+
+- you are signed in and played at least one match with or against that player, in any season;
+- there is no open request about that player: only one exists at a time;
+- you have fewer open requests than the limit, 2 by default;
+- the player is not banned from the game servers;
+- no request about that player was refused or rejected in the last days, 30 by default;
+- the administration did not block you from asking.
+
+**My requests** lists yours. While a request waits for the administration you can cancel it.
+
+## Who sees a request
+
+| Situation | Who sees it |
+|---|---|
+| Waiting for review, or cancelled | Only who asked and the administrators. |
+| Refused on review | Only who asked and the administrators, with the reason of the refusal. |
+| Open for votes, waiting for a decision, banned, or not approved by the vote | Everyone, with the player, who asked, the whole reason, the matches of the two, who decided, the totals, the votes and the answer of the administration. |
+
+## Voting
+
+When a vote opens, everyone gets a notification. The page of the request shows the proposed ban (what it blocks and for how long), and each player answers **Yes, ban** or **No, do not ban**, with no text. There is one vote per player, and it can be changed until the vote ends.
+
+The player of the request does not vote. A player banned from the game servers, banned from voting on bans, or with fewer matches than the minimum does not vote either.
+
+The vote approves the ban when it has the minimum of votes and the percentage in favor, both written on the page. An approved vote does not ban by itself: the administration applies the ban or refuses it.
+
+## For administrators
+
+**Administration → Ban requests** lists the requests, the ones that wait for you first. Open one and use the **Decide** button:
+
+| Choice | What it does |
+|---|---|
+| **Open a vote** | Asks how many hours, what the ban blocks, for how long and its reason, and publishes the request. |
+| **Ban now** / **Apply the ban** | Bans with what you choose, publishes the request and tells everyone. The ban leads to the request. |
+| **Refuse** | Asks why. Who asked reads it. |
+| **End the vote now** | Counts the votes given until now. |
+| **Block … from asking for bans** | Opens the ban window with the player and **Ask for the ban of a player** chosen. You can also refuse the pending requests of that player. |
+
+In the **Votes** tab, the **Details** of a vote also show the administrators the **Related accounts**: voters, the player and who asked that share an IP address. **Annul**, in the same window, takes a vote out of the count, and **Count again** puts it back.
+
+An administrator does not decide a request about themselves. A request closes by itself when the player is banned in another way.
+
+## Settings
+
+The **Settings** tab of **Administration → Ban requests**:
+
+| Setting | Default |
+|---|---|
+| Open requests per player | 2 |
+| Minimum matches to ask for a ban | 0 (one match with or against the player is always needed) |
+| Days before asking again about the same player | 30 |
+| Hours of a vote | 72 |
+| Minimum votes | 10 |
+| Votes in favor to approve | 60% |
+| Minimum matches to vote | 1 |
+| Show who voted and how | On |
+
+The **Pause** tab [pauses](pauses.md) the requests or the votes. While the votes are paused, the time left of each vote stops.

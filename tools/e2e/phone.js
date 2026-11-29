@@ -34,4 +34,16 @@ async function detailsOnAPhone(browser, address, table, columns, label) {
     expect(await browser.eval(`document.querySelector('${table} tbody tr [data-details]').getBoundingClientRect().width === 0`), `${label} shows the details button on a computer`);
 }
 
-module.exports = { detailsOnAPhone };
+async function openDetails(browser, row) {
+    await browser.click(`${row} [data-details]`, { settle: 100 });
+    await browser.modalShown('#details-modal');
+
+    return browser.eval(`document.querySelector('#details-modal .modal-body').innerText`);
+}
+
+async function closeDetails(browser) {
+    await browser.click('#details-modal .modal-footer [data-dismiss="modal"]', { settle: 100 });
+    await browser.modalHidden('#details-modal');
+}
+
+module.exports = { closeDetails, detailsOnAPhone, openDetails };

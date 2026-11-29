@@ -81,6 +81,7 @@
     {
         @await Html.PartialAsync("_CommunityStanding", Model.Community.First)
     }
+    @await Html.PartialAsync("_BanReportButton", firstPlayer.CommunityId)
 
     <hr/>
 

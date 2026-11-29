@@ -4,6 +4,7 @@ using L4D2PlayStats.Hub.Core.Modules.Community.Models;
 using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Patents.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
@@ -170,6 +171,7 @@ public class CommunityController(
         {
             CommunityVoteResult.NotOffered => "That pair is not the one waiting for your answer. Here is the current one.",
             CommunityVoteResult.InvalidOutcome => "Choose one of the answers.",
+            CommunityVoteResult.Paused => PauseTexts.Paused(SiteAction.CommunityVotes),
             _ => null
         };
     }

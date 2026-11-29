@@ -23,8 +23,6 @@ public static partial class AppConsts
     public const string BackupStorageTab = "storage";
     public const string AntiCheatPlayersTab = "players";
     public const string AntiCheatPageTab = "page";
-    public const string ChatBansListTab = "bans";
-    public const string ChatBansLimitsTab = "limits";
     public const string ServersListTab = "servers";
     public const string ServersLiveTab = "live";
     public const string GameModesRulesTab = "rules";
@@ -63,7 +61,6 @@ public static partial class AppConsts
     public const string ForcedNamesRequestsPageQuery = "requestsPage";
     public const string AdminPageQuery = "page";
     public const string GameModesSeenPageQuery = "seenPage";
-    public const string CommunityBlockedPageQuery = "blockedPage";
     public const string SearchQuery = "q";
     public const int AdministratorsPageSize = 20;
     public const int GameServersPageSize = 20;

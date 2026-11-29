@@ -6,5 +6,6 @@ public enum CommunityBallotStatus
     TooFewMatches,
     LimitReached,
     NobodyLeft,
-    Blocked
+    Blocked,
+    Paused
 }

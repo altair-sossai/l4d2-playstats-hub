@@ -1,9 +1,22 @@
-terminal.apply = function (command) {
-    $('#command').val(command);
+$(function () {
+    var $send = $('#remote-command-modal');
+    var $command = $('#command');
 
-    $('#terminal').one('hidden.bs.modal', function () {
-        $('#command').trigger('focus');
+    terminal.apply = function (command) {
+        $command.val(command);
+
+        return true;
+    };
+
+    $(document).on('click', '[data-terminal]', function () {
+        $send.one('hidden.bs.modal', function () { terminal.show(); }).modal('hide');
     });
 
-    return true;
-};
+    $('#terminal').on('hidden.bs.modal', function () {
+        $send.modal('show');
+    });
+
+    $send.on('shown.bs.modal', function () {
+        $command.trigger('focus');
+    });
+});

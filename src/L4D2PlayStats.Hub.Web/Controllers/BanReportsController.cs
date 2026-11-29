@@ -1,0 +1,109 @@
+using L4D2PlayStats.Hub.Core.Modules.BanReports.Exceptions;
+using L4D2PlayStats.Hub.Core.Modules.BanReports.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
+using L4D2PlayStats.Hub.Web.Helpers;
+using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
+using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
+using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
+using L4D2PlayStats.Hub.Web.Models.BanReports;
+using L4D2PlayStats.Hub.Web.Models.Players;
+using L4D2PlayStats.Hub.Web.Services.Contracts;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.Extensions.Localization;
+
+namespace L4D2PlayStats.Hub.Web.Controllers;
+
+[RequireModule(HubModule.BanRequests)]
+[AutoValidateAntiforgeryToken]
+public class BanReportsController(
+    IBanReportService reportService,
+    IBanReportVoteService voteService,
+    IBanReportViewService viewService,
+    ICommunityPlayerService communityPlayerService,
+    IPlayerDirectoryService playerDirectoryService,
+    ISiteClock siteClock,
+    IStringLocalizer<SharedResource> localizer,
+    ICurrentUser currentUser) : HubControllerBase
+{
+    public override void OnActionExecuting(ActionExecutingContext context)
+    {
+        ViewBag.Bans = AppConsts.ActiveMenu;
+
+        base.OnActionExecuting(context);
+    }
+
+    [HttpGet(AppConsts.BanReportsUrl)]
+    public async Task<IActionResult> Index(string? tab, string? player, int page = 1, int closedPage = 1, int minePage = 1, CancellationToken cancellationToken = default)
+    {
+        return View(await viewService.IndexAsync(tab, SteamIdParser.Parse(player), page, closedPage, minePage, cancellationToken));
+    }
+
+    [HttpGet(AppConsts.BanReportsUrl + "/{reportId:int}")]
+    public async Task<IActionResult> Details(int reportId, int page = 1, CancellationToken cancellationToken = default)
+    {
+        var model = await viewService.PageAsync(reportId, page, cancellationToken);
+
+        return model == null ? NotFound() : View(model);
+    }
+
+    [HttpGet(AppConsts.BanReportPlayersUrl)]
+    [Authorize]
+    public async Task<IActionResult> Players(string? q, int page = 1, CancellationToken cancellationToken = default)
+    {
+        if (currentUser.CommunityId is not { } me)
+            return Challenge();
+
+        var familiar = await communityPlayerService.FamiliarAsync(me, cancellationToken);
+        var found = await playerDirectoryService.SearchAsync(q, page, familiar, cancellationToken);
+
+        return Ok(new PlayerSearchPageResult(found, await siteClock.ZoneAsync(cancellationToken)));
+    }
+
+    [HttpGet(AppConsts.BanReportCheckUrl)]
+    [Authorize]
+    public async Task<IActionResult> Check(string? player, CancellationToken cancellationToken)
+    {
+        if (currentUser.CommunityId is not { } me)
+            return Challenge();
+
+        var obstacle = await reportService.ObstacleAsync(me, SteamIdParser.Parse(player), cancellationToken);
+
+        return Ok(new { obstacle = obstacle == null ? null : localizer[obstacle].Value });
+    }
+
+    [HttpPost(AppConsts.BanReportsUrl)]
+    [Authorize]
+    public async Task<IActionResult> Ask(BanReportForm form, CancellationToken cancellationToken)
+    {
+        if (currentUser.CommunityId is not { } me)
+            return Challenge();
+
+        return await RunAsync<BanReportException>(() => reportService.AskAsync(me, currentUser.Name, SteamIdParser.Parse(form.CommunityId), form.Reason, cancellationToken), () => Redirect(BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
+    }
+
+    [HttpPost(AppConsts.BanReportsUrl + "/{reportId:int}/cancel")]
+    [Authorize]
+    public async Task<IActionResult> Cancel(int reportId, string? returnUrl, CancellationToken cancellationToken)
+    {
+        if (currentUser.CommunityId is not { } me)
+            return Challenge();
+
+        return await RunAsync<BanReportException>(() => reportService.CancelAsync(reportId, me, cancellationToken), () => Back(returnUrl, BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
+    }
+
+    [HttpPost(AppConsts.BanReportsUrl + "/{reportId:int}/vote")]
+    [Authorize]
+    public async Task<IActionResult> Vote(int reportId, bool inFavor, CancellationToken cancellationToken)
+    {
+        if (currentUser.CommunityId is not { } me)
+            return Challenge();
+
+        return await RunAsync<BanReportException>(() => voteService.VoteAsync(reportId, me, inFavor, cancellationToken), () => Redirect(BanReportUrls.Details(reportId)));
+    }
+}

@@ -21,7 +21,7 @@ public class BansPagesTests
     private const long Stranger = 76561198000000003;
 
     [TestMethod]
-    public async Task ThePagesOfTheBansAnswerNotFoundWhileTheModuleIsOff()
+    public async Task OnlyWhatTheOtherModulesNeedIsLeftWhileTheModuleIsOff()
     {
         using var factory = new HubWebFactory();
 
@@ -30,9 +30,15 @@ public class BansPagesTests
         using var administrator = factory.Client(HubWebFactory.Administrator);
         using var visitor = factory.Client();
 
-        Assert.AreEqual(HttpStatusCode.NotFound, (await administrator.GetAsync(Admin)).StatusCode);
         Assert.AreEqual(HttpStatusCode.NotFound, (await visitor.GetAsync("/bans")).StatusCode);
-        Assert.DoesNotContain("/admin/bans", await administrator.GetStringAsync("/admin"));
+        Assert.AreEqual(HttpStatusCode.NotFound, (await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/import", new Dictionary<string, string> { ["text"] = "banid 0 STEAM_1:1:19867136" })).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/alerts/ignore", new Dictionary<string, string> { ["id"] = "1" })).StatusCode);
+
+        var page = await administrator.GetStringAsync(Admin);
+
+        Assert.Contains("id=\"ban-add-NameRequests\"", page);
+        Assert.DoesNotContain("id=\"ban-add-Servers\"", page);
+        Assert.DoesNotContain("ban-import-modal", page);
     }
 
     [TestMethod]
@@ -41,16 +47,16 @@ public class BansPagesTests
         using var factory = await CreateAsync();
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
-        var banned = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["name"] = "Alice", ["duration"] = "1440", ["reason"] = "Wallhack", ["returnUrl"] = Admin });
+        var banned = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["name"] = "Alice", ["duration"] = "1440", ["reason"] = "Wallhack", ["returnUrl"] = Admin });
         var list = await administrator.GetStringAsync(Admin);
         var ban = await ActiveAsync(factory, Alice);
-        var edited = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/edit", new Dictionary<string, string> { ["id"] = ban!.Id.ToString(), ["duration"] = "custom", ["endsAt"] = "2099-01-02T03:04", ["reason"] = "Aimbot", ["returnUrl"] = Admin });
+        var edited = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/edit", new Dictionary<string, string> { ["scopes"] = "Servers", ["id"] = ban!.Id.ToString(), ["duration"] = "custom", ["endsAt"] = "2099-01-02T03:04", ["reason"] = "Aimbot", ["returnUrl"] = Admin });
         var afterEdit = await ActiveAsync(factory, Alice);
         var lifted = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/lift", new Dictionary<string, string> { ["id"] = ban.Id.ToString(), ["reason"] = "Mistake", ["returnUrl"] = Admin });
         var afterLift = await administrator.GetStringAsync(Admin);
 
         Assert.AreEqual(HttpStatusCode.Redirect, banned.StatusCode);
-        Assert.Contains("The ban was saved. The game servers apply it at once.", list);
+        Assert.Contains("The ban was saved. It applies at once.", list);
         Assert.Contains("Wallhack", list);
         Assert.Contains($"data-ban-edit=\"{ban.Id}\"", list);
         Assert.Contains("data-confirm=\"", list);
@@ -58,7 +64,7 @@ public class BansPagesTests
         Assert.AreEqual("Aimbot", afterEdit!.Reason);
         Assert.AreEqual(new DateTime(2099, 1, 2, 3, 4, 0, DateTimeKind.Utc), afterEdit.EndsAtUtc);
         Assert.AreEqual(HttpStatusCode.Redirect, lifted.StatusCode);
-        Assert.Contains("The ban was lifted. The player can join the game servers again.", afterLift);
+        Assert.Contains("The ban was lifted.", afterLift);
         Assert.Contains("Mistake", afterLift);
         Assert.IsNull(await ActiveAsync(factory, Alice));
     }
@@ -69,20 +75,20 @@ public class BansPagesTests
         using var factory = await CreateAsync();
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
-        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = "12", ["duration"] = "0" });
+        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = "12", ["duration"] = "0" });
         var invalidPlayer = await administrator.GetStringAsync(Admin);
-        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["duration"] = "custom", ["endsAt"] = "2001-01-01T00:00" });
+        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["duration"] = "custom", ["endsAt"] = "2001-01-01T00:00" });
         var past = await administrator.GetStringAsync(Admin);
-        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["duration"] = "7" });
+        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["duration"] = "7" });
         var unknownDuration = await administrator.GetStringAsync(Admin);
-        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["duration"] = "0" });
-        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["duration"] = "0" });
+        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["duration"] = "0" });
+        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["duration"] = "0" });
         var twice = await administrator.GetStringAsync(Admin);
 
         Assert.Contains("That is not a valid SteamID64.", invalidPlayer);
         Assert.Contains("Choose when the ban ends: a date in the future, or permanent.", past);
         Assert.Contains("Choose when the ban ends: a date in the future, or permanent.", unknownDuration);
-        Assert.Contains("This player is already banned. Edit the ban on the list instead.", twice);
+        Assert.Contains("Another active ban of this player already blocks part of what you chose. Edit that ban on the list instead.", twice);
     }
 
     [TestMethod]
@@ -95,11 +101,11 @@ public class BansPagesTests
         await ConnectAsync(factory, Alternate, "10.0.0.1");
         await ConnectAsync(factory, Stranger, "10.0.0.9");
 
-        var response = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["duration"] = "0", ["reason"] = "Cheating", ["relatedIds"] = Alternate.ToString(), ["returnUrl"] = Admin });
+        var response = await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["duration"] = "0", ["reason"] = "Cheating", ["relatedIds"] = Alternate.ToString(), ["returnUrl"] = Admin });
         var related = await ActiveAsync(factory, Alternate);
         var main = await ActiveAsync(factory, Alice);
         var page = await administrator.GetStringAsync(Admin);
-        var lookup = await administrator.GetStringAsync($"/api/admin/players/related?id={Alice}&list=bans");
+        var lookup = await administrator.GetStringAsync($"/api/admin/players/related?id={Alice}&list=bans-1");
 
         Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
         Assert.AreEqual("Cheating", related!.Reason);
@@ -116,7 +122,7 @@ public class BansPagesTests
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
         await ConnectAsync(factory, Alice, "10.0.0.1");
-        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["communityId"] = Alice.ToString(), ["name"] = "Alice", ["duration"] = "0", ["reason"] = "Wallhack" });
+        await HubWebFactory.PostFormAsync(administrator, Admin, $"{Admin}/save", new Dictionary<string, string> { ["scopes"] = "Servers", ["communityId"] = Alice.ToString(), ["name"] = "Alice", ["duration"] = "0", ["reason"] = "Wallhack" });
 
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
@@ -197,7 +203,7 @@ public class BansPagesTests
 
     private static Task<L4D2PlayStats.Hub.Core.Modules.Bans.Ban?> ActiveAsync(HubWebFactory factory, long communityId)
     {
-        return factory.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(communityId));
+        return factory.RunAsync(services => services.GetRequiredService<IBanService>().ActiveAsync(communityId, BanScopes.Servers));
     }
 
     private static Task<BanSaveResult> AddAsync(HubWebFactory factory, long communityId, DateTime? endsAt, string reason, string name)

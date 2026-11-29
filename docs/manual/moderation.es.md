@@ -9,7 +9,7 @@ Las herramientas que tiene un administrador para tratar con los jugadores: casti
 ## Contenido
 
 - [Castigos](#castigos)
-- [Baneos del chat](#baneos-del-chat)
+- [Chat del sitio](#chat-del-sitio)
 - [Comandos remotos](#comandos-remotos)
 - [Conexiones de jugadores](#conexiones-de-jugadores)
 - [Nombres forzados](#nombres-forzados)
@@ -29,25 +29,14 @@ Un castigo le quita experiencia a un jugador en una temporada.
 
 Los castigos necesitan el módulo del ranking.
 
-## Baneos del chat
+## Chat del sitio
 
-Con el módulo del chat del sitio activado, los jugadores que iniciaron sesión pueden escribir en el chat de un servidor de juego desde la [página del servidor en vivo](live-server.es.md#escribir-en-el-chat-desde-el-sitio). **Administración > Baneos de chat** impide que un jugador lo haga. Su panel **Límites de los mensajes enviados desde el sitio** define los segundos entre dos mensajes cualesquiera en un servidor de juego (15 de forma predeterminada), los segundos entre dos mensajes del mismo jugador (30) y el máximo de caracteres por mensaje (200, que también es lo máximo que acepta el chat del juego). 0 desactiva una pausa, y los administradores no quedan sujetos a las pausas.
+Con el módulo del chat del sitio activado, los jugadores que iniciaron sesión pueden escribir en el chat de un servidor de juego desde la [página del servidor en vivo](live-server.es.md#escribir-en-el-chat-desde-el-sitio). **Administración > Chat del sitio** tiene dos pestañas:
 
-![Los baneos del chat](../images/es/admin-chat-bans.webp)
+- **Mensajes recientes del chat** lista a quienes escribieron en el chat del sitio en la última hora, con el último mensaje. **Banear** abre la [ventana de banear](bans.es.md#qué-impide-un-baneo) con el jugador y **Escribir en el chat del sitio** elegidos.
+- **Límites** define los segundos entre dos mensajes cualesquiera en un servidor de juego (15 de forma predeterminada), los segundos entre dos mensajes del mismo jugador (30) y el máximo de caracteres por mensaje (200, que también es lo máximo que acepta el chat del juego). 0 desactiva un límite, y los administradores no quedan sujetos a ellos. La misma pestaña [pausa](pauses.es.md) los mensajes.
 
-![Los límites de los mensajes enviados desde el sitio](../images/es/admin-chat-bans-limits.webp)
-
-La página lista todos los baneos, con el jugador, la fecha, el motivo y quién baneó. Busca por nombre, Steam ID o motivo. Haz clic en un baneo para ver sus detalles, cambiar el motivo y guardarlo con **Guardar**, o quitarlo.
-
-**Añadir**, a la derecha de la búsqueda, abre una ventana que pide el jugador y un motivo:
-
-![Agregar un baneo del chat](../images/es/admin-chat-bans-add.webp)
-
-- Escribe un Steam ID en cualquier formato o un enlace de perfil, o elige de la lista. **Mensajes recientes del chat** lista a quienes escribieron en el chat del sitio en la última hora, así que el jugador que se acaba de portar mal está a un clic. Si en cambio escribes un ID, el nombre y la foto del jugador aparecen debajo del campo tras un momento.
-- El motivo es opcional, de hasta 300 caracteres. El jugador baneado lo ve en lugar del cuadro de chat.
-- Si el jugador tiene [cuentas relacionadas](#incluir-las-cuentas-relacionadas) que todavía no están baneadas, **Guardar** pregunta antes si también hay que banearlas, con el mismo motivo.
-
-Un baneo se aplica al chat del sitio de todos los servidores de juego. No silencia al jugador dentro del juego; eso se hace con las herramientas del servidor de juego.
+Los jugadores baneados del chat están en la [página de baneos](bans.es.md#para-administradores), con los demás baneos. El jugador baneado ve el motivo y el final en lugar del cuadro de chat. Un baneo se aplica al chat del sitio de todos los servidores de juego y no silencia al jugador dentro del juego; eso se hace con las herramientas del servidor de juego.
 
 ## Comandos remotos
 
@@ -55,7 +44,7 @@ Con el módulo de comandos remotos activado, los administradores pueden enviar c
 
 ![Los comandos remotos y el registro de auditoría](../images/es/admin-remote-commands.webp)
 
-1. Elige el servidor.
+1. Haz clic en **Enviar un comando** y elige el servidor.
 2. Escribe el comando: `sm_command`, `!command` o `/command`, con sus argumentos. `!forcestart` y `/forcestart` se envían como `sm_forcestart`. Un comando no puede contener `;` y tiene como máximo 256 caracteres.
    O haz clic en el botón de la terminal junto al cuadro: lista los comandos de la terminal de la página en vivo con lo que hace cada uno y pide cada argumento paso a paso (modo de partida, campaña, equipo, duración, motivo; el nombre del jugador se escribe, ya que esta página no lista quién está conectado). El comando armado llena el cuadro, y aún puedes editarlo antes de enviarlo.
 3. Haz clic en **Enviar**.
@@ -91,9 +80,9 @@ Cuando añades un jugador a una lista del sitio, el sitio comprueba si la cuenta
 
 Las cuentas que ya están en la lista aparecen atenuadas, con una etiqueta como **Ya baneado**, y no se modifican. Sin cuentas relacionadas, o con todas ya en la lista, no se pregunta nada. La ventana aparece al:
 
-- banear a un jugador del [chat del sitio](#baneos-del-chat): las cuentas relacionadas reciben el mismo motivo;
+- banear a un jugador, sea lo que sea que [impida el baneo](bans.es.md#qué-impide-un-baneo): las cuentas relacionadas reciben las mismas opciones, el mismo final y el mismo motivo;
 - añadir un [nombre forzado](#nombres-forzados): reciben el mismo nombre (editar un nombre que ya está en la lista no pregunta);
-- bloquear a un votante del [ranking de la comunidad](community-ranking.es.md#para-administradores), desde cualquier botón **Bloquear** o desde la ventana **Bloquear a un jugador**: con **Bloquear y eliminar los votos** o **Eliminar también los votos que ya dio**, sus votos también se eliminan;
+- bloquear a un votante del [ranking de la comunidad](community-ranking.es.md#para-administradores), desde cualquier botón **Bloquear**: con **Bloquear y eliminar los votos**, sus votos también se eliminan;
 - añadir un jugador a una [lista del Anti-Cheat](anti-cheat.es.md#para-administradores).
 
 Después de un bloqueo o de un nombre forzado, el mensaje de la página dice cuántas cuentas relacionadas se incluyeron. El sitio solo incluye cuentas que realmente comparten una dirección con el jugador. La lista de administradores no pregunta a propósito: compartir una dirección no prueba que dos cuentas sean de la misma persona, y un administrador siempre se elige uno por uno.
