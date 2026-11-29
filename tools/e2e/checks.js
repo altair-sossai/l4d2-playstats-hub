@@ -156,6 +156,30 @@ function checks(context) {
 
                 await browser.open(`/player/${player.id}/${fixtures.players[1].id}`);
                 await pageOk(browser, 'The player comparison');
+
+                for (const width of [1920, desktop, 1200, 1024, 768, phone]) {
+                    await browser.page.viewport(width, 900);
+
+                    for (const address of [`/player/${player.id}`, `/player/${player.id}/${fixtures.players[1].id}`]) {
+                        await browser.open(address);
+
+                        const layout = await browser.eval(`(() => {
+                            const tables = Array.from(document.querySelectorAll('#general .player-facts, #general .player-stats'));
+                            const outside = tables.filter(table => {
+                                const limit = table.closest('.panel').getBoundingClientRect().right + 1;
+
+                                return Array.from(table.querySelectorAll('td, td *')).some(element => element.getClientRects().length > 0 && element.getBoundingClientRect().right > limit);
+                            }).length;
+                            const broken = Array.from(document.querySelectorAll('#general .player-fact')).filter(fact => fact.querySelector('.icon-copy') && fact.getBoundingClientRect().height > 30).length;
+
+                            return { tables: tables.length, outside, broken, scroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 };
+                        })()`);
+
+                        expect(layout.tables === 3 && layout.outside === 0 && layout.broken === 0 && !layout.scroll, `The statistics of ${address} at ${width} px show ${JSON.stringify(layout)}`);
+                    }
+                }
+
+                await browser.page.viewport(desktop, 800);
             }
         },
         {

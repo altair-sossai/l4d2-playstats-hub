@@ -19,7 +19,7 @@ Cada checklist lista todos os itens das telas antigas de uma área: colunas, cam
 | Checklist | Telas | Prontos | Adaptados | Não portados |
 |---|---|---|---|---|
 | [site.pt.md](site.pt.md) | Layout, ranking, histórico, patentes, Anti-Cheat, configurações do Anti-Cheat | 99 | 43 | 1 |
-| [players.pt.md](players.pt.md) | Lista de jogadores, página do jogador, comparação, jogador fora do ranking | 146 | 30 | 0 |
+| [players.pt.md](players.pt.md) | Lista de jogadores, página do jogador, comparação, jogador fora do ranking | 146 | 31 | 0 |
 | [matches.pt.md](matches.pt.md) | Últimos jogos, detalhes da partida, estatísticas do mapa | 127 | 19 | 1 |
 | [server.pt.md](server.pt.md) | Servidor ao vivo, chat, eventos do jogo, banimentos de chat | 148 | 31 | 1 |
 | [skins.pt.md](skins.pt.md) | Loja de skins, presentes, preços, compras | 146 | 11 | 0 |

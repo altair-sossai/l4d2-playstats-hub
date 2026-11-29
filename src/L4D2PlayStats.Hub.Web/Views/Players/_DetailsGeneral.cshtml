@@ -23,6 +23,19 @@
         return punishment == 0 ? "0" : $"-{punishment:N0} XP";
     }
 
+    void RenderProfileUrl(string? url)
+    {
+        if (url?.StartsWith(Uri.UriSchemeHttps + Uri.SchemeDelimiter, StringComparison.OrdinalIgnoreCase) != true)
+        {
+            @url
+            return;
+        }
+
+        var schemeLength = Uri.UriSchemeHttps.Length + Uri.SchemeDelimiter.Length;
+
+        <span class="url-scheme">@url[..schemeLength]</span>@url[schemeLength..]
+    }
+
     void RenderStreak(RankingPlayer player, bool second, bool showName)
     {
         <div class="streak-row">
@@ -68,7 +81,7 @@
         @L["General statistics"]
     </div>
 
-    <table class="table table-hover table-condensed table-responsive">
+    <table class="table table-hover table-condensed table-responsive player-facts">
         <tbody>
         <tr>
             <th>@L["Ranking"]:</th>
@@ -82,15 +95,17 @@
             </td>
 
             <th>@L["Steam ID"]:</th>
-            <td data-label="@L["Steam ID"]:" colspan="3">
-                @SteamIds.DisplaySteamId(firstPlayer.CommunityId)
-                <img src="~/imgs/icons/@copyIcon" alt="@L["Copy"]" class="icon-copy"
-                     data-toggle="popover" data-placement="top" data-content="@L["Text copied!"]"
-                     onclick="copyTextToClipboard('@SteamIds.DisplaySteamId(firstPlayer.CommunityId)', this)"/>
+            <td class="fact-wide" data-label="@L["Steam ID"]:" colspan="3">
+                <span class="player-fact">
+                    @SteamIds.DisplaySteamId(firstPlayer.CommunityId)
+                    <img src="~/imgs/icons/@copyIcon" alt="@L["Copy"]" class="icon-copy"
+                         data-toggle="popover" data-placement="top" data-content="@L["Text copied!"]"
+                         onclick="copyTextToClipboard('@SteamIds.DisplaySteamId(firstPlayer.CommunityId)', this)"/>
+                </span>
                 @if (secondPlayer != null)
                 {
                     <span class="separator"> | </span>
-                    <span class="second">
+                    <span class="second player-fact">
                         @SteamIds.DisplaySteamId(secondPlayer.CommunityId)
                         <img src="~/imgs/icons/@copyIcon" alt="@L["Copy"]" class="icon-copy"
                              data-toggle="popover" data-placement="top" data-content="@L["Text copied!"]"
@@ -115,19 +130,19 @@
             </td>
 
             <th>@L["Profile URL"]:</th>
-            <td data-label="@L["Profile URL"]:" colspan="3">
-                <a href="@firstPlayer.ProfileUrl" target="_blank">@firstPlayer.ProfileUrl</a>
-                @if (!string.IsNullOrWhiteSpace(firstPlayer.ProfileUrl))
-                {
-                    @await Html.PartialAsync("_CopyButton", firstPlayer.ProfileUrl)
-                }
+            <td class="fact-wide" data-label="@L["Profile URL"]:" colspan="3">
+                <span class="player-fact">
+                    <a href="@firstPlayer.ProfileUrl" target="_blank">@{ RenderProfileUrl(firstPlayer.ProfileUrl); }</a>
+                    @if (!string.IsNullOrWhiteSpace(firstPlayer.ProfileUrl))
+                    {
+                        @await Html.PartialAsync("_CopyButton", firstPlayer.ProfileUrl)
+                    }
+                </span>
                 @if (secondPlayer != null)
                 {
                     <br/>
-                    <span class="second">
-                        <a href="@secondPlayer.ProfileUrl" target="_blank">
-                            @secondPlayer.ProfileUrl
-                        </a>
+                    <span class="second player-fact">
+                        <a href="@secondPlayer.ProfileUrl" target="_blank">@{ RenderProfileUrl(secondPlayer.ProfileUrl); }</a>
                         @if (!string.IsNullOrWhiteSpace(secondPlayer.ProfileUrl))
                         {
                             @await Html.PartialAsync("_CopyButton", secondPlayer.ProfileUrl)
@@ -140,7 +155,7 @@
         {
             <tr class="previous-names">
                 <th>@L["Previous names"]:</th>
-                <td data-label="@L["Previous names"]:" colspan="5">
+                <td class="fact-wide" data-label="@L["Previous names"]:" colspan="5">
                     @foreach (var previousName in firstPlayer.PreviousNames.Take(AppConsts.PlayerPreviousNamesVisible))
                     {
                         <span class="label label-default" data-toggle="tooltip" data-placement="top" title="@previousName.Name">@previousName.Name</span>
@@ -169,7 +184,7 @@
             </td>
 
             <th class="vertical-align-middle">XP:</th>
-            <td class="text-center vertical-align-middle" data-label="XP:" colspan="3">
+            <td class="text-center vertical-align-middle fact-wide" data-label="XP:" colspan="3">
                 <div class="progress" data-toggle="tooltip" data-placement="top" data-html="true" title="@firstPlayer.MainName - @firstPlayerPatentProgress.Tooltip">
                     <div class="progress-bar progress-bar-@firstPlayerPatentProgress.ProgressBarType" role="progressbar" style="width: @firstPlayerPatentProgress.ProgressBarWidth;">
                     </div>
@@ -189,6 +204,15 @@
             </td>
         </tr>
         <tr>
+            <th>@L["Win rate"]:</th>
+            <td data-label="@L["Win rate"]:">
+                @firstPlayer.WinRate.ToString("P0")
+                @if (secondPlayer != null)
+                {
+                    <span class="separator"> | </span>
+                    <span class="second">@secondPlayer.WinRate.ToString("P0")</span>
+                }
+            </td>
             <th>@L["Games"]:</th>
             <td data-label="@L["Games"]:">
                 @firstPlayer.Games.ToString("N0")
@@ -207,59 +231,6 @@
                     <span class="second">@secondPlayer.Wins.ToString("N0")</span>
                 }
             </td>
-            <th>@L["Rage quit"]:</th>
-            <td data-label="@L["Rage quit"]:">
-                @firstPlayer.RageQuit.ToString("N0")
-                @if (secondPlayer != null)
-                {
-                    <span class="separator"> | </span>
-                    <span class="second">@secondPlayer.RageQuit.ToString("N0")</span>
-                }
-            </td>
-        </tr>
-        <tr>
-            <th>@L["Win rate"]:</th>
-            <td data-label="@L["Win rate"]:">
-                @firstPlayer.WinRate.ToString("P0")
-                @if (secondPlayer != null)
-                {
-                    <span class="separator"> | </span>
-                    <span class="second">@secondPlayer.WinRate.ToString("P0")</span>
-                }
-            </td>
-            <th>@L["Loss"]:</th>
-            <td data-label="@L["Loss"]:">
-                @firstPlayer.Loss.ToString("N0")
-                @if (secondPlayer != null)
-                {
-                    <span class="separator"> | </span>
-                    <span class="second">@secondPlayer.Loss.ToString("N0")</span>
-                }
-            </td>
-            <th>@L["Punishment"]:</th>
-            <td data-label="@L["Punishment"]:">
-                @FormatPunishment(firstPlayer.Punishment)
-
-                @if (Model.Administrator)
-                {
-                    <button type="button" class="btn btn-link btn-xs" onclick="editPunishment('@(firstPlayer.CommunityId)', '@defaultPunishment')" title="@L["Edit"]" data-toggle="tooltip" data-placement="bottom">
-                        @L["Edit"]
-                    </button>
-                }
-
-                @if (secondPlayer != null)
-                {
-                    <span class="separator"> | </span>
-                    <span class="second">@FormatPunishment(secondPlayer.Punishment)</span>
-
-                    @if (Model.Administrator)
-                    {
-                        <button type="button" class="btn btn-link btn-xs" onclick="editPunishment('@(secondPlayer.CommunityId)', '@defaultPunishment')" title="@L["Edit"]" data-toggle="tooltip" data-placement="bottom">
-                            @L["Edit"]
-                        </button>
-                    }
-                }
-            </td>
         </tr>
         <tr>
             <th>@L["Longest win streak"]:</th>
@@ -271,8 +242,28 @@
                     <span class="second">@secondPlayer.MaxWinStreak.ToString("N0")</span>
                 }
             </td>
+            <th>@L["Rage quit"]:</th>
+            <td data-label="@L["Rage quit"]:">
+                @firstPlayer.RageQuit.ToString("N0")
+                @if (secondPlayer != null)
+                {
+                    <span class="separator"> | </span>
+                    <span class="second">@secondPlayer.RageQuit.ToString("N0")</span>
+                }
+            </td>
+            <th>@L["Loss"]:</th>
+            <td data-label="@L["Loss"]:">
+                @firstPlayer.Loss.ToString("N0")
+                @if (secondPlayer != null)
+                {
+                    <span class="separator"> | </span>
+                    <span class="second">@secondPlayer.Loss.ToString("N0")</span>
+                }
+            </td>
+        </tr>
+        <tr>
             <th>@L["Longest loss streak"]:</th>
-            <td data-label="@L["Longest loss streak"]:" colspan="3">
+            <td data-label="@L["Longest loss streak"]:">
                 @firstPlayer.MaxLossStreak.ToString("N0")
                 @if (secondPlayer != null)
                 {
@@ -280,10 +271,38 @@
                     <span class="second">@secondPlayer.MaxLossStreak.ToString("N0")</span>
                 }
             </td>
+            <th>@L["Punishment"]:</th>
+            <td class="fact-line" data-label="@L["Punishment"]:" colspan="3">
+                <span class="player-fact">
+                    @FormatPunishment(firstPlayer.Punishment)
+
+                    @if (Model.Administrator)
+                    {
+                        <button type="button" class="btn btn-link btn-xs" onclick="editPunishment('@(firstPlayer.CommunityId)', '@defaultPunishment')" title="@L["Edit"]" data-toggle="tooltip" data-placement="bottom">
+                            @L["Edit"]
+                        </button>
+                    }
+                </span>
+
+                @if (secondPlayer != null)
+                {
+                    <span class="separator"> | </span>
+                    <span class="player-fact">
+                        <span class="second">@FormatPunishment(secondPlayer.Punishment)</span>
+
+                        @if (Model.Administrator)
+                        {
+                            <button type="button" class="btn btn-link btn-xs" onclick="editPunishment('@(secondPlayer.CommunityId)', '@defaultPunishment')" title="@L["Edit"]" data-toggle="tooltip" data-placement="bottom">
+                                @L["Edit"]
+                            </button>
+                        }
+                    </span>
+                }
+            </td>
         </tr>
         <tr>
             <th class="vertical-align-middle">@L["Match history"]:</th>
-            <td data-label="@L["Match history"]:" colspan="5">
+            <td class="fact-wide" data-label="@L["Match history"]:" colspan="5">
                 @{ RenderStreak(firstPlayer, false, secondPlayer != null); }
                 @if (secondPlayer != null)
                 {
@@ -297,7 +316,7 @@
 
             @if (headToHead.TogetherGames > 0)
             {
-                <tr>
+                <tr class="head-to-head">
                     <th class="mobile-row-label">@L["Playing together"]:</th>
                     <td data-label="@L["Games"]:">@headToHead.TogetherGames.ToString("N0") @L["Games"]</td>
                     <th>@L["Wins"]:</th>
@@ -315,25 +334,29 @@
 
             @if (headToHead.AgainstGames > 0)
             {
-                <tr>
+                <tr class="head-to-head">
                     <th class="mobile-row-label">@L["Playing against"]:</th>
                     <td data-label="@L["Games"]:">@headToHead.AgainstGames.ToString("N0") @L["Games"]</td>
                     <th>@L["Wins"]:</th>
                     <td data-label="@L["Wins"]:">
-                        @headToHead.AgainstWins.ToString("N0")
-                        <small class="text-muted" data-toggle="tooltip" data-placement="top" title="@L["Win rate"]"> (@headToHead.AgainstWinRate.ToString("P0"))</small>
+                        <span class="player-fact">
+                            @headToHead.AgainstWins.ToString("N0")
+                            <small class="text-muted" data-toggle="tooltip" data-placement="top" title="@L["Win rate"]"> (@headToHead.AgainstWinRate.ToString("P0"))</small>
+                        </span>
                         <span class="separator"> | </span>
-                        <span class="second">
+                        <span class="second player-fact">
                             @headToHead.AgainstLosses.ToString("N0")
                             <small data-toggle="tooltip" data-placement="top" title="@L["Win rate"]"> (@headToHead.AgainstLossRate.ToString("P0"))</small>
                         </span>
                     </td>
                     <th>@L["Loss"]:</th>
                     <td data-label="@L["Loss"]:">
-                        @headToHead.AgainstLosses.ToString("N0")
-                        <small class="text-muted" data-toggle="tooltip" data-placement="top" title="@L["Loss rate"]"> (@headToHead.AgainstLossRate.ToString("P0"))</small>
+                        <span class="player-fact">
+                            @headToHead.AgainstLosses.ToString("N0")
+                            <small class="text-muted" data-toggle="tooltip" data-placement="top" title="@L["Loss rate"]"> (@headToHead.AgainstLossRate.ToString("P0"))</small>
+                        </span>
                         <span class="separator"> | </span>
-                        <span class="second">
+                        <span class="second player-fact">
                             @headToHead.AgainstWins.ToString("N0")
                             <small data-toggle="tooltip" data-placement="top" title="@L["Loss rate"]"> (@headToHead.AgainstWinRate.ToString("P0"))</small>
                         </span>
@@ -399,7 +422,7 @@
     <div class="panel-heading">
         @L["Statistics as survivor"]
     </div>
-    <table class="table table-hover table-condensed table-responsive">
+    <table class="table table-hover table-condensed table-responsive player-stats">
         <tbody>
         <tr>
             <th>@L["SI MVP awards"]:</th>
@@ -561,7 +584,7 @@
         {
             <tr>
                 <th>@L["Total crowns"]:</th>
-                <td data-label="@L["Total crowns"]:">
+                <td data-label="@L["Total crowns"]:" colspan="5">
                     @firstPlayer.Crowns.ToString("N0")
                     @if (secondPlayer != null)
                     {
@@ -569,10 +592,6 @@
                         <span class="second">@secondPlayer.Crowns.ToString("N0")</span>
                     }
                 </td>
-                <th></th>
-                <td></td>
-                <th></th>
-                <td></td>
             </tr>
         }
         </tbody>
@@ -583,7 +602,7 @@
     <div class="panel-heading">
         @L["Statistics as infected"]
     </div>
-    <table class="table table-hover table-condensed table-responsive">
+    <table class="table table-hover table-condensed table-responsive player-stats">
         <tbody>
         <tr>
             <th>
@@ -615,7 +634,7 @@
                 @L["Tank wipes"]:
                 <span class="glyphicon glyphicon-info-sign text-muted" tabindex="0" role="button" data-toggle="tooltip" data-trigger="hover focus" data-placement="top" title="@L["Round halves in which the player, as Tank, wiped the survivors and was still alive when the round ended."]" aria-label="@L["More information"]"></span>
             </th>
-            <td data-label="@L["Tank wipes"]:">
+            <td data-label="@L["Tank wipes"]:" colspan="3">
                 @firstPlayer.TankWipes.ToString("N0")
                 @if (secondPlayer != null)
                 {
@@ -623,9 +642,6 @@
                     <span class="second">@secondPlayer.TankWipes.ToString("N0")</span>
                 }
             </td>
-
-            <th></th>
-            <td></td>
         </tr>
 
         <tr>

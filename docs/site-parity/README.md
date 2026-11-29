@@ -19,7 +19,7 @@ Each checklist lists every item of the old screens of one area: columns, fields,
 | Checklist | Screens | Done | Adapted | Not ported |
 |---|---|---|---|---|
 | [site.md](site.md) | Layout, ranking, history, patents, Anti-Cheat, Anti-Cheat settings | 99 | 43 | 1 |
-| [players.md](players.md) | Players list, player page, comparison, player not ranked | 146 | 30 | 0 |
+| [players.md](players.md) | Players list, player page, comparison, player not ranked | 146 | 31 | 0 |
 | [matches.md](matches.md) | Last matches, match details, map statistics | 127 | 19 | 1 |
 | [server.md](server.md) | Live server, chat, game events, chat bans | 148 | 31 | 1 |
 | [skins.md](skins.md) | Skin shop, gifts, prices, purchases | 146 | 11 | 0 |

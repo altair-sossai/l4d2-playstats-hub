@@ -19,7 +19,7 @@ Cada lista de verificación enumera todos los elementos de las pantallas antigua
 | Lista de verificación | Pantallas | Hechos | Adaptados | No portados |
 |---|---|---|---|---|
 | [site.es.md](site.es.md) | Layout, ranking, historial, patentes, Anti-Cheat, ajustes del Anti-Cheat | 99 | 43 | 1 |
-| [players.es.md](players.es.md) | Lista de jugadores, página del jugador, comparación, jugador fuera del ranking | 146 | 30 | 0 |
+| [players.es.md](players.es.md) | Lista de jugadores, página del jugador, comparación, jugador fuera del ranking | 146 | 31 | 0 |
 | [matches.es.md](matches.es.md) | Últimas partidas, detalles de la partida, estadísticas del mapa | 127 | 19 | 1 |
 | [server.es.md](server.es.md) | Servidor en vivo, chat, eventos del juego, baneos de chat | 148 | 31 | 1 |
 | [skins.es.md](skins.es.md) | Tienda de skins, regalos, precios, compras | 146 | 11 | 0 |

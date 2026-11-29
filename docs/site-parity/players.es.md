@@ -121,6 +121,7 @@ Cada valor va seguido de ` | ` y del valor del segundo jugador en amarillo al co
 | Historial de partidas: un mosaico por resultado (victoria verde, derrota roja, empate gris) con tooltip; un guion cuando está vacío; con los nombres encima de cada fila al comparar | Views/Players/Details.cshtml:40-75, :880-887 | done | |
 | Comparación: fila "Jugando juntos" (juegos, victorias con su porcentaje, derrotas con su porcentaje), solo cuando jugaron juntos | Views/Players/Details.cshtml:889-909 | done | |
 | Comparación: fila "Jugando en contra" (juegos, victorias y derrotas de cada jugador con sus porcentajes, el segundo jugador en amarillo), solo cuando se enfrentaron | Views/Players/Details.cshtml:911-937 | done | |
+| Organización de las tablas en el ordenador, la tableta y el teléfono | Views/Players/Details.cshtml:671-1233 | adapted | Los mismos elementos. Las celdas se reorganizaron para que nada se corte a la mitad: las etiquetas largas comparten la primera columna, las horas en Left 4 Dead 2 de una comparación ocupan una fila entera y cada valor mantiene al lado el icono de copiar o la nota. De 701 a 1199 px las estadísticas generales se muestran en dos columnas en lugar de desbordar el panel, y en el teléfono la dirección del perfil se muestra sin `https://`. |
 
 ## Página del jugador: pestaña General, "Cuentas relacionadas"
 

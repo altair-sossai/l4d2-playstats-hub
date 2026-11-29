@@ -121,6 +121,98 @@ th {
     border: 1px solid #979797;
 }
 
+.player-fact {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.fact-stack .separator {
+    display: block;
+    height: 0;
+    overflow: hidden;
+}
+
+.player-facts th {
+    padding-right: 14px !important;
+}
+
+@media screen and (min-width: 1200px) {
+    .fact-nowrap,
+    .fact-wide .player-fact {
+        white-space: nowrap;
+    }
+}
+
+@media screen and (max-width: 1199px) {
+    .player-facts .fact-wide .separator {
+        display: block;
+        height: 0;
+        overflow: hidden;
+    }
+}
+
+@media screen and (min-width: 701px) and (max-width: 1199px) {
+    .player-facts > tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .player-facts > tbody > tr {
+        display: contents;
+    }
+
+    .player-facts > tbody > tr > th {
+        display: none;
+    }
+
+    .player-facts > tbody > tr > td {
+        display: block;
+        padding: 5px 10px;
+        text-align: right !important;
+        overflow-wrap: anywhere;
+    }
+
+        .player-facts > tbody > tr > td::before {
+            content: attr(data-label);
+            float: left;
+            padding-right: 15px;
+            font-weight: bold;
+        }
+
+        .player-facts > tbody > tr > td::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+    .player-facts > tbody > tr > .fact-wide,
+    .player-facts > tbody > tr > .fact-line,
+    .player-facts > tbody > tr > td:has(+ th + .fact-wide),
+    .player-facts > tbody > tr > td:has(+ th + .fact-line) {
+        grid-column: 1 / -1;
+    }
+
+    .player-facts .progress {
+        margin-left: 60px;
+    }
+
+    .player-facts > tbody > .head-to-head > th.mobile-row-label {
+        display: block;
+        width: auto;
+        padding: 5px 10px !important;
+    }
+}
+
+@media screen and (min-width: 701px) and (max-width: 899px) {
+    .player-stats {
+        font-size: 12px;
+    }
+
+        .player-stats th {
+            padding-right: 8px !important;
+        }
+}
+
 .streak-row {
     margin-bottom: 6px;
 }
@@ -296,6 +388,14 @@ th {
 }
 
 @media screen and (max-width: 700px) {
+    .url-scheme {
+        display: none;
+    }
+
+    .player-fact > a {
+        font-size: 12px;
+    }
+
     .player-tabs > li > a {
         padding: 6px 8px;
         font-size: 12px;

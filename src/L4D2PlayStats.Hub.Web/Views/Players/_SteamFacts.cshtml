@@ -72,23 +72,28 @@
         Bans(steam.GameBans, steam.DaysSinceLastBan);
     }
 
+    string? StackedBans(int? firstCount, int? secondCount)
+    {
+        return firstCount > 0 && first.DaysSinceLastBan != null && secondCount > 0 && second?.DaysSinceLastBan != null ? "fact-stack" : null;
+    }
+
     void Both(Action<PlayerSteamModel> render)
     {
-        render(first);
+        <span class="player-fact">@{ render(first); }</span>
 
         if (second == null)
             return;
 
         <span class="separator"> | </span>
-        <span class="second">@{ render(second); }</span>
+        <span class="second player-fact">@{ render(second); }</span>
     }
 }
 
-@if (Model.Wide)
+@if (Model.Wide && second == null)
 {
     <tr class="steam-facts">
         <th>@L["Hours in Left 4 Dead 2"]:</th>
-        <td data-label="@L["Hours in Left 4 Dead 2"]:" colspan="3">@{ Both(Hours); }</td>
+        <td class="fact-wide" data-label="@L["Hours in Left 4 Dead 2"]:" colspan="3">@{ Both(Hours); }</td>
         <th>@L["Steam level"]:</th>
         <td data-label="@L["Steam level"]:">@{ Both(Level); }</td>
     </tr>
@@ -99,6 +104,25 @@
         <td data-label="@L["VAC bans"]:">@{ Both(VacBans); }</td>
         <th>@L["Game bans"]:</th>
         <td data-label="@L["Game bans"]:">@{ Both(GameBans); }</td>
+    </tr>
+}
+else if (Model.Wide)
+{
+    <tr class="steam-facts">
+        <th>@L["Hours in Left 4 Dead 2"]:</th>
+        <td class="fact-wide" data-label="@L["Hours in Left 4 Dead 2"]:" colspan="5">@{ Both(Hours); }</td>
+    </tr>
+    <tr class="steam-facts">
+        <th>@L["Steam account created"]:</th>
+        <td class="fact-wide" data-label="@L["Steam account created"]:" colspan="3">@{ Both(Created); }</td>
+        <th>@L["Steam level"]:</th>
+        <td class="fact-line" data-label="@L["Steam level"]:">@{ Both(Level); }</td>
+    </tr>
+    <tr class="steam-facts">
+        <th>@L["VAC bans"]:</th>
+        <td class="fact-nowrap @StackedBans(first.VacBans, second?.VacBans)" data-label="@L["VAC bans"]:">@{ Both(VacBans); }</td>
+        <th>@L["Game bans"]:</th>
+        <td class="@StackedBans(first.GameBans, second?.GameBans)" data-label="@L["Game bans"]:" colspan="3">@{ Both(GameBans); }</td>
     </tr>
 }
 else

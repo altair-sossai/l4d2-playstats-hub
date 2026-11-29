@@ -121,6 +121,7 @@ Em uma comparação, todo valor é seguido de ` | ` e do valor do segundo jogado
 | Histórico de partidas: um bloco por resultado (vitória em verde, derrota em vermelho, empate em cinza) com tooltip; um traço quando vazio; com os nomes acima de cada linha em uma comparação | Views/Players/Details.cshtml:40-75, :880-887 | done | |
 | Comparação: linha "Jogando junto" (jogos, vitórias com a taxa de vitória, derrotas com a taxa de derrotas), só quando jogaram juntos | Views/Players/Details.cshtml:889-909 | done | |
 | Comparação: linha "Jogando contra" (jogos, vitórias e derrotas de cada jogador com as taxas, segundo jogador em amarelo), só quando se enfrentaram | Views/Players/Details.cshtml:911-937 | done | |
+| Organização das tabelas no computador, no tablet e no celular | Views/Players/Details.cshtml:671-1233 | adapted | Os mesmos itens. As células foram reorganizadas para que nada quebre no meio: os rótulos longos ficam na primeira coluna, as horas no Left 4 Dead 2 de uma comparação ocupam uma linha inteira e cada valor mantém ao lado o ícone de copiar ou a observação. De 701 a 1199 px as estatísticas gerais aparecem em duas colunas em vez de estourar o painel, e no celular o endereço do perfil aparece sem `https://`. |
 
 ## Página do jogador: aba Geral, "Contas relacionadas"
 

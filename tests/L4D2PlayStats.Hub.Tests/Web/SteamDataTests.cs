@@ -155,8 +155,10 @@ public class SteamDataTests
         var page = await client.GetStringAsync($"/player/{StatisticsBuilder.PlayerA1}/{other}");
 
         Assert.Contains("<span class=\"steam-hours\">100.0 h</span>", page);
-        Assert.IsTrue(Regex.IsMatch(page, @"<span class=""second"">\s*<span class=""text-muted steam-not-available"">Not available</span>"));
+        Assert.IsTrue(Regex.IsMatch(page, @"<span class=""second player-fact"">\s*<span class=""text-muted steam-not-available"">Not available</span>"));
         Assert.AreEqual(5, Count(page, "Not available"));
+        Assert.Contains("<td class=\"fact-wide\" data-label=\"Hours in Left 4 Dead 2:\" colspan=\"5\">", page);
+        Assert.DoesNotContain("fact-stack", page);
     }
 
     [TestMethod]

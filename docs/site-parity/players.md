@@ -121,6 +121,7 @@ Every value is followed by ` | ` and the second player's value in yellow when co
 | Match history: one tile per result (green win, red loss, grey draw) with tooltip; a dash when empty; with the names above each row when comparing | Views/Players/Details.cshtml:40-75, :880-887 | done | |
 | Comparison: "Playing together" row (games, wins with win rate, losses with loss rate), only when they played together | Views/Players/Details.cshtml:889-909 | done | |
 | Comparison: "Playing against" row (games, each player's wins and losses with rates, second player in yellow), only when they faced each other | Views/Players/Details.cshtml:911-937 | done | |
+| Layout of the tables on a computer, a tablet and a phone | Views/Players/Details.cshtml:671-1233 | adapted | Same items. The cells were arranged again so that nothing breaks in the middle: the long labels share the first column, the hours in Left 4 Dead 2 of a comparison take a whole row, and each value keeps its copy icon or note beside it. From 701 to 1199 px the general statistics show two columns instead of overflowing the panel, and on a phone the profile address is shown without `https://`. |
 
 ## Player page: General tab, "Related accounts"
 
