@@ -118,6 +118,10 @@ a, a:visited, a:hover, a:active {
         display: inline;
     }
 
+    .btn-eye {
+        min-width: 40px;
+    }
+
     .match .left-side {
         width: 100% !important;
         margin-bottom: 10px;

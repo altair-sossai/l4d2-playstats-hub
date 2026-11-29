@@ -25,7 +25,7 @@ El módulo viene apagado en un sitio nuevo. Enciende **Baneos** en **Administrac
 
 ![La lista pública de baneos](../images/es/bans.webp)
 
-**Más → Baneos** abre `/bans`, la lista de los jugadores baneados ahora: el jugador, el motivo, el día del baneo, cuándo termina (o **Permanente**) y quién baneó. La búsqueda encuentra un baneo por nombre, Steam ID o motivo. Con [Solicitudes de baneo](ban-requests.es.md) activado, la misma página tiene el botón **Pedir un baneo** arriba y las pestañas **En votación**, **Solicitudes cerradas** y **Mis solicitudes**. Los baneos terminados no están en esta lista. En un teléfono cada fila muestra la foto, el nombre y el botón **Detalles**, que abre una ventana con todo.
+**Más → Baneos** abre `/bans`, la lista de los jugadores baneados ahora: el jugador, el motivo, el día del baneo, cuándo termina (o **Permanente**) y quién baneó. La búsqueda encuentra un baneo por nombre, Steam ID o motivo. Con [Solicitudes de baneo](ban-requests.es.md) activado, la misma página tiene el botón **Pedir un baneo** arriba y las pestañas **En votación**, **Solicitudes cerradas** y **Mis solicitudes**. Los baneos terminados no están en esta lista. En un teléfono cada fila muestra la foto, el nombre y el botón **Detalles** como un ojo, que abre una ventana con todo.
 
 ![La lista pública de baneos en un teléfono](../images/es/phone-bans.webp)
 

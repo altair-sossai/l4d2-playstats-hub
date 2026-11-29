@@ -145,8 +145,8 @@ else
                         <button class="btn btn-xs btn-default" type="button" data-toggle="modal" data-target="#series-edit-modal-@series.Id">
                             <span class="glyphicon glyphicon-pencil"></span> @L["Edit"]
                         </button>
-                        <a class="btn btn-xs btn-default" href="@ChampionshipUrls.Series(championship.Slug, series.Id)" target="_blank">
-                            <span class="glyphicon glyphicon-eye-open"></span> @L["See"]
+                        <a class="btn btn-xs btn-default btn-eye" href="@ChampionshipUrls.Series(championship.Slug, series.Id)" target="_blank" title="@L["See"]" aria-label="@L["See"]">
+                            <span class="glyphicon glyphicon-eye-open"></span> <span class="hide-mobile">@L["See"]</span>
                         </a>
                     </td>
                 </tr>

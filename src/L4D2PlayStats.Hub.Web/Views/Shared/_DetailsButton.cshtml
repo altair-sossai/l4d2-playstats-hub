@@ -1,4 +1,4 @@
 @model DetailsButtonModel
-<button type="button" class="btn btn-default btn-sm" data-details="#@Model.Template" data-details-title="@Model.Title" aria-label="@L["Details"]">
-    <span class="glyphicon glyphicon-info-sign"></span> @L["Details"]
+<button type="button" class="btn btn-default btn-sm btn-eye" data-details="#@Model.Template" data-details-title="@Model.Title" title="@L["Details"]" aria-label="@L["Details"]">
+    <span class="glyphicon glyphicon-eye-open"></span> <span class="hide-mobile">@L["Details"]</span>
 </button>

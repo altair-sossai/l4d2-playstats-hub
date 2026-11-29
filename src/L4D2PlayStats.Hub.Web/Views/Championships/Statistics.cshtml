@@ -53,9 +53,7 @@
                     <td class="text-center hide-mobile">@row.Scored.ToString("N0", CultureInfo.CurrentCulture)</td>
                     <td class="text-center hide-mobile">@row.Conceded.ToString("N0", CultureInfo.CurrentCulture)</td>
                     <td class="details-cell">
-                        <button type="button" class="btn btn-default btn-sm" data-details="#team-statistics-@row.Team.Id" data-details-title="@row.Team.Name">
-                                            <span class="glyphicon glyphicon-info-sign"></span> @L["Details"]
-                                        </button>
+                        @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"team-statistics-{row.Team.Id}", row.Team.Name))
                         <template id="team-statistics-@row.Team.Id">@await Html.PartialAsync("_DetailsList", new[]
                         {
                             new DetailsRow(L["Series won, drawn and lost"].Value, $"{row.Wins} - {row.Draws} - {row.Losses}"),
@@ -117,9 +115,7 @@
                         <td class="text-center hide-mobile">@row.Totals.TankDamage.ToString("N0", CultureInfo.CurrentCulture)</td>
                         <td class="text-center hide-mobile">@row.Totals.Died</td>
                         <td class="details-cell">
-                            <button type="button" class="btn btn-default btn-sm" data-details="#player-statistics-@row.CommunityId" data-details-title="@DisplayNames.Apply(row.CommunityId, Model.PlayerName(row.CommunityId))">
-                                            <span class="glyphicon glyphicon-info-sign"></span> @L["Details"]
-                                        </button>
+                            @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"player-statistics-{row.CommunityId}", DisplayNames.Apply(row.CommunityId, Model.PlayerName(row.CommunityId))))
                             <template id="player-statistics-@row.CommunityId">@await Html.PartialAsync("_DetailsList", new[]
                             {
                                 new DetailsRow(L["Team"].Value, Model.Teams.FirstOrDefault(team => team.Id == row.TeamId)?.Name ?? "-"),

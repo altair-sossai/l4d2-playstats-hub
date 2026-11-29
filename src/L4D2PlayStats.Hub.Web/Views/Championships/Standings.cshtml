@@ -67,9 +67,7 @@
                                     <td class="text-center hide-mobile">@row.Penalties.ToString("N0", CultureInfo.CurrentCulture)</td>
                                     <td class="text-center hide-mobile">@row.Difference.ToString("N0", CultureInfo.CurrentCulture)</td>
                                     <td class="details-cell">
-                                        <button type="button" class="btn btn-default btn-sm" data-details="#standing-@stage.Id-@group.Id-@row.TeamId" data-details-title="@(Model.Teams.FirstOrDefault(team => team.Id == row.TeamId)?.Name)">
-                                            <span class="glyphicon glyphicon-info-sign"></span> @L["Details"]
-                                        </button>
+                                        @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"standing-{stage.Id}-{group.Id}-{row.TeamId}", Model.Teams.FirstOrDefault(team => team.Id == row.TeamId)?.Name ?? string.Empty))
                                         <template id="standing-@stage.Id-@group.Id-@row.TeamId">@await Html.PartialAsync("_DetailsList", new[]
                                         {
                                             new DetailsRow(L["Position"].Value, row.Position.ToString()),

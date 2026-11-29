@@ -86,8 +86,8 @@
                         </td>
                         <td class="text-center vertical-align-middle hide-mobile">@await Html.PartialAsync("_BanReportProgress", progress)</td>
                         <td class="text-center vertical-align-middle slim">
-                            <a class="btn btn-sm btn-@(request.Status.IsOpen() ? "primary" : "default")" href="@BanReportUrls.Details(request.Id)">
-                                <span class="glyphicon glyphicon-eye-open"></span> @L["Open"]
+                            <a class="btn btn-sm btn-eye btn-@(request.Status.IsOpen() ? "primary" : "default")" href="@BanReportUrls.Details(request.Id)" title="@L["Open"]" aria-label="@L["Open"]">
+                                <span class="glyphicon glyphicon-eye-open"></span> <span class="hide-mobile">@L["Open"]</span>
                             </a>
                         </td>
                     </tr>

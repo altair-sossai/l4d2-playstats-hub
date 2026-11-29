@@ -41,8 +41,8 @@ else
                     @await Html.PartialAsync("_BanReportProgress", progress)
                 </td>
                 <td class="text-center vertical-align-middle slim">
-                    <a class="btn btn-sm btn-@(voting ? "success" : "default")" href="@BanReportUrls.Details(report.Id)">
-                        <span class="glyphicon glyphicon-@(voting ? "thumbs-up" : "eye-open")"></span> @(voting ? L["Vote"] : L["Open"])
+                    <a class="btn btn-sm btn-eye btn-@(voting ? "success" : "default")" href="@BanReportUrls.Details(report.Id)" title="@(voting ? L["Vote"] : L["Open"])" aria-label="@(voting ? L["Vote"] : L["Open"])">
+                        <span class="glyphicon glyphicon-eye-open"></span> <span class="hide-mobile">@(voting ? L["Vote"] : L["Open"])</span>
                     </a>
                 </td>
             </tr>

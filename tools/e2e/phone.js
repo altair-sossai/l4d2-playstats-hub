@@ -20,6 +20,7 @@ async function detailsOnAPhone(browser, address, table, columns, label) {
     expect(state.button, `${label} has no details button on a phone`);
     expect(state.scroll, `${label} scrolls sideways on a phone`);
 
+    expect(await browser.eval(`document.querySelector('${table} tbody tr [data-details]').innerText.trim() === '' && document.querySelector('${table} tbody tr [data-details]').getBoundingClientRect().width < 60`), `${label} has more than the eye on the details button of a phone`);
     await browser.click(`${table} tbody tr [data-details]`, { settle: 100 });
     await browser.modalShown('#details-modal');
 
