@@ -134,6 +134,13 @@
                                 <input class="form-control" id="VotingHours" name="VotingHours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" value="@settings.VotingHours">
                             </div>
                             <div class="form-group">
+                                <label for="EndsAtMinimumVotes">@L["When a vote ends"] @FieldHelp.Tip(L["At the deadline, every vote waits for its hours. With the minimum votes, it ends as soon as it has them, and only the first votes decide. The votes in progress keep theirs, unless you choose to change them below."])</label>
+                                <select class="form-control" id="EndsAtMinimumVotes" name="EndsAtMinimumVotes">
+                                    <option value="false" selected="@(!settings.EndsAtMinimumVotes)">@L["At the deadline"]</option>
+                                    <option value="true" selected="@settings.EndsAtMinimumVotes">@L["With the minimum votes, or at the deadline"]</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
                                 <label for="MinimumVotes">@L["Minimum votes"] @FieldHelp.Tip(L["With fewer votes than this the vote does not approve the ban. The votes in progress keep theirs, unless you choose to change them below."])</label>
                                 <input class="form-control" id="MinimumVotes" name="MinimumVotes" type="number" min="1" value="@settings.MinimumVotes">
                             </div>
@@ -148,7 +155,7 @@
                             <div class="checkbox">
                                 <label for="applyToOpenVotes">
                                     <input id="applyToOpenVotes" name="applyToOpenVotes" type="checkbox" value="true">
-                                    @L["Also change the votes in progress"] @FieldHelp.Tip(L["When you save, the votes in progress start to use the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed."])
+                                    @L["Also change the votes in progress"] @FieldHelp.Tip(L["When you save, the votes in progress start to use when a vote ends, the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed."])
                                 </label>
                             </div>
                             <div class="checkbox" style="margin-bottom: 0">

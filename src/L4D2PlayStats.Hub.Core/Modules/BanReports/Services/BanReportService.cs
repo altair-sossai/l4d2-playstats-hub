@@ -178,6 +178,7 @@ public class BanReportService(
             report.VotingPausedAtUtc = await pauseService.IsPausedAsync(SiteAction.BanVotes, cancellationToken) ? now : null;
             report.MinimumVotes = settings.MinimumVotes;
             report.MinimumPercent = settings.MinimumPercent;
+            report.EndsAtMinimumVotes = settings.EndsAtMinimumVotes;
             report.OpenedBy = actor.CommunityId;
             report.OpenedByName = Text.Clip(actor.Name, AppConsts.LivePlayerNameMaxLength);
             notifications.SendEveryone(Message(report, "The community is voting on the ban of {0}. Read the request and vote in favor or against.", report.CommunityId));
@@ -219,6 +220,7 @@ public class BanReportService(
             report.Status = BanReportStatus.Voting;
             report.OpenCommunityId = report.CommunityId;
             report.VotingClosedAtUtc = null;
+            report.EndsAtMinimumVotes = false;
             report.VotingPausedAtUtc = await pauseService.IsPausedAsync(SiteAction.BanVotes, cancellationToken) ? now : null;
             report.ClosedAtUtc = null;
             report.ClosedBy = null;
@@ -237,13 +239,14 @@ public class BanReportService(
             var settings = await settingsService.GetAsync<BanReportSettings>(cancellationToken);
             var reports = await Reports()
                 .Where(report => report.Status == BanReportStatus.Voting && report.CommunityId != actor.CommunityId)
-                .Where(report => report.MinimumVotes != settings.MinimumVotes || report.MinimumPercent != settings.MinimumPercent)
+                .Where(report => report.MinimumVotes != settings.MinimumVotes || report.MinimumPercent != settings.MinimumPercent || report.EndsAtMinimumVotes != settings.EndsAtMinimumVotes)
                 .ToListAsync(cancellationToken);
 
             foreach (var report in reports)
             {
                 report.MinimumVotes = settings.MinimumVotes;
                 report.MinimumPercent = settings.MinimumPercent;
+                report.EndsAtMinimumVotes = settings.EndsAtMinimumVotes;
             }
 
             await dbContext.SaveChangesAsync(cancellationToken);
@@ -320,6 +323,7 @@ public class BanReportService(
             var reports = await Reports().Where(report => Opened.Contains(report.Status)).ToListAsync(cancellationToken);
             var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
             var paused = !modules.IsEnabled(HubModule.BanRequests) || await pauseService.IsPausedAsync(SiteAction.BanVotes, cancellationToken);
+            var tallies = await voteService.TalliesAsync([.. reports.Select(report => report.Id)], cancellationToken);
             var now = clock.UtcNow;
             var closed = 0;
 
@@ -333,7 +337,7 @@ public class BanReportService(
                     notifications.Send(report.RequestedBy, Message(report, "Your request for the ban of {0} was closed: the player is already banned.", report.CommunityId));
                     closed++;
                 }
-                else if (report.Status == BanReportStatus.Voting && !paused && report.VotingEndsAtUtc <= now)
+                else if (report.Status == BanReportStatus.Voting && !paused && report.HasEnded(tallies[report.Id], now))
                 {
                     await CountAsync(report, new BanActor(null, null), cancellationToken);
                     closed++;

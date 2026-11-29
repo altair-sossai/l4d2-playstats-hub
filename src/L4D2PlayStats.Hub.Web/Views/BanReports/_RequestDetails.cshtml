@@ -12,6 +12,7 @@
     if (report.VotingStartedAtUtc != null)
     {
         rows.Add(new DetailsRow(L["Vote opened by"].Value, $"{DisplayNames.Apply(report.OpenedBy, report.OpenedByName) ?? "—"}, {Display.DateTime(report.VotingStartedAtUtc.Value, Model.TimeZone)}"));
+        rows.Add(new DetailsRow(L["The vote ends"].Value, report.EndsAtMinimumVotes ? L["With the minimum votes, or at the deadline"].Value : L["At the deadline"].Value));
         rows.Add(new DetailsRow(L["To approve"].Value, L["{0} votes, {1}% in favor", report.MinimumVotes, report.MinimumPercent].Value));
     }
 

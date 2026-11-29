@@ -67,6 +67,10 @@
             <p class="text-muted ban-report-until">
                 <span class="glyphicon glyphicon-time"></span>
                 @(report.VotingPausedAtUtc != null ? L["Paused"] : L["until {0}", Display.DateTime(report.VotingEndsAtUtc!.Value, Model.TimeZone)]) · @L["needs {0} votes and {1}% in favor", report.MinimumVotes, report.MinimumPercent]
+                @if (report.EndsAtMinimumVotes)
+                {
+                    <text>· @L["ends as soon as it has {0} votes", report.MinimumVotes]</text>
+                }
             </p>
         }
     </div>

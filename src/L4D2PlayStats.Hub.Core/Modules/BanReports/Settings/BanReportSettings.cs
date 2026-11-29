@@ -11,6 +11,7 @@ public class BanReportSettings : INormalizable
     public int VotingHours { get; set; } = AppConsts.DefaultBanReportVotingHours;
     public int MinimumVotes { get; set; } = AppConsts.DefaultBanReportMinimumVotes;
     public int MinimumPercent { get; set; } = AppConsts.DefaultBanReportMinimumPercent;
+    public bool EndsAtMinimumVotes { get; set; }
     public bool ShowVoterNames { get; set; } = true;
 
     public void Normalize()

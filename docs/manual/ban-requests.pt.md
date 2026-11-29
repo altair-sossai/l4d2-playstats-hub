@@ -60,12 +60,12 @@ A votação aprova o banimento quando tem o mínimo de votos e a porcentagem a f
 | **Banir agora** / **Aplicar o banimento** | Bane com o que você escolher, publica o pedido e avisa todos. O banimento leva ao pedido. |
 | **Recusar** | Pergunta por quê. Quem pediu lê. |
 | **Encerrar a votação agora** | Conta os votos dados até aqui. |
-| **Reabrir a votação** | Para uma votação que terminou antes do prazo: mantém os votos e continua até o fim do prazo. |
+| **Reabrir a votação** | Para uma votação que terminou antes do prazo: mantém os votos e continua até o fim do prazo, mesmo quando as votações terminam ao atingir o mínimo de votos. |
 | **Impedir … de pedir banimentos** | Abre a janela de banir com o jogador e **Pedir o banimento de um jogador** escolhidos. Você também pode recusar os pedidos pendentes dele. |
 
 Na aba **Votos**, os **Detalhes** de um voto também mostram aos administradores as **Contas relacionadas**: votantes, o jogador e quem pediu que compartilham um endereço IP. **Anular**, na mesma janela, tira um voto da conta, e **Contar de novo** o devolve.
 
-Um administrador não decide um pedido sobre si mesmo. Um pedido que espera a administração se encerra sozinho quando o jogador é banido de outra forma. Uma votação em andamento não: ela continua até o fim do prazo, quaisquer que sejam os votos, a não ser que um administrador a encerre.
+Um administrador não decide um pedido sobre si mesmo. Um pedido que espera a administração se encerra sozinho quando o jogador é banido de outra forma. Uma votação em andamento não: ela continua até o fim do prazo, quaisquer que sejam os votos, a não ser que um administrador a encerre ou que as votações terminem ao atingir o mínimo de votos (veja [Configurações](#configurações)).
 
 ## Configurações
 
@@ -77,11 +77,12 @@ A aba **Configurações** de **Administração → Pedidos de banimento**:
 | Mínimo de partidas para pedir um banimento | 0 (uma partida com ou contra o jogador é sempre necessária) |
 | Dias antes de pedir de novo sobre o mesmo jogador | 30 |
 | Horas de uma votação | 72 |
+| Quando uma votação termina: no fim do prazo, ou ao atingir o mínimo de votos (conferido a cada minuto), quando só os primeiros votos decidem | No fim do prazo |
 | Mínimo de votos | 10 |
 | Votos a favor para aprovar | 60% |
 | Mínimo de partidas para votar | 1 |
 | Mostrar quem votou e como | Ligado |
 
-Um novo mínimo de votos ou porcentagem vale para as próximas votações. Marque **Mudar também as votações em andamento** antes de salvar para aplicá-lo a elas, exceto a uma votação sobre você.
+Um novo término, mínimo de votos ou porcentagem vale para as próximas votações. Marque **Mudar também as votações em andamento** antes de salvar para aplicá-lo a elas, exceto a uma votação sobre você.
 
 A aba **Pausa** [pausa](pauses.pt.md) os pedidos ou os votos. Com os votos pausados, o tempo que falta em cada votação para.

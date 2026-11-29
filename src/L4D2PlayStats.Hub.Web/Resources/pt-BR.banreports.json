@@ -180,12 +180,18 @@
   "1 vote missing": "falta 1 voto",
   "{0} votes missing": "faltam {0} votos",
   "Also change the votes in progress": "Mudar também as votações em andamento",
-  "When you save, the votes in progress start to use the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed.": "Ao salvar, as votações em andamento passam a usar o mínimo de votos e a porcentagem acima. Precisa ser marcado a cada vez. Uma votação sobre você não é mudada.",
   "Votes in progress changed: {0}.": "Votações em andamento mudadas: {0}.",
   "With fewer votes than this the vote does not approve the ban. The votes in progress keep theirs, unless you choose to change them below.": "Com menos votos do que isto, a votação não aprova o banimento. As votações em andamento mantêm o delas, a não ser que você escolha mudá-las abaixo.",
   "Percentage of votes in favor needed to approve the ban. The votes in progress keep theirs, unless you choose to change them below.": "Porcentagem de votos a favor necessária para aprovar o banimento. As votações em andamento mantêm a delas, a não ser que você escolha mudá-las abaixo.",
   "This vote cannot be opened again.": "Esta votação não pode ser reaberta.",
   "The vote on the ban of {0} was opened again and goes on until its deadline.": "A votação do banimento de {0} foi reaberta e continua até o fim do prazo.",
   "Open the vote again": "Reabrir a votação",
-  "Open the vote again? The votes already given stay, and it goes on until {0}. Everyone is notified.": "Reabrir a votação? Os votos já dados ficam, e ela continua até {0}. Todos são avisados."
+  "Open the vote again? The votes already given stay, and it goes on until {0}. Everyone is notified.": "Reabrir a votação? Os votos já dados ficam, e ela continua até {0}. Todos são avisados.",
+  "When a vote ends": "Quando uma votação termina",
+  "At the deadline": "No fim do prazo",
+  "With the minimum votes, or at the deadline": "Ao atingir o mínimo de votos, ou no fim do prazo",
+  "ends as soon as it has {0} votes": "termina ao atingir {0} votos",
+  "The vote ends": "A votação termina",
+  "At the deadline, every vote waits for its hours. With the minimum votes, it ends as soon as it has them, and only the first votes decide. The votes in progress keep theirs, unless you choose to change them below.": "No fim do prazo, toda votação espera as horas dela. Ao atingir o mínimo de votos, ela termina assim que os tem, e só os primeiros votos decidem. As votações em andamento mantêm a delas, a não ser que você escolha mudá-las abaixo.",
+  "When you save, the votes in progress start to use when a vote ends, the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed.": "Ao salvar, as votações em andamento passam a usar o término, o mínimo de votos e a porcentagem acima. Precisa ser marcado a cada vez. Uma votação sobre você não é mudada."
 }

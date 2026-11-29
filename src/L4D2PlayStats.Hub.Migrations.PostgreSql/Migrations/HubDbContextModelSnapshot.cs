@@ -161,6 +161,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
 
+                    b.Property<bool>("EndsAtMinimumVotes")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("MinimumPercent")
                         .HasColumnType("integer");
 

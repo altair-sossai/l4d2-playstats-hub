@@ -25,6 +25,7 @@ public class BanReport
     public DateTime? VotingClosedAtUtc { get; set; }
     public int MinimumVotes { get; set; }
     public int MinimumPercent { get; set; }
+    public bool EndsAtMinimumVotes { get; set; }
     public long? OpenedBy { get; set; }
     public string? OpenedByName { get; set; }
     public DateTime? ClosedAtUtc { get; set; }

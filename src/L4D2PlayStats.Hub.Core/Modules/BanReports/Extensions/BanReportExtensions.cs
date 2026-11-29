@@ -27,6 +27,11 @@ public static class BanReportExtensions
         return tally.Approves(report.MinimumVotes, report.MinimumPercent);
     }
 
+    public static bool HasEnded(this BanReport report, BanReportTally tally, DateTime now)
+    {
+        return report.VotingEndsAtUtc <= now || report.EndsAtMinimumVotes && report.MissingVotes(tally) == 0;
+    }
+
     public static int MissingVotes(this BanReport report, BanReportTally tally)
     {
         return Math.Max(0, report.MinimumVotes - tally.Total);

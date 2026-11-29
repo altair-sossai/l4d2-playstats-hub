@@ -156,6 +156,9 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("varchar(300)");
 
+                    b.Property<bool>("EndsAtMinimumVotes")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int>("MinimumPercent")
                         .HasColumnType("int");
 

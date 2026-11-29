@@ -133,7 +133,7 @@ function banRequestChecks(context) {
                 await browser.fill({ '#OpenPerPlayer': '2', '#MinimumVotes': '3', '#MinimumPercent': '60', '#DaysBetween': '0' });
                 await browser.submit('#OpenPerPlayer');
                 await ok(browser, 'Saving the settings of the requests');
-                expect(await browser.eval(`$('#MinimumVotes').is(':visible') && $('#MinimumVotes').val() === '3'`), 'The settings did not come back on their tab with the saved values');
+                expect(await browser.eval(`$('#MinimumVotes').is(':visible') && $('#MinimumVotes').val() === '3' && $('#EndsAtMinimumVotes').val() === 'false'`), 'The settings did not come back on their tab with the saved values');
                 await shot(browser, context, 'ban-requests-settings');
             }
         },

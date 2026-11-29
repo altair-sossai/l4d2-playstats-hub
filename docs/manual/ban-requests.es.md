@@ -60,12 +60,12 @@ La votación aprueba el baneo cuando tiene el mínimo de votos y el porcentaje a
 | **Banear ahora** / **Aplicar el baneo** | Banea con lo que elijas, publica la solicitud y avisa a todos. El baneo lleva a la solicitud. |
 | **Rechazar** | Pregunta por qué. Lo lee quien la hizo. |
 | **Cerrar la votación ahora** | Cuenta los votos dados hasta aquí. |
-| **Reabrir la votación** | Para una votación que terminó antes del plazo: mantiene los votos y continúa hasta el final del plazo. |
+| **Reabrir la votación** | Para una votación que terminó antes del plazo: mantiene los votos y continúa hasta el final del plazo, aunque las votaciones terminen al alcanzar el mínimo de votos. |
 | **Impedir que … pida baneos** | Abre la ventana de banear con el jugador y **Pedir el baneo de un jugador** elegidos. También puedes rechazar sus solicitudes pendientes. |
 
 En la pestaña **Votos**, los **Detalles** de un voto también muestran a los administradores las **Cuentas relacionadas**: votantes, el jugador y quien lo pidió que comparten una dirección IP. **Anular**, en la misma ventana, quita un voto de la cuenta, y **Contar otra vez** lo devuelve.
 
-Un administrador no decide una solicitud sobre sí mismo. Una solicitud que espera a la administración se cierra sola cuando el jugador es baneado de otra forma. Una votación en curso no: continúa hasta el final del plazo, sean cuales sean los votos, salvo que un administrador la cierre.
+Un administrador no decide una solicitud sobre sí mismo. Una solicitud que espera a la administración se cierra sola cuando el jugador es baneado de otra forma. Una votación en curso no: continúa hasta el final del plazo, sean cuales sean los votos, salvo que un administrador la cierre o que las votaciones terminen al alcanzar el mínimo de votos (ver [Configuración](#configuración)).
 
 ## Configuración
 
@@ -77,11 +77,12 @@ La pestaña **Configuración** de **Administración → Solicitudes de baneo**:
 | Mínimo de partidas para pedir un baneo | 0 (siempre hace falta una partida con o contra el jugador) |
 | Días antes de volver a pedir sobre el mismo jugador | 30 |
 | Horas de una votación | 72 |
+| Cuándo termina una votación: al final del plazo, o al alcanzar el mínimo de votos (se comprueba cada minuto), cuando solo deciden los primeros votos | Al final del plazo |
 | Mínimo de votos | 10 |
 | Votos a favor para aprobar | 60% |
 | Mínimo de partidas para votar | 1 |
 | Mostrar quién votó y cómo | Activado |
 
-Un nuevo mínimo de votos o porcentaje vale para las próximas votaciones. Marca **Cambiar también las votaciones en curso** antes de guardar para aplicarlo a ellas, salvo a una votación sobre ti.
+Un nuevo término, mínimo de votos o porcentaje vale para las próximas votaciones. Marca **Cambiar también las votaciones en curso** antes de guardar para aplicarlo a ellas, salvo a una votación sobre ti.
 
 La pestaña **Pausa** [pausa](pauses.es.md) las solicitudes o los votos. Con los votos en pausa, el tiempo que queda de cada votación se detiene.

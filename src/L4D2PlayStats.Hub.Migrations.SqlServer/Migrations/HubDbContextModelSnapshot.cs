@@ -161,6 +161,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
+                    b.Property<bool>("EndsAtMinimumVotes")
+                        .HasColumnType("bit");
+
                     b.Property<int>("MinimumPercent")
                         .HasColumnType("int");
 

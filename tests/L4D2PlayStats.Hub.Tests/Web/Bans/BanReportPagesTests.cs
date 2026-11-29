@@ -330,7 +330,7 @@ public class BanReportPagesTests
         using var factory = await CreateAsync();
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
-        await HubWebFactory.PostFormAsync(administrator, "/admin/bans/requests", "/admin/bans/requests/settings", new Dictionary<string, string> { ["OpenPerPlayer"] = "0", ["DaysBetween"] = "-3", ["VotingHours"] = "99999", ["MinimumVotes"] = "0", ["MinimumPercent"] = "400", ["ShowVoterNames"] = "false" });
+        await HubWebFactory.PostFormAsync(administrator, "/admin/bans/requests", "/admin/bans/requests/settings", new Dictionary<string, string> { ["OpenPerPlayer"] = "0", ["DaysBetween"] = "-3", ["VotingHours"] = "99999", ["MinimumVotes"] = "0", ["MinimumPercent"] = "400", ["EndsAtMinimumVotes"] = "true", ["ShowVoterNames"] = "false" });
 
         var page = await administrator.GetStringAsync("/admin/bans/requests?tab=settings");
 
@@ -338,6 +338,7 @@ public class BanReportPagesTests
         Assert.Contains("name=\"DaysBetween\" type=\"number\" min=\"0\" max=\"3650\" value=\"0\"", page);
         Assert.Contains("name=\"VotingHours\" type=\"number\" min=\"1\" max=\"720\" value=\"720\"", page);
         Assert.Contains("name=\"MinimumPercent\" type=\"number\" min=\"1\" max=\"100\" value=\"100\"", page);
+        Assert.Contains("<option value=\"true\" selected=\"selected\">", page);
     }
 
     private static async Task<HubWebFactory> CreateAsync()

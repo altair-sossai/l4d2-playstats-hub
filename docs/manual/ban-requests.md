@@ -60,12 +60,12 @@ The vote approves the ban when it has the minimum of votes and the percentage in
 | **Ban now** / **Apply the ban** | Bans with what you choose, publishes the request and tells everyone. The ban leads to the request. |
 | **Refuse** | Asks why. Who asked reads it. |
 | **End the vote now** | Counts the votes given until now. |
-| **Open the vote again** | For a vote that ended before its deadline: keeps the votes and goes on until the deadline. |
+| **Open the vote again** | For a vote that ended before its deadline: keeps the votes and goes on until the deadline, even when the votes end with the minimum votes. |
 | **Block … from asking for bans** | Opens the ban window with the player and **Ask for the ban of a player** chosen. You can also refuse the pending requests of that player. |
 
 In the **Votes** tab, the **Details** of a vote also show the administrators the **Related accounts**: voters, the player and who asked that share an IP address. **Annul**, in the same window, takes a vote out of the count, and **Count again** puts it back.
 
-An administrator does not decide a request about themselves. A request that waits for the administration closes by itself when the player is banned in another way. A vote in progress does not: it goes on until its deadline, whatever the votes, unless an administrator ends it.
+An administrator does not decide a request about themselves. A request that waits for the administration closes by itself when the player is banned in another way. A vote in progress does not: it goes on until its deadline, whatever the votes, unless an administrator ends it or the votes end with the minimum votes (see [Settings](#settings)).
 
 ## Settings
 
@@ -77,11 +77,12 @@ The **Settings** tab of **Administration → Ban requests**:
 | Minimum matches to ask for a ban | 0 (one match with or against the player is always needed) |
 | Days before asking again about the same player | 30 |
 | Hours of a vote | 72 |
+| When a vote ends: at the deadline, or with the minimum votes (checked once a minute), so that only the first votes decide | At the deadline |
 | Minimum votes | 10 |
 | Votes in favor to approve | 60% |
 | Minimum matches to vote | 1 |
 | Show who voted and how | On |
 
-A new minimum of votes or percentage applies to the next votes. Tick **Also change the votes in progress** before saving to apply it to them as well, except to a vote about yourself.
+A new way to end, minimum of votes or percentage applies to the next votes. Tick **Also change the votes in progress** before saving to apply it to them as well, except to a vote about yourself.
 
 The **Pause** tab [pauses](pauses.md) the requests or the votes. While the votes are paused, the time left of each vote stops.

@@ -462,6 +462,57 @@ public class BanReportTests
     }
 
     [TestMethod]
+    public async Task AVoteEndsWithTheMinimumVotesOnlyWhenItWasChosen()
+    {
+        using var hub = await CreateAsync();
+
+        await SettingsAsync(hub, new BanReportSettings { EndsAtMinimumVotes = true });
+
+        var report = await VotingAsync(hub);
+
+        await VoteAsync(hub, report.Id, Alice, true);
+        await VoteAsync(hub, report.Id, Second, true);
+
+        Assert.AreEqual(0, await RefreshAsync(hub));
+
+        await VoteAsync(hub, report.Id, Third, true);
+
+        Assert.AreEqual(1, await RefreshAsync(hub));
+        Assert.AreEqual(BanReportStatus.AwaitingDecision, (await FindAsync(hub, report.Id)).Status);
+
+        await hub.RunAsync(services => Reports(services).ReopenVoteAsync(report.Id, Administrator));
+
+        Assert.AreEqual(0, await RefreshAsync(hub));
+        Assert.IsFalse((await FindAsync(hub, report.Id)).EndsAtMinimumVotes);
+
+        await hub.RunAsync(services => Reports(services).ApplyRulesAsync(Administrator));
+
+        Assert.AreEqual(1, await RefreshAsync(hub));
+    }
+
+    [TestMethod]
+    public async Task TheMinimumVotesDoNotEndAPausedVote()
+    {
+        using var hub = await CreateAsync();
+
+        await SettingsAsync(hub, new BanReportSettings { EndsAtMinimumVotes = true });
+
+        var report = await VotingAsync(hub);
+
+        foreach (var voter in new[] { Alice, Second, Third })
+            await VoteAsync(hub, report.Id, voter, false);
+
+        await PauseTests.PauseAsync(hub, SiteAction.BanVotes);
+
+        Assert.AreEqual(0, await RefreshAsync(hub));
+
+        await PauseTests.ResumeAsync(hub, SiteAction.BanVotes);
+
+        Assert.AreEqual(1, await RefreshAsync(hub));
+        Assert.AreEqual(BanReportStatus.Rejected, (await FindAsync(hub, report.Id)).Status);
+    }
+
+    [TestMethod]
     public async Task AVoteThatEndedEarlyIsOpenedAgainUntilItsDeadline()
     {
         using var hub = await CreateAsync();
