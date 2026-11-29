@@ -264,6 +264,15 @@ function banRequestChecks(context) {
                 await vote(browser, voters[3], voting, false);
                 await shot(browser, context, 'ban-requests-voting');
 
+                for (const width of [desktop, phone]) {
+                    await as(browser, null, '/bans?tab=open', width);
+
+                    const row = await browser.eval(`(() => { const row = document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]'); const cells = Array.from(row.querySelectorAll('.ban-report-state > *')).filter(item => item.getBoundingClientRect().width > 0); return { approved: row.querySelector('.ban-report-outcome').getAttribute('data-approved'), score: row.querySelector('.ban-report-score').innerText.replace(/\\s+/g, ' ').trim(), outside: cells.filter(item => item.getBoundingClientRect().right > row.getBoundingClientRect().right || item.scrollWidth > item.clientWidth + 1 && item.clientWidth > 0).length }; })()`);
+
+                    expect(row.approved === 'true' && row.score === '3 1' && row.outside === 0, `The list at ${width}px shows ${JSON.stringify(row)}`);
+                    await noHorizontalScroll(browser, `The votes at ${width}px`);
+                }
+
                 await setPause(browser, pauses.find(pause => pause.action === 'BanVotes'), false, 'Back tomorrow');
                 await as(browser, voters[0].id, `/bans/requests/${voting}`);
                 expect(await browser.eval(`!document.querySelector('.ban-report-ballot')`) && await says(browser, 'Back tomorrow') && await says(browser, 'Paused'), 'The paused votes still take votes, or do not say why');

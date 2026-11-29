@@ -200,6 +200,28 @@ public class BanReportService(
         }
     }
 
+    public async Task<int> ApplyRulesAsync(BanActor actor, CancellationToken cancellationToken = default)
+    {
+        await using (await hubState.LockAsync(cancellationToken))
+        {
+            var settings = await settingsService.GetAsync<BanReportSettings>(cancellationToken);
+            var reports = await Reports()
+                .Where(report => report.Status == BanReportStatus.Voting && report.CommunityId != actor.CommunityId)
+                .Where(report => report.MinimumVotes != settings.MinimumVotes || report.MinimumPercent != settings.MinimumPercent)
+                .ToListAsync(cancellationToken);
+
+            foreach (var report in reports)
+            {
+                report.MinimumVotes = settings.MinimumVotes;
+                report.MinimumPercent = settings.MinimumPercent;
+            }
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+
+            return reports.Count;
+        }
+    }
+
     public async Task BanAsync(int reportId, BanProposal proposal, string? note, BanActor actor, CancellationToken cancellationToken = default)
     {
         Check(proposal);
@@ -334,7 +356,7 @@ public class BanReportService(
         report.VotingClosedAtUtc = clock.UtcNow;
         report.VotingPausedAtUtc = null;
 
-        if (tally.Approves(report.MinimumVotes, report.MinimumPercent))
+        if (report.IsApprovedBy(tally))
         {
             report.Status = BanReportStatus.AwaitingDecision;
             notifications.SendEveryone(Message(report, "The vote on the ban of {0} ended in favor. The administration decides now.", report.CommunityId));

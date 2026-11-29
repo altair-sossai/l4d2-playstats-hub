@@ -5,6 +5,7 @@
     var voted = report.VotingStartedAtUtc != null;
     var voting = report.Status == BanReportStatus.Voting;
     var mine = Model.MyVote is { AnnulledAtUtc: null } ? Model.MyVote : null;
+    var missing = report.MissingVotes(Model.Tally);
     var url = BanReportUrls.Details(report.Id);
 }
 <div class="panel panel-default ban-report-voting">
@@ -17,6 +18,18 @@
         @if (voted)
         {
             @await Html.PartialAsync("_BanReportTally", Model.Tally)
+        }
+
+        @if (voting)
+        {
+            <p>
+                @await Html.PartialAsync("_BanReportOutcome", new BanReportProgressModel(report, Model.Tally, false))
+                <span class="text-muted">@(report.IsApprovedBy(Model.Tally) ? L["If the vote ended now, the ban would be approved."] : L["If the vote ended now, the ban would not be approved."])</span>
+                @if (missing > 0)
+                {
+                    <span class="text-muted">(@(missing == 1 ? L["1 vote missing"] : L["{0} votes missing", missing]))</span>
+                }
+            </p>
         }
 
         @if (voting && !Model.SignedIn)

@@ -15,6 +15,16 @@ public static class BanReportExtensions
         return administrator || report.PublishedAtUtc != null || (viewerId != null && report.RequestedBy == viewerId);
     }
 
+    public static bool IsApprovedBy(this BanReport report, BanReportTally tally)
+    {
+        return tally.Approves(report.MinimumVotes, report.MinimumPercent);
+    }
+
+    public static int MissingVotes(this BanReport report, BanReportTally tally)
+    {
+        return Math.Max(0, report.MinimumVotes - tally.Total);
+    }
+
     public static BanProposal Proposal(this BanReport report)
     {
         return new BanProposal(report.Scopes, report.BanMinutes, report.BanEndsAtUtc, report.BanReason);

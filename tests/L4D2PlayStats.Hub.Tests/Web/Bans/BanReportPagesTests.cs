@@ -207,6 +207,18 @@ public class BanReportPagesTests
         var report = await SingleAsync(factory);
         var tally = await factory.RunAsync(services => services.GetRequiredService<IBanReportVoteService>().TallyAsync(report.Id));
 
+        var progress = await visitor.GetStringAsync(List);
+
+        Assert.Contains("data-approved=\"false\"", progress);
+        Assert.Contains("title=\"1 in favor, 1 against\"", progress);
+        Assert.Contains("50% in favor, needs 60%", progress);
+        Assert.Contains("data-approved=\"false\"", await administrator.GetStringAsync("/admin/bans/requests"));
+        Assert.Contains("If the vote ended now, the ban would not be approved.", voted);
+
+        await HubWebFactory.PostFormAsync(administrator, "/admin/bans/requests", "/admin/bans/requests/settings", new Dictionary<string, string> { ["MinimumVotes"] = "1", ["MinimumPercent"] = "50", ["MinimumMatchesToVote"] = "1", ["applyToOpenVotes"] = "true", ["ShowVoterNames"] = "true" });
+
+        Assert.Contains("Votes in progress changed: 1.", await administrator.GetStringAsync("/admin/bans/requests?tab=settings"));
+        Assert.Contains("data-approved=\"true\"", await visitor.GetStringAsync(List));
         Assert.AreEqual(BanReportStatus.Voting, report.Status);
         Assert.AreEqual(1, tally.Yes);
         Assert.AreEqual(1, tally.No);

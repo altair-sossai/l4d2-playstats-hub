@@ -18,6 +18,7 @@ public interface IBanReportService
     Task CancelAsync(int reportId, long requesterId, CancellationToken cancellationToken = default);
     Task OpenVoteAsync(int reportId, BanProposal proposal, int hours, BanActor actor, CancellationToken cancellationToken = default);
     Task CloseVoteAsync(int reportId, BanActor actor, CancellationToken cancellationToken = default);
+    Task<int> ApplyRulesAsync(BanActor actor, CancellationToken cancellationToken = default);
     Task BanAsync(int reportId, BanProposal proposal, string? note, BanActor actor, CancellationToken cancellationToken = default);
     Task RefuseAsync(int reportId, string? reason, BanActor actor, CancellationToken cancellationToken = default);
     Task<int> RefusePendingOfAsync(long requesterId, string reason, BanActor actor, CancellationToken cancellationToken = default);

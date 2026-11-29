@@ -103,3 +103,16 @@
 .ban-report-until {
     margin: 12px 0 0;
 }
+
+.ban-report-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ban-report-score {
+    display: inline-flex;
+    gap: 10px;
+    white-space: nowrap;
+}

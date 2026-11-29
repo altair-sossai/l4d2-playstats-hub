@@ -48,7 +48,7 @@ Cuando se abre una votación, todos reciben una notificación. La página de la 
 
 El jugador de la solicitud no vota. Un jugador baneado de los servidores de juego, impedido de votar en baneos, o con menos partidas que el mínimo tampoco vota.
 
-La votación aprueba el baneo cuando tiene el mínimo de votos y el porcentaje a favor, ambos escritos en la página. Una votación aprobada no banea por sí sola: la administración aplica el baneo o lo rechaza.
+La votación aprueba el baneo cuando tiene el mínimo de votos y el porcentaje a favor, ambos escritos en la página. Las listas muestran, para cada votación en curso, los votos a favor y en contra, cuántos votos faltan, y **Siendo aprobado** o **Siendo rechazado**: lo que pasaría si la votación terminara ahora. Una votación aprobada no banea por sí sola: la administración aplica el baneo o lo rechaza.
 
 ## Para administradores
 
@@ -80,5 +80,7 @@ La pestaña **Configuración** de **Administración → Solicitudes de baneo**:
 | Votos a favor para aprobar | 60% |
 | Mínimo de partidas para votar | 1 |
 | Mostrar quién votó y cómo | Activado |
+
+Un nuevo mínimo de votos o porcentaje vale para las próximas votaciones. Marca **Cambiar también las votaciones en curso** antes de guardar para aplicarlo a ellas, salvo a una votación sobre ti.
 
 La pestaña **Pausa** [pausa](pauses.es.md) las solicitudes o los votos. Con los votos en pausa, el tiempo que queda de cada votación se detiene.

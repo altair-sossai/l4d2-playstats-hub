@@ -22,6 +22,11 @@
     <h3>@L["Ban requests"]</h3>
 </div>
 
+@if (TempData[AppConsts.BanReportRulesTempData] is int changed)
+{
+    <div class="alert alert-info">@L["Votes in progress changed: {0}.", changed]</div>
+}
+
 @await Html.PartialAsync("_AdminTabs", tabs)
 
 <div class="tab-content">
@@ -61,24 +66,23 @@
                 </tr>
                 </thead>
                 <tbody>
-                @foreach (var request in Model.Requests.Items)
+                @foreach (var row in Model.Requests.Items)
                 {
-                    var name = DisplayNames.Apply(request.CommunityId, request.Name ?? request.CommunityId.ToString());
-                    var requester = DisplayNames.Apply(request.RequestedBy, request.RequestedByName ?? request.RequestedBy.ToString());
+                    var request = row.Report;
 
                     <tr class="ban-request-row" data-request-id="@request.Id" data-community-id="@request.CommunityId">
                         <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
-                            <img src="@AppConsts.AvatarUrl@request.CommunityId" alt="@name" class="ban-report-avatar" onerror="imgOnError(this)"/>
+                            <img src="@AppConsts.AvatarUrl@request.CommunityId" alt="@row.Name" class="ban-report-avatar" onerror="imgOnError(this)"/>
                         </td>
                         <td class="vertical-align-middle ban-report-excerpt">
-                            <a href="@PlayerUrls.Details(request.CommunityId)" target="_blank">@name</a>
+                            <a href="@PlayerUrls.Details(request.CommunityId)" target="_blank">@row.Name</a>
                             <small class="ban-report-sub hide-mobile">@request.Reason.Truncate(AppConsts.BanReportExcerptLength)</small>
                         </td>
                         <td class="vertical-align-middle hide-mobile">
-                            @requester
+                            @row.Requester
                             <small class="ban-report-sub">@Display.DateTime(request.CreatedAtUtc, Model.TimeZone)</small>
                         </td>
-                        <td class="text-center vertical-align-middle">@await Html.PartialAsync("_BanReportStatus", request.Status)</td>
+                        <td class="text-center vertical-align-middle">@await Html.PartialAsync("_BanReportProgress", new BanReportProgressModel(request, row.Tally, true))</td>
                         <td class="text-center vertical-align-middle slim">
                             <a class="btn btn-sm btn-@(request.Status.IsOpen() ? "primary" : "default")" href="@BanReportUrls.Details(request.Id)">
                                 <span class="glyphicon glyphicon-eye-open"></span> @L["Open"]
@@ -128,16 +132,22 @@
                                 <input class="form-control" id="VotingHours" name="VotingHours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" value="@settings.VotingHours">
                             </div>
                             <div class="form-group">
-                                <label for="MinimumVotes">@L["Minimum votes"] @FieldHelp.Tip(L["With fewer votes than this the vote does not approve the ban. It is fixed when the vote opens."])</label>
+                                <label for="MinimumVotes">@L["Minimum votes"] @FieldHelp.Tip(L["With fewer votes than this the vote does not approve the ban. The votes in progress keep theirs, unless you choose to change them below."])</label>
                                 <input class="form-control" id="MinimumVotes" name="MinimumVotes" type="number" min="1" value="@settings.MinimumVotes">
                             </div>
                             <div class="form-group">
-                                <label for="MinimumPercent">@L["Votes in favor to approve (%)"] @FieldHelp.Tip(L["Percentage of votes in favor needed to approve the ban. It is fixed when the vote opens."])</label>
+                                <label for="MinimumPercent">@L["Votes in favor to approve (%)"] @FieldHelp.Tip(L["Percentage of votes in favor needed to approve the ban. The votes in progress keep theirs, unless you choose to change them below."])</label>
                                 <input class="form-control" id="MinimumPercent" name="MinimumPercent" type="number" min="1" max="@CoreConsts.BanReportMaxPercent" value="@settings.MinimumPercent">
                             </div>
                             <div class="form-group">
                                 <label for="MinimumMatchesToVote">@L["Minimum matches to vote"] @FieldHelp.Tip(L["A player needs at least this many matches, counted over all seasons, ranked or not, to vote."])</label>
                                 <input class="form-control" id="MinimumMatchesToVote" name="MinimumMatchesToVote" type="number" min="0" value="@settings.MinimumMatchesToVote">
+                            </div>
+                            <div class="checkbox">
+                                <label for="applyToOpenVotes">
+                                    <input id="applyToOpenVotes" name="applyToOpenVotes" type="checkbox" value="true">
+                                    @L["Also change the votes in progress"] @FieldHelp.Tip(L["When you save, the votes in progress start to use the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed."])
+                                </label>
                             </div>
                             <div class="checkbox" style="margin-bottom: 0">
                                 <label for="ShowVoterNames">

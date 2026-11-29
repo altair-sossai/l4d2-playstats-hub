@@ -1,5 +1,4 @@
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.BanReports;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Models;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Services.Contracts;
@@ -13,8 +12,8 @@ using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
-using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.BanReports;
+using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Mvc;
 using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
@@ -25,6 +24,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers.Admin;
 public class BanReportsAdminController(
     IBanReportService reportService,
     IBanReportVoteService voteService,
+    IBanReportViewService viewService,
     ISettingsService settingsService,
     ISiteClock siteClock,
     IClock clock,
@@ -37,7 +37,7 @@ public class BanReportsAdminController(
 
         return View(new BanReportsAdminModel
         {
-            Requests = new PagedListModel<BanReport>(requests),
+            Requests = await viewService.RowsAsync(requests, cancellationToken),
             Waiting = await reportService.WaitingAsync(cancellationToken),
             Settings = await settingsService.GetAsync<BanReportSettings>(cancellationToken),
             TimeZone = await siteClock.ZoneAsync(cancellationToken),
@@ -46,9 +46,13 @@ public class BanReportsAdminController(
     }
 
     [HttpPost("settings")]
-    public async Task<IActionResult> Settings(BanReportSettings settings, CancellationToken cancellationToken)
+    public async Task<IActionResult> Settings(BanReportSettings settings, bool applyToOpenVotes, CancellationToken cancellationToken)
     {
         await settingsService.SaveAsync(settings, cancellationToken);
+
+        if (applyToOpenVotes)
+            TempData[AppConsts.BanReportRulesTempData] = await reportService.ApplyRulesAsync(currentUser.BanActor(), cancellationToken);
+
         Saved();
 
         return Redirect(AdminTabs.Url(AppConsts.BanReportsAdminUrl, AppConsts.BanReportsSettingsTab));

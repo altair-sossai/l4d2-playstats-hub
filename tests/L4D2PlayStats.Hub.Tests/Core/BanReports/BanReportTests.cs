@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Modules.BanReports;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Enums;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Exceptions;
+using L4D2PlayStats.Hub.Core.Modules.BanReports.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Models;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Settings;
@@ -251,6 +252,33 @@ public class BanReportTests
         Assert.AreEqual(hub.Clock.UtcNow.AddHours(72), report.VotingEndsAtUtc);
         Assert.AreEqual(3, report.MinimumVotes);
         Assert.AreEqual(60, report.MinimumPercent);
+    }
+
+    [TestMethod]
+    public async Task TheVotesInProgressTakeTheNewRulesOnlyWhenAsked()
+    {
+        using var hub = await CreateAsync();
+
+        var report = await VotingAsync(hub);
+
+        await hub.RunAsync(services => services.GetRequiredService<ISettingsService>().SaveAsync(new BanReportSettings { MinimumVotes = 4, MinimumPercent = 75 }));
+
+        var kept = await hub.RunAsync(services => Reports(services).FindAsync(report.Id));
+        var own = await hub.RunAsync(services => Reports(services).ApplyRulesAsync(new BanActor(Accused, "Accused")));
+        var changed = await hub.RunAsync(services => Reports(services).ApplyRulesAsync(new BanActor(Stranger, "Administrator")));
+        var again = await hub.RunAsync(services => Reports(services).ApplyRulesAsync(new BanActor(Stranger, "Administrator")));
+        var now = await hub.RunAsync(services => Reports(services).FindAsync(report.Id));
+
+        Assert.AreEqual(60, kept!.MinimumPercent);
+        Assert.AreEqual(0, own);
+        Assert.AreEqual(1, changed);
+        Assert.AreEqual(0, again);
+        Assert.AreEqual(75, now!.MinimumPercent);
+        Assert.AreEqual(4, now.MinimumVotes);
+        Assert.IsTrue(now.IsApprovedBy(new BanReportTally(3, 1)));
+        Assert.IsFalse(now.IsApprovedBy(new BanReportTally(2, 1)));
+        Assert.AreEqual(1, now.MissingVotes(new BanReportTally(2, 1)));
+        Assert.AreEqual(0, now.MissingVotes(new BanReportTally(5, 1)));
     }
 
     [TestMethod]

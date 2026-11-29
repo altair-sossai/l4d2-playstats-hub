@@ -13,7 +13,7 @@ else
         <tr>
             <th colspan="2">@L["Player"]</th>
             <th class="hide-mobile">@L["Requested by"]</th>
-            <th class="text-center">@L["Status"]</th>
+            <th class="text-center">@(Model.Tab == AppConsts.BanReportsOpenTab ? L["Votes"] : L["Status"])</th>
             <th></th>
         </tr>
         </thead>
@@ -36,11 +36,7 @@ else
                     <small class="ban-report-sub">@Display.DateTime(report.CreatedAtUtc, Model.TimeZone)</small>
                 </td>
                 <td class="text-center vertical-align-middle">
-                    @await Html.PartialAsync("_BanReportStatus", report.Status)
-                    @if (report.VotingStartedAtUtc != null)
-                    {
-                        <small class="ban-report-sub hide-mobile">@L["{0} in favor, {1} against", row.Tally.Yes, row.Tally.No]</small>
-                    }
+                    @await Html.PartialAsync("_BanReportProgress", new BanReportProgressModel(report, row.Tally, Model.Tab != AppConsts.BanReportsOpenTab))
                 </td>
                 <td class="text-center vertical-align-middle slim">
                     <a class="btn btn-sm btn-@(voting ? "success" : "default")" href="@BanReportUrls.Details(report.Id)">

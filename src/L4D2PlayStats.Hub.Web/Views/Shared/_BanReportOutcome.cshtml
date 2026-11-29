@@ -1,0 +1,9 @@
+@model BanReportProgressModel
+@if (Model.Report.IsApprovedBy(Model.Tally))
+{
+    <span class="label label-danger ban-report-outcome" data-approved="true" title="@L["If the vote ended now, the ban would be approved."]"><span class="glyphicon glyphicon-arrow-up"></span> @L["Being approved"]</span>
+}
+else
+{
+    <span class="label label-success ban-report-outcome" data-approved="false" title="@L["If the vote ended now, the ban would not be approved."]"><span class="glyphicon glyphicon-arrow-down"></span> @L["Being refused"]</span>
+}

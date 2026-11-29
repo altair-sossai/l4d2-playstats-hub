@@ -97,7 +97,7 @@ public class BanReportViewService(
         return new BanReportButtonModel(BanReportUrls.Ask(communityId), await reportService.ObstacleAsync(me, communityId, cancellationToken));
     }
 
-    private async Task<PagedListModel<BanReportRow>> RowsAsync(Page<BanReport> reports, CancellationToken cancellationToken)
+    public async Task<PagedListModel<BanReportRow>> RowsAsync(Page<BanReport> reports, CancellationToken cancellationToken = default)
     {
         var names = await playerNameService.NamesAsync([.. reports.Items.SelectMany(report => new[] { report.CommunityId, report.RequestedBy }).Distinct()], cancellationToken);
         var tallies = await voteService.TalliesAsync([.. reports.Items.Select(report => report.Id)], cancellationToken);

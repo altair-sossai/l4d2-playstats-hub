@@ -1,0 +1,28 @@
+@model BanReportProgressModel
+@{
+    var report = Model.Report;
+    var voting = report.Status == BanReportStatus.Voting;
+    var missing = report.MissingVotes(Model.Tally);
+}
+<div class="ban-report-state">
+    @if (Model.ShowStatus || !voting)
+    {
+        @await Html.PartialAsync("_BanReportStatus", report.Status)
+    }
+    @if (voting)
+    {
+        @await Html.PartialAsync("_BanReportOutcome", Model)
+    }
+    @if (report.VotingStartedAtUtc != null)
+    {
+        <span class="ban-report-score" title="@L["{0} in favor, {1} against", Model.Tally.Yes, Model.Tally.No]">
+            <span class="text-danger"><span class="glyphicon glyphicon-thumbs-up"></span> <strong>@Model.Tally.Yes</strong></span>
+            <span class="text-success"><span class="glyphicon glyphicon-thumbs-down"></span> <strong>@Model.Tally.No</strong></span>
+        </span>
+        <small class="ban-report-sub hide-mobile">@L["{0}% in favor, needs {1}%", Model.Tally.YesPercent, report.MinimumPercent]</small>
+    }
+    @if (voting && missing > 0)
+    {
+        <small class="ban-report-sub">@(missing == 1 ? L["1 vote missing"] : L["{0} votes missing", missing])</small>
+    }
+</div>
