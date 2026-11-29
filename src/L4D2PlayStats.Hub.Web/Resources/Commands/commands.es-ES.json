@@ -212,8 +212,8 @@
             "Si quien pidió está en el equipo que vota, su voto ya cuenta como Sí.",
             "Al aplicarlo, el servidor comprueba de nuevo. Si el jugador murió, ya fue levantado o ya tiene pills, el chat avisa que la situación cambió y no se aplica nada.",
             "Solo con la ronda en juego: no funciona en el ready-up, con el juego en pausa, con otra votación en curso ni para espectadores. Si la ronda termina, la votación se cancela.",
-            "Después de pedir, espera 60 s para pedir de nuevo.",
-            "Cada equipo recibe como máximo 3 ajustes aprobados por ronda.",
+            "Después de pedir, espera 5 minutos para pedir de nuevo.",
+            "Cada equipo recibe como máximo 1 ajuste aprobado por ronda.",
             "El chat avisa a todos de cada pedido y de su resultado."
           ]
         }
@@ -861,7 +861,7 @@
           "id": "admin-fix",
           "names": ["!fix"],
           "description": "El mismo menú de los jugadores, pero el ajuste se aplica en el acto, sin votación, con \"Aplicar ahora (admin)\". Funciona en cualquier momento, incluso en el ready-up y como espectador.",
-          "notes": ["El chat avisa a todos de quién aplicó qué. El ajuste de un admin no cuenta en el límite de 3 por ronda."]
+          "notes": ["El chat avisa a todos de quién aplicó qué. El ajuste de un admin no cuenta en el límite de 1 por ronda."]
         },
         {
           "id": "admin-slots",

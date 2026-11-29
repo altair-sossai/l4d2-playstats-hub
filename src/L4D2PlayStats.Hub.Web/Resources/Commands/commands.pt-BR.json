@@ -212,8 +212,8 @@
             "Se quem pediu está no time que vota, o voto dele já entra como Sim.",
             "Na hora de aplicar, o servidor confere de novo. Se o jogador morreu, já foi levantado ou já pegou pills, o chat avisa que a situação mudou e nada é aplicado.",
             "Só com o round valendo: não funciona no ready-up, com o jogo pausado, com outra votação em andamento nem para espectadores. Se o round acabar, a votação é cancelada.",
-            "Depois de pedir, espere 60 s para pedir de novo.",
-            "Cada time recebe no máximo 3 ajustes aprovados por round.",
+            "Depois de pedir, espere 5 minutos para pedir de novo.",
+            "Cada time recebe no máximo 1 ajuste aprovado por round.",
             "O chat avisa todo mundo de cada pedido e do resultado."
           ]
         }
@@ -861,7 +861,7 @@
           "id": "admin-fix",
           "names": ["!fix"],
           "description": "O mesmo menu dos jogadores, mas o ajuste é aplicado na hora, sem votação, por \"Aplicar agora (admin)\". Funciona a qualquer momento, até no ready-up e como espectador.",
-          "notes": ["O chat avisa todo mundo de quem aplicou e do quê. O ajuste de um admin não conta no limite de 3 por round."]
+          "notes": ["O chat avisa todo mundo de quem aplicou e do quê. O ajuste de um admin não conta no limite de 1 por round."]
         },
         {
           "id": "admin-slots",

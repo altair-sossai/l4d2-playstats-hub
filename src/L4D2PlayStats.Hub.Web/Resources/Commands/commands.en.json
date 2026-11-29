@@ -212,8 +212,8 @@
             "If the requester is on the voting team, their vote already counts as Yes.",
             "When applying it, the server checks again. If the player died, was already picked up or already got pills, the chat says the situation changed and nothing is applied.",
             "Only with the round live: it does not work in the ready-up, with the game paused, with another vote in progress or for spectators. If the round ends, the vote is cancelled.",
-            "After asking, wait 60 s to ask again.",
-            "Each team gets at most 3 approved fixes per round.",
+            "After asking, wait 5 minutes to ask again.",
+            "Each team gets at most 1 approved fix per round.",
             "The chat tells everyone about each request and its result."
           ]
         }
@@ -861,7 +861,7 @@
           "id": "admin-fix",
           "names": ["!fix"],
           "description": "The same menu the players use, but the fix is applied right away, with no vote, through \"Apply now (admin)\". It works at any time, even in the ready-up and as a spectator.",
-          "notes": ["The chat tells everyone who applied what. A fix by an admin does not count toward the limit of 3 per round."]
+          "notes": ["The chat tells everyone who applied what. A fix by an admin does not count toward the limit of 1 per round."]
         },
         {
           "id": "admin-slots",
