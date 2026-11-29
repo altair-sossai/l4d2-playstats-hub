@@ -343,7 +343,6 @@ A única entrada é o link **Campeonatos** no menu principal, que aparece quando
 - Avisos no Discord ou por WhatsApp (jogo marcado, jogo amanhã, resultado).
 - Página de transmissão (overlay) com placar e equipes.
 - Aba **Campeonatos** na página do jogador, com participações, equipes e títulos.
-- Premiação e conquistas ligadas a campeonatos (por exemplo "Campeão"), conversando com a [proposta de conquistas](achievements.pt.md).
 - Ligar o servidor de jogo ao jogo marcado: reservar o servidor e mostrar o jogo do campeonato no servidor ao vivo.
 
 ## De/para
