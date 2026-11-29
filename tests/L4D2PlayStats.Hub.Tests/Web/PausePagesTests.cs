@@ -57,8 +57,8 @@ public class PausePagesTests
     [DataRow("/skins", SiteAction.SkinPurchases, "The purchases are paused right now.")]
     [DataRow("/skins", SiteAction.SkinEquipment, "Changing skins is paused right now.")]
     [DataRow("/name-requests", SiteAction.NameRequests, "The name requests are paused right now.")]
-    [DataRow("/bans/requests", SiteAction.BanRequests, "The requests for a ban are paused right now.")]
-    [DataRow("/bans/requests", SiteAction.BanVotes, "The votes on bans are paused right now.")]
+    [DataRow("/bans", SiteAction.BanRequests, "The requests for a ban are paused right now.")]
+    [DataRow("/bans", SiteAction.BanVotes, "The votes on bans are paused right now.")]
     [DataRow("/commands", SiteAction.Everything, "The site is read only right now.")]
     public async Task ThePlayersReadThePauseAndItsMessage(string page, SiteAction action, string text)
     {

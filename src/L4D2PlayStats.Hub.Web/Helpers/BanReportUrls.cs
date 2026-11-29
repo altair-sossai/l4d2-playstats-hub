@@ -8,10 +8,10 @@ public static class BanReportUrls
         {
             AppConsts.BanReportsClosedTab => AppConsts.BanReportsClosedPageQuery,
             AppConsts.BanReportsMineTab => AppConsts.BanReportsMinePageQuery,
-            _ => AppConsts.AdminPageQuery
+            _ => AppConsts.BanReportsOpenPageQuery
         };
 
-        return QueryUrl.Build(AppConsts.BanReportsUrl, (AppConsts.AdminTabQuery, tab == AppConsts.BanReportsOpenTab ? null : tab), (pageQuery, page));
+        return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.AdminTabQuery, tab), (pageQuery, page > 1 ? page : null));
     }
 
     public static string Details(int reportId)
@@ -34,8 +34,8 @@ public static class BanReportUrls
         return $"{AppConsts.BanReportsAdminUrl}/{reportId}/{action}";
     }
 
-    public static string Ask(long communityId)
+    public static string Ask(long? communityId)
     {
-        return QueryUrl.Build(AppConsts.BanReportsUrl, (AppConsts.BanReportPlayerQuery, communityId));
+        return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.BanReportAskQuery, "true"), (AppConsts.BanReportPlayerQuery, communityId));
     }
 }

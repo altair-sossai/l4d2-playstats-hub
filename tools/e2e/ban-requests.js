@@ -13,17 +13,17 @@ const voters = [fixtures.players[1], fixtures.players[2], fixtures.players[3], f
 const scoped = fixtures.players[9];
 const reason = 'He blocked the safe room door in the second map.\nClip: https://example.com/clip?a=1&b=2.';
 const languages = [
-    { culture: 'pt-BR', title: 'Pedidos de banimento' },
-    { culture: 'es-ES', title: 'Solicitudes de baneo' },
-    { culture: 'en-US', title: 'Ban requests' }
+    { culture: 'pt-BR', title: 'Banimentos' },
+    { culture: 'es-ES', title: 'Baneos' },
+    { culture: 'en-US', title: 'Bans' }
 ];
 const pauses = [
     { action: 'CommunityVotes', admin: '/admin/community?tab=pause', page: '/community', text: 'The voting is paused right now.' },
     { action: 'SkinPurchases', admin: '/admin/skins/settings?tab=pause', page: '/skins', text: 'The purchases are paused right now.' },
     { action: 'SkinEquipment', admin: '/admin/skins/settings?tab=pause', page: '/skins', text: 'Changing skins is paused right now.' },
     { action: 'NameRequests', admin: '/admin/forced-names?tab=pause', page: '/name-requests', text: 'The name requests are paused right now.' },
-    { action: 'BanRequests', admin: '/admin/bans/requests?tab=pause', page: '/bans/requests', text: 'The requests for a ban are paused right now.' },
-    { action: 'BanVotes', admin: '/admin/bans/requests?tab=pause', page: '/bans/requests', text: 'The votes on bans are paused right now.' },
+    { action: 'BanRequests', admin: '/admin/bans/requests?tab=pause', page: '/bans', text: 'The requests for a ban are paused right now.' },
+    { action: 'BanVotes', admin: '/admin/bans/requests?tab=pause', page: '/bans', text: 'The votes on bans are paused right now.' },
     { action: 'RemoteCommands', admin: '/admin/remote-commands?tab=pause', page: '/admin/remote-commands', text: 'Sending commands is paused right now.', user: fixtures.admin },
     { action: 'Everything', admin: '/admin/modules?tab=pause', page: '/commands', text: 'The site is read only right now.' }
 ];
@@ -140,7 +140,20 @@ function banRequestChecks(context) {
         {
             name: 'ban-requests-ask',
             run: async browser => {
-                await as(browser, requester.id, '/bans/requests');
+                for (const width of [desktop, phone]) {
+                    await as(browser, requester.id, '/', width);
+                    await browser.open('/bans');
+                    expect(await browser.eval(`(() => { const button = document.querySelector('.bans-ask [data-target="#ban-report-modal"]').getBoundingClientRect(); return button.width > 200 && button.bottom < window.innerHeight && button.right <= document.documentElement.clientWidth; })()`), `The button to ask for a ban is not on the first screen of the bans page at ${width}px`);
+                }
+
+                await as(browser, null, '/bans');
+                expect(await browser.eval(`document.querySelector('.bans-ask a').getAttribute('href') === '/login?returnUrl=%2Fbans%3Fask%3Dtrue'`), 'A visitor has no button to ask for a ban');
+                await as(browser, requester.id, '/bans?ask=true');
+                await browser.modalShown('#ban-report-modal');
+                await browser.click('#ban-report-modal .modal-footer [data-dismiss="modal"]', { settle: 100 });
+                await browser.modalHidden('#ban-report-modal');
+                expect(await browser.eval(`location.search === ''`), 'Closing the window keeps it open on a reload');
+                await as(browser, requester.id, '/bans');
                 await browser.click('[data-target="#ban-report-modal"]', { settle: 100 });
                 await browser.modalShown('#ban-report-modal');
                 await browser.click('#ban-report-modal [data-player-picker]', { settle: 100 });
@@ -169,12 +182,12 @@ function banRequestChecks(context) {
                 await shot(browser, context, 'ban-requests-mine');
 
                 for (const other of [second.id, accused.id, null]) {
-                    await as(browser, other, '/bans/requests');
+                    await as(browser, other, '/bans');
                     expect(await status(browser, `/bans/requests/${id}`) === 404, `A pending request is open to ${other || 'a visitor'}`);
                     expect(await browser.eval(`!document.querySelector('[data-report-id="${id}"]')`), `A pending request is listed to ${other || 'a visitor'}`);
                 }
 
-                await as(browser, second.id, '/bans/requests');
+                await as(browser, second.id, '/bans');
                 await browser.click('[data-target="#ban-report-modal"]', { settle: 100 });
                 await browser.modalShown('#ban-report-modal');
                 await browser.click('#ban-report-modal [data-player-picker]', { settle: 100 });
@@ -195,7 +208,7 @@ function banRequestChecks(context) {
             name: 'ban-requests-limit-and-refusal',
             run: async browser => {
                 await ask(browser, requester, second, 'Second request');
-                await browser.open('/bans/requests');
+                await browser.open('/bans');
                 expect(await browser.eval(`document.querySelector('[data-target="#ban-report-modal"]').disabled`) && await says(browser, 'You already have the maximum number of open requests.'), 'A third open request is offered');
 
                 const id = await reportOf(browser, second);
@@ -210,7 +223,7 @@ function banRequestChecks(context) {
                 expect(await says(browser, 'No proof of it'), 'The requester does not read why the request was refused');
                 await browser.open('/notifications');
                 expect(await says(browser, 'No proof of it'), 'The requester is not told about the refusal');
-                await as(browser, null, '/bans/requests?tab=closed');
+                await as(browser, null, '/bans?tab=closed');
                 expect(await status(browser, `/bans/requests/${id}`) === 404, 'A refused request became public');
             }
         },
@@ -237,7 +250,7 @@ function banRequestChecks(context) {
                 expect(await says(browser, 'You cannot vote on a request about yourself.') && await browser.eval(`!document.querySelector('.ban-report-ballot')`), 'The accused player can vote');
                 await as(browser, null, `/bans/requests/${voting}`);
                 expect(await says(browser, 'Sign in with Steam to vote.') && await says(browser, '1 week'), 'A visitor does not read the vote and the proposed ban');
-                await browser.open('/bans/requests');
+                await browser.open('/bans');
                 expect(await browser.eval(`!!document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]')`), 'The vote is not on the list of everyone');
                 await as(browser, voters[3].id, '/notifications');
                 expect(await says(browser, 'The community is voting on the ban of'), 'The players are not asked to vote');
@@ -283,7 +296,7 @@ function banRequestChecks(context) {
                 expect(await browser.eval(`!!document.querySelector('.player-ban')`), 'The banned player has no warning on the page');
                 await browser.open('/bans');
                 expect(await browser.eval(`!!document.querySelector('#ban-details-' + Array.from(document.querySelectorAll('template[id^="ban-details-"]')).map(item => item.id.replace('ban-details-', ''))[0])`), 'The bans page has no details');
-                await browser.open('/bans/requests?tab=closed');
+                await browser.open('/bans?tab=closed');
                 expect(await browser.eval(`!!document.querySelector('#tab-closed .ban-report-row[data-report-id="${voting}"]')`), 'The closed request is not public');
                 await browser.open(`/bans/requests/${voting}`);
                 expect(await says(browser, 'Thank you all') && await says(browser, 'Ban applied'), 'The page of the request does not show the decision');
@@ -307,7 +320,7 @@ function banRequestChecks(context) {
                 await browser.submit('#ban-add-modal [type=submit]');
                 await ok(browser, 'Blocking a requester');
                 expect(await says(browser, 'Pending requests refused: 1.'), 'The pending request was not refused');
-                await as(browser, requester.id, '/bans/requests');
+                await as(browser, requester.id, '/bans');
                 expect(await browser.eval(`!document.querySelector('#ban-report-modal')`) && await says(browser, 'The administration blocked you from asking for bans.'), 'A blocked player can ask for a ban');
                 await browser.open('/bans');
                 expect(await says(browser, 'You have active bans') && await says(browser, 'Too many requests'), 'The blocked player does not see the own ban');
@@ -420,11 +433,11 @@ function banRequestChecks(context) {
             run: async browser => {
                 try {
                     for (const language of languages) {
-                        await as(browser, voters[0].id, `/language?culture=${language.culture}&returnUrl=/bans/requests`);
+                        await as(browser, voters[0].id, `/language?culture=${language.culture}&returnUrl=/bans`);
                         expect(await browser.eval(`document.querySelector('h4').innerText`) === language.title, `The requests are not translated to ${language.culture}`);
 
                         for (const width of [desktop, phone])
-                            for (const address of ['/bans', '/bans/requests', '/bans/requests?tab=closed', '/bans/requests?tab=mine', `/bans/requests/${voting}`]) {
+                            for (const address of ['/bans', '/bans?tab=open', '/bans?tab=closed', '/bans?tab=mine', `/bans/requests/${voting}`]) {
                                 await as(browser, voters[0].id, address, width);
                                 await ok(browser, address);
                                 await noHorizontalScroll(browser, `${address} in ${language.culture}`);

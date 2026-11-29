@@ -20,6 +20,21 @@
     overflow-wrap: anywhere;
 }
 
+.bans-ask {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+    .bans-ask .btn {
+        min-width: 260px;
+    }
+
+    .bans-ask small {
+        display: block;
+        margin-top: 6px;
+    }
+
 .bans-mine {
     max-width: 720px;
     margin: 0 auto 15px;

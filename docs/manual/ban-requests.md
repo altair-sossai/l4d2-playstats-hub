@@ -21,7 +21,7 @@ Turn on **Ban requests** in **Administration → Modules**. It needs the [Bans](
 
 ## Asking for a ban
 
-Open the page of the player and choose **Ask for a ban**, or open **More → Bans → Ban requests** and use the same button there. Choose the player and write the reason: it is mandatory, up to 2000 characters, and the links become clickable.
+Open the page of the player and choose **Ask for a ban**, or open **More → Bans** and use the same button at the top of the page. A visitor signs in with Steam first and then finds the window open. Choose the player and write the reason: it is mandatory, up to 2000 characters, and the links become clickable.
 
 You can ask for a ban when:
 

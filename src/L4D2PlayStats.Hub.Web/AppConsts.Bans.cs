@@ -3,6 +3,7 @@ namespace L4D2PlayStats.Hub.Web;
 public static partial class AppConsts
 {
     public const string BansUrl = "/bans";
+    public const string BansBannedTab = "banned";
     public const string BansAdminUrl = "/admin/bans";
     public const string BansApiRoute = "api/bans";
     public const int BansPageSize = 20;

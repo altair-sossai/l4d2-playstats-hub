@@ -21,7 +21,7 @@ Ligue **Pedidos de banimento** em **Administração → Módulos**. Ele precisa 
 
 ## Pedindo um banimento
 
-Abra a página do jogador e escolha **Pedir banimento**, ou abra **Mais → Banimentos → Pedidos de banimento** e use o mesmo botão. Escolha o jogador e escreva o motivo: ele é obrigatório, com até 2000 caracteres, e os links ficam clicáveis.
+Abra a página do jogador e escolha **Pedir banimento**, ou abra **Mais → Banimentos** e use o mesmo botão no topo da página. Um visitante entra com a Steam primeiro e depois encontra a janela aberta. Escolha o jogador e escreva o motivo: ele é obrigatório, com até 2000 caracteres, e os links ficam clicáveis.
 
 Você pode pedir um banimento quando:
 

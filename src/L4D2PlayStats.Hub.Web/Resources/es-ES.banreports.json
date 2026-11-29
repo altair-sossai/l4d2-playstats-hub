@@ -36,7 +36,6 @@
   "Choose the player": "Elige al jugador",
   "Choose the player you want to report.": "Elige al jugador que quieres denunciar.",
   "Choose what the ban blocks.": "Elige qué impide el baneo.",
-  "Closed": "Cerradas",
   "Closed on": "Cerrada el",
   "Community votes": "Votos de la comunidad",
   "Count again": "Contar otra vez",
@@ -89,7 +88,6 @@
   "Send this request to the administration? If it goes to a vote, everyone reads it with your name.": "¿Enviar esta solicitud a la administración? Si va a votación, todos la leen con tu nombre.",
   "Should this player be banned?": "¿Este jugador debe ser baneado?",
   "Show who voted and how": "Mostrar quién votó y cómo",
-  "Sign in with Steam to ask for a ban or vote": "Inicia sesión con Steam para pedir un baneo o votar",
   "Signed-in players ask for a ban, and the administration refuses it, bans at once or opens a vote. Needs the bans.": "Los jugadores con sesión piden un baneo, y la administración lo rechaza, banea al momento o abre una votación. Necesita los baneos.",
   "Signed-in players write in the chat of a game server from its live page. A player banned from the chat is on the bans page, with the other bans.": "Los jugadores con sesión escriben en el chat de un servidor de juego desde su página en vivo. Un jugador baneado del chat está en la página de baneos, con los demás baneos.",
   "Suggested when you open a vote; you can change it for each one.": "Sugerido al abrir una votación; puedes cambiarlo en cada una.",
@@ -104,7 +102,6 @@
   "The community voted in favor of the ban of {0}. Apply the ban or refuse it.": "La comunidad votó a favor del baneo de {0}. Aplica el baneo o recházalo.",
   "The reason, the votes and the decision of this request.": "El motivo, los votos y la decisión de esta solicitud.",
   "The request becomes public and everyone is notified of the ban.": "La solicitud se hace pública y se avisa a todos del baneo.",
-  "The requests for a ban of {0}, the votes of the community and what the administration decided.": "Las solicitudes de baneo de {0}, los votos de la comunidad y lo que decidió la administración.",
   "The vote ended on": "La votación terminó el",
   "The vote on the ban of {0} ended and the player was not banned.": "La votación del baneo de {0} terminó y el jugador no fue baneado.",
   "The vote on the ban of {0} ended in favor. The administration decides now.": "La votación del baneo de {0} terminó a favor. Ahora decide la administración.",
@@ -172,5 +169,9 @@
   "Decide": "Decidir",
   "Send a command": "Enviar un comando",
   "Requests": "Solicitudes",
-  "needs {0} votes and {1}% in favor": "necesita {0} votos y {1}% a favor"
+  "needs {0} votes and {1}% in favor": "necesita {0} votos y {1}% a favor",
+  "Banned players": "Jugadores baneados",
+  "Being voted": "En votación",
+  "Closed requests": "Solicitudes cerradas",
+  "You sign in with Steam first.": "Antes, entras con Steam."
 }

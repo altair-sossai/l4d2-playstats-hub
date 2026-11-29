@@ -15,6 +15,7 @@ namespace L4D2PlayStats.Hub.Tests.Web.Bans;
 public class BanReportPagesTests
 {
     private const string Page = "/bans/requests";
+    private const string List = "/bans";
     private const long Accused = 76561198000000002;
     private const long Second = 76561198000000003;
     private const long Stranger = 76561198000000009;
@@ -48,10 +49,10 @@ public class BanReportPagesTests
         var sent = await AskAsync(player);
         var report = await SingleAsync(factory);
         var url = $"{Page}/{report.Id}";
-        var mine = await player.GetStringAsync($"{Page}?tab=mine");
+        var mine = await player.GetStringAsync($"{List}?tab=mine");
         var details = await player.GetStringAsync(url);
 
-        Assert.AreEqual($"{Page}?tab=mine", sent.Headers.Location!.OriginalString);
+        Assert.AreEqual("/bans?tab=mine", sent.Headers.Location!.OriginalString);
         Assert.Contains($"href=\"{url}\"", mine);
         Assert.Contains("He &lt;b&gt;blocked&lt;/b&gt; the door.", details);
         Assert.Contains("<a href=\"https://example.com/clip?a=1&amp;b=2\" target=\"_blank\" rel=\"nofollow ugc noopener noreferrer\">", details);
@@ -61,7 +62,7 @@ public class BanReportPagesTests
         foreach (var client in new[] { other, accused, visitor })
         {
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync(url)).StatusCode);
-            Assert.DoesNotContain($"data-report-id=\"{report.Id}\"", await client.GetStringAsync(Page));
+            Assert.DoesNotContain($"data-report-id=\"{report.Id}\"", await client.GetStringAsync(List));
         }
 
         Assert.Contains($"data-request-id=\"{report.Id}\"", await administrator.GetStringAsync("/admin/bans/requests"));
@@ -79,10 +80,10 @@ public class BanReportPagesTests
 
         var report = await SingleAsync(factory);
 
-        await HubWebFactory.PostFormAsync(other, Page, $"{Page}/{report.Id}/cancel", []);
+        await HubWebFactory.PostFormAsync(other, List, $"{Page}/{report.Id}/cancel", []);
         Assert.AreEqual(BanReportStatus.Pending, (await SingleAsync(factory)).Status);
 
-        await HubWebFactory.PostFormAsync(player, Page, $"{Page}/{report.Id}/cancel", []);
+        await HubWebFactory.PostFormAsync(player, List, $"{Page}/{report.Id}/cancel", []);
         Assert.AreEqual(BanReportStatus.Cancelled, (await SingleAsync(factory)).Status);
     }
 
@@ -102,6 +103,41 @@ public class BanReportPagesTests
         Assert.DoesNotContain(HubWebFactory.Player.ToString(), all);
         Assert.Contains("\"players\":[]", stranger);
         Assert.IsFalse((await visitor.GetAsync("/api/ban-requests/players")).IsSuccessStatusCode);
+    }
+
+    [TestMethod]
+    public async Task TheBansPageHasTheButtonAndTheRequestsOfThePlayers()
+    {
+        using var factory = await CreateAsync();
+        using var player = factory.Client(HubWebFactory.Player);
+        using var visitor = factory.Client();
+
+        var signedOut = await visitor.GetStringAsync("/bans");
+        var signedIn = await player.GetStringAsync("/bans");
+        var asking = await player.GetStringAsync("/bans?ask=true");
+
+        Assert.Contains("href=\"/login?returnUrl=%2Fbans%3Fask%3Dtrue\"", signedOut);
+        Assert.DoesNotContain("id=\"ban-report-modal\"", signedOut);
+        Assert.DoesNotContain("id=\"tab-mine\"", signedOut);
+        Assert.Contains("id=\"tab-open\"", signedOut);
+        Assert.Contains("data-target=\"#ban-report-modal\"", signedIn);
+        Assert.Contains("data-open=\"false\"", signedIn);
+        Assert.Contains("class=\"tab-pane active\" id=\"tab-banned\"", signedIn);
+        Assert.Contains("id=\"tab-mine\"", signedIn);
+        Assert.Contains("data-open=\"true\"", asking);
+    }
+
+    [TestMethod]
+    [DataRow("", "/bans?tab=open")]
+    [DataRow("?tab=closed", "/bans?tab=closed")]
+    [DataRow("?tab=mine", "/bans?tab=mine")]
+    [DataRow("?player=76561198000000002", "/bans?ask=true&player=76561198000000002")]
+    public async Task TheOldAddressOfTheRequestsLeadsToTheBansPage(string query, string target)
+    {
+        using var factory = await CreateAsync();
+        using var player = factory.Client(HubWebFactory.Player);
+
+        Assert.AreEqual(target, (await player.GetAsync($"{Page}{query}")).Headers.Location!.OriginalString);
     }
 
     [TestMethod]
@@ -133,14 +169,14 @@ public class BanReportPagesTests
         using var stranger = factory.Client(Stranger);
         using var visitor = factory.Client();
 
-        var offered = await player.GetStringAsync($"{Page}?player={Accused}");
-        var refused = await stranger.GetStringAsync($"{Page}?player={Accused}");
+        var offered = await player.GetStringAsync($"{List}?player={Accused}");
+        var refused = await stranger.GetStringAsync($"{List}?player={Accused}");
 
         Assert.Contains("data-open=\"true\"", offered);
         Assert.Contains($"name=\"communityId\" value=\"{Accused}\"", offered);
         Assert.DoesNotContain("data-open=\"true\"", refused);
         Assert.Contains("You can only ask for the ban of a player you have played with or against.", refused);
-        Assert.Contains("/login?returnUrl=", await visitor.GetStringAsync(Page));
+        Assert.Contains("/login?returnUrl=", await visitor.GetStringAsync(List));
     }
 
     [TestMethod]
@@ -162,7 +198,7 @@ public class BanReportPagesTests
 
         var asVisitor = await visitor.GetStringAsync(url);
         var asAccused = await accused.GetStringAsync(url);
-        var list = await visitor.GetStringAsync(Page);
+        var list = await visitor.GetStringAsync(List);
 
         await HubWebFactory.PostFormAsync(player, url, $"{url}/vote", new Dictionary<string, string> { ["inFavor"] = "true" });
         await HubWebFactory.PostFormAsync(other, url, $"{url}/vote", new Dictionary<string, string> { ["inFavor"] = "false" });
@@ -267,7 +303,7 @@ public class BanReportPagesTests
 
         await HubWebFactory.PostFormAsync(administrator, "/admin/bans", "/admin/bans/save", new Dictionary<string, string> { ["communityId"] = HubWebFactory.Player.ToString(), ["scopes"] = "BanRequests", ["duration"] = "0", ["reason"] = "Abuse", ["refuseRequests"] = "true" });
 
-        var page = await player.GetStringAsync(Page);
+        var page = await player.GetStringAsync(List);
 
         Assert.AreEqual(BanReportStatus.Refused, (await SingleAsync(factory)).Status);
         Assert.Contains("The administration blocked you from asking for bans.", page);
@@ -313,7 +349,7 @@ public class BanReportPagesTests
 
     private static Task<HttpResponseMessage> AskAsync(HttpClient client)
     {
-        return HubWebFactory.PostFormAsync(client, Page, Page, new Dictionary<string, string> { ["communityId"] = Accused.ToString(), ["reason"] = Reason });
+        return HubWebFactory.PostFormAsync(client, List, Page, new Dictionary<string, string> { ["communityId"] = Accused.ToString(), ["reason"] = Reason });
     }
 
     private static async Task<BanReport> SingleAsync(HubWebFactory factory)

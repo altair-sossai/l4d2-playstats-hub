@@ -30,7 +30,7 @@ public class BanReportViewService(
     ISiteClock siteClock,
     ICurrentUser currentUser) : IBanReportViewService
 {
-    public async Task<BanReportsIndexModel> IndexAsync(string? tab, long? player, int page, int closedPage, int minePage, CancellationToken cancellationToken = default)
+    public async Task<BanReportsIndexModel> IndexAsync(bool ask, long? player, int openPage, int closedPage, int minePage, CancellationToken cancellationToken = default)
     {
         var me = currentUser.CommunityId;
         var size = AppConsts.BanReportsPageSize;
@@ -40,16 +40,15 @@ public class BanReportViewService(
 
         return new BanReportsIndexModel
         {
-            Open = await RowsAsync(await reportService.PublicPageAsync(BanReportListFilter.Open, page, size, cancellationToken), cancellationToken),
+            Open = await RowsAsync(await reportService.PublicPageAsync(BanReportListFilter.Open, openPage, size, cancellationToken), cancellationToken),
             Closed = await RowsAsync(await reportService.PublicPageAsync(BanReportListFilter.Closed, closedPage, size, cancellationToken), cancellationToken),
             Mine = await RowsAsync(mine, cancellationToken),
-            Tab = AdminTabs.Active(tab, AppConsts.BanReportsOpenTab, AppConsts.BanReportsClosedTab, AppConsts.BanReportsMineTab),
             SignedIn = me != null,
             Obstacle = me == null ? null : await reportService.ObstacleAsync(me.Value, null, cancellationToken),
+            Asking = ask || chosen != null,
             Player = chosen,
             PlayerName = chosen == null ? null : names[chosen.Value],
-            PlayerObstacle = chosen == null ? null : await reportService.ObstacleAsync(me!.Value, chosen, cancellationToken),
-            TimeZone = await siteClock.ZoneAsync(cancellationToken)
+            PlayerObstacle = chosen == null ? null : await reportService.ObstacleAsync(me!.Value, chosen, cancellationToken)
         };
     }
 

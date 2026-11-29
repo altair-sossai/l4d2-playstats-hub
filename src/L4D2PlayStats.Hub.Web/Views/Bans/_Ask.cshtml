@@ -1,0 +1,42 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model BanReportsIndexModel
+<div class="modal fade" id="ban-report-modal" tabindex="-1" role="dialog" aria-labelledby="ban-report-title" data-open="@(Model.Asking && Model.PlayerObstacle == null ? "true" : "false")">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.BanReportsUrl" data-confirm="@L["Send this request to the administration? If it goes to a vote, everyone reads it with your name."]">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="ban-report-title">@L["Ask for a ban"]</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="ban-report-name">@L["Player"] @FieldHelp.Tip(L["Only players you have played with or against."])</label>
+                    <input type="hidden" id="ban-report-player" name="communityId" value="@(Model.PlayerObstacle == null ? Model.Player : null)">
+                    <div class="input-group">
+                        <input class="form-control" id="ban-report-name" type="text" required autocomplete="off" inputmode="none" placeholder="@L["Choose the player"]" value="@(Model.PlayerObstacle == null ? Model.PlayerName : null)">
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-default" data-player-picker="#ban-report-player" data-player-picker-name="#ban-report-name" data-player-picker-source="@AppConsts.BanReportPlayersUrl" data-player-picker-hint="@L["Players you have played with or against, the most recent first."]" title="@L["Search for a player"]" aria-label="@L["Search for a player"]">
+                                <span class="glyphicon glyphicon-search"></span>
+                            </button>
+                        </span>
+                    </div>
+                    <div class="alert alert-warning ban-report-obstacle" style="display: none; margin: 10px 0 0"></div>
+                </div>
+                <div class="form-group" style="margin-bottom: 0">
+                    <label for="ban-report-reason">@L["Reason"] @FieldHelp.Tip(L["Say what happened, when and on which map. Links to clips and screenshots help."])</label>
+                    <textarea class="form-control" id="ban-report-reason" name="reason" rows="8" required maxlength="@CoreConsts.BanReportReasonMaxLength"></textarea>
+                    <span class="help-block"><span class="ban-report-length">0</span> / @CoreConsts.BanReportReasonMaxLength</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                <button type="submit" class="btn btn-danger">
+                    <span class="glyphicon glyphicon-send"></span> @L["Send the request"]
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("_PlayerPickerModal")

@@ -221,7 +221,7 @@ function shots(vars, lang) {
         adminPage('admin-bans-chat', '/admin/bans?blocks=SiteChat'),
         adminPage('admin-bans-requests', '/admin/bans/requests'),
         adminPage('admin-bans-settings', '/admin/bans/requests?tab=settings'),
-        adminPage('ban-requests', '/bans/requests'),
+        adminPage('ban-requests', '/bans?tab=open'),
         adminPage('admin-remote-commands', '/admin/remote-commands'),
         adminPage('admin-player-connections', `/admin/player-connections?communityId=${player}`, { before: [{ run: runner => fillConnections(runner, player) }, { go: `/admin/player-connections?communityId=${player}` }, hideFloating] }),
         adminPage('admin-anti-cheat', '/admin/anti-cheat', { before: [{ run: fillAntiCheat }, { go: '/admin/anti-cheat' }, hideFloating] }),

@@ -39,9 +39,12 @@ public class BanReportsController(
     }
 
     [HttpGet(AppConsts.BanReportsUrl)]
-    public async Task<IActionResult> Index(string? tab, string? player, int page = 1, int closedPage = 1, int minePage = 1, CancellationToken cancellationToken = default)
+    public IActionResult Index(string? tab, string? player)
     {
-        return View(await viewService.IndexAsync(tab, SteamIdParser.Parse(player), page, closedPage, minePage, cancellationToken));
+        if (SteamIdParser.Parse(player) is { } communityId)
+            return Redirect(BanReportUrls.Ask(communityId));
+
+        return Redirect(BanReportUrls.Page(AdminTabs.Active(tab, AppConsts.BanReportsOpenTab, AppConsts.BanReportsClosedTab, AppConsts.BanReportsMineTab), 1));
     }
 
     [HttpGet(AppConsts.BanReportsUrl + "/{reportId:int}")]

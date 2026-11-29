@@ -380,9 +380,3 @@ a, a:visited, a:hover, a:active {
     display: inline-block;
     margin: 1px 0;
 }
-
-.ban-tabs {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 12px;
-}

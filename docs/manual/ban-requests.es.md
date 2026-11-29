@@ -21,7 +21,7 @@ Enciende **Solicitudes de baneo** en **Administración → Módulos**. Necesita 
 
 ## Pedir un baneo
 
-Abre la página del jugador y elige **Pedir un baneo**, o abre **Más → Baneos → Solicitudes de baneo** y usa el mismo botón. Elige al jugador y escribe el motivo: es obligatorio, de hasta 2000 caracteres, y los enlaces se pueden abrir.
+Abre la página del jugador y elige **Pedir un baneo**, o abre **Más → Baneos** y usa el mismo botón en la parte superior de la página. Un visitante entra primero con Steam y después encuentra la ventana abierta. Elige al jugador y escribe el motivo: es obligatorio, de hasta 2000 caracteres, y los enlaces se pueden abrir.
 
 Puedes pedir un baneo cuando:
 

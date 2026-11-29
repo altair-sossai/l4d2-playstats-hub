@@ -27,7 +27,7 @@
 }
 
 <ol class="breadcrumb">
-    <li><a href="@(Model.Administrator ? AppConsts.BanReportsAdminUrl : AppConsts.BanReportsUrl)">@L["Ban requests"]</a></li>
+    <li><a href="@(Model.Administrator ? AppConsts.BanReportsAdminUrl : BanReportUrls.Page(AppConsts.BanReportsOpenTab, 1))">@(Model.Administrator ? L["Ban requests"] : L["Bans"])</a></li>
     <li class="active">@Model.Name</li>
 </ol>
 

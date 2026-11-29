@@ -25,7 +25,7 @@ The module is off on a new site. Turn on **Bans** in **Administration → Module
 
 ![The public list of bans](../images/en/bans.webp)
 
-**More → Bans** opens `/bans`, the list of the players banned now: the player, the reason, the day of the ban, when it ends (or **Permanent**) and who banned. The search box finds a ban by name, Steam ID or reason. Bans that ended are not on this list. On a phone each row shows the photo, the name and a **Details** button, which opens a window with everything.
+**More → Bans** opens `/bans`, the list of the players banned now: the player, the reason, the day of the ban, when it ends (or **Permanent**) and who banned. The search box finds a ban by name, Steam ID or reason. When [Ban requests](ban-requests.md) is on, the same page has the **Ask for a ban** button at the top and the tabs **Being voted**, **Closed requests** and **My requests**. Bans that ended are not on this list. On a phone each row shows the photo, the name and a **Details** button, which opens a window with everything.
 
 ![The public list of bans on a phone](../images/en/phone-bans.webp)
 

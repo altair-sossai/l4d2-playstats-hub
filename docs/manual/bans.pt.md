@@ -25,7 +25,7 @@ O módulo vem desligado em um site novo. Ligue **Banimentos** em **Administraç�
 
 ![A lista pública de banimentos](../images/pt/bans.webp)
 
-**Mais → Banimentos** abre `/bans`, a lista dos jogadores banidos agora: o jogador, o motivo, o dia do banimento, quando termina (ou **Permanente**) e quem baniu. A busca encontra um banimento por nome, Steam ID ou motivo. Banimentos encerrados não aparecem nessa lista. No celular cada linha mostra a foto, o nome e o botão **Detalhes**, que abre uma janela com tudo.
+**Mais → Banimentos** abre `/bans`, a lista dos jogadores banidos agora: o jogador, o motivo, o dia do banimento, quando termina (ou **Permanente**) e quem baniu. A busca encontra um banimento por nome, Steam ID ou motivo. Com [Pedidos de banimento](ban-requests.pt.md) ligado, a mesma página tem o botão **Pedir banimento** no topo e as abas **Em votação**, **Pedidos encerrados** e **Meus pedidos**. Banimentos encerrados não aparecem nessa lista. No celular cada linha mostra a foto, o nome e o botão **Detalhes**, que abre uma janela com tudo.
 
 ![A lista pública de banimentos no celular](../images/pt/phone-bans.webp)
 

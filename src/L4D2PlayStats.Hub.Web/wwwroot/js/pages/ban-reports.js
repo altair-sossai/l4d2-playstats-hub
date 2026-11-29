@@ -45,6 +45,20 @@ $(function () {
             $player.val('');
     });
 
+    $modal.on('hidden.bs.modal', function () {
+        var params = new URLSearchParams(window.location.search);
+
+        if (!params.has(banReportsConfig.values.askQuery) && !params.has(banReportsConfig.values.playerQuery))
+            return;
+
+        params.delete(banReportsConfig.values.askQuery);
+        params.delete(banReportsConfig.values.playerQuery);
+
+        var query = params.toString();
+
+        history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+    });
+
     if ($modal.attr('data-open') === 'true')
         $modal.modal('show');
 });

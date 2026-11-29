@@ -16,7 +16,8 @@ public static partial class AppConsts
     public const string BanReportsClosedPageQuery = "closedPage";
     public const string BanReportsMinePageQuery = "minePage";
     public const string BanReportPlayerQuery = "player";
-    public const string BanReportTabsItem = "BanReportTabs";
+    public const string BanReportAskQuery = "ask";
+    public const string BanReportsOpenPageQuery = "openPage";
     public const int BanReportsPageSize = 20;
     public const int BanReportVotesPageSize = 25;
     public const int BanReportExcerptLength = 160;
