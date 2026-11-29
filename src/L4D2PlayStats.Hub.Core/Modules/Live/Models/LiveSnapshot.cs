@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models.Events;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Live.Models;
 
@@ -19,4 +20,18 @@ public class LiveSnapshot
 
     public IReadOnlyList<LiveChatMessage> Messages => [.. Feed.OfType<LiveChatMessage>()];
     public IReadOnlyList<GameEvent> Events => [.. Feed.OfType<GameEvent>()];
+
+    public LiveSnapshot For(GameServerStatus status)
+    {
+        if (status.Responding)
+            return this;
+
+        return new LiveSnapshot
+        {
+            Configuration = Configuration,
+            Round = Round,
+            Scoreboard = Scoreboard,
+            Feed = Feed
+        };
+    }
 }

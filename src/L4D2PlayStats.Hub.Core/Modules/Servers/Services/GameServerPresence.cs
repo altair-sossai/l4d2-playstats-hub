@@ -55,6 +55,7 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         var status = new GameServerStatus
         {
             LastSeenAtUtc = lastSeen,
+            Responding = lastSeen != null && now - lastSeen.Value <= TimeSpan.FromSeconds(liveSettings.Current.OnlineWindowInSeconds),
             InvalidKeyAtUtc = invalidKey,
             Signal = _signals.GetValueOrDefault(server.Id),
             LastStatisticsAtUtc = _lastStatistics.TryGetValue(server.Id, out var statistics) ? statistics : null,
@@ -69,7 +70,7 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
             status.State = GameServerConnectionState.InvalidKey;
         else if (lastSeen == null)
             status.State = GameServerConnectionState.Waiting;
-        else if (now - lastSeen.Value <= TimeSpan.FromSeconds(liveSettings.Current.OnlineWindowInSeconds))
+        else if (status.Responding)
             status.State = GameServerConnectionState.Online;
         else
             status.State = GameServerConnectionState.Offline;

@@ -184,7 +184,7 @@ Situação: `done` (mesmo conteúdo e visual), `adapted` (presente, alterado pel
 | Item | Onde no site antigo | Situação | Observações |
 |---|---|---|---|
 | Tudo o que vem do jogo é exibido com 15 s de atraso | `Core/GameInfo/GameInfo.cs:28` | done |  |
-| Configuração, round e jogadores expiram depois de 2 h; o placar, depois de 10 min | `Core/GameInfo/GameInfo.cs:33` | done |  |
+| Configuração, round e jogadores expiram depois de 2 h; o placar, depois de 10 min | `Core/GameInfo/GameInfo.cs:33` | done | Os jogadores também somem enquanto o servidor está offline, para um crash não deixá-los na página por 2 h. |
 | O feed mantém os itens por 1 h, 250 no máximo | `Core/GameInfo/GameInfo.cs:27`, `Core/GameInfo/Structures/TimedFeed.cs:5` | done |  |
 | Binds de chat são descartados ("gogogo", "tank tank", "r"...) | `Core/GameInfo/Filters/ChatBindBlacklist.cs` | done |  |
 | Uma mensagem de um jogador igual à anterior é descartada | `Core/GameInfo/GameInfo.cs:122` | done |  |

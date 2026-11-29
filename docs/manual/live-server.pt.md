@@ -24,6 +24,8 @@ Com um único servidor de jogo, **Servidor** abre direto a página ao vivo dele.
 
 Enquanto um servidor está online, a barra do menu mostra um pequeno selo verde com o número de jogadores ao lado do nome do site. Ele leva à página do servidor. Ele já vem preenchido com a página, então o visitante vê na hora que tem gente jogando (páginas guardadas no cache curto de páginas podem mostrar um número de até um minuto atrás). Depois do primeiro movimento do mouse, rolagem, toque ou tecla na página, ele é atualizado a cada poucos segundos, e não enquanto a aba está em segundo plano.
 
+Um servidor que para de mandar dados aparece offline depois dos segundos definidos pelo administrador (90 por padrão), e a partir daí não mostra mais jogadores: o cartão, o selo e a página ao vivo contam zero, mesmo quando o servidor de jogo caiu ou perdeu a conexão sem avisar que os jogadores saíram. O mapa, a configuração e o round continuam na página.
+
 Só os servidores ativados aparecem. Um servidor é ativado ou desativado na página dele em [Administração > Servidores de jogo](administration.pt.md#servidores-de-jogo).
 
 ## A página ao vivo

@@ -76,7 +76,7 @@ public class LiveDataService(ILiveServerStore store, IGameServerPresence presenc
     {
         var state = store.For(server.Id);
 
-        return state.Snapshot();
+        return state.Snapshot().For(presence.GetStatus(server));
     }
 
     public IReadOnlyList<FeedItem> FeedAfter(GameServer server, long sequence)

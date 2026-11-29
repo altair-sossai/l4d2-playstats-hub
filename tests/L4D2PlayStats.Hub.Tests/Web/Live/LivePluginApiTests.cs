@@ -4,9 +4,11 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models.Events;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
+using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Web.Live;
 
@@ -183,6 +185,65 @@ public class LivePluginApiTests
         Assert.AreEqual(37, snapshot.Infecteds[0].Damage);
         Assert.AreEqual("Carol", snapshot.Spectators[0].Name);
         Assert.IsNotNull(status.LastLiveDataAtUtc);
+    }
+
+    [TestMethod]
+    public async Task ThePlayersOfAServerThatStoppedSendingAreNotShownAsConnected()
+    {
+        using var factory = new LiveWebFactory();
+
+        var credentials = await factory.CreateServerAsync();
+        using var client = factory.ServerClient(credentials);
+        using var visitor = factory.Client();
+
+        await client.PutAsync("/api/game-info/configuration", LiveWebFactory.Json("""{"teamSize":4,"name":"ZoneMod v2.9.2b"}"""));
+        await client.PutAsync("/api/game-info/players", LiveWebFactory.Json(Players));
+
+        factory.PassTheDelay();
+
+        var online = await visitor.GetFromJsonAsync<JsonElement>("/api/servers/test-server/game-info");
+
+        factory.Clock.Advance(TimeSpan.FromSeconds(CoreConsts.ServerOnlineWindowInSeconds + 1));
+
+        var offline = await visitor.GetFromJsonAsync<JsonElement>("/api/servers/test-server/game-info");
+        var servers = await visitor.GetFromJsonAsync<JsonElement>("/api/servers");
+        var players = await visitor.GetAsync("/api/servers/test-server/game-info/players");
+
+        Assert.IsTrue(online.GetProperty("anyPlayerConnected").GetBoolean());
+        Assert.IsFalse(offline.GetProperty("anyPlayerConnected").GetBoolean());
+        Assert.AreEqual(0, offline.GetProperty("survivors").GetArrayLength());
+        Assert.AreEqual(0, offline.GetProperty("infecteds").GetArrayLength());
+        Assert.AreEqual(0, offline.GetProperty("spectators").GetArrayLength());
+        Assert.AreEqual("ZoneMod v2.9.2b", offline.GetProperty("configuration").GetProperty("name").GetString());
+        Assert.AreEqual("Offline", servers[0].GetProperty("state").GetString());
+        Assert.AreEqual(0, servers[0].GetProperty("players").GetInt32());
+        Assert.IsFalse((await players.Content.ReadAsStringAsync()).Contains("Alice"));
+        Assert.AreEqual(3, factory.Services.GetRequiredService<ILiveServerStore>().For(credentials.Server.Id).Snapshot().PlayerCount);
+    }
+
+    [TestMethod]
+    public async Task AWrongKeyDoesNotHideThePlayersOfAServerThatKeepsSending()
+    {
+        using var factory = new LiveWebFactory();
+
+        var credentials = await factory.CreateServerAsync();
+        using var client = factory.ServerClient(credentials);
+        using var visitor = factory.Client();
+        using var stranger = factory.Client();
+
+        await client.PutAsync("/api/game-info/players", LiveWebFactory.Json(Players));
+
+        factory.PassTheDelay();
+        stranger.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", $"{credentials.Server.PublicId}:wrong-key");
+
+        var refused = await stranger.PutAsync("/api/game-info/players", LiveWebFactory.Json("{}"));
+        var gameInfo = await visitor.GetFromJsonAsync<JsonElement>("/api/servers/test-server/game-info");
+        var status = factory.Services.GetRequiredService<IGameServerPresence>().GetStatus(credentials.Server);
+
+        Assert.AreEqual(HttpStatusCode.Unauthorized, refused.StatusCode);
+        Assert.AreEqual(GameServerConnectionState.InvalidKey, status.State);
+        Assert.IsTrue(status.Responding);
+        Assert.IsTrue(gameInfo.GetProperty("anyPlayerConnected").GetBoolean());
     }
 
     [TestMethod]
