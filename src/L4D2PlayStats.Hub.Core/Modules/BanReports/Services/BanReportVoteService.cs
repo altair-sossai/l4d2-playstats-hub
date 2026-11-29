@@ -73,6 +73,16 @@ public class BanReportVoteService(
         return Votes().AsNoTracking().FirstOrDefaultAsync(vote => vote.ReportId == reportId && vote.VoterId == voterId, cancellationToken);
     }
 
+    public Task<Dictionary<int, bool>> AllOfVoterAsync(IReadOnlyCollection<int> reportIds, long voterId, CancellationToken cancellationToken = default)
+    {
+        List<int> ids = [.. reportIds.Distinct()];
+
+        return Votes()
+            .AsNoTracking()
+            .Where(vote => ids.Contains(vote.ReportId) && vote.VoterId == voterId && vote.AnnulledAtUtc == null)
+            .ToDictionaryAsync(vote => vote.ReportId, vote => vote.InFavor, cancellationToken);
+    }
+
     public async Task<Dictionary<long, HashSet<long>>> RelatedAsync(int reportId, CancellationToken cancellationToken = default)
     {
         var report = await dbContext.Set<BanReport>().AsNoTracking().FirstOrDefaultAsync(item => item.Id == reportId, cancellationToken);

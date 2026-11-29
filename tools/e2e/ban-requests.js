@@ -264,6 +264,10 @@ function banRequestChecks(context) {
                 await vote(browser, voters[3], voting, false);
                 await shot(browser, context, 'ban-requests-voting');
 
+                await as(browser, voters[0].id, '/bans?tab=open', phone);
+                expect(await browser.eval(`(() => { const row = document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]'); const mine = Array.from(row.querySelectorAll('.ban-report-mine')).filter(item => item.getBoundingClientRect().width > 0); return mine.length === 1 && mine[0].classList.contains('label-danger') && !row.querySelector('.btn-eye').classList.contains('btn-success'); })()`), 'The list does not show the own vote');
+                await noHorizontalScroll(browser, 'The list with the own vote');
+
                 for (const width of [desktop, phone]) {
                     await as(browser, null, '/bans?tab=open', width);
 

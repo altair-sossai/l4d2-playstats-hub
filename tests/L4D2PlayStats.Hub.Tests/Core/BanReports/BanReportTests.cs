@@ -295,9 +295,13 @@ public class BanReportTests
 
         var tally = await TallyAsync(hub, report.Id);
         var mine = await hub.RunAsync(services => Votes(services).OfVoterAsync(report.Id, Alice));
+        var listed = await hub.RunAsync(services => Votes(services).AllOfVoterAsync([report.Id, 999], Second));
+        var others = await hub.RunAsync(services => Votes(services).AllOfVoterAsync([report.Id], Third));
 
         Assert.AreEqual(new BanReportTally(1, 1), tally);
         Assert.AreEqual(50, tally.YesPercent);
+        Assert.IsTrue(listed.Single().Value);
+        Assert.IsEmpty(others);
         Assert.IsFalse(mine!.InFavor);
         Assert.IsNotNull(mine.ChangedAtUtc);
     }

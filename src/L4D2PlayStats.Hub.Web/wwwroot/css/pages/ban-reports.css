@@ -113,8 +113,14 @@
 
 .ban-report-score {
     display: inline-flex;
+    align-items: center;
     gap: 10px;
     white-space: nowrap;
+}
+
+.ban-report-mine {
+    font-size: 13px;
+    padding: 3px 8px;
 }
 
 .ban-report-phone {

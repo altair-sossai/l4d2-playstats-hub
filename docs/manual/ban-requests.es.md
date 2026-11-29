@@ -48,7 +48,7 @@ Cuando se abre una votación, todos reciben una notificación. La página de la 
 
 El jugador de la solicitud no vota. Un jugador baneado de los servidores de juego, impedido de votar en baneos, o con menos partidas que el mínimo tampoco vota.
 
-La votación aprueba el baneo cuando tiene el mínimo de votos y el porcentaje a favor, ambos escritos en la página. Las listas muestran, para cada votación en curso, los votos a favor y en contra, cuántos votos faltan, y **Siendo aprobado** o **Siendo rechazado**: lo que pasaría si la votación terminara ahora. Una votación aprobada no banea por sí sola: la administración aplica el baneo o lo rechaza.
+La votación aprueba el baneo cuando tiene el mínimo de votos y el porcentaje a favor, ambos escritos en la página. Tu voto aparece relleno en las listas, y el botón de una votación en la que aún no votaste es verde. Las listas muestran, para cada votación en curso, los votos a favor y en contra, cuántos votos faltan, y **Siendo aprobado** o **Siendo rechazado**: lo que pasaría si la votación terminara ahora. Una votación aprobada no banea por sí sola: la administración aplica el baneo o lo rechaza.
 
 ## Para administradores
 

@@ -193,5 +193,8 @@
   "ends as soon as it has {0} votes": "termina ao atingir {0} votos",
   "The vote ends": "A votação termina",
   "At the deadline, every vote waits for its hours. With the minimum votes, it ends as soon as it has them, and only the first votes decide. The votes in progress keep theirs, unless you choose to change them below.": "No fim do prazo, toda votação espera as horas dela. Ao atingir o mínimo de votos, ela termina assim que os tem, e só os primeiros votos decidem. As votações em andamento mantêm a delas, a não ser que você escolha mudá-las abaixo.",
-  "When you save, the votes in progress start to use when a vote ends, the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed.": "Ao salvar, as votações em andamento passam a usar o término, o mínimo de votos e a porcentagem acima. Precisa ser marcado a cada vez. Uma votação sobre você não é mudada."
+  "When you save, the votes in progress start to use when a vote ends, the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed.": "Ao salvar, as votações em andamento passam a usar o término, o mínimo de votos e a porcentagem acima. Precisa ser marcado a cada vez. Uma votação sobre você não é mudada.",
+  "You voted in favor": "Você votou a favor",
+  "You voted against": "Você votou contra",
+  "Change my vote": "Mudar voto"
 }

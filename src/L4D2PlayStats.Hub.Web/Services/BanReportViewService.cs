@@ -103,9 +103,11 @@ public class BanReportViewService(
     public async Task<PagedListModel<BanReportRow>> RowsAsync(Page<BanReport> reports, CancellationToken cancellationToken = default)
     {
         var names = await playerNameService.NamesAsync([.. reports.Items.SelectMany(report => new[] { report.CommunityId, report.RequestedBy }).Distinct()], cancellationToken);
-        var tallies = await voteService.TalliesAsync([.. reports.Items.Select(report => report.Id)], cancellationToken);
+        List<int> ids = [.. reports.Items.Select(report => report.Id)];
+        var tallies = await voteService.TalliesAsync(ids, cancellationToken);
+        var mine = currentUser.CommunityId is { } me ? await voteService.AllOfVoterAsync(ids, me, cancellationToken) : [];
 
-        return new PagedListModel<BanReportRow>(reports.Map(report => new BanReportRow(report, names[report.CommunityId], names[report.RequestedBy], tallies[report.Id])));
+        return new PagedListModel<BanReportRow>(reports.Map(report => new BanReportRow(report, names[report.CommunityId], names[report.RequestedBy], tallies[report.Id], mine.TryGetValue(report.Id, out var inFavor) ? inFavor : null)));
     }
 
     private async Task<PagedListModel<BanReportVoteRow>> VotesAsync(int reportId, int page, bool administrator, CancellationToken cancellationToken)

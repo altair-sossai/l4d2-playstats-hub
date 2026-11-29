@@ -22,7 +22,8 @@ else
         {
             var report = row.Report;
             var voting = report.Status == BanReportStatus.Voting;
-            var progress = new BanReportProgressModel(report, row.Tally, Model.Tab != AppConsts.BanReportsOpenTab);
+            var progress = new BanReportProgressModel(report, row.Tally, Model.Tab != AppConsts.BanReportsOpenTab, row.MyVote);
+            var action = !voting ? L["Open"] : row.MyVote == null ? L["Vote"] : L["Change my vote"];
 
             <tr class="ban-report-row" data-report-id="@report.Id" data-community-id="@report.CommunityId">
                 <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
@@ -41,8 +42,8 @@ else
                     @await Html.PartialAsync("_BanReportProgress", progress)
                 </td>
                 <td class="text-center vertical-align-middle slim">
-                    <a class="btn btn-sm btn-eye btn-@(voting ? "success" : "default")" href="@BanReportUrls.Details(report.Id)" title="@(voting ? L["Vote"] : L["Open"])" aria-label="@(voting ? L["Vote"] : L["Open"])">
-                        <span class="glyphicon glyphicon-eye-open"></span> <span class="hide-mobile">@(voting ? L["Vote"] : L["Open"])</span>
+                    <a class="btn btn-sm btn-eye btn-@(voting && row.MyVote == null ? "success" : "default")" href="@BanReportUrls.Details(report.Id)" title="@action" aria-label="@action">
+                        <span class="glyphicon glyphicon-eye-open"></span> <span class="hide-mobile">@action</span>
                     </a>
                 </td>
             </tr>

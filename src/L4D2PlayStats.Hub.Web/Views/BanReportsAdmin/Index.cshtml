@@ -69,7 +69,7 @@
                 @foreach (var row in Model.Requests.Items)
                 {
                     var request = row.Report;
-                    var progress = new BanReportProgressModel(request, row.Tally, true);
+                    var progress = new BanReportProgressModel(request, row.Tally, true, row.MyVote);
 
                     <tr class="ban-request-row" data-request-id="@request.Id" data-community-id="@request.CommunityId">
                         <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">

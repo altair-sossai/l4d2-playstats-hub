@@ -48,7 +48,7 @@ Quando uma votação abre, todos recebem uma notificação. A página do pedido 
 
 O jogador do pedido não vota. Um jogador banido dos servidores de jogo, impedido de votar em banimentos, ou com menos partidas do que o mínimo também não vota.
 
-A votação aprova o banimento quando tem o mínimo de votos e a porcentagem a favor, ambos escritos na página. As listas mostram, para cada votação em andamento, os votos a favor e contra, quantos votos faltam, e **Sendo aprovado** ou **Sendo recusado**: o que aconteceria se a votação terminasse agora. Uma votação aprovada não bane sozinha: a administração aplica o banimento ou recusa.
+A votação aprova o banimento quando tem o mínimo de votos e a porcentagem a favor, ambos escritos na página. O seu voto aparece preenchido nas listas, e o botão de uma votação em que você ainda não votou é verde. As listas mostram, para cada votação em andamento, os votos a favor e contra, quantos votos faltam, e **Sendo aprovado** ou **Sendo recusado**: o que aconteceria se a votação terminasse agora. Uma votação aprovada não bane sozinha: a administração aplica o banimento ou recusa.
 
 ## Para administradores
 
