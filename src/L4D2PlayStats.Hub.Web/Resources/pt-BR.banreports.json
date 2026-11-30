@@ -196,5 +196,8 @@
   "When you save, the votes in progress start to use when a vote ends, the minimum votes and the percentage above. It has to be chosen each time. A vote about yourself is not changed.": "Ao salvar, as votações em andamento passam a usar o término, o mínimo de votos e a porcentagem acima. Precisa ser marcado a cada vez. Uma votação sobre você não é mudada.",
   "You voted in favor": "Você votou a favor",
   "You voted against": "Você votou contra",
-  "Change my vote": "Mudar voto"
+  "Change my vote": "Mudar voto",
+  "If it ended now": "Se terminasse agora",
+  "Time left": "Tempo restante",
+  "{0} left, until {1}": "faltam {0}, até {1}"
 }

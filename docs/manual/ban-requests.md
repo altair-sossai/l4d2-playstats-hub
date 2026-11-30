@@ -48,7 +48,7 @@ When a vote opens, everyone gets a notification. The page of the request shows t
 
 The player of the request does not vote. A player banned from the game servers, banned from voting on bans, or with fewer matches than the minimum does not vote either.
 
-The vote approves the ban when it has the minimum of votes and the percentage in favor, both written on the page. Your own vote is filled in on the lists, and the button of a vote you have not given yet is green. The lists show, for each vote in progress, the votes in favor and against, how many votes are missing, and **Being approved** or **Being refused**: what would happen if the vote ended now. An approved vote does not ban by itself: the administration applies the ban or refuses it.
+The vote approves the ban when it has the minimum of votes and the percentage in favor, both written on the page. Your own vote is filled in on the lists, and the button of a vote you have not given yet is green. The lists show, for each vote in progress, the votes in favor and against, how many votes are missing, and **Being approved** or **Being refused**: what would happen if the vote ended now, with the time left and a bar with a mark on the percentage it needs. An approved vote does not ban by itself: the administration applies the ban or refuses it.
 
 ## For administrators
 

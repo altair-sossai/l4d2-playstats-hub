@@ -1,0 +1,9 @@
+@model BanReportRowModel
+@if (Model.Row.Report.Status == BanReportStatus.Voting)
+{
+    @await Html.PartialAsync("_BanReportOutcome", new BanReportOutcomeModel(Model.Row.Report, Model.Row.Tally))
+}
+else
+{
+    @await Html.PartialAsync("_BanReportStatus", Model.Row.Report.Status)
+}

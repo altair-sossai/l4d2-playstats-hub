@@ -1,0 +1,19 @@
+@model BanReportRowModel
+@{
+    var report = Model.Row.Report;
+}
+@if (report.Status == BanReportStatus.Voting)
+{
+    if (report.VotingPausedAtUtc != null)
+    {
+        <span class="ban-report-time"><span class="glyphicon glyphicon-pause"></span> @L["Paused"]</span>
+    }
+    else
+    {
+        <span class="ban-report-time" title="@L["until {0}", Display.DateTime(report.VotingEndsAtUtc!.Value, Model.TimeZone)]"><span class="glyphicon glyphicon-time"></span> @Display.TimeLeft(report.VotingEndsAtUtc!.Value, DateTime.UtcNow)</span>
+    }
+}
+else if (report.ClosedAtUtc != null)
+{
+    <span class="ban-report-time">@Display.Date(report.ClosedAtUtc.Value, Model.TimeZone)</span>
+}

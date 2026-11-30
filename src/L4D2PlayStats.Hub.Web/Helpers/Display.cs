@@ -30,6 +30,16 @@ public static class Display
         return elapsed.TotalHours >= 1 ? $"{(int)elapsed.TotalHours}h {elapsed.Minutes:00}m" : $"{elapsed.Minutes}m";
     }
 
+    public static string TimeLeft(DateTime end, DateTime now)
+    {
+        var left = end > now ? end - now : TimeSpan.Zero;
+
+        if (left.TotalDays >= 1)
+            return $"{(int)left.TotalDays}d {left.Hours}h";
+
+        return left.TotalHours >= 1 ? $"{left.Hours}h {left.Minutes}m" : $"{left.Minutes}m";
+    }
+
     public static string Date(DateTime utc, TimeZoneInfo timeZone)
     {
         return SiteTime.FromUtc(utc, timeZone).ToString(AppConsts.ShortDateFormat, CultureInfo.CurrentCulture);

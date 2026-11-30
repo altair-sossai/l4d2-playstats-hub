@@ -104,41 +104,185 @@
     margin: 12px 0 0;
 }
 
-.ban-report-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
+.ban-report-outcome {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid rgba(128, 128, 128, .45);
+    border-radius: 4px;
+    background: rgba(128, 128, 128, .15);
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+    .ban-report-outcome .glyphicon {
+        color: #62c462;
+    }
+
+    .ban-report-outcome[data-approved="true"] {
+        border-color: #c9302c;
+        background: #c9302c;
+        color: #fff;
+    }
+
+        .ban-report-outcome[data-approved="true"] .glyphicon {
+            color: #fff;
+        }
+
+.ban-report-time {
+    white-space: nowrap;
 }
 
 .ban-report-score {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
     white-space: nowrap;
 }
 
 .ban-report-mine {
-    font-size: 13px;
-    padding: 3px 8px;
+    padding: 1px 8px;
+    border-radius: 4px;
+}
+
+    .ban-report-mine.text-danger {
+        background: #c9302c;
+        color: #fff;
+    }
+
+    .ban-report-mine.text-success {
+        background: #3c763d;
+        color: #fff;
+    }
+
+.ban-report-bar {
+    position: relative;
+    display: flex;
+    height: 8px;
+    margin: 4px 0;
+    border-radius: 4px;
+    background: rgba(128, 128, 128, .3);
+}
+
+.ban-report-bar-yes {
+    border-radius: 4px 0 0 4px;
+    background: #ee5f5b;
+}
+
+.ban-report-bar-no {
+    border-radius: 0 4px 4px 0;
+    background: #62c462;
+}
+
+.ban-report-bar i {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    background: currentColor;
+}
+
+.ban-report-votes > small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 10px;
+}
+
+.ban-report-clamp {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.ban-report-table > tbody > tr > .ban-report-photo {
+    padding: 0;
 }
 
 .ban-report-phone {
     display: none;
 }
 
+@media screen and (min-width: 701px) {
+    .ban-report-table {
+        table-layout: fixed;
+    }
+
+    .ban-report-col-photo {
+        width: 46px;
+    }
+
+    .ban-report-col-votes {
+        width: 22%;
+    }
+
+    .ban-report-col-player {
+        width: 14%;
+    }
+
+    .ban-report-col-state {
+        width: 150px;
+    }
+
+    .ban-report-col-time {
+        width: 95px;
+    }
+
+    .ban-report-col-action {
+        width: 115px;
+    }
+}
+
+@media screen and (min-width: 701px) and (max-width: 1199px) {
+    .ban-report-table-admin .ban-report-why {
+        display: none;
+    }
+
+    .ban-report-table-admin .ban-report-col-player {
+        width: auto;
+    }
+
+    .ban-report-table-admin .ban-report-col-votes {
+        width: 30%;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .ban-report-why {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 701px) and (max-width: 991px) {
+    .ban-report-col-player {
+        width: auto;
+    }
+
+    .ban-report-col-votes {
+        width: 30%;
+    }
+}
+
 @media screen and (max-width: 700px) {
     .ban-report-phone {
         display: block;
-        margin-top: 2px;
+        margin-top: 4px;
     }
 
-        .ban-report-phone .ban-report-state {
-            flex-flow: row wrap;
-            gap: 2px 8px;
-        }
+    .ban-report-phone-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        margin-bottom: 6px;
+    }
 
-    .ban-report-table .slim {
+    .ban-report-photo,
+    .ban-report-action {
         width: 1px;
         white-space: nowrap;
     }

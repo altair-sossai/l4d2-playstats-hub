@@ -1,0 +1,28 @@
+@model BanReportRowModel
+@{
+    var report = Model.Row.Report;
+    var tally = Model.Row.Tally;
+    var mine = Model.Row.MyVote;
+    var missing = report.Status == BanReportStatus.Voting ? report.MissingVotes(tally) : 0;
+}
+@if (report.VotingStartedAtUtc != null)
+{
+    <div class="ban-report-votes" title="@L["{0} in favor, {1} against", tally.Yes, tally.No]">
+        <div class="ban-report-score">
+            <span class="text-danger@(mine == true ? " ban-report-mine" : null)" title="@(mine == true ? L["You voted in favor"] : null)"><span class="glyphicon glyphicon-thumbs-up"></span> <strong>@tally.Yes</strong></span>
+            <span class="text-success@(mine == false ? " ban-report-mine" : null)" title="@(mine == false ? L["You voted against"] : null)"><strong>@tally.No</strong> <span class="glyphicon glyphicon-thumbs-down"></span></span>
+        </div>
+        <div class="ban-report-bar">
+            <span class="ban-report-bar-yes" style="width: @(tally.YesPercent)%"></span>
+            <span class="ban-report-bar-no" style="width: @(tally.NoPercent)%"></span>
+            <i style="left: @(report.MinimumPercent)%" title="@L["needs {0} votes and {1}% in favor", report.MinimumVotes, report.MinimumPercent]"></i>
+        </div>
+        <small class="ban-report-sub">
+            @L["{0}% in favor, needs {1}%", tally.YesPercent, report.MinimumPercent]
+            @if (missing > 0)
+            {
+                <span class="ban-report-missing">@(missing == 1 ? L["1 vote missing"] : L["{0} votes missing", missing])</span>
+            }
+        </small>
+    </div>
+}

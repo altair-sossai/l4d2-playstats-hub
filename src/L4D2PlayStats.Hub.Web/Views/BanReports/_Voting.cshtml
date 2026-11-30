@@ -23,7 +23,7 @@
         @if (voting)
         {
             <p>
-                @await Html.PartialAsync("_BanReportOutcome", new BanReportProgressModel(report, Model.Tally, false))
+                @await Html.PartialAsync("_BanReportOutcome", new BanReportOutcomeModel(report, Model.Tally))
                 <span class="text-muted">@(report.IsApprovedBy(Model.Tally) ? L["If the vote ended now, the ban would be approved."] : L["If the vote ended now, the ban would not be approved."])</span>
                 @if (missing > 0)
                 {
@@ -66,7 +66,7 @@
         {
             <p class="text-muted ban-report-until">
                 <span class="glyphicon glyphicon-time"></span>
-                @(report.VotingPausedAtUtc != null ? L["Paused"] : L["until {0}", Display.DateTime(report.VotingEndsAtUtc!.Value, Model.TimeZone)]) · @L["needs {0} votes and {1}% in favor", report.MinimumVotes, report.MinimumPercent]
+                @(report.VotingPausedAtUtc != null ? L["Paused"] : L["{0} left, until {1}", Display.TimeLeft(report.VotingEndsAtUtc!.Value, DateTime.UtcNow), Display.DateTime(report.VotingEndsAtUtc!.Value, Model.TimeZone)]) · @L["needs {0} votes and {1}% in favor", report.MinimumVotes, report.MinimumPercent]
                 @if (report.EndsAtMinimumVotes)
                 {
                     <text>· @L["ends as soon as it has {0} votes", report.MinimumVotes]</text>

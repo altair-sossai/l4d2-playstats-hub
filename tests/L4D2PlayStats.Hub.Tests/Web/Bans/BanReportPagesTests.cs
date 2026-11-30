@@ -213,13 +213,15 @@ public class BanReportPagesTests
         var theirs = await other.GetStringAsync(List);
 
         Assert.DoesNotContain("ban-report-mine", progress);
-        Assert.Contains("label-danger ban-report-mine\" title=\"You voted in favor\"", mine);
-        Assert.DoesNotContain("label-success ban-report-mine", mine);
+        Assert.Contains("text-danger ban-report-mine\" title=\"You voted in favor\"", mine);
+        Assert.DoesNotContain("text-success ban-report-mine", mine);
         Assert.Contains("title=\"Change my vote\"", mine);
-        Assert.Contains("label-success ban-report-mine\" title=\"You voted against\"", theirs);
+        Assert.Contains("text-success ban-report-mine\" title=\"You voted against\"", theirs);
         Assert.Contains("data-approved=\"false\"", progress);
         Assert.Contains("title=\"1 in favor, 1 against\"", progress);
         Assert.Contains("50% in favor, needs 60%", progress);
+        Assert.Contains("glyphicon-time\"></span> 1d 23h", progress);
+        Assert.Contains("He &lt;b&gt;blocked&lt;/b&gt; the door.", progress);
         Assert.Contains("data-approved=\"false\"", await administrator.GetStringAsync("/admin/bans/requests"));
         Assert.Contains("If the vote ended now, the ban would not be approved.", voted);
 

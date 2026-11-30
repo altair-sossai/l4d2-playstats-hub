@@ -265,15 +265,15 @@ function banRequestChecks(context) {
                 await shot(browser, context, 'ban-requests-voting');
 
                 await as(browser, voters[0].id, '/bans?tab=open', phone);
-                expect(await browser.eval(`(() => { const row = document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]'); const mine = Array.from(row.querySelectorAll('.ban-report-mine')).filter(item => item.getBoundingClientRect().width > 0); return mine.length === 1 && mine[0].classList.contains('label-danger') && !row.querySelector('.btn-eye').classList.contains('btn-success'); })()`), 'The list does not show the own vote');
+                expect(await browser.eval(`(() => { const row = document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]'); const mine = Array.from(row.querySelectorAll('.ban-report-mine')).filter(item => item.getBoundingClientRect().width > 0); return mine.length === 1 && mine[0].classList.contains('text-danger') && !row.querySelector('.btn-eye').classList.contains('btn-success'); })()`), 'The list does not show the own vote');
                 await noHorizontalScroll(browser, 'The list with the own vote');
 
                 for (const width of [desktop, phone]) {
                     await as(browser, null, '/bans?tab=open', width);
 
-                    const row = await browser.eval(`(() => { const row = document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]'); const cells = Array.from(row.querySelectorAll('.ban-report-state > *')).filter(item => item.getBoundingClientRect().width > 0); return { approved: row.querySelector('.ban-report-outcome').getAttribute('data-approved'), score: row.querySelector('.ban-report-score').innerText.replace(/\\s+/g, ' ').trim(), outside: cells.filter(item => item.getBoundingClientRect().right > row.getBoundingClientRect().right || item.scrollWidth > item.clientWidth + 1 && item.clientWidth > 0).length }; })()`);
+                    const row = await browser.eval(`(() => { const row = document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]'); const cells = Array.from(row.querySelectorAll('.ban-report-outcome, .ban-report-time, .ban-report-votes, .ban-report-bar, .ban-report-clamp')).filter(item => item.getBoundingClientRect().width > 0); const time = Array.from(row.querySelectorAll('.ban-report-time')).filter(item => item.getBoundingClientRect().width > 0); return { time: time.length === 1 && /[0-9]+[dhm]/.test(time[0].innerText), reason: Math.round(row.cells[2].getBoundingClientRect().width), table: Math.round(row.getBoundingClientRect().width), approved: row.querySelector('.ban-report-outcome').getAttribute('data-approved'), score: row.querySelector('.ban-report-score').innerText.replace(/\\s+/g, ' ').trim(), outside: cells.filter(item => item.getBoundingClientRect().right > row.getBoundingClientRect().right || item.scrollWidth > item.clientWidth + 1 && item.clientWidth > 0 && !item.classList.contains('ban-report-clamp')).length }; })()`);
 
-                    expect(row.approved === 'true' && row.score === '3 1' && row.outside === 0, `The list at ${width}px shows ${JSON.stringify(row)}`);
+                    expect(row.approved === 'true' && row.score === '3 1' && row.outside === 0 && row.time && row.reason <= row.table * .35, `The list at ${width}px shows ${JSON.stringify(row)}`);
                     await noHorizontalScroll(browser, `The votes at ${width}px`);
                 }
 
