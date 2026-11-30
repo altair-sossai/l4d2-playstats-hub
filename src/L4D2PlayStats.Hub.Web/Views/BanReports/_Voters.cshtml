@@ -1,0 +1,56 @@
+@model BanReportVotersModel
+@{
+    var page = Model.Page;
+    var moderate = page.Decides && page.Report.Status == BanReportStatus.Voting;
+}
+<div class="ban-report-voters ban-report-voters-@Model.Side">
+    @foreach (var row in Model.Votes)
+    {
+        var vote = row.Vote;
+        var date = Display.DateTime(vote.ChangedAtUtc ?? vote.CreatedAtUtc, page.TimeZone);
+        var title = $"{row.Name} · {date}";
+
+        <div class="ban-report-voter@(vote.VoterId == page.Me ? " ban-report-voter-me" : null)" data-voter-id="@vote.VoterId">
+            @if (page.Administrator)
+            {
+                var details = new List<DetailsRow>
+                {
+                    new(L["BanReport.Vote"].Value, vote.InFavor ? L["In favor"].Value : L["Against"].Value),
+                    new(L["Date"].Value, date),
+                    new(L["Related accounts"].Value, row.Related.Count == 0 ? "—" : string.Join(", ", row.Related))
+                };
+
+                <button type="button" data-details="#vote-details-@vote.Id" data-details-title="@L["Vote of {0}", row.Name]" title="@title">
+                    @await Html.PartialAsync("_Voter", row)
+                </button>
+                <template id="vote-details-@vote.Id">
+                    <div class="details-player">
+                        <img src="@AppConsts.AvatarUrl@vote.VoterId" alt="" onerror="imgOnError(this)"/>
+                        <div>
+                            <a href="@PlayerUrls.Details(vote.VoterId)">@row.Name</a>
+                            <small>@SteamIds.DisplaySteamId(vote.VoterId)</small>
+                        </div>
+                    </div>
+                    @await Html.PartialAsync("_DetailsList", details)
+                    @if (moderate)
+                    {
+                        <div class="details-actions">
+                            <form method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(page.Report.Id, $"votes/{vote.Id}/annul")" data-confirm="@(vote.AnnulledAtUtc == null ? L["Annul this vote? It no longer counts and the player cannot vote again on this request."] : L["Count this vote again?"])">
+                                <input type="hidden" name="annulled" value="@(vote.AnnulledAtUtc == null ? "true" : "false")">
+                                <button class="btn btn-@(vote.AnnulledAtUtc == null ? "warning" : "default")" type="submit">
+                                    <span class="glyphicon glyphicon-@(vote.AnnulledAtUtc == null ? "ban-circle" : "repeat")"></span> @(vote.AnnulledAtUtc == null ? L["Annul"] : L["Count again"])
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </template>
+            }
+            else
+            {
+                <a href="@PlayerUrls.Details(vote.VoterId)" title="@title">
+                    @await Html.PartialAsync("_Voter", row)
+                </a>
+            }
+        </div>
+    }
+</div>

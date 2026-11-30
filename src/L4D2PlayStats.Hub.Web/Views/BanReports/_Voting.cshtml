@@ -2,7 +2,6 @@
 @model BanReportPageModel
 @{
     var report = Model.Report;
-    var voted = report.VotingStartedAtUtc != null;
     var voting = report.Status == BanReportStatus.Voting;
     var mine = Model.MyVote is { AnnulledAtUtc: null } ? Model.MyVote : null;
     var missing = report.MissingVotes(Model.Tally);
@@ -10,19 +9,14 @@
 }
 <div class="panel panel-default ban-report-voting">
     <div class="panel-heading">
-        <h3 class="panel-title">@(voting ? L["Should this player be banned?"] : voted ? L["Result of the vote"] : L["Ban applied"])</h3>
+        <h3 class="panel-title">@(voting ? L["Should this player be banned?"] : L["Result of the vote"])</h3>
     </div>
     <div class="panel-body">
-        @await Html.PartialAsync("_Proposal", Model)
-
-        @if (voted)
-        {
-            @await Html.PartialAsync("_BanReportTally", Model.Tally)
-        }
+        @await Html.PartialAsync("_Versus", Model)
 
         @if (voting)
         {
-            <p>
+            <p class="ban-report-now">
                 @await Html.PartialAsync("_BanReportOutcome", new BanReportOutcomeModel(report, Model.Tally))
                 <span class="text-muted">@(report.IsApprovedBy(Model.Tally) ? L["If the vote ended now, the ban would be approved."] : L["If the vote ended now, the ban would not be approved."])</span>
                 @if (missing > 0)
@@ -32,7 +26,7 @@
             </p>
         }
 
-        @if (voting && !Model.SignedIn)
+        @if (voting && Model.Me == null)
         {
             <a class="btn btn-default btn-block" href="/login?returnUrl=@Uri.EscapeDataString(url)" rel="nofollow">
                 <img src="~/imgs/steam.png" alt="" class="img-header-icon"> @L["Sign in with Steam to vote."]
@@ -42,12 +36,12 @@
         {
             if (Model.VoteObstacle != CoreConsts.BanReportVotesPausedMessage)
             {
-                <p class="text-muted">@L[Model.VoteObstacle]</p>
+                <p class="text-muted text-center">@L[Model.VoteObstacle]</p>
             }
         }
         else if (voting && Model.MyVote?.AnnulledAtUtc != null)
         {
-            <p class="text-danger">@L[CoreConsts.BanReportVoteAnnulledMessage]</p>
+            <p class="text-danger text-center">@L[CoreConsts.BanReportVoteAnnulledMessage]</p>
         }
         else if (voting)
         {
@@ -59,7 +53,7 @@
                     <span class="glyphicon glyphicon-@(mine?.InFavor == false ? "ok" : "thumbs-down")"></span> @L["No, do not ban"]
                 </button>
             </form>
-            <small class="text-muted">@(mine == null ? L["One vote per player. You can change it until the vote ends."] : mine.InFavor ? L["You voted in favor. You can change it until the vote ends."] : L["You voted against. You can change it until the vote ends."])</small>
+            <small class="text-muted ban-report-vote-note">@(mine == null ? L["One vote per player. You can change it until the vote ends."] : mine.InFavor ? L["You voted in favor. You can change it until the vote ends."] : L["You voted against. You can change it until the vote ends."])</small>
         }
 
         @if (voting)
@@ -72,6 +66,11 @@
                     <text>· @L["ends as soon as it has {0} votes", report.MinimumVotes]</text>
                 }
             </p>
+        }
+
+        @if (Model.Votes != null)
+        {
+            @await Html.PartialAsync("_Votes", Model)
         }
     </div>
 </div>

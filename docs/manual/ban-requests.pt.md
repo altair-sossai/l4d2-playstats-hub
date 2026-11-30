@@ -44,7 +44,7 @@ Você pode pedir um banimento quando:
 
 ## Votação
 
-Quando uma votação abre, todos recebem uma notificação. A página do pedido mostra o banimento proposto (o que ele impede e por quanto tempo), e cada jogador responde **Sim, banir** ou **Não, não banir**, sem texto. É um voto por jogador, que pode ser mudado até o fim da votação.
+Quando uma votação abre, todos recebem uma notificação. A página do pedido mostra o banimento proposto (o que ele impede e por quanto tempo), e cada jogador responde **Sim, banir** ou **Não, não banir**, sem texto. A mesma página coloca frente a frente os votos a favor e contra, com a foto e o nome de quem votou de cada lado embaixo do placar, e a sua foto com uma moldura amarela. É um voto por jogador, que pode ser mudado até o fim da votação.
 
 O jogador do pedido não vota. Um jogador banido dos servidores de jogo, impedido de votar em banimentos, ou com menos partidas do que o mínimo também não vota.
 
@@ -63,7 +63,7 @@ A votação aprova o banimento quando tem o mínimo de votos e a porcentagem a f
 | **Reabrir a votação** | Para uma votação que terminou antes do prazo: mantém os votos e continua até o fim do prazo, mesmo quando as votações terminam ao atingir o mínimo de votos. |
 | **Impedir … de pedir banimentos** | Abre a janela de banir com o jogador e **Pedir o banimento de um jogador** escolhidos. Você também pode recusar os pedidos pendentes dele. |
 
-Na aba **Votos**, os **Detalhes** de um voto também mostram aos administradores as **Contas relacionadas**: votantes, o jogador e quem pediu que compartilham um endereço IP. **Anular**, na mesma janela, tira um voto da conta, e **Contar de novo** o devolve.
+Um administrador abre um voto pela foto, e lê a data e as **Contas relacionadas**: votantes, o jogador e quem pediu que compartilham um endereço IP. **Anular**, na mesma janela, tira um voto da conta e o leva para **Votos anulados**, e **Contar de novo** o devolve.
 
 Um administrador não decide um pedido sobre si mesmo. Um pedido que espera a administração se encerra sozinho quando o jogador é banido de outra forma. Uma votação em andamento não: ela continua até o fim do prazo, quaisquer que sejam os votos, a não ser que um administrador a encerre ou que as votações terminem ao atingir o mínimo de votos (veja [Configurações](#configurações)).
 

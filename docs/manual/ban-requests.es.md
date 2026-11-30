@@ -44,7 +44,7 @@ Puedes pedir un baneo cuando:
 
 ## Votación
 
-Cuando se abre una votación, todos reciben una notificación. La página de la solicitud muestra el baneo propuesto (qué impide y por cuánto tiempo), y cada jugador responde **Sí, banear** o **No, no banear**, sin texto. Hay un voto por jugador, que se puede cambiar hasta el final de la votación.
+Cuando se abre una votación, todos reciben una notificación. La página de la solicitud muestra el baneo propuesto (qué impide y por cuánto tiempo), y cada jugador responde **Sí, banear** o **No, no banear**, sin texto. La misma página enfrenta los votos a favor y en contra, con la foto y el nombre de quien votó de cada lado debajo del marcador, y tu foto con un marco amarillo. Hay un voto por jugador, que se puede cambiar hasta el final de la votación.
 
 El jugador de la solicitud no vota. Un jugador baneado de los servidores de juego, impedido de votar en baneos, o con menos partidas que el mínimo tampoco vota.
 
@@ -63,7 +63,7 @@ La votación aprueba el baneo cuando tiene el mínimo de votos y el porcentaje a
 | **Reabrir la votación** | Para una votación que terminó antes del plazo: mantiene los votos y continúa hasta el final del plazo, aunque las votaciones terminen al alcanzar el mínimo de votos. |
 | **Impedir que … pida baneos** | Abre la ventana de banear con el jugador y **Pedir el baneo de un jugador** elegidos. También puedes rechazar sus solicitudes pendientes. |
 
-En la pestaña **Votos**, los **Detalles** de un voto también muestran a los administradores las **Cuentas relacionadas**: votantes, el jugador y quien lo pidió que comparten una dirección IP. **Anular**, en la misma ventana, quita un voto de la cuenta, y **Contar otra vez** lo devuelve.
+Un administrador abre un voto por la foto, y lee la fecha y las **Cuentas relacionadas**: votantes, el jugador y quien lo pidió que comparten una dirección IP. **Anular**, en la misma ventana, quita un voto de la cuenta y lo lleva a **Votos anulados**, y **Contar otra vez** lo devuelve.
 
 Un administrador no decide una solicitud sobre sí mismo. Una solicitud que espera a la administración se cierra sola cuando el jugador es baneado de otra forma. Una votación en curso no: continúa hasta el final del plazo, sean cuales sean los votos, salvo que un administrador la cierre o que las votaciones terminen al alcanzar el mínimo de votos (ver [Configuración](#configuración)).
 

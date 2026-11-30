@@ -8,7 +8,6 @@
   "Also refuse the pending requests of this player": "Também recusar os pedidos pendentes deste jogador",
   "Annul": "Anular",
   "Annul this vote? It no longer counts and the player cannot vote again on this request.": "Anular este voto? Ele deixa de contar e o jogador não pode votar de novo neste pedido.",
-  "Annulled": "Anulado",
   "Another active ban of this player already blocks part of what you chose. Edit that ban on the list instead.": "Outro banimento ativo deste jogador já impede parte do que você escolheu. Edite esse banimento na lista.",
   "Answer of the administration": "Resposta da administração",
   "Apply the ban": "Aplicar o banimento",
@@ -199,5 +198,7 @@
   "Change my vote": "Mudar voto",
   "If it ended now": "Se terminasse agora",
   "Time left": "Tempo restante",
-  "{0} left, until {1}": "faltam {0}, até {1}"
+  "{0} left, until {1}": "faltam {0}, até {1}",
+  "Annulled votes": "Votos anulados",
+  "Vote of {0}": "Voto de {0}"
 }

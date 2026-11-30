@@ -238,13 +238,26 @@ public class BanReportPagesTests
         Assert.Contains("You cannot vote on a request about yourself.", asAccused);
         Assert.DoesNotContain($"action=\"{url}/vote\"", asAccused);
         Assert.Contains("You voted in favor.", voted);
-        Assert.Contains($"data-voter-id=\"{Second}\"", voted);
+        Assert.DoesNotContain("admin-tabs", voted);
+        Assert.Contains($"ban-report-voter-me\" data-voter-id=\"{HubWebFactory.Player}\"", Side(voted, "yes"));
+        Assert.DoesNotContain($"data-voter-id=\"{Second}\"", Side(voted, "yes"));
+        Assert.Contains($"class=\"ban-report-voter\" data-voter-id=\"{Second}\"", Side(voted, "no"));
+        Assert.DoesNotContain("ban-report-voters-annulled", voted);
         Assert.DoesNotContain("/annul", voted);
         Assert.Contains("/annul", await administrator.GetStringAsync(url));
+
+        var theirVote = (await factory.RunAsync(services => services.GetRequiredService<IBanReportVoteService>().AllAsync(report.Id))).Single(vote => vote.VoterId == Second);
+        var annulled = await HubWebFactory.PostFormAsync(administrator, url, $"{admin}/votes/{theirVote.Id}/annul", new Dictionary<string, string> { ["annulled"] = "true" });
+        var afterAnnulled = await player.GetStringAsync(url);
+
+        Assert.AreEqual(url, annulled.Headers.Location!.OriginalString);
+        Assert.DoesNotContain("data-voter-id", Side(afterAnnulled, "no"));
+        Assert.Contains($"data-voter-id=\"{Second}\"", Side(afterAnnulled, "annulled"));
 
         await factory.SaveAsync(new BanReportSettings { ShowVoterNames = false });
 
         Assert.DoesNotContain("data-voter-id", await player.GetStringAsync(url));
+        Assert.Contains("ban-report-versus", await player.GetStringAsync(url));
         Assert.Contains("data-voter-id", await administrator.GetStringAsync(url));
     }
 
@@ -349,6 +362,17 @@ public class BanReportPagesTests
         Assert.Contains("name=\"VotingHours\" type=\"number\" min=\"1\" max=\"720\" value=\"720\"", page);
         Assert.Contains("name=\"MinimumPercent\" type=\"number\" min=\"1\" max=\"100\" value=\"100\"", page);
         Assert.Contains("<option value=\"true\" selected=\"selected\">", page);
+    }
+
+    private static string Side(string page, string side)
+    {
+        var start = page.IndexOf($"ban-report-voters-{side}\"", StringComparison.Ordinal);
+
+        Assert.AreNotEqual(-1, start, side);
+
+        var end = page.IndexOf("<div class=\"ban-report-voters ", start, StringComparison.Ordinal);
+
+        return end == -1 ? page[start..] : page[start..end];
     }
 
     private static async Task<HubWebFactory> CreateAsync()

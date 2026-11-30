@@ -19,11 +19,6 @@ public static class BanReportUrls
         return $"{AppConsts.BanReportsUrl}/{reportId}";
     }
 
-    public static string Votes(int reportId, int page = 1)
-    {
-        return QueryUrl.Build(Details(reportId), (AppConsts.AdminTabQuery, AppConsts.BanReportsVotesTab), (AppConsts.AdminPageQuery, page));
-    }
-
     public static string AdminPage(string? search, int page)
     {
         return QueryUrl.Build(AppConsts.BanReportsAdminUrl, (AppConsts.SearchQuery, search), (AppConsts.AdminPageQuery, page));

@@ -385,8 +385,8 @@ public class BanReportTests
         foreach (var voter in new[] { Alice, Second, Third })
             await VoteAsync(hub, report.Id, voter, true);
 
-        var votes = await hub.RunAsync(services => Votes(services).PageAsync(report.Id, 1, 20));
-        var fake = votes.Items.Single(vote => vote.VoterId == Third);
+        var votes = await hub.RunAsync(services => Votes(services).AllAsync(report.Id));
+        var fake = votes.Single(vote => vote.VoterId == Third);
 
         await hub.RunAsync(services => Votes(services).AnnulAsync(report.Id, fake.Id, true, HubWebFactory.Administrator));
 

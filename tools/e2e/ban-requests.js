@@ -103,7 +103,7 @@ async function vote(browser, player, id, inFavor) {
 }
 
 function tally(browser) {
-    return browser.eval(`Array.from(document.querySelectorAll('.ban-report-voting .ban-report-counts strong')).map(item => Number(item.innerText)).join('-')`);
+    return browser.eval(`Array.from(document.querySelectorAll('.ban-report-voting .ban-report-versus strong')).map(item => Number(item.innerText)).join('-')`);
 }
 
 async function setPause(browser, pause, allowed, message = '') {
@@ -264,6 +264,16 @@ function banRequestChecks(context) {
                 await vote(browser, voters[3], voting, false);
                 await shot(browser, context, 'ban-requests-voting');
 
+                for (const width of [desktop, phone]) {
+                    await as(browser, voters[3].id, `/bans/requests/${voting}`, width);
+
+                    const sides = await browser.eval(`(() => { const ids = side => Array.from(document.querySelectorAll('.ban-report-voters-' + side + ' .ban-report-voter')).map(item => item.getAttribute('data-voter-id')).sort().join(); const box = selector => document.querySelector(selector).getBoundingClientRect(); const yes = box('.ban-report-voters-yes'), no = box('.ban-report-voters-no'); const names = Array.from(document.querySelectorAll('.ban-report-voter-name')); return { tabs: !!document.querySelector('.ban-report-voting').closest('.tab-pane'), yes: ids('yes'), no: ids('no'), facing: yes.right <= no.left && Math.abs(yes.top - no.top) < 2, named: names.length === 4 && names.every(item => item.getBoundingClientRect().height > 0), mine: document.querySelectorAll('.ban-report-voters-no .ban-report-voter-me').length, ballot: Array.from(document.querySelectorAll('.ban-report-ballot button')).every(item => item.scrollWidth <= item.clientWidth + 1) }; })()`);
+
+                    expect(!sides.tabs && sides.yes === voters.slice(0, 3).map(item => item.id).sort().join() && sides.no === voters[3].id && sides.facing && sides.named && sides.mine === 1 && sides.ballot, `The voters at ${width}px show ${JSON.stringify(sides)}`);
+                    await noHorizontalScroll(browser, `The request at ${width}px`);
+                    await shot(browser, context, `ban-requests-versus-${width}`);
+                }
+
                 await as(browser, voters[0].id, '/bans?tab=open', phone);
                 expect(await browser.eval(`(() => { const row = document.querySelector('#tab-open .ban-report-row[data-report-id="${voting}"]'); const mine = Array.from(row.querySelectorAll('.ban-report-mine')).filter(item => item.getBoundingClientRect().width > 0); return mine.length === 1 && mine[0].classList.contains('text-danger') && !row.querySelector('.btn-eye').classList.contains('btn-success'); })()`), 'The list does not show the own vote');
                 await noHorizontalScroll(browser, 'The list with the own vote');
@@ -282,12 +292,12 @@ function banRequestChecks(context) {
                 expect(await browser.eval(`!document.querySelector('.ban-report-ballot')`) && await says(browser, 'Back tomorrow') && await says(browser, 'Paused'), 'The paused votes still take votes, or do not say why');
                 await setPause(browser, pauses.find(pause => pause.action === 'BanVotes'), true);
 
-                await as(browser, fixtures.admin, `/bans/requests/${voting}?tab=votes`);
-                await openDetails(browser, `tr[data-voter-id="${voters[3].id}"]`);
+                await as(browser, fixtures.admin, `/bans/requests/${voting}`);
+                await openDetails(browser, `.ban-report-voters-no [data-voter-id="${voters[3].id}"]`);
                 await browser.submit('#details-modal form button');
                 await ok(browser, 'Annulling a vote');
                 expect(await tally(browser) === '3-0', `Annulling the vote against leaves ${await tally(browser)}`);
-                await openDetails(browser, `tr[data-voter-id="${voters[3].id}"]`);
+                await openDetails(browser, `.ban-report-voters-annulled [data-voter-id="${voters[3].id}"]`);
                 await browser.submit('#details-modal form button');
                 expect(await tally(browser) === '3-1', 'The annulled vote was not counted again');
                 await shot(browser, context, 'ban-requests-votes-admin');

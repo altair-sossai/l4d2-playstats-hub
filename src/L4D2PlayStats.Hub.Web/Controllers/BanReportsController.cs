@@ -48,9 +48,9 @@ public class BanReportsController(
     }
 
     [HttpGet(AppConsts.BanReportsUrl + "/{reportId:int}")]
-    public async Task<IActionResult> Details(int reportId, int page = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Details(int reportId, CancellationToken cancellationToken = default)
     {
-        var model = await viewService.PageAsync(reportId, page, cancellationToken);
+        var model = await viewService.PageAsync(reportId, cancellationToken);
 
         return model == null ? NotFound() : View(model);
     }

@@ -13,12 +13,12 @@ public class BanReportPageModel
     public required string Requester { get; init; }
     public required BanReportTally Tally { get; init; }
     public required PlayerEncounters Encounters { get; init; }
-    public required PagedListModel<BanReportVoteRow>? Votes { get; init; }
+    public required IReadOnlyList<BanReportVoteRow>? Votes { get; init; }
     public required BanReportVote? MyVote { get; init; }
     public required string? VoteObstacle { get; init; }
     public required BanReportSettings Settings { get; init; }
     public required BanScopes Available { get; init; }
-    public required bool SignedIn { get; init; }
+    public required long? Me { get; init; }
     public required bool Administrator { get; init; }
     public required bool Decides { get; init; }
     public required bool Reopens { get; init; }

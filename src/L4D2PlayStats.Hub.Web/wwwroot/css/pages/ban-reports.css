@@ -24,15 +24,147 @@
     margin-bottom: 15px;
 }
 
-.ban-report-ballot {
-    display: flex;
-    flex-wrap: wrap;
+.ban-report-versus {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
     gap: 10px;
+    text-align: center;
+}
+
+.ban-report-side > span,
+.ban-report-side > small,
+.ban-report-side > strong {
+    display: block;
+}
+
+.ban-report-side > span {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.ban-report-side > strong {
+    font-size: 56px;
+    line-height: 1.1;
+}
+
+.ban-report-side > small {
+    font-size: 14px;
+}
+
+.ban-report-x {
+    font-size: 32px;
+    opacity: .5;
+}
+
+.ban-report-now,
+.ban-report-until,
+.ban-report-vote-note {
+    text-align: center;
+}
+
+.ban-report-vote-note {
+    display: block;
+}
+
+.ban-report-ballot,
+.ban-report-sides {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ban-report-ballot {
+    gap: 16px;
     margin-bottom: 8px;
 }
 
-.ban-report-ballot .btn {
-    flex: 1 1 150px;
+    .ban-report-ballot .btn {
+        white-space: normal;
+    }
+
+.ban-report-sides {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(128, 128, 128, .3);
+}
+
+.ban-report-voters {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ban-report-voter {
+    position: relative;
+    width: 76px;
+    text-align: center;
+}
+
+    .ban-report-voter > a,
+    .ban-report-voter > button {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+    }
+
+    .ban-report-voter img {
+        display: block;
+        width: 52px;
+        height: 52px;
+        margin: 0 auto 4px;
+        border: 2px solid rgba(128, 128, 128, .5);
+        border-radius: 5px;
+    }
+
+    .ban-report-voter .label {
+        position: absolute;
+        top: -4px;
+        right: 0;
+    }
+
+.ban-report-voters-yes img {
+    border-color: #c9302c;
+}
+
+.ban-report-voters-no img {
+    border-color: #3c763d;
+}
+
+.ban-report-sides > .ban-report-voters {
+    padding: 4px 16px;
+}
+
+.ban-report-sides > .ban-report-voters-no {
+    border-left: 1px solid rgba(128, 128, 128, .3);
+}
+
+.ban-report-voters-annulled {
+    margin-top: 8px;
+    opacity: .55;
+}
+
+.ban-report-voter-me img {
+    box-shadow: 0 0 0 3px #f0ad4e;
+}
+
+.ban-report-voter-name {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.ban-report-annulled {
+    margin-top: 15px;
+    text-align: center;
 }
 
 .ban-report-proposal {
@@ -285,5 +417,46 @@
     .ban-report-action {
         width: 1px;
         white-space: nowrap;
+    }
+}
+
+.ban-report-voting .ban-report-bar {
+    height: 12px;
+    margin: 10px 0 15px;
+}
+
+@media screen and (max-width: 700px) {
+    .ban-report-side > strong {
+        font-size: 44px;
+    }
+
+    .ban-report-ballot {
+        gap: 10px;
+    }
+
+    .ban-report-sides > .ban-report-voters {
+        padding: 4px 2px;
+    }
+
+    .ban-report-ballot .btn {
+        padding: 10px 6px;
+        font-size: 15px;
+    }
+
+    .ban-report-voters {
+        gap: 8px 3px;
+    }
+
+    .ban-report-voter {
+        width: 46px;
+    }
+
+        .ban-report-voter img {
+            width: 44px;
+            height: 44px;
+        }
+
+    .ban-report-voter-name {
+        font-size: 11px;
     }
 }

@@ -44,7 +44,7 @@ You can ask for a ban when:
 
 ## Voting
 
-When a vote opens, everyone gets a notification. The page of the request shows the proposed ban (what it blocks and for how long), and each player answers **Yes, ban** or **No, do not ban**, with no text. There is one vote per player, and it can be changed until the vote ends.
+When a vote opens, everyone gets a notification. The page of the request shows the proposed ban (what it blocks and for how long), and each player answers **Yes, ban** or **No, do not ban**, with no text. The same page faces the votes in favor and against, with the photo and the name of who voted on each side under the totals, and your own photo with a yellow frame. There is one vote per player, and it can be changed until the vote ends.
 
 The player of the request does not vote. A player banned from the game servers, banned from voting on bans, or with fewer matches than the minimum does not vote either.
 
@@ -63,7 +63,7 @@ The vote approves the ban when it has the minimum of votes and the percentage in
 | **Open the vote again** | For a vote that ended before its deadline: keeps the votes and goes on until the deadline, even when the votes end with the minimum votes. |
 | **Block … from asking for bans** | Opens the ban window with the player and **Ask for the ban of a player** chosen. You can also refuse the pending requests of that player. |
 
-In the **Votes** tab, the **Details** of a vote also show the administrators the **Related accounts**: voters, the player and who asked that share an IP address. **Annul**, in the same window, takes a vote out of the count, and **Count again** puts it back.
+An administrator opens a vote by its photo, and reads its date and the **Related accounts**: voters, the player and who asked that share an IP address. **Annul**, in the same window, takes a vote out of the count and moves it to **Annulled votes**, and **Count again** puts it back.
 
 An administrator does not decide a request about themselves. A request that waits for the administration closes by itself when the player is banned in another way. A vote in progress does not: it goes on until its deadline, whatever the votes, unless an administrator ends it or the votes end with the minimum votes (see [Settings](#settings)).
 

@@ -58,14 +58,14 @@ public class BanReportVoteService(
         });
     }
 
-    public Task<Page<BanReportVote>> PageAsync(int reportId, int page, int size, CancellationToken cancellationToken = default)
+    public Task<List<BanReportVote>> AllAsync(int reportId, CancellationToken cancellationToken = default)
     {
         return Votes()
             .AsNoTracking()
             .Where(vote => vote.ReportId == reportId)
             .OrderByDescending(vote => vote.ChangedAtUtc ?? vote.CreatedAtUtc)
             .ThenByDescending(vote => vote.Id)
-            .ToPageAsync(page, size, cancellationToken);
+            .ToListAsync(cancellationToken);
     }
 
     public Task<BanReportVote?> OfVoterAsync(int reportId, long voterId, CancellationToken cancellationToken = default)

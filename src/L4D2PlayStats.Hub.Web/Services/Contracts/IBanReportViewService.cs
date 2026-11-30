@@ -9,6 +9,6 @@ public interface IBanReportViewService
 {
     Task<BanReportsIndexModel> IndexAsync(bool ask, long? player, int openPage, int closedPage, int minePage, CancellationToken cancellationToken = default);
     Task<PagedListModel<BanReportRow>> RowsAsync(Page<BanReport> reports, CancellationToken cancellationToken = default);
-    Task<BanReportPageModel?> PageAsync(int reportId, int page, CancellationToken cancellationToken = default);
+    Task<BanReportPageModel?> PageAsync(int reportId, CancellationToken cancellationToken = default);
     Task<BanReportButtonModel?> ButtonAsync(long communityId, CancellationToken cancellationToken = default);
 }

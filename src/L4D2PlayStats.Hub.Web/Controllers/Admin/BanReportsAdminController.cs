@@ -89,14 +89,14 @@ public class BanReportsAdminController(
     }
 
     [HttpPost("{reportId:int}/votes/{voteId:int}/annul")]
-    public Task<IActionResult> Annul(int reportId, int voteId, bool annulled, int page, CancellationToken cancellationToken)
+    public Task<IActionResult> Annul(int reportId, int voteId, bool annulled, CancellationToken cancellationToken)
     {
-        return Run(reportId, () => voteService.AnnulAsync(reportId, voteId, annulled, currentUser.CommunityId, cancellationToken), BanReportUrls.Votes(reportId, page));
+        return Run(reportId, () => voteService.AnnulAsync(reportId, voteId, annulled, currentUser.CommunityId, cancellationToken));
     }
 
-    private Task<IActionResult> Run(int reportId, Func<Task> action, string? url = null)
+    private Task<IActionResult> Run(int reportId, Func<Task> action)
     {
-        return RunAsync<BanReportException>(action, () => Redirect(url ?? BanReportUrls.Details(reportId)));
+        return RunAsync<BanReportException>(action, () => Redirect(BanReportUrls.Details(reportId)));
     }
 
     private async Task<BanProposal> ProposalAsync(BanReportDecisionForm form, CancellationToken cancellationToken)

@@ -1,0 +1,7 @@
+@model BanReportVoteRow
+<img src="@AppConsts.AvatarUrl@Model.Vote.VoterId" alt="" loading="lazy" onerror="imgOnError(this)"/>
+@if (Model.Related.Count > 0)
+{
+    <span class="label label-warning" title="@L["Related accounts"]: @string.Join(", ", Model.Related)"><span class="glyphicon glyphicon-link"></span> @Model.Related.Count</span>
+}
+<span class="ban-report-voter-name">@Model.Name</span>

@@ -7,7 +7,7 @@ public interface IBanReportVoteService
 {
     Task<BanReportTally> TallyAsync(int reportId, CancellationToken cancellationToken = default);
     Task<Dictionary<int, BanReportTally>> TalliesAsync(IReadOnlyCollection<int> reportIds, CancellationToken cancellationToken = default);
-    Task<Page<BanReportVote>> PageAsync(int reportId, int page, int size, CancellationToken cancellationToken = default);
+    Task<List<BanReportVote>> AllAsync(int reportId, CancellationToken cancellationToken = default);
     Task<BanReportVote?> OfVoterAsync(int reportId, long voterId, CancellationToken cancellationToken = default);
     Task<Dictionary<int, bool>> AllOfVoterAsync(IReadOnlyCollection<int> reportIds, long voterId, CancellationToken cancellationToken = default);
     Task<Dictionary<long, HashSet<long>>> RelatedAsync(int reportId, CancellationToken cancellationToken = default);

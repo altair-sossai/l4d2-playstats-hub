@@ -1,0 +1,23 @@
+@model BanReportPageModel
+@{
+    var report = Model.Report;
+    var tally = Model.Tally;
+}
+<div class="ban-report-versus">
+    <div class="ban-report-side text-danger">
+        <span><span class="glyphicon glyphicon-thumbs-up"></span> @L["In favor"]</span>
+        <strong>@tally.Yes</strong>
+        <small>@tally.YesPercent%</small>
+    </div>
+    <span class="ban-report-x" aria-hidden="true">×</span>
+    <div class="ban-report-side text-success">
+        <span><span class="glyphicon glyphicon-thumbs-down"></span> @L["Against"]</span>
+        <strong>@tally.No</strong>
+        <small>@tally.NoPercent%</small>
+    </div>
+</div>
+<div class="ban-report-bar" title="@L["{0} in favor, {1} against", tally.Yes, tally.No]">
+    <span class="ban-report-bar-yes" style="width: @(tally.YesPercent)%"></span>
+    <span class="ban-report-bar-no" style="width: @(tally.NoPercent)%"></span>
+    <i style="left: @(report.MinimumPercent)%" title="@L["needs {0} votes and {1}% in favor", report.MinimumVotes, report.MinimumPercent]"></i>
+</div>
