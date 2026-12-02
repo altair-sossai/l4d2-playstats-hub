@@ -55,5 +55,13 @@
   "Your Steam account can play on our servers without the Anti-Cheat.": "Sua conta Steam pode jogar nos nossos servidores sem o Anti-Cheat.",
   "Add this player to the list?": "Adicionar este jogador à lista?",
   "Save the mode of the Anti-Cheat? It applies at once to every player who joins the servers.": "Salvar o modo do Anti-Cheat? Ele vale na hora para todos os jogadores que entram nos servidores.",
-  "Save the settings of the Anti-Cheat?": "Salvar as configurações do Anti-Cheat?"
+  "Save the settings of the Anti-Cheat?": "Salvar as configurações do Anti-Cheat?",
+  "Generate a new service key? The current key stops working at once, so the Anti-Cheat service must receive the new one.": "Gerar uma nova chave de serviço? A chave atual para de funcionar na hora, então o serviço do Anti-Cheat precisa receber a nova.",
+  "Generate the service key of the Anti-Cheat?": "Gerar a chave de serviço do Anti-Cheat?",
+  "Anti-Cheat service key": "Chave de serviço do Anti-Cheat",
+  "The Anti-Cheat service uses this key to check the token of each game server and to list the game servers in the Anti-Cheat program. Put it in Hub:ServiceKey in the settings of the service.": "O serviço do Anti-Cheat usa esta chave para conferir o token de cada servidor de jogo e para listar os servidores de jogo no programa do Anti-Cheat. Coloque-a em Hub:ServiceKey nas configurações do serviço.",
+  "Copy the key now. It is shown only once; if you lose it, generate a new one.": "Copie a chave agora. Ela aparece uma única vez; se você perdê-la, gere uma nova.",
+  "A key is set. It is not stored in readable form; generate a new one if you need it again.": "Há uma chave definida. Ela não fica guardada de forma legível; gere uma nova se precisar dela de novo.",
+  "No key yet: the Anti-Cheat service cannot reach this site until one is generated.": "Nenhuma chave ainda: o serviço do Anti-Cheat não consegue falar com este site até que uma seja gerada.",
+  "Generate key": "Gerar chave"
 }

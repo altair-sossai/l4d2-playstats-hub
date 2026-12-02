@@ -117,6 +117,7 @@ The same panel appears in the wizard and on the page of each game server in the 
 | First statistics file received | At least one statistics file arrived. The number of files is shown. |
 | Live match data arriving | The live server data arrived at least once. Shown only with the live server module. |
 | Weapon skins plugin loaded | `l4d2_weapon_skins` is loaded. Shown only with the skin shop module. |
+| Server ID in l4d2_server_id matches this server | The `l4d2_server_id` of the game server is the identifier of its token. Shown only when the game server sets `l4d2_server_id`, for several game servers on one installation. When it is red, a red alert says that two game servers may have their files swapped, which mixes their statistics. See [Several game servers on one installation](../game-server.md#several-game-servers-on-one-installation). |
 
 The same checks can be run from the game server console with `sm_playstats_test`. [Connecting a game server](../game-server.md) lists what to do for each problem.
 

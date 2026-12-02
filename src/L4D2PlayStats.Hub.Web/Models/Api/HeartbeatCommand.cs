@@ -2,6 +2,7 @@ namespace L4D2PlayStats.Hub.Web.Models.Api;
 
 public class HeartbeatCommand
 {
+    public string? ServerId { get; set; }
     public string? Hostname { get; set; }
     public string? Map { get; set; }
     public string? Configuration { get; set; }

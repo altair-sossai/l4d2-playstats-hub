@@ -9,6 +9,8 @@
 #define PLAYSTATS_HUB_URL_CVAR "playstats_url"
 #define PLAYSTATS_HUB_TOKEN_CVAR "playstats_token"
 #define PLAYSTATS_HUB_PUBLIC_URL_CVAR "playstats_public_url"
+#define PLAYSTATS_HUB_SERVER_ID_CVAR "l4d2_server_id"
+#define PLAYSTATS_HUB_SERVER_ID_LENGTH 64
 #define PLAYSTATS_HUB_AUTHORIZATION_HEADER "Authorization"
 #define PLAYSTATS_HUB_CONTENT_TYPE_HEADER "Content-Type"
 #define PLAYSTATS_HUB_CONTENT_TYPE_LOWERCASE_HEADER "content-type"
@@ -56,12 +58,26 @@ static const char g_sPlayStatsHubPlugins[][] =
 static ConVar g_hPlayStatsHubUrl;
 static ConVar g_hPlayStatsHubToken;
 static ConVar g_hPlayStatsHubPublicUrl;
+static ConVar g_hPlayStatsHubServerId;
 
 stock void PlayStatsHub_CreateConVars()
 {
     g_hPlayStatsHubUrl = CreateConVar(PLAYSTATS_HUB_URL_CVAR, "", "Address of the L4D2 PlayStats Hub site, without a trailing slash");
     g_hPlayStatsHubToken = CreateConVar(PLAYSTATS_HUB_TOKEN_CVAR, "", "Token of this game server on the L4D2 PlayStats Hub site, in the form <identifier>:<key>", FCVAR_PROTECTED);
     g_hPlayStatsHubPublicUrl = CreateConVar(PLAYSTATS_HUB_PUBLIC_URL_CVAR, "", "Address of the site shown to players in chat, without a trailing slash. When empty, playstats_url is used");
+    g_hPlayStatsHubServerId = CreateConVar(PLAYSTATS_HUB_SERVER_ID_CVAR, "", "Identifier of this game server on the L4D2 PlayStats Hub site, used when several game servers share one installation. When set, the statistics files are read from logs/<identifier>");
+}
+
+stock void PlayStatsHub_GetServerId(char[] buffer, int maxlength)
+{
+    buffer[0] = '\0';
+
+    ConVar serverId = g_hPlayStatsHubServerId != null ? g_hPlayStatsHubServerId : FindConVar(PLAYSTATS_HUB_SERVER_ID_CVAR);
+    if (serverId == null)
+        return;
+
+    serverId.GetString(buffer, maxlength);
+    TrimString(buffer);
 }
 
 stock void PlayStatsHub_HookChange(ConVarChanged callback)
@@ -237,6 +253,10 @@ stock void PlayStatsHub_SetConVarString(JSONObject target, const char[] key, con
 stock JSONObject PlayStatsHub_BuildHeartbeat()
 {
     JSONObject heartbeat = new JSONObject();
+
+    char serverId[PLAYSTATS_HUB_SERVER_ID_LENGTH];
+    PlayStatsHub_GetServerId(serverId, sizeof(serverId));
+    heartbeat.SetString("serverId", serverId);
 
     PlayStatsHub_SetConVarString(heartbeat, "hostname", PLAYSTATS_HUB_HOSTNAME_CVAR);
 

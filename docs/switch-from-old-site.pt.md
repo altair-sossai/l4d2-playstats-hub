@@ -165,7 +165,7 @@ Precisa existir só uma cópia de cada plugin. Nenhum dos cinco pode ficar em ou
 | Arquivo | Mudança |
 |---|---|
 | `cfg/cfgogl/zonemod/shared_cvars.cfg` e `cfg/cfgogl/neomod/shared_cvars.cfg` | Apague `confogl_addcvar playstats_url ...`, a API antiga, que faria os cinco plugins apontarem de volta para ela em toda partida, e `confogl_addcvar ranking_url ...`, que não existe mais. Mantenha as outras linhas: `patent_icon_enabled`, `weapon_skins_*`, `gameinfo_*` e `anti_cheat_*` funcionam como antes. |
-| `cfg/server_secrets.cfg` | Apague `playstats_access_token`. Adicione `playstats_url` e `playstats_token` (abaixo). Defina `l4d2_web_secret` com o mesmo token do `playstats_token`. |
+| `cfg/server_secrets.cfg` | Apague `playstats_access_token`. Adicione `playstats_url` e `playstats_token` (abaixo). |
 | `cfg/server.cfg` | Defina `l4d2_web_url` com o endereço do site novo. Se quiser, adicione `sm plugins load optional/l4d2_playstats_sync.smx` no fim, para que o site veja o servidor enquanto nenhum modo de partida está carregado. |
 | `cfg/sharedplugins.cfg` | Opcional: as linhas `sm plugins load` do [Passo 5](game-server.pt.md#passo-5-carregue-os-plugins-nos-seus-modos-de-partida), para os modos de partida que ainda não carregam estes plugins (no `l4d2-zone-server`, todos os modos menos ZoneMod e NeoMod). |
 
@@ -174,7 +174,6 @@ As linhas para o `cfg/server_secrets.cfg`, com o token do servidor de jogo (no l
 ```text
 playstats_url "http://124.198.128.43:5090"
 playstats_token "l4d2-com-br-competitive:3f9c…"
-l4d2_web_secret "l4d2-com-br-competitive:3f9c…"
 ```
 
 E a linha para o `cfg/server.cfg`:
@@ -184,10 +183,10 @@ sm_cvar l4d2_web_url "http://124.198.128.43:5090"
 ```
 
 - `playstats_url` é um endereço HTTP simples, então o navegador dentro do jogo também o abre e o `playstats_ingame_url` pode ficar vazio.
-- `l4d2_web_url` e `l4d2_web_secret` são lidos só pelo plugin de anti-cheat (1.5.0 ou mais novo), para as listas de [Quem precisa usar o Anti-Cheat](manual/anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat). As listas antigas não são copiadas: adicione os jogadores de novo no site novo antes de ligar o anti-cheat.
+- `l4d2_web_url` é lido só pelo plugin de anti-cheat (1.7.0 ou mais novo, que pega o token do `playstats_token`; as versões anteriores também precisavam de `l4d2_web_secret` com o mesmo token), para as listas de [Quem precisa usar o Anti-Cheat](manual/anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat). As listas antigas não são copiadas: adicione os jogadores de novo no site novo antes de ligar o anti-cheat.
 - Deixe o `playstats_public_url` desligado por enquanto. Ele é definido na Parte 3; antes disso, o chat mandaria os jogadores para a loja do site antigo.
 - Com estas linhas no arquivo de segredos, você não precisa do `exec playstats.cfg`: o resto do `cfg/playstats.cfg` só mostra os padrões, e os modos de partida do `l4d2-zone-server` já definem o `sm_stats_writestats`.
-- Nunca defina `playstats_token` ou `l4d2_web_secret` com `confogl_addcvar`: o Confogl mostra no chat os valores que ele acompanha.
+- Nunca defina `playstats_token` com `confogl_addcvar`: o Confogl mostra no chat os valores que ele acompanha.
 
 ### Confira
 

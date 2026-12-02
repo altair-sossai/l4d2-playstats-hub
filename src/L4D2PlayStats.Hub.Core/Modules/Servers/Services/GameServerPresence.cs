@@ -52,12 +52,15 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         var lastSeen = _lastSeen.TryGetValue(server.Id, out var seen) ? seen : server.LastSeenAtUtc;
         var invalidKey = _invalidKeys.TryGetValue(server.PublicId, out var invalid) ? invalid : (DateTime?)null;
 
+        var signal = _signals.GetValueOrDefault(server.Id);
+
         var status = new GameServerStatus
         {
             LastSeenAtUtc = lastSeen,
             Responding = lastSeen != null && now - lastSeen.Value <= TimeSpan.FromSeconds(liveSettings.Current.OnlineWindowInSeconds),
             InvalidKeyAtUtc = invalidKey,
-            Signal = _signals.GetValueOrDefault(server.Id),
+            Signal = signal,
+            ServerIdMatches = ServerIdMatches(server, signal),
             LastStatisticsAtUtc = _lastStatistics.TryGetValue(server.Id, out var statistics) ? statistics : null,
             LastLiveDataAtUtc = _lastLiveData.TryGetValue(server.Id, out var liveData) ? liveData : null
         };
@@ -86,6 +89,14 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         _lastStatistics.TryRemove(server.Id, out _);
         _lastLiveData.TryRemove(server.Id, out _);
         _invalidKeys.TryRemove(server.PublicId, out _);
+    }
+
+    private static bool? ServerIdMatches(GameServer server, GameServerSignal? signal)
+    {
+        if (string.IsNullOrWhiteSpace(signal?.ServerId))
+            return null;
+
+        return string.Equals(signal.ServerId.Trim(), server.PublicId, StringComparison.Ordinal);
     }
 
     private bool Touch(int serverId)

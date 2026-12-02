@@ -36,7 +36,7 @@ The texts of the page are part of the site and are translated with it.
 
 ## For administrators
 
-**Administration > Anti-Cheat settings** has the usage mode, the list of players of that mode and the addresses of the page.
+**Administration > Anti-Cheat settings** has the usage mode, the list of players of that mode, the addresses of the page and the key of the Anti-Cheat service.
 
 ![The Anti-Cheat settings](../images/en/admin-anti-cheat.webp)
 
@@ -51,6 +51,8 @@ The texts of the page are part of the site and are translated with it.
 |---|---|
 | Anti-Cheat service address | Optional. The page asks this service for the latest version, its size, its date and its checksum. Must start with `https://`. |
 | Download address | Used when the service does not answer or is not set. Must start with `https://`. |
+
+The **Anti-Cheat service key** panel, on the same tab, creates the key the Anti-Cheat service uses to check the token of each game server and to list the game servers in the server picker of the Anti-Cheat program. **Generate key** shows it only once: copy it into `Hub:ServiceKey` in the settings of the service. The site keeps only a hash of it, so a lost key cannot be shown again; **Generate a new key** replaces it, and the old one stops working at once. Until a key is generated, the service cannot reach the site. See [The Anti-Cheat service key](../game-server.md#the-anti-cheat-service-key).
 
 **Open the Anti-Cheat page** shows the result. Turn the page and the settings on or off in [Modules](administration.md#modules); when the module is off, the menu items disappear, the pages answer as not found, and the anti-cheat plugin gets no mode or lists from the site.
 

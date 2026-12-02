@@ -54,7 +54,7 @@ Os arquivos `.smx` do repositório são sempre o resultado da compilação dos f
 | `l4d2_ranking` | Abre a página do ranking dentro do jogo com `!ranking` e a página de comandos com `!comandos` ou `!commands`, e o ranking sozinho para os jogadores que entram antes de uma partida começar. | Ranking | REST in Pawn, left4dhooks |
 | `l4d2_show_patent_icon` | Mostra o ícone da patente de cada jogador acima da cabeça antes de uma partida começar. | Ranking | REST in Pawn, left4dhooks, os sprites das patentes |
 | `l4d2_weapon_skins` | Aplica as skins de armas que os jogadores compraram na loja. | Loja de skins de armas | REST in Pawn, os modelos e materiais das skins |
-| `l4d2_bans` | Envia ao site os banimentos dados no servidor (`sm_ban`, `sm_addban`, votações, outros plugins) e o `sm_unban`, consulta o site sobre cada jogador que se conecta e expulsa os banidos. | Banimentos | REST in Pawn |
+| `l4d2_bans` | Envia ao site os banimentos dados no servidor (`sm_ban`, `sm_addban`, votações, outros plugins) e o `sm_unban`, consulta o site sobre cada jogador que se conecta e expulsa os banidos. Os banimentos que ele aplica ficam na memória do servidor: desde a 1.0.1 ele não roda mais o `writeid`, então não reescreve o `cfg/banned_user.cfg`. | Banimentos | REST in Pawn |
 
 Só o `l4d2_playstats_sync` é obrigatório. Cada um dos outros funciona sem os demais; apague o `.smx` de um plugin que você não quer antes de copiar a pasta, ou depois.
 
@@ -107,6 +107,7 @@ Você pode mudar (cada linha está desligada no arquivo, e o plugin usa o padrã
 |---|---|---|---|---|
 | `playstats_public_url` | `l4d2_ranking`, `l4d2_weapon_skins` | vazio | Um endereço, sem barra no fim | Endereço do site que os jogadores leem no chat: a dica do ranking e o link da loja de skins. Vazio significa `playstats_url`. Defina quando os plugins chegam ao site por um endereço IP mas os jogadores o conhecem por um nome, por exemplo `https://stats.example.com`. |
 | `playstats_ingame_url` | `l4d2_ranking` | vazio | Um endereço, sem barra no fim | Endereço que o navegador do jogo abre. Vazio significa `playstats_url`. Use um endereço `http://` simples quando o painel fica em branco (veja abaixo). |
+| `l4d2_server_id` | `l4d2_playstats_sync` (2.0.3 ou mais novo); também o `l4d2_playstats` do l4d2-zone-server (1.1.5 ou mais novo) | vazio | O identificador deste servidor de jogo no site, a parte do token antes do `:`; só letras, números, `-` e `_` | Só para vários servidores de jogo que dividem uma instalação (a mesma pasta `addons/sourcemod`), cada um com o seu token. Os arquivos de estatísticas são lidos de `addons/sourcemod/logs/<identificador>/` em vez de `logs/`, e o site confere o valor com o token. Precisa do `l4d2_playstats` do [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server), que grava nessa pasta; o do L4D2 Competitive Rework sempre grava em `logs/`, então deixe vazio com ele. Veja [Vários servidores de jogo em uma instalação](../docs/game-server.pt.md#vários-servidores-de-jogo-em-uma-instalação). |
 | `ranking_show_motd_panel` | `l4d2_ranking` | `1` | `0` ou `1` | `0` impede o plugin de abrir qualquer página, mesmo com `!ranking`, `!comandos` ou `!commands`. |
 | `ranking_motd_path` | `l4d2_ranking` | `/` | Um caminho que começa com `/` | Página que o `!ranking` abre, a partir da raiz do site: `/` é o ranking da página inicial, `/ingame` as páginas compactas do jogo. |
 | `ranking_commands_path` | `l4d2_ranking` | `/ingame/commands` | Um caminho que começa com `/` | Página que o `!comandos` e o `!commands` abrem, a partir da raiz do site. |
@@ -216,11 +217,11 @@ As skins que um jogador pode escolher vêm do site: o `weapon_skins.cfg` liga o 
 1. No console do servidor, rode `sm exts list`. Uma das linhas precisa ser `REST in Pawn`. Se não estiver lá, o REST in Pawn não está instalado, ou não é a versão para o seu sistema.
 2. Rode `sm plugins list`. Ele precisa mostrar `L4D2 - Player Statistics Sync` e os outros plugins que você copiou, nenhum marcado como falho. Quando um plugin não consegue carregar, o SourceMod o lista com o motivo, por exemplo uma extensão ou um plugin obrigatório que não está rodando.
 3. Rode `sm_playstats_test`. Ele primeiro mostra o resultado da última chamada automática, depois chama o site e mostra uma das linhas abaixo.
-4. No site, abra **Administração → Servidores de jogo** e o servidor. O status muda sozinho para **Conectado**, com uma lista: conexão com este site, plugin de envio de estatísticas carregado, gravação de estatísticas ativada, primeiro arquivo de estatísticas recebido (depois do primeiro mapa completo), dados da partida ao vivo chegando, e o plugin de skins quando a loja está ligada.
+4. No site, abra **Administração → Servidores de jogo** e o servidor. O status muda sozinho para **Conectado**, com uma lista: conexão com este site, plugin de envio de estatísticas carregado, gravação de estatísticas ativada, primeiro arquivo de estatísticas recebido (depois do primeiro mapa completo), dados da partida ao vivo chegando, o plugin de skins quando a loja está ligada, e se o `l4d2_server_id` confere com o token quando está definido.
 
 | Resultado do `sm_playstats_test` | Significado |
 |---|---|
-| `Connected to the site "..." as the game server "..."` | Está tudo certo. As linhas seguintes listam os módulos ligados no site, os plugins carregados, se a gravação de estatísticas está ligada e quantos arquivos de estatísticas estão esperando. |
+| `Connected to the site "..." as the game server "..."` | Está tudo certo. As linhas seguintes listam os módulos ligados no site, os plugins carregados, se a gravação de estatísticas está ligada e quantos arquivos de estatísticas estão esperando, e em qual pasta. |
 | `URL not set` | `playstats_url` está vazio. |
 | `Token not set` | `playstats_token` está vazio. |
 | `Cannot reach ...` | O endereço não respondeu. O texto entre parênteses é o erro da conexão. |
@@ -232,7 +233,7 @@ As skins que um jogador pode escolher vêm do site: o `weapon_skins.cfg` liga o 
 
 Pelo RCON só voltam as primeiras linhas, porque a resposta do site chega depois que o comando já terminou. Use o console do servidor, ou rode o comando dentro do jogo como admin root.
 
-Os plugins gravam um problema uma vez no log de erros do SourceMod (`addons/sourcemod/logs/errors_<date>.log`) quando ele começa, e uma linha no log do SourceMod (`addons/sourcemod/logs/L<date>.log`) quando ele é resolvido, para que um site fora do ar não encha os logs.
+Os plugins gravam um problema uma vez no log de erros do SourceMod (`addons/sourcemod/logs/errors_<date>.log`) quando ele começa, e uma linha no log do SourceMod (`addons/sourcemod/logs/L<date>.log`) quando ele é resolvido, para que um site fora do ar não encha os logs. Os arquivos de estatísticas do `l4d2_playstats` ficam na mesma pasta `addons/sourcemod/logs/`, ou em `addons/sourcemod/logs/<l4d2_server_id>/` quando essa configuração está definida.
 
 ## Solução de problemas
 
@@ -246,7 +247,7 @@ Os plugins gravam um problema uma vez no log de erros do SourceMod (`addons/sour
 | `Cannot reach ...` com timeout ou "Couldn't resolve host" | O servidor de jogo não consegue abrir o site. Na máquina do servidor de jogo, rode `curl -I <playstats_url>`. Confira o endereço, o DNS, o firewall, e se o site está rodando. |
 | `Cannot reach ...` com "SSL certificate problem" | O certificado do site não é confiável. Use um certificado de uma autoridade pública, como o Let's Encrypt; certificados autoassinados não funcionam. Se o certificado está certo, o `addons/sourcemod/configs/ripext/ca-bundle.crt` pode estar velho: troque pelo do REST in Pawn mais recente. |
 | `... answered HTTP 301`, `302`, `404` ou `405` | O endereço não é o próprio site, ou ele redireciona. Use o endereço final, normalmente com `https://`: um redirecionamento pode transformar o POST do plugin em um GET. |
-| Conectado, mas nenhum arquivo de estatísticas chega | Jogue um mapa completo em versus. Confira se o `l4d2_playstats` está carregado nesse modo de partida e se o `sm_playstats_test` diz que a gravação de estatísticas está ligada. |
+| Conectado, mas nenhum arquivo de estatísticas chega | Jogue um mapa completo em versus. Confira se o `l4d2_playstats` está carregado nesse modo de partida e se o `sm_playstats_test` diz que a gravação de estatísticas está ligada. Com `l4d2_server_id` definido, o `l4d2_playstats` precisa ser o do l4d2-zone-server. |
 | As partidas chegam mas não contam para o ranking | No site, abra **Administração → Modos de jogo** e veja em qual regra a configuração se encaixa. |
 | Os plugins funcionam fora das partidas mas param quando um modo de partida carrega | Eles não estão em `cfg/sharedplugins.cfg` (veja [Modos de partida do L4D2 Competitive Rework](#modos-de-partida-do-l4d2-competitive-rework)). |
 | O Confogl mostra "Tracked Server CVar ... changed" a cada mapa | A mesma configuração está em `cfg/playstats.cfg` e com `confogl_addcvar`. Deixe em um lugar só. |
@@ -267,15 +268,15 @@ Toda requisição leva o cabeçalho `Authorization: <playstats_token>`. Os valor
 | `l4d2_show_patent_icon` | `GET /api/players/patents` |
 | `l4d2_weapon_skins` | `GET /api/skins`, `GET /api/players/skins`, `GET /api/players/{id}/wallet`, `POST /api/players/{id}/skins/equip` |
 | `l4d2_bans` | `POST /api/bans/connections` quando um jogador se conecta, `POST /api/bans` e `POST /api/bans/lift` quando o servidor bane ou desbane, `GET /api/bans/{id}` para o `sm_playstats_ban_sync` |
-| `l4d2-anti-cheat` (à parte, 1.5.0 ou mais novo, com `l4d2_web_url` e `l4d2_web_secret`) | `GET /api/anti-cheat-access/server`, `PUT /api/anti-cheat-access/server/mode`, `POST /api/anti-cheat-access/server/{list}`, `DELETE /api/anti-cheat-access/server/{list}?player=<steamid>` |
+| `l4d2-anti-cheat` (à parte, 1.7.0 ou mais novo, com `l4d2_web_url` e `playstats_token`) | `GET /api/anti-cheat-access/server`, `PUT /api/anti-cheat-access/server/mode`, `POST /api/anti-cheat-access/server/{list}`, `DELETE /api/anti-cheat-access/server/{list}?player=<steamid>` |
 
-O heartbeat é enviado quando os arquivos de configuração terminam de rodar, depois a cada 30 segundos enquanto o servidor não está hibernando, e logo depois que `playstats_url` ou `playstats_token` muda. Só um heartbeat fica em andamento por vez, com os timeouts padrão do REST in Pawn (10 segundos para conectar, 30 no total).
+O heartbeat é enviado quando os arquivos de configuração terminam de rodar, depois a cada 30 segundos enquanto o servidor não está hibernando, e logo depois que `playstats_url` ou `playstats_token` muda. Só um heartbeat fica em andamento por vez, com os timeouts padrão do REST in Pawn (10 segundos para conectar, 30 no total). Ele leva o valor de `l4d2_server_id` como `serverId`, que o site compara com o identificador do token.
 
-Os arquivos de estatísticas são enviados um de cada vez, dez segundos depois de cada início de rodada. Quando o site não responde, os arquivos ficam no servidor e são tentados de novo no próximo início de rodada. Um arquivo para o qual o site respondeu "ainda não está pronto" só é enviado de novo depois que muda, ou depois de 30 minutos. Um arquivo só é apagado do servidor de jogo quando o site manda.
+Os arquivos de estatísticas são lidos de `addons/sourcemod/logs/`, ou de `logs/<l4d2_server_id>/` quando essa configuração está definida, e enviados um de cada vez, dez segundos depois de cada início de rodada. Quando o site não responde, os arquivos ficam no servidor e são tentados de novo no próximo início de rodada. Um arquivo para o qual o site respondeu "ainda não está pronto" só é enviado de novo depois que muda, ou depois de 30 minutos. Um arquivo só é apagado do servidor de jogo quando o site manda.
 
 O `l4d2_gameinfo_sync` envia os dados ao vivo a cada 5 segundos, com timeout de 3 segundos para conectar e de 5 segundos no total. Uma requisição de configuração, rodada, placar, jogadores, chat do site ou comando não é enviada enquanto a anterior do mesmo tipo está esperando, para que um site lento não as acumule. Quando um módulo está desligado no site, as requisições dele recebem `404` e os plugins as ignoram; o plugin de skins registra isso uma vez.
 
-O código compartilhado está em `scripting/include/l4d2_playstats_hub.inc`: as duas cvars, a requisição com o token e o heartbeat.
+O código compartilhado está em `scripting/include/l4d2_playstats_hub.inc`: as cvars compartilhadas, a requisição com o token e o heartbeat.
 
 ## Compilação
 

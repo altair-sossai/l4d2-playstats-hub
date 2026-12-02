@@ -22,4 +22,6 @@ public class AntiCheatAdminModel(AntiCheatSettings settings, AntiCheatAccessSnap
     public int OtherCount { get; } = otherCount;
     public string ShownListName => ShownList.ToName();
     public string OtherListName => OtherList.ToName();
+    public string? ServiceKey { get; init; }
+    public bool HasServiceKey => !string.IsNullOrEmpty(Settings.ServiceKeyHash);
 }

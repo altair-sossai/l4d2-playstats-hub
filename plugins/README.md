@@ -54,7 +54,7 @@ The `.smx` files in the repository are always the result of compiling the source
 | `l4d2_ranking` | Opens the in-game ranking page with `!ranking` and the commands page with `!comandos` or `!commands`, and the ranking by itself for players who join before a match starts. | Ranking | REST in Pawn, left4dhooks |
 | `l4d2_show_patent_icon` | Shows each player's patent icon above the head before a match starts. | Ranking | REST in Pawn, left4dhooks, the patent sprites |
 | `l4d2_weapon_skins` | Applies the weapon skins players bought in the shop. | Weapon skin shop | REST in Pawn, the skin models and materials |
-| `l4d2_bans` | Sends the bans given on the server (`sm_ban`, `sm_addban`, votes, other plugins) and `sm_unban` to the site, asks the site about each player who connects and kicks the banned ones. | Bans | REST in Pawn |
+| `l4d2_bans` | Sends the bans given on the server (`sm_ban`, `sm_addban`, votes, other plugins) and `sm_unban` to the site, asks the site about each player who connects and kicks the banned ones. The bans it applies stay in the memory of the server: since 1.0.1 it no longer runs `writeid`, so it does not rewrite `cfg/banned_user.cfg`. | Bans | REST in Pawn |
 
 Only `l4d2_playstats_sync` is required. Each of the others works without the rest; delete the `.smx` of a plugin you do not want before you copy the folder, or after.
 
@@ -107,6 +107,7 @@ You may change (each line is off in the file, and the plugin uses the default):
 |---|---|---|---|---|
 | `playstats_public_url` | `l4d2_ranking`, `l4d2_weapon_skins` | empty | An address, without a slash at the end | Address of the site that players read in chat: the ranking hint and the skin shop link. Empty means `playstats_url`. Set it when the plugins reach the site by an IP address but players know it by a name, for example `https://stats.example.com`. |
 | `playstats_ingame_url` | `l4d2_ranking` | empty | An address, without a slash at the end | Address the in-game browser opens. Empty means `playstats_url`. Set a plain `http://` address when the panel stays blank (see below). |
+| `l4d2_server_id` | `l4d2_playstats_sync` (2.0.3 or newer); also `l4d2_playstats` of l4d2-zone-server (1.1.5 or newer) | empty | The identifier of this game server on the site, the part of the token before `:`; only letters, digits, `-` and `_` | Only for several game servers that share one installation (the same `addons/sourcemod` folder), each with its own token. The statistics files are read from `addons/sourcemod/logs/<identifier>/` instead of `logs/`, and the site checks the value against the token. It needs the `l4d2_playstats` of [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server), which writes to that folder; the one of L4D2 Competitive Rework always writes to `logs/`, so leave it empty with that one. See [Several game servers on one installation](../docs/game-server.md#several-game-servers-on-one-installation). |
 | `ranking_show_motd_panel` | `l4d2_ranking` | `1` | `0` or `1` | `0` stops the plugin from opening any page, even with `!ranking`, `!comandos` or `!commands`. |
 | `ranking_motd_path` | `l4d2_ranking` | `/` | A path that starts with `/` | Page that `!ranking` opens, from the root of the site: `/` is the ranking of the home page, `/ingame` the compact in-game pages. |
 | `ranking_commands_path` | `l4d2_ranking` | `/ingame/commands` | A path that starts with `/` | Page that `!comandos` and `!commands` open, from the root of the site. |
@@ -216,11 +217,11 @@ The skins a player can choose come from the site: `weapon_skins.cfg` maps each s
 1. In the server console, run `sm exts list`. One line must be `REST in Pawn`. If it is missing, REST in Pawn is not installed, or it is not the build for your system.
 2. Run `sm plugins list`. It must show `L4D2 - Player Statistics Sync` and the other plugins you copied, none of them marked as failed. When a plugin cannot load, SourceMod lists it with the reason, for example a required extension or plugin that is not running.
 3. Run `sm_playstats_test`. It first shows the result of the last automatic call, then calls the site and prints one of the lines below.
-4. On the site, open **Administration → Game servers** and the server. Its status changes by itself to **Connected**, with a checklist: connection with this site, statistics upload plugin loaded, statistics writing enabled, first statistics file received (after the first complete map), live match data arriving, and the skins plugin when the shop is on.
+4. On the site, open **Administration → Game servers** and the server. Its status changes by itself to **Connected**, with a checklist: connection with this site, statistics upload plugin loaded, statistics writing enabled, first statistics file received (after the first complete map), live match data arriving, the skins plugin when the shop is on, and whether `l4d2_server_id` matches the token when it is set.
 
 | Result of `sm_playstats_test` | Meaning |
 |---|---|
-| `Connected to the site "..." as the game server "..."` | Everything is right. The next lines list the modules turned on in the site, the plugins loaded, whether statistics writing is on, and how many statistics files are waiting. |
+| `Connected to the site "..." as the game server "..."` | Everything is right. The next lines list the modules turned on in the site, the plugins loaded, whether statistics writing is on, and how many statistics files are waiting and in which folder. |
 | `URL not set` | `playstats_url` is empty. |
 | `Token not set` | `playstats_token` is empty. |
 | `Cannot reach ...` | The address did not answer. The text in parentheses is the error of the connection. |
@@ -232,7 +233,7 @@ The skins a player can choose come from the site: `weapon_skins.cfg` maps each s
 
 Over RCON only the first lines come back, because the answer of the site arrives after the command has returned. Use the server console, or run the command in game as a root admin.
 
-The plugins write a problem once to the SourceMod error log (`addons/sourcemod/logs/errors_<date>.log`) when it starts, and a line to the SourceMod log (`addons/sourcemod/logs/L<date>.log`) when it is solved, so a site that is down does not fill the logs.
+The plugins write a problem once to the SourceMod error log (`addons/sourcemod/logs/errors_<date>.log`) when it starts, and a line to the SourceMod log (`addons/sourcemod/logs/L<date>.log`) when it is solved, so a site that is down does not fill the logs. The statistics files of `l4d2_playstats` are in the same `addons/sourcemod/logs/` folder, or in `addons/sourcemod/logs/<l4d2_server_id>/` when that setting is set.
 
 ## Troubleshooting
 
@@ -246,7 +247,7 @@ The plugins write a problem once to the SourceMod error log (`addons/sourcemod/l
 | `Cannot reach ...` with a timeout or "Couldn't resolve host" | The game server cannot open the site. From the game server machine, run `curl -I <playstats_url>`. Check the address, the DNS, the firewall, and that the site is running. |
 | `Cannot reach ...` with "SSL certificate problem" | The certificate of the site is not trusted. Use a certificate from a public authority, such as Let's Encrypt; self-signed certificates do not work. If the certificate is fine, `addons/sourcemod/configs/ripext/ca-bundle.crt` may be old: replace it with the one of the latest REST in Pawn. |
 | `... answered HTTP 301`, `302`, `404` or `405` | The address is not the site itself, or it redirects. Use the final address, usually with `https://`: a redirect can turn the plugin's POST into a GET. |
-| Connected, but no statistics file arrives | Play a complete map in versus. Check that `l4d2_playstats` is loaded in that match mode and that `sm_playstats_test` says statistics writing is on. |
+| Connected, but no statistics file arrives | Play a complete map in versus. Check that `l4d2_playstats` is loaded in that match mode and that `sm_playstats_test` says statistics writing is on. With `l4d2_server_id` set, `l4d2_playstats` must be the one of l4d2-zone-server. |
 | Matches arrive but do not count for the ranking | On the site, open **Administration → Game modes** and see which rule the configuration falls into. |
 | The plugins work outside matches but stop when a match mode loads | They are not in `cfg/sharedplugins.cfg` (see [L4D2 Competitive Rework match modes](#l4d2-competitive-rework-match-modes)). |
 | Confogl prints "Tracked Server CVar ... changed" on every map | The same setting is in `cfg/playstats.cfg` and under `confogl_addcvar`. Keep it in one place. |
@@ -267,15 +268,15 @@ Every request carries the header `Authorization: <playstats_token>`. SteamID64 v
 | `l4d2_show_patent_icon` | `GET /api/players/patents` |
 | `l4d2_weapon_skins` | `GET /api/skins`, `GET /api/players/skins`, `GET /api/players/{id}/wallet`, `POST /api/players/{id}/skins/equip` |
 | `l4d2_bans` | `POST /api/bans/connections` when a player connects, `POST /api/bans` and `POST /api/bans/lift` when the server bans or unbans, `GET /api/bans/{id}` for `sm_playstats_ban_sync` |
-| `l4d2-anti-cheat` (separate, 1.5.0 or newer, with `l4d2_web_url` and `l4d2_web_secret`) | `GET /api/anti-cheat-access/server`, `PUT /api/anti-cheat-access/server/mode`, `POST /api/anti-cheat-access/server/{list}`, `DELETE /api/anti-cheat-access/server/{list}?player=<steamid>` |
+| `l4d2-anti-cheat` (separate, 1.7.0 or newer, with `l4d2_web_url` and `playstats_token`) | `GET /api/anti-cheat-access/server`, `PUT /api/anti-cheat-access/server/mode`, `POST /api/anti-cheat-access/server/{list}`, `DELETE /api/anti-cheat-access/server/{list}?player=<steamid>` |
 
-The heartbeat is sent when the configuration files have run, then every 30 seconds while the server is not hibernating, and right after `playstats_url` or `playstats_token` changes. Only one heartbeat is in flight at a time, with the default timeouts of REST in Pawn (10 seconds to connect, 30 in total).
+The heartbeat is sent when the configuration files have run, then every 30 seconds while the server is not hibernating, and right after `playstats_url` or `playstats_token` changes. Only one heartbeat is in flight at a time, with the default timeouts of REST in Pawn (10 seconds to connect, 30 in total). It carries the value of `l4d2_server_id` as `serverId`, which the site compares with the identifier of the token.
 
-Statistics files are sent one at a time, ten seconds after each round start. When the site does not answer, the files stay on the server and are tried again at the next round start. A file the site answered "not ready" for is sent again only after it changes, or after 30 minutes. A file is deleted from the game server only when the site says so.
+Statistics files are read from `addons/sourcemod/logs/`, or from `logs/<l4d2_server_id>/` when that setting is set, and sent one at a time, ten seconds after each round start. When the site does not answer, the files stay on the server and are tried again at the next round start. A file the site answered "not ready" for is sent again only after it changes, or after 30 minutes. A file is deleted from the game server only when the site says so.
 
 `l4d2_gameinfo_sync` sends the live data every 5 seconds, with a 3-second connect timeout and a 5-second total timeout. A configuration, round, scoreboard, players, site chat or command request is not sent while the previous one of the same kind is waiting, so a slow site does not pile them up. When a module is turned off on the site, its requests get `404` and the plugins ignore them; the skins plugin logs it once.
 
-The shared code is in `scripting/include/l4d2_playstats_hub.inc`: the two cvars, the request with the token, and the heartbeat.
+The shared code is in `scripting/include/l4d2_playstats_hub.inc`: the shared cvars, the request with the token, and the heartbeat.
 
 ## Building
 

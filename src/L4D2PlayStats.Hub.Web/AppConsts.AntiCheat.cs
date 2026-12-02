@@ -15,6 +15,12 @@ public static partial class AppConsts
     public const string AntiCheatAccessRoute = "api/anti-cheat-access";
     public const string AntiCheatAccessServerRoute = "api/anti-cheat-access/server";
     public const string AntiCheatAccessApiUrl = "/api/anti-cheat-access";
+    public const string AntiCheatServersRoute = "api/anti-cheat/servers";
+    public const string AntiCheatServiceKeyScheme = "Bearer ";
+    public const string AntiCheatServiceKeyTempData = "AntiCheatServiceKey";
+    public const string AntiCheatServiceKeyUrl = "/admin/anti-cheat/service-key";
+    public const string AntiCheatServiceKeyRefused = "InvalidServiceKey";
+    public const int AntiCheatServiceKeyBytes = 32;
     public const int AntiCheatAdminPageSize = 20;
     public const string PlayerLookupUrl = "/api/admin/players/lookup";
     public const string PlayerLookupSteamNameCacheKey = "PlayerLookupSteamName_{0}";

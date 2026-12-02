@@ -103,6 +103,8 @@ O servidor continua aplicando os próprios banimentos como antes, então um bani
 
 Quando um jogador se conecta, o plugin consulta o site sobre aquele jogador, uma vez. O site responde por um índice, então o tamanho da lista não importa, e o servidor não espera a resposta: a consulta roda em segundo plano. Quando o jogador está banido, o plugin o expulsa com o motivo e também acrescenta o banimento ao próprio servidor pelo tempo que falta, então um jogador que reconecta é recusado pelo servidor sem consultar o site de novo. Cada uma dessas tentativas é contada na aba **Ativos**.
 
+O servidor guarda esses banimentos na memória até reiniciar. Desde a versão 1.0.1 o plugin não os grava no `cfg/banned_user.cfg`, que vários servidores de jogo dividindo uma instalação sobrescreveriam um no outro; depois de um reinício, o site é consultado de novo quando o jogador se conecta.
+
 Se o site não responder, o jogador entra, exceto pelos banimentos que o próprio servidor guarda: os dados naquele servidor e os que ele aprendeu com o site desde que foi iniciado.
 
 ## Contas relacionadas e alertas

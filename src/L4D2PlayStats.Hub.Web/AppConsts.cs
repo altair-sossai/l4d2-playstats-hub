@@ -80,6 +80,7 @@ public static partial class AppConsts
 
     public const string ServerUrlCvar = "playstats_url";
     public const string ServerTokenCvar = "playstats_token";
+    public const string ServerIdCvar = "l4d2_server_id";
     public const string ServerConfigFile = "cfg/playstats.cfg";
     public const string ServerConfigExec = "exec playstats.cfg";
     public const string ServerPluginLoadFormat = "sm plugins load {0}.smx";

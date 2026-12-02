@@ -4,4 +4,5 @@ public class AntiCheatSettings
 {
     public string? ServiceUrl { get; set; }
     public string? DownloadUrl { get; set; }
+    public string? ServiceKeyHash { get; set; }
 }

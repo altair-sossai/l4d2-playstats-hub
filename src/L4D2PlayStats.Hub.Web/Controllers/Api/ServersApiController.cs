@@ -22,6 +22,7 @@ public class ServersApiController(IGameServerService gameServerService, ISetting
 
         var signal = new GameServerSignal
         {
+            ServerId = command?.ServerId,
             Hostname = command?.Hostname,
             Map = command?.Map,
             Configuration = command?.Configuration,

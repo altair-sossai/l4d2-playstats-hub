@@ -13,6 +13,7 @@ Como fazer um servidor de Left 4 Dead 2 enviar as partidas dele para o seu site,
 - [Passo 4: defina o endereço e o token](#passo-4-defina-o-endereço-e-o-token)
 - [Passo 5: carregue os plugins nos seus modos de partida](#passo-5-carregue-os-plugins-nos-seus-modos-de-partida)
 - [Passo 6: verifique a conexão](#passo-6-verifique-a-conexão)
+- [Vários servidores de jogo em uma instalação](#vários-servidores-de-jogo-em-uma-instalação)
 - [Opcional: skins de armas e ícones de patente](#opcional-skins-de-armas-e-ícones-de-patente)
 - [Opcional: o plugin do Anti-Cheat](#opcional-o-plugin-do-anti-cheat)
 - [O ranking dentro do jogo](#o-ranking-dentro-do-jogo)
@@ -133,6 +134,7 @@ No site, a página do servidor de jogo se atualiza sozinha. Em alguns segundos e
 - Primeiro arquivo de estatísticas recebido (depois do primeiro mapa completo)
 - Dados da partida ao vivo chegando (quando o módulo de servidor ao vivo está ligado)
 - Plugin de skins de armas carregado (quando o módulo da loja de skins está ligado)
+- ID do servidor em l4d2_server_id confere com este servidor (só quando `l4d2_server_id` está definido; veja [Vários servidores de jogo em uma instalação](#vários-servidores-de-jogo-em-uma-instalação))
 
 Você também pode verificar pelo servidor de jogo. Digite isto no console dele:
 
@@ -143,6 +145,43 @@ sm_playstats_test
 ```
 
 O `sm exts list` precisa mostrar `REST in Pawn`, e o `sm plugins list` precisa mostrar os plugins que você copiou, nenhum marcado como falho. O `sm_playstats_test` responde com o nome do servidor e do site, os módulos ligados e os plugins carregados, ou diz exatamente o que está errado. O [guia dos plugins](../plugins/README.pt.md#verificando-a-instalação) explica cada resposta.
+
+## Vários servidores de jogo em uma instalação
+
+Algumas máquinas rodam vários servidores de jogo a partir de uma única cópia do jogo, com a mesma pasta `addons/sourcemod`, cada um iniciado com o seu próprio arquivo de configuração (por exemplo com `+servercfgfile server-1.cfg`). Cadastre cada um no site e dê a cada um o seu próprio token (passo 1).
+
+Eles também dividem a pasta `addons/sourcemod/logs/`, onde o `l4d2_playstats` grava os arquivos de estatísticas. Sem mais nada, cada `l4d2_playstats_sync` envia também os arquivos dos outros servidores, e as partidas deles são creditadas ao servidor errado. A configuração `l4d2_server_id` dá a cada servidor a sua própria pasta:
+
+1. No arquivo de configuração de cada servidor, defina o token dele e, em `l4d2_server_id`, o identificador desse servidor no site: a parte do token antes do `:`, exatamente como está.
+
+   ```text
+   // cfg/server-1.cfg
+   playstats_token "server-1:3f9c…"
+   l4d2_server_id "server-1"
+   ```
+
+   ```text
+   // cfg/server-2.cfg
+   playstats_token "server-2:8a1d…"
+   l4d2_server_id "server-2"
+   ```
+
+   Deixe o que é igual para todos os servidores, como o `playstats_url`, no `cfg/playstats.cfg`, e tire o `playstats_token` de lá.
+
+2. Use o `l4d2_playstats` do [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server) (versão 1.1.5 ou mais nova). Com `l4d2_server_id` definido, ele grava os arquivos em `addons/sourcemod/logs/<identificador>/`, e o `l4d2_playstats_sync` (2.0.3 ou mais novo) lê e envia só essa pasta:
+
+   ```text
+   addons/sourcemod/logs/server-1/   arquivos do server-1
+   addons/sourcemod/logs/server-2/   arquivos do server-2
+   ```
+
+3. Reinicie os servidores enquanto estiverem vazios.
+
+O `l4d2_playstats` do L4D2 Competitive Rework sempre grava em `logs/`: com ele, não defina `l4d2_server_id`, senão os arquivos nunca são enviados. Sem `l4d2_server_id`, os dois plugins usam `logs/` como antes, o que é o certo para um servidor só.
+
+O `sm_playstats_test` mostra a pasta que ele lê. No site, a página de cada servidor mostra a verificação **ID do servidor em l4d2_server_id confere com este servidor**, e um alerta vermelho quando o valor não é o identificador do token: dois servidores podem estar com os arquivos trocados, o que mistura as estatísticas.
+
+O `l4d2_bans` (1.0.1 ou mais novo) guarda os banimentos que aplica na memória do servidor e não reescreve o `cfg/banned_user.cfg`, que um servidor sobrescreveria no outro. Os banimentos ficam no site, que é consultado toda vez que um jogador se conecta.
 
 ## Opcional: skins de armas e ícones de patente
 
@@ -159,14 +198,13 @@ Os detalhes, e como verificar se os arquivos foram encontrados, estão em [Arqui
 
 ## Opcional: o plugin do Anti-Cheat
 
-O plugin de anti-cheat (`l4d2-anti-cheat.smx`, versão 1.5.0 ou mais nova) não faz parte deste pacote: ele vem com o programa Anti-Cheat e o serviço próprio dele. Conectado ao site, ele lê do site quem precisa usar o Anti-Cheat, e as alterações feitas no jogo com `!aac config` são salvas no site. Veja [Quem precisa usar o Anti-Cheat](manual/anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat).
+O plugin de anti-cheat (`l4d2-anti-cheat.smx`, versão 1.7.0 ou mais nova) não faz parte deste pacote: ele vem com o programa Anti-Cheat e o serviço próprio dele. Conectado ao site, ele lê do site quem precisa usar o Anti-Cheat, e as alterações feitas no jogo com `!aac config` são salvas no site. Veja [Quem precisa usar o Anti-Cheat](manual/anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat). Ele se autentica com o `playstats_token`, tanto neste site quanto no serviço próprio dele.
 
 1. No site, ligue o módulo **Anti-Cheat** em **Administração → Módulos**.
-2. Adicione estas duas linhas ao `cfg/playstats.cfg`, com o mesmo endereço e o mesmo token de `playstats_url` e `playstats_token`:
+2. Adicione esta linha ao `cfg/playstats.cfg`, com o mesmo endereço de `playstats_url`:
 
    ```text
    l4d2_web_url "https://stats.example.com"
-   l4d2_web_secret "my-server:3f9c…"
    ```
 
 3. Escolha o modo que o servidor de jogo usa até que um seja salvo no site, com `anti_cheat_mode` no `shared_cvars.cfg` dos seus modos de partida, por exemplo `confogl_addcvar anti_cheat_mode 1`.
@@ -175,12 +213,11 @@ O plugin de anti-cheat (`l4d2-anti-cheat.smx`, versão 1.5.0 ou mais nova) não 
 | Configuração | O que significa |
 |---|---|
 | `l4d2_web_url` | O endereço deste site. O plugin chama `<endereço>/api/anti-cheat-access/server`. |
-| `l4d2_web_secret` | O token deste servidor de jogo, o mesmo valor de `playstats_token`. Cada servidor de jogo tem o seu. |
 | `anti_cheat_mode` | `0`: todos precisam usar o Anti-Cheat, exceto os jogadores da whitelist. `1`: só os jogadores da lista obrigatória precisam usá-lo (o padrão do plugin). O modo salvo em **Administração → Configurações do Anti-Cheat** prevalece; este valor só conta até que um modo seja salvo lá. |
 
 Com `anti_cheat_enabled 0` nos modos de partida, a versão 1.6.0 do plugin deixa os jogadores ligarem o Anti-Cheat na partida com `!aac vote`; veja [Ligado pelos jogadores](manual/anti-cheat.pt.md#ligado-pelos-jogadores).
 
-Nunca defina `l4d2_web_secret` com `confogl_addcvar`, pelo mesmo motivo do `playstats_token`. As outras configurações do plugin, como o endereço e o token do serviço próprio dele, não mudam.
+As versões anteriores à 1.7.0 liam o token de `l4d2_web_secret`. Essa configuração não existe mais: apague-a dos seus arquivos.
 
 Depois de uma alteração no site, o `l4d2_gameinfo_sync` roda `sm_aac sync` no servidor de jogo em poucos segundos. Sem o módulo de servidor ao vivo, o plugin lê o site sozinho a cada minuto. Para verificar a conexão, digite `sm_aac sync` e depois `sm_aac list` no console do servidor de jogo, ou consulte o site a partir dessa máquina:
 
@@ -189,6 +226,23 @@ curl -H "Authorization: my-server:3f9c…" https://stats.example.com/api/anti-ch
 ```
 
 A resposta traz o modo (`null` até que um seja salvo) e as duas listas. `401` quer dizer que o token está errado, e `404` que o módulo Anti-Cheat está desligado.
+
+### A chave de serviço do Anti-Cheat
+
+O serviço do Anti-Cheat pergunta a este site se o token de um servidor de jogo é válido, e quais servidores de jogo mostrar na escolha de servidor do programa Anti-Cheat. Para isso ele precisa de uma chave:
+
+1. No site, abra **Administração → Configurações do Anti-Cheat**, aba **Página do Anti-Cheat**, e clique em **Gerar chave** no painel **Chave de serviço do Anti-Cheat**.
+2. Copie a chave. Ela aparece uma única vez e o site guarda só um hash dela; gerar uma nova faz a antiga parar de funcionar na hora.
+3. Nas configurações do serviço do Anti-Cheat, coloque a chave em `Hub:ServiceKey` e o endereço deste site em `Hub:Url`, por exemplo `http://127.0.0.1:5000` quando os dois rodam na mesma máquina.
+
+O serviço envia a chave no cabeçalho `Authorization: Bearer <chave>` e chama:
+
+| Requisição | Resposta |
+|---|---|
+| `POST /api/anti-cheat/servers/validate` com `{"token":"<identificador>:<chave>"}` | `200` com `publicId`, `name`, `address` e `enabled`, ou `404` para um identificador desconhecido ou uma chave errada. Não muda o status do servidor de jogo no site. |
+| `GET /api/anti-cheat/servers` | Os servidores de jogo ativados, com `publicId`, `name` (o hostname), `address`, `online`, `map`, `maxPlayers`, `inReadyUp`, e `survivors`, `infected` e `spectators` como `[{"name"}]`, sem os bots. Os campos sem valor ficam de fora. Os jogadores vêm dos dados do servidor ao vivo, então as listas precisam do módulo de servidor ao vivo. |
+
+As duas respondem `401` quando a chave falta ou está errada, ou quando nenhuma foi gerada, e `404` quando o módulo Anti-Cheat está desligado.
 
 ## O ranking dentro do jogo
 
@@ -246,7 +300,7 @@ Se o servidor de jogo usava os plugins anteriores, remova as configurações del
 |---|---|
 | `playstats_url` apontando para a API antiga | O endereço deste site |
 | `playstats_access_token` | `playstats_token` |
-| `l4d2_web_url`, `l4d2_web_secret` | Os plugins do PlayStats não as leem mais: eles usam `playstats_url` e `playstats_token`. Só o plugin de anti-cheat ainda as lê; veja [Opcional: o plugin do Anti-Cheat](#opcional-o-plugin-do-anti-cheat). |
+| `l4d2_web_url`, `l4d2_web_secret` | Os plugins do PlayStats não as leem mais: eles usam `playstats_url` e `playstats_token`. Só o plugin de anti-cheat ainda lê o `l4d2_web_url`; desde a versão 1.7.0 ele usa o `playstats_token` e o `l4d2_web_secret` pode sair. Veja [Opcional: o plugin do Anti-Cheat](#opcional-o-plugin-do-anti-cheat). |
 | `ranking_url` | `playstats_ingame_url`, só se o jogo precisar de outro endereço |
 | O nome do site na dica do ranking e o endereço no link da loja de skins (`l4d2_web_url`) | `playstats_public_url`, só se os jogadores conhecerem o site por outro endereço |
 
@@ -264,6 +318,7 @@ Para a mudança completa do site anterior para este, com a ordem dos passos e co
 | "Unknown identifier", "Wrong key" ou "Token not accepted" | Cole o token de novo, ou gere uma nova chave no site. |
 | "Cannot reach ..." | O servidor de jogo não consegue abrir o site. Teste o endereço naquela máquina com `curl -I`, confira o firewall, e veja a [Solução de problemas](../plugins/README.pt.md#solução-de-problemas) para erros de HTTPS. |
 | Funciona fora das partidas, para quando um modo de partida carrega | Faça o passo 5. |
-| Conectado, mas nenhum arquivo de estatísticas chega | Jogue um mapa completo em versus. Confira se o `sm_playstats_test` diz que a gravação de estatísticas está ligada durante a partida. |
+| Conectado, mas nenhum arquivo de estatísticas chega | Jogue um mapa completo em versus. Confira se o `sm_playstats_test` diz que a gravação de estatísticas está ligada durante a partida. Com `l4d2_server_id` definido, o `l4d2_playstats` precisa ser o do l4d2-zone-server; veja [Vários servidores de jogo em uma instalação](#vários-servidores-de-jogo-em-uma-instalação). |
+| Um alerta vermelho diz que o servidor de jogo informa outro identificador em `l4d2_server_id` | O `l4d2_server_id` não é o identificador do token desse servidor. Corrija o arquivo de configuração do servidor; quando dois servidores estão com os valores um do outro, os arquivos deles foram trocados e as partidas foram para o servidor errado. |
 | As partidas chegam, mas não contam para o ranking | No site, abra **Administração → Modos de jogo** e veja em qual regra a configuração se encaixa. |
 | `!ranking` abre um painel vazio | Defina `playstats_ingame_url` com um endereço HTTP simples do site. |

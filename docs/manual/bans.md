@@ -103,6 +103,8 @@ The server keeps applying its own bans as before, so a ban given while the site 
 
 When a player connects, the plugin asks the site about that one player, once. The site answers from an index, so the size of the list does not matter, and the game server does not wait for the answer: the request runs in the background. When the player is banned, the plugin kicks them with the reason and also adds the ban to the server itself for the time that is left, so a player who reconnects is refused by the server without asking the site again. Each of these attempts is counted on the **Active** tab.
 
+The server keeps these bans in memory until it restarts. Since version 1.0.1 the plugin does not write them to `cfg/banned_user.cfg`, which several game servers sharing one installation would overwrite in each other; after a restart, the site is asked again when the player connects.
+
 If the site cannot be reached, the player gets in, except for the bans the server holds itself: the ones given on that server, and the ones it learned from the site since it started.
 
 ## Related accounts and alerts

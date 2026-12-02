@@ -125,7 +125,7 @@ As páginas de quem não entrou com a Steam (ranking, jogadores, partidas, ranki
 O servidor precisa do plugin `l4d2_bans` e o módulo Banimentos precisa estar ligado. Banimentos por endereço IP (`sm_banip`) não são guardados. Um banimento enviado com o site fora do ar é enviado de novo a cada minuto enquanto o servidor roda. Veja [Banimentos > Banimentos dados no jogo](bans.pt.md#banimentos-dados-no-jogo).
 
 **Desbani um jogador no site e o servidor ainda o recusa.**
-O desbanimento chega aos servidores pelo módulo do servidor ao vivo. Com ele desligado, rode `sm_playstats_ban_sync <SteamID64>` no console do servidor, ou `removeid` com o Steam ID seguido de `writeid`.
+O desbanimento chega aos servidores pelo módulo do servidor ao vivo. Com ele desligado, rode `sm_playstats_ban_sync <SteamID64>` no console do servidor, ou `removeid` com o Steam ID. Desde a versão 1.0.1, o `l4d2_bans` guarda os banimentos na memória e não grava mais o `cfg/banned_user.cfg`, então o `writeid` não é necessário.
 
 ## Resolvendo problemas
 
@@ -135,7 +135,8 @@ O desbanimento chega aos servidores pelo módulo do servidor ao vivo. Com ele de
 | O código de configuração é recusado | Copie de novo: `playstats-hub setup-code`, ou `docker compose logs hub \| grep "setup code"`. Ele só funciona até o primeiro administrador fazer login. |
 | O servidor de jogo fica em **Aguardando a primeira conexão** | Confira as duas linhas no `cfg/playstats.cfg` e a linha `exec playstats.cfg` no `cfg/server.cfg` (ou as duas linhas no `cfg/server.cfg`), se o `l4d2_playstats_sync.smx` está em `addons/sourcemod/plugins/optional/` e é carregado no `cfg/server.cfg` e no `cfg/sharedplugins.cfg` e se o servidor de jogo consegue alcançar o endereço do site. Rode `sm_playstats_test` no console do servidor. |
 | O servidor de jogo mostra **Chave inválida** | O token na configuração do servidor de jogo não é o atual. Copie o token completo de novo, ou gere uma nova chave. |
-| Conectado, mas nenhum arquivo de estatísticas chega | Confira **Gravação de estatísticas ativada** na lista de verificação (`sm_stats_writestats 1`), e se um mapa foi jogado até o fim. |
+| Conectado, mas nenhum arquivo de estatísticas chega | Confira **Gravação de estatísticas ativada** na lista de verificação (`sm_stats_writestats 1`), e se um mapa foi jogado até o fim. Com `l4d2_server_id` definido, o servidor de jogo precisa do `l4d2_playstats` do l4d2-zone-server, que grava na pasta desse servidor. |
+| Um alerta vermelho diz que o servidor de jogo informa outro identificador em `l4d2_server_id` | O `l4d2_server_id` não é o identificador do token desse servidor de jogo. Corrija o arquivo de configuração dele: dois servidores de jogo que dividem uma instalação podem estar com os arquivos trocados, o que mistura as estatísticas. Veja [Vários servidores de jogo em uma instalação](../game-server.pt.md#vários-servidores-de-jogo-em-uma-instalação). |
 | As partidas chegam, mas são todas **Casual** | Nenhuma regra de modo de jogo as conta. A visão geral avisa sobre configurações sem regra. Veja [Modos de jogo](game-modes-and-campaigns.pt.md#modos-de-jogo). |
 | Uma campanha personalizada gera uma partida por mapa | A campanha não está na lista, e mapas desconhecidos só são juntados quando vêm um depois do outro em até 2 horas. [Adicione a campanha](game-modes-and-campaigns.pt.md#campanhas) e depois reprocesse. |
 | A página do servidor ao vivo está vazia | O módulo do servidor ao vivo precisa estar ligado, o `l4d2_gameinfo_sync` precisa estar carregado e precisa haver uma partida em andamento. Depois de reiniciar o site, espere a próxima atualização do servidor de jogo. |

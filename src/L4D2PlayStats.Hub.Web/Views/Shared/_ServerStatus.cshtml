@@ -37,6 +37,11 @@
         (Model.Files > 0 ? true : null, Model.Files > 0 ? $"{files} ({Display.Number(Model.Files)})" : files)
     };
 
+    if (status.ServerIdMatches != null)
+    {
+        checks.Add((status.ServerIdMatches, string.Format(L["Server ID in {0} matches this server"].Value, AppConsts.ServerIdCvar)));
+    }
+
     if (Model.Modules.IsEnabled(HubModule.LiveServer))
     {
         checks.Add((status.LastLiveDataAtUtc != null ? true : null, L["Live match data arriving"].Value));
@@ -59,6 +64,10 @@
     @if (status.State == GameServerConnectionState.InvalidKey)
     {
         <div class="alert alert-danger">@L["The server identifier arrived with the wrong key. Check the token in the server configuration, or generate a new key."]</div>
+    }
+    @if (status.ServerIdMatches == false)
+    {
+        <div class="alert alert-danger">@string.Format(L["The game server reports {0} in {1}, but its token belongs to {2}. Check the configuration of each game server: two of them may have their files swapped, which mixes their statistics."].Value, signal!.ServerId, AppConsts.ServerIdCvar, Model.Server.PublicId)</div>
     }
     <ul class="list-unstyled server-checks">
         @foreach (var check in checks)

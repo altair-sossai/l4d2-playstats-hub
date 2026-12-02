@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
+using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
@@ -31,6 +32,7 @@ public partial class AuthorizationSweepTests
         Assert.IsGreaterThan(15, routes.Count(entry => entry.Route.SignedIn && !entry.Route.Admin));
         Assert.IsTrue(routes.Any(entry => entry.Route.Pattern == "admin/bans/save" && entry.Route.Admin && entry.Route.Antiforgery));
         Assert.IsTrue(routes.Any(entry => entry.Route.Pattern == "api/bans/lift" && entry.Route.GameServer));
+        Assert.IsTrue(routes.Any(entry => entry.Route.Pattern == "api/anti-cheat/servers/validate" && entry.Route.Service));
     }
 
     [TestMethod]
@@ -91,6 +93,42 @@ public partial class AuthorizationSweepTests
     }
 
     [TestMethod]
+    public async Task OnlyTheAntiCheatServiceReachesItsEndpoints()
+    {
+        using var factory = await CreateAsync();
+        using var anonymous = factory.Client();
+        using var player = factory.Client(HubWebFactory.Administrator);
+        using var gameServer = factory.Client();
+        using var wrongKey = factory.Client();
+
+        var credentials = await factory.CreateServerAsync();
+        var token = await TokenAsync(player);
+
+        await factory.SaveAsync(new AntiCheatSettings { ServiceKeyHash = SecretGenerator.Hash("right-key") });
+        gameServer.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", credentials.Token);
+        wrongKey.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", "Bearer wrong-key");
+
+        var problems = new List<string>();
+        var routes = Routes(factory).Where(entry => entry.Route.Service).ToList();
+
+        foreach (var (route, method) in routes)
+        {
+            var url = Url(route.Pattern);
+
+            foreach (var (label, client, antiforgery) in new[] { ("a visitor", anonymous, (string?)null), ("an administrator signed in on the site", player, token), ("a game server", gameServer, null), ("a wrong key", wrongKey, null) })
+            {
+                var status = await SendAsync(client, method, url, antiforgery);
+
+                if (status != HttpStatusCode.Unauthorized)
+                    problems.Add($"{method} {url} answered {(int)status} to {label}");
+            }
+        }
+
+        Assert.IsGreaterThanOrEqualTo(2, routes.Count);
+        Assert.IsEmpty(problems, string.Join("\n", problems));
+    }
+
+    [TestMethod]
     public async Task EveryEndpointForSignedInPlayersRefusesVisitors()
     {
         using var factory = await CreateAsync();
@@ -118,7 +156,7 @@ public partial class AuthorizationSweepTests
 
         var problems = new List<string>();
 
-        foreach (var (route, method) in Routes(factory).Where(entry => !entry.Route.GameServer))
+        foreach (var (route, method) in Routes(factory).Where(entry => !entry.Route.GameServer && !entry.Route.Service))
         {
             if (!Unsafe.Contains(method))
                 continue;
@@ -147,10 +185,10 @@ public partial class AuthorizationSweepTests
             if ((pattern.StartsWith("admin", StringComparison.OrdinalIgnoreCase) || pattern.StartsWith("api/admin", StringComparison.OrdinalIgnoreCase)) && !route.Admin)
                 problems.Add($"{method} /{pattern} is under the administration but has no administrator policy");
 
-            if (Unsafe.Contains(method) && !route.GameServer && !route.Antiforgery)
+            if (Unsafe.Contains(method) && !route.GameServer && !route.Service && !route.Antiforgery)
                 problems.Add($"{method} /{pattern} changes data without antiforgery validation");
 
-            if (Unsafe.Contains(method) && !route.GameServer && !route.SignedIn && !PublicChanges.Contains($"{method} /{pattern}"))
+            if (Unsafe.Contains(method) && !route.GameServer && !route.Service && !route.SignedIn && !PublicChanges.Contains($"{method} /{pattern}"))
                 problems.Add($"{method} /{pattern} changes data and accepts visitors who are not signed in");
         }
 
@@ -202,6 +240,7 @@ public partial class AuthorizationSweepTests
                 !anonymous && authorize.Any(data => data.Policy == WebConsts.AdministratorPolicy),
                 !anonymous && authorize.Count > 0,
                 endpoint.Metadata.OfType<GameServerAuthorizeAttribute>().Any(),
+                endpoint.Metadata.OfType<AntiCheatServiceAuthorizeAttribute>().Any(),
                 endpoint.Metadata.OfType<IAntiforgeryMetadata>().Any(data => data.RequiresValidation) || endpoint.Metadata.Any(data => data.GetType().Name is "AutoValidateAntiforgeryTokenAttribute" or "ValidateAntiForgeryTokenAttribute"));
 
             foreach (var method in methods)
@@ -247,5 +286,5 @@ public partial class AuthorizationSweepTests
     [GeneratedRegex(@"\{\*{0,2}([A-Za-z]+)[^}]*\}")]
     private static partial Regex Parameter();
 
-    private sealed record RouteInfo(string Pattern, bool Admin, bool SignedIn, bool GameServer, bool Antiforgery);
+    private sealed record RouteInfo(string Pattern, bool Admin, bool SignedIn, bool GameServer, bool Service, bool Antiforgery);
 }

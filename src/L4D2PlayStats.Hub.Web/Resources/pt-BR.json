@@ -1506,5 +1506,7 @@
   "You can vote in the community ranking again.": "Você pode votar no ranking da comunidade de novo.",
   "You were banned from the chat of the site.": "Você foi banido do chat do site.",
   "You can use the chat of the site again.": "Você pode usar o chat do site de novo.",
-  "A new season started: the ranking starts again from zero.": "Uma nova temporada começou: o ranking recomeça do zero."
+  "A new season started: the ranking starts again from zero.": "Uma nova temporada começou: o ranking recomeça do zero.",
+  "Server ID in {0} matches this server": "ID do servidor em {0} confere com este servidor",
+  "The game server reports {0} in {1}, but its token belongs to {2}. Check the configuration of each game server: two of them may have their files swapped, which mixes their statistics.": "O servidor de jogo informa {0} em {1}, mas o token dele pertence a {2}. Confira a configuração de cada servidor de jogo: dois deles podem estar com os arquivos trocados, o que mistura as estatísticas."
 }

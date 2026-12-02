@@ -172,6 +172,36 @@
                     </div>
                     @await Html.PartialAsync("_FormSaveButton")
                 </form>
+                <form method="post" asp-antiforgery="true" action="@AppConsts.AntiCheatServiceKeyUrl" data-confirm="@(Model.HasServiceKey ? L["Generate a new service key? The current key stops working at once, so the Anti-Cheat service must receive the new one."] : L["Generate the service key of the Anti-Cheat?"])">
+                    <div class="panel panel-default aca-page-panel">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["Anti-Cheat service key"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <p>@L["The Anti-Cheat service uses this key to check the token of each game server and to list the game servers in the Anti-Cheat program. Put it in Hub:ServiceKey in the settings of the service."]</p>
+                            @if (Model.ServiceKey != null)
+                            {
+                                @await Html.PartialAsync("_CopyButton", Model.ServiceKey)
+                                <pre class="server-config">@Model.ServiceKey</pre>
+                                <div class="alert alert-warning">
+                                    <span class="glyphicon glyphicon-warning-sign"></span>
+                                    @L["Copy the key now. It is shown only once; if you lose it, generate a new one."]
+                                </div>
+                            }
+                            else if (Model.HasServiceKey)
+                            {
+                                <p class="text-muted">@L["A key is set. It is not stored in readable form; generate a new one if you need it again."]</p>
+                            }
+                            else
+                            {
+                                <p class="text-muted">@L["No key yet: the Anti-Cheat service cannot reach this site until one is generated."]</p>
+                            }
+                            <button type="submit" class="btn btn-default">
+                                <span class="glyphicon glyphicon-refresh"></span> @(Model.HasServiceKey ? L["Generate a new key"] : L["Generate key"])
+                            </button>
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

@@ -36,7 +36,7 @@ Los textos de la página son parte del sitio y se traducen con él.
 
 ## Para administradores
 
-**Administración > Ajustes del Anti-Cheat** tiene el modo de uso, la lista de jugadores de ese modo y las direcciones de la página.
+**Administración > Ajustes del Anti-Cheat** tiene el modo de uso, la lista de jugadores de ese modo, las direcciones de la página y la clave del servicio del Anti-Cheat.
 
 ![Los ajustes del Anti-Cheat](../images/es/admin-anti-cheat.webp)
 
@@ -51,6 +51,8 @@ Los textos de la página son parte del sitio y se traducen con él.
 |---|---|
 | Dirección del servicio del Anti-Cheat | Opcional. La página le pide a este servicio la última versión, su tamaño, su fecha y su checksum. Tiene que empezar con `https://`. |
 | Dirección de descarga | Se usa cuando el servicio no responde o no está configurado. Tiene que empezar con `https://`. |
+
+El panel **Clave de servicio del Anti-Cheat**, en la misma pestaña, crea la clave que el servicio del Anti-Cheat usa para comprobar el token de cada servidor de juego y para listar los servidores de juego en la elección de servidor del programa Anti-Cheat. **Generar clave** la muestra una sola vez: cópiala en `Hub:ServiceKey` en la configuración del servicio. El sitio guarda solo un hash de ella, así que una clave perdida no se puede mostrar de nuevo; **Generar una nueva clave** la reemplaza, y la anterior deja de funcionar al instante. Hasta que se genere una clave, el servicio no puede comunicarse con el sitio. Consulta [La clave de servicio del Anti-Cheat](../game-server.es.md#la-clave-de-servicio-del-anti-cheat).
 
 **Abrir la página del Anti-Cheat** muestra el resultado. Activa o desactiva la página y los ajustes en [Módulos](administration.es.md#módulos); cuando el módulo está desactivado, los elementos del menú desaparecen, las páginas responden como no encontradas y el plugin de anti-cheat no recibe modo ni listas del sitio.
 

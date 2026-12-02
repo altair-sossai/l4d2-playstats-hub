@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Helpers;
@@ -30,7 +31,25 @@ public class AntiCheatAdminController(ISettingsService settingsService, IAntiChe
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var rows = new PagedListModel<AntiCheatAccessPlayerResult>(players.Map(player => new AntiCheatAccessPlayerResult(player)));
 
-        return View(new AntiCheatAdminModel(settings, access, shownList, rows, q, timeZone, listed, others.Count));
+        return View(new AntiCheatAdminModel(settings, access, shownList, rows, q, timeZone, listed, others.Count)
+        {
+            ServiceKey = TempData[AppConsts.AntiCheatServiceKeyTempData] as string
+        });
+    }
+
+    [HttpPost("service-key")]
+    public async Task<IActionResult> GenerateServiceKey(CancellationToken cancellationToken)
+    {
+        var settings = await settingsService.GetAsync<AntiCheatSettings>(cancellationToken);
+        var key = SecretGenerator.NewSecret(AppConsts.AntiCheatServiceKeyBytes);
+
+        settings.ServiceKeyHash = SecretGenerator.Hash(key);
+
+        await settingsService.SaveAsync(settings, cancellationToken);
+
+        TempData[AppConsts.AntiCheatServiceKeyTempData] = key;
+
+        return Redirect(AdminTabs.Url(AppConsts.AntiCheatAdminUrl, AppConsts.AntiCheatPageTab));
     }
 
     [HttpPost("")]

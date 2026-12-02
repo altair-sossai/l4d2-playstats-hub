@@ -117,30 +117,45 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
 
     public async Task<GameServerAuthentication> AuthenticateAsync(string? token, CancellationToken cancellationToken = default)
     {
+        var (authentication, publicId) = await CheckAsync(token, cancellationToken);
+
+        if (authentication.Status == GameServerAuthenticationStatus.InvalidKey && publicId != null)
+            presence.InvalidKey(publicId);
+
+        if (authentication.Succeeded)
+            presence.Seen(authentication.Server!.Id);
+
+        return authentication;
+    }
+
+    public async Task<GameServerAuthentication> ValidateAsync(string? token, CancellationToken cancellationToken = default)
+    {
+        var (authentication, _) = await CheckAsync(token, cancellationToken);
+
+        return authentication;
+    }
+
+    private async Task<(GameServerAuthentication Authentication, string? PublicId)> CheckAsync(string? token, CancellationToken cancellationToken)
+    {
         if (string.IsNullOrWhiteSpace(token))
-            return new GameServerAuthentication(GameServerAuthenticationStatus.MissingToken, null);
+            return (new GameServerAuthentication(GameServerAuthenticationStatus.MissingToken, null), null);
 
         var segments = token.Trim().Split(AppConsts.GameServerTokenSeparator, 2);
         if (segments.Length != 2 || string.IsNullOrEmpty(segments[0]) || string.IsNullOrEmpty(segments[1]))
-            return new GameServerAuthentication(GameServerAuthenticationStatus.MissingToken, null);
+            return (new GameServerAuthentication(GameServerAuthenticationStatus.MissingToken, null), null);
 
         var publicId = segments[0];
         var server = await FindAsync(publicId, cancellationToken);
         if (server == null)
-            return new GameServerAuthentication(GameServerAuthenticationStatus.UnknownServer, null);
+            return (new GameServerAuthentication(GameServerAuthenticationStatus.UnknownServer, null), publicId);
 
         if (!SecretGenerator.Matches(segments[1], server.KeyHash))
-        {
-            presence.InvalidKey(server.PublicId);
-            return new GameServerAuthentication(GameServerAuthenticationStatus.InvalidKey, null);
-        }
+            return (new GameServerAuthentication(GameServerAuthenticationStatus.InvalidKey, null), server.PublicId);
 
         if (!server.Enabled)
-            return new GameServerAuthentication(GameServerAuthenticationStatus.Disabled, server);
+            return (new GameServerAuthentication(GameServerAuthenticationStatus.Disabled, server), server.PublicId);
 
-        presence.Seen(server.Id);
-
-        return new GameServerAuthentication(GameServerAuthenticationStatus.Success, server);
+        return (new GameServerAuthentication(GameServerAuthenticationStatus.Success, server), server.PublicId);
     }
 
     public async Task SignalAsync(GameServer server, GameServerSignal signal, CancellationToken cancellationToken = default)

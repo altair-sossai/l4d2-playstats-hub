@@ -117,6 +117,7 @@ O mesmo painel aparece no assistente e na página de cada servidor de jogo na á
 | Primeiro arquivo de estatísticas recebido | Chegou pelo menos um arquivo de estatísticas. O número de arquivos é mostrado. |
 | Dados da partida ao vivo chegando | Os dados do servidor ao vivo chegaram pelo menos uma vez. Só aparece com o módulo do servidor ao vivo. |
 | Plugin de skins de armas carregado | O `l4d2_weapon_skins` está carregado. Só aparece com o módulo da loja de skins. |
+| ID do servidor em l4d2_server_id confere com este servidor | O `l4d2_server_id` do servidor de jogo é o identificador do token dele. Só aparece quando o servidor de jogo define `l4d2_server_id`, para vários servidores de jogo em uma instalação. Quando fica vermelho, um alerta vermelho diz que dois servidores de jogo podem estar com os arquivos trocados, o que mistura as estatísticas. Veja [Vários servidores de jogo em uma instalação](../game-server.pt.md#vários-servidores-de-jogo-em-uma-instalação). |
 
 As mesmas verificações podem ser feitas pelo console do servidor de jogo com `sm_playstats_test`. [Conectando um servidor de jogo](../game-server.pt.md) diz o que fazer em cada problema.
 

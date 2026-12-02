@@ -125,7 +125,7 @@ Pages for visitors who are not signed in (ranking, players, matches, community r
 The game server needs the `l4d2_bans` plugin and the Bans module must be on. Bans by IP address (`sm_banip`) are not kept. A ban sent while the site was down is sent again every minute while the server runs. See [Bans > Bans given in the game](bans.md#bans-given-in-the-game).
 
 **I unbanned a player on the site and the server still refuses them.**
-The unban reaches the game servers through the live server module. With it off, run `sm_playstats_ban_sync <SteamID64>` in the server console, or `removeid` with the Steam ID followed by `writeid`.
+The unban reaches the game servers through the live server module. With it off, run `sm_playstats_ban_sync <SteamID64>` in the server console, or `removeid` with the Steam ID. Since version 1.0.1, `l4d2_bans` keeps the bans in memory and no longer writes `cfg/banned_user.cfg`, so `writeid` is not needed.
 
 ## Troubleshooting
 
@@ -135,7 +135,8 @@ The unban reaches the game servers through the live server module. With it off, 
 | The setup code is refused | Copy it again: `playstats-hub setup-code`, or `docker compose logs hub \| grep "setup code"`. It works only until the first administrator signs in. |
 | The game server stays **Waiting for the first connection** | Check the two lines in `cfg/playstats.cfg` and the `exec playstats.cfg` line in `cfg/server.cfg` (or the two lines in `cfg/server.cfg`), that `l4d2_playstats_sync.smx` is in `addons/sourcemod/plugins/optional/` and loaded in `cfg/server.cfg` and `cfg/sharedplugins.cfg`, and that the game server can reach the address of the site. Run `sm_playstats_test` in the server console. |
 | The game server shows **Invalid key** | The token in the game server's configuration is not the current one. Copy the full token again, or generate a new key. |
-| Connected, but no statistics file arrives | Check **Statistics writing enabled** in the checklist (`sm_stats_writestats 1`), and that a map was played to the end. |
+| Connected, but no statistics file arrives | Check **Statistics writing enabled** in the checklist (`sm_stats_writestats 1`), and that a map was played to the end. With `l4d2_server_id` set, the game server needs the `l4d2_playstats` of l4d2-zone-server, which writes to the folder of that server. |
+| A red alert says the game server reports another identifier in `l4d2_server_id` | `l4d2_server_id` is not the identifier of the token of that game server. Fix its config file: two game servers that share one installation may have their files swapped, which mixes their statistics. See [Several game servers on one installation](../game-server.md#several-game-servers-on-one-installation). |
 | Matches arrive but are all **Casual** | No game mode rule counts them. The overview warns about configurations with no rule. See [Game modes](game-modes-and-campaigns.md#game-modes). |
 | A custom campaign makes one match per map | The campaign is not in the list, and unknown maps are joined only when they follow each other within 2 hours. [Add the campaign](game-modes-and-campaigns.md#campaigns), then reprocess. |
 | The live server page is empty | The live server module must be on, `l4d2_gameinfo_sync` must be loaded, and a match must be in progress. After a restart of the site, wait for the next update from the game server. |

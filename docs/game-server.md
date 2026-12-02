@@ -13,6 +13,7 @@ How to make a Left 4 Dead 2 server send its matches to your site, step by step. 
 - [Step 4: set the address and the token](#step-4-set-the-address-and-the-token)
 - [Step 5: load the plugins in your match modes](#step-5-load-the-plugins-in-your-match-modes)
 - [Step 6: check the connection](#step-6-check-the-connection)
+- [Several game servers on one installation](#several-game-servers-on-one-installation)
 - [Optional: weapon skins and patent icons](#optional-weapon-skins-and-patent-icons)
 - [Optional: the Anti-Cheat plugin](#optional-the-anti-cheat-plugin)
 - [The ranking inside the game](#the-ranking-inside-the-game)
@@ -133,6 +134,7 @@ On the site, the page of the game server updates by itself. In a few seconds it 
 - First statistics file received (after the first complete map)
 - Live match data arriving (when the live server module is on)
 - Weapon skins plugin loaded (when the skin shop module is on)
+- Server ID in l4d2_server_id matches this server (only when `l4d2_server_id` is set; see [Several game servers on one installation](#several-game-servers-on-one-installation))
 
 You can also check from the game server. Type these in its console:
 
@@ -143,6 +145,43 @@ sm_playstats_test
 ```
 
 `sm exts list` must show `REST in Pawn`, and `sm plugins list` must show the plugins you copied, none of them marked as failed. `sm_playstats_test` answers with the name of the server and of the site, the modules turned on and the plugins loaded, or says exactly what is wrong. [The plugins guide](../plugins/README.md#checking-the-installation) explains each answer.
+
+## Several game servers on one installation
+
+Some machines run several game servers from one copy of the game, with the same `addons/sourcemod` folder, each started with its own config file (for example with `+servercfgfile server-1.cfg`). Register each one on the site and give each its own token (step 1).
+
+They also share `addons/sourcemod/logs/`, where `l4d2_playstats` writes the statistics files. Without anything else, each `l4d2_playstats_sync` uploads the files of the other servers too, and their matches are credited to the wrong server. The `l4d2_server_id` setting gives each server its own folder:
+
+1. In the config file of each server, set its token and, in `l4d2_server_id`, the identifier of that server on the site: the part of the token before `:`, exactly as it is.
+
+   ```text
+   // cfg/server-1.cfg
+   playstats_token "server-1:3f9c…"
+   l4d2_server_id "server-1"
+   ```
+
+   ```text
+   // cfg/server-2.cfg
+   playstats_token "server-2:8a1d…"
+   l4d2_server_id "server-2"
+   ```
+
+   Keep what is the same for every server, such as `playstats_url`, in `cfg/playstats.cfg`, and take `playstats_token` out of it.
+
+2. Use the `l4d2_playstats` of [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server) (version 1.1.5 or newer). With `l4d2_server_id` set, it writes the files to `addons/sourcemod/logs/<identifier>/`, and `l4d2_playstats_sync` (2.0.3 or newer) reads and uploads only that folder:
+
+   ```text
+   addons/sourcemod/logs/server-1/   files of server-1
+   addons/sourcemod/logs/server-2/   files of server-2
+   ```
+
+3. Restart the servers while they are empty.
+
+The `l4d2_playstats` of L4D2 Competitive Rework always writes to `logs/`: with it, do not set `l4d2_server_id`, or the files are never sent. Without `l4d2_server_id`, both plugins use `logs/` as before, which is right for a single server.
+
+`sm_playstats_test` shows the folder it reads. On the site, the page of each server shows the check **Server ID in l4d2_server_id matches this server**, and a red alert when the value is not the identifier of the token: two servers may have their files swapped, which mixes their statistics.
+
+`l4d2_bans` (1.0.1 or newer) keeps the bans it applies in the memory of the server and does not rewrite `cfg/banned_user.cfg`, which the servers would overwrite in each other. The bans stay on the site, which is asked each time a player connects.
 
 ## Optional: weapon skins and patent icons
 
@@ -159,14 +198,13 @@ The details, and how to check that the files are found, are in [Weapon skin and 
 
 ## Optional: the Anti-Cheat plugin
 
-The anti-cheat plugin (`l4d2-anti-cheat.smx`, version 1.5.0 or newer) is not part of this package: it comes with the Anti-Cheat program and its own service. Connected to the site, it reads from the site who must use the Anti-Cheat, and the changes made in the game with `!aac config` are saved on the site. See [Who must use the Anti-Cheat](manual/anti-cheat.md#who-must-use-the-anti-cheat).
+The anti-cheat plugin (`l4d2-anti-cheat.smx`, version 1.7.0 or newer) is not part of this package: it comes with the Anti-Cheat program and its own service. Connected to the site, it reads from the site who must use the Anti-Cheat, and the changes made in the game with `!aac config` are saved on the site. See [Who must use the Anti-Cheat](manual/anti-cheat.md#who-must-use-the-anti-cheat). It authenticates with `playstats_token`, both on this site and on its own service.
 
 1. On the site, turn on the **Anti-Cheat** module in **Administration → Modules**.
-2. Add these two lines to `cfg/playstats.cfg`, with the same address and token as `playstats_url` and `playstats_token`:
+2. Add this line to `cfg/playstats.cfg`, with the same address as `playstats_url`:
 
    ```text
    l4d2_web_url "https://stats.example.com"
-   l4d2_web_secret "my-server:3f9c…"
    ```
 
 3. Choose the mode the game server uses until one is saved on the site, with `anti_cheat_mode` in the `shared_cvars.cfg` of your match modes, for example `confogl_addcvar anti_cheat_mode 1`.
@@ -175,12 +213,11 @@ The anti-cheat plugin (`l4d2-anti-cheat.smx`, version 1.5.0 or newer) is not par
 | Setting | What it means |
 |---|---|
 | `l4d2_web_url` | The address of this site. The plugin calls `<address>/api/anti-cheat-access/server`. |
-| `l4d2_web_secret` | The token of this game server, the same value as `playstats_token`. Each game server has its own. |
 | `anti_cheat_mode` | `0`: everyone must use the Anti-Cheat, except the players on the whitelist. `1`: only the players on the required list must use it (the default of the plugin). The mode saved on **Administration → Anti-Cheat settings** wins; this value counts only until a mode is saved there. |
 
 With `anti_cheat_enabled 0` in the match modes, version 1.6.0 of the plugin lets the players turn the Anti-Cheat on for the match with `!aac vote`; see [Turned on by the players](manual/anti-cheat.md#turned-on-by-the-players).
 
-Never set `l4d2_web_secret` with `confogl_addcvar`, for the same reason as `playstats_token`. The other settings of the plugin, such as the address and the token of its own service, do not change.
+Versions before 1.7.0 read the token from `l4d2_web_secret`. That setting no longer exists: delete it from your files.
 
 After a change on the site, `l4d2_gameinfo_sync` runs `sm_aac sync` on the game server within seconds. Without the live server module, the plugin reads the site by itself every minute. To check the connection, type `sm_aac sync` and then `sm_aac list` in the console of the game server, or ask the site from that machine:
 
@@ -189,6 +226,23 @@ curl -H "Authorization: my-server:3f9c…" https://stats.example.com/api/anti-ch
 ```
 
 The answer has the mode (`null` until one is saved) and the two lists. `401` means the token is wrong, and `404` that the Anti-Cheat module is off.
+
+### The Anti-Cheat service key
+
+The Anti-Cheat service asks this site whether the token of a game server is valid, and which game servers to show in the server picker of the Anti-Cheat program. It needs a key for that:
+
+1. On the site, open **Administration → Anti-Cheat settings**, tab **Anti-Cheat page**, and click **Generate key** in the **Anti-Cheat service key** panel.
+2. Copy the key. It is shown only once and the site keeps only a hash of it; generating a new one stops the old one at once.
+3. In the settings of the Anti-Cheat service, put the key in `Hub:ServiceKey` and the address of this site in `Hub:Url`, for example `http://127.0.0.1:5000` when both run on the same machine.
+
+The service sends the key in the header `Authorization: Bearer <key>` and calls:
+
+| Request | Answer |
+|---|---|
+| `POST /api/anti-cheat/servers/validate` with `{"token":"<identifier>:<key>"}` | `200` with `publicId`, `name`, `address` and `enabled`, or `404` for an unknown identifier or a wrong key. It does not change the status of the game server on the site. |
+| `GET /api/anti-cheat/servers` | The enabled game servers, with `publicId`, `name` (the hostname), `address`, `online`, `map`, `maxPlayers`, `inReadyUp`, and `survivors`, `infected` and `spectators` as `[{"name"}]`, without bots. Fields with no value are left out. The players come from the live server data, so the lists need the live server module. |
+
+Both answer `401` when the key is missing or wrong, or when none was generated, and `404` when the Anti-Cheat module is off.
 
 ## The ranking inside the game
 
@@ -246,7 +300,7 @@ If the game server used the earlier plugins, remove their settings, or they keep
 |---|---|
 | `playstats_url` pointing to the old API | The address of this site |
 | `playstats_access_token` | `playstats_token` |
-| `l4d2_web_url`, `l4d2_web_secret` | The PlayStats plugins no longer read them: they use `playstats_url` and `playstats_token`. Only the anti-cheat plugin still does; see [Optional: the Anti-Cheat plugin](#optional-the-anti-cheat-plugin). |
+| `l4d2_web_url`, `l4d2_web_secret` | The PlayStats plugins no longer read them: they use `playstats_url` and `playstats_token`. Only the anti-cheat plugin still reads `l4d2_web_url`; since its version 1.7.0 it uses `playstats_token` and `l4d2_web_secret` can go. See [Optional: the Anti-Cheat plugin](#optional-the-anti-cheat-plugin). |
 | `ranking_url` | `playstats_ingame_url`, only if the game needs a different address |
 | The site name in the ranking hint and the address in the skin shop link (`l4d2_web_url`) | `playstats_public_url`, only if players know the site by another address |
 
@@ -264,6 +318,7 @@ For the whole move from the earlier site to this one, with the order of the step
 | "Unknown identifier", "Wrong key" or "Token not accepted" | Paste the token again, or generate a new key on the site. |
 | "Cannot reach ..." | The game server cannot open the site. Test the address from that machine with `curl -I`, check the firewall, and see [Troubleshooting](../plugins/README.md#troubleshooting) for HTTPS errors. |
 | Works outside matches, stops when a match mode loads | Do step 5. |
-| Connected, but no statistics file arrives | Play a complete map in versus. Check that `sm_playstats_test` says statistics writing is on during the match. |
+| Connected, but no statistics file arrives | Play a complete map in versus. Check that `sm_playstats_test` says statistics writing is on during the match. With `l4d2_server_id` set, `l4d2_playstats` must be the one of l4d2-zone-server; see [Several game servers on one installation](#several-game-servers-on-one-installation). |
+| A red alert says the game server reports another identifier in `l4d2_server_id` | `l4d2_server_id` is not the identifier of the token of that server. Fix the config file of the server; when two servers have each other's values, their files were swapped and their matches went to the wrong server. |
 | Matches arrive but do not count for the ranking | On the site, open **Administration → Game modes** and see which rule the configuration falls into. |
 | `!ranking` opens an empty panel | Set `playstats_ingame_url` to a plain HTTP address of the site. |

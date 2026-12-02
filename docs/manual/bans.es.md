@@ -103,6 +103,8 @@ El servidor sigue aplicando sus propios baneos como antes, así que un baneo dad
 
 Cuando un jugador se conecta, el plugin consulta al sitio sobre ese jugador, una vez. El sitio responde por un índice, así que el tamaño de la lista no importa, y el servidor no espera la respuesta: la consulta corre en segundo plano. Cuando el jugador está baneado, el plugin lo expulsa con el motivo y también añade el baneo al propio servidor por el tiempo que falta, así que un jugador que se reconecta es rechazado por el servidor sin consultar al sitio otra vez. Cada uno de estos intentos se cuenta en la pestaña **Activos**.
 
+El servidor guarda estos baneos en memoria hasta que se reinicia. Desde la versión 1.0.1 el plugin no los escribe en `cfg/banned_user.cfg`, que varios servidores de juego que comparten una instalación sobrescribirían entre sí; después de un reinicio, se consulta al sitio de nuevo cuando el jugador se conecta.
+
 Si el sitio no responde, el jugador entra, salvo por los baneos que el propio servidor guarda: los dados en ese servidor y los que aprendió del sitio desde que se inició.
 
 ## Cuentas relacionadas y alertas

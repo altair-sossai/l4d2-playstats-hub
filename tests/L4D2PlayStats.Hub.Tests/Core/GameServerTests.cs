@@ -150,19 +150,75 @@ public class GameServerTests
         Assert.IsFalse(deleted);
     }
 
+    [TestMethod]
+    public async Task TheValidationChecksTheTokenWithoutTouchingTheStatusOfTheServer()
+    {
+        using var hub = new TestHub();
+
+        var credentials = await hub.CreateServerAsync();
+        var valid = await ValidateAsync(hub, credentials.Token);
+        var wrong = await ValidateAsync(hub, $"{credentials.Server.PublicId}:wrong");
+        var unknown = await ValidateAsync(hub, "unknown:key");
+
+        Assert.IsTrue(valid.Succeeded);
+        Assert.AreEqual(credentials.Server.Id, valid.Server!.Id);
+        Assert.AreEqual(GameServerAuthenticationStatus.InvalidKey, wrong.Status);
+        Assert.IsNull(wrong.Server);
+        Assert.AreEqual(GameServerAuthenticationStatus.UnknownServer, unknown.Status);
+        Assert.AreEqual(GameServerConnectionState.Waiting, Status(hub, credentials.Server).State);
+    }
+
+    [TestMethod]
+    public async Task TheValidationOfADisabledServerReturnsTheServer()
+    {
+        using var hub = new TestHub();
+
+        var credentials = await hub.CreateServerAsync();
+
+        await hub.RunAsync(services => services.GetRequiredService<IGameServerService>().UpdateAsync(credentials.Server.Id, "Test Server", null, false));
+
+        var validation = await ValidateAsync(hub, credentials.Token);
+
+        Assert.AreEqual(GameServerAuthenticationStatus.Disabled, validation.Status);
+        Assert.IsFalse(validation.Server!.Enabled);
+    }
+
+    [TestMethod]
+    [DataRow("test-server", true)]
+    [DataRow(" test-server ", true)]
+    [DataRow("test-server-2", false)]
+    [DataRow("Test-Server", false)]
+    [DataRow("", null)]
+    [DataRow(null, null)]
+    public async Task TheStatusComparesTheServerIdSentByThePluginWithTheToken(string? serverId, bool? expected)
+    {
+        using var hub = new TestHub();
+
+        var credentials = await hub.CreateServerAsync();
+
+        await SignalAsync(hub, credentials, serverId);
+
+        Assert.AreEqual(expected, Status(hub, credentials.Server).ServerIdMatches);
+    }
+
     private static Task<GameServerAuthentication> AuthenticateAsync(TestHub hub, string? token)
     {
         return hub.RunAsync(services => services.GetRequiredService<IGameServerService>().AuthenticateAsync(token));
     }
 
-    private static Task SignalAsync(TestHub hub, GameServerCredentials credentials)
+    private static Task<GameServerAuthentication> ValidateAsync(TestHub hub, string? token)
+    {
+        return hub.RunAsync(services => services.GetRequiredService<IGameServerService>().ValidateAsync(token));
+    }
+
+    private static Task SignalAsync(TestHub hub, GameServerCredentials credentials, string? serverId = null)
     {
         return hub.RunAsync(async services =>
         {
             var service = services.GetRequiredService<IGameServerService>();
             var server = await service.FindAsync(credentials.Server.Id);
 
-            await service.SignalAsync(server!, new GameServerSignal { Hostname = "test" });
+            await service.SignalAsync(server!, new GameServerSignal { Hostname = "test", ServerId = serverId });
         });
     }
 

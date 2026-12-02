@@ -144,6 +144,31 @@ public class WebTests
     }
 
     [TestMethod]
+    public async Task AServerIdThatDoesNotMatchTheTokenShowsUpInTheServerStatus()
+    {
+        using var factory = new HubWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        using var server = factory.ServerClient(credentials);
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        await server.PostAsJsonAsync("/api/servers/heartbeat", new { serverId = "test-server" });
+        var matching = await administrator.GetStringAsync($"/admin/servers/{credentials.Server.Id}/status");
+
+        await server.PostAsJsonAsync("/api/servers/heartbeat", new { serverId = "other-server" });
+        var swapped = await administrator.GetStringAsync($"/admin/servers/{credentials.Server.Id}/status");
+        var status = factory.Services.GetRequiredService<IGameServerPresence>().GetStatus(credentials.Server);
+
+        Assert.IsFalse(status.ServerIdMatches);
+        Assert.AreEqual("other-server", status.Signal!.ServerId);
+        Assert.Contains("Server ID in l4d2_server_id matches this server", matching);
+        Assert.DoesNotContain("but its token belongs to", matching);
+        Assert.Contains("The game server reports other-server in l4d2_server_id, but its token belongs to test-server.", swapped);
+    }
+
+    [TestMethod]
     public async Task AWrongKeyShowsUpInTheServerStatus()
     {
         using var factory = new HubWebFactory();

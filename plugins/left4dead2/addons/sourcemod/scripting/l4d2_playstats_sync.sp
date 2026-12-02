@@ -32,7 +32,7 @@ public Plugin myinfo =
     name        = "L4D2 - Player Statistics Sync",
     author      = "Altair Sossai",
     description = "Connects the game server to L4D2 PlayStats Hub and uploads the statistics files written by l4d2_playstats",
-    version     = "2.0.2",
+    version     = "2.0.3",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -50,6 +50,7 @@ bool
 PlayStatsHubResult g_iLastResult = PlayStatsHubResult_Unknown;
 
 char g_sLastMessage[MESSAGE_LENGTH];
+char g_sStatisticsFolder[PLATFORM_MAX_PATH] = STATISTICS_FOLDER;
 
 int
     g_iLastHeartbeatAt = 0,
@@ -329,8 +330,11 @@ void ReplyLocalChecks(int client)
     else
         ReplyToCommand(client, "%s Statistics writing is off: load l4d2_playstats and set %s 1.", CONSOLE_PREFIX, PLAYSTATS_HUB_STATISTICS_WRITING_CVAR);
 
-    ArrayList files = FindStatisticsFiles();
-    ReplyToCommand(client, "%s Statistics files waiting to be sent: %d", CONSOLE_PREFIX, files.Length);
+    char folder[PLATFORM_MAX_PATH];
+    StatisticsFolder(folder, sizeof(folder));
+
+    ArrayList files = FindStatisticsFiles(folder);
+    ReplyToCommand(client, "%s Statistics files waiting to be sent in %s: %d", CONSOLE_PREFIX, folder, files.Length);
     delete files;
 }
 
@@ -389,20 +393,61 @@ void Sync()
 
     delete g_hQueue;
 
+    UseStatisticsFolder();
     ForgetMissingFiles();
 
     g_iSyncStartedAt = GetTime();
-    g_hQueue = FindStatisticsFiles();
+    g_hQueue = FindStatisticsFiles(g_sStatisticsFolder);
 
     UploadNext();
 }
 
-ArrayList FindStatisticsFiles()
+void UseStatisticsFolder()
+{
+    char folder[PLATFORM_MAX_PATH];
+    StatisticsFolder(folder, sizeof(folder));
+
+    if (StrEqual(folder, g_sStatisticsFolder))
+        return;
+
+    strcopy(g_sStatisticsFolder, sizeof(g_sStatisticsFolder), folder);
+    g_hAnswers.Clear();
+}
+
+void StatisticsFolder(char[] folder, int maxlength)
+{
+    char serverId[PLAYSTATS_HUB_SERVER_ID_LENGTH];
+    PlayStatsHub_GetServerId(serverId, sizeof(serverId));
+
+    if (!IsValidServerId(serverId))
+    {
+        strcopy(folder, maxlength, STATISTICS_FOLDER);
+        return;
+    }
+
+    FormatEx(folder, maxlength, "%s/%s", STATISTICS_FOLDER, serverId);
+}
+
+bool IsValidServerId(const char[] serverId)
+{
+    if (serverId[0] == '\0')
+        return false;
+
+    for (int i = 0; serverId[i] != '\0'; i++)
+    {
+        if (!IsCharAlpha(serverId[i]) && !IsCharNumeric(serverId[i]) && serverId[i] != '-' && serverId[i] != '_')
+            return false;
+    }
+
+    return true;
+}
+
+ArrayList FindStatisticsFiles(const char[] relativeFolder)
 {
     ArrayList files = new ArrayList(ByteCountToCells(STATISTICS_FILE_NAME_LENGTH));
 
     char folder[PLATFORM_MAX_PATH];
-    BuildPath(Path_SM, folder, sizeof(folder), STATISTICS_FOLDER);
+    BuildPath(Path_SM, folder, sizeof(folder), "%s", relativeFolder);
 
     DirectoryListing listing = OpenDirectory(folder);
     if (listing == null)
@@ -453,7 +498,7 @@ void ForgetMissingFiles()
 
 void BuildStatisticsPath(const char[] fileName, char[] path, int maxlength)
 {
-    BuildPath(Path_SM, path, maxlength, "%s/%s", STATISTICS_FOLDER, fileName);
+    BuildPath(Path_SM, path, maxlength, "%s/%s", g_sStatisticsFolder, fileName);
 }
 
 void UploadNext()

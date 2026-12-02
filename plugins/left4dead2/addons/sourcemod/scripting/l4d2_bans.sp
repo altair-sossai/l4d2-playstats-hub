@@ -25,7 +25,7 @@ public Plugin myinfo =
     name        = "L4D2 - Bans",
     author      = "Altair Sossai",
     description = "Sends the bans of the server to L4D2 PlayStats Hub and keeps the banned players out",
-    version     = "1.0.0",
+    version     = "1.0.1",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -256,7 +256,6 @@ void BanSync_Response(HTTPResponse response, any value)
         result.GetString("legacySteamId", steamId, sizeof(steamId));
         ServerCommand("removeid %s", steamId);
 
-        ServerCommand("writeid");
         return;
     }
 
