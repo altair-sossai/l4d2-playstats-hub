@@ -93,6 +93,7 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         server.Description = GameServerDescription.Normalize(description);
 
         await dbContext.SaveChangesAsync(cancellationToken);
+        hubState.DataChanged();
 
         return server;
     }

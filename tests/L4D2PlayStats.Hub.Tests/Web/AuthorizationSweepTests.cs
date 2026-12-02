@@ -97,12 +97,12 @@ public partial class AuthorizationSweepTests
     {
         using var factory = await CreateAsync();
         using var anonymous = factory.Client();
-        using var player = factory.Client(HubWebFactory.Administrator);
+        using var administrator = factory.Client(HubWebFactory.Administrator);
         using var gameServer = factory.Client();
         using var wrongKey = factory.Client();
 
         var credentials = await factory.CreateServerAsync();
-        var token = await TokenAsync(player);
+        var token = await TokenAsync(administrator);
 
         await factory.SaveAsync(new AntiCheatSettings { ServiceKeyHash = SecretGenerator.Hash("right-key") });
         gameServer.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", credentials.Token);
@@ -115,7 +115,7 @@ public partial class AuthorizationSweepTests
         {
             var url = Url(route.Pattern);
 
-            foreach (var (label, client, antiforgery) in new[] { ("a visitor", anonymous, (string?)null), ("an administrator signed in on the site", player, token), ("a game server", gameServer, null), ("a wrong key", wrongKey, null) })
+            foreach (var (label, client, antiforgery) in new[] { ("a visitor", anonymous, (string?)null), ("an administrator signed in on the site", administrator, token), ("a game server", gameServer, null), ("a wrong key", wrongKey, null) })
             {
                 var status = await SendAsync(client, method, url, antiforgery);
 

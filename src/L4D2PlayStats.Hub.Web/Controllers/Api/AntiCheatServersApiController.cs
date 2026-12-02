@@ -10,6 +10,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers.Api;
 [Route(AppConsts.AntiCheatServersRoute)]
 [RequireModule(HubModule.AntiCheat)]
 [AntiCheatServiceAuthorize]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public class AntiCheatServersApiController(IGameServerService gameServerService, ILiveViewService liveViewService) : ApiControllerBase
 {
     [HttpGet]
@@ -24,9 +25,9 @@ public class AntiCheatServersApiController(IGameServerService gameServerService,
     public async Task<IActionResult> ValidateAsync([FromBody] AntiCheatServerTokenCommand? command, CancellationToken cancellationToken)
     {
         var authentication = await gameServerService.ValidateAsync(command?.Token, cancellationToken);
-        if (authentication.Server == null)
+        if (!authentication.Succeeded)
             return NotFound();
 
-        return Ok(new AntiCheatServerResult(authentication.Server));
+        return Ok(new AntiCheatServerResult(authentication.Server!));
     }
 }

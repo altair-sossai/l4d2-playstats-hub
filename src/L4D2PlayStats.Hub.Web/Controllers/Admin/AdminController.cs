@@ -116,6 +116,9 @@ public class AdminController(
             SiteUrl = adminViewService.SiteUrl(Request, site)
         };
 
+        if (model.Token != null)
+            Response.Headers.CacheControl = AppConsts.SecretPageCacheControl;
+
         return View(model);
     }
 

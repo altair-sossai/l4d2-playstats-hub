@@ -32,7 +32,7 @@ public Plugin myinfo =
     name        = "L4D2 - Player Statistics Sync",
     author      = "Altair Sossai",
     description = "Connects the game server to L4D2 PlayStats Hub and uploads the statistics files written by l4d2_playstats",
-    version     = "2.0.3",
+    version     = "2.0.4",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -51,6 +51,7 @@ PlayStatsHubResult g_iLastResult = PlayStatsHubResult_Unknown;
 
 char g_sLastMessage[MESSAGE_LENGTH];
 char g_sStatisticsFolder[PLATFORM_MAX_PATH] = STATISTICS_FOLDER;
+char g_sIgnoredServerId[PLAYSTATS_HUB_SERVER_ID_LENGTH];
 
 int
     g_iLastHeartbeatAt = 0,
@@ -419,13 +420,29 @@ void StatisticsFolder(char[] folder, int maxlength)
     char serverId[PLAYSTATS_HUB_SERVER_ID_LENGTH];
     PlayStatsHub_GetServerId(serverId, sizeof(serverId));
 
-    if (!IsValidServerId(serverId))
+    if (serverId[0] == '\0')
     {
         strcopy(folder, maxlength, STATISTICS_FOLDER);
         return;
     }
 
+    if (!IsValidServerId(serverId))
+    {
+        ReportIgnoredServerId(serverId);
+        strcopy(folder, maxlength, STATISTICS_FOLDER);
+        return;
+    }
+
     FormatEx(folder, maxlength, "%s/%s", STATISTICS_FOLDER, serverId);
+}
+
+void ReportIgnoredServerId(const char[] serverId)
+{
+    if (StrEqual(serverId, g_sIgnoredServerId))
+        return;
+
+    strcopy(g_sIgnoredServerId, sizeof(g_sIgnoredServerId), serverId);
+    LogError("%s \"%s\" is ignored: it may have only letters, digits, - and _. The statistics files are read from %s/.", PLAYSTATS_HUB_SERVER_ID_CVAR, serverId, STATISTICS_FOLDER);
 }
 
 bool IsValidServerId(const char[] serverId)

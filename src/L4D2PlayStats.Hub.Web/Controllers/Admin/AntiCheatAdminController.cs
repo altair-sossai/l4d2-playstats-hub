@@ -30,11 +30,15 @@ public class AntiCheatAdminController(ISettingsService settingsService, IAntiChe
         var others = await accessService.IdsAsync(shownList.Other(), cancellationToken);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var rows = new PagedListModel<AntiCheatAccessPlayerResult>(players.Map(player => new AntiCheatAccessPlayerResult(player)));
-
-        return View(new AntiCheatAdminModel(settings, access, shownList, rows, q, timeZone, listed, others.Count)
+        var model = new AntiCheatAdminModel(settings, access, shownList, rows, q, timeZone, listed, others.Count)
         {
             ServiceKey = TempData[AppConsts.AntiCheatServiceKeyTempData] as string
-        });
+        };
+
+        if (model.ServiceKey != null)
+            Response.Headers.CacheControl = AppConsts.SecretPageCacheControl;
+
+        return View(model);
     }
 
     [HttpPost("service-key")]

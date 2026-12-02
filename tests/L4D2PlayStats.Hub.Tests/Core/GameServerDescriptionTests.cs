@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
@@ -36,6 +37,20 @@ public class GameServerDescriptionTests
 
         Assert.IsNull(server!.Description);
         Assert.IsNull(unknown);
+    }
+
+    [TestMethod]
+    public async Task ChangingTheDescriptionRefreshesTheCachedPages()
+    {
+        using var hub = new TestHub();
+
+        var credentials = await hub.RunAsync(services => services.GetRequiredService<IGameServerService>().CreateAsync("Zone", "200.100.50.1:27015"));
+        var hubState = hub.Scope().ServiceProvider.GetRequiredService<HubState>();
+        var before = hubState.DataVersion;
+
+        await hub.RunAsync(services => services.GetRequiredService<IGameServerService>().SetDescriptionAsync(credentials.Server.Id, "Casual"));
+
+        Assert.IsTrue(hubState.DataVersion > before);
     }
 
     [TestMethod]

@@ -433,13 +433,16 @@ public class WebTests
 
         var created = await HubWebFactory.PostFormAsync(client, "/admin/servers", "/admin/servers", new Dictionary<string, string> { ["Name"] = "My Server" });
         var location = created.Headers.Location!.OriginalString;
-        var first = await client.GetStringAsync(location);
-        var second = await client.GetStringAsync(location);
+        var shown = await client.GetAsync(location);
+        var first = await shown.Content.ReadAsStringAsync();
+        var again = await client.GetAsync(location);
+        var second = await again.Content.ReadAsStringAsync();
 
         Assert.AreEqual(HttpStatusCode.Redirect, created.StatusCode);
         Assert.Contains("playstats_token \"my-server:", first);
         Assert.DoesNotContain("YOUR-KEY", first);
         Assert.Contains("YOUR-KEY", second);
+        Assert.IsTrue(shown.Headers.CacheControl!.NoStore);
     }
 
     [TestMethod]

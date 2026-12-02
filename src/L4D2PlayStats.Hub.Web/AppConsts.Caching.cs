@@ -16,5 +16,6 @@ public static partial class AppConsts
     public const string VersionedStaticFileCacheControl = "public, max-age=31536000, immutable";
     public const string UnversionedCodeCacheControl = "no-cache";
     public const string UnversionedStaticFileCacheControl = "public, max-age=3600";
+    public const string SecretPageCacheControl = "no-cache, no-store";
     public static readonly string[] CodeExtensions = [".css", ".js"];
 }

@@ -64,8 +64,10 @@ public partial class AntiCheatServersApiTests
         using var server = factory.ServerClient(credentials);
 
         var list = await server.GetAsync(ListUrl);
+        var validate = await server.PostAsJsonAsync(ValidateUrl, new { token = credentials.Token });
 
         Assert.AreEqual(HttpStatusCode.Unauthorized, list.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, validate.StatusCode);
     }
 
     [TestMethod]
@@ -113,6 +115,7 @@ public partial class AntiCheatServersApiTests
         var json = await response.Content.ReadAsStringAsync();
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.IsTrue(response.Headers.CacheControl!.NoStore);
         Assert.AreEqual("""{"publicId":"test-server","name":"Test Server","address":"1.2.3.4:27016","enabled":true}""", json);
     }
 
@@ -132,11 +135,12 @@ public partial class AntiCheatServersApiTests
         var status = factory.Services.GetRequiredService<IGameServerPresence>().GetStatus(credentials.Server);
 
         Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.IsTrue(response.Headers.CacheControl!.NoStore);
         Assert.IsNull(status.InvalidKeyAtUtc);
     }
 
     [TestMethod]
-    public async Task ADisabledServerIsReturnedAsDisabled()
+    public async Task ADisabledServerIsNotFound()
     {
         using var factory = await StartAsync();
 
@@ -147,10 +151,10 @@ public partial class AntiCheatServersApiTests
         using var client = Service(factory);
 
         var response = await client.PostAsJsonAsync(ValidateUrl, new { token = credentials.Token });
-        var server = await response.Content.ReadFromJsonAsync<JsonElement>();
+        var status = factory.Services.GetRequiredService<IGameServerPresence>().GetStatus(credentials.Server);
 
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.IsFalse(server.GetProperty("enabled").GetBoolean());
+        Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.IsNull(status.InvalidKeyAtUtc);
     }
 
     [TestMethod]
@@ -174,9 +178,11 @@ public partial class AntiCheatServersApiTests
 
         using var client = Service(factory);
 
-        var servers = await client.GetFromJsonAsync<JsonElement>(ListUrl);
+        var response = await client.GetAsync(ListUrl);
+        var servers = await response.Content.ReadFromJsonAsync<JsonElement>();
         var first = servers[0];
 
+        Assert.IsTrue(response.Headers.CacheControl!.NoStore);
         Assert.AreEqual(1, servers.GetArrayLength());
         Assert.AreEqual("test-server", first.GetProperty("publicId").GetString());
         Assert.AreEqual("Zone #1", first.GetProperty("name").GetString());
@@ -244,8 +250,10 @@ public partial class AntiCheatServersApiTests
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
         var generated = await HubWebFactory.PostFormAsync(administrator, "/admin/anti-cheat", "/admin/anti-cheat/service-key", []);
-        var page = await administrator.GetStringAsync(generated.Headers.Location!.ToString());
-        var again = await administrator.GetStringAsync(generated.Headers.Location!.ToString());
+        var shown = await administrator.GetAsync(generated.Headers.Location!.ToString());
+        var page = await shown.Content.ReadAsStringAsync();
+        var again = await administrator.GetAsync(generated.Headers.Location!.ToString());
+        var pageAgain = await again.Content.ReadAsStringAsync();
         var key = ShownKey().Match(page).Groups[1].Value;
         var settings = await factory.RunAsync(services => services.GetRequiredService<ISettingsService>().GetAsync<AntiCheatSettings>());
 
@@ -257,7 +265,8 @@ public partial class AntiCheatServersApiTests
 
         Assert.AreEqual(HttpStatusCode.Redirect, generated.StatusCode);
         Assert.AreEqual(64, key.Length);
-        Assert.IsFalse(ShownKey().IsMatch(again));
+        Assert.IsFalse(ShownKey().IsMatch(pageAgain));
+        Assert.IsTrue(shown.Headers.CacheControl!.NoStore);
         Assert.AreEqual(SecretGenerator.Hash(key), settings.ServiceKeyHash);
         Assert.AreEqual(HttpStatusCode.OK, list.StatusCode);
     }
