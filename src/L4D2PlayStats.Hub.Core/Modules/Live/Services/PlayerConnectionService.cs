@@ -19,7 +19,7 @@ public class PlayerConnectionService(HubDbContext dbContext, IClock clock, ISett
         if (command == null || string.IsNullOrWhiteSpace(command.Name))
             return null;
 
-        if (!long.TryParse(command.CommunityId, out var communityId) || !SteamIds.IsValid(communityId))
+        if (!SteamIds.TryParse(command.CommunityId, out var communityId))
             return null;
 
         if (!IPAddress.TryParse(command.IpAddress, out var parsed))

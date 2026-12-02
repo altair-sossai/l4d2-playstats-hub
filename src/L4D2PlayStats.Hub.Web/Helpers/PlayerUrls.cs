@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
@@ -47,7 +48,7 @@ public static class PlayerUrls
 
     public static string Avatar(long communityId)
     {
-        return $"{AppConsts.AvatarUrl}{communityId}";
+        return PlayerLinks.Avatar(communityId);
     }
 
     public static string SeasonQuery(int seasonId)

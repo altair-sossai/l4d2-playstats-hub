@@ -1,7 +1,8 @@
 @model BanReportPageModel
 @{
     var report = Model.Report;
-    var ends = report.BanEndsAtUtc != null ? L["until {0}", Display.DateTime(report.BanEndsAtUtc.Value, Model.TimeZone)].Value : L[BanDurations.Label(report.BanMinutes ?? 0)].Value;
+    var duration = report.ProposedDuration();
+    var ends = duration.EndsAtUtc != null ? L["until {0}", Display.DateTime(duration.EndsAtUtc.Value, Model.TimeZone)].Value : L[BanDurations.Label(duration.Minutes ?? 0)].Value;
 }
 <div class="ban-report-proposal">
     <strong>@(report.Status == BanReportStatus.Banned ? L["Ban applied"] : L["Proposed ban"]):</strong>

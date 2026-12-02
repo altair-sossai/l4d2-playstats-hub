@@ -11,6 +11,6 @@ public static partial class AppConsts
     public const int SteamDataIntervalInMinutes = 10;
     public const int SteamDataStartDelayInSeconds = 30;
     public const int SteamDataPauseInMinutes = 60;
-    public const int MinutesPerHour = 60;
+    public const int MinutesPerHour = Core.AppConsts.MinutesPerHour;
     public const string SteamHoursFormat = "N1";
 }

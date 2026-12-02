@@ -21,8 +21,8 @@ public class LiveHub(IGameServerService gameServerService, ISettingsService sett
         if (!modules.IsEnabled(HubModule.LiveServer))
             return false;
 
-        var server = await gameServerService.FindAsync(publicId, Context.ConnectionAborted);
-        if (server is not { Enabled: true })
+        var server = await gameServerService.FindEnabledAsync(publicId, Context.ConnectionAborted);
+        if (server == null)
             return false;
 
         await Groups.AddToGroupAsync(Context.ConnectionId, LiveWatchers.Group(server.PublicId), Context.ConnectionAborted);

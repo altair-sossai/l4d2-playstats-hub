@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
 
 namespace L4D2PlayStats.Hub.Web.Models.Matches;
@@ -14,6 +15,6 @@ public class StatisticsDetailsModel
 
     public string StatisticsUrl(MatchStatisticsResult statistics)
     {
-        return $"{Card.DetailsUrl}/statistics/{statistics.FileId}";
+        return MatchLinks.Map(Match.Id, statistics.FileId);
     }
 }

@@ -10,14 +10,14 @@
 
 @await Html.PartialAsync("_Header", Model)
 
-@foreach (var stage in Model.Stages.Where(stage => !stage.IsKnockout && stage.Generated))
+@foreach (var stage in ChampionshipStages.WithStandings(Model.Championship))
 {
     var qualifiers = Model.Qualifiers(stage);
     var tiebreakers = ChampionshipTiebreakers.Parse(stage.Tiebreakers);
 
     <h4>@stage.Name</h4>
     <div class="row">
-        @foreach (var group in stage.Groups.OrderBy(group => group.Order))
+        @foreach (var group in ChampionshipStages.Groups(stage))
         {
             var standings = Model.Standings(stage, group);
 

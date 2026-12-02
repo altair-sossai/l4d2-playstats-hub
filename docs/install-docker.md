@@ -186,7 +186,7 @@ Settings are environment variables. Add them under `environment:` in the compose
 | `Hub__SecretsKey` | Optional. The secrets key itself, 32 random bytes in base64, in place of the file. | empty |
 | `Database__Provider` | `Sqlite`, `SqlServer`, `PostgreSql` or `MySql`. | `Sqlite` |
 | `Database__ConnectionString` | How to reach the database. | `Data Source=hub.db` |
-| `Hub__TrustedProxies` | Reverse proxies whose `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host` headers the site believes: IP addresses or networks such as `172.16.0.0/12`, separated by commas. The container itself (`127.0.0.1` and `::1`) is always trusted. | empty |
+| `Hub__TrustedProxies` | Reverse proxies whose `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host` headers the site believes: IP addresses or networks such as `172.16.0.0/12`, separated by commas. The container itself (`127.0.0.1` and `::1`) is always trusted. The public API rate limit counts requests by this address too: without the proxy here, every visitor shares one limit. | empty |
 
 If you put a reverse proxy with HTTPS in front of the container, keep a plain HTTP address reachable for the game. [The address used inside the game](install-linux.md#the-address-used-inside-the-game) explains why.
 

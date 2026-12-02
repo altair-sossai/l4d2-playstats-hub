@@ -10,10 +10,10 @@
 
 @await Html.PartialAsync("_Header", Model)
 
-@foreach (var stage in Model.Stages.Where(stage => stage.IsKnockout && stage.Generated))
+@foreach (var stage in ChampionshipStages.WithBracket(Model.Championship))
 {
     var rounds = Model.Rounds(stage);
-    var third = stage.Series.FirstOrDefault(series => series.ThirdPlace);
+    var third = ChampionshipStages.ThirdPlace(stage);
 
     <h4>@stage.Name</h4>
     <div class="championship-bracket">
@@ -24,7 +24,7 @@
             <div class="bracket-round">
                 <div class="bracket-round-title">@ChampionshipTexts.Round(L, stage, round, rounds)</div>
                 <div class="bracket-round-series">
-                    @foreach (var series in stage.Series.Where(series => series.Round == current && !series.ThirdPlace).OrderBy(series => series.Position))
+                    @foreach (var series in ChampionshipStages.BracketRound(stage, current))
                     {
                         <div class="bracket-slot">
                             @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", false))

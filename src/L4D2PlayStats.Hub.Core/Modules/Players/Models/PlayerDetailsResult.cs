@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 
@@ -27,7 +28,7 @@ public class PlayerDetailsResult
     public required IReadOnlyList<PlayerRelationResult> Relations { get; init; }
 
     /// <summary>The most recent matches of the period in which the player took part, newest first. The site sets how many matches are looked at.</summary>
-    public required IReadOnlyList<PlayerRecentMatchResult> RecentMatches { get; init; }
+    public required IReadOnlyList<MatchSummaryResult> RecentMatches { get; init; }
 
     /// <summary>Other Steam accounts that connected from the same address as the player. Absent when the site keeps them private or does not record connections.</summary>
     public IReadOnlyList<PlayerRelatedAccountResult>? RelatedAccounts { get; init; }

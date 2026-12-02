@@ -3,7 +3,7 @@
     var championship = Model.Championship;
     var url = Model.Url;
     var landing = Model.Tab == AppConsts.ChampionshipOverviewTab;
-    var podium = championship.Status == ChampionshipStatus.Finished ? Model.Podium : ChampionshipPodium.None;
+    var podium = ChampionshipPodiums.Final(championship);
     var tabs = new List<(string Tab, string Title, string Url)> { (AppConsts.ChampionshipOverviewTab, L["Overview"].Value, url) };
 
     if (!string.IsNullOrWhiteSpace(Model.Rules(CultureInfo.CurrentUICulture.Name)))

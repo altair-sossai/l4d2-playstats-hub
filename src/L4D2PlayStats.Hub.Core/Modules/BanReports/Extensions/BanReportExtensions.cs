@@ -1,5 +1,6 @@
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Enums;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Models;
+using L4D2PlayStats.Hub.Core.Modules.BanReports.Settings;
 
 namespace L4D2PlayStats.Hub.Core.Modules.BanReports.Extensions;
 
@@ -13,6 +14,16 @@ public static class BanReportExtensions
     public static bool IsVisibleTo(this BanReport report, long? viewerId, bool administrator)
     {
         return administrator || report.PublishedAtUtc != null || (viewerId != null && report.RequestedBy == viewerId);
+    }
+
+    public static bool ListsVoters(this BanReport report, BanReportSettings settings, bool administrator)
+    {
+        return report.VotingStartedAtUtc != null && (administrator || settings.ShowVoterNames);
+    }
+
+    public static bool ShowsProposal(this BanReport report)
+    {
+        return report.VotingStartedAtUtc != null || report.Status == BanReportStatus.Banned;
     }
 
     public static bool CanReopen(this BanReport report, DateTime now)
@@ -35,6 +46,11 @@ public static class BanReportExtensions
     public static int MissingVotes(this BanReport report, BanReportTally tally)
     {
         return Math.Max(0, report.MinimumVotes - tally.Total);
+    }
+
+    public static BanProposedDuration ProposedDuration(this BanReport report)
+    {
+        return new BanProposedDuration(report.BanEndsAtUtc, report.BanEndsAtUtc == null && report.BanMinutes > 0 ? report.BanMinutes : null);
     }
 
     public static BanProposal Proposal(this BanReport report)

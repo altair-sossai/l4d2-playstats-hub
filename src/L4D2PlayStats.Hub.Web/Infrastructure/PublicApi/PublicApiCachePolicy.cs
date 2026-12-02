@@ -2,6 +2,7 @@ using System.Globalization;
 using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Web.Infrastructure.Caching;
 using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.Extensions.Primitives;
 
 namespace L4D2PlayStats.Hub.Web.Infrastructure.PublicApi;
 
@@ -11,6 +12,7 @@ public class PublicApiCachePolicy : IOutputCachePolicy
     {
         var request = context.HttpContext.Request;
         var cacheable = HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method);
+        var hubState = context.HttpContext.RequestServices.GetRequiredService<HubState>();
 
         context.EnableOutputCaching = true;
         context.AllowCacheLookup = cacheable;
@@ -19,8 +21,10 @@ public class PublicApiCachePolicy : IOutputCachePolicy
         context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(AppConsts.PublicApiCacheInSeconds);
         context.Tags.Add(AppConsts.PageCacheTag);
         context.Tags.Add(AppConsts.CommunityCacheTag);
-        context.CacheVaryByRules.QueryKeys = AppConsts.PageCacheAllQueryKeys;
-        context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheDataKey] = context.HttpContext.RequestServices.GetRequiredService<HubState>().DataVersion.ToString(CultureInfo.InvariantCulture);
+        context.Tags.Add(AppConsts.ContentCacheTag);
+        context.CacheVaryByRules.QueryKeys = new StringValues(AppConsts.PublicApiQueryKeys);
+        context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheDataKey] = hubState.DataVersion.ToString(CultureInfo.InvariantCulture);
+        context.CacheVaryByRules.VaryByValues[AppConsts.ContentCacheKey] = hubState.ContentVersion.ToString(CultureInfo.InvariantCulture);
 
         return ValueTask.CompletedTask;
     }

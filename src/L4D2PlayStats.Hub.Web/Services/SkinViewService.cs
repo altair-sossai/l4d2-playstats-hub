@@ -3,13 +3,13 @@ using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Models;
+using L4D2PlayStats.Hub.Core.Modules.Skins.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Settings;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
@@ -25,7 +25,7 @@ public class SkinViewService(
     HubDbContext dbContext,
     ISkinService skinService,
     ISkinShopService skinShopService,
-    ISeasonService seasonService,
+    ISkinQuery skinQuery,
     ISettingsService settingsService,
     ISkinAuthorService skinAuthorService,
     ICurrentUser currentUser,
@@ -37,7 +37,7 @@ public class SkinViewService(
     {
         var skins = await skinService.ListAsync(cancellationToken);
         var settings = await settingsService.GetAsync<SkinShopSettings>(cancellationToken);
-        var season = await SeasonAsync(settings, cancellationToken);
+        var season = await SeasonAsync(cancellationToken);
         var communityId = currentUser.CommunityId;
 
         SkinWallet? wallet = null;
@@ -87,9 +87,9 @@ public class SkinViewService(
             Query = query,
             Player = playerId?.ToString(CultureInfo.InvariantCulture),
             PlayerName = playerId == null ? null : PlayerDisplayNames.Known(playerId.Value, names[playerId.Value]) ?? await skinShopService.PurchaserNameAsync(playerId.Value, cancellationToken) ?? names[playerId.Value],
-            Skins = [.. skins.Where(skin => skin.Available)],
+            Skins = [.. SkinLists.Available(skins)],
             AssetsUrl = settings.AssetsUrl,
-            Season = await SeasonAsync(settings, cancellationToken),
+            Season = await SeasonAsync(cancellationToken),
             TotalPurchases = totals.Purchases,
             TotalStars = totals.Stars,
             TotalGifts = totals.Gifts
@@ -111,7 +111,7 @@ public class SkinViewService(
 
         return new SkinPricesAdminModel(
             new PagedListModel<Skin>(listed),
-            [.. skins.Where(skin => skin.Available)],
+            [.. SkinLists.Available(skins)],
             SkinWeapons.Sort(SkinWeapons.All.Concat(skins.Select(skin => skin.Weapon))),
             settings.AssetsUrl,
             query,
@@ -143,17 +143,16 @@ public class SkinViewService(
         };
     }
 
-    private async Task<SkinSeasonModel> SeasonAsync(SkinShopSettings settings, CancellationToken cancellationToken)
+    private async Task<SkinSeasonModel> SeasonAsync(CancellationToken cancellationToken)
     {
-        var season = await seasonService.GetCurrentAsync(cancellationToken);
-        var now = await seasonService.SiteNowAsync(cancellationToken);
+        var season = await skinQuery.SeasonAsync(cancellationToken);
 
         return new SkinSeasonModel
         {
-            LastDay = season.EndsAt.AddDays(-1),
-            DaysLeft = Math.Max(0, (int)Math.Floor((season.EndsAt - now).TotalDays)),
-            LengthInMonths = (season.EndsAt.Year - season.StartsAt.Year) * AppConsts.SkinSeasonMonthsInYear + season.EndsAt.Month - season.StartsAt.Month,
-            Refunds = settings.RefundAtSeasonEnd
+            LastDay = season.LastDay.ToDateTime(TimeOnly.MinValue),
+            DaysLeft = season.DaysLeft,
+            LengthInMonths = season.LengthInMonths,
+            Refunds = season.RefundsAtSeasonEnd
         };
     }
 }

@@ -2,6 +2,7 @@ using System.Text;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -21,7 +22,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers;
 [AutoValidateAntiforgeryToken]
 public class ChampionshipsController(
     IChampionshipService championshipService,
-    IChampionshipLoadService loadService,
+    IChampionshipQuery championshipQuery,
     IChampionshipViewService viewService,
     IChampionshipQueryService queryService,
     IChampionshipJoinService joinService,
@@ -70,10 +71,9 @@ public class ChampionshipsController(
     [HttpGet(AppConsts.ChampionshipsUrl)]
     public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationToken = default)
     {
-        var current = await championshipService.ActiveAsync(cancellationToken);
-        var history = await championshipService.HistoryAsync(page, AppConsts.ChampionshipsPageSize, cancellationToken);
+        var listing = await championshipQuery.ListAsync(page, AppConsts.ChampionshipsPageSize, cancellationToken);
 
-        return View(new ChampionshipsIndexModel(current, history, await siteClock.ZoneAsync(cancellationToken)));
+        return View(new ChampionshipsIndexModel([.. listing.Current], listing.History, await siteClock.ZoneAsync(cancellationToken)));
     }
 
     [HttpGet(AppConsts.ChampionshipImagesUrl + "/{id:int}/{file}")]
@@ -178,12 +178,7 @@ public class ChampionshipsController(
 
     private async Task<Championship?> FindAsync(string slug, CancellationToken cancellationToken)
     {
-        var championship = await loadService.LoadBySlugAsync(slug, cancellationToken);
-
-        if (championship == null)
-            return null;
-
-        return championship.IsPublic || await currentUser.IsAdministratorAsync() ? championship : null;
+        return await championshipQuery.FindVisibleAsync(slug, await currentUser.IsAdministratorAsync(), cancellationToken);
     }
 
     private IActionResult ImageFile(int championshipId, string? file)

@@ -7,7 +7,7 @@
     {
         Title = L["Request for the ban of {0}", Model.Name],
         Description = L["The reason, the votes and the decision of this request."],
-        Image = $"{AppConsts.AvatarUrl}{report.CommunityId}",
+        Image = PlayerLinks.Avatar(report.CommunityId),
         ImageAlt = Model.Name,
         NoIndex = true
     };
@@ -26,7 +26,7 @@
 </ol>
 
 <div class="ban-report-head">
-    <img src="@AppConsts.AvatarUrl@report.CommunityId" alt="" onerror="imgOnError(this)"/>
+    <img src="@PlayerLinks.Avatar(report.CommunityId)" alt="" onerror="imgOnError(this)"/>
     <div class="ban-report-title">
         <h3><a href="@PlayerUrls.Details(report.CommunityId)">@Model.Name</a></h3>
         @await Html.PartialAsync("_BanReportStatus", report.Status)
@@ -42,7 +42,7 @@
 <div class="panel panel-default ban-report">
     <div class="panel-body">
         <div class="ban-report-reason">@LinkedText.Of(report.Reason)</div>
-        @if (report.VotingStartedAtUtc != null || report.Status == BanReportStatus.Banned)
+        @if (report.ShowsProposal())
         {
             @await Html.PartialAsync("_Proposal", Model)
         }

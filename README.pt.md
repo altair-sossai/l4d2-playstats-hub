@@ -41,6 +41,7 @@ Este repositório reúne a lógica para que qualquer dono de servidor possa roda
 - **Páginas para dentro do jogo.** O `!ranking` abre o ranking no navegador do próprio jogo, ou uma versão leve feita para ele, e `!comandos` / `!commands` abrem os comandos do servidor.
 - **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos e o Anti-Cheat. Veja [Módulos](#módulos).
 - **Configuração guiada.** Um assistente de primeira configuração e uma página de status que mostra se cada servidor de jogo está conectado e o que está faltando.
+- **API pública.** O ranking, os jogadores, as partidas, os campeonatos, os servidores ao vivo e mais em JSON, somente leitura e sem chave, com uma referência interativa em `/api/docs`. Veja o [guia da API pública](docs/public-api.pt.md).
 - **Três idiomas.** Inglês, português e espanhol.
 - **Banco de dados à sua escolha.** SQLite por padrão, sem servidor para instalar. SQL Server, PostgreSQL e MySQL são suportados.
 
@@ -142,6 +143,7 @@ A migração aconteceu passo a passo. O l4d2-playstats-api e o l4d2-playstats-we
 | [docs/install-docker.pt.md](docs/install-docker.pt.md) | Como rodar a imagem publicada. |
 | [docs/install-azure.pt.md](docs/install-azure.pt.md) | Como rodar no Azure. |
 | [docs/game-server.pt.md](docs/game-server.pt.md) | Como conectar um servidor de jogo, passo a passo. |
+| [docs/public-api.pt.md](docs/public-api.pt.md) | A API pública somente leitura: endpoints, convenções, limites e exemplos. |
 | [docs/switch-from-old-site.pt.md](docs/switch-from-old-site.pt.md) | A mudança do site anterior para este, e como voltar atrás. |
 | [docs/databases.pt.md](docs/databases.pt.md) | Como usar SQL Server, PostgreSQL ou MySQL. |
 | [plugins/README.pt.md](plugins/README.pt.md) | Todos os plugins, configurações e comandos. |

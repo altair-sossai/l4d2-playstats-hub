@@ -74,10 +74,12 @@ The web project follows the same idea: one controller per file under `Controller
 
 - A class whose name ends in `Service` is registered automatically, as scoped, for the interfaces it implements. This holds for the core and for the web project.
 - A class of the core whose name ends in `Query` and lives in a `Queries` folder is registered the same way. A query reads data for a page and for the public API, so the logic lives once: it returns plain `*Result` classes (ids, numbers, enums, UTC dates, relative addresses) or `Page<T>`, never entities, localized texts, HTML, time zones or flags about the signed-in user. The view services and controllers call the query and map its results to their view models, adding what depends on the visitor.
+- When a query needs something only the web project knows, such as whether a picture exists in `wwwroot`, the core declares a small contract in the `Services/Contracts/` folder of the module (`ICampaignImages`, `ISkinThumbnails`) and the web project implements it. A query that reads entities the pages also render, such as bans, shares its rules with the page through extensions and helpers of the module (`BanLists.Public`, `Ban.Origin()`, `BanReport.ListsVoters()`), so the page and the API never decide differently.
 - Anything else, such as a singleton that keeps state in memory, is registered by hand in `CoreInjection` or in `Program.cs`.
 - Settings are plain classes saved through `ISettingsService`. Each class is one row, keyed by the class name, so a new settings class needs no schema change.
 - A feature the administrator can turn off is a value of `HubModule`. Put `[RequireModule(HubModule.X)]` on its controllers; when the module is off they answer 404.
 - Data that changes the statistics rankings calls `HubState.DataChanged()`, which invalidates the cached rankings.
+- Saving an entity of the championships, bans, ban requests or skins modules calls `HubState.ContentChanged()` by itself, from `HubDbContext`: it evicts the cached answers of the public API and the cached player page, so an edit of the administration shows at once.
 - Writes that must not interleave, such as a statistics upload or a purchase, take `HubState.WriteLock`.
 - State of the match in progress stays in memory, one per game server. It is never written to the database.
 

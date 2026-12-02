@@ -66,7 +66,7 @@ public class BanReportViewService(
         var settings = await settingsService.GetAsync<BanReportSettings>(cancellationToken);
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         var names = await playerNameService.NamesAsync([report.CommunityId, report.RequestedBy], cancellationToken);
-        var listed = report.VotingStartedAtUtc != null && (administrator || settings.ShowVoterNames);
+        var listed = report.ListsVoters(settings, administrator);
 
         return new BanReportPageModel
         {

@@ -207,7 +207,7 @@ Casi todo se cambia en el área de administración del sitio. Los pocos ajustes 
 | `Hub__SecretsKey` | Opcional. La propia clave de secretos, 32 bytes aleatorios en base64 (`openssl rand -base64 32`), en lugar del archivo. | vacío |
 | `Database__Provider` | `Sqlite`, `SqlServer`, `PostgreSql` o `MySql`. | `Sqlite` |
 | `Database__ConnectionString` | Cómo conectarse a la base de datos. | `Data Source=hub.db` |
-| `Hub__TrustedProxies` | Otros proxies inversos cuyas cabeceras `X-Forwarded-*` acepta el sitio: direcciones IP o redes como `10.0.0.0/8`, separadas por comas. Esta máquina (`127.0.0.1` y `::1`), donde el instalador pone Caddy, siempre es de confianza. | vacío |
+| `Hub__TrustedProxies` | Otros proxies inversos cuyas cabeceras `X-Forwarded-*` acepta el sitio: direcciones IP o redes como `10.0.0.0/8`, separadas por comas. Esta máquina (`127.0.0.1` y `::1`), donde el instalador pone Caddy, siempre es de confianza. El límite de solicitudes de la API pública también cuenta por la dirección del visitante: sin el proxy aquí, todos los visitantes comparten un único límite. | vacío |
 | `APPLICATIONINSIGHTS_CONNECTION_STRING` | Opcional. La cadena de conexión de un recurso de Azure Application Insights: el sitio envía entonces lo que la gente abre, cuánto tarda cada página y consulta, y los errores. Las consultas periódicas de los servidores de juego, los avatares, los archivos estáticos y las comparaciones de jugadores abiertas sin referer (robots) quedan fuera. | vacío (desactivado) |
 
 Después de editar el archivo, reinicia: `playstats-hub restart`.

@@ -35,7 +35,7 @@ else
         <tbody>
         @foreach (var ban in Model.Bans.Items)
         {
-            var name = DisplayNames.Apply(ban.CommunityId, ban.Name ?? ban.CommunityId.ToString());
+            var name = ban.ShownName(DisplayNames);
 
             <tr class="ban-row" data-community-id="@ban.CommunityId">
                 <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">

@@ -327,8 +327,8 @@ public class ChampionshipSeriesService(
 
     public static string Title(Championship championship, ChampionshipStage stage, ChampionshipSeries series)
     {
-        var teamA = championship.Teams.FirstOrDefault(team => team.Id == series.TeamAId)?.Name ?? "?";
-        var teamB = championship.Teams.FirstOrDefault(team => team.Id == series.TeamBId)?.Name ?? "?";
+        var teamA = championship.Teams.FirstOrDefault(team => team.Id == series.TeamAId)?.Name ?? AppConsts.ChampionshipUnknownTeamName;
+        var teamB = championship.Teams.FirstOrDefault(team => team.Id == series.TeamBId)?.Name ?? AppConsts.ChampionshipUnknownTeamName;
 
         return $"{teamA} x {teamB} ({stage.Name})";
     }

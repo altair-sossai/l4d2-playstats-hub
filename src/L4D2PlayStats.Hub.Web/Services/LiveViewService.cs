@@ -3,6 +3,7 @@ using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
@@ -25,18 +26,14 @@ public class LiveViewService(
     ICurrentUser currentUser,
     ICampaignImageService campaignImageService) : ILiveViewService
 {
-    public async Task<GameServer?> FindServerAsync(string publicId, CancellationToken cancellationToken = default)
+    public Task<GameServer?> FindServerAsync(string publicId, CancellationToken cancellationToken = default)
     {
-        var server = await gameServerService.FindAsync(publicId, cancellationToken);
-
-        return server is { Enabled: true } ? server : null;
+        return gameServerService.FindEnabledAsync(publicId, cancellationToken);
     }
 
-    public async Task<List<GameServer>> EnabledServersAsync(CancellationToken cancellationToken = default)
+    public Task<List<GameServer>> EnabledServersAsync(CancellationToken cancellationToken = default)
     {
-        var servers = await gameServerService.ListAsync(cancellationToken);
-
-        return [.. servers.Where(server => server.Enabled)];
+        return gameServerService.ListEnabledAsync(cancellationToken);
     }
 
     public async Task<ServerListViewModel> ListAsync(CancellationToken cancellationToken = default)
@@ -64,8 +61,7 @@ public class LiveViewService(
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         var catalog = await campaignService.GetCatalogAsync(cancellationToken);
         var status = presence.GetStatus(server);
-        var map = status.Signal?.Map;
-        var campaign = string.IsNullOrEmpty(map) ? null : catalog.FindUsingMapName(map)?.Name;
+        var campaign = LiveServerFacts.Campaign(catalog, status.Signal?.Map);
 
         return new ServerCardViewModel
         {

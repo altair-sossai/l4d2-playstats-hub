@@ -11,7 +11,18 @@ public class PublicApiDocumentTests
     private static readonly string[] Paths =
     [
         "/api/v1/patents", "/api/v1/periods", "/api/v1/players", "/api/v1/players/{communityId}",
-        "/api/v1/players/{communityId}/compare/{otherCommunityId}", "/api/v1/ranking"
+        "/api/v1/players/{communityId}/compare/{otherCommunityId}", "/api/v1/ranking",
+        "/api/v1/matches", "/api/v1/matches/{id}", "/api/v1/matches/{id}/maps/{fileId}",
+        "/api/v1/community/ranking", "/api/v1/community/votes", "/api/v1/championships", "/api/v1/championships/{slug}",
+        "/api/v1/championships/{slug}/teams", "/api/v1/championships/{slug}/standings", "/api/v1/championships/{slug}/bracket",
+        "/api/v1/championships/{slug}/games", "/api/v1/championships/{slug}/series/{seriesId}", "/api/v1/championships/{slug}/statistics",
+        "/api/v1/servers", "/api/v1/servers/{publicId}", "/api/v1/servers/{publicId}/feed",
+        "/api/v1/bans", "/api/v1/ban-requests/{id}", "/api/v1/skins", "/api/v1/campaigns", "/api/v1/commands"
+    ];
+
+    private static readonly string[] Tags =
+    [
+        "Ban requests", "Bans", "Campaigns", "Championships", "Commands", "Community", "Matches", "Patents", "Players", "Ranking", "Servers", "Skins"
     ];
 
     [TestMethod]
@@ -31,7 +42,7 @@ public class PublicApiDocumentTests
         Assert.AreEqual("L4D2 PlayStats Hub API", document.GetProperty("info").GetProperty("title").GetString());
         Assert.Contains("## Conventions", document.GetProperty("info").GetProperty("description").GetString()!);
         Assert.AreEqual("http://localhost", document.GetProperty("servers")[0].GetProperty("url").GetString());
-        CollectionAssert.AreEqual(new[] { "Patents", "Players", "Ranking" }, document.GetProperty("tags").EnumerateArray().Select(tag => tag.GetProperty("name").GetString()).ToList());
+        CollectionAssert.AreEqual(Tags, document.GetProperty("tags").EnumerateArray().Select(tag => tag.GetProperty("name").GetString()).ToList());
         Assert.IsTrue(document.GetProperty("tags").EnumerateArray().All(tag => !string.IsNullOrWhiteSpace(tag.GetProperty("description").GetString())));
     }
 
@@ -93,6 +104,26 @@ public class PublicApiDocumentTests
     }
 
     [TestMethod]
+    public async Task SchemaIdsAreUniqueAndEveryReferenceResolves()
+    {
+        using var factory = new HubWebFactory();
+        using var client = factory.Client();
+
+        var document = await JsonAsync(client, "/api/v1/openapi.json");
+        var ids = document.GetProperty("components").GetProperty("schemas").EnumerateObject().Select(schema => schema.Name).ToList();
+        var references = new List<string>();
+
+        CollectReferences(document, references);
+
+        Assert.HasCount(ids.Count, ids.Distinct(StringComparer.OrdinalIgnoreCase).ToList());
+        Assert.IsTrue(ids.All(id => id.All(char.IsLetterOrDigit)), string.Join(", ", ids.Where(id => !id.All(char.IsLetterOrDigit))));
+        Assert.IsNotEmpty(references);
+
+        foreach (var reference in references.Distinct())
+            CollectionAssert.Contains(ids, reference[(reference.LastIndexOf('/') + 1)..], reference);
+    }
+
+    [TestMethod]
     public async Task TheReferencePageLoadsTheDocument()
     {
         using var factory = new HubWebFactory();
@@ -108,7 +139,31 @@ public class PublicApiDocumentTests
         Assert.AreEqual("text/html", page.Content.Headers.ContentType?.MediaType);
         Assert.Contains("<title>L4D2 PlayStats Hub API</title>", html);
         Assert.Contains("api/v1/openapi.json", html);
+        Assert.DoesNotContain("fonts.scalar.com", html);
+        Assert.DoesNotContain("fonts.googleapis.com", html);
         Assert.AreEqual(HttpStatusCode.OK, script.StatusCode);
+    }
+
+    private static void CollectReferences(JsonElement element, List<string> references)
+    {
+        if (element.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in element.EnumerateArray())
+                CollectReferences(item, references);
+
+            return;
+        }
+
+        if (element.ValueKind != JsonValueKind.Object)
+            return;
+
+        foreach (var property in element.EnumerateObject())
+        {
+            if (property.Name == "$ref" && property.Value.ValueKind == JsonValueKind.String)
+                references.Add(property.Value.GetString()!);
+            else
+                CollectReferences(property.Value, references);
+        }
     }
 
     private static bool Described(JsonElement element, string property)

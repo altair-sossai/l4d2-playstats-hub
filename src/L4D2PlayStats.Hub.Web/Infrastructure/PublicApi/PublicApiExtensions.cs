@@ -32,14 +32,19 @@ public static class PublicApiExtensions
 
     public static WebApplication UseHubPublicApiProblems(this WebApplication app)
     {
-        app.UseWhen(PublicApiProblems.IsPublicApi, branch => branch.UseStatusCodePages(context => PublicApiProblems.WriteAsync(context.HttpContext)));
+        app.UseWhen(PublicApiProblems.IsPublicApi, branch =>
+        {
+            branch.UseMiddleware<PublicApiCacheHeadersMiddleware>();
+            branch.UseStatusCodePages(context => PublicApiProblems.WriteAsync(context.HttpContext));
+            branch.UseMiddleware<PublicApiExceptionMiddleware>();
+        });
 
         return app;
     }
 
     private static string Client(HttpContext context)
     {
-        return context.Connection.RemoteIpAddress?.ToString() ?? AppConsts.PublicApiUnknownClient;
+        return PublicApiClients.Partition(context.Connection.RemoteIpAddress);
     }
 
     private static async ValueTask RejectAsync(OnRejectedContext context, CancellationToken cancellationToken)

@@ -1,5 +1,6 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
+using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
@@ -13,7 +14,7 @@ public static class LiveDisplay
 
     public static string Avatar(LivePlayer player)
     {
-        return player.Id == null ? AppConsts.EmptyAvatarUrl : $"{AppConsts.AvatarUrl}{player.Id}";
+        return player.Id == null ? AppConsts.EmptyAvatarUrl : PlayerLinks.Avatar(player.Id.Value);
     }
 
     public static string Width(decimal fraction)

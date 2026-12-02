@@ -159,16 +159,13 @@
     var survivorWinning = round == 1 ? scoring?.TeamAWon : scoring?.TeamBWon;
     var infectedWinning = round == 1 ? scoring?.TeamBWon : scoring?.TeamAWon;
 
-    var mvpSiDamage = half.Players.Where(p => p.SiDamage > 0).OrderByDescending(p => p.SiDamage).FirstOrDefault();
-    var mvpCommon = half.Players.Where(p => p.Common > 0).OrderByDescending(p => p.Common).FirstOrDefault();
-    var lvpFfGiven = half.Players.Where(p => p.FfGiven > 0).OrderByDescending(p => p.FfGiven).FirstOrDefault();
+    var awards = MatchAwards.Of(half);
+    var mvpSiDamage = awards.MvpSiDamage;
+    var mvpCommon = awards.MvpCommon;
+    var lvpFfGiven = awards.LvpFfGiven;
     var tankWipe = TankWipes.Player(half);
 
-    var players = half.Players
-        .OrderByDescending(p => p == mvpSiDamage)
-        .ThenByDescending(p => p == mvpCommon)
-        .ThenBy(p => p == lvpFfGiven)
-        .ToList();
+    var players = MatchAwards.Survivors(half, awards);
 
     var infectedPlayers = half.InfectedPlayers
         .OrderByDescending(p => p.DmgTotal)

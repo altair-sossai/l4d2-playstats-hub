@@ -35,9 +35,9 @@ public class PlayersV1Controller(IRankingQuery rankingQuery, IPlayerQuery player
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, AppConsts.PublicApiProblemContentType)]
     public async Task<ActionResult<PageResult<RankingEntryResult>>> List([FromQuery(Name = AppConsts.PublicApiRootPrefix)] PeriodParameters period, [FromQuery(Name = AppConsts.PublicApiRootPrefix)] PlayerSortParameters sort, [FromQuery(Name = AppConsts.PublicApiRootPrefix)] PageParameters paging, CancellationToken cancellationToken)
     {
-        var selected = await rankingQuery.PeriodAsync(period.Season, period.Year, period.IsAllTime(), cancellationToken);
+        var selected = await PeriodAsync(rankingQuery, period, cancellationToken);
         if (selected == null)
-            return NotFoundProblem(AppConsts.PublicApiPeriodNotFoundMessage);
+            return PeriodNotFound();
 
         return Ok(Paged(await rankingQuery.PlayersAsync(selected, sort.OrderBy, sort.Asc, paging.Page, paging.PageSize, cancellationToken)));
     }
@@ -60,16 +60,16 @@ public class PlayersV1Controller(IRankingQuery rankingQuery, IPlayerQuery player
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, AppConsts.PublicApiProblemContentType)]
     public async Task<ActionResult<PlayerDetailsResult>> Details(string communityId, [FromQuery(Name = AppConsts.PublicApiRootPrefix)] PeriodParameters period, CancellationToken cancellationToken)
     {
-        if (!TryCommunityId(communityId, out var id))
-            return InvalidProblem(AppConsts.PublicApiCommunityIdParameter, InvalidCommunityId(AppConsts.PublicApiCommunityIdParameter));
+        if (!TryCommunityId(communityId, AppConsts.PublicApiCommunityIdParameter, out var id))
+            return InvalidProblem();
 
-        var selected = await rankingQuery.PeriodAsync(period.Season, period.Year, period.IsAllTime(), cancellationToken);
+        var selected = await PeriodAsync(rankingQuery, period, cancellationToken);
         if (selected == null)
-            return NotFoundProblem(AppConsts.PublicApiPeriodNotFoundMessage);
+            return PeriodNotFound();
 
         var details = await playerQuery.DetailsAsync(selected, id, cancellationToken);
 
-        return details == null ? NotFoundProblem(AppConsts.PublicApiPlayerNotFoundMessage) : Ok(details);
+        return OkOrNotFound(details, AppConsts.PublicApiPlayerNotFoundMessage);
     }
 
     /// <summary>
@@ -91,21 +91,21 @@ public class PlayersV1Controller(IRankingQuery rankingQuery, IPlayerQuery player
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, AppConsts.PublicApiProblemContentType)]
     public async Task<ActionResult<PlayerComparisonResult>> Compare(string communityId, string otherCommunityId, [FromQuery(Name = AppConsts.PublicApiRootPrefix)] PeriodParameters period, CancellationToken cancellationToken)
     {
-        if (!TryCommunityId(communityId, out var id))
-            return InvalidProblem(AppConsts.PublicApiCommunityIdParameter, InvalidCommunityId(AppConsts.PublicApiCommunityIdParameter));
+        if (!TryCommunityId(communityId, AppConsts.PublicApiCommunityIdParameter, out var id))
+            return InvalidProblem();
 
-        if (!TryCommunityId(otherCommunityId, out var otherId))
-            return InvalidProblem(AppConsts.PublicApiOtherCommunityIdParameter, InvalidCommunityId(AppConsts.PublicApiOtherCommunityIdParameter));
+        if (!TryCommunityId(otherCommunityId, AppConsts.PublicApiOtherCommunityIdParameter, out var otherId))
+            return InvalidProblem();
 
         if (id == otherId)
             return InvalidProblem(AppConsts.PublicApiOtherCommunityIdParameter, AppConsts.PublicApiSamePlayerMessage);
 
-        var selected = await rankingQuery.PeriodAsync(period.Season, period.Year, period.IsAllTime(), cancellationToken);
+        var selected = await PeriodAsync(rankingQuery, period, cancellationToken);
         if (selected == null)
-            return NotFoundProblem(AppConsts.PublicApiPeriodNotFoundMessage);
+            return PeriodNotFound();
 
         var comparison = await playerQuery.CompareAsync(selected, id, otherId, cancellationToken);
 
-        return comparison == null ? NotFoundProblem(AppConsts.PublicApiPlayersNotFoundMessage) : Ok(comparison);
+        return OkOrNotFound(comparison, AppConsts.PublicApiPlayersNotFoundMessage);
     }
 }

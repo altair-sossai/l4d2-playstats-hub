@@ -1,6 +1,6 @@
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
-using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
@@ -31,7 +31,7 @@ public class PlayerMatchTests
         await hub.UploadAsync(server, StatisticsBuilder.Map("c2m3_coaster", Night.AddMinutes(30), 3, 800, 1200));
 
         var ids = await RecentAsync(hub, [StatisticsBuilder.PlayerA1]);
-        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().ListAsync(new MatchFilter { Ids = ids }));
+        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().ListAsync(new MatchFilter { Ids = ids }));
         var match = page.Items.Single();
 
         CollectionAssert.AreEqual(new[] { "c2m1_highway", "c2m2_fairgrounds", "c2m3_coaster" }, match.Maps.Select(map => map.MapName).ToList());
@@ -166,7 +166,7 @@ public class PlayerMatchTests
 
     private static async Task<List<string?>> CampaignsAsync(TestHub hub, List<int> ids)
     {
-        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().ListAsync(new MatchFilter { Ids = ids }));
+        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().ListAsync(new MatchFilter { Ids = ids }));
 
         return [.. page.Items.Select(match => match.Campaign)];
     }

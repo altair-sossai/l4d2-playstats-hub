@@ -41,6 +41,7 @@ This repository brings the logic together so that any server owner can run the s
 - **Pages for inside the game.** `!ranking` opens the ranking in the game's own browser, or a light version made for it, and `!comandos` / `!commands` open the commands of the server.
 - **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans and the Anti-Cheat on or off. See [Modules](#modules).
 - **Guided setup.** A first-run wizard, and a status page that shows whether each game server is connected and what is missing.
+- **Public API.** The ranking, the players, the matches, the championships, the live servers and more in JSON, read-only and with no key, with an interactive reference at `/api/docs`. See the [public API guide](docs/public-api.md).
 - **Three languages.** English, Portuguese and Spanish.
 - **Your choice of database.** SQLite by default, with no server to install. SQL Server, PostgreSQL and MySQL are supported.
 
@@ -142,6 +143,7 @@ The migration happened step by step. l4d2-playstats-api and l4d2-playstats-web w
 | [docs/install-docker.md](docs/install-docker.md) | Running the published image. |
 | [docs/install-azure.md](docs/install-azure.md) | Running on Azure. |
 | [docs/game-server.md](docs/game-server.md) | Connecting a game server, step by step. |
+| [docs/public-api.md](docs/public-api.md) | The public read-only API: endpoints, conventions, limits and examples. |
 | [docs/switch-from-old-site.md](docs/switch-from-old-site.md) | Moving from the earlier site to this one, and going back. |
 | [docs/databases.md](docs/databases.md) | Using SQL Server, PostgreSQL or MySQL. |
 | [plugins/README.md](plugins/README.md) | Every plugin, setting and command. |

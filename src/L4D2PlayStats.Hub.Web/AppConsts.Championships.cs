@@ -51,9 +51,8 @@ public static partial class AppConsts
     public const int ChampionshipHistoryPageSize = 20;
     public const string ChampionshipPortugueseCulture = "pt";
     public const string ChampionshipSpanishCulture = "es";
-    public const string ChampionshipFlagsUrl = "/championship-flags";
+    public const string ChampionshipFlagsUrl = Core.AppConsts.ChampionshipFlagsPath;
     public const string ChampionshipFlagImage = "flag";
-    public const int ChampionshipFlagVersionLength = 8;
     public const string ChampionshipCaptainPath = "captain";
     public const string ChampionshipCaptainTeamTab = "team";
     public const string ChampionshipCaptainDraftTab = "draft";
@@ -63,7 +62,7 @@ public static partial class AppConsts
     public const int ChampionshipGameCloseIntervalInSeconds = 60;
     public const string ChampionshipImagesFolder = "championships";
     public const string ChampionshipJoinSection = "join";
-    public const string ChampionshipImagesUrl = "/championships/images";
+    public const string ChampionshipImagesUrl = Core.AppConsts.ChampionshipImagesPath;
     public const string ChampionshipBannerImage = "banner";
     public const string ChampionshipLogoImage = "logo";
     public const string ChampionshipGalleryImage = "gallery";

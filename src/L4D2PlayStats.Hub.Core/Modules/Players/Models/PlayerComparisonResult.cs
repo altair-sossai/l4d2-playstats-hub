@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Players.Models;
@@ -23,5 +24,5 @@ public class PlayerComparisonResult
     public required IReadOnlyList<PlayerCampaignComparisonResult> Campaigns { get; init; }
 
     /// <summary>The most recent matches of the period in which either player took part, newest first.</summary>
-    public required IReadOnlyList<PlayerRecentMatchResult> RecentMatches { get; init; }
+    public required IReadOnlyList<MatchSummaryResult> RecentMatches { get; init; }
 }

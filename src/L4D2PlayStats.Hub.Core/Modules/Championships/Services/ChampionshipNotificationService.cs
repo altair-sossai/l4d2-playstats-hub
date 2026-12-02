@@ -209,7 +209,7 @@ public class ChampionshipNotificationService(INotificationService notifications)
 
     private static string TeamName(Championship championship, int? teamId)
     {
-        return Team(championship, teamId)?.Name ?? "?";
+        return Team(championship, teamId)?.Name ?? AppConsts.ChampionshipUnknownTeamName;
     }
 
     private static string Page(Championship championship)

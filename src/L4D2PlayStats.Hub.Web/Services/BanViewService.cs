@@ -1,5 +1,6 @@
 using L4D2PlayStats.Hub.Core.Modules.Bans;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
@@ -30,7 +31,7 @@ public class BanViewService(ISettingsService settingsService, IBanService banSer
         if (ban == null)
             return null;
 
-        var name = displayNames.Apply(communityId, ban.Name ?? communityId.ToString());
+        var name = ban.ShownName(displayNames);
 
         return new PlayerBanModel(ban, name, await siteClock.ZoneAsync(cancellationToken));
     }

@@ -21,7 +21,7 @@ public class PlayersController(IPlayerViewService playerViewService, IPlayerComm
     {
         ViewBag.Players = AppConsts.ActiveMenu;
 
-        var selected = await playerViewService.PeriodAsync(season, year, period == AppConsts.AllTimeHistoryId, cancellationToken);
+        var selected = await playerViewService.PeriodAsync(season, year, PeriodIds.IsAllTime(period), cancellationToken);
         if (selected == null)
             return NotFound();
 
@@ -35,7 +35,7 @@ public class PlayersController(IPlayerViewService playerViewService, IPlayerComm
     }
 
     [HttpGet("/player/{communityId:long}/{compareWith:long?}")]
-    [OutputCache(PolicyName = AppConsts.PageCachePolicy, Tags = [AppConsts.CommunityCacheTag])]
+    [OutputCache(PolicyName = AppConsts.PageCachePolicy, Tags = [AppConsts.CommunityCacheTag, AppConsts.ContentCacheTag])]
     public async Task<IActionResult> Details(long communityId, long? compareWith = null, int? season = null, int? year = null, string? period = null, CancellationToken cancellationToken = default)
     {
         if (!SteamIds.IsValid(communityId) || (compareWith != null && !SteamIds.IsValid(compareWith.Value)))
@@ -45,7 +45,7 @@ public class PlayersController(IPlayerViewService playerViewService, IPlayerComm
         if (!modules.IsEnabled(HubModule.Ranking))
             return await PlayerNotFoundAsync(null, communityId, cancellationToken);
 
-        var selected = await playerViewService.PeriodAsync(season, year, period == AppConsts.AllTimeHistoryId, cancellationToken);
+        var selected = await playerViewService.PeriodAsync(season, year, PeriodIds.IsAllTime(period), cancellationToken);
         if (selected == null)
             return NotFound();
 

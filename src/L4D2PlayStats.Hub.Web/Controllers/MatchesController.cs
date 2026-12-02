@@ -1,4 +1,5 @@
-using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
@@ -9,7 +10,7 @@ using Microsoft.AspNetCore.OutputCaching;
 namespace L4D2PlayStats.Hub.Web.Controllers;
 
 [RequireModule(HubModule.Ranking)]
-public class MatchesController(IMatchViewService matchViewService, IMatchResultService matchResultService) : Controller
+public class MatchesController(IMatchViewService matchViewService, IMatchQuery matchQuery) : Controller
 {
     [HttpGet("/matches")]
     [OutputCache(PolicyName = AppConsts.PageCachePolicy)]
@@ -51,7 +52,7 @@ public class MatchesController(IMatchViewService matchViewService, IMatchResultS
     {
         var id = await FindIdAsync(start, end, cancellationToken);
 
-        return id == null ? NotFound() : RedirectPermanent($"{AppConsts.MatchesUrl}/{id}");
+        return id == null ? NotFound() : RedirectPermanent(MatchLinks.Page(id.Value));
     }
 
     [HttpGet("/last-matches/details/{start}/{end}/statistics/{statisticId}")]
@@ -63,9 +64,9 @@ public class MatchesController(IMatchViewService matchViewService, IMatchResultS
         if (id == null || fileDate == null)
             return NotFound();
 
-        var fileId = await matchResultService.FindFileIdAsync(id.Value, fileDate.Value, cancellationToken);
+        var fileId = await matchQuery.FindFileIdAsync(id.Value, fileDate.Value, cancellationToken);
 
-        return fileId == null ? NotFound() : RedirectPermanent($"{AppConsts.MatchesUrl}/{id}/statistics/{fileId}");
+        return fileId == null ? NotFound() : RedirectPermanent(MatchLinks.Map(id.Value, fileId.Value));
     }
 
     private async Task<int?> FindIdAsync(string start, string end, CancellationToken cancellationToken)
@@ -76,6 +77,6 @@ public class MatchesController(IMatchViewService matchViewService, IMatchResultS
         if (lastFileDate == null || firstFileDate == null)
             return null;
 
-        return await matchResultService.FindIdAsync(firstFileDate.Value, lastFileDate.Value, cancellationToken);
+        return await matchQuery.FindIdAsync(firstFileDate.Value, lastFileDate.Value, cancellationToken);
     }
 }

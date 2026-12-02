@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
 using L4D2PlayStats.Hub.Web.Helpers;
 
@@ -14,7 +15,7 @@ public class MatchCardModel
     public string? PlayerPeriod { get; init; }
 
     public DateTime MatchStart => Match.MatchStartIsUtc ? MatchDisplay.SiteTime(Match.MatchStart, TimeZone) : Match.MatchStart;
-    public string DetailsUrl => $"{AppConsts.MatchesUrl}/{Match.Id}";
+    public string DetailsUrl => MatchLinks.Page(Match.Id);
 
     public string PlayerUrl(long communityId)
     {

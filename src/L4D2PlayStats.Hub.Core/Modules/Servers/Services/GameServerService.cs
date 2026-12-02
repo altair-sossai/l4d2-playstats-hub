@@ -35,6 +35,27 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         return dbContext.GameServers.FirstOrDefaultAsync(s => s.PublicId == publicId, cancellationToken);
     }
 
+    public async Task<List<GameServer>> ListEnabledAsync(CancellationToken cancellationToken = default)
+    {
+        var servers = await ListAsync(cancellationToken);
+
+        return [.. servers.Where(server => server.Enabled)];
+    }
+
+    public async Task<GameServer?> FindEnabledAsync(string publicId, CancellationToken cancellationToken = default)
+    {
+        var server = await FindAsync(publicId, cancellationToken);
+
+        return server is { Enabled: true } ? server : null;
+    }
+
+    public async Task<GameServer?> FindEnabledAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var server = await FindAsync(id, cancellationToken);
+
+        return server is { Enabled: true } ? server : null;
+    }
+
     public async Task<GameServerCredentials> CreateAsync(string name, string? address, CancellationToken cancellationToken = default)
     {
         var key = SecretGenerator.NewSecret(AppConsts.GameServerKeyBytes);

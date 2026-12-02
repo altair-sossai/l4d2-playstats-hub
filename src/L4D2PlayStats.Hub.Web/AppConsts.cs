@@ -130,7 +130,6 @@ public static partial class AppConsts
     public const string CommunityUnblockVoterUrl = "/admin/community/voters/unblock";
     public const int RemoteCommandsPageSize = 50;
     public const int PlayerConnectionCleanupIntervalInHours = 24;
-    public const string SteamConnectUrl = "steam://connect/";
     public const string EmptyAvatarUrl = "/imgs/avatar-empty.png";
     public const string SkinShopUrl = "/skins";
     public const string SkinAdminUrl = "/admin/skins";
@@ -139,7 +138,10 @@ public static partial class AppConsts
     public const int SkinSeasonRefundStartDelayInSeconds = 30;
     public const string SkinImportTempData = "SkinImport";
     public const char SkinTempDataSeparator = ',';
-    public static readonly string[] SupportedCultures = ["en-US", "pt-BR", "es-ES"];
+    public const string EnglishCulture = Core.AppConsts.DefaultCulture;
+    public const string PortugueseCulture = "pt-BR";
+    public const string SpanishCulture = "es-ES";
+    public static readonly string[] SupportedCultures = [EnglishCulture, PortugueseCulture, SpanishCulture];
 
     public static readonly IReadOnlyDictionary<string, string> LogoContentTypes = new Dictionary<string, string>
     {

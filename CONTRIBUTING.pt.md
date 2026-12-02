@@ -74,10 +74,12 @@ O projeto web segue a mesma ideia: um controller por arquivo em `Controllers/`, 
 
 - Uma classe cujo nome termina em `Service` é registrada automaticamente, como scoped, para as interfaces que implementa. Isso vale para o núcleo e para o projeto web.
 - Uma classe do núcleo cujo nome termina em `Query` e que fica em uma pasta `Queries` é registrada do mesmo jeito. Uma query lê dados para uma página e para a API pública, então a lógica existe uma vez só: ela devolve classes `*Result` simples (ids, números, enums, datas em UTC, endereços relativos) ou `Page<T>`, nunca entidades, textos traduzidos, HTML, fusos horários ou indicadores sobre o usuário conectado. Os view services e os controllers chamam a query e convertem os resultados para os seus view models, acrescentando o que depende do visitante.
+- Quando uma query precisa de algo que só o projeto web sabe, como se uma imagem existe em `wwwroot`, o núcleo declara um contrato pequeno na pasta `Services/Contracts/` do módulo (`ICampaignImages`, `ISkinThumbnails`) e o projeto web o implementa. Uma query que lê entidades que as páginas também mostram, como os banimentos, compartilha as suas regras com a página por extensões e helpers do módulo (`BanLists.Public`, `Ban.Origin()`, `BanReport.ListsVoters()`), para que a página e a API nunca decidam de forma diferente.
 - Todo o resto, como um singleton que mantém estado em memória, é registrado à mão em `CoreInjection` ou no `Program.cs`.
 - As configurações são classes simples salvas por meio do `ISettingsService`. Cada classe é uma linha, cuja chave é o nome da classe, então uma nova classe de configuração não exige mudança de esquema.
 - Uma funcionalidade que o administrador pode desligar é um valor de `HubModule`. Coloque `[RequireModule(HubModule.X)]` nos controllers dela; quando o módulo está desligado, eles respondem 404.
 - Dados que alteram os rankings de estatísticas chamam `HubState.DataChanged()`, que invalida os rankings em cache.
+- Salvar uma entidade dos módulos de campeonatos, banimentos, pedidos de banimento ou skins chama `HubState.ContentChanged()` sozinho, a partir do `HubDbContext`: isso tira do cache as respostas da API pública e a página do jogador, então uma edição da administração aparece na hora.
 - Escritas que não podem se intercalar, como um envio de estatísticas ou uma compra, adquirem o `HubState.WriteLock`.
 - O estado da partida em andamento fica em memória, um por servidor de jogo. Ele nunca é gravado no banco de dados.
 

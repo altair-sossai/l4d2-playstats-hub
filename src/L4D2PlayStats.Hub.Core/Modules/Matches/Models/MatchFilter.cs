@@ -5,6 +5,7 @@ public class MatchFilter
     public int? SeasonId { get; set; }
     public int? Year { get; set; }
     public int? GameServerId { get; set; }
+    public string? GameServerPublicId { get; set; }
     public long? CommunityId { get; set; }
     public IReadOnlyCollection<int>? Ids { get; set; }
     public bool RankingOnly { get; set; }

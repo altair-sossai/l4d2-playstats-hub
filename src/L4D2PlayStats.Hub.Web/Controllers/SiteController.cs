@@ -3,6 +3,7 @@ using L4D2PlayStats.Hub.Web.Infrastructure.Branding;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace L4D2PlayStats.Hub.Web.Controllers;
 
@@ -44,6 +45,7 @@ public class SiteController(BrandingStore brandingStore, ILiveViewService liveVi
 
     [HttpGet("/api/server")]
     [RequireModule(HubModule.LiveServer)]
+    [OutputCache(PolicyName = AppConsts.ServerSummaryCachePolicy)]
     public async Task<IActionResult> Server(CancellationToken cancellationToken)
     {
         var server = await liveViewService.MainServerAsync(cancellationToken);

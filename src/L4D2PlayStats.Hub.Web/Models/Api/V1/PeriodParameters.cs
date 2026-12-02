@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using L4D2PlayStats.Hub.Web.Helpers;
 using Microsoft.AspNetCore.Mvc;
 
 namespace L4D2PlayStats.Hub.Web.Models.Api.V1;
@@ -26,7 +27,7 @@ public class PeriodParameters : IValidatableObject
 
     public bool IsAllTime()
     {
-        return Period == AppConsts.AllTimeHistoryId;
+        return PeriodIds.IsAllTime(Period);
     }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

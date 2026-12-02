@@ -1,6 +1,6 @@
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
-using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Helpers;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -143,8 +143,8 @@ public class MatchResultTests
         await UploadTwoMapsAsync(hub, server);
         await hub.UploadAsync(server, StatisticsBuilder.Map("c8m1_apartment", Night.AddDays(1), 1, 100, 50));
 
-        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().ListAsync(new MatchFilter { PageSize = 1, Page = 2 }));
-        var found = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindAsync(page.Items[0].Id));
+        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().ListAsync(new MatchFilter { PageSize = 1, Page = 2 }));
+        var found = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindAsync(page.Items[0].Id));
 
         Assert.AreEqual(2, page.Total);
         Assert.AreEqual(2, page.TotalPages);
@@ -170,7 +170,7 @@ public class MatchResultTests
         await hub.UploadAsync(server, StatisticsBuilder.Map("c8m1_apartment", Night.AddDays(1), 1, 100, 50));
 
         var match = (await ListAsync(hub)).Single(result => result.Campaign == "Dark Carnival");
-        var statistics = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().StatisticsAsync(match));
+        var statistics = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().StatisticsAsync(match));
 
         Assert.HasCount(2, match.Maps);
         Assert.HasCount(3, statistics);
@@ -192,10 +192,10 @@ public class MatchResultTests
         var start = StatisticsRowKey.From(match.LastFileDate);
         var end = StatisticsRowKey.From(match.FirstFileDate);
 
-        var id = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindIdAsync(StatisticsRowKey.ToDate(end)!.Value, StatisticsRowKey.ToDate(start)!.Value));
-        var fileId = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindFileIdAsync(match.Id, StatisticsRowKey.ToDate(start)!.Value));
-        var unknown = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindIdAsync(Night.AddYears(-1), Night.AddYears(-1)));
-        var outside = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindFileIdAsync(match.Id, Night.AddDays(3)));
+        var id = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindIdAsync(StatisticsRowKey.ToDate(end)!.Value, StatisticsRowKey.ToDate(start)!.Value));
+        var fileId = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindFileIdAsync(match.Id, StatisticsRowKey.ToDate(start)!.Value));
+        var unknown = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindIdAsync(Night.AddYears(-1), Night.AddYears(-1)));
+        var outside = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindFileIdAsync(match.Id, Night.AddDays(3)));
 
         Assert.AreEqual(match.Id, id);
         Assert.AreEqual(match.Maps[^1].FileId, fileId);
@@ -255,7 +255,7 @@ public class MatchResultTests
 
     private static async Task<IReadOnlyList<MatchResult>> ListAsync(TestHub hub)
     {
-        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().ListAsync(new MatchFilter()));
+        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().ListAsync(new MatchFilter()));
 
         return page.Items;
     }
@@ -263,7 +263,7 @@ public class MatchResultTests
     private static async Task<MatchResult> SingleAsync(TestHub hub)
     {
         var id = await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().Matches.Select(match => match.Id).SingleAsync());
-        var match = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindAsync(id));
+        var match = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindAsync(id));
 
         return match!;
     }

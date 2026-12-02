@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Bans.Extensions;
 
@@ -18,5 +19,24 @@ public static class BanExtensions
             return 0;
 
         return Math.Max(1, (int)Math.Ceiling((ban.EndsAtUtc.Value - now).TotalMinutes));
+    }
+
+    public static BanOrigin Origin(this Ban ban)
+    {
+        if (ban.Source == BanSource.Import)
+            return BanOrigin.Import;
+
+        if (!string.IsNullOrWhiteSpace(ban.CreatedByName))
+            return BanOrigin.Administrator;
+
+        if (ban.Command == AppConsts.BanVoteCommand)
+            return BanOrigin.Vote;
+
+        return ban.Source == BanSource.Game ? BanOrigin.GameServer : BanOrigin.Site;
+    }
+
+    public static string ShownName(this Ban ban, IDisplayNameStore displayNames)
+    {
+        return displayNames.Apply(ban.CommunityId, ban.Name ?? ban.CommunityId.ToString());
     }
 }

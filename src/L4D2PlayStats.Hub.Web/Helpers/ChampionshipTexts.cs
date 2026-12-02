@@ -141,7 +141,7 @@ public static class ChampionshipTexts
     {
         return source switch
         {
-            ChampionshipCampaignSource.Pick => L["Chosen by {0}", team ?? "?"],
+            ChampionshipCampaignSource.Pick => L["Chosen by {0}", team ?? Core.AppConsts.ChampionshipUnknownTeamName],
             ChampionshipCampaignSource.Draw => L["Drawn"],
             ChampionshipCampaignSource.Admin => L["Set by the administration"],
             _ => string.Empty

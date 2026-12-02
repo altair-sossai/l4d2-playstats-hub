@@ -10,15 +10,15 @@
 
 @await Html.PartialAsync("_Header", Model)
 
-@foreach (var stage in Model.Stages.Where(stage => stage.Generated))
+@foreach (var stage in ChampionshipStages.WithGames(Model.Championship))
 {
     var rounds = Model.Rounds(stage);
 
     <h4>@stage.Name</h4>
     <div class="row">
-        @foreach (var round in stage.Series.Where(series => !series.Bye).GroupBy(series => (series.Round, series.ThirdPlace)).OrderBy(group => group.Key.Round).ThenBy(group => group.Key.ThirdPlace))
+        @foreach (var round in ChampionshipStages.Schedule(stage).GroupBy(series => (series.Round, series.ThirdPlace)))
         {
-            var deadline = round.Select(series => series.DeadlineUtc).FirstOrDefault(value => value != null);
+            var deadline = stage.Series.Where(round.Contains).Select(series => series.DeadlineUtc).FirstOrDefault(value => value != null);
 
             <div class="col-md-6">
                 <div class="panel panel-default">
@@ -32,7 +32,7 @@
                         </h3>
                     </div>
                     <div class="panel-body championship-series-list">
-                        @foreach (var series in round.OrderBy(series => series.GroupId).ThenBy(series => series.Position))
+                        @foreach (var series in round)
                         {
                             var group = Model.GroupName(series);
 

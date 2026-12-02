@@ -2,7 +2,7 @@
 
 @{
     var command = Model.Command;
-    var admin = Model.AdminSection || command.Admin;
+    var admin = command.IsAdmin(Model.AdminSection);
 }
 
 <article class="cmd-card" id="command-@command.Id">

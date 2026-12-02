@@ -2,24 +2,7 @@
 @{
     ViewData["PageMetadata"] = new PageMetadata { Title = $"{L["Statistics"].Value} - {Model.Championship.Name}", Description = L["Statistics of the players and teams of {0}.", Model.Championship.Name] };
     var stats = Model.Statistics;
-    var teamRows = Model.Teams.Select(team =>
-    {
-        var series = Model.AllSeries.Where(item => item.HasTeams && !item.Bye && item.Has(team.Id)).ToList();
-        var finished = series.Where(item => item.Finished).ToList();
-        var games = series.SelectMany(item => item.Games.Where(game => game.IsPlayed).Select(game => (Series: item, Game: game))).ToList();
-
-        return new
-        {
-            Team = team,
-            Wins = finished.Count(item => item.WinnerTeamId == team.Id),
-            Draws = finished.Count(item => item.WinnerTeamId == null),
-            Losses = finished.Count(item => item.WinnerTeamId != null && item.WinnerTeamId != team.Id),
-            GameWins = games.Count(pair => pair.Series.TeamAId == team.Id ? pair.Game.TeamATotal > pair.Game.TeamBTotal : pair.Game.TeamBTotal > pair.Game.TeamATotal),
-            GameLosses = games.Count(pair => pair.Series.TeamAId == team.Id ? pair.Game.TeamATotal < pair.Game.TeamBTotal : pair.Game.TeamBTotal < pair.Game.TeamATotal),
-            Scored = games.Sum(pair => pair.Series.TeamAId == team.Id ? pair.Game.TeamAScore : pair.Game.TeamBScore),
-            Conceded = games.Sum(pair => pair.Series.TeamAId == team.Id ? pair.Game.TeamBScore : pair.Game.TeamAScore)
-        };
-    }).OrderByDescending(row => row.Wins).ThenByDescending(row => row.GameWins).ThenByDescending(row => row.Scored - row.Conceded).ToList();
+    var teamRows = Model.TeamRecords;
 }
 
 @section Styles {

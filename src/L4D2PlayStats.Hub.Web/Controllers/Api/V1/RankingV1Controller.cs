@@ -49,9 +49,9 @@ public class RankingV1Controller(IRankingQuery rankingQuery) : V1ControllerBase
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound, AppConsts.PublicApiProblemContentType)]
     public async Task<ActionResult<PageResult<RankingEntryResult>>> Ranking([FromQuery(Name = AppConsts.PublicApiRootPrefix)] PeriodParameters period, [FromQuery(Name = AppConsts.PublicApiRootPrefix)] PageParameters paging, CancellationToken cancellationToken)
     {
-        var selected = await rankingQuery.PeriodAsync(period.Season, period.Year, period.IsAllTime(), cancellationToken);
+        var selected = await PeriodAsync(rankingQuery, period, cancellationToken);
         if (selected == null)
-            return NotFoundProblem(AppConsts.PublicApiPeriodNotFoundMessage);
+            return PeriodNotFound();
 
         return Ok(Paged(await rankingQuery.RankingAsync(selected, paging.Page, paging.PageSize, cancellationToken)));
     }

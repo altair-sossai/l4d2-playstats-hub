@@ -9,6 +9,9 @@ public interface IGameServerService
     Task<Page<GameServer>> PageAsync(int page, int size, CancellationToken cancellationToken = default);
     Task<GameServer?> FindAsync(int id, CancellationToken cancellationToken = default);
     Task<GameServer?> FindAsync(string publicId, CancellationToken cancellationToken = default);
+    Task<List<GameServer>> ListEnabledAsync(CancellationToken cancellationToken = default);
+    Task<GameServer?> FindEnabledAsync(string publicId, CancellationToken cancellationToken = default);
+    Task<GameServer?> FindEnabledAsync(int id, CancellationToken cancellationToken = default);
     Task<GameServerCredentials> CreateAsync(string name, string? address, CancellationToken cancellationToken = default);
     Task<GameServer?> UpdateAsync(int id, string name, string? address, bool enabled, CancellationToken cancellationToken = default);
     Task<GameServer?> SetAlternativeAddressAsync(int id, string? alternativeAddress, CancellationToken cancellationToken = default);

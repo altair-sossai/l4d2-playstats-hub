@@ -1,15 +1,18 @@
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
 using ParsedStatistics = L4D2PlayStats.Statistics;
 
-namespace L4D2PlayStats.Hub.Core.Modules.Matches.Services;
+namespace L4D2PlayStats.Hub.Core.Modules.Matches.Queries;
 
-public class MatchResultService(HubDbContext dbContext, IMatchQueryService matchQueryService, IDisplayNameStore displayNames) : IMatchResultService
+public class MatchQuery(HubDbContext dbContext, IMatchQueryService matchQueryService, IDisplayNameStore displayNames, ISiteClock siteClock) : IMatchQuery
 {
     public async Task<Page<MatchResult>> ListAsync(MatchFilter filter, CancellationToken cancellationToken = default)
     {
@@ -61,16 +64,18 @@ public class MatchResultService(HubDbContext dbContext, IMatchQueryService match
         return MatchResultFactory.Create(match, maps, Parse(files.LastOrDefault()?.Content), displayNames);
     }
 
-    public async Task<IReadOnlyList<MatchStatisticsResult>> StatisticsAsync(MatchResult match, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<MatchStatisticsResult>> StatisticsAsync(MatchResult match, CancellationToken cancellationToken = default)
     {
-        var files = await dbContext.StatisticsFiles
-            .AsNoTracking()
-            .Where(file => file.GameServerId == match.GameServerId && file.FileDate >= match.FirstFileDate && file.FileDate <= match.LastFileDate)
-            .OrderBy(file => file.FileDate)
-            .ThenBy(file => file.Id)
-            .ToListAsync(cancellationToken);
+        return StatisticsAsync(match.GameServerId, match.FirstFileDate, match.LastFileDate, cancellationToken);
+    }
 
-        return [.. files.Select(file => new MatchStatisticsResult(file.Id, file.FileName, Parse(file.Content)))];
+    public async Task<MatchWithStatistics?> FindWithStatisticsAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var match = await FindAsync(id, cancellationToken);
+        if (match == null)
+            return null;
+
+        return new MatchWithStatistics(match, await StatisticsAsync(match, cancellationToken));
     }
 
     public async Task<int?> FindIdAsync(DateTime firstFileDate, DateTime lastFileDate, CancellationToken cancellationToken = default)
@@ -109,6 +114,50 @@ public class MatchResultService(HubDbContext dbContext, IMatchQueryService match
             .ToListAsync(cancellationToken);
 
         return ids.Count == 0 ? null : ids[0];
+    }
+
+    public async Task<Page<MatchSummaryResult>> SummariesAsync(MatchFilter filter, CancellationToken cancellationToken = default)
+    {
+        var page = await matchQueryService.ListAsync(filter, cancellationToken);
+        var timeZone = await siteClock.ZoneAsync(cancellationToken);
+
+        return ResultPages.Requested(page, filter.Page, match => MatchResults.Summary(match, timeZone, displayNames));
+    }
+
+    public async Task<MatchDetailsResult?> DetailsAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var match = await matchQueryService.FindAsync(id, cancellationToken);
+        if (match == null)
+            return null;
+
+        var statistics = await StatisticsAsync(match.GameServerId, match.FirstFileDate, match.LastFileDate, cancellationToken);
+        var timeZone = await siteClock.ZoneAsync(cancellationToken);
+
+        return MatchResults.Details(match, statistics, timeZone, displayNames);
+    }
+
+    public async Task<MatchMapDetailsResult?> MapAsync(int id, int fileId, CancellationToken cancellationToken = default)
+    {
+        var found = await FindWithStatisticsAsync(id, cancellationToken);
+        if (found == null)
+            return null;
+
+        var statistics = found.Statistics.ToList();
+        var index = statistics.FindIndex(statistic => statistic.FileId == fileId);
+
+        return index < 0 ? null : MatchResults.MapDetails(id, statistics[index], index + AppConsts.MatchFirstNumber, displayNames);
+    }
+
+    private async Task<IReadOnlyList<MatchStatisticsResult>> StatisticsAsync(int gameServerId, DateTime firstFileDate, DateTime lastFileDate, CancellationToken cancellationToken)
+    {
+        var files = await dbContext.StatisticsFiles
+            .AsNoTracking()
+            .Where(file => file.GameServerId == gameServerId && file.FileDate >= firstFileDate && file.FileDate <= lastFileDate)
+            .OrderBy(file => file.FileDate)
+            .ThenBy(file => file.Id)
+            .ToListAsync(cancellationToken);
+
+        return [.. files.Select(file => new MatchStatisticsResult(file.Id, file.FileName, Parse(file.Content)))];
     }
 
     private static ParsedStatistics? Parse(string? content)

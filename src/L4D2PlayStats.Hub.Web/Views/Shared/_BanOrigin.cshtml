@@ -1,17 +1,20 @@
 @model Ban
-@if (Model.Source == BanSource.Import)
+@{
+    var origin = Model.Origin();
+}
+@if (origin == BanOrigin.Import)
 {
     @L["Imported"]
 }
-else if (!string.IsNullOrWhiteSpace(Model.CreatedByName))
+else if (origin == BanOrigin.Administrator)
 {
     @DisplayNames.Apply(Model.CreatedByCommunityId, Model.CreatedByName)
 }
-else if (Model.Command == AppConsts.BanVoteCommand)
+else if (origin == BanOrigin.Vote)
 {
     @L["Bans.Vote"]
 }
-else if (Model.Source == BanSource.Game)
+else if (origin == BanOrigin.GameServer)
 {
     @L["Server"]
 }

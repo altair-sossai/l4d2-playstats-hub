@@ -74,10 +74,12 @@ El proyecto web sigue la misma idea: un controlador por archivo dentro de `Contr
 
 - Una clase cuyo nombre termina en `Service` se registra automáticamente, como scoped, para las interfaces que implementa. Esto vale para el núcleo y para el proyecto web.
 - Una clase del núcleo cuyo nombre termina en `Query` y que está en una carpeta `Queries` se registra de la misma forma. Una query lee datos para una página y para la API pública, así que la lógica existe una sola vez: devuelve clases `*Result` simples (ids, números, enums, fechas en UTC, direcciones relativas) o `Page<T>`, nunca entidades, textos traducidos, HTML, zonas horarias ni indicadores sobre el usuario conectado. Los view services y los controladores llaman a la query y convierten sus resultados a sus view models, añadiendo lo que depende del visitante.
+- Cuando una query necesita algo que solo el proyecto web sabe, como si una imagen existe en `wwwroot`, el núcleo declara un contrato pequeño en la carpeta `Services/Contracts/` del módulo (`ICampaignImages`, `ISkinThumbnails`) y el proyecto web lo implementa. Una query que lee entidades que las páginas también muestran, como los baneos, comparte sus reglas con la página mediante extensiones y helpers del módulo (`BanLists.Public`, `Ban.Origin()`, `BanReport.ListsVoters()`), para que la página y la API nunca decidan de forma distinta.
 - Todo lo demás, como un singleton que mantiene estado en memoria, se registra a mano en `CoreInjection` o en `Program.cs`.
 - Los ajustes son clases simples que se guardan mediante `ISettingsService`. Cada clase es una fila, cuya clave es el nombre de la clase, así que una clase de ajustes nueva no necesita ningún cambio de esquema.
 - Una funcionalidad que el administrador puede desactivar es un valor de `HubModule`. Pon `[RequireModule(HubModule.X)]` en sus controladores; cuando el módulo está desactivado, responden 404.
 - Los datos que cambian los rankings de estadísticas llaman a `HubState.DataChanged()`, que invalida los rankings en caché.
+- Guardar una entidad de los módulos de campeonatos, baneos, solicitudes de baneo o skins llama a `HubState.ContentChanged()` por sí solo, desde `HubDbContext`: saca de la caché las respuestas de la API pública y la página del jugador, así que una edición de la administración se ve al instante.
 - Las escrituras que no deben intercalarse, como una subida de estadísticas o una compra, toman `HubState.WriteLock`.
 - El estado de la partida en curso se queda en memoria, uno por servidor de juego. Nunca se escribe en la base de datos.
 

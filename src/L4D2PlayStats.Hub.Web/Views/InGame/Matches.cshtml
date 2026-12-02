@@ -1,3 +1,4 @@
+@using L4D2PlayStats.Hub.Core.Modules.Matches.Enums
 @model InGameViewModel
 @{
     Layout = "_InGameLayout";
@@ -20,16 +21,17 @@ else
         </tr>
         @foreach (var match in Model.Matches)
         {
-            var teamA = string.Join(", ", match.Players.Where(p => p.TeamA).Select(p => DisplayNames.Apply(p.CommunityId, p.Name)));
-            var teamB = string.Join(", ", match.Players.Where(p => p.TeamB).Select(p => DisplayNames.Apply(p.CommunityId, p.Name)));
+            var teamA = match.Teams[0];
+            var teamB = match.Teams[1];
+            var lastMap = Model.SiteTime(match.LastMapAt);
 
             <tr>
-                <td class="muted">@match.LastFileDate.ToString("d") @match.LastFileDate.ToString(AppConsts.ShortTimeFormat)</td>
+                <td class="muted">@lastMap.ToString("d") @lastMap.ToString(AppConsts.ShortTimeFormat)</td>
                 <td>@(match.Campaign ?? L["Custom campaign"].Value)</td>
-                <td style="white-space: normal;">@teamA</td>
-                <td class="num @(match.TeamAScore > match.TeamBScore ? "win" : "")">@match.TeamAScore</td>
-                <td class="num @(match.TeamBScore > match.TeamAScore ? "win" : "")">@match.TeamBScore</td>
-                <td style="white-space: normal;">@teamB</td>
+                <td style="white-space: normal;">@string.Join(", ", teamA.Players.Select(p => p.Name))</td>
+                <td class="num @(match.Winner == MatchTeamCode.A ? "win" : "")">@teamA.Score</td>
+                <td class="num @(match.Winner == MatchTeamCode.B ? "win" : "")">@teamB.Score</td>
+                <td style="white-space: normal;">@string.Join(", ", teamB.Players.Select(p => p.Name))</td>
             </tr>
         }
     </table>

@@ -1,5 +1,6 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
 
@@ -7,12 +8,12 @@ public static class ChampionshipUrls
 {
     public static string Page(string slug)
     {
-        return $"{AppConsts.ChampionshipsUrl}/{slug}";
+        return ChampionshipLinks.Page(slug);
     }
 
     public static string Series(string slug, int seriesId)
     {
-        return $"{Page(slug)}/series/{seriesId.ToString(CultureInfo.InvariantCulture)}";
+        return ChampionshipLinks.Series(slug, seriesId);
     }
 
     public static string Captain(string slug)
@@ -32,7 +33,7 @@ public static class ChampionshipUrls
 
     public static string? Image(int championshipId, string? file)
     {
-        return string.IsNullOrEmpty(file) ? null : $"{AppConsts.ChampionshipImagesUrl}/{championshipId.ToString(CultureInfo.InvariantCulture)}/{file}";
+        return ChampionshipLinks.Image(championshipId, file);
     }
 
     public static string Flag(ChampionshipTeam team)
@@ -42,18 +43,11 @@ public static class ChampionshipUrls
 
     public static string Flag(int teamId, string? flag)
     {
-        return $"{AppConsts.ChampionshipFlagsUrl}/{teamId.ToString(CultureInfo.InvariantCulture)}?v={Version(flag)}";
+        return ChampionshipLinks.Flag(teamId, flag);
     }
 
     public static string PendingFlag(ChampionshipTeam team)
     {
-        return $"{AppConsts.ChampionshipFlagsUrl}/{team.Id.ToString(CultureInfo.InvariantCulture)}/pending?v={Version(team.PendingFlag)}";
-    }
-
-    private static string Version(string? file)
-    {
-        var name = file == null ? "0" : Path.GetFileNameWithoutExtension(file);
-
-        return name.Length > AppConsts.ChampionshipFlagVersionLength ? name[^AppConsts.ChampionshipFlagVersionLength..] : name;
+        return ChampionshipLinks.PendingFlag(team.Id, team.PendingFlag);
     }
 }

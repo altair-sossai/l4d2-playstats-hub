@@ -43,10 +43,10 @@ public class RemoteCommandsController(
     [HttpPost("")]
     public async Task<IActionResult> Queue(RemoteCommandForm form, CancellationToken cancellationToken)
     {
-        var server = await gameServerService.FindAsync(form.ServerId, cancellationToken);
+        var server = await gameServerService.FindEnabledAsync(form.ServerId, cancellationToken);
         var communityId = currentUser.CommunityId;
 
-        if (server is not { Enabled: true } || communityId == null)
+        if (server == null || communityId == null)
             return NotFound();
 
         if (!await ValidAsync(form, cancellationToken))

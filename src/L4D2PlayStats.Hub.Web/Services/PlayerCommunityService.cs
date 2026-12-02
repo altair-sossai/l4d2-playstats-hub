@@ -1,7 +1,7 @@
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Community.Models;
+using L4D2PlayStats.Hub.Core.Modules.Community.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Community.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -14,6 +14,7 @@ namespace L4D2PlayStats.Hub.Web.Services;
 public class PlayerCommunityService(
     ISettingsService settingsService,
     ICommunityRankingService communityRankingService,
+    ICommunityQuery communityQuery,
     ISiteClock siteClock,
     ICurrentUser currentUser) : IPlayerCommunityService
 {
@@ -23,9 +24,8 @@ public class PlayerCommunityService(
         if (!modules.IsEnabled(HubModule.CommunityRanking))
             return null;
 
-        var settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken);
         var moderate = await currentUser.IsAdministratorAsync();
-        var showVoters = settings.ShowVoterNames || moderate;
+        var showVoters = await communityQuery.ShowsVotersAsync(moderate, cancellationToken);
         var entries = await communityRankingService.ListAsync(cancellationToken);
         var size = AppConsts.PlayerCommunityVotes;
         var received = compareWith == null ? await communityRankingService.VotesPageAsync(null, communityId, 1, size, cancellationToken) : Page<CommunityVoteFeedItem>.Empty(size);

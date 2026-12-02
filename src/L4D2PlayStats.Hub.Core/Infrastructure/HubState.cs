@@ -10,7 +10,9 @@ public class HubState
     private readonly ConcurrentDictionary<string, SemaphoreSlim> _gates = new();
     private CancellationTokenSource _changes = new();
     private CancellationTokenSource _communityChanges = new();
+    private CancellationTokenSource _contentChanges = new();
     private long _dataVersion;
+    private long _contentVersion;
 
     public SemaphoreSlim WriteLock { get; } = new(1, 1);
 
@@ -21,6 +23,10 @@ public class HubState
     public IChangeToken DataChangeToken => new CancellationChangeToken(Volatile.Read(ref _changes).Token);
 
     public IChangeToken CommunityChangeToken => new CancellationChangeToken(Volatile.Read(ref _communityChanges).Token);
+
+    public long ContentVersion => Interlocked.Read(ref _contentVersion);
+
+    public IChangeToken ContentChangeToken => new CancellationChangeToken(Volatile.Read(ref _contentChanges).Token);
 
     public void DataChanged()
     {
@@ -34,6 +40,15 @@ public class HubState
     public void CommunityChanged()
     {
         var previous = Interlocked.Exchange(ref _communityChanges, new CancellationTokenSource());
+
+        previous.Cancel();
+    }
+
+    public void ContentChanged()
+    {
+        Interlocked.Increment(ref _contentVersion);
+
+        var previous = Interlocked.Exchange(ref _contentChanges, new CancellationTokenSource());
 
         previous.Cancel();
     }

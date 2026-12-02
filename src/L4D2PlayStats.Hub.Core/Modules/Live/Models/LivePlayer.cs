@@ -12,7 +12,7 @@ public class LivePlayer
     public string? CommunityId
     {
         get => Id?.ToString();
-        set => Id = long.TryParse(value, out var communityId) && SteamIds.IsValid(communityId) ? communityId : null;
+        set => Id = SteamIds.TryParse(value, out var communityId) ? communityId : null;
     }
 
     public string? SteamId => Id == null ? null : SteamIds.SteamId(Id.Value);

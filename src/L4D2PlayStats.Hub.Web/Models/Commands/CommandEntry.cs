@@ -15,4 +15,9 @@ public record CommandEntry
     public string Description { get; init; } = string.Empty;
     public List<CommandExample> Examples { get; init; } = [];
     public List<string> Notes { get; init; } = [];
+
+    public bool IsAdmin(bool adminSection)
+    {
+        return adminSection || Admin;
+    }
 }

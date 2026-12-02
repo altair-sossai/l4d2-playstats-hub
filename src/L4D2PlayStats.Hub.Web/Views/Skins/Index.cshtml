@@ -209,8 +209,8 @@
         var original = string.Join(" — ", new[] { skin.OriginalTitle, skin.OriginalDescription }.Where(text => !string.IsNullOrWhiteSpace(text)));
         var image = Model.Image(skin);
         var shots = Model.Shots(skin);
-        var authorUrl = SkinDisplay.AuthorUrl(skin);
-        var workshop = SkinDisplay.WorkshopUrl(skin);
+        var authorUrl = SkinLinks.Author(skin);
+        var workshop = SkinLinks.Workshop(skin);
 
         <div class="sk-details hidden">
             <div class="row @SkinDisplay.RarityCss(skin.Rarity)">
@@ -218,7 +218,7 @@
                 {
                     <div class="col-xs-12">
                         <div class="sk-gallery" data-shots="@shots" data-version="@skin.Shots">
-                            <a class="sk-modal-image sk-gallery-main" href="@($"{shots}1{CoreConsts.SkinShotExtension}?v={skin.Shots}")" data-lity>
+                            <a class="sk-modal-image sk-gallery-main" href="@SkinLinks.Shot(shots, 1, skin.Shots)" data-lity>
                                 <img data-shot="1" data-size="" alt="@title"/>
                             </a>
                             <div class="sk-gallery-thumbs">
@@ -322,11 +322,11 @@
         var owned = Model.Owns(skin);
         var equipped = Model.IsEquipped(skin);
         var shots = Model.Shots(skin);
-        var authorUrl = SkinDisplay.AuthorUrl(skin);
+        var authorUrl = SkinLinks.Author(skin);
 
         <div class="col-xs-6 col-sm-4 col-md-3 sk-col sk-item @SkinDisplay.RarityCss(skin.Rarity)"
              data-weapon="@skin.Weapon" data-rarity="@skin.Rarity" data-affordable="@(owned || Model.CanAfford(skin) ? 1 : 0)">
-            <div class="sk-card sk-open @(owned ? "sk-owned" : "") @(skin.Rarity == SkinRarity.Legendary ? "sk-legendary-card" : "")" id="@(anchor ? SkinDisplay.Anchor(skin) : null)" data-title="@title" data-skin="@skin.Id" data-workshop="@SkinDisplay.WorkshopUrl(skin)">
+            <div class="sk-card sk-open @(owned ? "sk-owned" : "") @(skin.Rarity == SkinRarity.Legendary ? "sk-legendary-card" : "")" id="@(anchor ? SkinDisplay.Anchor(skin) : null)" data-title="@title" data-skin="@skin.Id" data-workshop="@SkinLinks.Workshop(skin)">
                 @{ await RenderDetails(skin); }
                 <a class="sk-thumb" href="#@SkinDisplay.Anchor(skin)" data-shots="@shots" data-version="@(shots != null ? skin.Shots : null)">
                     <img src="@Model.Image(skin)" alt="@title" loading="lazy"/>

@@ -2,6 +2,7 @@ using L4D2PlayStats.Hub.Core.Modules.Ranking.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
+using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
 using L4D2PlayStats.Hub.Web.Models.Players;
 using L4D2PlayStats.Hub.Web.Models.Ranking;
@@ -28,7 +29,7 @@ public class HomeController(
 
         ViewBag.Home = AppConsts.ActiveMenu;
 
-        var board = await rankingQuery.BoardAsync(season, year, period == AppConsts.AllTimeHistoryId, cancellationToken);
+        var board = await rankingQuery.BoardAsync(season, year, PeriodIds.IsAllTime(period), cancellationToken);
         if (board == null)
             return NotFound();
 

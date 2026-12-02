@@ -13,7 +13,11 @@ public static class PageCacheExtensions
         services.AddSingleton<CookieTempDataProvider>();
         services.Replace(ServiceDescriptor.Singleton<ITempDataProvider, QuietCookieTempDataProvider>());
 
-        return services.AddOutputCache(options => options.AddPolicy(AppConsts.PageCachePolicy, new PageCachePolicy()));
+        return services.AddOutputCache(options =>
+        {
+            options.AddPolicy(AppConsts.PageCachePolicy, new PageCachePolicy());
+            options.AddPolicy(AppConsts.ServerSummaryCachePolicy, new ServerSummaryCachePolicy());
+        });
     }
 
     public static WebApplication UsePageCache(this WebApplication app)
@@ -22,9 +26,11 @@ public static class PageCacheExtensions
         var store = app.Services.GetRequiredService<IOutputCacheStore>();
         var data = ChangeToken.OnChange(() => hubState.DataChangeToken, () => Evict(store, AppConsts.PageCacheTag));
         var community = ChangeToken.OnChange(() => hubState.CommunityChangeToken, () => Evict(store, AppConsts.CommunityCacheTag));
+        var content = ChangeToken.OnChange(() => hubState.ContentChangeToken, () => Evict(store, AppConsts.ContentCacheTag));
 
         app.Lifetime.ApplicationStopping.Register(data.Dispose);
         app.Lifetime.ApplicationStopping.Register(community.Dispose);
+        app.Lifetime.ApplicationStopping.Register(content.Dispose);
         app.UseOutputCache();
 
         return app;

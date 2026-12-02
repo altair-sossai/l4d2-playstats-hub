@@ -1,13 +1,14 @@
+using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Modules.Administrators;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.GameModes;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
+using L4D2PlayStats.Hub.Core.Modules.Notifications;
 using L4D2PlayStats.Hub.Core.Modules.Players;
 using L4D2PlayStats.Hub.Core.Modules.Punishments;
 using L4D2PlayStats.Hub.Core.Modules.Seasons;
-using L4D2PlayStats.Hub.Core.Modules.Notifications;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Skins;
@@ -16,7 +17,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Data;
 
-public class HubDbContext(DbContextOptions<HubDbContext> options) : DbContext(options)
+public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubState = null) : DbContext(options)
 {
     public DbSet<Setting> Settings => Set<Setting>();
     public DbSet<Administrator> Administrators => Set<Administrator>();
@@ -54,8 +55,35 @@ public class HubDbContext(DbContextOptions<HubDbContext> options) : DbContext(op
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<NotificationRead> NotificationReads => Set<NotificationRead>();
 
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        var content = ChangesContent();
+        var saved = base.SaveChanges(acceptAllChangesOnSuccess);
+
+        if (content)
+            hubState?.ContentChanged();
+
+        return saved;
+    }
+
+    public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        var content = ChangesContent();
+        var saved = await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+
+        if (content)
+            hubState?.ContentChanged();
+
+        return saved;
+    }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(HubDbContext).Assembly);
+    }
+
+    private bool ChangesContent()
+    {
+        return hubState != null && ChangeTracker.Entries().Any(entry => entry.State is EntityState.Added or EntityState.Modified or EntityState.Deleted && ContentEntities.IsContent(entry.Metadata.ClrType));
     }
 }

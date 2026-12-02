@@ -95,12 +95,19 @@ public class PublicApiRankingTests
         var conflict = await ProblemAsync(client, "/api/v1/ranking?season=1&period=all-time", HttpStatusCode.BadRequest);
         var size = await ProblemAsync(client, "/api/v1/ranking?pageSize=101", HttpStatusCode.BadRequest);
         var page = await ProblemAsync(client, "/api/v1/ranking?page=0", HttpStatusCode.BadRequest);
+        var huge = await ProblemAsync(client, "/api/v1/ranking?page=100001", HttpStatusCode.BadRequest);
+        var overflow = await ProblemAsync(client, "/api/v1/players?page=2147483647&pageSize=100", HttpStatusCode.BadRequest);
+        var last = await JsonAsync(client, "/api/v1/ranking?page=100000&pageSize=100");
         var period = await ProblemAsync(client, "/api/v1/ranking?period=forever", HttpStatusCode.BadRequest);
         var number = await ProblemAsync(client, "/api/v1/ranking?season=abc", HttpStatusCode.BadRequest);
 
         Assert.AreEqual("Use only one of season, year and period.", conflict.GetProperty("errors").GetProperty("period")[0].GetString());
         Assert.AreEqual("pageSize must be between 1 and 100.", size.GetProperty("errors").GetProperty("pageSize")[0].GetString());
-        Assert.AreEqual("page must be 1 or more.", page.GetProperty("errors").GetProperty("page")[0].GetString());
+        Assert.AreEqual("page must be between 1 and 100000.", page.GetProperty("errors").GetProperty("page")[0].GetString());
+        Assert.AreEqual("page must be between 1 and 100000.", huge.GetProperty("errors").GetProperty("page")[0].GetString());
+        Assert.IsTrue(overflow.GetProperty("errors").TryGetProperty("page", out _));
+        Assert.AreEqual(0, last.GetProperty("items").GetArrayLength());
+        Assert.AreEqual(100000, last.GetProperty("page").GetInt32());
         Assert.AreEqual("The only value accepted by period is all-time.", period.GetProperty("errors").GetProperty("period")[0].GetString());
         Assert.IsTrue(number.GetProperty("errors").TryGetProperty("season", out _));
     }

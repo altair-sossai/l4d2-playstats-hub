@@ -1,9 +1,7 @@
 using L4D2PlayStats.Hub.Core.Modules.Bans;
-using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
-using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
+using L4D2PlayStats.Hub.Core.Modules.Bans.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
-using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -24,7 +22,7 @@ public class BansController(IBanService banService, IBanReportViewService report
     {
         ViewBag.Bans = AppConsts.ActiveMenu;
 
-        var bans = await banService.PageAsync(new BanListQuery(PlayerSearch.Of(q), BanListFilter.Active, BanScopes.Servers), page, AppConsts.BansPublicPageSize, cancellationToken);
+        var bans = await banService.PageAsync(BanLists.Public(q), page, AppConsts.BansPublicPageSize, cancellationToken);
         var mine = currentUser.CommunityId is { } me ? await banService.ActiveListAsync(me, cancellationToken) : [];
 
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);

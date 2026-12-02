@@ -24,6 +24,9 @@ public class MatchQueryService(HubDbContext dbContext) : IMatchQueryService
         if (filter.GameServerId != null)
             query = query.Where(m => m.GameServerId == filter.GameServerId);
 
+        if (filter.GameServerPublicId != null)
+            query = query.Where(m => m.GameServer!.PublicId == filter.GameServerPublicId);
+
         if (filter.RankingOnly)
             query = query.Where(m => m.CountsForRanking);
 

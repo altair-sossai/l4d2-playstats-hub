@@ -1,5 +1,7 @@
 using System.Net;
 using System.Text.Json;
+using L4D2PlayStats.Hub.Core.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace L4D2PlayStats.Hub.Tests.Support.PublicApi;
 
@@ -36,6 +38,24 @@ public static class PublicApiSamples
         var body = await response.Content.ReadAsStringAsync();
 
         Assert.AreEqual(expected, response.StatusCode, $"{url}: {body}");
+
+        return JsonDocument.Parse(body).RootElement.Clone();
+    }
+
+    public static async Task<JsonElement> FreshJsonAsync(HubWebFactory factory, HttpClient client, string url)
+    {
+        await factory.RunAsync(services =>
+        {
+            services.GetRequiredService<HubState>().DataChanged();
+
+            return Task.CompletedTask;
+        });
+
+        using var response = await client.GetAsync(url);
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"{url}: {body}");
+        Assert.IsNull(response.Headers.Age, url);
 
         return JsonDocument.Parse(body).RootElement.Clone();
     }

@@ -1,6 +1,6 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
-using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
@@ -19,7 +19,8 @@ public class InGameController(
     ISettingsService settingsService,
     ISeasonService seasonService,
     IRankingQuery rankingQuery,
-    IMatchQueryService matchQueryService,
+    IMatchQuery matchQuery,
+    ISiteClock siteClock,
     ICommandCatalog commandCatalog) : Controller
 {
     [HttpGet(AppConsts.InGamePath)]
@@ -68,7 +69,7 @@ public class InGameController(
         var me = steamId == null ? null : ranking.FirstOrDefault(player => player.CommunityId == steamId);
 
         var page = matches
-            ? await matchQueryService.ListAsync(new MatchFilter { SeasonId = season.Id, RankingOnly = true, PageSize = AppConsts.InGameMatches }, cancellationToken)
+            ? await matchQuery.SummariesAsync(new MatchFilter { SeasonId = season.Id, RankingOnly = true, PageSize = AppConsts.InGameMatches }, cancellationToken)
             : null;
 
         return new InGameViewModel
@@ -78,6 +79,7 @@ public class InGameController(
             Players = [.. ranking.Take(AppConsts.InGameRankingPlayers).Select(player => new RankingRow(player))],
             Me = me == null ? null : new RankingRow(me),
             Matches = page?.Items ?? [],
+            TimeZone = await siteClock.ZoneAsync(cancellationToken),
             SteamId = steamId
         };
     }

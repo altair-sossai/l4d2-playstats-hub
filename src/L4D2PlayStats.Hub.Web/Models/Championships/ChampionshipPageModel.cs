@@ -2,7 +2,6 @@ using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
-using L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 using L4D2PlayStats.Hub.Core.Modules.Players;
 using L4D2PlayStats.Hub.Web.Helpers;
 
@@ -29,7 +28,7 @@ public class ChampionshipPageModel
 
     public bool ShowsJoin => Championship.JoinRequests && Championship.Status == ChampionshipStatus.Participants || JoinRequest is { Status: ChampionshipJoinRequestStatus.Pending };
 
-    public int? PlacesLeft => Championship.MaxParticipants == null ? null : Math.Max(0, Championship.MaxParticipants.Value - Championship.Participants.Count);
+    public int? PlacesLeft => ChampionshipTeams.PlacesLeft(Championship);
 
     public ChampionshipPodium Podium => ChampionshipPodiums.Of(Championship);
 
@@ -50,29 +49,33 @@ public class ChampionshipPageModel
         return left < TimeSpan.Zero ? TimeSpan.Zero : left;
     }
 
-    public List<long> Participants => Championship.Participants.OrderBy(participant => participant.AddedAtUtc).ThenBy(participant => participant.Id).Select(participant => participant.CommunityId).ToList();
+    public List<long> Participants => ChampionshipTeams.Participants(Championship);
 
     public ChampionshipStageState StageState(ChampionshipStage stage)
     {
         if (!stage.Generated)
             return Stages.First(item => !item.Generated).Id == stage.Id ? ChampionshipStageState.Next : ChampionshipStageState.Later;
 
-        return stage.Series.Where(series => !series.Bye).All(series => series.Finished) ? ChampionshipStageState.Finished : ChampionshipStageState.Running;
+        return ChampionshipStages.IsFinished(stage) ? ChampionshipStageState.Finished : ChampionshipStageState.Running;
     }
 
-    public List<ChampionshipStage> Stages => Championship.Stages.OrderBy(stage => stage.Order).ToList();
+    public List<ChampionshipStage> Stages => ChampionshipStages.Ordered(Championship);
 
-    public List<ChampionshipTeam> Teams => Championship.Teams.OrderBy(team => team.Seed).ThenBy(team => team.Name).ToList();
+    public List<ChampionshipTeam> Teams => ChampionshipTeams.Ordered(Championship);
+
+    public List<ChampionshipTeamRecord> TeamRecords => ChampionshipTeamRecords.Of(Championship);
+
+    public List<ChampionshipParticipant> PlayersWithoutTeam => ChampionshipTeams.WithoutTeam(Championship);
 
     public IEnumerable<ChampionshipSeries> AllSeries => Stages.SelectMany(stage => stage.Series);
 
-    public bool HasStandings => Stages.Any(stage => !stage.IsKnockout && stage.Generated);
+    public bool HasStandings => ChampionshipStages.WithStandings(Championship).Count > 0;
 
-    public bool HasBracket => Stages.Any(stage => stage.IsKnockout && stage.Generated);
+    public bool HasBracket => ChampionshipStages.WithBracket(Championship).Count > 0;
 
     public bool HasDraft => Championship.DraftPicks.Count > 0 || Championship.Teams.Any(team => team.DraftPosition != null);
 
-    public bool HasGames => Stages.Any(stage => stage.Generated);
+    public bool HasGames => ChampionshipStages.WithGames(Championship).Count > 0;
 
     public ChampionshipTeam? Team(int? teamId)
     {
@@ -81,21 +84,17 @@ public class ChampionshipPageModel
 
     public string TeamName(int? teamId)
     {
-        return Team(teamId)?.Name ?? "?";
+        return Team(teamId)?.Name ?? Core.AppConsts.ChampionshipUnknownTeamName;
     }
 
     public string PlayerName(long communityId)
     {
-        var profile = Profiles.GetValueOrDefault(communityId);
-
-        return profile?.DisplayName ?? profile?.Name ?? Names.GetValueOrDefault(communityId) ?? communityId.ToString();
+        return ChampionshipPlayers.Name(Profiles, Names, communityId);
     }
 
     public int? Hours(long communityId)
     {
-        var minutes = Profiles.GetValueOrDefault(communityId)?.Left4Dead2Minutes;
-
-        return minutes == null ? null : minutes / 60;
+        return ChampionshipPlayers.Hours(Profiles, communityId);
     }
 
     public string? CampaignName(int? campaignId)
@@ -105,17 +104,17 @@ public class ChampionshipPageModel
 
     public ChampionshipStage StageOf(ChampionshipSeries series)
     {
-        return Championship.Stages.First(stage => stage.Id == series.StageId);
+        return ChampionshipStages.Of(Championship, series);
     }
 
     public int Rounds(ChampionshipStage stage)
     {
-        return stage.Series.Count == 0 ? 0 : stage.Series.Max(series => series.Round);
+        return ChampionshipStages.Rounds(stage);
     }
 
     public string? GroupName(ChampionshipSeries series)
     {
-        return series.GroupId == null ? null : StageOf(series).Groups.FirstOrDefault(group => group.Id == series.GroupId)?.Name;
+        return ChampionshipStages.GroupName(StageOf(series), series);
     }
 
     public SeriesProgress Progress(ChampionshipSeries series)
@@ -125,26 +124,17 @@ public class ChampionshipPageModel
 
     public ChampionshipSeriesStatus SeriesStatus(ChampionshipSeries series)
     {
-        if (series.Bye)
-            return ChampionshipSeriesStatus.Bye;
-
-        if (!series.HasTeams)
-            return ChampionshipSeriesStatus.Waiting;
-
-        if (series.Finished)
-            return ChampionshipSeriesStatus.Finished;
-
-        return series.Games.Any(game => game.IsPlayed || game.IsInProgress) ? ChampionshipSeriesStatus.InProgress : ChampionshipSeriesStatus.Pending;
+        return ChampionshipSeriesStatuses.Of(series);
     }
 
     public List<ChampionshipStanding> Standings(ChampionshipStage stage, ChampionshipGroup group)
     {
-        return StandingsCalculator.Calculate(stage, group.Teams.ToDictionary(team => team.TeamId, team => team.Seed), stage.Series.Where(series => series.GroupId == group.Id), stage.Penalties);
+        return ChampionshipStages.Standings(stage, group);
     }
 
     public int Qualifiers(ChampionshipStage stage)
     {
-        return ChampionshipStageService.Next(Championship, stage) == null ? 0 : stage.Qualifiers;
+        return ChampionshipStages.Qualifiers(Championship, stage);
     }
 
     public List<ChampionshipSeries> Upcoming()
@@ -167,9 +157,7 @@ public class ChampionshipPageModel
 
     public string? FlagUrl(int? teamId)
     {
-        var team = Team(teamId);
-
-        return team?.Flag == null ? null : ChampionshipUrls.Flag(team);
+        return ChampionshipLinks.FlagOf(Team(teamId));
     }
 
     public string? Rules(string culture)
@@ -181,9 +169,9 @@ public class ChampionshipPageModel
         return string.IsNullOrWhiteSpace(translated) ? Championship.Rules ?? Championship.RulesPortuguese ?? Championship.RulesSpanish : translated;
     }
 
-    public List<ChampionshipCampaignOption> AllowedCampaigns => CampaignRules.Allowed(Championship, Campaigns.Values).OrderBy(campaign => campaign.Name).ToList();
+    public List<ChampionshipCampaignOption> AllowedCampaigns => ChampionshipCampaignLists.Allowed(Championship, Campaigns.Values);
 
-    public List<ChampionshipCampaignOption> PlayableCampaigns => Stages.Count == 0 ? AllowedCampaigns : Stages.SelectMany(stage => CampaignRules.Eligible(stage, AllowedCampaigns)).DistinctBy(campaign => campaign.Id).OrderBy(campaign => campaign.Name).ToList();
+    public List<ChampionshipCampaignOption> PlayableCampaigns => ChampionshipCampaignLists.Playable(Championship, Campaigns.Values);
 
     public List<ChampionshipCampaignOption> AdminCampaigns
     {

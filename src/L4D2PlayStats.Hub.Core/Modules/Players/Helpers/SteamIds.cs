@@ -1,3 +1,4 @@
+using System.Globalization;
 namespace L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 
 public static class SteamIds
@@ -29,5 +30,10 @@ public static class SteamIds
     public static bool IsValid(long communityId)
     {
         return communityId > AppConsts.SteamCommunityIdBase;
+    }
+
+    public static bool TryParse(string? value, out long communityId)
+    {
+        return long.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out communityId) && IsValid(communityId);
     }
 }

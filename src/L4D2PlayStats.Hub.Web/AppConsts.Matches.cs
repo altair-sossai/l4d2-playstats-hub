@@ -2,7 +2,7 @@ namespace L4D2PlayStats.Hub.Web;
 
 public static partial class AppConsts
 {
-    public const string MatchesUrl = "/matches";
+    public const string MatchesUrl = Core.AppConsts.MatchesPath;
     public const string MatchSeasonQuery = "season";
     public const string MatchYearQuery = "year";
     public const string MatchServerQuery = "server";

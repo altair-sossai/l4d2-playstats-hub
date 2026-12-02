@@ -98,7 +98,7 @@ public class PlayerViewService(
         var connectionInfo = modules.IsEnabled(HubModule.LiveServer)
             ? await playerConnectionService.DetailsAsync(communityId, cancellationToken)
             : new PlayerConnectionDetails(null, []);
-        var relatedPlayers = await playerQuery.RelatedAccountsVisibleAsync(await currentUser.IsAdministratorAsync(), cancellationToken) ? connectionInfo.RelatedPlayers : [];
+        var relatedPlayers = await playerQuery.RelatedAccountsAsync(communityId, await currentUser.IsAdministratorAsync(), cancellationToken) ?? [];
         var knownName = await playerNameService.KnownNameAsync(communityId, cancellationToken);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var steam = await playerSteamService.DetailsAsync([communityId], cancellationToken);

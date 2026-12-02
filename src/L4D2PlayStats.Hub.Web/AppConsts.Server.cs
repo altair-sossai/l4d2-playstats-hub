@@ -24,7 +24,7 @@ public static partial class AppConsts
     public const string SiteChatMessagesTab = "messages";
     public const string SiteChatLimitsTab = "limits";
     public const string PlayerUrlPrefix = $"{PlayerUrl}/";
-    public const string AvatarUrl = "/avatar/";
+    public const string AvatarUrl = Core.AppConsts.PlayerAvatarUrl;
     public const string CopyIconLight = "copy-light.png";
     public const string CopyIconDark = "copy-dark.png";
     public const string IconThemeLight = "light";

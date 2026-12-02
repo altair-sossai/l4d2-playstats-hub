@@ -11,7 +11,7 @@ namespace L4D2PlayStats.Hub.Web.Models.Skins;
 
 public class SkinsModel(IReadOnlyCollection<Skin> catalog, bool loggedIn, SkinWallet? wallet, PlayerSkins? playerSkins, SkinShopSettings settings, SkinSeasonModel season, SkinThumbnailStore thumbnails)
 {
-    public IReadOnlyCollection<Skin> Skins { get; } = [.. catalog.Where(skin => skin.Available)];
+    public IReadOnlyCollection<Skin> Skins { get; } = [.. SkinLists.Available(catalog)];
     public bool LoggedIn { get; } = loggedIn;
     public SkinWallet? Wallet { get; } = wallet;
     public bool WalletUnavailable => LoggedIn && Wallet == null;
@@ -32,14 +32,7 @@ public class SkinsModel(IReadOnlyCollection<Skin> catalog, bool loggedIn, SkinWa
 
     public IReadOnlyCollection<Skin> SkinsOf(SkinRarity rarity)
     {
-        return
-        [
-            .. Skins
-                .Where(skin => skin.Rarity == rarity)
-                .OrderByDescending(skin => skin.Price)
-                .ThenBy(skin => SkinWeapons.Order(skin.Weapon))
-                .ThenBy(skin => skin.Title(CultureInfo.InvariantCulture))
-        ];
+        return [.. SkinShopOrder.Sort(Skins.Where(skin => skin.Rarity == rarity))];
     }
 
     public IReadOnlyList<SkinAuthorModel> Authors(CultureInfo culture)
@@ -51,7 +44,7 @@ public class SkinsModel(IReadOnlyCollection<Skin> catalog, bool loggedIn, SkinWa
                 .GroupBy(skin => skin.AuthorCommunityId?.ToString(CultureInfo.InvariantCulture) ?? skin.AuthorName!)
                 .Select(group => new SkinAuthorModel(
                     group.First().AuthorName!,
-                    SkinDisplay.AuthorUrl(group.First()),
+                    SkinLinks.Author(group.First()),
                     [.. group.OrderBy(skin => skin.Title(culture), StringComparer.CurrentCultureIgnoreCase)]))
                 .OrderBy(author => author.Name, StringComparer.CurrentCultureIgnoreCase)
         ];
@@ -84,6 +77,6 @@ public class SkinsModel(IReadOnlyCollection<Skin> catalog, bool loggedIn, SkinWa
 
     public string? Shots(Skin skin)
     {
-        return SkinDisplay.Shots(Settings.AssetsUrl, skin);
+        return SkinLinks.Shots(Settings.AssetsUrl, skin);
     }
 }

@@ -1,5 +1,6 @@
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
-using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
@@ -14,7 +15,8 @@ using L4D2PlayStats.Hub.Web.Services.Contracts;
 namespace L4D2PlayStats.Hub.Web.Services;
 
 public class MatchViewService(
-    IMatchResultService matchResultService,
+    IMatchQuery matchQuery,
+    IRankingQuery rankingQuery,
     ISeasonService seasonService,
     IGameServerService gameServerService,
     ISettingsService settingsService,
@@ -29,17 +31,16 @@ public class MatchViewService(
 
         var ranking = await settingsService.GetAsync<RankingSettings>(cancellationToken);
         var filter = new MatchFilter { SeasonId = seasonId, Year = year, GameServerId = serverId, Page = page, PageSize = ranking.MatchesPerPage };
-        var seasons = await seasonService.ListAsync(cancellationToken);
-        var now = await seasonService.SiteNowAsync(cancellationToken);
+        var periods = await rankingQuery.MatchPeriodsAsync(seasonId, cancellationToken);
         var servers = await gameServerService.ListAsync(cancellationToken);
-        var result = await matchResultService.ListAsync(filter, cancellationToken);
+        var result = await matchQuery.ListAsync(filter, cancellationToken);
 
         return new LastMatchesModel
         {
             Matches = await CardsAsync(result.Items, servers, true, null, cancellationToken),
-            Seasons = [.. seasons.Where(season => season.StartsAt <= now && (season.StartsAt.Year == now.Year || season.Id == seasonId))],
-            Years = [.. seasons.Where(season => season.StartsAt <= now).Select(season => season.StartsAt.Year).Distinct().OrderByDescending(value => value)],
-            HasPeriodChoices = seasons.Count > 1,
+            Seasons = periods.Seasons,
+            Years = periods.Years,
+            HasPeriodChoices = periods.HasChoices,
             Year = year,
             Url = (season, selectedYear, server) => PageUrl(null, season, selectedYear, server),
             Servers = servers,
@@ -52,41 +53,39 @@ public class MatchViewService(
     public async Task<IReadOnlyList<MatchCardModel>> CardsAsync(MatchFilter filter, string? playerPeriod = null, CancellationToken cancellationToken = default)
     {
         var servers = await gameServerService.ListAsync(cancellationToken);
-        var result = await matchResultService.ListAsync(filter, cancellationToken);
+        var result = await matchQuery.ListAsync(filter, cancellationToken);
 
         return await CardsAsync(result.Items, servers, true, playerPeriod, cancellationToken);
     }
 
     public async Task<MatchDetailsModel?> DetailsAsync(int id, CancellationToken cancellationToken = default)
     {
-        var match = await matchResultService.FindAsync(id, cancellationToken);
-        if (match == null)
+        var found = await matchQuery.FindWithStatisticsAsync(id, cancellationToken);
+        if (found == null)
             return null;
 
         return new MatchDetailsModel
         {
-            Card = await DetailsCardAsync(match, cancellationToken),
-            Statistics = await matchResultService.StatisticsAsync(match, cancellationToken),
+            Card = await DetailsCardAsync(found.Match, cancellationToken),
+            Statistics = found.Statistics,
             Administrator = await currentUser.IsAdministratorAsync()
         };
     }
 
     public async Task<StatisticsDetailsModel?> StatisticsAsync(int id, int fileId, CancellationToken cancellationToken = default)
     {
-        var match = await matchResultService.FindAsync(id, cancellationToken);
-        if (match == null)
+        var found = await matchQuery.FindWithStatisticsAsync(id, cancellationToken);
+        if (found == null)
             return null;
 
-        var statistics = await matchResultService.StatisticsAsync(match, cancellationToken);
-        var statistic = statistics.FirstOrDefault(result => result.FileId == fileId);
-
+        var statistic = found.Statistics.FirstOrDefault(result => result.FileId == fileId);
         if (statistic == null)
             return null;
 
         return new StatisticsDetailsModel
         {
-            Card = await DetailsCardAsync(match, cancellationToken),
-            Statistics = statistics,
+            Card = await DetailsCardAsync(found.Match, cancellationToken),
+            Statistics = found.Statistics,
             Statistic = statistic,
             Administrator = await currentUser.IsAdministratorAsync()
         };

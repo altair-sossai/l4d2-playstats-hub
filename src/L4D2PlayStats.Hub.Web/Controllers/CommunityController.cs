@@ -1,13 +1,10 @@
-using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Community.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Community.Models;
+using L4D2PlayStats.Hub.Core.Modules.Community.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Settings;
-using L4D2PlayStats.Hub.Core.Modules.Patents.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
-using L4D2PlayStats.Hub.Core.Modules.Players.Models;
-using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -29,14 +26,11 @@ namespace L4D2PlayStats.Hub.Web.Controllers;
 [AutoValidateAntiforgeryToken]
 public class CommunityController(
     ISettingsService settingsService,
-    ICommunityRankingService communityRankingService,
+    ICommunityQuery communityQuery,
     ICommunityVoteService communityVoteService,
-    IRankingService rankingService,
-    ICommunityPlayerService communityPlayerService,
     ISiteClock siteClock,
     IStringLocalizer<SharedResource> localizer,
-    ICurrentUser currentUser,
-    IPatentService patentService) : HubControllerBase
+    ICurrentUser currentUser) : HubControllerBase
 {
     public override void OnActionExecuting(ActionExecutingContext context)
     {
@@ -49,20 +43,15 @@ public class CommunityController(
     {
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         var settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken);
-
-        var patents = modules.IsEnabled(HubModule.Ranking);
-        var entries = await communityRankingService.PageAsync(page, AppConsts.CommunityRankingPageSize, cancellationToken);
-        var experience = patents ? await ExperienceAsync(cancellationToken) : null;
-        var listed = new PagedListModel<CommunityRankingEntry>(entries);
-        var scale = await patentService.ScaleAsync(cancellationToken);
+        var rows = await communityQuery.RankingRowsAsync(page, AppConsts.CommunityRankingPageSize, cancellationToken);
 
         var model = new CommunityRankingViewModel
         {
-            Players = listed.Map(entry => new CommunityRankingRow(entry, experience == null ? null : scale.For(experience.GetValueOrDefault(entry.CommunityId)))),
+            Players = new PagedListModel<CommunityRankingRow>(rows),
             MinimumComparisons = settings.MinimumComparisonsToBeListed,
             MinimumMatches = settings.MinimumMatchesToBeCandidate,
             Settings = settings,
-            Patents = patents
+            Patents = modules.IsEnabled(HubModule.Ranking)
         };
 
         return View(model);
@@ -71,26 +60,19 @@ public class CommunityController(
     [HttpGet(AppConsts.CommunityVotesPage)]
     public async Task<IActionResult> Votes(long? voter, long? player, int page, CancellationToken cancellationToken)
     {
-        var settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken);
         var moderate = await currentUser.IsAdministratorAsync();
-        var showVoters = settings.ShowVoterNames || moderate;
-        var voterId = showVoters ? voter : null;
-        var votes = await communityRankingService.VotesPageAsync(voterId, player, page, CoreConsts.CommunityVotesPageSize, cancellationToken);
-        var participants = await communityRankingService.VoteParticipantsAsync(cancellationToken);
-        var filtered = new[] { voterId, player }.Where(id => id != null).Select(id => id!.Value).ToList();
-        var names = await communityPlayerService.NamesAsync(filtered, cancellationToken);
-        var rating = player == null ? null : await communityRankingService.RatingAsync(player.Value, cancellationToken);
+        var votes = await communityQuery.VotesPageAsync(voter, player, moderate, page, CoreConsts.CommunityVotesPageSize, cancellationToken);
 
         var model = new CommunityVotesViewModel
         {
-            Votes = votes,
-            VoterId = voterId,
-            VoterName = voterId == null ? null : names[voterId.Value],
-            PlayerId = player,
-            PlayerName = player == null ? null : names[player.Value],
-            PlayerRating = rating,
-            Participants = participants,
-            ShowVoters = showVoters,
+            Votes = votes.Votes,
+            VoterId = votes.VoterId,
+            VoterName = votes.VoterName,
+            PlayerId = votes.PlayerId,
+            PlayerName = votes.PlayerName,
+            PlayerRating = votes.PlayerRating,
+            Participants = votes.Participants,
+            ShowVoters = votes.ShowVoters,
             Moderate = moderate,
             TimeZone = await siteClock.ZoneAsync(cancellationToken)
         };
@@ -101,11 +83,8 @@ public class CommunityController(
     [HttpGet(AppConsts.CommunityPlayersSearchUrl)]
     public async Task<IActionResult> Players(string? role, string? q, int page = 1, CancellationToken cancellationToken = default)
     {
-        var settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken);
         var voters = string.Equals(role, AppConsts.CommunityVoterRole, StringComparison.OrdinalIgnoreCase);
-        var size = CoreConsts.PlayerDirectoryPageSize;
-        var hidden = voters && !settings.ShowVoterNames && !await currentUser.IsAdministratorAsync();
-        var participants = hidden ? Page<CommunityVoteParticipant>.Empty(size) : await communityRankingService.ParticipantsAsync(voters, PlayerSearch.Of(q), page, size, cancellationToken);
+        var participants = await communityQuery.ParticipantsAsync(voters, q, await currentUser.IsAdministratorAsync(), page, CoreConsts.PlayerDirectoryPageSize, cancellationToken);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var label = voters ? localizer["Last vote"].Value : localizer["Last compared"].Value;
 
@@ -156,13 +135,6 @@ public class CommunityController(
             Refusal = refusal,
             Settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken)
         };
-    }
-
-    private async Task<Dictionary<long, decimal>> ExperienceAsync(CancellationToken cancellationToken)
-    {
-        var players = await rankingService.CurrentAsync(cancellationToken);
-
-        return players.ToDictionary(player => player.CommunityId, player => player.Experience);
     }
 
     private static string? Refusal(CommunityVoteResult result)

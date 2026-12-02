@@ -76,7 +76,7 @@ public class PublicApiPlayersTests
         CollectionAssert.AreEqual(Sorted("player", "position", "together", "against"), Keys(relation));
         CollectionAssert.AreEqual(Sorted("games", "wins", "losses", "winRate"), Keys(relation.GetProperty("together")));
         Assert.AreEqual(7, details.GetProperty("relations").GetArrayLength());
-        CollectionAssert.AreEqual(Sorted("id", "campaign", "startedAt", "endedAt", "mapCount", "teamAScore", "teamBScore", "url"), Keys(match));
+        CollectionAssert.AreEqual(Sorted("id", "server", "seasonId", "campaign", "configurationName", "competitive", "teamSize", "mapCount", "startedAt", "endedAt", "lastMapAt", "teams", "winner", "url"), Keys(match));
         Assert.AreEqual($"/matches/{match.GetProperty("id").GetInt32()}", match.GetProperty("url").GetString());
         Assert.AreEqual(0, details.GetProperty("relatedAccounts").GetArrayLength());
     }
@@ -113,8 +113,8 @@ public class PublicApiPlayersTests
 
         await factory.SaveAsync(new PrivacySettings { RelatedAccounts = RelatedAccountsVisibility.Administrators });
 
-        var hidden = await JsonAsync(visitor, $"/api/v1/players/{StatisticsBuilder.PlayerA1}");
-        var hiddenForAdministrator = await JsonAsync(administrator, $"/api/v1/players/{StatisticsBuilder.PlayerA1}");
+        var hidden = await FreshJsonAsync(factory, visitor, $"/api/v1/players/{StatisticsBuilder.PlayerA1}");
+        var hiddenForAdministrator = await FreshJsonAsync(factory, administrator, $"/api/v1/players/{StatisticsBuilder.PlayerA1}");
 
         await factory.SaveAsync(new PrivacySettings());
         await factory.SaveAsync(new ModuleSettings { LiveServer = false });

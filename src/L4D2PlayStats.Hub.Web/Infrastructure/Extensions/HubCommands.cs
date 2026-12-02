@@ -25,7 +25,7 @@ public static class HubCommands
             return 0;
         }
 
-        if (action == AppConsts.AdminAddAction && args.Length > 2 && long.TryParse(args[2], out var communityId) && SteamIds.IsValid(communityId))
+        if (action == AppConsts.AdminAddAction && args.Length > 2 && SteamIds.TryParse(args[2], out var communityId))
         {
             await administratorService.AddAsync(communityId, args.Length > 3 ? args[3] : null);
             Console.WriteLine($"{communityId} is now an administrator.");

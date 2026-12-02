@@ -19,7 +19,6 @@ public static partial class AppConsts
     public const string BansAddQuery = "add";
     public const string BanPermanentDuration = "0";
     public const string BanCustomDuration = "custom";
-    public const string BanVoteCommand = "sm_voteban";
     public static readonly int[] BanDurationsInMinutes = [60, 1440, 4320, 10080, 20160, 43200, 129600, 525600];
     public const string BanSavedTempData = "BanSaved";
     public const string BanLiftedTempData = "BanLifted";

@@ -98,6 +98,18 @@ public class RankingQuery(ISeasonService seasonService, IRankingService rankingS
         return PageOf(players, page, pageSize);
     }
 
+    public async Task<MatchPeriodChoices> MatchPeriodsAsync(int? selectedSeasonId, CancellationToken cancellationToken = default)
+    {
+        var seasons = await seasonService.ListAsync(cancellationToken);
+        var now = await seasonService.SiteNowAsync(cancellationToken);
+        var started = seasons.Where(season => season.StartsAt <= now).ToList();
+
+        return new MatchPeriodChoices(
+            [.. started.Where(season => season.StartsAt.Year == now.Year || season.Id == selectedSeasonId)],
+            [.. started.Select(season => season.StartsAt.Year).Distinct().OrderByDescending(value => value)],
+            seasons.Count > 1);
+    }
+
     private async Task<RankingPeriodSelection> CatalogAsync(CancellationToken cancellationToken)
     {
         var current = await seasonService.GetCurrentAsync(cancellationToken);
@@ -118,9 +130,7 @@ public class RankingQuery(ISeasonService seasonService, IRankingService rankingS
 
     private static Page<RankingEntryResult> PageOf(IReadOnlyList<RankingPlayer> players, int page, int pageSize)
     {
-        var items = players.Skip(Paging.Skip(page, pageSize)).Take(pageSize).Select(RankingResults.Entry).ToList();
-
-        return new Page<RankingEntryResult>(items, page, pageSize, players.Count);
+        return ResultPages.Requested(players, page, pageSize, RankingResults.Entry);
     }
 
     private static int DaysUntil(Season season, DateTime now)

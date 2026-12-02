@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -85,7 +86,7 @@ public class TankWipeTests
         foreach (var row in rows)
             Assert.AreEqual(expected.GetValueOrDefault(row.CommunityId), row.TankWipes, $"Player {row.CommunityId}");
 
-        var match = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindAsync(rows[0].MatchId));
+        var match = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindAsync(rows[0].MatchId));
 
         foreach (var team in match!.Teams)
         {
@@ -131,7 +132,7 @@ public class TankWipeTests
 
         var (byA, byB) = SampleWipers();
         var files = await FilesAsync(hub);
-        var match = await hub.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindAsync(files[0].MatchId!.Value));
+        var match = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindAsync(files[0].MatchId!.Value));
 
         Assert.HasCount(2, files);
 

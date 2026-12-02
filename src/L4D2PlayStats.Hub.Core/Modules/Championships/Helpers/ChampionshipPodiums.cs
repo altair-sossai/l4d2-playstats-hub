@@ -1,9 +1,15 @@
+using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 
 public static class ChampionshipPodiums
 {
+    public static ChampionshipPodium Final(Championship championship)
+    {
+        return championship.Status == ChampionshipStatus.Finished ? Of(championship) : ChampionshipPodium.None;
+    }
+
     public static ChampionshipPodium Of(Championship championship)
     {
         var last = championship.Stages.OrderBy(stage => stage.Order).LastOrDefault();

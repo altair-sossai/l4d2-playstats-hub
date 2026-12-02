@@ -15,6 +15,8 @@ public interface IRankingQuery
     Task<RankingPeriodSelection> CurrentAsync(CancellationToken cancellationToken = default);
     /// <summary>The periods the ranking can be browsed by, as offered by the period selector.</summary>
     Task<RankingPeriodsResult> PeriodsAsync(CancellationToken cancellationToken = default);
+    /// <summary>The seasons and years offered by the period selector of the matches page: the started seasons of the current year plus the selected one, every year with a started season (the newest first), and whether there is more than one season to choose from. The matches page keeps the season and ignores the year when both are asked for; <c>GET /api/v1/matches</c> answers 400 instead.</summary>
+    Task<MatchPeriodChoices> MatchPeriodsAsync(int? selectedSeasonId, CancellationToken cancellationToken = default);
     /// <summary>The period as a neutral result, with its dates in UTC.</summary>
     Task<RankingPeriodResult> PeriodResultAsync(RankingPeriodSelection period, CancellationToken cancellationToken = default);
     /// <summary>Every ranked player of the period, in ranking order. Cached until the data changes.</summary>

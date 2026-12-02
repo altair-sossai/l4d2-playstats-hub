@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Encodings.Web;
 using L4D2PlayStats.Hub.Core.Data;
-using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
@@ -22,7 +22,7 @@ public class MatchTimeTests
         using var factory = await FactoryAsync(true);
 
         var match = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Matches.AsNoTracking().SingleAsync());
-        var result = await factory.RunAsync(services => services.GetRequiredService<IMatchResultService>().FindAsync(match.Id));
+        var result = await factory.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindAsync(match.Id));
 
         Assert.AreEqual(ServerClock, match.FirstFileDate.AddMilliseconds(-match.FirstFileDate.Millisecond));
         Assert.IsFalse(result!.MatchStartIsUtc);

@@ -4,6 +4,7 @@ public class MatchResult
 {
     public int Id { get; init; }
     public int GameServerId { get; init; }
+    public string? GameServerPublicId { get; init; }
     public string? GameServerName { get; init; }
     public int SeasonId { get; init; }
     public string? ConfigurationName { get; init; }

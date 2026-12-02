@@ -149,7 +149,7 @@
                     <td class="text-right">
                         @if (game.MatchId != null)
                         {
-                            <a href="@AppConsts.MatchesUrl/@game.MatchId">@L["See the match"]</a>
+                            <a href="@MatchLinks.Page(game.MatchId.Value)">@L["See the match"]</a>
                         }
                         else if (game.ResultSource == ChampionshipResultSource.Manual)
                         {

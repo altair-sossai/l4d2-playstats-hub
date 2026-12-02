@@ -62,7 +62,7 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         return championships
             .Select(championship =>
             {
-                var podium = championship.Status == ChampionshipStatus.Finished ? ChampionshipPodiums.Of(championship) : ChampionshipPodium.None;
+                var podium = ChampionshipPodiums.Final(championship);
                 var names = championship.Teams.ToDictionary(team => team.Id, team => team.Name);
 
                 return new ChampionshipSummary(championship.Id, championship.Name, championship.Slug, championship.Description, championship.Status, championship.StartsOn, championship.EndsOn,

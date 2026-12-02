@@ -1,6 +1,7 @@
+using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
-using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Matches.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Players.Queries.Contracts;
@@ -20,7 +21,7 @@ public class PlayerQuery(
     IPlayerMatchService playerMatchService,
     IPlayerConnectionService playerConnectionService,
     IPlayerNameService playerNameService,
-    IMatchQueryService matchQueryService) : IPlayerQuery
+    IMatchQuery matchQuery) : IPlayerQuery
 {
     public async Task<PlayerDetails?> FindAsync(RankingPeriodSelection period, long communityId, long? compareWith, bool administrator, CancellationToken cancellationToken = default)
     {
@@ -31,14 +32,11 @@ public class PlayerQuery(
         if (player == null)
             return null;
 
-        var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         long[] communityIds = other == null ? [player.CommunityId] : [player.CommunityId, other.CommunityId];
         var unranked = PlayerComparisons.UnrankedCounterparts(players, player, other);
         var knownNames = unranked.Count == 0 ? [] : await playerNameService.NamesAsync(unranked, cancellationToken);
 
-        var relatedPlayers = modules.IsEnabled(HubModule.LiveServer) && await RelatedAccountsVisibleAsync(administrator, cancellationToken)
-            ? await playerConnectionService.RelatedAsync(communityId, cancellationToken)
-            : null;
+        var relatedPlayers = await RelatedAccountsAsync(communityId, administrator, cancellationToken);
 
         return new PlayerDetails
         {
@@ -54,11 +52,17 @@ public class PlayerQuery(
         };
     }
 
-    public async Task<bool> RelatedAccountsVisibleAsync(bool administrator, CancellationToken cancellationToken = default)
+    public async Task<List<PlayerConnectionResult>?> RelatedAccountsAsync(long communityId, bool administrator, CancellationToken cancellationToken = default)
     {
-        var privacy = await settingsService.GetAsync<PrivacySettings>(cancellationToken);
+        var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
+        if (!modules.IsEnabled(HubModule.LiveServer))
+            return null;
 
-        return privacy.RelatedAccounts == RelatedAccountsVisibility.Everyone || administrator;
+        var privacy = await settingsService.GetAsync<PrivacySettings>(cancellationToken);
+        if (privacy.RelatedAccounts != RelatedAccountsVisibility.Everyone && !administrator)
+            return null;
+
+        return await playerConnectionService.RelatedAsync(communityId, cancellationToken);
     }
 
     public async Task<PlayerDetailsResult?> DetailsAsync(RankingPeriodSelection period, long communityId, CancellationToken cancellationToken = default)
@@ -104,13 +108,13 @@ public class PlayerQuery(
         return await playerMatchService.RecentMatchIdsAsync(period.Season?.Id, period.Year, communityIds, ranking.PlayerRecentMatches, cancellationToken);
     }
 
-    private async Task<IReadOnlyList<PlayerRecentMatchResult>> RecentMatchesAsync(IReadOnlyList<int> ids, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<MatchSummaryResult>> RecentMatchesAsync(IReadOnlyList<int> ids, CancellationToken cancellationToken)
     {
         if (ids.Count == 0)
             return [];
 
-        var page = await matchQueryService.ListAsync(new MatchFilter { Ids = ids, PageSize = ids.Count }, cancellationToken);
+        var page = await matchQuery.SummariesAsync(new MatchFilter { Ids = ids, PageSize = ids.Count }, cancellationToken);
 
-        return [.. page.Items.Select(PlayerResults.RecentMatch)];
+        return page.Items;
     }
 }

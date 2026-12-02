@@ -1,10 +1,11 @@
 using L4D2PlayStats.Hub.Core.Modules.Skins;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Skins.Services.Contracts;
 using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
 namespace L4D2PlayStats.Hub.Web.Infrastructure.Skins;
 
-public class SkinThumbnailStore(IWebHostEnvironment environment)
+public class SkinThumbnailStore(IWebHostEnvironment environment) : ISkinThumbnails
 {
     private readonly Lazy<HashSet<string>> _bundled = new(() => Find(environment));
 

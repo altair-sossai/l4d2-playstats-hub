@@ -186,7 +186,7 @@ As configurações são variáveis de ambiente. Adicione-as em `environment:` no
 | `Hub__SecretsKey` | Opcional. A própria chave de segredos, 32 bytes aleatórios em base64, no lugar do arquivo. | vazio |
 | `Database__Provider` | `Sqlite`, `SqlServer`, `PostgreSql` ou `MySql`. | `Sqlite` |
 | `Database__ConnectionString` | Como acessar o banco de dados. | `Data Source=hub.db` |
-| `Hub__TrustedProxies` | Proxies reversos cujos cabeçalhos `X-Forwarded-For`, `X-Forwarded-Proto` e `X-Forwarded-Host` o site aceita: endereços IP ou redes como `172.16.0.0/12`, separados por vírgulas. O próprio contêiner (`127.0.0.1` e `::1`) é sempre confiável. | vazio |
+| `Hub__TrustedProxies` | Proxies reversos cujos cabeçalhos `X-Forwarded-For`, `X-Forwarded-Proto` e `X-Forwarded-Host` o site aceita: endereços IP ou redes como `172.16.0.0/12`, separados por vírgulas. O próprio contêiner (`127.0.0.1` e `::1`) é sempre confiável. O limite de requisições da API pública também conta pelo endereço do visitante: sem o proxy aqui, todos os visitantes dividem um único limite. | vazio |
 
 Se você colocar um proxy reverso com HTTPS na frente do contêiner, mantenha um endereço HTTP simples acessível para o jogo. [O endereço usado dentro do jogo](install-linux.pt.md#o-endereço-usado-dentro-do-jogo) explica o motivo.
 
