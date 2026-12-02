@@ -2,17 +2,16 @@ using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
+using L4D2PlayStats.Hub.Core.Modules.Players.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
-using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Settings;
-using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
 using L4D2PlayStats.Hub.Web.Infrastructure.Skins;
@@ -28,9 +27,8 @@ namespace L4D2PlayStats.Hub.Web.Services;
 public class PlayerViewService(
     ISettingsService settingsService,
     ISiteClock siteClock,
-    ISeasonService seasonService,
-    IRankingService rankingService,
-    IPlayerMatchService playerMatchService,
+    IRankingQuery rankingQuery,
+    IPlayerQuery playerQuery,
     IMatchViewService matchViewService,
     IPlayerConnectionService playerConnectionService,
     IPlayerNameService playerNameService,
@@ -44,95 +42,51 @@ public class PlayerViewService(
 {
     public async Task<PlayerPeriodModel?> PeriodAsync(int? seasonId, int? year, bool allTime, CancellationToken cancellationToken = default)
     {
-        var current = await seasonService.GetCurrentAsync(cancellationToken);
-        var now = await seasonService.SiteNowAsync(cancellationToken);
-        var seasons = await seasonService.ListAsync(cancellationToken);
-        var started = seasons.Where(season => season.StartsAt <= current.StartsAt).ToList();
-        var years = started.Select(season => season.StartsAt.Year).Distinct().OrderByDescending(value => value).ToList();
+        var selection = await rankingQuery.PeriodAsync(seasonId, year, allTime, cancellationToken);
 
-        var options = started
-            .Where(season => season.StartsAt.Year == now.Year || season.Id == current.Id)
-            .Select(season => new PlayerPeriodOption { Season = season, Query = season.Id == current.Id ? null : PlayerUrls.SeasonQuery(season.Id) })
-            .Concat(years.Select(value => new PlayerPeriodOption { Year = value, Query = PlayerUrls.YearQuery(value) }))
-            .Append(new PlayerPeriodOption { AllTime = true, Query = PlayerUrls.AllTimeQuery() })
-            .ToList();
-
-        if (allTime)
-            return new PlayerPeriodModel { AllTime = true, CurrentSeason = current, Options = options };
-
-        if (year != null)
-            return years.Contains(year.Value) ? new PlayerPeriodModel { Year = year, CurrentSeason = current, Options = options } : null;
-
-        var selected = seasonId == null ? current : started.FirstOrDefault(season => season.Id == seasonId);
-
-        return selected == null ? null : new PlayerPeriodModel { Season = selected, CurrentSeason = current, Options = options };
+        return selection == null ? null : new PlayerPeriodModel(selection);
     }
 
-    public Task<IReadOnlyList<RankingPlayer>> RankingAsync(PlayerPeriodModel period, CancellationToken cancellationToken = default)
+    public Task<PlayersModel> ListAsync(PlayerPeriodModel period, PlayerResultProperty orderBy, bool asc, int page, CancellationToken cancellationToken = default)
     {
-        if (period.AllTime)
-            return rankingService.AllTimeAsync(cancellationToken);
-
-        return period.Year != null
-            ? rankingService.YearAsync(period.Year.Value, cancellationToken)
-            : rankingService.SeasonAsync(period.Season!.Id, cancellationToken);
+        return PlayersAsync(period, orderBy, null, asc, page, cancellationToken);
     }
 
-    public async Task<PlayersModel> ListAsync(PlayerPeriodModel period, PlayerResultProperty orderBy, bool asc, int page, CancellationToken cancellationToken = default)
+    public Task<PlayersModel> SummaryAsync(PlayerPeriodModel period, PlayerResultProperty? sort, bool asc, int page, CancellationToken cancellationToken = default)
     {
-        var players = await RankingAsync(period, cancellationToken);
-
-        var sorted = PlayerProperties.Sort(players, orderBy, asc);
-
-        return new PlayersModel(new PagedListModel<PlayerListRow>(sorted, page, AppConsts.PlayersPageSize), orderBy, null, asc, period);
-    }
-
-    public async Task<PlayersModel> SummaryAsync(PlayerPeriodModel period, PlayerResultProperty? sort, bool asc, int page, CancellationToken cancellationToken = default)
-    {
-        var players = await RankingAsync(period, cancellationToken);
-
-        var sorted = sort == null ? PlayerProperties.Ranked(players, asc) : PlayerProperties.Sort(players, sort.Value, asc);
-
-        return new PlayersModel(new PagedListModel<PlayerListRow>(sorted, page, AppConsts.PlayersPageSize), null, sort, asc, period);
+        return PlayersAsync(period, null, sort, asc, page, cancellationToken);
     }
 
     public async Task<PlayerDetailsModel?> DetailsAsync(PlayerPeriodModel period, long communityId, long? compareWith, CancellationToken cancellationToken = default)
     {
-        var players = await RankingAsync(period, cancellationToken);
-        var firstPlayer = players.FirstOrDefault(player => player.CommunityId == communityId);
-        var secondPlayer = compareWith == null ? null : players.FirstOrDefault(player => player.CommunityId == compareWith);
+        var administrator = await currentUser.IsAdministratorAsync();
+        var details = await playerQuery.FindAsync(period.Selection, communityId, compareWith, administrator, cancellationToken);
 
-        if (firstPlayer == null)
+        if (details == null)
             return null;
 
+        var firstPlayer = details.Player;
+        var secondPlayer = details.Other;
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         var skinShop = modules.IsEnabled(HubModule.SkinShop);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
 
         long[] communityIds = secondPlayer == null ? [firstPlayer.CommunityId] : [firstPlayer.CommunityId, secondPlayer.CommunityId];
 
-        var matches = await MatchesAsync(period, communityIds, cancellationToken);
-
-        var relatedPlayers = modules.IsEnabled(HubModule.LiveServer) && await RelatedAccountsVisibleAsync(cancellationToken)
-            ? await playerConnectionService.RelatedAsync(communityId, cancellationToken)
-            : [];
-
-        var firstPlayerRanking = new RankingModel(localizer, firstPlayer);
-        var secondPlayerRanking = secondPlayer == null ? null : new RankingModel(localizer, secondPlayer);
-        var knownNames = await KnownNamesAsync(players, firstPlayer, secondPlayer, cancellationToken);
+        var matches = await MatchesAsync(details.RecentMatchIds, period, cancellationToken);
         var steam = await playerSteamService.DetailsAsync(communityIds, cancellationToken);
 
         IReadOnlyCollection<Skin> skins = skinShop ? await skinService.ListAsync(cancellationToken) : [];
         var assetsUrl = skinShop ? (await settingsService.GetAsync<SkinShopSettings>(cancellationToken)).AssetsUrl : null;
 
-        return new PlayerDetailsModel(firstPlayerRanking, secondPlayerRanking, players, matches, relatedPlayers, knownNames, period)
+        return new PlayerDetailsModel(details, new RankingModel(localizer, firstPlayer), secondPlayer == null ? null : new RankingModel(localizer, secondPlayer), matches, period)
         {
             SkinShop = skinShop,
             FirstPlayerSkins = skinShop ? await PlayerSkinsAsync(skins, firstPlayer.CommunityId, assetsUrl, cancellationToken) : null,
             SecondPlayerSkins = skinShop && secondPlayer != null ? await PlayerSkinsAsync(skins, secondPlayer.CommunityId, assetsUrl, cancellationToken) : null,
             FirstPlayerSteam = new PlayerSteamModel(steam.GetValueOrDefault(firstPlayer.CommunityId), timeZone, clock.UtcNow),
             SecondPlayerSteam = secondPlayer == null ? null : new PlayerSteamModel(steam.GetValueOrDefault(secondPlayer.CommunityId), timeZone, clock.UtcNow),
-            Administrator = period.Season != null && await currentUser.IsAdministratorAsync(),
+            Administrator = period.Season != null && administrator,
             TimeZone = timeZone
         };
     }
@@ -144,7 +98,7 @@ public class PlayerViewService(
         var connectionInfo = modules.IsEnabled(HubModule.LiveServer)
             ? await playerConnectionService.DetailsAsync(communityId, cancellationToken)
             : new PlayerConnectionDetails(null, []);
-        var relatedPlayers = await RelatedAccountsVisibleAsync(cancellationToken) ? connectionInfo.RelatedPlayers : [];
+        var relatedPlayers = await playerQuery.RelatedAccountsVisibleAsync(await currentUser.IsAdministratorAsync(), cancellationToken) ? connectionInfo.RelatedPlayers : [];
         var knownName = await playerNameService.KnownNameAsync(communityId, cancellationToken);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var steam = await playerSteamService.DetailsAsync([communityId], cancellationToken);
@@ -157,22 +111,21 @@ public class PlayerViewService(
         };
     }
 
-    private async Task<IReadOnlyList<MatchCardModel>> MatchesAsync(PlayerPeriodModel period, long[] communityIds, CancellationToken cancellationToken)
+    private async Task<PlayersModel> PlayersAsync(PlayerPeriodModel period, PlayerResultProperty? orderBy, PlayerResultProperty? sort, bool asc, int page, CancellationToken cancellationToken)
     {
-        var ranking = await settingsService.GetAsync<RankingSettings>(cancellationToken);
-        var ids = await playerMatchService.RecentMatchIdsAsync(period.Season?.Id, period.Year, communityIds, ranking.PlayerRecentMatches, cancellationToken);
+        var property = orderBy ?? sort;
+        var sorted = await rankingQuery.SortedAsync(period.Selection, property, asc, cancellationToken);
+        var rows = sorted.Select(player => new PlayerListRow(player, property ?? PlayerResultProperty.Experience)).ToList();
 
+        return new PlayersModel(new PagedListModel<PlayerListRow>(rows, page, AppConsts.PlayersPageSize), orderBy, sort, asc, period);
+    }
+
+    private async Task<IReadOnlyList<MatchCardModel>> MatchesAsync(IReadOnlyList<int> ids, PlayerPeriodModel period, CancellationToken cancellationToken)
+    {
         if (ids.Count == 0)
             return [];
 
         return await matchViewService.CardsAsync(new MatchFilter { Ids = ids, PageSize = ids.Count }, period.Query, cancellationToken);
-    }
-
-    private async Task<bool> RelatedAccountsVisibleAsync(CancellationToken cancellationToken)
-    {
-        var privacy = await settingsService.GetAsync<PrivacySettings>(cancellationToken);
-
-        return privacy.RelatedAccounts == RelatedAccountsVisibility.Everyone || await currentUser.IsAdministratorAsync();
     }
 
     private async Task<PlayerSkinsModel> PlayerSkinsAsync(IReadOnlyCollection<Skin> skins, long communityId, string? assetsUrl, CancellationToken cancellationToken)
@@ -181,21 +134,5 @@ public class PlayerViewService(
         var wallet = await skinShopService.GetWalletAsync(communityId, cancellationToken);
 
         return new PlayerSkinsModel(skins, playerSkins, wallet, assetsUrl, skinThumbnailStore);
-    }
-
-    private async Task<Dictionary<long, string>> KnownNamesAsync(IReadOnlyList<RankingPlayer> players, RankingPlayer firstPlayer, RankingPlayer? secondPlayer, CancellationToken cancellationToken)
-    {
-        var ranked = players.Select(player => player.CommunityId).ToHashSet();
-
-        var unranked = firstPlayer.Relations.Keys
-            .Concat(secondPlayer?.Relations.Keys ?? Enumerable.Empty<long>())
-            .Where(communityId => !ranked.Contains(communityId))
-            .Distinct()
-            .ToList();
-
-        if (unranked.Count == 0)
-            return [];
-
-        return await playerNameService.NamesAsync(unranked, cancellationToken);
     }
 }

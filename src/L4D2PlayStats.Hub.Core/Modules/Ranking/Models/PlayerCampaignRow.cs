@@ -1,8 +1,6 @@
-using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
+namespace L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 
-namespace L4D2PlayStats.Hub.Web.Models.Players;
-
-public class PlayerCampaignRowModel(string name, PlayerCampaign? first, PlayerCampaign? second)
+public class PlayerCampaignRow(string name, PlayerCampaign? first, PlayerCampaign? second)
 {
     public string Name { get; } = name;
     public PlayerCampaign? First { get; } = first;

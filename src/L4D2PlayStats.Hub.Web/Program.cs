@@ -22,7 +22,9 @@ using L4D2PlayStats.Hub.Web.Infrastructure.Health;
 using L4D2PlayStats.Hub.Web.Infrastructure.Live;
 using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
 using L4D2PlayStats.Hub.Web.Infrastructure.Middlewares;
+using L4D2PlayStats.Hub.Web.Infrastructure.OpenApi;
 using L4D2PlayStats.Hub.Web.Infrastructure.Proxies;
+using L4D2PlayStats.Hub.Web.Infrastructure.PublicApi;
 using L4D2PlayStats.Hub.Web.Infrastructure.Skins;
 using L4D2PlayStats.Hub.Web.Infrastructure.Steam;
 using L4D2PlayStats.Hub.Web.Infrastructure.Telemetry;
@@ -60,6 +62,8 @@ builder.Services
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddResponseCompression(options => options.EnableForHttps = true);
 builder.Services.AddPageCache();
+builder.Services.AddHubPublicApi(builder.Configuration);
+builder.Services.AddHubOpenApi();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.Scan(scan => scan
     .FromAssemblyOf<Program>()
@@ -153,15 +157,19 @@ app.UseMiddleware<InGameBrowserMiddleware>();
 app.UseMiddleware<LiveHubHeadersMiddleware>();
 
 app.UseWhen(ErrorPages.ShowsPage, branch => branch.UseStatusCodePagesWithReExecute(AppConsts.ErrorStatusPath));
+app.UseHubPublicApiProblems();
 app.UseMiddleware<ErrorLoggingMiddleware>();
 app.UseRequestLocalization(localization);
 app.UseResponseCompression();
 app.UseStaticFiles(StaticFileCaching.Options());
 app.UseRouting();
+app.UseCors();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UsePageCache();
 app.MapControllers();
+app.MapHubOpenApi();
 app.MapHub<LiveHub>(AppConsts.LiveHubUrl, options => options.LongPolling.PollTimeout = TimeSpan.FromSeconds(AppConsts.LiveHubLongPollingTimeoutInSeconds));
 
 if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>(AppConsts.DevelopmentSignInSetting))

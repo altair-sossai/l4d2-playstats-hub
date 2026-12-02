@@ -1,7 +1,7 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -18,7 +18,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers;
 public class InGameController(
     ISettingsService settingsService,
     ISeasonService seasonService,
-    IRankingService rankingService,
+    IRankingQuery rankingQuery,
     IMatchQueryService matchQueryService,
     ICommandCatalog commandCatalog) : Controller
 {
@@ -62,8 +62,9 @@ public class InGameController(
     private async Task<InGameViewModel> ModelAsync(long? steamId, bool matches, CancellationToken cancellationToken)
     {
         var site = await settingsService.GetAsync<SiteSettings>(cancellationToken);
-        var season = await seasonService.GetCurrentAsync(cancellationToken);
-        var ranking = await rankingService.SeasonAsync(season.Id, cancellationToken);
+        var period = await rankingQuery.CurrentAsync(cancellationToken);
+        var season = period.CurrentSeason;
+        var ranking = await rankingQuery.PlayersAsync(period, cancellationToken);
         var me = steamId == null ? null : ranking.FirstOrDefault(player => player.CommunityId == steamId);
 
         var page = matches

@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Seasons;
 using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
 using Microsoft.Extensions.Localization;

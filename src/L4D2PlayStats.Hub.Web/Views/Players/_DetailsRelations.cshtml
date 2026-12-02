@@ -12,7 +12,7 @@
 }
 
 @{
-    void RenderCell(PlayerRelationModel? side, Func<PlayerRelationModel, int> count, Func<PlayerRelationModel, decimal>? rate, string? rateTooltip, Func<PlayerRelationModel, int> groupGames, bool second)
+    void RenderCell(PlayerRelation? side, Func<PlayerRelation, int> count, Func<PlayerRelation, decimal>? rate, string? rateTooltip, Func<PlayerRelation, int> groupGames, bool second)
     {
         <td class="text-right @(second ? "second" : null)">@(side == null ? "0" : count(side).ToString("N0"))</td>
         <td class="text-left @(second ? "second" : null)">
@@ -27,7 +27,7 @@
         </td>
     }
 
-    void RenderGroup(PlayerRelationRowModel row, Func<PlayerRelationModel, int> count, Func<PlayerRelationModel, decimal>? rate, string? rateTooltip, Func<PlayerRelationModel, int> groupGames)
+    void RenderGroup(PlayerRelationRow row, Func<PlayerRelation, int> count, Func<PlayerRelation, decimal>? rate, string? rateTooltip, Func<PlayerRelation, int> groupGames)
     {
         RenderCell(row.First, count, rate, rateTooltip, groupGames, false);
         @if (secondPlayer != null)
@@ -56,7 +56,7 @@
         return cssClass == null ? $"<strong>{encoded}</strong>" : $"<strong class=\"{cssClass}\">{encoded}</strong>";
     }
 
-    void RenderRelationExplanation(long subjectId, string? subjectName, long otherId, string? otherName, PlayerRelationModel relation)
+    void RenderRelationExplanation(long subjectId, string? subjectName, long otherId, string? otherName, PlayerRelation relation)
     {
         var subject = ColoredPlayerName(subjectId, subjectName);
         var other = ColoredPlayerName(otherId, otherName);

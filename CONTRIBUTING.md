@@ -14,6 +14,7 @@ How the code in this repository is organised and the rules every change follows.
 - [Database](#database)
 - [Web pages](#web-pages)
 - [Game server API](#game-server-api)
+- [Public API](#public-api)
 - [Tests](#tests)
 
 ## Projects
@@ -42,7 +43,7 @@ The site opens on `http://localhost:5080`. On the first run it prints a setup co
 
 ## Code rules
 
-- **No comments in code.** Names and small methods carry the meaning.
+- **No comments in code.** Names and small methods carry the meaning. The one exception is the `///` documentation of the [public API](#public-api), which becomes its reference.
 - **Constants live in `AppConsts`**, at the root of the project that uses them. No magic numbers or repeated strings in the code.
 - **One type per file.** Every class, record, interface and enum has its own file, named after it.
 - **Do not change the result of a call inline.** Write `var player = Find(id); player.Wins++;` instead of `Find(id).Wins++`.
@@ -63,6 +64,7 @@ Each feature is a module: a folder under `Modules/` in the core. Inside a module
 | `Extensions/` | Static classes with extension methods. |
 | `Helpers/` | Static classes with pure logic, such as calculators. |
 | `Models/` | Records and classes that are not stored: results, filters, values kept in memory. |
+| `Queries/` | Read-only queries shared by the pages and the public API: `I<Name>Query` in `Queries/Contracts/` and `<Name>Query` next to it. |
 | `Services/` | Service interfaces and their implementations, each in its own file. |
 | `Settings/` | Settings classes saved through `ISettingsService`. |
 
@@ -71,6 +73,7 @@ The web project follows the same idea: one controller per file under `Controller
 ## Modules
 
 - A class whose name ends in `Service` is registered automatically, as scoped, for the interfaces it implements. This holds for the core and for the web project.
+- A class of the core whose name ends in `Query` and lives in a `Queries` folder is registered the same way. A query reads data for a page and for the public API, so the logic lives once: it returns plain `*Result` classes (ids, numbers, enums, UTC dates, relative addresses) or `Page<T>`, never entities, localized texts, HTML, time zones or flags about the signed-in user. The view services and controllers call the query and map its results to their view models, adding what depends on the visitor.
 - Anything else, such as a singleton that keeps state in memory, is registered by hand in `CoreInjection` or in `Program.cs`.
 - Settings are plain classes saved through `ISettingsService`. Each class is one row, keyed by the class name, so a new settings class needs no schema change.
 - A feature the administrator can turn off is a value of `HubModule`. Put `[RequireModule(HubModule.X)]` on its controllers; when the module is off they answer 404.
@@ -106,6 +109,17 @@ A test fails when the model and the migrations of the database in use do not mat
 - Every call from a plugin carries the header `Authorization: <identifier>:<key>`. Put `[GameServerAuthorize]` on the action and read the caller with `HttpContext.GameServer()`.
 - Identifiers that are SteamID64 values travel as strings in JSON, because they do not fit in a JavaScript number.
 - The plugins are released separately from the site, so an endpoint they call keeps its path and its JSON shape. A test covers each one.
+
+## Public API
+
+A read-only public API lives under `/api/v1`, with its OpenAPI document at `/api/v1/openapi.json` and the Scalar reference at `/api/docs`. The pages stay server-rendered and never call it: pages and API read the same data through the queries.
+
+- One controller per area in `Controllers/Api/V1/`, named `<Area>V1Controller` and derived from `V1ControllerBase`, which gives the `api/v1` route, `[ApiController]`, the CORS policy, the rate limit, the output cache and the 429 response. Put `[Tags(...)]` and the same `[RequireModule(...)]` as the matching page on it. Actions are `GET` only and anonymous, and nothing in an answer may depend on who is signed in.
+- An action calls a query and returns its `*Result`. A separate web contract is written only when the shape has to differ. Lists are paged with `PageResult<T>` (`items`, `page`, `pageSize`, `total`, `totalPages`).
+- Query parameters are classes in `Models/Api/V1/`, such as `PeriodParameters` and `PageParameters`, bound with `[FromQuery(Name = AppConsts.PublicApiRootPrefix)]` and validated with data annotations or `IValidatableObject`, with clear English messages. An invalid parameter is a 400 `ValidationProblemDetails`; an item that does not exist is a 404 `ProblemDetails` (`NotFoundProblem`), and so is a module that is off.
+- Players are identified by their SteamID64 as a string (`communityId`), dates are UTC, enums travel as their names and nulls are left out.
+- Apply the same privacy rules as the pages: nothing reserved to administrators, no secrets, no drafts.
+- Every controller, action, parameter, result, property, enum and enum value of the public API, and the query interfaces, have `///` documentation in English written for someone outside the project: what it is, the unit, the possible values and when it is absent. `[ProducesResponseType]` lists each status code with its real type. A test fails when the document has an operation, parameter, schema or property without a description, or a path outside `/api/v1`.
 
 ## Tests
 

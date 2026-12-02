@@ -31,10 +31,18 @@ public static class CoreInjection
 
         services.Scan(scan => scan
             .FromAssemblyOf<HubState>()
-            .AddClasses(classes => classes.Where(type => type.Name.EndsWith("Service", StringComparison.Ordinal)))
+            .AddClasses(classes => classes.Where(IsRegistered))
             .AsImplementedInterfaces()
             .WithScopedLifetime());
 
         return services;
+    }
+
+    private static bool IsRegistered(Type type)
+    {
+        if (type.Name.EndsWith(AppConsts.ServiceClassSuffix, StringComparison.Ordinal))
+            return true;
+
+        return type.Name.EndsWith(AppConsts.QueryClassSuffix, StringComparison.Ordinal) && type.Namespace?.EndsWith(AppConsts.QueriesNamespaceSuffix, StringComparison.Ordinal) == true;
     }
 }

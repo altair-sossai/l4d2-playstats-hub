@@ -1,11 +1,11 @@
-using L4D2PlayStats.Hub.Core.Modules.Patents;
-using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
+using L4D2PlayStats.Hub.Core.Modules.Patents.Models;
 
 namespace L4D2PlayStats.Hub.Web.Models.Ranking;
 
 public class PatentModel
 {
-    public RankingSettings Config { get; init; } = null!;
-    public int SeasonLengthInMonths { get; init; }
-    public IReadOnlyList<Patent> Patents { get; init; } = [];
+    public required PatentScaleResult Scale { get; init; }
+    public ExperienceRulesResult Rules => Scale.Rules;
+    public int SeasonLengthInMonths => Scale.SeasonLengthInMonths;
+    public IReadOnlyList<PatentResult> Patents => Scale.Patents;
 }

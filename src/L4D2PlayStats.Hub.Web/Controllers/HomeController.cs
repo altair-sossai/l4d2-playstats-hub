@@ -1,8 +1,9 @@
-using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
+using L4D2PlayStats.Hub.Web.Models.Players;
 using L4D2PlayStats.Hub.Web.Models.Ranking;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Mvc;
@@ -13,8 +14,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers;
 
 public class HomeController(
     ISettingsService settingsService,
-    ISeasonService seasonService,
-    IPlayerViewService playerViewService,
+    IRankingQuery rankingQuery,
     IRankingHistoryService rankingHistoryService,
     IStringLocalizer<SharedResource> localizer) : Controller
 {
@@ -28,20 +28,18 @@ public class HomeController(
 
         ViewBag.Home = AppConsts.ActiveMenu;
 
-        var selected = await playerViewService.PeriodAsync(season, year, period == AppConsts.AllTimeHistoryId, cancellationToken);
-        if (selected == null)
+        var board = await rankingQuery.BoardAsync(season, year, period == AppConsts.AllTimeHistoryId, cancellationToken);
+        if (board == null)
             return NotFound();
 
-        var now = await seasonService.SiteNowAsync(cancellationToken);
-        var players = await playerViewService.RankingAsync(selected, cancellationToken);
-        var nextResetIn = (int)Math.Ceiling((selected.CurrentSeason.EndsAt - now).TotalDays);
+        var selected = new PlayerPeriodModel(board.Period);
 
         return View(new HomeModel
         {
-            Ranking = [.. players.Select(player => new RankingModel(localizer, player))],
-            NextResetIn = nextResetIn,
+            Ranking = [.. board.Players.Select(player => new RankingModel(localizer, player))],
+            NextResetIn = board.NextResetInDays,
             Period = selected,
-            LastHistory = players.Count == 0 && selected.IsCurrent ? await rankingHistoryService.LastAsync(cancellationToken) : null
+            LastHistory = board.Players.Count == 0 && selected.IsCurrent ? await rankingHistoryService.LastAsync(cancellationToken) : null
         });
     }
 }

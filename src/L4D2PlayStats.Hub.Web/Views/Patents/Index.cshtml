@@ -9,7 +9,7 @@
     {
         Title = L["Patents"],
         Description = L["Learn about {0} ranks, levels, and experience requirements.", site.Name],
-        Image = highestPatent?.Image,
+        Image = highestPatent?.ImageUrl,
         ImageAlt = highestPatent?.FullName
     };
 }
@@ -25,10 +25,10 @@
             @L["The patent system in our service takes into account the amount of XP the player has earned during games in the current season. The system resets at the end of each season, which lasts {0} month(s).", Model.SeasonLengthInMonths]
         </p>
         <p>
-            @Html.Raw(string.Format(L["Each victory awards the player <b>{0:N0}</b> XP points, while losses cause the player to lose <b>{1:N0}</b> XP points. An MVP SI title grants the player an additional <b>{2:N0}</b> XP points, and an MVP CI title grants an additional <b>{3:N0}</b> XP points. Rage quit results in a loss of <b>{4:N0}</b> XP points."].Value, Model.Config.Win, Math.Abs(Model.Config.Loss), Model.Config.Mvp, Model.Config.MvpCommon, Math.Abs(Model.Config.RageQuit)))
-            @if (Model.Config.TankWipe != 0)
+            @Html.Raw(string.Format(L["Each victory awards the player <b>{0:N0}</b> XP points, while losses cause the player to lose <b>{1:N0}</b> XP points. An MVP SI title grants the player an additional <b>{2:N0}</b> XP points, and an MVP CI title grants an additional <b>{3:N0}</b> XP points. Rage quit results in a loss of <b>{4:N0}</b> XP points."].Value, Model.Rules.Win, Math.Abs(Model.Rules.Loss), Model.Rules.MvpSiDamage, Model.Rules.MvpCommon, Math.Abs(Model.Rules.RageQuit)))
+            @if (Model.Rules.TankWipe != 0)
             {
-                @Html.Raw(string.Format(L["Each tank wipe, a round half in which the player, as Tank, takes down all the survivors and is still alive at the end, grants an additional <b>{0:N0}</b> XP points."].Value, Model.Config.TankWipe))
+                @Html.Raw(string.Format(L["Each tank wipe, a round half in which the player, as Tank, takes down all the survivors and is still alive at the end, grants an additional <b>{0:N0}</b> XP points."].Value, Model.Rules.TankWipe))
             }
         </p>
     </div>
@@ -48,7 +48,7 @@
         <tr>
             <td class="text-center vertical-align-middle">#@patent.Level</td>
             <td class="vertical-align-middle slim">
-                <img src="@patent.Image" alt="@patent.FullName" data-toggle="tooltip" data-placement="top" title="@patent.FullName" style="width: 48px"/>
+                <img src="@patent.ImageUrl" alt="@patent.FullName" data-toggle="tooltip" data-placement="top" title="@patent.FullName" style="width: 48px"/>
             </td>
             <td class="vertical-align-middle">
                 @patent.Name
@@ -67,15 +67,15 @@
     </div>
     <div class="panel-body">
         <ul>
-            <li>@string.Format(L["Victory: +{0:N0} XP points"].Value, Model.Config.Win)</li>
-            <li>@string.Format(L["Defeat: {0:N0} XP points"].Value, Model.Config.Loss)</li>
-            <li>@string.Format(L["MVP SI: +{0:N0} XP points"].Value, Model.Config.Mvp)</li>
-            <li>@string.Format(L["MVP CI: +{0:N0} XP points"].Value, Model.Config.MvpCommon)</li>
-            @if (Model.Config.TankWipe != 0)
+            <li>@string.Format(L["Victory: +{0:N0} XP points"].Value, Model.Rules.Win)</li>
+            <li>@string.Format(L["Defeat: {0:N0} XP points"].Value, Model.Rules.Loss)</li>
+            <li>@string.Format(L["MVP SI: +{0:N0} XP points"].Value, Model.Rules.MvpSiDamage)</li>
+            <li>@string.Format(L["MVP CI: +{0:N0} XP points"].Value, Model.Rules.MvpCommon)</li>
+            @if (Model.Rules.TankWipe != 0)
             {
-                <li>@string.Format(L["Tank wipe: +{0:N0} XP points"].Value, Model.Config.TankWipe)</li>
+                <li>@string.Format(L["Tank wipe: +{0:N0} XP points"].Value, Model.Rules.TankWipe)</li>
             }
-            <li>@string.Format(L["Rage quit: {0:N0} XP points"].Value, Model.Config.RageQuit)</li>
+            <li>@string.Format(L["Rage quit: {0:N0} XP points"].Value, Model.Rules.RageQuit)</li>
         </ul>
     </div>
 </div>

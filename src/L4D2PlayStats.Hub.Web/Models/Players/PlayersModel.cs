@@ -1,3 +1,5 @@
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
+
 namespace L4D2PlayStats.Hub.Web.Models.Players;
 
 public class PlayersModel(PagedListModel<PlayerListRow> players, PlayerResultProperty? orderBy, PlayerResultProperty? sort, bool asc, PlayerPeriodModel period)

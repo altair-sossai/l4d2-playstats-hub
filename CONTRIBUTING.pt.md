@@ -14,6 +14,7 @@ Como o código deste repositório está organizado e as regras que toda mudança
 - [Banco de dados](#banco-de-dados)
 - [Páginas web](#páginas-web)
 - [API do servidor de jogo](#api-do-servidor-de-jogo)
+- [API pública](#api-pública)
 - [Testes](#testes)
 
 ## Projetos
@@ -42,7 +43,7 @@ O site abre em `http://localhost:5080`. Na primeira execução, ele imprime um c
 
 ## Regras de código
 
-- **Sem comentários no código.** Os nomes e os métodos pequenos carregam o significado.
+- **Sem comentários no código.** Os nomes e os métodos pequenos carregam o significado. A única exceção é a documentação `///` da [API pública](#api-pública), que vira a referência dela.
 - **As constantes ficam em `AppConsts`**, na raiz do projeto que as usa. Nada de números mágicos nem de strings repetidas no código.
 - **Um tipo por arquivo.** Cada classe, record, interface e enum tem o próprio arquivo, com o nome do tipo.
 - **Não altere o resultado de uma chamada inline.** Escreva `var player = Find(id); player.Wins++;` em vez de `Find(id).Wins++`.
@@ -63,6 +64,7 @@ Cada funcionalidade é um módulo: uma pasta dentro de `Modules/` no núcleo. De
 | `Extensions/` | Classes estáticas com métodos de extensão. |
 | `Helpers/` | Classes estáticas com lógica pura, como calculadoras. |
 | `Models/` | Records e classes que não são armazenados: resultados, filtros, valores mantidos em memória. |
+| `Queries/` | Consultas somente leitura compartilhadas pelas páginas e pela API pública: `I<Nome>Query` em `Queries/Contracts/` e `<Nome>Query` ao lado. |
 | `Services/` | Interfaces de serviço e suas implementações, cada uma no próprio arquivo. |
 | `Settings/` | Classes de configuração salvas por meio do `ISettingsService`. |
 
@@ -71,6 +73,7 @@ O projeto web segue a mesma ideia: um controller por arquivo em `Controllers/`, 
 ## Módulos
 
 - Uma classe cujo nome termina em `Service` é registrada automaticamente, como scoped, para as interfaces que implementa. Isso vale para o núcleo e para o projeto web.
+- Uma classe do núcleo cujo nome termina em `Query` e que fica em uma pasta `Queries` é registrada do mesmo jeito. Uma query lê dados para uma página e para a API pública, então a lógica existe uma vez só: ela devolve classes `*Result` simples (ids, números, enums, datas em UTC, endereços relativos) ou `Page<T>`, nunca entidades, textos traduzidos, HTML, fusos horários ou indicadores sobre o usuário conectado. Os view services e os controllers chamam a query e convertem os resultados para os seus view models, acrescentando o que depende do visitante.
 - Todo o resto, como um singleton que mantém estado em memória, é registrado à mão em `CoreInjection` ou no `Program.cs`.
 - As configurações são classes simples salvas por meio do `ISettingsService`. Cada classe é uma linha, cuja chave é o nome da classe, então uma nova classe de configuração não exige mudança de esquema.
 - Uma funcionalidade que o administrador pode desligar é um valor de `HubModule`. Coloque `[RequireModule(HubModule.X)]` nos controllers dela; quando o módulo está desligado, eles respondem 404.
@@ -106,6 +109,17 @@ Um teste falha quando o modelo e as migrations do banco de dados em uso não bat
 - Toda chamada de um plugin leva o header `Authorization: <identifier>:<key>`. Coloque `[GameServerAuthorize]` na action e leia quem chamou com `HttpContext.GameServer()`.
 - Identificadores que são valores SteamID64 trafegam como strings no JSON, porque não cabem em um number do JavaScript.
 - Os plugins são publicados separadamente do site, então um endpoint que eles chamam mantém o caminho e o formato do JSON. Um teste cobre cada um.
+
+## API pública
+
+Uma API pública somente leitura fica em `/api/v1`, com o documento OpenAPI em `/api/v1/openapi.json` e a referência do Scalar em `/api/docs`. As páginas continuam renderizadas no servidor e nunca a chamam: páginas e API leem os mesmos dados pelas queries.
+
+- Um controller por área em `Controllers/Api/V1/`, com o nome `<Área>V1Controller` e derivado de `V1ControllerBase`, que dá a rota `api/v1`, `[ApiController]`, a política de CORS, o limite de requisições, o cache de saída e a resposta 429. Coloque nele `[Tags(...)]` e o mesmo `[RequireModule(...)]` da página correspondente. As actions são só `GET` e anônimas, e nada em uma resposta pode depender de quem está conectado.
+- Uma action chama uma query e devolve o `*Result` dela. Um contrato web separado só é escrito quando o formato precisa ser diferente. Listas são paginadas com `PageResult<T>` (`items`, `page`, `pageSize`, `total`, `totalPages`).
+- Os parâmetros de query são classes em `Models/Api/V1/`, como `PeriodParameters` e `PageParameters`, ligadas com `[FromQuery(Name = AppConsts.PublicApiRootPrefix)]` e validadas com data annotations ou `IValidatableObject`, com mensagens claras em inglês. Um parâmetro inválido é um 400 `ValidationProblemDetails`; um item que não existe é um 404 `ProblemDetails` (`NotFoundProblem`), assim como um módulo desligado.
+- Os jogadores são identificados pelo SteamID64 como string (`communityId`), as datas são em UTC, os enums trafegam pelo nome e os nulos são omitidos.
+- Aplique as mesmas regras de privacidade das páginas: nada reservado aos administradores, nenhum segredo, nenhum rascunho.
+- Todo controller, action, parâmetro, resultado, propriedade, enum e valor de enum da API pública, e as interfaces das queries, têm documentação `///` em inglês escrita para quem é de fora do projeto: o que é, a unidade, os valores possíveis e quando fica ausente. `[ProducesResponseType]` lista cada código de status com o tipo real. Um teste falha quando o documento tem uma operação, parâmetro, schema ou propriedade sem descrição, ou um caminho fora de `/api/v1`.
 
 ## Testes
 

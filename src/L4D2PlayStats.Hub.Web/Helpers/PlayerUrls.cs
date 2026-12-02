@@ -1,4 +1,4 @@
-using L4D2PlayStats.Hub.Web.Models.Players;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
 
