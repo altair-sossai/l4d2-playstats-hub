@@ -240,7 +240,7 @@ El servicio envía la clave en la cabecera `Authorization: Bearer <clave>` y lla
 | Petición | Respuesta |
 |---|---|
 | `POST /api/anti-cheat/servers/validate` con `{"token":"<identificador>:<clave>"}` | `200` con `publicId`, `name`, `address` y `enabled`, o `404` para un identificador desconocido o una clave equivocada. No cambia el estado del servidor de juego en el sitio. |
-| `GET /api/anti-cheat/servers` | Los servidores de juego activados, con `publicId`, `name` (el hostname), `address`, `online`, `map`, `maxPlayers`, `inReadyUp`, y `survivors`, `infected` y `spectators` como `[{"name"}]`, sin los bots. Los campos sin valor se omiten. Los jugadores vienen de los datos del servidor en vivo, así que las listas necesitan el módulo de servidor en vivo. |
+| `GET /api/anti-cheat/servers` | Los servidores de juego activados, con `publicId`, `name` (el hostname), `address`, `description` (el texto que el administrador escribió para los jugadores), `online`, `map`, `maxPlayers`, `inReadyUp`, y `survivors`, `infected` y `spectators` como `[{"name"}]`, sin los bots. Los campos sin valor se omiten. Los jugadores vienen de los datos del servidor en vivo, así que las listas necesitan el módulo de servidor en vivo. |
 
 Las dos responden `401` cuando falta la clave o está mal, o cuando no se generó ninguna, y `404` cuando el módulo Anti-Cheat está desactivado.
 

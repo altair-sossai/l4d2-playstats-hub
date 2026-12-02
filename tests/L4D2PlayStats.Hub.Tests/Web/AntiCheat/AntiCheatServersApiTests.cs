@@ -192,6 +192,27 @@ public partial class AntiCheatServersApiTests
     }
 
     [TestMethod]
+    public async Task TheListHasTheDescriptionOfEachServerThatHasOne()
+    {
+        using var factory = await StartAsync();
+
+        var credentials = await factory.CreateServerAsync();
+
+        await factory.CreateServerAsync("Second");
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetDescriptionAsync(credentials.Server.Id, "Casual, relaxed"));
+
+        using var client = Service(factory);
+
+        var servers = await client.GetFromJsonAsync<JsonElement>(ListUrl);
+        var described = servers.EnumerateArray().Single(server => server.GetProperty("publicId").GetString() == "test-server");
+        var plain = servers.EnumerateArray().Single(server => server.GetProperty("publicId").GetString() == "second");
+
+        Assert.AreEqual("Casual, relaxed", described.GetProperty("description").GetString());
+        Assert.AreEqual("Test Server", described.GetProperty("name").GetString());
+        Assert.IsFalse(plain.TryGetProperty("description", out _));
+    }
+
+    [TestMethod]
     public async Task AServerThatNeverConnectedIsListedOfflineAndEmpty()
     {
         using var factory = await StartAsync();

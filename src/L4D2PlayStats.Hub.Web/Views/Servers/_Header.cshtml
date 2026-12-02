@@ -43,6 +43,11 @@
                 </span>
             </a>
         }
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div class="server-description">@Model.Description</div>
+        }
     </div>
 
     <table class="table table-condensed table-responsive">

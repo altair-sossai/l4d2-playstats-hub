@@ -58,6 +58,10 @@
                         <label for="AlternativeAddress">@L["Alternative address, such as a DNS name (optional)"] @FieldHelp.Tip(L["A second way to connect, such as a DNS name when the main address is an IP. Shown next to the address on the live server page."])</label>
                         <input class="form-control" id="AlternativeAddress" name="AlternativeAddress" value="@server.AlternativeAddress" maxlength="200">
                     </div>
+                    <div class="form-group">
+                        <label for="Description">@L["Description (optional)"] @FieldHelp.Tip(L["A short text that helps players choose this server, such as who it is for. Shown under the name on the servers page and on the live server page. Plain text, up to 300 characters."])</label>
+                        <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.GameServerDescriptionMaxLength">@server.Description</textarea>
+                    </div>
                     <div class="checkbox">
                         <label for="Enabled">
                             <input type="checkbox" id="Enabled" name="Enabled" value="true" checked="@server.Enabled">

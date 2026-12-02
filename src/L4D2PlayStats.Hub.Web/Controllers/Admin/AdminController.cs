@@ -94,6 +94,7 @@ public class AdminController(
 
         var credentials = await gameServerService.CreateAsync(form.Name!, form.Address, cancellationToken);
         await gameServerService.SetAlternativeAddressAsync(credentials.Server.Id, form.AlternativeAddress, cancellationToken);
+        await gameServerService.SetDescriptionAsync(credentials.Server.Id, form.Description, cancellationToken);
         TempData[AppConsts.TokenTempData] = credentials.Token;
 
         return RedirectToAction(nameof(Server), new { id = credentials.Server.Id });
@@ -136,6 +137,7 @@ public class AdminController(
         {
             await gameServerService.UpdateAsync(id, form.Name!, form.Address, form.Enabled, cancellationToken);
             await gameServerService.SetAlternativeAddressAsync(id, form.AlternativeAddress, cancellationToken);
+            await gameServerService.SetDescriptionAsync(id, form.Description, cancellationToken);
         }
 
         return RedirectToAction(nameof(Server), new { id });

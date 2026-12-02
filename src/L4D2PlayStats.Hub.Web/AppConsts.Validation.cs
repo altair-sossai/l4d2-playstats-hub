@@ -26,6 +26,7 @@ public static partial class AppConsts
     public const string SteamIdInvalidMessage = "The Steam ID is invalid.";
     public const string NameRequiredMessage = "A name is required.";
     public const string CampaignRequiredMessage = "Write the name of the campaign and at least one map.";
+    public const string ServerDescriptionTooLongMessage = "The description can have up to 300 characters.";
     public const string ServerInUseMessage = "A server that already sent statistics cannot be deleted. Disable it instead.";
     public const string LastAdministratorMessage = "You cannot remove yourself or the last administrator.";
     public const string InvalidRemoteCommandMessage = "That is not a valid command. Use sm_command, !command or /command, without semicolons.";

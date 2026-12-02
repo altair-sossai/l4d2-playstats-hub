@@ -149,9 +149,13 @@
                     <label for="Address">@L["Address players connect to (optional)"] @FieldHelp.Tip(L["Where players connect, such as play.example.com:27015 or an IP and port. The live server page shows it with a copy button and uses it for the connect button."])</label>
                     <input class="form-control" id="Address" name="Address" placeholder="@AppConsts.AdminServerAddressPlaceholder" maxlength="200" autocomplete="off">
                 </div>
-                <div class="form-group" style="margin-bottom: 0">
+                <div class="form-group">
                     <label for="AlternativeAddress">@L["Alternative address, such as a DNS name (optional)"] @FieldHelp.Tip(L["A second way to connect, such as a DNS name when the main address is an IP. Shown next to the address on the live server page."])</label>
                     <input class="form-control" id="AlternativeAddress" name="AlternativeAddress" maxlength="200" autocomplete="off">
+                </div>
+                <div class="form-group" style="margin-bottom: 0">
+                    <label for="Description">@L["Description (optional)"] @FieldHelp.Tip(L["A short text that helps players choose this server, such as who it is for. Shown under the name on the servers page and on the live server page. Plain text, up to 300 characters."])</label>
+                    <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.GameServerDescriptionMaxLength"></textarea>
                 </div>
                 <p class="help-block" style="margin: 10px 0 0">@L["After saving, the page of the new server shows its token once, with the instructions to connect it."]</p>
             </div>

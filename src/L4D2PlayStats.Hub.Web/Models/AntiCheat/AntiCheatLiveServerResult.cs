@@ -8,6 +8,7 @@ public class AntiCheatLiveServerResult(ServerCardViewModel card)
     public string PublicId { get; } = card.Server.PublicId;
     public string Name { get; } = card.Name;
     public string? Address { get; } = card.ServerIp;
+    public string? Description { get; } = card.Description;
     public bool Online { get; } = card.Online;
     public string? Map { get; } = card.Map;
     public int MaxPlayers { get; } = card.MaxPlayers;

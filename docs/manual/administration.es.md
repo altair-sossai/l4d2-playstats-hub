@@ -70,6 +70,7 @@ La pestaña **Servidores de juego** lista los servidores, 20 por página, con su
 | Nombre del servidor | El nombre que se muestra en el sitio. |
 | Dirección a la que se conectan los jugadores (opcional) | Se muestra en la página del servidor en vivo con un botón para copiar, y la usa el botón `connect`. Por ejemplo `play.example.com:27015` o una IP y un puerto. |
 | Dirección alternativa, como un nombre DNS (opcional) | Se muestra junto a la dirección, como una segunda forma de conectarse. |
+| Descripción (opcional) | Un texto simple y corto, de hasta 300 caracteres, que se muestra debajo del nombre en las tarjetas de los servidores y en la página del servidor en vivo para ayudar a los jugadores a elegir, como "para quien quiere jugar en serio" y "para quien quiere jugar tranquilo". No cambia cómo cuenta el servidor para el ranking. |
 
 ![Añadir un servidor de juego](../images/es/admin-servers-add.webp)
 
@@ -87,7 +88,7 @@ Después de **Guardar**, la página del servidor nuevo muestra el token una sola
 |---|---|
 | Cómo conectar este servidor | La descarga de los plugins, las dos líneas para `cfg/playstats.cfg` (con `exec playstats.cfg` en `cfg/server.cfg`), las líneas `sm plugins load` para `cfg/sharedplugins.cfg` y qué hacer después. Después de la primera vez, la parte de la clave del token se muestra como `TU-CLAVE`, porque el sitio no la guarda. |
 | Estado | El [estado de la conexión](first-run.es.md#el-estado-de-la-conexión) y la lista de verificación, actualizados cada 3 segundos, y el último nombre de host, mapa, configuración y versión de SourceMod que informó el servidor. |
-| Detalles | El nombre, las dos direcciones, **Activado** y el identificador, con **Guardar** debajo del panel. Un servidor desactivado no se muestra en la página del servidor en vivo, y el sitio rechaza lo que envía. |
+| Detalles | El nombre, las dos direcciones, la descripción, **Activado** y el identificador, con **Guardar** debajo del panel. Un servidor desactivado no se muestra en la página del servidor en vivo, y el sitio rechaza lo que envía. |
 | Clave | **Generar una nueva clave** crea un token nuevo y lo muestra una sola vez. El servidor de juego queda desconectado hasta que su configuración tenga el token nuevo. **Eliminar** borra un servidor que nunca envió un archivo de estadísticas; un servidor con archivos solo se puede desactivar. |
 
 El identificador se crea a partir del nombre cuando se crea el servidor y nunca cambia. Cambiarle el nombre a un servidor no cambia su token.

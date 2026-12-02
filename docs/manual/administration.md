@@ -70,6 +70,7 @@ The **Game servers** tab lists the servers, 20 per page, with the identifier, th
 | Server name | The name shown on the site. |
 | Address players connect to (optional) | Shown on the live server page with a copy button, and used by the `connect` button. For example `play.example.com:27015` or an IP and port. |
 | Alternative address, such as a DNS name (optional) | Shown next to the address, as a second way to connect. |
+| Description (optional) | A short plain text, up to 300 characters, shown under the name on the server cards and on the live server page to help players choose, such as "for those who want to play seriously" and "for those who want to play relaxed". It does not change how the server counts for the ranking. |
 
 ![Adding a game server](../images/en/admin-servers-add.webp)
 
@@ -87,7 +88,7 @@ After **Save**, the page of the new server shows the token once, with the instru
 |---|---|
 | How to connect this server | The download of the plugins, the two lines for `cfg/playstats.cfg` (with `exec playstats.cfg` in `cfg/server.cfg`), the `sm plugins load` lines for `cfg/sharedplugins.cfg`, and what to do next. After the first time, the key part of the token is shown as `YOUR-KEY`, because the site does not keep it. |
 | Status | The [connection status](first-run.md#the-connection-status) and the checklist, updated every 3 seconds, and the last hostname, map, configuration and SourceMod version the server reported. |
-| Details | The name, the two addresses, **Enabled**, and the identifier, with **Save** under the panel. A disabled server is not shown on the live server page, and the site refuses what it sends. |
+| Details | The name, the two addresses, the description, **Enabled**, and the identifier, with **Save** under the panel. A disabled server is not shown on the live server page, and the site refuses what it sends. |
 | Key | **Generate a new key** creates a new token and shows it once. The game server is disconnected until its configuration has the new token. **Delete** removes a server that never sent a statistics file; a server with files can only be disabled. |
 
 The identifier is made from the name when the server is created and never changes. Renaming a server does not change its token.

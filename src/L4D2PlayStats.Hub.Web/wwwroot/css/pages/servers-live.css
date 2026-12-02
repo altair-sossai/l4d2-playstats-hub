@@ -125,3 +125,11 @@
     display: inline-block;
     margin-bottom: 15px;
 }
+
+#game-info-header .server-description {
+    margin-top: 5px;
+    font-size: 12px;
+    opacity: 0.8;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}

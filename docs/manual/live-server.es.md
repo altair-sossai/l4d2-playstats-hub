@@ -18,7 +18,7 @@ La página **Servidor** muestra la partida en curso en cada uno de tus servidore
 
 ## Elegir un servidor
 
-Con un solo servidor de juego, **Servidor** abre directamente su página en vivo. Con dos o más, muestra una tarjeta por servidor con su estado, mapa, configuración, marcador y cantidad de jugadores. **Seguir** abre la página en vivo de ese servidor, y el botón de al lado copia el comando `connect`.
+Con un solo servidor de juego, **Servidor** abre directamente su página en vivo. Con dos o más, muestra una tarjeta por servidor con su estado, mapa, configuración, marcador y cantidad de jugadores, y, debajo del nombre, la descripción que el administrador escribió para él, si la hay, como para quién es el servidor. **Seguir** abre la página en vivo de ese servidor, y el botón de al lado copia el comando `connect`.
 
 ![El selector de servidores con dos servidores de juego](../images/es/servers.webp)
 
@@ -35,7 +35,7 @@ Solo aparecen los servidores habilitados. Un servidor se habilita o deshabilita 
 De arriba abajo:
 
 - **Pestañas de servidores**, para cambiar entre servidores cuando hay varios.
-- **El encabezado**: el nombre del servidor, la configuración y el tamaño de equipo, y una insignia **Anti-Cheat activado** cuando el servidor informa que el Anti-Cheat está activo.
+- **El encabezado**: el nombre del servidor, la configuración y el tamaño de equipo, y una insignia **Anti-Cheat activado** cuando el servidor informa que el Anti-Cheat está activo. Debajo, la descripción del servidor, si el administrador escribió una.
 - **IP del Servidor**, con un botón para copiar. El ícono ⓘ abre la dirección y, si está definida, la dirección alternativa (como un nombre DNS).
 - **Jugadores**: jugadores conectados y plazas.
 - **Mapa**: la campaña, el mapa y la ronda, con **Iniciado** o **Pausado**.

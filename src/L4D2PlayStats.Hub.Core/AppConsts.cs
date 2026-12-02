@@ -20,6 +20,8 @@ public static partial class AppConsts
     public const int GameServerPublicIdColumnMaxLength = 60;
     public const int GameServerNameMaxLength = 100;
     public const int GameServerAddressMaxLength = 200;
+    public const int GameServerDescriptionMaxLength = 300;
+    public const string GameServerDescriptionLineBreak = "\n";
     public const int GameServerKeyHashMaxLength = 100;
     public const int SettingKeyMaxLength = 100;
     public const int PlayerNameColumnMaxLength = 100;

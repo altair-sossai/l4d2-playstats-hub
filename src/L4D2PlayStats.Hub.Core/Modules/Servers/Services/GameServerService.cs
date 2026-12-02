@@ -6,6 +6,7 @@ using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
@@ -77,6 +78,19 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
             return null;
 
         server.AlternativeAddress = Normalize(alternativeAddress);
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return server;
+    }
+
+    public async Task<GameServer?> SetDescriptionAsync(int id, string? description, CancellationToken cancellationToken = default)
+    {
+        var server = await FindAsync(id, cancellationToken);
+        if (server == null)
+            return null;
+
+        server.Description = GameServerDescription.Normalize(description);
 
         await dbContext.SaveChangesAsync(cancellationToken);
 

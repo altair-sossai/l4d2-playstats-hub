@@ -240,7 +240,7 @@ The service sends the key in the header `Authorization: Bearer <key>` and calls:
 | Request | Answer |
 |---|---|
 | `POST /api/anti-cheat/servers/validate` with `{"token":"<identifier>:<key>"}` | `200` with `publicId`, `name`, `address` and `enabled`, or `404` for an unknown identifier or a wrong key. It does not change the status of the game server on the site. |
-| `GET /api/anti-cheat/servers` | The enabled game servers, with `publicId`, `name` (the hostname), `address`, `online`, `map`, `maxPlayers`, `inReadyUp`, and `survivors`, `infected` and `spectators` as `[{"name"}]`, without bots. Fields with no value are left out. The players come from the live server data, so the lists need the live server module. |
+| `GET /api/anti-cheat/servers` | The enabled game servers, with `publicId`, `name` (the hostname), `address`, `description` (the text the administrator wrote for players), `online`, `map`, `maxPlayers`, `inReadyUp`, and `survivors`, `infected` and `spectators` as `[{"name"}]`, without bots. Fields with no value are left out. The players come from the live server data, so the lists need the live server module. |
 
 Both answer `401` when the key is missing or wrong, or when none was generated, and `404` when the Anti-Cheat module is off.
 

@@ -5,7 +5,7 @@
     <div class="alert alert-info text-center">@L["No game server available yet."]</div>
 }
 
-<div class="row">
+<div class="row server-cards">
     @foreach (var card in Model.Servers)
     {
         var configuration = card.Snapshot.Configuration;
@@ -45,6 +45,10 @@
                     <span class="label label-@(card.Online ? "success" : "default")" style="margin-left: 5px">
                         @(card.Online ? L["Online"] : L["Offline"])
                     </span>
+                    @if (!string.IsNullOrEmpty(card.Description))
+                    {
+                        <div class="server-description">@card.Description</div>
+                    }
                 </div>
                 <table class="table table-condensed">
                     <tbody>

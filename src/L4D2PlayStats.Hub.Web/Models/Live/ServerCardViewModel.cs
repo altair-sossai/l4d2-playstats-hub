@@ -19,6 +19,7 @@ public class ServerCardViewModel
     public string Name => string.IsNullOrWhiteSpace(Status.Signal?.Hostname) ? Server.Name : Status.Signal.Hostname;
     public string? ServerIp => Server.Address;
     public string? ServerDns => Server.AlternativeAddress;
+    public string? Description => Server.Description;
     public int Players => Snapshot.PlayerCount;
     public int MaxPlayers => Status.Signal?.MaxPlayers ?? (Snapshot.Configuration is { TeamSize: > 0 } configuration ? configuration.TeamSize : CoreConsts.DefaultTeamSize) * 2;
     public bool AnyPlayerConnected => Snapshot.AnyPlayerConnected;

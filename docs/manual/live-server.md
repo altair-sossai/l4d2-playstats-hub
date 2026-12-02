@@ -18,7 +18,7 @@ The **Server** page shows the match in progress on each of your game servers: th
 
 ## Choosing a server
 
-With one game server, **Server** opens its live page directly. With two or more, it shows a card for each server with its state, map, configuration, score and number of players. **Watch** opens the live page of that server, and the button next to it copies the `connect` command.
+With one game server, **Server** opens its live page directly. With two or more, it shows a card for each server with its state, map, configuration, score and number of players, and, under the name, the description the administrator wrote for it, if any, such as who the server is for. **Watch** opens the live page of that server, and the button next to it copies the `connect` command.
 
 ![The server picker with two game servers](../images/en/servers.webp)
 
@@ -35,7 +35,7 @@ Only enabled servers appear. A server is enabled or disabled on its page in [Adm
 From top to bottom:
 
 - **Server tabs**, to switch between servers when there are several.
-- **The header**: the name of the server, the configuration and the team size, and an **Anti-Cheat on** badge when the server reports that the Anti-Cheat is active.
+- **The header**: the name of the server, the configuration and the team size, and an **Anti-Cheat on** badge when the server reports that the Anti-Cheat is active. Under them, the description of the server, if the administrator wrote one.
 - **Server IP**, with a copy button. The ⓘ icon opens the address and, if set, the alternative address (such as a DNS name).
 - **Players**: players connected and slots.
 - **Map**: the campaign, the map and the round, with **Started** or **Paused**.

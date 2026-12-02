@@ -104,6 +104,7 @@ public class LiveApiController(ILiveViewService liveViewService, ILiveDataServic
             publicId = card.Server.PublicId,
             name = card.Server.Name,
             address = card.Server.Address,
+            description = card.Description,
             state = card.Status.State,
             map = card.Map,
             campaign = card.Campaign,

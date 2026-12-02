@@ -70,6 +70,7 @@ A aba **Servidores de jogo** lista os servidores, 20 por página, com o identifi
 | Nome do servidor | O nome mostrado no site. |
 | Endereço em que os jogadores se conectam (opcional) | Mostrado na página do servidor ao vivo com um botão de copiar, e usado pelo botão `connect`. Por exemplo `play.example.com:27015` ou um IP e porta. |
 | Endereço alternativo, como um nome DNS (opcional) | Mostrado ao lado do endereço, como uma segunda forma de conectar. |
+| Descrição (opcional) | Um texto simples e curto, de até 300 caracteres, mostrado abaixo do nome nos cartões dos servidores e na página do servidor ao vivo para ajudar os jogadores a escolher, como "para quem quer jogar sério" e "para quem quer jogar tranquilo". Não muda como o servidor conta para o ranking. |
 
 ![Adicionando um servidor de jogo](../images/pt/admin-servers-add.webp)
 
@@ -87,7 +88,7 @@ Depois de **Salvar**, a página do novo servidor mostra o token uma única vez, 
 |---|---|
 | Como conectar este servidor | O download dos plugins, as duas linhas para o `cfg/playstats.cfg` (com `exec playstats.cfg` no `cfg/server.cfg`), as linhas `sm plugins load` para o `cfg/sharedplugins.cfg` e o que fazer em seguida. Depois da primeira vez, a parte da chave do token aparece como `SUA-CHAVE`, porque o site não a guarda. |
 | Status | O [status da conexão](first-run.pt.md#o-status-da-conexão) e a lista de verificação, atualizados a cada 3 segundos, e o último hostname, mapa, configuração e versão do SourceMod que o servidor informou. |
-| Detalhes | O nome, os dois endereços, **Ativado** e o identificador, com **Salvar** abaixo do painel. Um servidor desativado não aparece na página do servidor ao vivo, e o site recusa o que ele envia. |
+| Detalhes | O nome, os dois endereços, a descrição, **Ativado** e o identificador, com **Salvar** abaixo do painel. Um servidor desativado não aparece na página do servidor ao vivo, e o site recusa o que ele envia. |
 | Chave | **Gerar uma nova chave** cria um novo token e o mostra uma única vez. O servidor de jogo fica desconectado até que a configuração dele tenha o novo token. **Excluir** remove um servidor que nunca enviou um arquivo de estatísticas; um servidor com arquivos só pode ser desativado. |
 
 O identificador é gerado a partir do nome quando o servidor é criado e nunca muda. Renomear um servidor não muda o token dele.

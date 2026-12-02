@@ -1762,6 +1762,10 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
                     b.Property<bool>("Enabled")
                         .HasColumnType("tinyint(1)");
 

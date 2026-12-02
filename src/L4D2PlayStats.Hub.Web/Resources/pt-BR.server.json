@@ -10,5 +10,8 @@
   "Searched player": "Jogador pesquisado",
   "commands sent": "comandos enviados",
   "commands delivered to the game server": "comandos entregues ao servidor de jogo",
-  "Not delivered": "Não entregue"
+  "Not delivered": "Não entregue",
+  "Description (optional)": "Descrição (opcional)",
+  "A short text that helps players choose this server, such as who it is for. Shown under the name on the servers page and on the live server page. Plain text, up to 300 characters.": "Um texto curto que ajuda os jogadores a escolher este servidor, como para quem ele é. Aparece abaixo do nome na página de servidores e na página do servidor ao vivo. Somente texto, até 300 caracteres.",
+  "The description can have up to 300 characters.": "A descrição pode ter até 300 caracteres."
 }
