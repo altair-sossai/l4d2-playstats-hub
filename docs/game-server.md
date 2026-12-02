@@ -71,13 +71,13 @@ Both have a folder named `left4dead2` laid out like the game folder of the serve
 | File | What it is |
 |---|---|
 | `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins` and `l4d2_bans`. |
-| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking` and `l4d2_show_patent_icon`, which the match modes load. |
+| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon` and `l4d2_server_redirect`, which the match modes load. |
 | `addons/sourcemod/scripting/` | Their sources, only for compiling. |
 | `addons/sourcemod/translations/` | The chat texts. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | The weapons and skins of the skins plugin. |
 | `cfg/playstats.cfg` | Your settings. You edit it in the next step. |
 
-The three plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
+The four plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
 
 `l4d2_playstats_sync.smx` is the only one every server needs. Delete the `.smx` of the plugins you do not want:
 
@@ -89,6 +89,7 @@ The three plugins in `optional/` load only with a match mode (step 5), where Com
 | `l4d2_show_patent_icon` | Shows each player's patent icon in game. | Ranking |
 | `l4d2_weapon_skins` | Applies the weapon skins players own. | Weapon skin shop |
 | `l4d2_bans` | Sends the bans of the server to the site and keeps the banned players out. | Bans |
+| `l4d2_server_redirect` | When both teams are full and players wait as spectators, tells the spectators in chat about another server of the site with free slots. The players of the other servers come from their `l4d2_gameinfo_sync`. | Live server |
 
 ## Step 4: set the address and the token
 
@@ -101,7 +102,7 @@ The three plugins in `optional/` load only with a match mode (step 5), where Com
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-That is all you must change. The rest of `cfg/playstats.cfg` lists every other setting of the six plugins, turned off with `//` and with its default value; each one has an explanation above it.
+That is all you must change. The rest of `cfg/playstats.cfg` lists every other setting of the seven plugins, turned off with `//` and with its default value; each one has an explanation above it.
 
 `cfg/playstats.cfg` also turns on `sm_stats_writestats 1`, which makes `l4d2_playstats` write the statistics files. Its default is `0`, and the ZoneMod match modes of Competitive Rework do not change it. If your match modes already set it with `confogl_addcvar`, delete that line from `cfg/playstats.cfg`.
 
@@ -118,6 +119,7 @@ sm plugins load optional/l4d2_ranking.smx
 sm plugins load optional/l4d2_show_patent_icon.smx
 sm plugins load l4d2_weapon_skins.smx
 sm plugins load l4d2_bans.smx
+sm plugins load optional/l4d2_server_redirect.smx
 ```
 
 Then restart the game server.

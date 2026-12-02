@@ -32,7 +32,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | Module | What it is for | Default | Needs | Plugin of the game server |
 |---|---|---|---|---|
 | [Ranking and statistics](#ranking-and-statistics) | The ranking, the matches, the players and the seasons. | On | | `l4d2_ranking` and `l4d2_show_patent_icon` (optional) |
-| [Live server](#live-server) | The match in progress on each game server. | On | | `l4d2_gameinfo_sync` |
+| [Live server](#live-server) | The match in progress on each game server. | On | | `l4d2_gameinfo_sync`; `l4d2_server_redirect` (optional) |
 | [Site chat](#site-chat) | Writing in the game chat from the site. | Off | Live server | `l4d2_gameinfo_sync` |
 | [Remote commands](#remote-commands) | Sending commands from the site to a game server. | Off | Live server | `l4d2_gameinfo_sync` |
 | [Weapon skin shop](#weapon-skin-shop) | Spending the stars of the MVPs on weapon skins. | Off | Ranking and statistics | `l4d2_weapon_skins` |
@@ -42,7 +42,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The six plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The seven plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 
@@ -90,7 +90,7 @@ With the module off, the first page shows a short welcome text and the matches a
 |---|---|
 | What it is for | Follows the match in progress on each game server, from the browser. |
 | Default | On |
-| Needs | `l4d2_gameinfo_sync` on the game servers. |
+| Needs | `l4d2_gameinfo_sync` on the game servers. Optional: `l4d2_server_redirect`, which tells the spectators of a full server about another server with free slots. |
 | Manual | [Live server](manual/live-server.md), [Moderation > Player connections](manual/moderation.md#player-connections) |
 
 **Server** in the menu opens the list of game servers, or the live page when there is only one.

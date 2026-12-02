@@ -52,7 +52,8 @@ static const char g_sPlayStatsHubPlugins[][] =
     "l4d2_ranking",
     "l4d2_show_patent_icon",
     "l4d2_weapon_skins",
-    "l4d2_bans"
+    "l4d2_bans",
+    "l4d2_server_redirect"
 };
 
 static ConVar g_hPlayStatsHubUrl;

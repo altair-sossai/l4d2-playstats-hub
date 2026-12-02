@@ -2,7 +2,7 @@
 
 🌐 [English](README.md) | [Português](README.pt.md) | **Español**
 
-Los seis plugins de SourceMod que conectan un servidor de Left 4 Dead 2 con L4D2 PlayStats Hub. Para instalarlos, copia todo lo que hay dentro de la carpeta `left4dead2` de este directorio (o del zip de la versión) en la carpeta `left4dead2` de tu servidor de juego, y luego define dos valores en `cfg/playstats.cfg`. Para una guía paso a paso, desde registrar el servidor en el sitio hasta la primera partida, consulta [Conectar un servidor de juego](../docs/game-server.es.md).
+Los siete plugins de SourceMod que conectan un servidor de Left 4 Dead 2 con L4D2 PlayStats Hub. Para instalarlos, copia todo lo que hay dentro de la carpeta `left4dead2` de este directorio (o del zip de la versión) en la carpeta `left4dead2` de tu servidor de juego, y luego define dos valores en `cfg/playstats.cfg`. Para una guía paso a paso, desde registrar el servidor en el sitio hasta la primera partida, consulta [Conectar un servidor de juego](../docs/game-server.es.md).
 
 ## Contenido
 
@@ -31,7 +31,7 @@ plugins/
 ├── left4dead2/                      copia lo que hay dentro en la carpeta left4dead2 del servidor
 │   ├── addons/sourcemod/
 │   │   ├── plugins/                 l4d2_gameinfo_sync, l4d2_weapon_skins y l4d2_bans (.smx)
-│   │   │   └── optional/            los otros tres (.smx), que cargan los modos de partida
+│   │   │   └── optional/            los otros cuatro (.smx), que cargan los modos de partida
 │   │   ├── scripting/               sus fuentes (.sp) y los archivos include para compilarlos
 │   │   ├── translations/            textos del chat: inglés, pt, es, chi y zho
 │   │   └── configs/weapon_skins.cfg las armas y skins que conoce el plugin de skins
@@ -55,6 +55,7 @@ Los archivos `.smx` del repositorio son siempre el resultado de compilar las fue
 | `l4d2_show_patent_icon` | Muestra el ícono de patente de cada jugador sobre su cabeza antes de que empiece una partida. | Ranking | REST in Pawn, left4dhooks, los sprites de patentes |
 | `l4d2_weapon_skins` | Aplica las skins de armas que los jugadores compraron en la tienda. | Tienda de skins de armas | REST in Pawn, los modelos y materiales de las skins |
 | `l4d2_bans` | Envía al sitio los baneos dados en el servidor (`sm_ban`, `sm_addban`, votaciones, otros plugins) y el `sm_unban`, consulta al sitio sobre cada jugador que se conecta y expulsa a los baneados. Los baneos que aplica quedan en la memoria del servidor: desde la 1.0.1 ya no ejecuta `writeid`, así que no reescribe `cfg/banned_user.cfg`. En varios servidores de juego que comparten una instalación, deja `cfg/banned_user.cfg` vacío: los baneos se consultan en el sitio cada vez que un jugador se conecta. | Baneos | REST in Pawn |
+| `l4d2_server_redirect` | Cuando los dos equipos están completos y suficientes jugadores esperan como espectadores, avisa a los espectadores en el chat de otro servidor del sitio con plazas libres, con el comando `connect` para entrar en él. | Servidor en vivo | REST in Pawn |
 
 Solo `l4d2_playstats_sync` es obligatorio. Cada uno de los demás funciona sin los otros; borra el `.smx` de un plugin que no quieras antes de copiar la carpeta, o después.
 
@@ -64,7 +65,7 @@ Solo `l4d2_playstats_sync` es obligatorio. Cada uno de los demás funciona sin l
 |---|---|---|---|
 | Servidor dedicado de Left 4 Dead 2 | Todos | No | SteamCMD, app 222860 |
 | Metamod:Source y SourceMod 1.12 | Todos | Sí | <https://www.sourcemod.net/downloads.php?branch=stable> |
-| Extensión REST in Pawn 1.3 (`rip.ext`) | Los seis | **No, la agregas tú** | <https://github.com/ErikMinekus/sm-ripext/releases> |
+| Extensión REST in Pawn 1.3 (`rip.ext`) | Los siete | **No, la agregas tú** | <https://github.com/ErikMinekus/sm-ripext/releases> |
 | Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon` | Sí | <https://github.com/SilvDev/Left4DHooks/releases> |
 | `l4d2_playstats` | Los archivos de estadísticas que sube `l4d2_playstats_sync` | Sí, en `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `readyup`, `pause`, `l4d_boss_percent`, `l4d2_hybrid_scoremod` o `l4d2_hybrid_scoremod_zone`, `l4d2_skill_detect` | Opcional: más datos en vivo en `l4d2_gameinfo_sync` (ready-up, pausas, porcentajes de los jefes, bonus, skeets y otros eventos) | Sí, en `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
@@ -87,18 +88,18 @@ Para instalar REST in Pawn, descarga `sm-ripext-<version>-linux.zip` o `-windows
 7. Reinicia el servidor de juego.
 8. Ejecuta `sm_playstats_test` en la consola del servidor (consulta [Verificar la instalación](#verificar-la-instalación)).
 
-Copia la carpeta tal como está: `l4d2_gameinfo_sync`, `l4d2_weapon_skins` y `l4d2_bans` van en `addons/sourcemod/plugins/`, que SourceMod carga cuando arranca el servidor, y los otros tres en `addons/sourcemod/plugins/optional/`, que solo carga un modo de partida (consulta [Modos de partida de L4D2 Competitive Rework](#modos-de-partida-de-l4d2-competitive-rework)). Es donde los servidores con L4D2 Competitive Rework ya los guardan, así que un servidor que usaba las versiones anteriores sigue cargándolos con las líneas que ya tiene. Mientras no haya un modo de partida cargado, `l4d2_playstats_sync` no funciona y el sitio muestra el servidor como fuera de línea; para mantenerlo conectado, agrega `sm plugins load optional/l4d2_playstats_sync.smx` al final de `cfg/server.cfg`.
+Copia la carpeta tal como está: `l4d2_gameinfo_sync`, `l4d2_weapon_skins` y `l4d2_bans` van en `addons/sourcemod/plugins/`, que SourceMod carga cuando arranca el servidor, y los otros cuatro en `addons/sourcemod/plugins/optional/`, que solo carga un modo de partida (consulta [Modos de partida de L4D2 Competitive Rework](#modos-de-partida-de-l4d2-competitive-rework)). Es donde los servidores con L4D2 Competitive Rework ya los guardan, así que un servidor que usaba las versiones anteriores sigue cargándolos con las líneas que ya tiene. Mientras no haya un modo de partida cargado, `l4d2_playstats_sync` no funciona y el sitio muestra el servidor como fuera de línea; para mantenerlo conectado, agrega `sm plugins load optional/l4d2_playstats_sync.smx` al final de `cfg/server.cfg`.
 
 ## Ajustes
 
-Todos los ajustes de los seis plugins están en `cfg/playstats.cfg`, con una explicación encima de cada línea. Solo hay que cambiar la primera parte de ese archivo; el resto está desactivado con `//` y muestra el valor por defecto.
+Todos los ajustes de los siete plugins están en `cfg/playstats.cfg`, con una explicación encima de cada línea. Solo hay que cambiar la primera parte de ese archivo; el resto está desactivado con `//` y muestra el valor por defecto.
 
 Debes definir:
 
 | Cvar | Plugin | Por defecto | Valores | Qué hacer |
 |---|---|---|---|---|
-| `playstats_url` | Los seis | vacío | Dirección del sitio con `https://` o `http://`, sin barra al final | Pega la línea que muestra el sitio |
-| `playstats_token` | Los seis | vacío | `<identifier>:<key>`, tal como lo muestra el sitio | Pega la línea que muestra el sitio. Mantenlo en secreto |
+| `playstats_url` | Los siete | vacío | Dirección del sitio con `https://` o `http://`, sin barra al final | Pega la línea que muestra el sitio |
+| `playstats_token` | Los siete | vacío | `<identifier>:<key>`, tal como lo muestra el sitio | Pega la línea que muestra el sitio. Mantenlo en secreto |
 | `sm_stats_writestats` | `l4d2_playstats` (Competitive Rework) | `0` | `0` desactivado, `1` escribe los archivos de estadísticas, `2` además escribe tablas legibles | Deja el `1` que define `cfg/playstats.cfg`, salvo que un modo de partida ya lo defina |
 
 Puedes cambiar (cada línea está desactivada en el archivo, y el plugin usa el valor por defecto):
@@ -114,6 +115,9 @@ Puedes cambiar (cada línea está desactivada en el archivo, y el plugin usa el 
 | `patent_icon_enabled` | `l4d2_show_patent_icon` | `0` | `0` o `1` | Activa los íconos de patente. Con `0` el plugin no pide las patentes al sitio y los jugadores no descargan los sprites. Actívalo solo cuando los sprites estén en el FastDL. |
 | `patent_icon_version` | `l4d2_show_patent_icon` | `2` | `1` o más | Versión en los nombres de los archivos de sprites, `patent_<level>_v<version>`, ambos con dos dígitos. Los archivos del repositorio de assets son la versión `2`. |
 | `patent_icon_max_level` | `l4d2_show_patent_icon` | `15` | `1` o más | Nivel de patente más alto que tiene un archivo de sprite. |
+| `l4d2_redirect_enabled` | `l4d2_server_redirect` | `1` | `0` o `1` | `0` apaga el plugin: nunca pide los servidores al sitio. |
+| `l4d2_redirect_interval` | `l4d2_server_redirect` | `120` | `30` o más | Segundos entre dos comprobaciones de los equipos y los espectadores. |
+| `l4d2_redirect_min_spectators` | `l4d2_server_redirect` | `4` | `1` o más | Espectadores humanos necesarios, con los dos equipos completos, para mostrar otro servidor. |
 | `gameinfo_related_accounts_chat` | `l4d2_gameinfo_sync` | `1` | `0` o `1` | Avisa en el chat cuando un jugador se conecta desde la misma dirección IP que otra cuenta vista antes. `0` solo lo muestra en la consola. El sitio tiene su propio ajuste para quién ve estas cuentas en la página del jugador ([Configuración > Privacidad](../docs/manual/administration.es.md#privacidad)). |
 | `gameinfo_boomer_vomit_min_survivors` | `l4d2_gameinfo_sync` | `3` | `1` o más | Mínimo de supervivientes que un boomer debe vomitar para que el evento llegue al sitio. |
 | `weapon_skins_enabled` | `l4d2_weapon_skins` | `0` | `0` o `1` | Activa las skins. Actívalo solo cuando los archivos de las skins estén en el servidor y en el FastDL. |
@@ -147,9 +151,10 @@ sm plugins load optional/l4d2_ranking.smx
 sm plugins load optional/l4d2_show_patent_icon.smx
 sm plugins load l4d2_weapon_skins.smx
 sm plugins load l4d2_bans.smx
+sm plugins load optional/l4d2_server_redirect.smx
 ```
 
-Sin esas líneas los tres plugins de `optional/` nunca se cargan, y los dos de `addons/sourcemod/plugins/` se detienen cuando se carga un modo de partida.
+Sin esas líneas los cuatro plugins de `optional/` nunca se cargan, y los tres de `addons/sourcemod/plugins/` se detienen cuando se carga un modo de partida.
 
 Los modos de partida de L4D2 Competitive Rework ya cargan `optional/l4d2_playstats.smx` (en `confogl_plugins.cfg`) y los plugins opcionales que usa `l4d2_gameinfo_sync`. Los modos ZoneMod no definen `sm_stats_writestats`, por eso `cfg/playstats.cfg` lo pone en `1`. Si los modos de tu servidor lo definen con `confogl_addcvar`, borra esa línea de `cfg/playstats.cfg`.
 
@@ -268,6 +273,7 @@ Cada solicitud lleva el encabezado `Authorization: <playstats_token>`. Los valor
 | `l4d2_show_patent_icon` | `GET /api/players/patents` |
 | `l4d2_weapon_skins` | `GET /api/skins`, `GET /api/players/skins`, `GET /api/players/{id}/wallet`, `POST /api/players/{id}/skins/equip` |
 | `l4d2_bans` | `POST /api/bans/connections` cuando un jugador se conecta, `POST /api/bans` y `POST /api/bans/lift` cuando el servidor banea o desbanea, `GET /api/bans/{id}` para `sm_playstats_ban_sync` |
+| `l4d2_server_redirect` | `GET /api/servers`, solo cuando los dos equipos están completos y suficientes jugadores esperan como espectadores |
 | `l4d2-anti-cheat` (aparte, 1.7.0 o posterior, con `l4d2_web_url` y `playstats_token`) | `GET /api/anti-cheat-access/server`, `PUT /api/anti-cheat-access/server/mode`, `POST /api/anti-cheat-access/server/{list}`, `DELETE /api/anti-cheat-access/server/{list}?player=<steamid>` |
 
 El heartbeat se envía cuando se ejecutaron los archivos de configuración, luego cada 30 segundos mientras el servidor no está hibernando, y justo después de que cambia `playstats_url` o `playstats_token`. Solo hay un heartbeat en curso a la vez, con los timeouts por defecto de REST in Pawn (10 segundos para conectar, 30 en total). Lleva el valor de `l4d2_server_id` como `serverId`, que el sitio compara con el identificador del token.
@@ -275,6 +281,8 @@ El heartbeat se envía cuando se ejecutaron los archivos de configuración, lueg
 Los archivos de estadísticas se leen de `addons/sourcemod/logs/`, o de `logs/<l4d2_server_id>/` cuando ese ajuste está definido, y se envían de uno en uno, diez segundos después de cada inicio de ronda. Cuando el sitio no responde, los archivos se quedan en el servidor y se intentan de nuevo en el siguiente inicio de ronda. Un archivo para el que el sitio respondió "not ready" se vuelve a enviar solo después de que cambia, o después de 30 minutos. Un archivo se borra del servidor de juego solo cuando el sitio lo indica.
 
 `l4d2_gameinfo_sync` envía los datos en vivo cada 5 segundos, con un timeout de conexión de 3 segundos y un timeout total de 5 segundos. Una solicitud de configuración, ronda, marcador, jugadores, chat del sitio o comandos no se envía mientras la anterior del mismo tipo sigue esperando, así que un sitio lento no las acumula. Cuando un módulo está desactivado en el sitio, sus solicitudes reciben `404` y los plugins las ignoran; el plugin de skins lo registra una sola vez.
+
+`l4d2_server_redirect` comprueba los equipos cada `l4d2_redirect_interval` segundos. Llama al sitio solo cuando los dos equipos están completos con jugadores humanos (`survivor_limit` supervivientes y `z_max_player_zombies` infectados) y al menos `l4d2_redirect_min_spectators` espectadores humanos esperan, una solicitud a la vez, con un timeout de conexión de 3 segundos y un timeout total de 5 segundos. De la respuesta toma los otros servidores del sitio que tienen dirección y plazas libres, en línea o no (un servidor vacío hiberna y deja de enviar el heartbeat, así que aparece desconectado; uno que nunca se conectó queda fuera) (dos equipos del `teamSize` que informa el sitio, 4 cuando no se sabe, menos los jugadores conectados allí) y muestra el que tiene más plazas libres, el primero de la lista del sitio en caso de empate, solo a los espectadores: su nombre, cuántos jugadores tiene y el `connect <dirección>` para escribir en la consola. No abre la ventana de conexión. El servidor se reconoce por `l4d2_server_id`, o por el identificador de `playstats_token` cuando ese ajuste está vacío, así que nunca se muestra a sí mismo. Cuando el sitio no responde, o el módulo del servidor en vivo está apagado, no muestra nada.
 
 El código compartido está en `scripting/include/l4d2_playstats_hub.inc`: las cvars compartidas, la solicitud con el token, y el heartbeat.
 
@@ -296,7 +304,7 @@ Linux y macOS:
 SPCOMP=~/sourcemod/addons/sourcemod/scripting/spcomp64 ./build.sh
 ```
 
-Ambos compilan cada archivo `.sp` de `left4dead2/addons/sourcemod/scripting/` directamente en `left4dead2/addons/sourcemod/plugins/`, y `l4d2_playstats_sync`, `l4d2_ranking` y `l4d2_show_patent_icon` en su carpeta `optional/`. Haz commit de los archivos `.smx` junto con las fuentes. Los archivos include estándar de SourceMod se toman de la carpeta `include` que está junto al compilador; define `SOURCEMOD_INCLUDE` si están en otro lugar.
+Ambos compilan cada archivo `.sp` de `left4dead2/addons/sourcemod/scripting/` directamente en `left4dead2/addons/sourcemod/plugins/`, y `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_server_redirect` y `l4d2_show_patent_icon` en su carpeta `optional/`. Haz commit de los archivos `.smx` junto con las fuentes. Los archivos include estándar de SourceMod se toman de la carpeta `include` que está junto al compilador; define `SOURCEMOD_INCLUDE` si están en otro lugar.
 
 La compilación es reproducible: las mismas fuentes y el mismo compilador dan los mismos bytes en Windows y en Linux. Para lograrlo, los scripts compilan en una carpeta temporal con rutas de include relativas, fijan la fecha y la hora de compilación que SourceMod incluye (`__DATE__` y `__TIME__`), escriben los plugins sin comprimir (`-z0`, porque zlib no comprime igual en todos los sistemas) y cada plugin define el tamaño de su pila con `#pragma dynamic` (si no, la estimación del compilador cambia de una ejecución a otra). Cada plugin también se compila una vez con `-E`, así que cualquier advertencia hace fallar la compilación.
 

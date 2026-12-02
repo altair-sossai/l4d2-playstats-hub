@@ -1,0 +1,19 @@
+"Phrases"
+{
+    "Tag"
+    {
+        "es"    "[{green}Servidores{default}]"
+    }
+    "ServerEmpty"
+    {
+        "es"    "El servidor {olive}{1}{default} está vacío ahora. ¿Quieres jugar en lugar de esperar? Escribe en la consola: {green}connect {2}"
+    }
+    "ServerOnePlayer"
+    {
+        "es"    "El servidor {olive}{1}{default} tiene solo 1 jugador conectado. ¿Quieres jugar en lugar de esperar? Escribe en la consola: {green}connect {2}"
+    }
+    "ServerPlayers"
+    {
+        "es"    "El servidor {olive}{1}{default} tiene solo {2} jugadores conectados. ¿Quieres jugar en lugar de esperar? Escribe en la consola: {green}connect {3}"
+    }
+}

@@ -32,7 +32,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | Módulo | Para qué sirve | Por defecto | Necesita | Plugin del servidor de juego |
 |---|---|---|---|---|
 | [Ranking y estadísticas](#ranking-y-estadísticas) | El ranking, las partidas, los jugadores y las temporadas. | Activado | | `l4d2_ranking` y `l4d2_show_patent_icon` (opcionales) |
-| [Servidor en vivo](#servidor-en-vivo) | La partida en curso en cada servidor de juego. | Activado | | `l4d2_gameinfo_sync` |
+| [Servidor en vivo](#servidor-en-vivo) | La partida en curso en cada servidor de juego. | Activado | | `l4d2_gameinfo_sync`; `l4d2_server_redirect` (opcional) |
 | [Chat del sitio](#chat-del-sitio) | Escribir en el chat del juego desde el sitio. | Desactivado | Servidor en vivo | `l4d2_gameinfo_sync` |
 | [Comandos remotos](#comandos-remotos) | Enviar comandos del sitio a un servidor de juego. | Desactivado | Servidor en vivo | `l4d2_gameinfo_sync` |
 | [Tienda de skins de armas](#tienda-de-skins-de-armas) | Gastar las estrellas de los MVP en skins de armas. | Desactivado | Ranking y estadísticas | `l4d2_weapon_skins` |
@@ -42,7 +42,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Solicitudes de baneo](#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado | Baneos | |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
-Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los seis plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
+Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los siete plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
 
 ## Activar o desactivar un módulo
 
@@ -90,7 +90,7 @@ Con el módulo desactivado, la primera página muestra un breve texto de bienven
 |---|---|
 | Para qué sirve | Sigue la partida en curso en cada servidor de juego, desde el navegador. |
 | Por defecto | Activado |
-| Necesita | `l4d2_gameinfo_sync` en los servidores de juego. |
+| Necesita | `l4d2_gameinfo_sync` en los servidores de juego. Opcional: `l4d2_server_redirect`, que avisa a los espectadores de un servidor lleno de otro servidor con plazas libres. |
 | Manual | [Servidor en vivo](manual/live-server.es.md), [Moderación > Conexiones de jugadores](manual/moderation.es.md#conexiones-de-jugadores) |
 
 **Servidor**, en el menú, abre la lista de servidores de juego, o la página en vivo cuando solo hay uno.

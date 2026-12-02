@@ -345,6 +345,37 @@ public class LivePluginApiTests
     }
 
     [TestMethod]
+    public async Task TheServerListGivesTheRedirectPluginTheAddressTheTeamSizeAndThePlayersOfEachServer()
+    {
+        using var factory = new LiveWebFactory();
+
+        var first = await factory.CreateServerAsync("First");
+        var second = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().CreateAsync("Second", "play.example.com:27016"));
+        using var firstClient = factory.ServerClient(first);
+        using var secondClient = factory.ServerClient(second);
+        using var visitor = factory.Client();
+
+        await firstClient.PutAsync("/api/game-info/scoreboard", LiveWebFactory.Json("""{"survivorScore":0,"infectedScore":0}"""));
+        await secondClient.PutAsync("/api/game-info/configuration", LiveWebFactory.Json("""{"teamSize":3,"name":"ZoneMod 3v3"}"""));
+        await secondClient.PutAsync("/api/game-info/players", LiveWebFactory.Json(Players));
+
+        factory.PassTheDelay();
+
+        var list = await visitor.GetFromJsonAsync<JsonElement>("/api/servers");
+        var withoutAddress = list.EnumerateArray().Single(server => server.GetProperty("publicId").GetString() == first.Server.PublicId);
+        var withAddress = list.EnumerateArray().Single(server => server.GetProperty("publicId").GetString() == second.Server.PublicId);
+
+        Assert.IsFalse(withoutAddress.TryGetProperty("address", out _));
+        Assert.IsFalse(withoutAddress.TryGetProperty("teamSize", out _));
+        Assert.AreEqual(0, withoutAddress.GetProperty("players").GetInt32());
+        Assert.AreEqual("Second", withAddress.GetProperty("name").GetString());
+        Assert.AreEqual("play.example.com:27016", withAddress.GetProperty("address").GetString());
+        Assert.AreEqual("Online", withAddress.GetProperty("state").GetString());
+        Assert.AreEqual(3, withAddress.GetProperty("teamSize").GetInt32());
+        Assert.AreEqual(3, withAddress.GetProperty("players").GetInt32());
+    }
+
+    [TestMethod]
     public async Task ThePluginReadsTheSiteChatOfItsOwnServer()
     {
         using var factory = new LiveWebFactory();

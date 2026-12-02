@@ -8,7 +8,7 @@ build_time='__TIME__="build"'
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 scripting="$root/left4dead2/addons/sourcemod/scripting"
 plugins="$root/left4dead2/addons/sourcemod/plugins"
-optional_plugins=" l4d2_playstats_sync l4d2_ranking l4d2_show_patent_icon "
+optional_plugins=" l4d2_playstats_sync l4d2_ranking l4d2_server_redirect l4d2_show_patent_icon "
 
 folder_of() {
     case "$optional_plugins" in
