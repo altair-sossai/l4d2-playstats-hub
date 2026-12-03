@@ -38,8 +38,14 @@ public class ServersController(
             return View("Live", await liveViewService.LiveAsync(servers[0], cancellationToken));
 
         var model = await liveViewService.ListAsync(cancellationToken);
+        if (cards)
+            return PartialView("_Cards", model);
 
-        return cards ? PartialView("_Cards", model) : View(model);
+        var playing = model.OnlyServerWithPlayers;
+        if (playing != null)
+            return RedirectToAction(nameof(Live), new { publicId = playing.Server.PublicId });
+
+        return View(model);
     }
 
     [HttpGet("/servers/{publicId}")]

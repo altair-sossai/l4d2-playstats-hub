@@ -18,7 +18,7 @@ La página **Servidor** muestra la partida en curso en cada uno de tus servidore
 
 ## Elegir un servidor
 
-Con un solo servidor de juego, **Servidor** abre directamente su página en vivo. Con dos o más, muestra una tarjeta por servidor con su estado, mapa, configuración, marcador y cantidad de jugadores, y, debajo del nombre, la descripción que el administrador escribió para él, si la hay, como para quién es el servidor. **Seguir** abre la página en vivo de ese servidor, y el botón de al lado copia el comando `connect`.
+Con un solo servidor de juego, **Servidor** abre directamente su página en vivo. Con dos o más, muestra una tarjeta por servidor con su estado, mapa, configuración, marcador y cantidad de jugadores, y, debajo del nombre, la descripción que el administrador escribió para él, si la hay, como para quién es el servidor. **Seguir** abre la página en vivo de ese servidor, y el botón de al lado copia el comando `connect`. Cuando solo uno de ellos tiene gente conectada, jugando o mirando, **Servidor** va directamente a la página en vivo de ese servidor; las tarjetas vuelven cuando dos o más servidores tienen gente, o ninguno.
 
 ![El selector de servidores con dos servidores de juego](../images/es/servers.webp)
 

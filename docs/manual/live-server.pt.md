@@ -18,7 +18,7 @@ A página **Servidor** mostra a partida em andamento em cada um dos seus servido
 
 ## Escolhendo um servidor
 
-Com um único servidor de jogo, **Servidor** abre direto a página ao vivo dele. Com dois ou mais, aparece um cartão para cada servidor com o estado, o mapa, a configuração, o placar e o número de jogadores, e, abaixo do nome, a descrição que o administrador escreveu para ele, se houver, como para quem o servidor é. **Acompanhar** abre a página ao vivo daquele servidor, e o botão ao lado copia o comando `connect`.
+Com um único servidor de jogo, **Servidor** abre direto a página ao vivo dele. Com dois ou mais, aparece um cartão para cada servidor com o estado, o mapa, a configuração, o placar e o número de jogadores, e, abaixo do nome, a descrição que o administrador escreveu para ele, se houver, como para quem o servidor é. **Acompanhar** abre a página ao vivo daquele servidor, e o botão ao lado copia o comando `connect`. Quando só um deles tem gente conectada, jogando ou assistindo, **Servidor** vai direto para a página ao vivo desse servidor; os cartões voltam quando dois ou mais servidores têm gente, ou nenhum tem.
 
 ![A escolha de servidor com dois servidores de jogo](../images/pt/servers.webp)
 

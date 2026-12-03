@@ -18,7 +18,7 @@ The **Server** page shows the match in progress on each of your game servers: th
 
 ## Choosing a server
 
-With one game server, **Server** opens its live page directly. With two or more, it shows a card for each server with its state, map, configuration, score and number of players, and, under the name, the description the administrator wrote for it, if any, such as who the server is for. **Watch** opens the live page of that server, and the button next to it copies the `connect` command.
+With one game server, **Server** opens its live page directly. With two or more, it shows a card for each server with its state, map, configuration, score and number of players, and, under the name, the description the administrator wrote for it, if any, such as who the server is for. **Watch** opens the live page of that server, and the button next to it copies the `connect` command. When only one of them has people connected, playing or spectating, **Server** goes straight to the live page of that server instead; the cards come back when two or more servers have people, or none has.
 
 ![The server picker with two game servers](../images/en/servers.webp)
 

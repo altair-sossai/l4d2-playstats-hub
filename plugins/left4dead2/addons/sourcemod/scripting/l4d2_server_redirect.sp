@@ -20,13 +20,14 @@
 #define HTTP_TIMEOUT 5
 #define STATE_LENGTH 32
 #define ADDRESS_LENGTH 128
+#define ACCOUNT_LENGTH 16
 
 public Plugin myinfo =
 {
     name        = "L4D2 - Server Redirect",
     author      = "Altair Sossai",
     description = "Tells the spectators of a full server about another server of L4D2 PlayStats Hub where they can play",
-    version     = "1.0.0",
+    version     = "1.1.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -37,11 +38,15 @@ ConVar
 
 Handle g_hTimer = null;
 
+StringMap g_hNotified = null;
+
 bool g_bRequestPending = false;
 
 public void OnPluginStart()
 {
     LoadTranslations("l4d2_server_redirect.phrases");
+
+    g_hNotified = new StringMap();
 
     PlayStatsHub_CreateConVars();
 
@@ -68,7 +73,7 @@ void StartTimer()
 
 Action Check_Timer(Handle timer)
 {
-    if (g_bRequestPending || !ShouldRedirect())
+    if (g_bRequestPending || !ShouldRedirect() || !HasPendingSpectator())
         return Plugin_Continue;
 
     HTTPRequest request = PlayStatsHub_CreateRequest(SERVERS_PATH);
@@ -149,8 +154,10 @@ void ShowServer(const char[] name, const char[] address, int players)
 {
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (!IsHumanInTeam(client, TEAM_SPECTATOR))
+        if (!IsPendingSpectator(client))
             continue;
+
+        MarkNotified(client);
 
         if (players <= 0)
         {
@@ -166,6 +173,49 @@ void ShowServer(const char[] name, const char[] address, int players)
 
         CPrintToChat(client, "%T %T", "Tag", client, "ServerPlayers", client, name, players, address);
     }
+}
+
+bool HasPendingSpectator()
+{
+    for (int client = 1; client <= MaxClients; client++)
+    {
+        if (IsPendingSpectator(client))
+            return true;
+    }
+
+    return false;
+}
+
+bool IsPendingSpectator(int client)
+{
+    if (!IsHumanInTeam(client, TEAM_SPECTATOR))
+        return false;
+
+    char account[ACCOUNT_LENGTH];
+    if (!GetAccountKey(client, account, sizeof(account)))
+        return false;
+
+    bool notified;
+
+    return !g_hNotified.GetValue(account, notified);
+}
+
+void MarkNotified(int client)
+{
+    char account[ACCOUNT_LENGTH];
+    if (GetAccountKey(client, account, sizeof(account)))
+        g_hNotified.SetValue(account, true);
+}
+
+bool GetAccountKey(int client, char[] account, int maxlength)
+{
+    int accountId = GetSteamAccountID(client);
+    if (accountId <= 0)
+        return false;
+
+    IntToString(accountId, account, maxlength);
+
+    return true;
 }
 
 bool ShouldRedirect()

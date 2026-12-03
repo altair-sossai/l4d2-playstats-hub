@@ -60,6 +60,75 @@ public class LivePagesTests
     }
 
     [TestMethod]
+    public async Task WhenOnlyOneServerHasPlayersTheListGoesStraightToIt()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client();
+
+        await factory.CompleteSetupAsync();
+        await factory.CreateServerAsync("First");
+
+        var second = await factory.CreateServerAsync("Second");
+
+        await factory.RunAsync(services =>
+        {
+            services.GetRequiredService<ILiveDataService>().UpdatePlayers(second.Server, new PlayersCommand
+            {
+                Spectators = [new LivePlayer { CommunityId = "76561198000000003", Name = "CarolTheSpectator" }]
+            });
+
+            return Task.CompletedTask;
+        });
+
+        factory.PassTheDelay();
+
+        var list = await client.GetAsync("/servers");
+        var cards = await client.GetAsync("/servers?cards=true");
+
+        Assert.AreEqual(HttpStatusCode.Redirect, list.StatusCode);
+        Assert.AreEqual("/servers/second", list.Headers.Location?.OriginalString);
+        Assert.AreEqual(HttpStatusCode.OK, cards.StatusCode);
+        Assert.Contains("/servers/first", await cards.Content.ReadAsStringAsync());
+    }
+
+    [TestMethod]
+    public async Task WhenSeveralServersHavePlayersTheVisitorStillPicks()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client();
+
+        await factory.CompleteSetupAsync();
+
+        var first = await factory.CreateServerAsync("First");
+        var second = await factory.CreateServerAsync("Second");
+
+        await factory.RunAsync(services =>
+        {
+            var live = services.GetRequiredService<ILiveDataService>();
+
+            live.UpdatePlayers(first.Server, new PlayersCommand
+            {
+                Survivors = [new LiveSurvivor { CommunityId = "76561198000000001", Name = "AliceTheSurvivor", IsPlayerAlive = true, PermanentHealth = 80 }]
+            });
+            live.UpdatePlayers(second.Server, new PlayersCommand
+            {
+                Spectators = [new LivePlayer { CommunityId = "76561198000000003", Name = "CarolTheSpectator" }]
+            });
+
+            return Task.CompletedTask;
+        });
+
+        factory.PassTheDelay();
+
+        var list = await client.GetAsync("/servers");
+        var body = await list.Content.ReadAsStringAsync();
+
+        Assert.AreEqual(HttpStatusCode.OK, list.StatusCode);
+        Assert.Contains("/servers/first", body);
+        Assert.Contains("/servers/second", body);
+    }
+
+    [TestMethod]
     public async Task AnUnknownOrDisabledServerIsNotFound()
     {
         using var factory = new LiveWebFactory();
@@ -119,7 +188,7 @@ public class LivePagesTests
         var secondPage = await client.GetStringAsync("/servers/second");
         var header = await client.GetStringAsync("/servers/first/header");
         var players = await client.GetStringAsync("/servers/first/players");
-        var cards = await client.GetStringAsync("/servers");
+        var cards = await client.GetStringAsync("/servers?cards=true");
 
         Assert.Contains("ZoneMod v2.9", firstPage);
         Assert.Contains("AliceTheSurvivor", firstPage);
