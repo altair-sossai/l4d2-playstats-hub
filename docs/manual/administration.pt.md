@@ -207,16 +207,17 @@ Em **Administrador dos servidores de jogo**, marque as flags do SourceMod do jog
 
 | Flag | Nome | O que permite nos servidores do L4D2 Competitive Rework |
 |---|---|---|
-| `b` | Admin genérico | O menu de admin (`!admin`), `sm_who` e o que os plugins dão a qualquer admin |
-| `c` | Expulsar | Expulsar jogadores, movê-los entre as equipes (`!swap`, `!swapto`, `!swapteams`), `!fix` e `!slots` |
-| `d` | Banir | Banir, forçar um início ou uma pausa, posicionar o Tank e a Witch e registrar casters; a página ao vivo mostra o jogador como admin |
-| `g` | Trocar mapa | Trocar o mapa (`!map`), os comandos do mix e as próximas campanhas |
-| `i` | Configs | Executar arquivos de config e forçar ou descarregar um modo de partida (`!forcematch`, `!resetmatch`) |
+| `b` | Admin genérico | O menu de admin (`!admin`), `sm_who` e o que os plugins dão a qualquer admin; a página ao vivo mostra o jogador como admin |
+| `c` | Expulsar | Expulsar jogadores, movê-los entre as equipes (`!swap`, `!swapto`, `!swapteams`) e `!slots` |
+| `d` | Banir | Banir, forçar um início ou uma pausa, posicionar o Tank e a Witch e registrar casters |
+| `f` | Matar | Matar jogadores, escolher o Tank (`!givetank`, `!tankshuffle`) e o `!fix` sem votação |
+| `g` | Trocar mapa | Trocar o mapa (`!map`), os comandos do mix, as próximas campanhas e a lista de campanhas (`!listcampaigns`, `!refreshcampaigns`) |
+| `i` | Configs | Executar arquivos de config, forçar ou descarregar um modo de partida (`!forcematch`, `!resetmatch`) e ligar ou desligar as skins de armas (`!skin`) |
 | `j` | Chat | Mensagens de admin, mute de voz e bloqueio de chat |
 | `k` | Votações | Iniciar votações |
-| `z` | Root | Tudo, incluindo as flags que os plugins pedirem; `!aac`, `!skin` e `!crash` precisam dela |
+| `z` | Root | Tudo, incluindo as flags que os plugins pedirem; `!aac` e `!crash` precisam dela |
 
-As outras flags são `a` (vaga reservada), `e` (tirar banimento), `f` (matar), `h` (variáveis do servidor), `l` (senha), `m` (RCON), `n` (cheats) e `o` a `t` (flags personalizadas, livres para os plugins que pedirem). **Root** marca só `z`, que já dá tudo; **Admin completo** marca todas as flags padrão de `a` a `n`; **Limpar** desmarca todas. A **Imunidade**, de 0 a 100, impede um admin de expulsar, banir ou matar um admin com imunidade maior; valores iguais seguem o `sm_immunity_mode` do servidor. Os grupos do SourceMod não são usados: cada administrador tem as suas próprias flags.
+As outras flags são `a` (vaga reservada), `e` (tirar banimento), `h` (variáveis do servidor), `l` (senha), `m` (RCON), `n` (cheats) e `o` a `t` (flags personalizadas, livres para os plugins que pedirem). **Root** marca só `z`, que já dá tudo; **Admin completo** marca todas as flags padrão de `a` a `n`; **Limpar** desmarca todas. A **Imunidade**, de 0 a 100, impede um admin de expulsar, banir ou matar um admin com imunidade maior; valores iguais seguem o `sm_immunity_mode` do servidor. Os grupos do SourceMod não são usados: cada administrador tem as suas próprias flags.
 
 Uma mudança chega aos servidores na hora pelo módulo do [servidor ao vivo](live-server.pt.md), e o plugin também lê a lista quando um mapa começa e a cada cinco minutos. Cada servidor guarda uma cópia da lista em `addons/sourcemod/data`, usada quando o site não responde.
 

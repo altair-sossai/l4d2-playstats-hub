@@ -63,7 +63,7 @@ public Plugin myinfo =
 	name = "L4D2 Weapon Skins",
 	author = "Altair Sossai",
 	description = "Lets players use the custom weapon skins they bought in the skin shop, downloaded through FastDL",
-	version = "4.1.0",
+	version = "4.1.1",
 	url = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -354,7 +354,7 @@ void OnEnabledChanged(ConVar convar, const char[] oldValue, const char[] newValu
 
 bool IsAdmin(int client)
 {
-	return CheckCommandAccess(client, "sm_weaponskins_admin", ADMFLAG_ROOT, true);
+	return CheckCommandAccess(client, "sm_weaponskins_admin", ADMFLAG_CONFIG, true);
 }
 
 void ToggleSkins(int client, bool enabled)
@@ -706,7 +706,7 @@ void SelectDefault(int client, int args, int weaponArg)
 
 bool HasPreviewAccess(int client)
 {
-	return g_hPreviewAll.BoolValue && client > 0 && CheckCommandAccess(client, "sm_weaponskins_admin", ADMFLAG_ROOT, true);
+	return g_hPreviewAll.BoolValue && client > 0 && IsAdmin(client);
 }
 
 bool CanChangeNow(int client)

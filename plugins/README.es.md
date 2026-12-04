@@ -125,7 +125,7 @@ Puedes cambiar (cada línea está desactivada en el archivo, y el plugin usa el 
 | `weapon_skins_kick_no_downloads` | `l4d2_weapon_skins` | `0` | `0` o `1` | Expulsa a los jugadores cuyo juego se niega a descargar los archivos del servidor (`cl_allowdownload 0`, o `cl_downloadfilter` distinto de `all` o `nosounds`). Con `0` juegan, y mientras uno de ellos esté en el servidor las skins quedan desactivadas en tercera persona para todos. |
 | `weapon_skins_pile_radius` | `l4d2_weapon_skins` | `120.0` | `0` o más | Radio, en unidades del juego, usado para encontrar armas principales tiradas cerca unas de otras. |
 | `weapon_skins_pile_max` | `l4d2_weapon_skins` | `3` | `0` o más | Máximo de armas principales tiradas que se mantienen dentro de ese radio; las más antiguas se eliminan. `0` lo desactiva. |
-| `weapon_skins_preview_all` | `l4d2_weapon_skins` | `0` | `0` o `1` | Modo de prueba: todas las skins se descargan a partir del próximo mapa, y los admins root pueden usar cualquiera sin comprarla y fuera del ready-up. Deja `0` en un servidor público. |
+| `weapon_skins_preview_all` | `l4d2_weapon_skins` | `0` | `0` o `1` | Modo de prueba: todas las skins se descargan a partir del próximo mapa, y los admins con el flag config (`i`) o root pueden usar cualquiera sin comprarla y fuera del ready-up. Deja `0` en un servidor público. |
 
 Dónde definirlos:
 
@@ -219,7 +219,9 @@ Las skins que un jugador puede elegir vienen del sitio: `weapon_skins.cfg` asoci
 | `sm_ranking` (`!ranking`) | Todos | Abre la página del ranking dentro del juego. |
 | `sm_comandos`, `sm_commands` (`!comandos`, `!commands`) | Todos | Abre la página con los comandos del servidor dentro del juego. |
 | `sm_skin`, `sm_skins` (`!skin`) | Todos | `!skin` muestra la ayuda; `!skin next`, `!skin prev`, `!skin <name>` y `!skin default` eligen la skin del arma en la mano, o del arma indicada después; `!skin status` muestra las monedas y las skins que tienes. Los supervivientes cambian de skin durante el ready-up. |
-| `sm_skin on`, `sm_skin off`, `sm_skin test <skin\|default> [weapon]` | Admins con el flag root; `on` y `off` también desde la consola del servidor | `on` y `off` tienen prioridad sobre `weapon_skins_enabled` hasta que el plugin se carga de nuevo (un reinicio, o un modo de partida que recarga los plugins). `test` prueba una skin en ti mismo hasta que cambia el mapa, sin comprarla. El acceso se puede cambiar con el override `sm_weaponskins_admin` en `addons/sourcemod/configs/admin_overrides.cfg`. |
+| `sm_skin on`, `sm_skin off`, `sm_skin test <skin\|default> [weapon]` | Admins con el flag config (`i`) o root; `on` y `off` también desde la consola del servidor | `on` y `off` tienen prioridad sobre `weapon_skins_enabled` hasta que el plugin se carga de nuevo (un reinicio, o un modo de partida que recarga los plugins). `test` prueba una skin en ti mismo hasta que cambia el mapa, sin comprarla. El acceso se puede cambiar con el override `sm_weaponskins_admin` en `addons/sourcemod/configs/admin_overrides.cfg`. |
+
+La página en vivo del sitio marca como admin a todo jugador con el flag generic (`b`) o root. Para cambiarlo, usa el override `sm_playstats_live_admin` en `addons/sourcemod/configs/admin_overrides.cfg`.
 
 ## Verificar la instalación
 

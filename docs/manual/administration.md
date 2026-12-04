@@ -207,16 +207,17 @@ Under **Administrator of the game servers**, tick the SourceMod flags of the pla
 
 | Flag | Name | What it allows on the servers of L4D2 Competitive Rework |
 |---|---|---|
-| `b` | Generic admin | The admin menu (`!admin`), `sm_who` and what plugins give to any admin |
-| `c` | Kick | Kicking players, moving them between teams (`!swap`, `!swapto`, `!swapteams`), `!fix` and `!slots` |
-| `d` | Ban | Banning, forcing a start or a pause, placing the Tank and the Witch and registering casters; the live page shows the player as an admin |
-| `g` | Change map | Changing the map (`!map`), the mix commands and the next campaigns |
-| `i` | Configs | Running config files and forcing or unloading a match mode (`!forcematch`, `!resetmatch`) |
+| `b` | Generic admin | The admin menu (`!admin`), `sm_who` and what plugins give to any admin; the live page shows the player as an admin |
+| `c` | Kick | Kicking players, moving them between teams (`!swap`, `!swapto`, `!swapteams`) and `!slots` |
+| `d` | Ban | Banning, forcing a start or a pause, placing the Tank and the Witch and registering casters |
+| `f` | Slay | Slaying players, choosing the Tank (`!givetank`, `!tankshuffle`) and `!fix` without a vote |
+| `g` | Change map | Changing the map (`!map`), the mix commands, the next campaigns and the campaign list (`!listcampaigns`, `!refreshcampaigns`) |
+| `i` | Configs | Running config files, forcing or unloading a match mode (`!forcematch`, `!resetmatch`) and turning the weapon skins on or off (`!skin`) |
 | `j` | Chat | Admin messages, mutes and gags |
 | `k` | Votes | Starting votes |
-| `z` | Root | Everything, including the flags that plugins ask for; `!aac`, `!skin` and `!crash` need it |
+| `z` | Root | Everything, including the flags that plugins ask for; `!aac` and `!crash` need it |
 
-The other flags are `a` (reserved slot), `e` (unban), `f` (slay), `h` (server variables), `l` (password), `m` (RCON), `n` (cheats) and `o` to `t` (custom flags, free for plugins that ask for them). **Root** ticks only `z`, which already gives everything; **Full admin** ticks every standard flag from `a` to `n`; **Clear** unticks them all. The **Immunity**, from 0 to 100, keeps an admin from kicking, banning or slaying an admin with a higher immunity; equal values follow `sm_immunity_mode` of the server. SourceMod groups are not used: each administrator has their own flags.
+The other flags are `a` (reserved slot), `e` (unban), `h` (server variables), `l` (password), `m` (RCON), `n` (cheats) and `o` to `t` (custom flags, free for plugins that ask for them). **Root** ticks only `z`, which already gives everything; **Full admin** ticks every standard flag from `a` to `n`; **Clear** unticks them all. The **Immunity**, from 0 to 100, keeps an admin from kicking, banning or slaying an admin with a higher immunity; equal values follow `sm_immunity_mode` of the server. SourceMod groups are not used: each administrator has their own flags.
 
 A change reaches the servers at once through the [live server](live-server.md) module, and the plugin also reads the list when a map starts and every five minutes. Each server keeps a copy of the list in `addons/sourcemod/data`, used when the site cannot be reached.
 

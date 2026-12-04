@@ -21,13 +21,14 @@
 
 #define GAMEINFO_HTTP_CONNECT_TIMEOUT 3
 #define GAMEINFO_HTTP_TIMEOUT 5
+#define GAMEINFO_ADMIN_OVERRIDE "sm_playstats_live_admin"
 
 public Plugin myinfo =
 {
     name        = "L4D2 - Game Info Sync",
     author      = "Altair Sossai",
     description = "Sends the live match to L4D2 PlayStats Hub: scoreboard, players, events and chat",
-    version     = "2.0.2",
+    version     = "2.0.3",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -413,7 +414,7 @@ Action Say_Callback(int client, char[] command, int args)
     GetClientName(client, name, sizeof(name));
     jObject.SetString("name", name);
 
-    jObject.SetBool("isAdmin", CheckCommandAccess(client, "sm_ban", ADMFLAG_BAN));
+    jObject.SetBool("isAdmin", IsAdmin(client));
 
     jObject.SetString("message", message);
 
@@ -422,6 +423,11 @@ Action Say_Callback(int client, char[] command, int args)
     request.Put(jObject, DoNothing, jObject);
 
     return Plugin_Continue; 
+}
+
+bool IsAdmin(int client)
+{
+    return CheckCommandAccess(client, GAMEINFO_ADMIN_OVERRIDE, ADMFLAG_GENERIC, true);
 }
 
 void RoundStart_Event(Handle event, const char[] name, bool dontBroadcast)
@@ -703,7 +709,7 @@ void SendPlayers()
         GetClientName(client, name, sizeof(name));
         player.SetString("name", name);
 
-        player.SetBool("isAdmin", CheckCommandAccess(client, "sm_ban", ADMFLAG_BAN));
+        player.SetBool("isAdmin", IsAdmin(client));
 
         if (team == L4D2Team_Survivor || team == L4D2Team_Infected)
             player.SetFloat("latency", GetClientLatency(client, NetFlow_Both));
