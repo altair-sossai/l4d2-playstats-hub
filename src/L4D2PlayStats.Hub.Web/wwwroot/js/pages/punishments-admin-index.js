@@ -124,7 +124,12 @@ $(function () {
             if (player) {
                 $('#punishment-player').val(player.communityId).trigger('input');
                 $('#punishment-match').val(match.id);
-                $('#punishment-applies').val(match.appliesAt);
+                var $applies = $('#punishment-applies');
+
+                if (match.appliesAt > $applies.attr('max'))
+                    $applies.attr('max', match.appliesAt);
+
+                $applies.val(match.appliesAt);
             }
 
             $saveModal.modal('show');

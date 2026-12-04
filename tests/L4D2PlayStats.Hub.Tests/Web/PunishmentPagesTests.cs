@@ -137,6 +137,25 @@ public class PunishmentPagesTests
     }
 
     [TestMethod]
+    public async Task AMatchDatedAfterNowGivesAPunishmentDateThatCanBeSaved()
+    {
+        using var factory = await CreateAsync();
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        var credentials = await factory.CreateServerAsync();
+        using var server = factory.ServerClient(credentials);
+
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c5m1_waterfront", DateTime.UtcNow.AddHours(3), 1, 300, 200));
+
+        using var matches = JsonDocument.Parse(await administrator.GetStringAsync($"{Admin}/matches"));
+        var appliesAt = matches.RootElement.GetProperty("matches")[0].GetProperty("appliesAt").GetString()!;
+        var saved = await PostAsync(administrator, "save", new Dictionary<string, string> { ["communityId"] = StatisticsBuilder.PlayerA1.ToString(CultureInfo.InvariantCulture), ["points"] = "30", ["reason"] = Reason, ["appliesAt"] = appliesAt });
+
+        Assert.AreEqual(2, matches.RootElement.GetProperty("total").GetInt32());
+        Assert.AreEqual(HttpStatusCode.Redirect, saved.StatusCode);
+        Assert.AreEqual(1, await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Punishments.CountAsync()));
+    }
+
+    [TestMethod]
     public async Task OnlyTheAdministratorsReachThePunishments()
     {
         using var factory = await CreateAsync();

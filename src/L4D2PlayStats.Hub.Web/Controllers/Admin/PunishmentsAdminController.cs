@@ -70,6 +70,7 @@ public class PunishmentsAdminController(
     {
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var matches = await matchQuery.SummariesAsync(new MatchFilter { Page = page, PageSize = AppConsts.PunishmentsMatchesPageSize }, cancellationToken);
+        var now = clock.UtcNow;
 
         return Json(new
         {
@@ -81,7 +82,7 @@ public class PunishmentsAdminController(
                 match.Id,
                 Label = MatchDisplay.Label(match.Id, match.LastMapAt, match.Campaign, Score(match, MatchTeamCode.A), Score(match, MatchTeamCode.B), timeZone),
                 Server = match.Server.Name,
-                AppliesAt = ChampionshipDates.Input(match.LastMapAt, timeZone)
+                AppliesAt = ChampionshipDates.Input(match.LastMapAt < now ? match.LastMapAt : now, timeZone)
             })
         });
     }
