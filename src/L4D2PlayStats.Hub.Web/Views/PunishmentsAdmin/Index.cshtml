@@ -121,6 +121,9 @@
                             <button type="button" class="btn btn-default" data-player-picker="#punishment-player" title="@L["Search for a player"]" aria-label="@L["Search for a player"]">
                                 <span class="glyphicon glyphicon-search"></span>
                             </button>
+                            <button type="button" class="btn btn-default" data-punishment-match-picker="" title="@L["Choose from a match"]" aria-label="@L["Choose from a match"]">
+                                <span class="glyphicon glyphicon-list"></span>
+                            </button>
                         </span>
                     </div>
                 </div>
@@ -131,13 +134,24 @@
                         <input class="form-control" id="punishment-points" name="points" type="number" min="1" max="@CoreConsts.MaxScore" required>
                     </div>
                     <div class="col-sm-6 form-group">
-                        <label for="punishment-applies">@L["Counts from"] @FieldHelp.Tip(L["The punishment counts in the season, the year and all time that hold this date. Use a past date to punish in a ranking that is already over."])</label>
+                        <label for="punishment-applies">@L["Punishment date"] @FieldHelp.Tip(L["When the punishment happened. It counts only in the season, the year and all time that hold this date, so a past date punishes in a ranking that is already over."])</label>
                         <input class="form-control" id="punishment-applies" name="appliesAt" type="datetime-local" max="@Model.Now" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="punishment-reason">@L["Reason"] @FieldHelp.Tip(L["Up to 300 characters. Everyone reads it on the page of the player."])</label>
-                    <textarea class="form-control" id="punishment-reason" name="reason" rows="2" required maxlength="@CoreConsts.PunishmentReasonMaxLength"></textarea>
+                    <label for="punishment-reason-choice">@L["Reason"] @FieldHelp.Tip(L["Everyone reads it on the page of the player. Choose Other to write your own, up to 300 characters."])</label>
+                    <select class="form-control" id="punishment-reason-choice" name="reasonChoice" required>
+                        <option value="">@L["Choose a reason"]</option>
+                        @foreach (var reason in AppConsts.PunishmentReasons)
+                        {
+                            <option value="@reason">@L[reason]</option>
+                        }
+                        <option value="@AppConsts.PunishmentReasonOther">@L["Punishment.OtherReason"]</option>
+                    </select>
+                </div>
+                <div class="form-group" id="punishment-reason-group">
+                    <label for="punishment-reason" class="sr-only">@L["Reason"]</label>
+                    <textarea class="form-control" id="punishment-reason" name="reason" rows="2" maxlength="@CoreConsts.PunishmentReasonMaxLength" placeholder="@L["Why is the player punished?"]"></textarea>
                 </div>
                 <div class="form-group" style="margin-bottom: 0">
                     <label for="punishment-match">@L["Match"] @FieldHelp.Tip(L["Optional. The number of the match where it happened, as in the address of the match page."])</label>
@@ -181,10 +195,34 @@
     </div>
 </div>
 
+<div class="modal fade" id="punishment-match-modal" tabindex="-1" role="dialog" aria-labelledby="punishment-match-title">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="punishment-match-title">@L["Choose a match"]</h4>
+            </div>
+            <div class="modal-body">
+                <div class="list-group pp-list punishment-match-list"></div>
+                <div class="pp-footer">
+                    <small class="text-muted punishment-match-count"></small>
+                    <button type="button" class="btn btn-default btn-sm punishment-match-more">@L["Load more"]</button>
+                </div>
+                <small class="text-muted" style="display: block; margin-top: 8px">@L["The newest matches first. Choose one, then the player among those who played it: the match and its date are filled in too."]</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @await Html.PartialAsync("_DetailsModal")
 @await Html.PartialAsync("_PlayerPickerModal")
 
 @section Scripts {
-    <script type="application/json" id="punishments-admin-index-config">{ "texts": { "Punish a player": @Json.Serialize(L["Punish a player"].Value), "Edit the punishment": @Json.Serialize(L["Edit the punishment"].Value), "Take these experience points from the player? The rankings are calculated again and the player is told about it.": @Json.Serialize(L["Take these experience points from the player? The rankings are calculated again and the player is told about it."].Value), "Save the changes to this punishment? The rankings are calculated again.": @Json.Serialize(L["Save the changes to this punishment? The rankings are calculated again."].Value), "Revoke the punishment": @Json.Serialize(L["Revoke the punishment"].Value), "Hide the punishment": @Json.Serialize(L["Hide the punishment"].Value), "Delete the punishment": @Json.Serialize(L["Delete the punishment"].Value), "The player gets the points back. The punishment stays on the page of the player, marked as revoked.": @Json.Serialize(L["The player gets the points back. The punishment stays on the page of the player, marked as revoked."].Value), "The player gets the points back, if the punishment still counted. Only the administrators see it from now on.": @Json.Serialize(L["The player gets the points back, if the punishment still counted. Only the administrators see it from now on."].Value), "The punishment is erased for good and the player gets the points back, if it still counted. This cannot be undone.": @Json.Serialize(L["The punishment is erased for good and the player gets the points back, if it still counted. This cannot be undone."].Value), "Revoke this punishment?": @Json.Serialize(L["Revoke this punishment?"].Value), "Hide this punishment?": @Json.Serialize(L["Hide this punishment?"].Value), "Delete this punishment for good?": @Json.Serialize(L["Delete this punishment for good?"].Value), "Revoke": @Json.Serialize(L["Revoke"].Value), "Hide": @Json.Serialize(L["Hide"].Value), "Delete": @Json.Serialize(L["Delete"].Value) }, "values": { "addQuery": @Json.Serialize(AppConsts.PunishmentsAddQuery), "adminUrl": @Json.Serialize(AppConsts.PunishmentsAdminUrl), "defaultPoints": @Model.DefaultPoints, "now": @Json.Serialize(Model.Now) } }</script>
+    <script type="application/json" id="punishments-admin-index-config">{ "texts": { "Punish a player": @Json.Serialize(L["Punish a player"].Value), "Edit the punishment": @Json.Serialize(L["Edit the punishment"].Value), "Take these experience points from the player? The rankings are calculated again and the player is told about it.": @Json.Serialize(L["Take these experience points from the player? The rankings are calculated again and the player is told about it."].Value), "Save the changes to this punishment? The rankings are calculated again.": @Json.Serialize(L["Save the changes to this punishment? The rankings are calculated again."].Value), "Revoke the punishment": @Json.Serialize(L["Revoke the punishment"].Value), "Hide the punishment": @Json.Serialize(L["Hide the punishment"].Value), "Delete the punishment": @Json.Serialize(L["Delete the punishment"].Value), "The player gets the points back. The punishment stays on the page of the player, marked as revoked.": @Json.Serialize(L["The player gets the points back. The punishment stays on the page of the player, marked as revoked."].Value), "The player gets the points back, if the punishment still counted. Only the administrators see it from now on.": @Json.Serialize(L["The player gets the points back, if the punishment still counted. Only the administrators see it from now on."].Value), "The punishment is erased for good and the player gets the points back, if it still counted. This cannot be undone.": @Json.Serialize(L["The punishment is erased for good and the player gets the points back, if it still counted. This cannot be undone."].Value), "Revoke this punishment?": @Json.Serialize(L["Revoke this punishment?"].Value), "Hide this punishment?": @Json.Serialize(L["Hide this punishment?"].Value), "Delete this punishment for good?": @Json.Serialize(L["Delete this punishment for good?"].Value), "Revoke": @Json.Serialize(L["Revoke"].Value), "Hide": @Json.Serialize(L["Hide"].Value), "Delete": @Json.Serialize(L["Delete"].Value), "Loading matches...": @Json.Serialize(L["Loading matches..."].Value), "No matches found.": @Json.Serialize(L["No matches found."].Value), "Could not load the matches. Close and try again.": @Json.Serialize(L["Could not load the matches. Close and try again."].Value), "{0} of {1} matches": @Json.Serialize(L["{0} of {1} matches"].Value), "The players of match #{0}.": @Json.Serialize(L["The players of match #{0}."].Value) }, "values": { "addQuery": @Json.Serialize(AppConsts.PunishmentsAddQuery), "adminUrl": @Json.Serialize(AppConsts.PunishmentsAdminUrl), "defaultPoints": @Model.DefaultPoints, "now": @Json.Serialize(Model.Now), "matchesUrl": @Json.Serialize(AppConsts.PunishmentsMatchesUrl), "otherReason": @Json.Serialize(AppConsts.PunishmentReasonOther) } }</script>
     <script src="~/js/pages/punishments-admin-index.js" asp-append-version="true"></script>
 }

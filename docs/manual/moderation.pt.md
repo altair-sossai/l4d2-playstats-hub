@@ -23,10 +23,10 @@ Abra **Administração > Punições** (`/admin/punishments`). A página mostra q
 Para punir um jogador:
 
 1. Clique em **Adicionar**, ou em **Punir** ao lado de **Punição** na página do jogador, que abre o mesmo formulário com o jogador preenchido.
-2. Escolha o jogador pelo Steam ID, pelo link do perfil ou pelo botão de busca.
+2. Escolha o jogador pelo Steam ID, pelo link do perfil ou pelo botão de busca. O botão de lista ao lado abre as partidas mais recentes: escolha uma e depois o jogador entre os que jogaram nela, e a **Partida** e a **Data da punição** também são preenchidas.
 3. Digite a **Experiência perdida**, de 1 a 10000. O padrão vem de [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking).
-4. Escolha **Vale a partir de**: a data da punição, que não pode estar no futuro. Uma data passada pune em um ranking que já terminou.
-5. Escreva o **Motivo**, com até 300 caracteres. Todos o leem na página do jogador.
+4. Escolha a **Data da punição**: quando ela aconteceu, que não pode estar no futuro. A punição conta só nos rankings que contêm essa data, então uma data passada pune em um ranking que já terminou.
+5. Escolha o **Motivo**: **Rage quit (RQ): abandonou a partida**, **Jogador sendo tóxico**, ou **Outros** para escrever o seu, com até 300 caracteres. Todos o leem na página do jogador, no idioma do administrador que salvou.
 6. Se quiser, digite o número da **Partida** em que aconteceu.
 
 Os rankings são calculados de novo e o jogador recebe uma notificação.

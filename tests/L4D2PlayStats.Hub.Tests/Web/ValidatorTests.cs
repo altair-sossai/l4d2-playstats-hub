@@ -131,6 +131,14 @@ public class ValidatorTests
     }
 
     [TestMethod]
+    public void APresetReasonNeedsNoTextButOtherDoes()
+    {
+        Assert.IsNull(Error(new PunishmentFormValidator(), new PunishmentForm { Id = 3, Points = 1, ReasonChoice = WebConsts.PunishmentReasons[0], AppliesAt = "2026-12-04T10:00" }));
+        Assert.AreEqual(WebConsts.PunishmentReasonRequiredMessage, Error(new PunishmentFormValidator(), new PunishmentForm { Id = 3, Points = 1, ReasonChoice = WebConsts.PunishmentReasonOther, Reason = " ", AppliesAt = "2026-12-04T10:00" }));
+        Assert.AreEqual(WebConsts.PunishmentReasonRequiredMessage, Error(new PunishmentFormValidator(), new PunishmentForm { Id = 3, Points = 1, ReasonChoice = "Unknown", Reason = "Left", AppliesAt = "2026-12-04T10:00" }));
+    }
+
+    [TestMethod]
     [DataRow(null, true)]
     [DataRow(-1, false)]
     [DataRow(0, false)]

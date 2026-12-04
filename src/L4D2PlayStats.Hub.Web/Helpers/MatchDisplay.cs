@@ -1,3 +1,4 @@
+using System.Globalization;
 using SiteClock = L4D2PlayStats.Hub.Core.Modules.Settings.Helpers.SiteTime;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
@@ -19,6 +20,11 @@ public static class MatchDisplay
         var local = SiteTime(utc, timeZone);
 
         return local == null ? string.Empty : $"{local.Value:d} {local.Value.ToString(AppConsts.ShortTimeFormat)}";
+    }
+
+    public static string Label(int matchId, DateTime playedAtUtc, string? campaign, int teamAScore, int teamBScore, TimeZoneInfo timeZone)
+    {
+        return $"#{matchId} · {Display.DateTime(playedAtUtc, timeZone)} · {campaign ?? "?"} · {teamAScore.ToString("N0", CultureInfo.CurrentCulture)} × {teamBScore.ToString("N0", CultureInfo.CurrentCulture)}";
     }
 
     public static string Elapsed(TimeSpan? elapsed)

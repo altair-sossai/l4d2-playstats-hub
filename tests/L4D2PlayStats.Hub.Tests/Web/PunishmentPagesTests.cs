@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net;
+using System.Text.Json;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Punishments;
 using L4D2PlayStats.Hub.Core.Modules.Punishments.Enums;
@@ -7,6 +8,7 @@ using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Web;
 
@@ -101,6 +103,40 @@ public class PunishmentPagesTests
     }
 
     [TestMethod]
+    public async Task APresetReasonIsSavedInTheLanguageOfTheAdministrator()
+    {
+        using var factory = await CreateAsync();
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        var saved = await PostAsync(administrator, "save", new Dictionary<string, string> { ["communityId"] = StatisticsBuilder.PlayerA1.ToString(CultureInfo.InvariantCulture), ["points"] = "30", ["reasonChoice"] = WebConsts.PunishmentReasons[1], ["reason"] = "ignored", ["appliesAt"] = Yesterday() });
+
+        Assert.AreEqual(HttpStatusCode.Redirect, saved.StatusCode);
+        Assert.AreEqual(WebConsts.PunishmentReasons[1], (await SingleAsync(factory)).Reason);
+        Assert.Contains($"<option value=\"{WebConsts.PunishmentReasonOther}\">", await administrator.GetStringAsync(Admin));
+    }
+
+    [TestMethod]
+    public async Task APlayerIsChosenFromTheMatchesOfTheSite()
+    {
+        using var factory = await CreateAsync();
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        using var matches = JsonDocument.Parse(await administrator.GetStringAsync($"{Admin}/matches"));
+        var match = matches.RootElement.GetProperty("matches")[0];
+        var matchId = match.GetProperty("id").GetInt32();
+
+        using var players = JsonDocument.Parse(await administrator.GetStringAsync($"{Admin}/matches/{matchId}/players"));
+        var ids = players.RootElement.GetProperty("players").EnumerateArray().Select(player => player.GetProperty("communityId").GetString()).ToList();
+
+        Assert.AreEqual(1, matches.RootElement.GetProperty("total").GetInt32());
+        Assert.StartsWith($"#{matchId} · ", match.GetProperty("label").GetString());
+        Assert.IsFalse(string.IsNullOrEmpty(match.GetProperty("appliesAt").GetString()));
+        Assert.Contains(StatisticsBuilder.PlayerA1.ToString(CultureInfo.InvariantCulture), ids);
+        Assert.AreEqual(ids.Count, players.RootElement.GetProperty("total").GetInt32());
+        Assert.AreEqual(HttpStatusCode.NotFound, (await administrator.GetAsync($"{Admin}/matches/{matchId + 1000}/players")).StatusCode);
+    }
+
+    [TestMethod]
     public async Task OnlyTheAdministratorsReachThePunishments()
     {
         using var factory = await CreateAsync();
@@ -111,6 +147,8 @@ public class PunishmentPagesTests
         var fields = new Dictionary<string, string> { [HubWebFactory.TokenField] = token, ["id"] = "1", ["communityId"] = StatisticsBuilder.PlayerA1.ToString(), ["points"] = "30", ["reason"] = Reason, ["appliesAt"] = Yesterday() };
 
         Assert.AreEqual(HttpStatusCode.Forbidden, (await player.GetAsync(Admin)).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await player.GetAsync($"{Admin}/matches")).StatusCode);
+        Assert.AreEqual(HttpStatusCode.Forbidden, (await player.GetAsync($"{Admin}/matches/1/players")).StatusCode);
         Assert.AreNotEqual(HttpStatusCode.OK, (await visitor.GetAsync(Admin)).StatusCode);
 
         foreach (var action in new[] { "save", "revoke", "hide", "delete" })

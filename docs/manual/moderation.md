@@ -23,10 +23,10 @@ Open **Administration > Punishments** (`/admin/punishments`). The page shows how
 To punish a player:
 
 1. Click **Add**, or click **Punish** next to **Punishment** on the player page, which opens the same form with the player filled in.
-2. Choose the player by Steam ID, profile link or the search button.
+2. Choose the player by Steam ID, profile link or the search button. The list button next to it opens the newest matches: choose one, then the player among those who played it, and the **Match** and the **Punishment date** are filled in too.
 3. Type the **Experience lost**, from 1 to 10000. The default comes from [Settings > Ranking points](administration.md#ranking-points).
-4. Choose **Counts from**: the date of the punishment, which cannot be in the future. A past date punishes in a ranking that is already over.
-5. Write the **Reason**, up to 300 characters. Everyone reads it on the player page.
+4. Choose the **Punishment date**: when it happened, which cannot be in the future. The punishment counts only in the rankings that hold that date, so a past date punishes in a ranking that is already over.
+5. Choose the **Reason**: **Rage quit (RQ): left the match**, **Toxic behaviour**, or **Other** to write your own, up to 300 characters. Everyone reads it on the player page, in the language of the administrator who saved it.
 6. Optionally type the number of the **Match** where it happened.
 
 The rankings are calculated again and the player gets a notification.

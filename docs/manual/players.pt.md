@@ -155,7 +155,7 @@ Os administradores têm uma busca sobre os mesmos dados em [Moderação > Conex�
 
 ## Punições
 
-Quando um jogador recebeu uma punição, a página dele tem uma aba **Punições**, que todos podem ver. Ela mostra a experiência tirada pelas punições em vigor e lista cada punição com a data a partir da qual vale, os pontos, o motivo e a situação: **Em vigor** ou **Revogada**. **Detalhes** mostra quem a aplicou e quando, quem a alterou, a partida e, em uma revogada, quem a revogou e por quê.
+Quando um jogador recebeu uma punição, a página dele tem uma aba **Punições**, que todos podem ver. Ela mostra a experiência tirada pelas punições em vigor e lista cada punição com a data da punição, os pontos, o motivo e a situação: **Em vigor** ou **Revogada**. **Detalhes** mostra quem a aplicou e quando, quem a alterou, a partida e, em uma revogada, quem a revogou e por quê.
 
 Os administradores também veem as punições ocultas e:
 

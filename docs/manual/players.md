@@ -155,7 +155,7 @@ Administrators have a search over the same data in [Moderation > Player connecti
 
 ## Punishments
 
-When a player has received a punishment, the player page has a **Punishments** tab, which everyone can see. It shows the experience taken by the punishments in force and lists each punishment with the date it counts from, the points, the reason and its state: **In force** or **Revoked**. **Details** shows who applied it and when, who changed it, the match, and for a revoked one who revoked it and why.
+When a player has received a punishment, the player page has a **Punishments** tab, which everyone can see. It shows the experience taken by the punishments in force and lists each punishment with the punishment date, the points, the reason and its state: **In force** or **Revoked**. **Details** shows who applied it and when, who changed it, the match, and for a revoked one who revoked it and why.
 
 Administrators also see the hidden punishments and:
 

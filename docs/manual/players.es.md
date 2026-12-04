@@ -155,7 +155,7 @@ Los administradores tienen una búsqueda sobre los mismos datos en [Moderación 
 
 ## Castigos
 
-Cuando un jugador recibió un castigo, su página tiene una pestaña **Castigos**, que todos pueden ver. Muestra la experiencia quitada por los castigos en vigor y lista cada castigo con la fecha desde la que cuenta, los puntos, el motivo y su estado: **En vigor** o **Revocado**. **Detalles** muestra quién lo aplicó y cuándo, quién lo cambió, la partida y, en uno revocado, quién lo revocó y por qué.
+Cuando un jugador recibió un castigo, su página tiene una pestaña **Castigos**, que todos pueden ver. Muestra la experiencia quitada por los castigos en vigor y lista cada castigo con la fecha del castigo, los puntos, el motivo y su estado: **En vigor** o **Revocado**. **Detalles** muestra quién lo aplicó y cuándo, quién lo cambió, la partida y, en uno revocado, quién lo revocó y por qué.
 
 Los administradores también ven los castigos ocultos y:
 

@@ -74,7 +74,7 @@ Usa una [pausa](pauses.es.md) en vez de desactivar el módulo. Lo mismo vale par
 A **Administración > Baneos**, con los demás baneos. Elige **Chat del sitio** o **Votos de la comunidad** en la lista junto a la búsqueda. Mira [Qué impide un baneo](bans.es.md#qué-impide-un-baneo).
 
 **¿Cómo castigo a un jugador en un ranking que ya terminó?**
-En [Moderación > Castigos](moderation.es.md#castigos), añade el castigo con una fecha en **Cuenta desde** dentro de esa temporada. Cuenta en esa temporada, en su año y en todos los tiempos, y todos lo ven en la página del jugador. Revócalo para devolver los puntos y dejarlo público, u ocúltalo para que solo lo vean los administradores.
+En [Moderación > Castigos](moderation.es.md#castigos), añade el castigo con una **Fecha del castigo** dentro de esa temporada. Cuenta en esa temporada, en su año y en todos los tiempos, y todos lo ven en la página del jugador. Revócalo para devolver los puntos y dejarlo público, u ocúltalo para que solo lo vean los administradores.
 
 **¿Cómo agrego otro administrador?**
 En [Administración > Administradores](administration.es.md#administradores), con su SteamID64. Si ya no puedes iniciar sesión, usa `playstats-hub add-admin <SteamID64>` en Linux.

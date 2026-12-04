@@ -24,7 +24,7 @@
         <dd>@(string.IsNullOrWhiteSpace(punishment.Reason) ? L["No reason given"].Value : punishment.Reason)</dd>
     </div>
     <div>
-        <dt>@L["Counts from"]</dt>
+        <dt>@L["Punishment date"]</dt>
         <dd>@Display.DateTime(punishment.AppliesAtUtc, Model.TimeZone)</dd>
     </div>
     @if (punishment.MatchId != null)

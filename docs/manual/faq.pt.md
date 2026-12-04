@@ -74,7 +74,7 @@ Use uma [pausa](pauses.pt.md) em vez de desligar o módulo. O mesmo vale para co
 Para **Administração > Banimentos**, com os outros banimentos. Escolha **Chat do site** ou **Votos da comunidade** na lista ao lado da busca. Veja [O que um banimento impede](bans.pt.md#o-que-um-banimento-impede).
 
 **Como eu puno um jogador em um ranking que já terminou?**
-Em [Moderação > Punições](moderation.pt.md#punições), adicione a punição com uma data em **Vale a partir de** dentro daquela temporada. Ela vale nessa temporada, no ano dela e em todo o período, e todos a veem na página do jogador. Revogue-a para devolver os pontos e mantê-la pública, ou oculte-a para que só os administradores a vejam.
+Em [Moderação > Punições](moderation.pt.md#punições), adicione a punição com uma **Data da punição** dentro daquela temporada. Ela vale nessa temporada, no ano dela e em todo o período, e todos a veem na página do jogador. Revogue-a para devolver os pontos e mantê-la pública, ou oculte-a para que só os administradores a vejam.
 
 **Como eu adiciono outro administrador?**
 Em [Administração > Administradores](administration.pt.md#administradores), com o SteamID64 dele. Se você não conseguir mais fazer login, use `playstats-hub add-admin <SteamID64>` no Linux.

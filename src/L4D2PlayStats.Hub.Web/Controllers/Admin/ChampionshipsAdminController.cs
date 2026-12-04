@@ -1,4 +1,3 @@
-using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
@@ -352,7 +351,7 @@ public class ChampionshipsAdminController(
         {
             candidate.MatchId,
             candidate.Linked,
-            Label = $"#{candidate.MatchId} · {Display.DateTime(candidate.PlayedAtUtc, zone)} · {candidate.Campaign ?? "?"} · {candidate.TeamAScore.ToString("N0", CultureInfo.CurrentCulture)} × {candidate.TeamBScore.ToString("N0", CultureInfo.CurrentCulture)} · {L["{0}/{1} players", candidate.TeamAPlayers, candidate.TeamBPlayers].Value}"
+            Label = $"{MatchDisplay.Label(candidate.MatchId, candidate.PlayedAtUtc, candidate.Campaign, candidate.TeamAScore, candidate.TeamBScore, zone)} · {L["{0}/{1} players", candidate.TeamAPlayers, candidate.TeamBPlayers].Value}"
         }));
     }
 

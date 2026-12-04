@@ -23,10 +23,10 @@ Abre **Administración > Castigos** (`/admin/punishments`). La página muestra c
 Para castigar a un jugador:
 
 1. Haz clic en **Añadir**, o en **Castigar** junto a **Castigo** en la página del jugador, que abre el mismo formulario con el jugador ya elegido.
-2. Elige al jugador por Steam ID, por el enlace del perfil o con el botón de búsqueda.
+2. Elige al jugador por Steam ID, por el enlace del perfil o con el botón de búsqueda. El botón de lista de al lado abre las partidas más recientes: elige una y después al jugador entre los que la jugaron, y la **Partida** y la **Fecha del castigo** también se rellenan.
 3. Escribe la **Experiencia perdida**, de 1 a 10000. El valor por defecto viene de [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking).
-4. Elige **Cuenta desde**: la fecha del castigo, que no puede estar en el futuro. Una fecha pasada castiga en un ranking que ya terminó.
-5. Escribe el **Motivo**, de hasta 300 caracteres. Todos lo leen en la página del jugador.
+4. Elige la **Fecha del castigo**: cuándo ocurrió, que no puede estar en el futuro. El castigo cuenta solo en los rankings que contienen esa fecha, así que una fecha pasada castiga en un ranking que ya terminó.
+5. Elige el **Motivo**: **Rage quit (RQ): abandonó la partida**, **Jugador tóxico**, u **Otros** para escribir el tuyo, de hasta 300 caracteres. Todos lo leen en la página del jugador, en el idioma del administrador que lo guardó.
 6. Si quieres, escribe el número de la **Partida** donde ocurrió.
 
 Los rankings se calculan de nuevo y el jugador recibe una notificación.

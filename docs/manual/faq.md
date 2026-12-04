@@ -74,7 +74,7 @@ Use a [pause](pauses.md) instead of turning off the module. The same goes for pu
 To **Administration > Bans**, with the other bans. Choose **Site chat** or **Community votes** in the list next to the search. See [What a ban blocks](bans.md#what-a-ban-blocks).
 
 **How do I punish a player in a ranking that is already over?**
-In [Moderation > Punishments](moderation.md#punishments), add the punishment with a **Counts from** date inside that season. It counts in that season, its year and all time, and everyone sees it on the player page. Revoke it to give the points back and keep it public, or hide it so only administrators see it.
+In [Moderation > Punishments](moderation.md#punishments), add the punishment with a **Punishment date** inside that season. It counts in that season, its year and all time, and everyone sees it on the player page. Revoke it to give the points back and keep it public, or hide it so only administrators see it.
 
 **How do I add another administrator?**
 In [Administration > Administrators](administration.md#administrators), with their SteamID64. If you cannot sign in any more, use `playstats-hub add-admin <SteamID64>` on Linux.
