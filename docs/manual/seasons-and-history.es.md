@@ -48,10 +48,7 @@ El ranking final de una temporada pasada, de un año o de todo el tiempo está e
 
 El ranking de un año usa todas las partidas de ranking cuyo último mapa se jugó en ese año calendario. El de todo el tiempo usa todas las partidas de ranking registradas.
 
-La experiencia en estos rankings se calcula igual que en una temporada, sobre el período más largo, con dos diferencias:
-
-- los castigos no se aplican, porque pertenecen a una temporada;
-- las patentes y los cambios de nivel no se muestran.
+La experiencia en estos rankings se calcula igual que en una temporada, sobre el período más largo, y los castigos con fecha dentro de él también se restan. Las patentes y los cambios de nivel no se muestran.
 
 ## Cambiar la duración de la temporada
 
@@ -62,7 +59,7 @@ La duración se cambia en [Configuración > Temporadas](administration.es.md#tem
 No hay que hacer nada a mano. Cuando el reloj del sitio pasa el final de la temporada:
 
 - el ranking de la nueva temporada empieza vacío, y la primera página muestra el top 6 de la temporada que acaba de terminar hasta que se juegue la primera partida de ranking;
-- los castigos de la temporada anterior dejan de contar;
+- los castigos de la temporada anterior siguen contando en su ranking, en su año y en todos los tiempos, y la nueva temporada empieza sin ellos;
 - si la [tienda de skins](skin-shop.es.md#reembolsos-al-final-de-una-temporada) reembolsa las skins al final de una temporada, cada skin comprada antes de la nueva temporada se reembolsa y las estrellas vuelven a sus dueños.
 
 Las estrellas, las puntuaciones de la comunidad y los regalos no se reinician.

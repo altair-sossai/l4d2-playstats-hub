@@ -107,11 +107,12 @@ Los tank wipes se muestran en el ranking, la lista de jugadores, la página del 
 
 ## Castigos
 
-Un administrador puede quitarle experiencia a un jugador en una temporada, por ejemplo después de un mal comportamiento. El castigo se resta del total del jugador en esa temporada y se muestra en la página del jugador.
+Un administrador puede quitarle experiencia a un jugador, por ejemplo después de un mal comportamiento. Cada castigo tiene una fecha y se resta del total del jugador en todo ranking que contiene esa fecha: la temporada, el año y todos los tiempos.
 
-- Se aplica en la [página del jugador](players.es.md#castigos), con la temporada seleccionada.
-- Pertenece a una temporada. La temporada siguiente empieza sin él.
-- No se aplica a los rankings de un año ni de todo el tiempo.
+- La fecha puede estar en el pasado, para castigar en un ranking que ya terminó.
+- Un castigo revocado, oculto o eliminado deja de contar, y el jugador recupera los puntos.
+- La experiencia nunca baja de cero.
+- Los castigos son públicos, en la pestaña **Castigos** de la [página del jugador](players.es.md#castigos).
 
 [Moderación](moderation.es.md#castigos) explica cómo agregar y quitar uno.
 

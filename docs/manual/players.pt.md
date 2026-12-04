@@ -80,7 +80,7 @@ Um endereço que não é um SteamID64 válido, como `/player/0` ou `/player/abc`
 | Horas no Left 4 Dead 2, Nível na Steam, Conta Steam criada em, Bans VAC, Bans de jogo | Os [dados da Steam](#dados-da-steam) da conta. |
 | Patente, XP | A patente e a experiência na temporada. Veja [Patentes](patents.pt.md). |
 | Jogos, Vitórias, Derrotas, Taxa de vitória, Rage quit | Como no [ranking](ranking.pt.md#a-página-do-ranking). |
-| Punição | Experiência tirada por um administrador nesta temporada. |
+| Punição | Experiência tirada pelas punições em vigor no período selecionado, com um link para a aba **Punições**. |
 | Maior sequência de vitórias, Maior sequência de derrotas | O maior número de partidas ganhas ou perdidas seguidas. |
 | Histórico de partidas | Uma faixa com o resultado de cada partida, da mais antiga para a mais recente. |
 
@@ -155,9 +155,11 @@ Os administradores têm uma busca sobre os mesmos dados em [Moderação > Conex�
 
 ## Punições
 
-Um administrador vê um link **Editar** ao lado de **Punição** quando uma temporada está selecionada. Ele pergunta quantos pontos de experiência o jogador deve perder, com 150 como sugestão.
+Quando um jogador recebeu uma punição, a página dele tem uma aba **Punições**, que todos podem ver. Ela mostra a experiência tirada pelas punições em vigor e lista cada punição com a data a partir da qual vale, os pontos, o motivo e a situação: **Em vigor** ou **Revogada**. **Detalhes** mostra quem a aplicou e quando, quem a alterou, a partida e, em uma revogada, quem a revogou e por quê.
 
-- Um número acima de zero adiciona uma punição com essa quantidade de pontos na temporada.
-- `0` remove todas as punições do jogador naquela temporada.
+Os administradores também veem as punições ocultas e:
+
+- um link **Punir** ao lado de **Punição**, que abre o formulário de [Moderação > Punições](moderation.pt.md#punições) com o jogador preenchido;
+- um botão **Gerenciar as punições** na aba, que abre a página de punições buscando por esse jogador.
 
 Veja [Ranking > Punições](ranking.pt.md#punições) para saber como elas contam.

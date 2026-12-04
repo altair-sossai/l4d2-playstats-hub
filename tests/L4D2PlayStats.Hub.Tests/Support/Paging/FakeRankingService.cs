@@ -34,9 +34,4 @@ public class FakeRankingService(int count) : IRankingService
     {
         return Task.FromResult(_players);
     }
-
-    public Task<IReadOnlyList<RankingPlayer>> MatchAsync(int matchId, CancellationToken cancellationToken = default)
-    {
-        return Task.FromResult<IReadOnlyList<RankingPlayer>>([]);
-    }
 }

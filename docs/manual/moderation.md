@@ -16,16 +16,34 @@ The tools an administrator has to deal with players: punishments in the ranking,
 
 ## Punishments
 
-A punishment takes experience away from a player in one season.
+A punishment takes experience points from a player. It has a date and counts in every ranking that holds that date: the season, the year and all time.
 
-1. Open the player page, with the season selected in the period selector.
-2. Next to **Punishment**, click **Edit**.
-3. Type how many experience points the player should lose. 150 is suggested.
+Open **Administration > Punishments** (`/admin/punishments`). The page shows how many punishments are in force and how much experience they take, a search by name, Steam ID or reason, and two tabs: **In force** and **Removed**.
 
-- A number above zero adds a punishment. Several punishments in the same season add up.
-- `0` removes every punishment of that player in that season.
-- The punishment is subtracted from the player's experience in that season, which never goes below zero. It is shown on the player page.
-- It does not carry over to the next season and does not apply to the rankings of a year or of all time.
+To punish a player:
+
+1. Click **Add**, or click **Punish** next to **Punishment** on the player page, which opens the same form with the player filled in.
+2. Choose the player by Steam ID, profile link or the search button.
+3. Type the **Experience lost**, from 1 to 10000. The default comes from [Settings > Ranking points](administration.md#ranking-points).
+4. Choose **Counts from**: the date of the punishment, which cannot be in the future. A past date punishes in a ranking that is already over.
+5. Write the **Reason**, up to 300 characters. Everyone reads it on the player page.
+6. Optionally type the number of the **Match** where it happened.
+
+The rankings are calculated again and the player gets a notification.
+
+- Several punishments add up. The experience of a player never goes below zero.
+- **Details** shows who applied the punishment and when, who changed it last and the match.
+- **Edit** changes the points, the date, the reason or the match of a punishment in force. A new date moves the punishment to the rankings that hold that date.
+
+A punishment can leave the rankings in three ways. All of them give the points back:
+
+| Action | What happens |
+| --- | --- |
+| **Revoke** | It stays on the player page, marked **Revoked**, with the reason and who revoked it. |
+| **Hide** | Only administrators see it, in the **Removed** tab and on the player page. |
+| **Delete** | It is erased for good. This cannot be undone. |
+
+A revoked punishment can still be hidden or deleted, and a hidden one deleted.
 
 Punishments need the ranking module.
 

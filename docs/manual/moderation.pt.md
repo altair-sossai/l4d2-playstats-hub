@@ -16,16 +16,34 @@ As ferramentas que um administrador tem para lidar com os jogadores: punições 
 
 ## Punições
 
-Uma punição tira experiência de um jogador em uma temporada.
+Uma punição tira pontos de experiência de um jogador. Ela tem uma data e vale em todo ranking que contém essa data: a temporada, o ano e todo o período.
 
-1. Abra a página do jogador, com a temporada selecionada no seletor de período.
-2. Ao lado de **Punição**, clique em **Editar**.
-3. Digite quantos pontos de experiência o jogador deve perder. O sugerido é 150.
+Abra **Administração > Punições** (`/admin/punishments`). A página mostra quantas punições estão em vigor e quanta experiência elas tiram, uma busca por nome, Steam ID ou motivo, e duas abas: **Em vigor** e **Removidas**.
 
-- Um número acima de zero adiciona uma punição. Várias punições na mesma temporada se somam.
-- `0` remove todas as punições daquele jogador naquela temporada.
-- A punição é subtraída da experiência do jogador naquela temporada, que nunca fica abaixo de zero. Ela aparece na página do jogador.
-- Ela não passa para a próxima temporada e não vale para os rankings de um ano ou de todo o período.
+Para punir um jogador:
+
+1. Clique em **Adicionar**, ou em **Punir** ao lado de **Punição** na página do jogador, que abre o mesmo formulário com o jogador preenchido.
+2. Escolha o jogador pelo Steam ID, pelo link do perfil ou pelo botão de busca.
+3. Digite a **Experiência perdida**, de 1 a 10000. O padrão vem de [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking).
+4. Escolha **Vale a partir de**: a data da punição, que não pode estar no futuro. Uma data passada pune em um ranking que já terminou.
+5. Escreva o **Motivo**, com até 300 caracteres. Todos o leem na página do jogador.
+6. Se quiser, digite o número da **Partida** em que aconteceu.
+
+Os rankings são calculados de novo e o jogador recebe uma notificação.
+
+- Várias punições se somam. A experiência de um jogador nunca fica abaixo de zero.
+- **Detalhes** mostra quem aplicou a punição e quando, quem a alterou por último e a partida.
+- **Editar** altera os pontos, a data, o motivo ou a partida de uma punição em vigor. Uma nova data leva a punição para os rankings que contêm essa data.
+
+Uma punição pode sair dos rankings de três formas. Todas devolvem os pontos:
+
+| Ação | O que acontece |
+| --- | --- |
+| **Revogar** | Ela continua na página do jogador, marcada como **Revogada**, com o motivo e quem a revogou. |
+| **Ocultar** | Só os administradores a veem, na aba **Removidas** e na página do jogador. |
+| **Excluir** | Ela é apagada de vez. Não dá para desfazer. |
+
+Uma punição revogada ainda pode ser ocultada ou excluída, e uma oculta pode ser excluída.
 
 As punições precisam do módulo de ranking.
 

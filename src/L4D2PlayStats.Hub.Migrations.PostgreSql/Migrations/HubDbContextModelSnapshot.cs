@@ -1764,6 +1764,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("AppliesAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
                     b.Property<long>("CommunityId")
                         .HasColumnType("bigint");
 
@@ -1773,6 +1776,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<long?>("CreatedByCommunityId")
                         .HasColumnType("bigint");
 
+                    b.Property<int?>("MatchId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("Points")
                         .HasColumnType("integer");
 
@@ -1780,12 +1786,32 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
 
-                    b.Property<int>("SeasonId")
+                    b.Property<string>("RemovalReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTime?>("RemovedAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("RemovedByCommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Status")
                         .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("UpdatedByCommunityId")
+                        .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SeasonId", "CommunityId");
+                    b.HasIndex("MatchId");
+
+                    b.HasIndex("CommunityId", "AppliesAtUtc");
+
+                    b.HasIndex("Status", "AppliesAtUtc");
 
                     b.ToTable("Punishments");
                 });
@@ -2405,11 +2431,10 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Punishments.Punishment", b =>
                 {
-                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Seasons.Season", null)
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Matches.Match", null)
                         .WithMany()
-                        .HasForeignKey("SeasonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("MatchId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Skins.SkinEquipment", b =>

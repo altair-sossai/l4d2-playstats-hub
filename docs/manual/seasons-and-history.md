@@ -48,10 +48,7 @@ The final ranking of a past season, of a year or of all time is in the [players 
 
 The ranking of a year uses every ranked match whose last map was played in that calendar year. All time uses every ranked match ever recorded.
 
-The experience in these rankings is calculated the same way as in a season, over the longer period, with two differences:
-
-- punishments are not applied, since they belong to one season;
-- patents and level changes are not shown.
+The experience in these rankings is calculated the same way as in a season, over the longer period, and the punishments dated in it are subtracted too. Patents and level changes are not shown.
 
 ## Changing the season length
 
@@ -62,7 +59,7 @@ The length is changed in [Settings > Seasons](administration.md#seasons). The ch
 Nothing has to be done by hand. When the clock of the site passes the end of the season:
 
 - the ranking of the new season starts empty, and the first page shows the top 6 of the season that just ended until the first ranked match is played;
-- punishments of the old season stop counting;
+- the punishments of the old season keep counting in its ranking, its year and all time, and the new season starts without them;
 - if the [skin shop](skin-shop.md#refunds-at-the-end-of-a-season) refunds skins at the end of a season, every skin bought before the new season is refunded and the stars return to their owners.
 
 Stars, community ratings and gifts are not reset.

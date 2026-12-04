@@ -8,12 +8,14 @@ using L4D2PlayStats.Hub.Web.Models.AntiCheat;
 using L4D2PlayStats.Hub.Web.Models.Community;
 using L4D2PlayStats.Hub.Web.Models.Live;
 using L4D2PlayStats.Hub.Web.Models.Players;
+using L4D2PlayStats.Hub.Web.Models.Punishments;
 using L4D2PlayStats.Hub.Web.Models.Skins;
 using L4D2PlayStats.Hub.Web.Validators.Admin;
 using L4D2PlayStats.Hub.Web.Validators.AntiCheat;
 using L4D2PlayStats.Hub.Web.Validators.Community;
 using L4D2PlayStats.Hub.Web.Validators.Live;
 using L4D2PlayStats.Hub.Web.Validators.Players;
+using L4D2PlayStats.Hub.Web.Validators.Punishments;
 using L4D2PlayStats.Hub.Web.Validators.Skins;
 using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
@@ -48,7 +50,6 @@ public class ValidatorTests
         Assert.AreEqual(expected, Error(new ChatBanCommandValidator(), new ChatBanCommand { CommunityId = communityId }));
         Assert.AreEqual(expected, Error(new AntiCheatAccessPlayerCommandValidator(), new AntiCheatAccessPlayerCommand { Player = communityId }));
         Assert.AreEqual(expected, Error(new SkinOwnershipCommandValidator(), new SkinOwnershipCommand { CommunityId = communityId, SkinId = "skin" }));
-        Assert.AreEqual(expected, Error(new PunishmentCommandValidator(), new PunishmentCommand { CommunityId = communityId, LostExperiencePoints = 10 }));
     }
 
     [TestMethod]
@@ -61,6 +62,7 @@ public class ValidatorTests
         Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new PlayerFormValidator(), new PlayerForm { CommunityId = communityId }));
         Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new BlockVoterFormValidator(), new BlockVoterForm { CommunityId = communityId }));
         Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new ForcedNameFormValidator(), new ForcedNameForm { CommunityId = communityId, Name = "Ellis" }));
+        Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new PunishmentFormValidator(), new PunishmentForm { CommunityId = communityId, Points = 150, Reason = "Left", AppliesAt = "2026-12-04T10:00" }));
     }
 
     [TestMethod]
@@ -109,10 +111,23 @@ public class ValidatorTests
     }
 
     [TestMethod]
-    public void APunishmentRemovesSomeExperience()
+    [DataRow(null, "Left", "2026-12-04T10:00", null, WebConsts.PunishmentPointsInvalidMessage)]
+    [DataRow(0, "Left", "2026-12-04T10:00", null, WebConsts.PunishmentPointsInvalidMessage)]
+    [DataRow(10001, "Left", "2026-12-04T10:00", null, WebConsts.PunishmentPointsInvalidMessage)]
+    [DataRow(150, "  ", "2026-12-04T10:00", null, WebConsts.PunishmentReasonRequiredMessage)]
+    [DataRow(150, "Left", "yesterday", null, WebConsts.PunishmentDateInvalidMessage)]
+    [DataRow(150, "Left", null, null, WebConsts.PunishmentDateInvalidMessage)]
+    [DataRow(150, "Left", "2026-12-04T10:00", 0, WebConsts.PunishmentMatchInvalidMessage)]
+    public void APunishmentNeedsPointsAReasonAndADate(int? points, string? reason, string? appliesAt, int? matchId, string expected)
     {
-        Assert.AreEqual(WebConsts.PunishmentPointsInvalidMessage, Error(new PunishmentCommandValidator(), new PunishmentCommand { CommunityId = "76561197960287930", LostExperiencePoints = 0 }));
-        Assert.IsNull(Error(new PunishmentCommandValidator(), new PunishmentCommand { CommunityId = "STEAM_1:0:11101", LostExperiencePoints = 150 }));
+        Assert.AreEqual(expected, Error(new PunishmentFormValidator(), new PunishmentForm { CommunityId = "76561197960287930", Points = points, Reason = reason, AppliesAt = appliesAt, MatchId = matchId }));
+    }
+
+    [TestMethod]
+    public void AValidPunishmentPasses()
+    {
+        Assert.IsNull(Error(new PunishmentFormValidator(), new PunishmentForm { CommunityId = "STEAM_1:0:11101", Points = 150, Reason = "Left the match", AppliesAt = "2026-12-04T10:00", MatchId = 12 }));
+        Assert.IsNull(Error(new PunishmentFormValidator(), new PunishmentForm { Id = 3, Points = 1, Reason = "Left the match", AppliesAt = "2026-12-04T10:00:00" }));
     }
 
     [TestMethod]
@@ -154,7 +169,8 @@ public class ValidatorTests
             WebConsts.InvalidSteamIdMessage, WebConsts.SteamIdRequiredMessage, WebConsts.SteamIdInvalidMessage, WebConsts.NameRequiredMessage,
             WebConsts.CampaignRequiredMessage, WebConsts.ServerInUseMessage, WebConsts.LastAdministratorMessage, WebConsts.InvalidRemoteCommandMessage,
             WebConsts.AntiCheatModeInvalidMessage, WebConsts.SkinPriceInvalidMessage, WebConsts.SkinRequiredMessage, WebConsts.PunishmentPointsInvalidMessage,
-            WebConsts.ForcedNameInvalidNameMessage, WebConsts.SkinSettingsInvalidUrl
+            WebConsts.ForcedNameInvalidNameMessage, WebConsts.SkinSettingsInvalidUrl, WebConsts.PunishmentReasonRequiredMessage, WebConsts.PunishmentDateInvalidMessage,
+            WebConsts.PunishmentMatchInvalidMessage, WebConsts.PunishmentNotFoundMessage
         ];
 
         var missing = messages.Where(message => !translations.ContainsKey(message)).ToList();

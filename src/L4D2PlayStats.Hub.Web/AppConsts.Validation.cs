@@ -33,5 +33,5 @@ public static partial class AppConsts
     public const string AntiCheatModeInvalidMessage = "The mode is invalid.";
     public const string SkinPriceInvalidMessage = "The price is invalid.";
     public const string SkinRequiredMessage = "Choose the skin.";
-    public const string PunishmentPointsInvalidMessage = "The experience points to remove must be greater than zero.";
+    public const string PunishmentPointsInvalidMessage = "The experience points to remove must be a whole number from 1 to 10000.";
 }

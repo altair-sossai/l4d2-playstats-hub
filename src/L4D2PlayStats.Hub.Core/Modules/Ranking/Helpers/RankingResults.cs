@@ -94,7 +94,7 @@ public static class RankingResults
         };
     }
 
-    private static RankingPeriodResult Year(int year, TimeZoneInfo timeZone)
+    public static RankingPeriodResult Year(int year, TimeZoneInfo timeZone)
     {
         var start = new DateTime(year, 1, 1);
 

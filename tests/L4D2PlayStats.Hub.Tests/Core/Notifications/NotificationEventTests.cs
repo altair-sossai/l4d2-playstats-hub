@@ -6,6 +6,7 @@ using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Models;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Punishments.Models;
 using L4D2PlayStats.Hub.Core.Modules.Punishments.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -85,17 +86,18 @@ public class NotificationEventTests
     {
         using var hub = new TestHub();
 
-        var season = await hub.RunAsync(services => services.GetRequiredService<ISeasonService>().GetCurrentAsync());
-
-        await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().AddAsync(season.Id, Player, 150, "Leaving", Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().AddAsync(Player, new PunishmentDetails(150, "Leaving", hub.Clock.UtcNow, null), Admin));
 
         var punishment = (await LatestAsync(hub, Player)).Single();
 
-        Assert.AreEqual("You lost {0} experience points in this season.", punishment.Text);
-        CollectionAssert.AreEqual(new[] { "150" }, punishment.Values);
+        Assert.AreEqual("You lost {0} experience points: {1}", punishment.Text);
+        CollectionAssert.AreEqual(new[] { "150", "Leaving" }, punishment.Values);
         Assert.AreEqual($"/player/{Player}", punishment.Url);
 
-        await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().RemoveAsync(season.Id, Player));
+        var punishmentId = (await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().HistoryAsync(Player, true))).Single().Id;
+
+        await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().EditAsync(punishmentId, new PunishmentDetails(100, "Leaving", hub.Clock.UtcNow, null), Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().RevokeAsync(punishmentId, "Mistake", Admin));
         await hub.RunAsync(services => services.GetRequiredService<IForcedNameService>().SaveAsync(Player, "The Boss", Admin));
         await hub.RunAsync(services => services.GetRequiredService<IForcedNameService>().DeleteAsync(Player));
         await hub.RunAsync(services => services.BanAsync(Player, BanScopes.CommunityVotes));
@@ -107,8 +109,9 @@ public class NotificationEventTests
             "You can no longer vote in the community ranking.",
             "Your forced name was removed: the site shows the name you use in the game again.",
             "Your name on the servers and on the site is now {0}.",
-            "Your punishments in this season were removed.",
-            "You lost {0} experience points in this season."
+            "A punishment of yours was removed: you got {0} experience points back.",
+            "A punishment of yours was changed: you lose {0} experience points.",
+            "You lost {0} experience points: {1}"
         }, (await TextsAsync(hub, Player)).ToArray());
         Assert.IsEmpty(await TextsAsync(hub, Player + 1));
     }

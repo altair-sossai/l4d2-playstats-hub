@@ -18,6 +18,7 @@ using L4D2PlayStats.Hub.Web.Infrastructure.Skins;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Matches;
 using L4D2PlayStats.Hub.Web.Models.Players;
+using L4D2PlayStats.Hub.Web.Models.Punishments;
 using L4D2PlayStats.Hub.Web.Models.Ranking;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.Extensions.Localization;
@@ -37,6 +38,7 @@ public class PlayerViewService(
     ISkinService skinService,
     ISkinShopService skinShopService,
     ICurrentUser currentUser,
+    IPunishmentViewService punishmentViewService,
     IStringLocalizer<SharedResource> localizer,
     SkinThumbnailStore skinThumbnailStore) : IPlayerViewService
 {
@@ -86,7 +88,9 @@ public class PlayerViewService(
             SecondPlayerSkins = skinShop && secondPlayer != null ? await PlayerSkinsAsync(skins, secondPlayer.CommunityId, assetsUrl, cancellationToken) : null,
             FirstPlayerSteam = new PlayerSteamModel(steam.GetValueOrDefault(firstPlayer.CommunityId), timeZone, clock.UtcNow),
             SecondPlayerSteam = secondPlayer == null ? null : new PlayerSteamModel(steam.GetValueOrDefault(secondPlayer.CommunityId), timeZone, clock.UtcNow),
-            Administrator = period.Season != null && administrator,
+            Administrator = administrator,
+            FirstPlayerPunishments = await punishmentViewService.PlayerAsync(firstPlayer.CommunityId, administrator, cancellationToken),
+            SecondPlayerPunishments = secondPlayer == null ? PlayerPunishmentsModel.None : await punishmentViewService.PlayerAsync(secondPlayer.CommunityId, administrator, cancellationToken),
             TimeZone = timeZone
         };
     }

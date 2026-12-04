@@ -8,5 +8,4 @@ public interface IRankingService
     Task<IReadOnlyList<RankingPlayer>> CurrentAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<RankingPlayer>> YearAsync(int year, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<RankingPlayer>> AllTimeAsync(CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<RankingPlayer>> MatchAsync(int matchId, CancellationToken cancellationToken = default);
 }

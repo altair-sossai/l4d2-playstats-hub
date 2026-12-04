@@ -53,7 +53,7 @@ O texto de cada notificação aparece no idioma escolhido pelo jogador, e os jog
 | Uma série é marcada, um jogo termina, uma série é vencida ou decidida por W.O. | Os jogadores das duas equipes. |
 | O campeonato começa, termina ou é cancelado | Os participantes e os jogadores das equipes. |
 | Um jogador vira administrador | Esse jogador. |
-| Uma punição é dada ou removida | Esse jogador. |
+| Uma punição é dada, alterada, revogada, ocultada ou excluída | Esse jogador. |
 | Um banimento do chat é dado ou removido | Esse jogador. |
 | O que um [banimento](bans.pt.md#o-que-um-banimento-impede) impede é impedido ou liberado de novo | Esse jogador. |
 | Um jogador pede o banimento de outro, ou cancela o pedido | Os administradores. |

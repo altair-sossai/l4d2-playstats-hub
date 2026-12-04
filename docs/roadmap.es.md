@@ -115,7 +115,7 @@ Un módulo desactivado desaparece del menú y sus páginas responden como no enc
 - Las temporadas son filas en la base de datos, creadas a partir de la duración configurada. Una temporada de dos meses empieza en enero, marzo, mayo y así sucesivamente.
 - Un archivo con fecha anterior a la primera temporada crea las temporadas anteriores que necesita.
 - La puntuación conserva los valores antiguos como predeterminados que el administrador puede editar: 85 por una victoria, -80 por una derrota, -150 por un rage quit, 8 y 6 por cada MVP. Los tank wipes, nuevos aquí, suman 50 cada uno de forma predeterminada. La experiencia nunca baja de cero.
-- Las sanciones pertenecen a una temporada.
+- Las sanciones tienen una fecha y cuentan en todo ranking que la contiene: la temporada, el año y todos los tiempos.
 - Las partidas nunca cruzan un límite de temporada, un cambio de configuración ni un cambio de servidor de juego.
 
 ## Modos de juego

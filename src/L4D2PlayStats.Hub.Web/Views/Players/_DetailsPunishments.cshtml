@@ -1,0 +1,30 @@
+@model PlayerDetailsModel
+@{
+    var firstPlayer = Model.FirstPlayerRanking.Player;
+    var secondPlayer = Model.SecondPlayerRanking?.Player;
+    var sides = new List<(RankingPlayer Player, PlayerPunishmentsModel Punishments, bool Second)> { (firstPlayer, Model.FirstPlayerPunishments, false) };
+
+    if (secondPlayer != null && Model.SecondPlayerPunishments.Rows.Count > 0)
+        sides.Add((secondPlayer, Model.SecondPlayerPunishments, true));
+}
+<div role="tabpanel" class="tab-pane" id="@AppConsts.PunishmentsTabAnchor">
+    <p class="text-muted">@L["Experience points taken by the administration. A punishment counts in the season, the year and all time that hold its date; a revoked one no longer counts."]</p>
+
+    @foreach (var side in sides.Where(side => side.Punishments.Rows.Count > 0))
+    {
+        <h4 class="punishment-total @(side.Second ? "second" : null)">
+            @(secondPlayer != null ? $"{side.Player.MainName}: " : null)@L["{0} XP taken by the punishments in force", $"-{Display.Number(side.Punishments.Total)}"]
+        </h4>
+        <div class="table-responsive">
+            @await Html.PartialAsync("_PunishmentTable", new PunishmentTableModel(side.Punishments.Rows, Model.TimeZone, false, false))
+        </div>
+        @if (Model.Administrator)
+        {
+            <p style="margin-top: 5px">
+                <a class="btn btn-default btn-sm" href="@PunishmentUrls.Admin(side.Player.CommunityId.ToString(CultureInfo.InvariantCulture))">
+                    <span class="glyphicon glyphicon-cog"></span> @L["Manage the punishments"]
+                </a>
+            </p>
+        }
+    }
+</div>

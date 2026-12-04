@@ -76,7 +76,7 @@ The ranking of the current season opens the site: position, patent, experience, 
   - **Inside the game**: `!ranking` opens the ranking in the game's own browser.
 - **Administrators**
   - Decide which game modes count, which maps form a campaign, how many points each result gives and how long a season lasts.
-  - Punish a player in a season, edit the score of a map, replace a player in a match and rebuild every match from the stored files.
+  - Punish a player with a date that counts in the season, the year and all time, edit the score of a map, replace a player in a match and rebuild every match from the stored files.
 
 ![A match, with the teams and the result of each map](images/en/match.webp)
 

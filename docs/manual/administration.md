@@ -162,7 +162,7 @@ To stop one action and keep the module visible, use a [pause](pauses.md). **Read
 | Players shown before Show more | 50 | How many of them appear before **Show more**. |
 | Matches per page in Last matches | 50 | From 10 to 200. |
 | Recent matches on the player page | 50 | From 10 to 200. |
-| Default punishment, in points | 150 | The value already filled in when punishing a player from the player page. |
+| Default punishment, in points | 150 | The value already filled in when punishing a player in [Moderation > Punishments](moderation.md#punishments). |
 | Hours without files that split two matches | 6 | Files of a game server further apart than this belong to different matches. Applies to new matches, or to all of them after **Reprocess all matches**. |
 | Keep matches played on maps that are not in the campaign list | On | See [Matches > How files become matches](matches.md#how-files-become-matches). |
 

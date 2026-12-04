@@ -107,11 +107,12 @@ Tank wipes are shown in the ranking, the players list, the player page, the matc
 
 ## Punishments
 
-An administrator can take experience away from a player in a season, for example after bad behaviour. The punishment is subtracted from the player's total of that season and is shown on the player page.
+An administrator can take experience away from a player, for example after bad behaviour. Each punishment has a date and is subtracted from the player's total in every ranking that holds that date: its season, its year and all time.
 
-- It is set on the [player page](players.md#punishments), with the season selected.
-- It belongs to one season. The next season starts without it.
-- It does not apply to the rankings of a year or of all time.
+- The date may be in the past, to punish in a ranking that is already over.
+- A revoked, hidden or deleted punishment no longer counts, and the player gets the points back.
+- The experience never goes below zero.
+- The punishments are public, in the **Punishments** tab of the [player page](players.md#punishments).
 
 [Moderation](moderation.md#punishments) explains how to add and remove one.
 

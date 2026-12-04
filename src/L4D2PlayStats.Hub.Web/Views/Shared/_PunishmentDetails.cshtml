@@ -1,0 +1,88 @@
+@model PunishmentDetailsModel
+@{
+    var row = Model.Row;
+    var punishment = row.Punishment;
+}
+<div class="details-player">
+    <img src="@AppConsts.AvatarUrl@punishment.CommunityId" alt="" onerror="imgOnError(this)"/>
+    <div>
+        <strong>@row.Name</strong>
+        <small>@SteamIds.DisplaySteamId(punishment.CommunityId)</small>
+    </div>
+</div>
+<dl class="details-list">
+    <div>
+        <dt>@L["Experience lost"]</dt>
+        <dd>-@Display.Number(punishment.Points) XP</dd>
+    </div>
+    <div>
+        <dt>@L["Status"]</dt>
+        <dd>@await Html.PartialAsync("_PunishmentStatus", punishment.Status)</dd>
+    </div>
+    <div>
+        <dt>@L["Reason"]</dt>
+        <dd>@(string.IsNullOrWhiteSpace(punishment.Reason) ? L["No reason given"].Value : punishment.Reason)</dd>
+    </div>
+    <div>
+        <dt>@L["Counts from"]</dt>
+        <dd>@Display.DateTime(punishment.AppliesAtUtc, Model.TimeZone)</dd>
+    </div>
+    @if (punishment.MatchId != null)
+    {
+        <div>
+            <dt>@L["Match"]</dt>
+            <dd><a href="@MatchLinks.Page(punishment.MatchId.Value)">#@punishment.MatchId</a></dd>
+        </div>
+    }
+    <div>
+        <dt>@L["Punished by"]</dt>
+        <dd>@(row.CreatedBy ?? L["The administration"].Value), @Display.DateTime(punishment.CreatedAtUtc, Model.TimeZone)</dd>
+    </div>
+    @if (punishment.UpdatedAtUtc != null)
+    {
+        <div>
+            <dt>@L["Changed on"]</dt>
+            <dd>@Display.DateTime(punishment.UpdatedAtUtc.Value, Model.TimeZone)@(row.UpdatedBy == null ? null : $", {L["by {0}", row.UpdatedBy].Value}")</dd>
+        </div>
+    }
+    @if (punishment.RemovedAtUtc != null)
+    {
+        <div>
+            <dt>@(punishment.Status == PunishmentStatus.Hidden ? L["Hidden on"] : L["Revoked on"])</dt>
+            <dd>@Display.DateTime(punishment.RemovedAtUtc.Value, Model.TimeZone)@(row.RemovedBy == null ? null : $", {L["by {0}", row.RemovedBy].Value}")</dd>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(punishment.RemovalReason))
+        {
+            <div>
+                <dt>@L["Why"]</dt>
+                <dd>@punishment.RemovalReason</dd>
+            </div>
+        }
+    }
+</dl>
+<div class="details-actions">
+    @if (Model.Administration)
+    {
+        @if (punishment.Counts())
+        {
+            <button class="btn btn-default" type="button" data-punishment-edit="@punishment.Id" data-punishment-name="@row.Name" data-punishment-points="@punishment.Points" data-punishment-reason="@punishment.Reason" data-punishment-applies="@ChampionshipDates.Input(punishment.AppliesAtUtc, Model.TimeZone)" data-punishment-match="@punishment.MatchId">
+                <span class="glyphicon glyphicon-pencil"></span> @L["Edit"]
+            </button>
+            <button class="btn btn-default" type="button" data-punishment-remove="revoke" data-punishment-id="@punishment.Id" data-punishment-name="@row.Name">
+                <span class="glyphicon glyphicon-ok-circle"></span> @L["Revoke"]
+            </button>
+        }
+        @if (punishment.IsPublic())
+        {
+            <button class="btn btn-default" type="button" data-punishment-remove="hide" data-punishment-id="@punishment.Id" data-punishment-name="@row.Name">
+                <span class="glyphicon glyphicon-eye-close"></span> @L["Hide"]
+            </button>
+        }
+        <button class="btn btn-danger" type="button" data-punishment-remove="delete" data-punishment-id="@punishment.Id" data-punishment-name="@row.Name">
+            <span class="glyphicon glyphicon-trash"></span> @L["Delete"]
+        </button>
+        <a class="btn btn-default" href="@PunishmentUrls.Player(punishment.CommunityId)">
+            <span class="glyphicon glyphicon-user"></span> @L["Player profile"]
+        </a>
+    }
+</div>

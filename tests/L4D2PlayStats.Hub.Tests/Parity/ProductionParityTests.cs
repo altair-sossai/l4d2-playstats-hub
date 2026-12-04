@@ -1,6 +1,7 @@
 using System.Text.Json;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Punishments.Models;
 using L4D2PlayStats.Hub.Core.Modules.Punishments.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
@@ -27,6 +28,7 @@ public class ProductionParityTests
     private const string DumpVariable = "HUB_PARITY_DUMP";
     private const string CurrentSeasonVariable = "HUB_PARITY_CURRENT_SEASON";
     private const string LiveRankingFile = "ranking_current.json";
+    private const string ParityPunishmentReason = "Production punishment";
 
     private static readonly DateTime CurrentRulesSince = new(2026, 7, 1);
 
@@ -63,7 +65,7 @@ public class ProductionParityTests
 
             var expected = JsonSerializer.Deserialize<List<ExpectedPlayer>>(await File.ReadAllTextAsync(expectedFile), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [];
             foreach (var punished in expected.Where(p => p.Punishment > 0))
-                await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().AddAsync(season.Id, punished.CommunityId, punished.Punishment, null, null));
+                await hub.RunAsync(services => services.GetRequiredService<IPunishmentService>().AddAsync(punished.CommunityId, new PunishmentDetails(punished.Punishment, ParityPunishmentReason, season.StartsAt, null), null));
 
             var actual = await hub.RunAsync(services => services.GetRequiredService<IRankingService>().SeasonAsync(season.Id));
             var differences = Compare(expected, actual, live);

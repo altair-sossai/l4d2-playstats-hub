@@ -1699,6 +1699,9 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("AppliesAtUtc")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<long>("CommunityId")
                         .HasColumnType("bigint");
 
@@ -1708,6 +1711,9 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Property<long?>("CreatedByCommunityId")
                         .HasColumnType("bigint");
 
+                    b.Property<int?>("MatchId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Points")
                         .HasColumnType("int");
 
@@ -1715,12 +1721,32 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("varchar(300)");
 
-                    b.Property<int>("SeasonId")
+                    b.Property<string>("RemovalReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<DateTime?>("RemovedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long?>("RemovedByCommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long?>("UpdatedByCommunityId")
+                        .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SeasonId", "CommunityId");
+                    b.HasIndex("MatchId");
+
+                    b.HasIndex("CommunityId", "AppliesAtUtc");
+
+                    b.HasIndex("Status", "AppliesAtUtc");
 
                     b.ToTable("Punishments");
                 });
@@ -2328,11 +2354,10 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Punishments.Punishment", b =>
                 {
-                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Seasons.Season", null)
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Matches.Match", null)
                         .WithMany()
-                        .HasForeignKey("SeasonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("MatchId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Skins.SkinEquipment", b =>

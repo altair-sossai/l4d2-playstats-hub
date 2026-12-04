@@ -162,7 +162,7 @@ Para parar uma ação e manter o módulo visível, use uma [pausa](pauses.pt.md)
 | Jogadores mostrados antes de Mostrar mais | 50 | Quantos deles aparecem antes de **Mostrar mais**. |
 | Partidas por página em Últimos jogos | 50 | De 10 a 200. |
 | Partidas recentes na página do jogador | 50 | De 10 a 200. |
-| Punição padrão, em pontos | 150 | O valor que já vem preenchido ao punir um jogador pela página do jogador. |
+| Punição padrão, em pontos | 150 | O valor que já vem preenchido ao punir um jogador em [Moderação > Punições](moderation.pt.md#punições). |
 | Horas sem arquivos que separam duas partidas | 6 | Arquivos de um servidor de jogo mais distantes que isso pertencem a partidas diferentes. Vale para as novas partidas, ou para todas depois de **Reprocessar todas as partidas**. |
 | Manter partidas jogadas em mapas que não estão na lista de campanhas | Ligado | Veja [Partidas > Como os arquivos viram partidas](matches.pt.md#como-os-arquivos-viram-partidas). |
 

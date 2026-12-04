@@ -2,6 +2,7 @@ const fixtures = require('./fixtures');
 const { championshipChecks } = require('./championships');
 const { banChecks } = require('./bans');
 const { banRequestChecks } = require('./ban-requests');
+const { punishmentChecks } = require('./punishments');
 const { sleep } = require('./browser');
 
 const phone = 390;
@@ -31,6 +32,7 @@ const adminPages = [
     { path: '/admin/community' },
     { path: '/admin/site-chat' },
     { path: '/admin/bans' },
+    { path: '/admin/punishments' },
     { path: '/admin/remote-commands' },
     { path: '/admin/player-connections' },
     { path: '/admin/anti-cheat' },
@@ -683,7 +685,8 @@ function checks(context) {
         },
         ...championshipChecks(context),
         ...banChecks(context),
-        ...banRequestChecks(context)
+        ...banRequestChecks(context),
+        ...punishmentChecks()
     ];
 }
 

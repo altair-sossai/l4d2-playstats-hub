@@ -107,11 +107,12 @@ Os tank wipes aparecem no ranking, na lista de jogadores, na página do jogador,
 
 ## Punições
 
-Um administrador pode tirar experiência de um jogador em uma temporada, por exemplo depois de um mau comportamento. A punição é subtraída do total do jogador naquela temporada e aparece na página do jogador.
+Um administrador pode tirar experiência de um jogador, por exemplo depois de um mau comportamento. Cada punição tem uma data e é subtraída do total do jogador em todo ranking que contém essa data: a temporada, o ano e todo o período.
 
-- Ela é definida na [página do jogador](players.pt.md#punições), com a temporada selecionada.
-- Ela pertence a uma temporada. A temporada seguinte começa sem ela.
-- Ela não vale nos rankings de um ano ou de todo o período.
+- A data pode estar no passado, para punir em um ranking que já terminou.
+- Uma punição revogada, oculta ou excluída deixa de contar, e o jogador recebe os pontos de volta.
+- A experiência nunca fica abaixo de zero.
+- As punições são públicas, na aba **Punições** da [página do jogador](players.pt.md#punições).
 
 [Moderação](moderation.pt.md#punições) explica como adicionar e remover uma punição.
 

@@ -53,7 +53,7 @@ El texto de cada notificación se muestra en el idioma que eligió el jugador, y
 | Se programa una serie, termina un juego, se gana una serie o se decide por incomparecencia | Los jugadores de los dos equipos. |
 | El campeonato empieza, termina o se cancela | Los participantes y los jugadores de los equipos. |
 | Un jugador pasa a ser administrador | Ese jugador. |
-| Se da o se quita un castigo | Ese jugador. |
+| Se da, se cambia, se revoca, se oculta o se elimina un castigo | Ese jugador. |
 | Se da o se quita un baneo del chat | Ese jugador. |
 | Lo que impide un [baneo](bans.es.md#qué-impide-un-baneo) se impide o se permite otra vez | Ese jugador. |
 | Un jugador pide el baneo de otro, o cancela la solicitud | Los administradores. |

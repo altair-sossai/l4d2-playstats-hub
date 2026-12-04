@@ -1,0 +1,190 @@
+@model PunishmentsAdminModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    ViewData["Title"] = L["Punishments"].Value;
+    var culture = CultureInfo.CurrentUICulture;
+    var tabList = new List<AdminTab>
+    {
+        new(AppConsts.PunishmentsActiveTab, L["Punishment.InForce"].Value, "minus-sign", Model.Active.TotalItems),
+        new(AppConsts.PunishmentsRemovedTab, L["Punishment.Removed"].Value, "time", Model.Removed.TotalItems)
+    };
+    var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Model.Tab, tabList.Select(tab => tab.Key).ToArray()));
+    var activePages = PaginationModel.Of(Model.Active, number => PunishmentUrls.Admin(Model.Search, AppConsts.PunishmentsActiveTab, number));
+    var removedPages = PaginationModel.Of(Model.Removed, number => PunishmentUrls.Admin(Model.Search, AppConsts.PunishmentsRemovedTab, number));
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/punishments.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3>@L["Punishments"]</h3>
+</div>
+
+<p class="text-muted">
+    @L["Every punishment takes experience points from a player. It counts in the rankings of the season, the year and all time that hold its date, and everyone sees it on the page of the player."]
+    @FieldHelp.Tip(L["Revoke gives the points back and keeps the punishment on the page of the player, marked as revoked. Hide gives the points back and shows it only to the administrators. Delete erases it for good."])
+</p>
+
+<div class="admin-stats">
+    <div>
+        <strong>@Model.Active.TotalItems.ToString("N0", culture)</strong>
+        <small>@L["punishments in force"]</small>
+    </div>
+    <div>
+        <strong>-@Model.ActivePoints.ToString("N0", culture) XP</strong>
+        <small>@(string.IsNullOrEmpty(Model.Search) ? L["taken in total"] : L["taken from the players found"])</small>
+    </div>
+</div>
+
+@if (TempData[AppConsts.PunishmentSavedTempData] != null)
+{
+    <div class="alert alert-success">@L["The punishment was saved. The rankings are calculated again and the player is told about it."]</div>
+}
+@if (TempData[AppConsts.PunishmentRemovedTempData] != null)
+{
+    <div class="alert alert-success">@L["Done. The rankings are calculated again."]</div>
+}
+
+<div class="admin-toolbar">
+    <form method="get" class="admin-filters" action="@AppConsts.PunishmentsAdminUrl">
+        <div class="input-group admin-search">
+            <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or reason"]" aria-label="@L["Name, Steam ID or reason"]">
+            <span class="input-group-btn">
+                <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
+                    <span class="glyphicon glyphicon-search"></span>
+                </button>
+            </span>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Search))
+        {
+            <a class="btn btn-link" href="@AppConsts.PunishmentsAdminUrl">@L["Clear filters"]</a>
+        }
+    </form>
+    <div class="admin-toolbar-actions">
+        <button class="btn btn-primary" type="button" data-punishment-add="">
+            <span class="glyphicon glyphicon-plus"></span> @L["Add"]
+        </button>
+    </div>
+</div>
+
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PunishmentsActiveTab)" id="@AdminTabs.PaneId(AppConsts.PunishmentsActiveTab)">
+        @if (Model.Active.TotalItems == 0)
+        {
+            <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["Nobody is punished."] : L["No punishment in force matches the search."])</div>
+        }
+        else
+        {
+            @await Html.PartialAsync("_PunishmentTable", new PunishmentTableModel(Model.Active.Items, Model.TimeZone, true, true))
+
+            @await Html.PartialAsync("_Pagination", activePages)
+        }
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PunishmentsRemovedTab)" id="@AdminTabs.PaneId(AppConsts.PunishmentsRemovedTab)">
+        @if (Model.Removed.TotalItems == 0)
+        {
+            <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No punishment was revoked or hidden."] : L["No removed punishment matches the search."])</div>
+        }
+        else
+        {
+            @await Html.PartialAsync("_PunishmentTable", new PunishmentTableModel(Model.Removed.Items, Model.TimeZone, true, true))
+
+            @await Html.PartialAsync("_Pagination", removedPages)
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="punishment-save-modal" tabindex="-1" role="dialog" aria-labelledby="punishment-save-title">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.PunishmentsAdminUrl/save" data-confirm="">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+            <input type="hidden" name="id" id="punishment-id">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="punishment-save-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" id="punishment-player-group">
+                    <label for="punishment-player">@L["Player"] @FieldHelp.Tip(L["A SteamID64, a Steam ID such as STEAM_1:0:123 or [U:1:123], or a profile link such as https://steamcommunity.com/profiles/76561198000000000."])</label>
+                    <div class="input-group">
+                        <input class="form-control" id="punishment-player" name="communityId" type="text" autocomplete="off" placeholder="@AppConsts.AdminSteamIdPlaceholder" aria-label="@L["Steam ID or profile URL"]">
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-default" data-player-picker="#punishment-player" title="@L["Search for a player"]" aria-label="@L["Search for a player"]">
+                                <span class="glyphicon glyphicon-search"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+                <p id="punishment-edit-name"><strong></strong></p>
+                <div class="row">
+                    <div class="col-sm-6 form-group">
+                        <label for="punishment-points">@L["Experience lost"]</label>
+                        <input class="form-control" id="punishment-points" name="points" type="number" min="1" max="@CoreConsts.MaxScore" required>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                        <label for="punishment-applies">@L["Counts from"] @FieldHelp.Tip(L["The punishment counts in the season, the year and all time that hold this date. Use a past date to punish in a ranking that is already over."])</label>
+                        <input class="form-control" id="punishment-applies" name="appliesAt" type="datetime-local" max="@Model.Now" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="punishment-reason">@L["Reason"] @FieldHelp.Tip(L["Up to 300 characters. Everyone reads it on the page of the player."])</label>
+                    <textarea class="form-control" id="punishment-reason" name="reason" rows="2" required maxlength="@CoreConsts.PunishmentReasonMaxLength"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 0">
+                    <label for="punishment-match">@L["Match"] @FieldHelp.Tip(L["Optional. The number of the match where it happened, as in the address of the match page."])</label>
+                    <input class="form-control" id="punishment-match" name="matchId" type="number" min="1">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                <button type="submit" class="btn btn-primary">
+                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="punishment-remove-modal" tabindex="-1" role="dialog" aria-labelledby="punishment-remove-title">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.PunishmentsAdminUrl/revoke" data-confirm="">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+            <input type="hidden" name="id" id="punishment-remove-id">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="punishment-remove-title"></h4>
+            </div>
+            <div class="modal-body">
+                <p><strong class="punishment-remove-name"></strong></p>
+                <p class="text-muted punishment-remove-text"></p>
+                <div class="form-group" id="punishment-remove-reason-group" style="margin-bottom: 0">
+                    <label for="punishment-remove-reason">@L["Why"] @FieldHelp.Tip(L["Optional. When the punishment is revoked, everyone reads it on the page of the player."])</label>
+                    <textarea class="form-control" id="punishment-remove-reason" name="reason" rows="2" maxlength="@CoreConsts.PunishmentReasonMaxLength"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                <button type="submit" class="btn btn-danger" id="punishment-remove-submit"></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("_DetailsModal")
+@await Html.PartialAsync("_PlayerPickerModal")
+
+@section Scripts {
+    <script type="application/json" id="punishments-admin-index-config">{ "texts": { "Punish a player": @Json.Serialize(L["Punish a player"].Value), "Edit the punishment": @Json.Serialize(L["Edit the punishment"].Value), "Take these experience points from the player? The rankings are calculated again and the player is told about it.": @Json.Serialize(L["Take these experience points from the player? The rankings are calculated again and the player is told about it."].Value), "Save the changes to this punishment? The rankings are calculated again.": @Json.Serialize(L["Save the changes to this punishment? The rankings are calculated again."].Value), "Revoke the punishment": @Json.Serialize(L["Revoke the punishment"].Value), "Hide the punishment": @Json.Serialize(L["Hide the punishment"].Value), "Delete the punishment": @Json.Serialize(L["Delete the punishment"].Value), "The player gets the points back. The punishment stays on the page of the player, marked as revoked.": @Json.Serialize(L["The player gets the points back. The punishment stays on the page of the player, marked as revoked."].Value), "The player gets the points back, if the punishment still counted. Only the administrators see it from now on.": @Json.Serialize(L["The player gets the points back, if the punishment still counted. Only the administrators see it from now on."].Value), "The punishment is erased for good and the player gets the points back, if it still counted. This cannot be undone.": @Json.Serialize(L["The punishment is erased for good and the player gets the points back, if it still counted. This cannot be undone."].Value), "Revoke this punishment?": @Json.Serialize(L["Revoke this punishment?"].Value), "Hide this punishment?": @Json.Serialize(L["Hide this punishment?"].Value), "Delete this punishment for good?": @Json.Serialize(L["Delete this punishment for good?"].Value), "Revoke": @Json.Serialize(L["Revoke"].Value), "Hide": @Json.Serialize(L["Hide"].Value), "Delete": @Json.Serialize(L["Delete"].Value) }, "values": { "addQuery": @Json.Serialize(AppConsts.PunishmentsAddQuery), "adminUrl": @Json.Serialize(AppConsts.PunishmentsAdminUrl), "defaultPoints": @Model.DefaultPoints, "now": @Json.Serialize(Model.Now) } }</script>
+    <script src="~/js/pages/punishments-admin-index.js" asp-append-version="true"></script>
+}

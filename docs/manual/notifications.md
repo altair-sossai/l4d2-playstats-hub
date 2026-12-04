@@ -53,7 +53,7 @@ The text of each notification is shown in the language the player chose, and the
 | A series is scheduled, a game ends, a series is won or decided by walkover | The players of both teams. |
 | The championship starts, finishes or is cancelled | The participants and the players of the teams. |
 | A player becomes an administrator | That player. |
-| A punishment is given or removed | That player. |
+| A punishment is given, changed, revoked, hidden or deleted | That player. |
 | A chat ban is given or removed | That player. |
 | What a [ban](bans.md#what-a-ban-blocks) blocks is blocked or allowed again | That player. |
 | A player asks for the ban of another, or cancels the request | The administrators. |

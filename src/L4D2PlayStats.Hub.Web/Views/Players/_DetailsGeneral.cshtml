@@ -14,7 +14,6 @@
     var secondPlayerPatent = secondPlayerPatentProgress?.Patent;
 
     var seasonId = Model.Period.Query;
-    var defaultPunishment = (await Settings.GetAsync<RankingSettings>()).DefaultPunishment;
     var light = Context.Request.Cookies[AppConsts.ThemeCookie] == AppConsts.LightTheme;
     var copyIcon = light ? "copy-light.png" : "copy-dark.png";
 
@@ -276,11 +275,13 @@
                 <span class="player-fact">
                     @FormatPunishment(firstPlayer.Punishment)
 
+                    @if (Model.FirstPlayerPunishments.Rows.Count > 0)
+                    {
+                        <a class="btn btn-link btn-xs" href="#@AppConsts.PunishmentsTabAnchor" data-show-tab="#@AppConsts.PunishmentsTabAnchor">@L["See the punishments"]</a>
+                    }
                     @if (Model.Administrator)
                     {
-                        <button type="button" class="btn btn-link btn-xs" onclick="editPunishment('@(firstPlayer.CommunityId)', '@defaultPunishment')" title="@L["Edit"]" data-toggle="tooltip" data-placement="bottom">
-                            @L["Edit"]
-                        </button>
+                        <a class="btn btn-link btn-xs" href="@PunishmentUrls.Add(firstPlayer.CommunityId)">@L["Punish"]</a>
                     }
                 </span>
 
@@ -292,9 +293,7 @@
 
                         @if (Model.Administrator)
                         {
-                            <button type="button" class="btn btn-link btn-xs" onclick="editPunishment('@(secondPlayer.CommunityId)', '@defaultPunishment')" title="@L["Edit"]" data-toggle="tooltip" data-placement="bottom">
-                                @L["Edit"]
-                            </button>
+                            <a class="btn btn-link btn-xs" href="@PunishmentUrls.Add(secondPlayer.CommunityId)">@L["Punish"]</a>
                         }
                     </span>
                 }

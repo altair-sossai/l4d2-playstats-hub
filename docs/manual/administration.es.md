@@ -162,7 +162,7 @@ Para detener una acción y mantener visible el módulo, usa una [pausa](pauses.e
 | Jugadores mostrados antes de Mostrar más | 50 | Cuántos de ellos aparecen antes de **Mostrar más**. |
 | Partidas por página en Últimas partidas | 50 | De 10 a 200. |
 | Partidas recientes en la página del jugador | 50 | De 10 a 200. |
-| Castigo predeterminado, en puntos | 150 | El valor que ya viene rellenado al castigar a un jugador desde la página del jugador. |
+| Castigo predeterminado, en puntos | 150 | El valor que ya viene rellenado al castigar a un jugador en [Moderación > Castigos](moderation.es.md#castigos). |
 | Horas sin archivos que separan dos partidas | 6 | Los archivos de un servidor de juego más separados que esto pertenecen a partidas distintas. Vale para las partidas nuevas, o para todas después de **Reprocesar todas las partidas**. |
 | Conservar las partidas jugadas en mapas que no están en la lista de campañas | Activado | Consulta [Partidas > Cómo los archivos se convierten en partidas](matches.es.md#cómo-los-archivos-se-convierten-en-partidas). |
 

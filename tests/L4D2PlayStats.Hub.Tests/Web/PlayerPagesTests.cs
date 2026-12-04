@@ -1,5 +1,4 @@
 using System.Net;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
@@ -19,7 +18,6 @@ public partial class PlayerPagesTests
 {
     private const long Stranger = 76561198000000999;
     private const long Smurf = 76561198000000998;
-    private const string AntiforgeryHeader = "RequestVerificationToken";
     private const string HomeAddress = "200.100.50.1";
 
     [TestMethod]
@@ -372,87 +370,6 @@ public partial class PlayerPagesTests
     }
 
     [TestMethod]
-    public async Task OnlyAnAdministratorSeesThePunishmentControl()
-    {
-        using var factory = new HubWebFactory();
-        using var anonymous = factory.Client();
-        using var player = factory.Client(HubWebFactory.Player);
-        using var administrator = factory.Client(HubWebFactory.Administrator);
-
-        await StartAsync(factory);
-
-        var page = $"/player/{StatisticsBuilder.PlayerA1}";
-
-        Assert.DoesNotContain("onclick=\"editPunishment(", await anonymous.GetStringAsync(page));
-        Assert.DoesNotContain("onclick=\"editPunishment(", await player.GetStringAsync(page));
-        Assert.Contains($"onclick=\"editPunishment('{StatisticsBuilder.PlayerA1}', '150')\"", await administrator.GetStringAsync(page));
-    }
-
-    [TestMethod]
-    public async Task AnAdministratorPunishesAndForgivesAPlayer()
-    {
-        using var factory = new HubWebFactory();
-        using var administrator = factory.Client(HubWebFactory.Administrator);
-
-        await StartAsync(factory);
-
-        var page = $"/player/{StatisticsBuilder.PlayerA1}";
-        var token = Token().Match(await administrator.GetStringAsync(page)).Groups[1].Value;
-        var before = await ExperienceAsync(factory);
-
-        var punished = await SendAsync(administrator, HttpMethod.Post, "/api/punishments", token, new { communityId = StatisticsBuilder.PlayerA1.ToString(), lostExperiencePoints = 30 });
-        var again = await SendAsync(administrator, HttpMethod.Post, "/api/punishments", token, new { communityId = StatisticsBuilder.PlayerA1.ToString(), lostExperiencePoints = 20 });
-        var result = await again.Content.ReadFromJsonAsync<JsonElement>();
-        var after = await ExperienceAsync(factory);
-        var html = await administrator.GetStringAsync(page);
-
-        var forgiven = await SendAsync(administrator, HttpMethod.Delete, $"/api/punishments/{StatisticsBuilder.PlayerA1}", token, null);
-        var restored = await ExperienceAsync(factory);
-
-        Assert.AreEqual(HttpStatusCode.OK, punished.StatusCode);
-        Assert.AreEqual(HttpStatusCode.OK, again.StatusCode);
-        Assert.AreEqual(50, result.GetProperty("lostExperiencePoints").GetInt32());
-        Assert.AreEqual(StatisticsBuilder.PlayerA1.ToString(), result.GetProperty("communityId").GetString());
-        Assert.AreEqual(Math.Max(0, before - 50), after);
-        Assert.Contains("-50 XP", html);
-        Assert.AreEqual(HttpStatusCode.NoContent, forgiven.StatusCode);
-        Assert.AreEqual(before, restored);
-    }
-
-    [TestMethod]
-    public async Task ThePunishmentApiRefusesEveryoneElse()
-    {
-        using var factory = new HubWebFactory();
-        using var anonymous = factory.Client();
-        using var player = factory.Client(HubWebFactory.Player);
-        using var administrator = factory.Client(HubWebFactory.Administrator);
-
-        await StartAsync(factory);
-
-        var token = Token().Match(await administrator.GetStringAsync($"/player/{StatisticsBuilder.PlayerA1}")).Groups[1].Value;
-        var command = new { communityId = StatisticsBuilder.PlayerA1.ToString(), lostExperiencePoints = 30 };
-
-        var fromAnonymous = await SendAsync(anonymous, HttpMethod.Post, "/api/punishments", token, command);
-        var fromPlayer = await SendAsync(player, HttpMethod.Post, "/api/punishments", token, command);
-        var deleteFromPlayer = await SendAsync(player, HttpMethod.Delete, $"/api/punishments/{StatisticsBuilder.PlayerA1}", token, null);
-        var withoutToken = await SendAsync(administrator, HttpMethod.Post, "/api/punishments", null, command);
-        var invalidPlayer = await SendAsync(administrator, HttpMethod.Post, "/api/punishments", token, new { communityId = "abc", lostExperiencePoints = 30 });
-        var noPoints = await SendAsync(administrator, HttpMethod.Post, "/api/punishments", token, new { communityId = StatisticsBuilder.PlayerA1.ToString(), lostExperiencePoints = 0 });
-        var unknownSeason = await SendAsync(administrator, HttpMethod.Post, "/api/punishments", token, new { communityId = StatisticsBuilder.PlayerA1.ToString(), lostExperiencePoints = 30, seasonId = 987654 });
-
-        var punishments = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Punishments.CountAsync());
-
-        Assert.AreEqual(HttpStatusCode.Unauthorized, fromAnonymous.StatusCode);
-        Assert.AreEqual(HttpStatusCode.Forbidden, fromPlayer.StatusCode);
-        Assert.AreEqual(HttpStatusCode.Forbidden, deleteFromPlayer.StatusCode);
-        Assert.AreEqual(HttpStatusCode.BadRequest, withoutToken.StatusCode);
-        Assert.AreEqual(HttpStatusCode.BadRequest, invalidPlayer.StatusCode);
-        Assert.AreEqual(HttpStatusCode.BadRequest, noPoints.StatusCode);
-        Assert.AreEqual(HttpStatusCode.NotFound, unknownSeason.StatusCode);
-        Assert.AreEqual(0, punishments);
-    }
-
-    [TestMethod]
     public async Task WithoutTheRankingThePlayerPageShowsOnlyTheBasicPage()
     {
         using var factory = new HubWebFactory();
@@ -501,26 +418,6 @@ public partial class PlayerPagesTests
         return factory.RunAsync(services => services.GetRequiredService<IPlayerConnectionService>().RegisterAsync(command));
     }
 
-    private static async Task<decimal> ExperienceAsync(HubWebFactory factory)
-    {
-        var ranking = await factory.RunAsync(services => services.GetRequiredService<IRankingService>().CurrentAsync());
-
-        return ranking.Single(player => player.CommunityId == StatisticsBuilder.PlayerA1).Experience;
-    }
-
-    private static Task<HttpResponseMessage> SendAsync(HttpClient client, HttpMethod method, string url, string? token, object? body)
-    {
-        var request = new HttpRequestMessage(method, url);
-
-        if (token != null)
-            request.Headers.Add(AntiforgeryHeader, token);
-
-        if (body != null)
-            request.Content = JsonContent.Create(body);
-
-        return client.SendAsync(request);
-    }
-
     private static string TitleOf(string html)
     {
         return Title().Match(html).Groups[1].Value;
@@ -538,9 +435,6 @@ public partial class PlayerPagesTests
 
     [GeneratedRegex("<a href=\"/player/(\\d+)\">")]
     private static partial Regex PlayerLink();
-
-    [GeneratedRegex("\"RequestVerificationToken\":\\s*\"([^\"]+)\"")]
-    private static partial Regex Token();
 
     [GeneratedRegex("<title>([^<]*)</title>")]
     private static partial Regex Title();

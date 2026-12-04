@@ -1,0 +1,45 @@
+.punishment-sub {
+    display: block;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.punishment-avatar {
+    width: 40px;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+.punishment-player {
+    overflow-wrap: anywhere;
+}
+
+.punishment-points {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.punishment-reason {
+    display: inline-block;
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.punishment-removed-row .punishment-points {
+    text-decoration: line-through;
+    opacity: .6;
+}
+
+.punishment-total {
+    margin: 0 0 10px;
+}
+
+@media screen and (max-width: 700px) {
+    .punishment-table .slim {
+        width: 1px;
+        white-space: nowrap;
+    }
+}

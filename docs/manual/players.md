@@ -80,7 +80,7 @@ An address that is not a valid SteamID64, such as `/player/0` or `/player/abc`, 
 | Hours in Left 4 Dead 2, Steam level, Steam account created, VAC bans, Game bans | The [Steam data](#steam-data) of the account. |
 | Patent, XP | The patent and experience in the season. See [Patents](patents.md). |
 | Games, Wins, Loss, Win rate, Rage quit | As in the [ranking](ranking.md#the-ranking-page). |
-| Punishment | Experience taken away by an administrator in this season. |
+| Punishment | Experience taken by the punishments in force in the selected period, with a link to the **Punishments** tab. |
 | Longest win streak, Longest loss streak | The most matches won or lost in a row. |
 | Match history | A strip with the result of each match, oldest to newest. |
 
@@ -155,9 +155,11 @@ Administrators have a search over the same data in [Moderation > Player connecti
 
 ## Punishments
 
-An administrator sees an **Edit** link next to **Punishment**, when a season is selected. It asks how many experience points the player should lose, with 150 suggested.
+When a player has received a punishment, the player page has a **Punishments** tab, which everyone can see. It shows the experience taken by the punishments in force and lists each punishment with the date it counts from, the points, the reason and its state: **In force** or **Revoked**. **Details** shows who applied it and when, who changed it, the match, and for a revoked one who revoked it and why.
 
-- A number above zero adds a punishment of that many points to the season.
-- `0` removes every punishment of the player in that season.
+Administrators also see the hidden punishments and:
+
+- a **Punish** link next to **Punishment**, which opens the form of [Moderation > Punishments](moderation.md#punishments) with the player filled in;
+- a **Manage the punishments** button in the tab, which opens the punishments page searched by that player.
 
 See [Ranking > Punishments](ranking.md#punishments) for how they count.

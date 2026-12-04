@@ -24,6 +24,7 @@ public class RankingService(
     ISeasonService seasonService,
     IPunishmentService punishmentService,
     ISettingsService settingsService,
+    ISiteClock siteClock,
     IPlayerNameService playerNameService,
     IPatentService patentService) : IRankingService
 {
@@ -31,7 +32,9 @@ public class RankingService(
     {
         return CachedAsync($"season_{seasonId}", async () =>
         {
-            var punishments = await punishmentService.TotalsAsync(seasonId, cancellationToken);
+            var season = await seasonService.FindAsync(seasonId, cancellationToken);
+            var timeZone = await siteClock.ZoneAsync(cancellationToken);
+            var punishments = season == null ? [] : await PunishmentsAsync(RankingResults.Season(season, season, timeZone), cancellationToken);
             var matches = await LoadAsync(dbContext.Matches.Where(m => m.SeasonId == seasonId), cancellationToken);
 
             return await CalculateAsync(matches, punishments, cancellationToken);
@@ -49,9 +52,10 @@ public class RankingService(
     {
         return CachedAsync($"year_{year}", async () =>
         {
+            var punishments = await PunishmentsAsync(RankingResults.Year(year, await siteClock.ZoneAsync(cancellationToken)), cancellationToken);
             var matches = await LoadAsync(dbContext.Matches.InYear(year), cancellationToken);
 
-            return await CalculateAsync(matches, new Dictionary<long, int>(), cancellationToken);
+            return await CalculateAsync(matches, punishments, cancellationToken);
         }, cancellationToken);
     }
 
@@ -59,28 +63,21 @@ public class RankingService(
     {
         return CachedAsync("all_time", async () =>
         {
+            var punishments = await punishmentService.TotalsAsync(null, null, cancellationToken);
             var matches = await LoadAsync(dbContext.Matches, cancellationToken);
 
-            return await CalculateAsync(matches, new Dictionary<long, int>(), cancellationToken);
+            return await CalculateAsync(matches, punishments, cancellationToken);
         }, cancellationToken);
     }
 
-    public async Task<IReadOnlyList<RankingPlayer>> MatchAsync(int matchId, CancellationToken cancellationToken = default)
+    private Task<Dictionary<long, int>> PunishmentsAsync(RankingPeriodResult period, CancellationToken cancellationToken)
     {
-        var match = await dbContext.Matches.AsNoTracking().FirstOrDefaultAsync(m => m.Id == matchId, cancellationToken);
-        if (match == null)
-            return [];
-
-        var punishments = await punishmentService.TotalsAsync(match.SeasonId, cancellationToken);
-        var matches = await LoadAsync(dbContext.Matches.Where(m => m.Id == matchId), cancellationToken, false);
-
-        return await CalculateAsync(matches, punishments, cancellationToken);
+        return punishmentService.TotalsAsync(period.StartsAt, period.EndsAt, cancellationToken);
     }
 
-    private async Task<List<RankingMatch>> LoadAsync(IQueryable<Match> query, CancellationToken cancellationToken, bool rankingOnly = true)
+    private async Task<List<RankingMatch>> LoadAsync(IQueryable<Match> query, CancellationToken cancellationToken)
     {
-        if (rankingOnly)
-            query = query.Where(m => m.CountsForRanking);
+        query = query.Where(m => m.CountsForRanking);
 
         var matches = await query
             .AsNoTracking()

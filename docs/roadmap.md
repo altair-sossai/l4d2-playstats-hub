@@ -115,7 +115,7 @@ A module that is off disappears from the menu and its pages answer as not found.
 - Seasons are rows in the database, created from the configured length. A two-month season starts in January, March, May and so on.
 - A file dated before the first season creates the earlier seasons it needs.
 - The scoring keeps the old values as defaults the administrator can edit: 85 for a win, -80 for a loss, -150 for a rage quit, 8 and 6 for each MVP. Tank wipes, new here, add 50 each by default. Experience never goes below zero.
-- Punishments belong to a season.
+- Punishments have a date and count in every ranking that holds it: the season, the year and all time.
 - Matches never cross a season boundary, a change of configuration or a change of game server.
 
 ## Game modes

@@ -3,6 +3,7 @@ using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
 using L4D2PlayStats.Hub.Web.Models.Matches;
+using L4D2PlayStats.Hub.Web.Models.Punishments;
 using L4D2PlayStats.Hub.Web.Models.Ranking;
 
 namespace L4D2PlayStats.Hub.Web.Models.Players;
@@ -23,6 +24,8 @@ public class PlayerDetailsModel(
     public PlayerSkinsModel? SecondPlayerSkins { get; init; }
     public bool SkinShop { get; init; }
     public bool Administrator { get; init; }
+    public PlayerPunishmentsModel FirstPlayerPunishments { get; init; } = PlayerPunishmentsModel.None;
+    public PlayerPunishmentsModel SecondPlayerPunishments { get; init; } = PlayerPunishmentsModel.None;
     public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
     public PlayerCommunityModel? Community { get; set; }
     public PlayerSteamModel FirstPlayerSteam { get; init; } = new(null, TimeZoneInfo.Utc, DateTime.UtcNow);

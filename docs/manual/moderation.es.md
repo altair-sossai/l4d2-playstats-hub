@@ -16,16 +16,34 @@ Las herramientas que tiene un administrador para tratar con los jugadores: casti
 
 ## Castigos
 
-Un castigo le quita experiencia a un jugador en una temporada.
+Un castigo le quita puntos de experiencia a un jugador. Tiene una fecha y cuenta en todo ranking que contiene esa fecha: la temporada, el año y todos los tiempos.
 
-1. Abre la página del jugador, con la temporada elegida en el selector de período.
-2. Junto a **Castigo**, haz clic en **Editar**.
-3. Escribe cuántos puntos de experiencia debe perder el jugador. Se sugiere 150.
+Abre **Administración > Castigos** (`/admin/punishments`). La página muestra cuántos castigos están en vigor y cuánta experiencia quitan, una búsqueda por nombre, Steam ID o motivo, y dos pestañas: **En vigor** y **Quitados**.
 
-- Un número mayor que cero agrega un castigo. Varios castigos en la misma temporada se suman.
-- `0` quita todos los castigos de ese jugador en esa temporada.
-- El castigo se resta de la experiencia del jugador en esa temporada, que nunca baja de cero. Se muestra en la página del jugador.
-- No pasa a la temporada siguiente y no se aplica a los rankings de un año ni de todos los tiempos.
+Para castigar a un jugador:
+
+1. Haz clic en **Añadir**, o en **Castigar** junto a **Castigo** en la página del jugador, que abre el mismo formulario con el jugador ya elegido.
+2. Elige al jugador por Steam ID, por el enlace del perfil o con el botón de búsqueda.
+3. Escribe la **Experiencia perdida**, de 1 a 10000. El valor por defecto viene de [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking).
+4. Elige **Cuenta desde**: la fecha del castigo, que no puede estar en el futuro. Una fecha pasada castiga en un ranking que ya terminó.
+5. Escribe el **Motivo**, de hasta 300 caracteres. Todos lo leen en la página del jugador.
+6. Si quieres, escribe el número de la **Partida** donde ocurrió.
+
+Los rankings se calculan de nuevo y el jugador recibe una notificación.
+
+- Varios castigos se suman. La experiencia de un jugador nunca baja de cero.
+- **Detalles** muestra quién aplicó el castigo y cuándo, quién lo cambió por última vez y la partida.
+- **Editar** cambia los puntos, la fecha, el motivo o la partida de un castigo en vigor. Una nueva fecha lleva el castigo a los rankings que contienen esa fecha.
+
+Un castigo puede salir de los rankings de tres formas. Todas devuelven los puntos:
+
+| Acción | Qué pasa |
+| --- | --- |
+| **Revocar** | Sigue en la página del jugador, marcado como **Revocado**, con el motivo y quién lo revocó. |
+| **Ocultar** | Solo los administradores lo ven, en la pestaña **Quitados** y en la página del jugador. |
+| **Eliminar** | Se borra para siempre. No se puede deshacer. |
+
+Un castigo revocado todavía se puede ocultar o eliminar, y uno oculto se puede eliminar.
 
 Los castigos necesitan el módulo del ranking.
 

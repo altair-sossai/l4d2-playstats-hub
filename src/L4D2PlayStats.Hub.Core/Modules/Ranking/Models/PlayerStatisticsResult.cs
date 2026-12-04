@@ -30,7 +30,7 @@ public class PlayerStatisticsResult
     /// <summary>Longest run of consecutive losses in the period.</summary>
     public required int LongestLossStreak { get; init; }
 
-    /// <summary>Experience points removed by the administrators as a punishment in the season. Always 0 for years and all time.</summary>
+    /// <summary>Experience points removed by the administrators as punishments dated inside the period (season, year or all time). Revoked punishments are not counted.</summary>
     public required int Punishment { get; init; }
 
     /// <summary>MVP awards for dealing the most damage to special infected (SI) in a map. Each one adds experience.</summary>

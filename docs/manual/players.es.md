@@ -80,7 +80,7 @@ Una dirección que no es un SteamID64 válido, como `/player/0` o `/player/abc`,
 | Horas en Left 4 Dead 2, Nivel de Steam, Cuenta de Steam creada el, Baneos VAC, Baneos de juego | Los [datos de Steam](#datos-de-steam) de la cuenta. |
 | Patente, XP | La patente y la experiencia en la temporada. Consulta [Patentes](patents.es.md). |
 | Juegos, Victorias, Derrotas, Porcentaje de victorias, Rage quit | Como en el [ranking](ranking.es.md#la-página-del-ranking). |
-| Castigo | Experiencia quitada por un administrador en esta temporada. |
+| Castigo | Experiencia quitada por los castigos en vigor en el período elegido, con un enlace a la pestaña **Castigos**. |
 | Racha de victorias más larga, Racha de derrotas más larga | La mayor cantidad de partidas ganadas o perdidas seguidas. |
 | Historial de partidas | Una franja con el resultado de cada partida, de la más antigua a la más reciente. |
 
@@ -155,9 +155,11 @@ Los administradores tienen una búsqueda sobre los mismos datos en [Moderación 
 
 ## Castigos
 
-Un administrador ve un enlace **Editar** junto a **Castigo** cuando hay una temporada seleccionada. Pide cuántos puntos de experiencia debe perder el jugador, con 150 como sugerencia.
+Cuando un jugador recibió un castigo, su página tiene una pestaña **Castigos**, que todos pueden ver. Muestra la experiencia quitada por los castigos en vigor y lista cada castigo con la fecha desde la que cuenta, los puntos, el motivo y su estado: **En vigor** o **Revocado**. **Detalles** muestra quién lo aplicó y cuándo, quién lo cambió, la partida y, en uno revocado, quién lo revocó y por qué.
 
-- Un número mayor que cero agrega a la temporada un castigo de esa cantidad de puntos.
-- `0` quita todos los castigos del jugador en esa temporada.
+Los administradores también ven los castigos ocultos y:
+
+- un enlace **Castigar** junto a **Castigo**, que abre el formulario de [Moderación > Castigos](moderation.es.md#castigos) con el jugador ya elegido;
+- un botón **Gestionar los castigos** en la pestaña, que abre la página de castigos buscando a ese jugador.
 
 Consulta [Ranking > Castigos](ranking.es.md#castigos) para ver cómo cuentan.

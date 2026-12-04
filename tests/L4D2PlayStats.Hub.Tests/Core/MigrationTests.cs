@@ -1,11 +1,18 @@
+using L4D2PlayStats.Hub.Core.Modules.Punishments;
+using L4D2PlayStats.Hub.Core.Modules.Punishments.Enums;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace L4D2PlayStats.Hub.Tests.Core;
 
 [TestClass]
 public class MigrationTests
 {
+    private const string BeforePunishmentHistory = "AddGameServerDescription";
+
     [TestMethod]
     public async Task TheMigrationsCreateTheWholeDatabase()
     {
@@ -29,6 +36,63 @@ public class MigrationTests
         using var dbContext = database.CreateContext();
 
         Assert.IsFalse(dbContext.Database.HasPendingModelChanges(), $"The model changed. Add a migration for {database.Provider}.");
+    }
+
+    [TestMethod]
+    public async Task OldPunishmentsGetADateInsideTheirSeason()
+    {
+        using var database = new TestDatabase();
+        await using var dbContext = database.CreateContext();
+        var sql = dbContext.GetService<ISqlGenerationHelper>();
+        var seasonStart = new DateTime(2026, 9, 1);
+        var seasonEnd = new DateTime(2026, 12, 1);
+        var insideTheSeason = new DateTime(2026, 10, 15, 20, 30, 0);
+        var afterTheSeason = new DateTime(2026, 12, 3, 10, 0, 0);
+
+        await dbContext.GetService<IMigrator>().MigrateAsync(BeforePunishmentHistory);
+
+        await dbContext.Database.ExecuteSqlRawAsync($"INSERT INTO {sql.DelimitIdentifier("Seasons")} ({sql.DelimitIdentifier("StartsAt")}, {sql.DelimitIdentifier("EndsAt")}) VALUES ({{0}}, {{1}})", seasonStart, seasonEnd);
+
+        foreach (var created in new[] { insideTheSeason, afterTheSeason })
+            await dbContext.Database.ExecuteSqlRawAsync($"INSERT INTO {sql.DelimitIdentifier("Punishments")} ({sql.DelimitIdentifier("SeasonId")}, {sql.DelimitIdentifier("CommunityId")}, {sql.DelimitIdentifier("Points")}, {sql.DelimitIdentifier("CreatedAtUtc")}) VALUES ((SELECT MAX({sql.DelimitIdentifier("Id")}) FROM {sql.DelimitIdentifier("Seasons")}), {{0}}, {{1}}, {{2}})", StatisticsBuilder.PlayerA1, 150, created);
+
+        await dbContext.Database.MigrateAsync();
+
+        var punishments = await dbContext.Punishments.AsNoTracking().OrderBy(p => p.Id).ToListAsync();
+
+        Assert.HasCount(2, punishments);
+        Assert.AreEqual(insideTheSeason, punishments[0].AppliesAtUtc);
+        Assert.AreEqual(seasonStart.AddDays(1), punishments[1].AppliesAtUtc);
+        Assert.IsTrue(punishments.All(p => p.Status == PunishmentStatus.Active && p.Points == 150 && p.CommunityId == StatisticsBuilder.PlayerA1));
+    }
+
+    [TestMethod]
+    public async Task MigratingBackKeepsOnlyThePunishmentsInForceInsideASeason()
+    {
+        using var database = new TestDatabase();
+        await using var dbContext = database.CreateContext();
+        var sql = dbContext.GetService<ISqlGenerationHelper>();
+        var insideTheSeason = new DateTime(2026, 10, 15, 20, 30, 0);
+
+        await dbContext.Database.MigrateAsync();
+
+        await dbContext.Database.ExecuteSqlRawAsync($"INSERT INTO {sql.DelimitIdentifier("Seasons")} ({sql.DelimitIdentifier("StartsAt")}, {sql.DelimitIdentifier("EndsAt")}) VALUES ({{0}}, {{1}})", new DateTime(2026, 9, 1), new DateTime(2026, 12, 1));
+
+        var seasonId = await dbContext.Seasons.Select(season => season.Id).SingleAsync();
+
+        dbContext.Punishments.AddRange(
+            new Punishment { CommunityId = StatisticsBuilder.PlayerA1, Points = 150, Reason = "In force", AppliesAtUtc = insideTheSeason, CreatedAtUtc = insideTheSeason },
+            new Punishment { CommunityId = StatisticsBuilder.PlayerA1, Points = 70, Reason = "Revoked", AppliesAtUtc = insideTheSeason, CreatedAtUtc = insideTheSeason, Status = PunishmentStatus.Revoked },
+            new Punishment { CommunityId = StatisticsBuilder.PlayerA1, Points = 30, Reason = "Before every season", AppliesAtUtc = new DateTime(2020, 1, 10), CreatedAtUtc = insideTheSeason });
+
+        await dbContext.SaveChangesAsync();
+        await dbContext.GetService<IMigrator>().MigrateAsync(BeforePunishmentHistory);
+
+        var points = await dbContext.Database.SqlQueryRaw<int>($"SELECT {sql.DelimitIdentifier("Points")} AS {sql.DelimitIdentifier("Value")} FROM {sql.DelimitIdentifier("Punishments")}").ToListAsync();
+        var seasons = await dbContext.Database.SqlQueryRaw<int>($"SELECT {sql.DelimitIdentifier("SeasonId")} AS {sql.DelimitIdentifier("Value")} FROM {sql.DelimitIdentifier("Punishments")}").ToListAsync();
+
+        CollectionAssert.AreEqual(new[] { 150 }, points);
+        CollectionAssert.AreEqual(new[] { seasonId }, seasons);
     }
 
     [TestMethod]

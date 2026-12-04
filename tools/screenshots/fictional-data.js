@@ -31,7 +31,7 @@ const extraNameColumns = {
     AntiCheatWhitelist: [['AddedByCommunityId', 'AddedByName']],
     AntiCheatRequired: [['AddedByCommunityId', 'AddedByName']]
 };
-const freeTextColumns = { ChatBans: ['Reason'], Punishments: ['Reason'], RemoteCommandLogs: ['Command'] };
+const freeTextColumns = { ChatBans: ['Reason'], Punishments: ['Reason', 'RemovalReason'], RemoteCommandLogs: ['Command'] };
 
 const words = {
     adjectives: ['Silent', 'Rusty', 'Lazy', 'Swift', 'Crimson', 'Frozen', 'Lucky', 'Grumpy', 'Sneaky', 'Brave', 'Salty', 'Cosmic', 'Wild', 'Mighty', 'Sleepy', 'Hungry', 'Electric', 'Golden', 'Fuzzy', 'Iron', 'Turbo', 'Neon', 'Rapid', 'Quiet', 'Feral', 'Noble', 'Rogue', 'Jolly', 'Dusty', 'Misty', 'Stormy', 'Lunar', 'Solar', 'Atomic', 'Pixel', 'Spicy', 'Crispy', 'Cheesy', 'Little', 'Big', 'Old', 'Wicked', 'Clumsy', 'Furious', 'Hidden', 'Lonely', 'Savage', 'Final', 'Lost', 'Dark', 'Bright', 'Royal', 'Arctic', 'Tropical', 'Burnt', 'Steel', 'Copper', 'Velvet', 'Hollow', 'Ghostly', 'Midnight', 'Polar', 'Sunny', 'Rainy', 'Windy', 'Loud', 'Tiny', 'Giant', 'Fancy', 'Crazy', 'Happy', 'Lucid', 'Rapid', 'Smooth', 'Sharp', 'Blunt', 'Shiny', 'Rotten', 'Sticky', 'Frosty', 'Toasted', 'Wired', 'Sonic', 'Mystic', 'Primal', 'Infinite', 'Broken', 'Patient', 'Restless', 'Careful', 'Reckless', 'Humble', 'Proud', 'Calm', 'Nervous'],

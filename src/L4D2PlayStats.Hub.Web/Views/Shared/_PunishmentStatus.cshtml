@@ -1,0 +1,13 @@
+@model PunishmentStatus
+@switch (Model)
+{
+    case PunishmentStatus.Revoked:
+        <span class="label label-success">@L["Punishment.Revoked"]</span>
+        break;
+    case PunishmentStatus.Hidden:
+        <span class="label label-default">@L["Punishment.Hidden"]</span>
+        break;
+    default:
+        <span class="label label-danger">@L["Punishment.Active"]</span>
+        break;
+}

@@ -40,6 +40,9 @@
         (AppConsts.AdminPatentsUrl, L["Patents"].Value, L["Patents"].Value, "star")
     };
 
+    if (modules.IsEnabled(HubModule.Ranking))
+        ranking.Add((AppConsts.PunishmentsAdminUrl, L["Punishments"].Value, L["Punishments"].Value, "minus-sign"));
+
     if (modules.IsEnabled(HubModule.CommunityRanking))
         ranking.Add((AppConsts.AdminCommunityUrl, L["Community ranking"].Value, L["Community ranking"].Value, "thumbs-up"));
 

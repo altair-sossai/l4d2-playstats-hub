@@ -35,7 +35,7 @@ public class PeriodGroupingTests
         Assert.Contains("The Parish", oldYear);
         Assert.DoesNotContain("Dark Carnival", oldYear);
         Assert.Contains($"Year of {before.Year}", oldYear);
-        Assert.DoesNotContain("onclick=\"editPunishment(", oldYear);
+        Assert.DoesNotContain("/admin/punishments?add=", oldYear);
 
         Assert.Contains("Dark Carnival", thisYear);
         Assert.DoesNotContain("The Parish", thisYear);
@@ -151,7 +151,7 @@ public class PeriodGroupingTests
         Assert.Contains($"/player/{StatisticsBuilder.PlayerA1}?period=all-time", current);
         Assert.Contains("The Parish", allTime);
         Assert.Contains("Dark Carnival", allTime);
-        Assert.DoesNotContain("onclick=\"editPunishment(", allTime);
+        Assert.DoesNotContain("/admin/punishments?add=", allTime);
         Assert.Contains($"/player/{StatisticsBuilder.PlayerA1}?period=all-time", list);
     }
 
