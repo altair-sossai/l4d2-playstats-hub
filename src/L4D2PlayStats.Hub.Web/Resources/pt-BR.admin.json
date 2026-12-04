@@ -23,7 +23,6 @@
   "Related accounts are other Steam accounts that connected to a game server from the same IP address. They appear on the player pages, as on the old site. The game plugin still announces them in the game chat while {0} is on, whatever you choose here.": "Contas relacionadas são outras contas Steam que se conectaram a um servidor de jogo pelo mesmo endereço IP. Elas aparecem nas páginas dos jogadores, como no site antigo. O plugin do jogo continua anunciando essas contas no chat do jogo enquanto {0} estiver ligado, seja qual for a escolha aqui.",
   "Add this campaign with its maps? It is used to find the campaign of each match.": "Adicionar esta campanha com os mapas dela? Ela é usada para descobrir a campanha de cada partida.",
   "Add this game server? It gets a token to send its statistics to the site.": "Adicionar este servidor de jogo? Ele recebe um token para enviar as estatísticas ao site.",
-  "Add this player as an administrator? They get access to the whole administration of the site.": "Adicionar este jogador como administrador? Ele passa a ter acesso a toda a administração do site.",
   "Create this game server? It gets a token to send its statistics to the site.": "Criar este servidor de jogo? Ele recebe um token para enviar as estatísticas ao site.",
   "Finish the setup? The site opens to the visitors.": "Concluir a configuração? O site abre para os visitantes.",
   "Import the names of this file into the list of forced names?": "Importar os nomes deste arquivo para a lista de nomes forçados?",

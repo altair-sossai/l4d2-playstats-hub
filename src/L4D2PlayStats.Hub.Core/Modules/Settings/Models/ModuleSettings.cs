@@ -14,6 +14,7 @@ public class ModuleSettings
     public bool Championships { get; set; }
     public bool Bans { get; set; }
     public bool BanRequests { get; set; }
+    public bool ServerAdministrators { get; set; }
 
     public bool IsEnabled(HubModule module)
     {
@@ -29,6 +30,7 @@ public class ModuleSettings
             HubModule.Championships => Championships,
             HubModule.Bans => Bans,
             HubModule.BanRequests => BanRequests && Bans,
+            HubModule.ServerAdministrators => ServerAdministrators,
             _ => false
         };
     }

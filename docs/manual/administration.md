@@ -111,6 +111,7 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 | Championships | Championships with participants, teams, draft, stages, brackets, dates and results. | | Off | No **Championships** menu item and no **Championships** page in the administration. |
 | Bans | The players banned from the game servers, the bans given in the game, and the alerts of related accounts. | | Off | No **Bans** item in the **More** menu, no warning on the player pages, no import and no alerts. The **Bans** page of the administration stays for what the other modules block. The game servers let everyone in. |
 | Ban requests | Players [ask for a ban](ban-requests.md), and the community votes on it. | Bans | Off | No **Ban requests** page and no button on the player pages. The time of the votes stops. |
+| Game server administrators | The administrators of the game servers, with their SourceMod flags and immunity. | | Off | The site does not give the list to the game servers, which keep the last list they read. |
 
 A module whose requirement is off behaves as off, even when its own box is ticked.
 
@@ -185,7 +186,7 @@ This setting covers the site only. The `l4d2_gameinfo_sync` plugin still announc
 
 ![The administrators](../images/en/admin-administrators.webp)
 
-The list shows every administrator and since when, 20 per page. The **Add** button, above the list on the right, opens a window that asks for the account, as a SteamID64, a Steam ID such as `STEAM_1:0:123` or `[U:1:123]`, or a profile link, and, optionally, a name; **Save** adds it. The search button next to the field opens the [player search](#the-player-search); the chosen player also fills in the name when it is empty. **Edit**, on each row, opens the same window to change the name. **Remove** takes the rights away after a confirmation. You cannot remove yourself, and the last administrator cannot be removed.
+Access to the site and access to the game servers are separate. An **administrator of the site** has access to the whole administration area. An **administrator of the game servers** gets SourceMod flags on every game server. A player can be one, the other or both. The list shows every administrator, 20 per page, with a check under **Site** and the flags under **Game servers** (**Root** in red when the flag is `z`); the filter above the list shows everyone, only the site or only the game servers. **Details**, on each row, shows the Steam ID, the access, the immunity, since when and the last change. The **Add** button, above the list on the right, opens a window that asks for the account, as a SteamID64, a Steam ID such as `STEAM_1:0:123` or `[U:1:123]`, or a profile link, an optional name, and the access: **Administrator of the site**, **Administrator of the game servers**, or both. The search button next to the field opens the [player search](#the-player-search); the chosen player also fills in the name when it is empty. **Edit**, on each row, opens the same window. **Remove** takes every access away after a confirmation. You cannot remove yourself or take your own access to the site away, and the last administrator of the site cannot be removed. The player gets a [notification](notifications.md) when they get or lose the game servers.
 
 ![Adding an administrator](../images/en/admin-administrators-add.webp)
 
@@ -195,6 +196,29 @@ If you lose access to every administrator account, add one from the machine that
 - Docker: `docker compose exec -u app hub dotnet L4D2PlayStats.Hub.Web.dll admin add <SteamID64>`
 
 The SteamID64 is the long number in the address of a Steam profile, such as `76561198000000000`.
+
+### Game server administrators
+
+The game servers read their administrators from the site through the `l4d2_admins` plugin, instead of `addons/sourcemod/configs/admins_simple.ini`. The [module](#modules) **Game server administrators** must be on.
+
+Under **Administrator of the game servers**, tick the SourceMod flags of the player. Each flag shows what it allows; the most used are:
+
+| Flag | Name | What it allows on the servers of L4D2 Competitive Rework |
+|---|---|---|
+| `b` | Generic admin | The admin menu (`!admin`), `sm_who` and what plugins give to any admin |
+| `c` | Kick | Kicking players |
+| `d` | Ban | Banning, forcing a pause or a start (`sm_forcepause`, `sm_fs`) and registering casters; the live page shows the player as an admin |
+| `g` | Change map | Changing the map and stopping a mix (`sm_stopmix`) |
+| `i` | Configs | Running config files and forcing a match mode |
+| `j` | Chat | Admin messages, mutes and gags |
+| `k` | Votes | Starting votes |
+| `z` | Root | Everything, including the flags that plugins ask for |
+
+The other flags are `a` (reserved slot), `e` (unban), `f` (slay), `h` (server variables), `l` (password), `m` (RCON), `n` (cheats) and `o` to `t` (custom flags, free for plugins that ask for them). **Root** ticks only `z`, which already gives everything; **Full admin** ticks every standard flag from `a` to `n`; **Clear** unticks them all. The **Immunity**, from 0 to 100, keeps an admin from kicking, banning or slaying an admin with a higher immunity; equal values follow `sm_immunity_mode` of the server. SourceMod groups are not used: each administrator has their own flags.
+
+A change reaches the servers at once through the [live server](live-server.md) module, and the plugin also reads the list when a map starts and every five minutes. Each server keeps a copy of the list in `addons/sourcemod/data`, used when the site cannot be reached.
+
+**Import** reads the text of an `admins_simple.ini`: each line with a Steam ID, such as `"STEAM_0:1:12345678" "99:z"`, becomes an administrator of the game servers with those flags and that immunity, named by the comment right above the line. Lines with a group (`@name`), an IP address, a name or a password are left out and counted. The access to the site does not change, and a player already on the list keeps their name. After the import, keep in the file only the accounts you want as an emergency, since the server adds the flags of the file to the ones of the site.
 
 ### The player search
 

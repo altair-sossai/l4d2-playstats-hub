@@ -144,9 +144,9 @@ public partial class HubWebFactory : WebApplicationFactory<Program>
         return Token(await client.GetStringAsync(page));
     }
 
-    public static async Task<HttpResponseMessage> PostFormAsync(HttpClient client, string formPage, string action, Dictionary<string, string> fields)
+    public static async Task<HttpResponseMessage> PostFormAsync(HttpClient client, string formPage, string action, IEnumerable<KeyValuePair<string, string>> fields)
     {
-        var form = new Dictionary<string, string>(fields) { [TokenField] = await TokenAsync(client, formPage) };
+        var form = fields.Where(field => field.Key != TokenField).Append(new KeyValuePair<string, string>(TokenField, await TokenAsync(client, formPage)));
 
         return await client.PostAsync(action, new FormUrlEncodedContent(form));
     }

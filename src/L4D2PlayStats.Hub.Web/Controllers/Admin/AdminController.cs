@@ -1,6 +1,4 @@
 using L4D2PlayStats.Hub.Core.Data;
-using L4D2PlayStats.Hub.Core.Modules.Administrators;
-using L4D2PlayStats.Hub.Core.Modules.Administrators.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.GameModes;
@@ -14,7 +12,6 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
-using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Admin;
@@ -31,12 +28,10 @@ public class AdminController(
     IGameServerService gameServerService,
     IGameModeService gameModeService,
     ICampaignService campaignService,
-    IAdministratorService administratorService,
     ISettingsService settingsService,
     IMatchBuildService matchBuildService,
     ISkinCatalogService skinCatalogService,
-    ILiveSettings liveSettings,
-    ICurrentUser currentUser) : AdminControllerBase
+    ILiveSettings liveSettings) : AdminControllerBase
 {
     [HttpGet("")]
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
@@ -266,36 +261,6 @@ public class AdminController(
         return Back(returnUrl, AppConsts.AdminCampaignsUrl);
     }
 
-    [HttpGet("administrators")]
-    public async Task<IActionResult> Administrators(int page = 1, CancellationToken cancellationToken = default)
-    {
-        var administrators = await administratorService.PageAsync(page, AppConsts.AdministratorsPageSize, cancellationToken);
-
-        return View(new AdministratorsViewModel
-        {
-            Administrators = new PagedListModel<Administrator>(administrators),
-            Current = currentUser.CommunityId,
-            ReturnUrl = AdminListUrls.Page(AppConsts.AdminAdministratorsUrl, administrators.Number)
-        });
-    }
-
-    [HttpPost("administrators")]
-    public async Task<IActionResult> AddAdministrator(AdministratorForm form, CancellationToken cancellationToken)
-    {
-        if (await ValidAsync(form, cancellationToken))
-            await administratorService.AddAsync(SteamIdParser.Parse(form.CommunityId)!.Value, form.Name, cancellationToken);
-
-        return Back(form.ReturnUrl, AppConsts.AdminAdministratorsUrl);
-    }
-
-    [HttpPost("administrators/{communityId:long}/delete")]
-    public async Task<IActionResult> RemoveAdministrator(long communityId, string? returnUrl, CancellationToken cancellationToken)
-    {
-        if (communityId == currentUser.CommunityId || !await administratorService.RemoveAsync(communityId, cancellationToken))
-            Error(AppConsts.LastAdministratorMessage);
-
-        return Back(returnUrl, AppConsts.AdminAdministratorsUrl);
-    }
 
     [HttpPost("reprocess")]
     public async Task<IActionResult> Reprocess(CancellationToken cancellationToken)

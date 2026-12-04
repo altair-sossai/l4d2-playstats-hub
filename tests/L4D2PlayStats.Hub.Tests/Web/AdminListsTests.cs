@@ -38,8 +38,8 @@ public partial class AdminListsTests
 
         var first = WebUtility.HtmlDecode(await client.GetStringAsync("/admin/administrators"));
         var second = WebUtility.HtmlDecode(await client.GetStringAsync("/admin/administrators?page=2"));
-        var back = await HubWebFactory.PostFormAsync(client, "/admin/administrators", "/admin/administrators", new Dictionary<string, string> { ["communityId"] = (FirstExtraAdministrator + 30).ToString(), ["name"] = "Late", ["returnUrl"] = "/admin/administrators?page=2" });
-        var outside = await HubWebFactory.PostFormAsync(client, "/admin/administrators", "/admin/administrators", new Dictionary<string, string> { ["communityId"] = (FirstExtraAdministrator + 31).ToString(), ["returnUrl"] = "https://example.com/" });
+        var back = await HubWebFactory.PostFormAsync(client, "/admin/administrators", "/admin/administrators", new Dictionary<string, string> { ["communityId"] = (FirstExtraAdministrator + 30).ToString(), ["name"] = "Late", ["siteAccess"] = "true", ["returnUrl"] = "/admin/administrators?page=2" });
+        var outside = await HubWebFactory.PostFormAsync(client, "/admin/administrators", "/admin/administrators", new Dictionary<string, string> { ["communityId"] = (FirstExtraAdministrator + 31).ToString(), ["siteAccess"] = "true", ["returnUrl"] = "https://example.com/" });
 
         Assert.AreEqual(20, AdministratorRow().Count(first));
         Assert.Contains("Showing 1–20 of 26", first);
@@ -52,7 +52,7 @@ public partial class AdminListsTests
         Assert.Contains(CancelButton, first);
         Assert.Contains(SaveButton, first);
         Assert.Contains("data-player-picker=\"#communityId\" data-player-picker-name=\"#name\"", first);
-        Assert.Contains("data-confirm=\"Remove this administrator?\"", first);
+        Assert.Contains("data-confirm=\"Remove this administrator? They lose the access to the site and to the game servers.\"", first);
         Assert.DoesNotContain("panel-title\">Add an administrator", first);
         Assert.AreEqual("/admin/administrators?page=2", back.Headers.Location?.OriginalString);
         Assert.AreEqual("/admin/administrators", outside.Headers.Location?.OriginalString);

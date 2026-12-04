@@ -212,7 +212,7 @@ public partial class AuthorizationSweepTests
         var factory = new HubWebFactory();
 
         await factory.CompleteSetupAsync();
-        await factory.SaveAsync(new ModuleSettings { Ranking = true, LiveServer = true, SkinShop = true, CommunityRanking = true, SiteChat = true, RemoteCommands = true, AntiCheat = true, Championships = true, Bans = true });
+        await factory.SaveAsync(new ModuleSettings { Ranking = true, LiveServer = true, SkinShop = true, CommunityRanking = true, SiteChat = true, RemoteCommands = true, AntiCheat = true, Championships = true, Bans = true, ServerAdministrators = true });
 
         return factory;
     }

@@ -35,7 +35,7 @@ public class ValidatorTests
     public void EverySteamIdFormatIsAccepted(string communityId)
     {
         Assert.IsNull(Error(new ChatBanCommandValidator(), new ChatBanCommand { CommunityId = communityId }));
-        Assert.IsNull(Error(new AdministratorFormValidator(), new AdministratorForm { CommunityId = communityId }));
+        Assert.IsNull(Error(new AdministratorFormValidator(), new AdministratorForm { CommunityId = communityId, SiteAccess = true }));
         Assert.IsNull(Error(new PlayerFormValidator(), new PlayerForm { CommunityId = communityId }));
         Assert.IsNull(Error(new AntiCheatAccessPlayerCommandValidator(), new AntiCheatAccessPlayerCommand { Player = communityId }));
     }
@@ -58,7 +58,7 @@ public class ValidatorTests
     [DataRow("not an id")]
     public void TheAdministrationFormsKeepTheirSteamIdMessage(string? communityId)
     {
-        Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new AdministratorFormValidator(), new AdministratorForm { CommunityId = communityId }));
+        Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new AdministratorFormValidator(), new AdministratorForm { CommunityId = communityId, SiteAccess = true }));
         Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new PlayerFormValidator(), new PlayerForm { CommunityId = communityId }));
         Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new BlockVoterFormValidator(), new BlockVoterForm { CommunityId = communityId }));
         Assert.AreEqual(WebConsts.InvalidSteamIdMessage, Error(new ForcedNameFormValidator(), new ForcedNameForm { CommunityId = communityId, Name = "Ellis" }));

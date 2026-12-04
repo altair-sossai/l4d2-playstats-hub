@@ -11,5 +11,6 @@ public enum HubModule
     AntiCheat,
     Championships,
     Bans,
-    BanRequests
+    BanRequests,
+    ServerAdministrators
 }

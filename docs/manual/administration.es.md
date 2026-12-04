@@ -111,6 +111,7 @@ El núcleo siempre está activado: el registro de servidores de juego, la subida
 | Campeonatos | Campeonatos con participantes, equipos, draft, fases, cuadros, fechas y resultados. | | Desactivado | No hay elemento **Campeonatos** en el menú ni página **Campeonatos** en la administración. |
 | Baneos | Los jugadores baneados de los servidores, los baneos dados en el juego y las alertas de cuentas relacionadas. | | Desactivado | No hay elemento **Baneos** en el menú **Más**, ni aviso en las páginas de los jugadores, ni importación, ni alertas. La página **Baneos** de la administración sigue para lo que impiden los otros módulos. Los servidores dejan entrar a todos. |
 | Solicitudes de baneo | Los jugadores [piden un baneo](ban-requests.es.md), y la comunidad vota. | Baneos | Desactivado | No hay página **Solicitudes de baneo** ni botón en las páginas de los jugadores. El tiempo de las votaciones se detiene. |
+| Administradores de los servidores | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | | Desactivado | El sitio no pasa la lista a los servidores, que se quedan con la última lista que leyeron. |
 
 Un módulo cuyo requisito está desactivado se comporta como desactivado, aunque su propia casilla esté marcada.
 
@@ -185,7 +186,7 @@ Este ajuste solo afecta al sitio. El plugin `l4d2_gameinfo_sync` sigue anunciand
 
 ![Los administradores](../images/es/admin-administrators.webp)
 
-La lista muestra a cada administrador y desde cuándo lo es, 20 por página. El botón **Añadir**, encima de la lista a la derecha, abre una ventana que pide la cuenta, como SteamID64, como Steam ID con el formato `STEAM_1:0:123` o `[U:1:123]`, o como enlace del perfil, y, si quieres, un nombre; **Guardar** la añade. El botón de búsqueda junto al campo abre la [búsqueda de jugadores](#la-búsqueda-de-jugadores); el jugador elegido también completa el nombre cuando está vacío. **Editar**, en cada fila, abre la misma ventana para cambiar el nombre. **Quitar** le retira los permisos después de una confirmación. No puedes quitarte a ti mismo, y el último administrador no se puede quitar.
+El acceso al sitio y el acceso a los servidores de juego son independientes. Un **administrador del sitio** tiene acceso a toda la administración. Un **administrador de los servidores de juego** recibe flags de SourceMod en todos los servidores. Un jugador puede ser uno, el otro o los dos. La lista muestra a cada administrador, 20 por página, con una marca en **Sitio** y las flags en **Servidores de juego** (**Root** en rojo cuando la flag es `z`); el filtro encima de la lista muestra a todos, solo el sitio o solo los servidores de juego. **Detalles**, en cada fila, muestra el Steam ID, los accesos, la inmunidad, desde cuándo y el último cambio. El botón **Añadir**, encima de la lista a la derecha, abre una ventana que pide la cuenta, como SteamID64, como Steam ID con el formato `STEAM_1:0:123` o `[U:1:123]`, o como enlace del perfil, un nombre opcional y el acceso: **Administrador del sitio**, **Administrador de los servidores de juego** o los dos. El botón de búsqueda junto al campo abre la [búsqueda de jugadores](#la-búsqueda-de-jugadores); el jugador elegido también completa el nombre cuando está vacío. **Editar**, en cada fila, abre la misma ventana. **Quitar** le retira todo el acceso después de una confirmación. No puedes quitarte a ti mismo ni quitar tu propio acceso al sitio, y el último administrador del sitio no se puede quitar. El jugador recibe una [notificación](notifications.es.md) cuando gana o pierde los servidores de juego.
 
 ![Añadir un administrador](../images/es/admin-administrators-add.webp)
 
@@ -195,6 +196,29 @@ Si pierdes el acceso a todas las cuentas de administrador, agrega una desde la m
 - Docker: `docker compose exec -u app hub dotnet L4D2PlayStats.Hub.Web.dll admin add <SteamID64>`
 
 El SteamID64 es el número largo de la dirección de un perfil de Steam, como `76561198000000000`.
+
+### Administradores de los servidores de juego
+
+Los servidores de juego leen los administradores del sitio con el plugin `l4d2_admins`, en lugar de `addons/sourcemod/configs/admins_simple.ini`. El [módulo](#módulos) **Administradores de los servidores** tiene que estar activado.
+
+En **Administrador de los servidores de juego**, marca las flags de SourceMod del jugador. Cada flag muestra lo que permite; las más usadas son:
+
+| Flag | Nombre | Lo que permite en los servidores de L4D2 Competitive Rework |
+|---|---|---|
+| `b` | Admin genérico | El menú de admin (`!admin`), `sm_who` y lo que los plugins dan a cualquier admin |
+| `c` | Expulsar | Expulsar jugadores |
+| `d` | Banear | Banear, forzar una pausa o un inicio (`sm_forcepause`, `sm_fs`) y registrar casters; la página en vivo muestra al jugador como admin |
+| `g` | Cambiar mapa | Cambiar el mapa y detener un mix (`sm_stopmix`) |
+| `i` | Configs | Ejecutar archivos de config y forzar un modo de partida |
+| `j` | Chat | Mensajes de admin, silenciar la voz y bloquear el chat |
+| `k` | Votaciones | Iniciar votaciones |
+| `z` | Root | Todo, incluidas las flags que pidan los plugins |
+
+Las otras flags son `a` (plaza reservada), `e` (quitar baneos), `f` (matar), `h` (variables del servidor), `l` (contraseña), `m` (RCON), `n` (cheats) y de `o` a `t` (flags personalizadas, libres para los plugins que las pidan). **Root** marca solo `z`, que ya da todo; **Admin completo** marca todas las flags estándar de `a` a `n`; **Limpiar** las desmarca todas. La **Inmunidad**, de 0 a 100, impide que un admin expulse, banee o mate a un admin con inmunidad mayor; los valores iguales siguen el `sm_immunity_mode` del servidor. Los grupos de SourceMod no se usan: cada administrador tiene sus propias flags.
+
+Un cambio llega a los servidores al momento por el módulo del [servidor en vivo](live-server.es.md), y el plugin también lee la lista cuando empieza un mapa y cada cinco minutos. Cada servidor guarda una copia de la lista en `addons/sourcemod/data`, que usa cuando el sitio no responde.
+
+**Importar** lee el texto de un `admins_simple.ini`: cada línea con un Steam ID, como `"STEAM_0:1:12345678" "99:z"`, pasa a ser un administrador de los servidores de juego con esas flags y esa inmunidad, con el nombre del comentario justo encima de la línea. Las líneas con grupo (`@nombre`), dirección IP, nombre o contraseña quedan fuera y se cuentan. El acceso al sitio no cambia, y un jugador que ya está en la lista conserva su nombre. Después de importar, deja en el archivo solo las cuentas que quieras como emergencia, porque el servidor suma las flags del archivo a las del sitio.
 
 ### La búsqueda de jugadores
 

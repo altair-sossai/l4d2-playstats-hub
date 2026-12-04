@@ -1,0 +1,281 @@
+@model L4D2PlayStats.Hub.Web.Models.Administrators.AdministratorsAdminModel
+@using L4D2PlayStats.Hub.Core.Modules.Administrators.Enums
+@{
+    ViewData["Title"] = L["Administrators"].Value;
+    var pagination = PaginationModel.Of(Model.Administrators, number => AdministratorUrls.Admin(Model.Access, number));
+    var flags = new (char Letter, string Name, string Description)[]
+    {
+        ('a', L["Reserved slot"].Value, L["Joins through a reserved slot when the server is full."].Value),
+        ('b', L["Generic admin"].Value, L["Basic admin access: the admin menu, sm_who and the commands that plugins give to any admin."].Value),
+        ('c', L["Kick"].Value, L["Kicks players."].Value),
+        ('d', L["Ban"].Value, L["Bans players, forces a pause or a start (sm_forcepause, sm_fs) and registers casters. The live page of the site shows these players as admins."].Value),
+        ('e', L["Unban"].Value, L["Lifts bans."].Value),
+        ('f', L["Slay"].Value, L["Kills or slaps players and chooses who gets the Tank."].Value),
+        ('g', L["Change map"].Value, L["Changes the map and stops a mix (sm_stopmix)."].Value),
+        ('h', L["Server variables"].Value, L["Changes the variables of the server (sm_cvar)."].Value),
+        ('i', L["Configs"].Value, L["Runs config files and forces a match mode."].Value),
+        ('j', L["Chat"].Value, L["Admin messages in the chat, mutes and gags."].Value),
+        ('k', L["Votes"].Value, L["Starts votes."].Value),
+        ('l', L["Password"].Value, L["Sets the password of the server."].Value),
+        ('m', L["RCON"].Value, L["Runs server commands through sm_rcon."].Value),
+        ('n', L["Cheats"].Value, L["Changes cheat variables and runs cheat commands."].Value),
+        ('o', L["Custom flag {0}", 1].Value, L["Free for plugins that ask for it."].Value),
+        ('p', L["Custom flag {0}", 2].Value, L["Free for plugins that ask for it."].Value),
+        ('q', L["Custom flag {0}", 3].Value, L["Free for plugins that ask for it."].Value),
+        ('r', L["Custom flag {0}", 4].Value, L["Free for plugins that ask for it."].Value),
+        ('s', L["Custom flag {0}", 5].Value, L["Free for plugins that ask for it."].Value),
+        ('t', L["Custom flag {0}", 6].Value, L["Free for plugins that ask for it."].Value),
+        (L4D2PlayStats.Hub.Core.AppConsts.AdministratorRootFlag, L["Root"].Value, L["Every permission, including the flags that plugins ask for."].Value)
+    };
+    var accessOptions = new (AdministratorListFilter Value, string Label)[]
+    {
+        (AdministratorListFilter.All, L["Everyone"].Value),
+        (AdministratorListFilter.Site, L["Site"].Value),
+        (AdministratorListFilter.Servers, L["Game servers"].Value)
+    };
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/admin-administrators.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3>@L["Administrators"]</h3>
+</div>
+
+<p class="text-muted">@L["An administrator of the site has access to the whole administration area. An administrator of the game servers gets the chosen SourceMod flags on every game server, through the l4d2_admins plugin. A player can be one, the other or both."]</p>
+
+@if (!Model.ServersEnabled)
+{
+    <div class="alert alert-info">@L["The Game server administrators module is off: the game servers do not get this list."] <a href="@AppConsts.AdminModulesUrl">@L["Modules"]</a></div>
+}
+@if (TempData[AppConsts.AdministratorsImportedTempData] is int[] imported && imported.Length == 4)
+{
+    <div class="alert @(imported[3] > 0 ? "alert-warning" : "alert-success")">@L["Import finished: {0} added, {1} updated, {2} already the same, {3} lines left out.", imported[0], imported[1], imported[2], imported[3]]</div>
+}
+
+<div class="admin-toolbar">
+    <form method="get" class="admin-filters" action="@AppConsts.AdminAdministratorsUrl">
+        <select class="form-control" name="@AppConsts.AdministratorsAccessQuery" aria-label="@L["Access"]">
+            @foreach (var option in accessOptions)
+            {
+                <option value="@option.Value.ToString().ToLowerInvariant()" selected="@(option.Value == Model.Access)">@option.Label</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-default">
+            <span class="glyphicon glyphicon-filter"></span> @L["Filter"]
+        </button>
+    </form>
+    <div class="admin-toolbar-actions">
+        <button class="btn btn-default" type="button" data-toggle="modal" data-target="#admin-import-modal">
+            <span class="glyphicon glyphicon-import"></span> @L["Import"]
+        </button>
+        <button class="btn btn-primary" type="button" data-admin-edit="">
+            <span class="glyphicon glyphicon-plus"></span> @L["Add"]
+        </button>
+    </div>
+</div>
+
+@if (Model.Administrators.TotalItems == 0)
+{
+    <div class="admin-empty">@L["No administrator has this access."]</div>
+}
+else
+{
+    <table class="table table-striped table-hover table-bordered table-condensed table-responsive admin-table administrators-table" style="margin-bottom: 0">
+        <thead>
+        <tr>
+            <th colspan="2">@L["Name"]</th>
+            <th class="text-center">@L["Site"]</th>
+            <th class="text-center">@L["Game servers"]</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var administrator in Model.Administrators.Items)
+        {
+            var name = DisplayNames.Apply(administrator.CommunityId, administrator.Name) ?? administrator.CommunityId.ToString();
+            var serverFlags = administrator.ServerFlags ?? string.Empty;
+            var flagNames = string.Join(", ", flags.Where(flag => serverFlags.Contains(flag.Letter)).Select(flag => flag.Name));
+            var lastChange = administrator.UpdatedAtUtc == null ? "-" : string.IsNullOrWhiteSpace(administrator.UpdatedByName) ? Display.DateTime(administrator.UpdatedAtUtc.Value, Model.TimeZone) : L["{0} by {1}", Display.DateTime(administrator.UpdatedAtUtc.Value, Model.TimeZone), DisplayNames.Apply(administrator.UpdatedByCommunityId, administrator.UpdatedByName)!].Value;
+
+            <tr class="administrator-row @(administrator.CommunityId == Model.Current ? "it-is-me" : string.Empty)" data-community-id="@administrator.CommunityId">
+                <td class="text-center vertical-align-middle slim hide-mobile" style="margin: 0; padding: 0">
+                    <img src="@AppConsts.AvatarUrl@administrator.CommunityId" alt="@name" class="administrator-avatar" onerror="imgOnError(this)"/>
+                </td>
+                <td class="vertical-align-middle" data-label="@L["Name"]">
+                    <a href="@PlayerUrls.Details(administrator.CommunityId)" target="_blank">@name</a>
+                    <span class="administrator-sub">@SteamIds.DisplaySteamId(administrator.CommunityId)</span>
+                </td>
+                <td class="text-center vertical-align-middle" data-label="@L["Site"]">
+                    @if (administrator.SiteAccess)
+                    {
+                        <span class="glyphicon glyphicon-ok text-success" title="@L["Yes"]"></span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+                <td class="text-center vertical-align-middle" data-label="@L["Game servers"]">
+                    @if (administrator.ServerFlags == null)
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                    else if (administrator.ServerFlags == L4D2PlayStats.Hub.Core.AppConsts.AdministratorRootFlag.ToString())
+                    {
+                        <span class="label label-danger">@L["Root"]</span>
+                    }
+                    else
+                    {
+                        <code title="@flagNames">@administrator.ServerFlags</code>
+                    }
+                </td>
+                <td class="text-center vertical-align-middle slim admin-actions admin-row-actions">
+                    <button type="button" class="btn btn-xs btn-default" data-details="#administrator-details-@administrator.CommunityId" data-details-title="@name">
+                        <span class="glyphicon glyphicon-list-alt"></span> @L["Details"]
+                    </button>
+                    <template id="administrator-details-@administrator.CommunityId">@await Html.PartialAsync("_DetailsList", new[]
+                    {
+                        new DetailsRow("Steam ID", SteamIds.DisplaySteamId(administrator.CommunityId)),
+                        new DetailsRow(L["Site"].Value, administrator.SiteAccess ? L["Full access to the administration"].Value : L["No"].Value),
+                        new DetailsRow(L["Game servers"].Value, administrator.ServerFlags == null ? L["No"].Value : $"{administrator.ServerFlags} ({flagNames})"),
+                        new DetailsRow(L["Immunity"].Value, administrator.ServerFlags == null ? "-" : administrator.ServerImmunity.ToString()),
+                        new DetailsRow(L["Since"].Value, Display.Date(administrator.AddedAtUtc, Model.TimeZone)),
+                        new DetailsRow(L["Last change"].Value, lastChange)
+                    })</template>
+                    <button class="btn btn-xs btn-default" type="button" data-admin-edit="@administrator.CommunityId" data-admin-name="@administrator.Name" data-admin-site="@(administrator.SiteAccess ? "true" : "false")" data-admin-flags="@administrator.ServerFlags" data-admin-immunity="@administrator.ServerImmunity">
+                        <span class="glyphicon glyphicon-pencil"></span> @L["Edit"]
+                    </button>
+                    @if (administrator.CommunityId != Model.Current)
+                    {
+                        <form method="post" asp-antiforgery="true" action="@AppConsts.AdminAdministratorsUrl/@administrator.CommunityId/delete" data-confirm="@L["Remove this administrator? They lose the access to the site and to the game servers."]">
+                            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+                            <button class="btn btn-xs btn-danger" type="submit">
+                                <span class="glyphicon glyphicon-trash"></span> @L["Remove"]
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="label label-default">@L["You"]</span>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @await Html.PartialAsync("_Pagination", pagination)
+}
+
+<div class="modal fade" id="admin-edit-modal" tabindex="-1" role="dialog" aria-labelledby="admin-edit-title">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.AdminAdministratorsUrl" data-confirm="@L["Save this administrator? An administrator of the site gets access to the whole administration area, and the game servers apply the flags at once."]">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="admin-edit-title" data-add="@L["Add an administrator"]" data-edit="@L["Edit the administrator"]">@L["Add an administrator"]</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="communityId">@L["Steam ID or profile URL"] @FieldHelp.More(L["The Steam account of the administrator, in any Steam ID format or as a profile link."], L["Steam ID or profile URL"], L["A SteamID64 such as 76561198000000000, a Steam ID such as STEAM_1:0:123 or [U:1:123], or a profile link such as https://steamcommunity.com/profiles/76561198000000000. The search button next to the field lists the players who played or connected, most recent first.\nYou cannot remove yourself or take your own access to the site away, and the last administrator of the site cannot be removed."])</label>
+                    <div class="input-group">
+                        <input class="form-control" id="communityId" name="communityId" type="text" required autocomplete="off" placeholder="@AppConsts.AdminSteamIdPlaceholder">
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-default admin-picker" data-player-picker="#communityId" data-player-picker-name="#name" title="@L["Search for a player"]" aria-label="@L["Search for a player"]">
+                                <span class="glyphicon glyphicon-search"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="name">@L["Name"] @FieldHelp.Tip(L["Optional. A name to recognize the administrator in this list and in the logs of the game servers. It does not change the Steam name."])</label>
+                    <input class="form-control" id="name" name="name" maxlength="100" autocomplete="off">
+                </div>
+                <div class="checkbox">
+                    <label for="admin-site">
+                        <input type="checkbox" id="admin-site" name="siteAccess" value="true">
+                        <input type="hidden" name="siteAccess" value="false">
+                        <strong>@L["Administrator of the site"]</strong>
+                        <span class="help-block">@L["Full access to the administration area as soon as the account signs in with Steam: settings, game servers, bans, commands and everything else. Add only people you trust."]</span>
+                    </label>
+                </div>
+                <div class="checkbox">
+                    <label for="admin-servers">
+                        <input type="checkbox" id="admin-servers" name="serverAccess" value="true">
+                        <input type="hidden" name="serverAccess" value="false">
+                        <strong>@L["Administrator of the game servers"]</strong>
+                        <span class="help-block">@L["Gets the flags below on every game server, through the l4d2_admins plugin."]</span>
+                    </label>
+                </div>
+                <fieldset class="administrator-server-fields" id="admin-server-fields">
+                    <div class="form-group">
+                        <span class="administrator-presets">
+                            <button type="button" class="btn btn-xs btn-default" data-admin-preset="@L4D2PlayStats.Hub.Core.AppConsts.AdministratorRootFlag">@L["Root"]</button>
+                            <button type="button" class="btn btn-xs btn-default" data-admin-preset="@L4D2PlayStats.Hub.Core.AppConsts.AdministratorFullFlags">@L["Full admin"]</button>
+                            <button type="button" class="btn btn-xs btn-default" data-admin-preset="">@L["Clear"]</button>
+                        </span>
+                        @FieldHelp.Tip(L["Root gives every permission. Full admin ticks every standard flag except root and the custom ones."])
+                    </div>
+                    <div class="administrator-flags">
+                        @foreach (var flag in flags)
+                        {
+                            <div class="checkbox">
+                                <label for="admin-flag-@flag.Letter">
+                                    <input type="checkbox" id="admin-flag-@flag.Letter" name="flags" value="@flag.Letter" data-admin-flag="@flag.Letter">
+                                    <code>@flag.Letter</code> <strong>@flag.Name</strong>
+                                    <span class="help-block">@flag.Description</span>
+                                </label>
+                            </div>
+                        }
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0">
+                        <label for="admin-immunity">@L["Immunity"] @FieldHelp.Tip(L["From 0 to 100. An admin cannot kick, ban or slay an admin with a higher immunity; equal values follow sm_immunity_mode of the server."])</label>
+                        <input class="form-control" id="admin-immunity" name="immunity" type="number" min="0" max="@L4D2PlayStats.Hub.Core.AppConsts.AdministratorImmunityMax" step="1" value="0">
+                    </div>
+                </fieldset>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                <button type="submit" class="btn btn-primary">
+                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="admin-import-modal" tabindex="-1" role="dialog" aria-labelledby="admin-import-title">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.AdminAdministratorsUrl/import" data-confirm="@L["Import the administrators of this file? They become administrators of the game servers with the flags and the immunity of the file."]">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="admin-import-title">@L["Import from admins_simple.ini"]</h4>
+            </div>
+            <div class="modal-body">
+                <p>@L["Paste the contents of the addons/sourcemod/configs/admins_simple.ini file of a game server. Each line with a Steam ID becomes an administrator of the game servers with its flags and immunity, and the comment above the line gives the name. Groups (@name), IP addresses, names and passwords are left out. The access to the site does not change."]</p>
+                <textarea class="form-control admin-mono" name="text" rows="10" required placeholder="// Player&#10;&quot;STEAM_0:1:12345678&quot; &quot;99:z&quot;"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                <button type="submit" class="btn btn-primary">
+                    <span class="glyphicon glyphicon-import"></span> @L["Import"]
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("_PlayerPickerModal")
+@await Html.PartialAsync("_DetailsModal")
+
+@section Scripts {
+    <script src="~/js/pages/admin-administrators.js" asp-append-version="true"></script>
+}

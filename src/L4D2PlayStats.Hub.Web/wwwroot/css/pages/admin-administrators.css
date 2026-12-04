@@ -1,0 +1,33 @@
+.administrator-sub {
+    display: block;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.administrator-avatar {
+    width: 40px;
+    border-radius: 5px;
+}
+
+.administrator-server-fields[disabled] {
+    display: none;
+}
+
+.administrator-flags {
+    max-height: 320px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.administrator-flags .checkbox {
+    margin-top: 0;
+}
+
+.administrator-flags .help-block {
+    margin: 0;
+    font-size: 12px;
+}
+
+.administrator-presets .btn {
+    margin: 0 4px 4px 0;
+}

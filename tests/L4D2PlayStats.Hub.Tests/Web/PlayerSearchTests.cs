@@ -190,7 +190,7 @@ public class PlayerSearchTests
 
         await factory.CompleteSetupAsync();
 
-        var fields = new Dictionary<string, string> { ["communityId"] = "STEAM_1:1:19867136", ["name"] = "AliceTheAdmin" };
+        var fields = new Dictionary<string, string> { ["communityId"] = "STEAM_1:1:19867136", ["name"] = "AliceTheAdmin", ["siteAccess"] = "true" };
         var response = await HubWebFactory.PostFormAsync(client, "/admin/administrators", "/admin/administrators", fields);
         var added = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Administrators.AnyAsync(administrator => administrator.CommunityId == Alice));
 

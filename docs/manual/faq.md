@@ -79,6 +79,9 @@ In [Moderation > Punishments](moderation.md#punishments), add the punishment wit
 **How do I add another administrator?**
 In [Administration > Administrators](administration.md#administrators), with their SteamID64. If you cannot sign in any more, use `playstats-hub add-admin <SteamID64>` on Linux.
 
+**How do I make someone an admin of the game servers only?**
+In [Administration > Administrators](administration.md#game-server-administrators), tick **Administrator of the game servers**, choose the flags and leave **Administrator of the site** unticked. That player gets the flags on every game server and does not see the administration of the site. The module **Game server administrators** must be on and the servers need the `l4d2_admins` plugin.
+
 **How do I run a championship?**
 Turn on **Championships** in [Administration > Modules](administration.md#modules), then create it in **Administration > Championships**: choose the format, add the participants and the teams, and build the first stage. See [Championships > For administrators](championships.md#for-administrators).
 
@@ -126,6 +129,9 @@ Pages for visitors who are not signed in (ranking, players, matches, community r
 
 **A ban given with sm_ban is not on the Bans page.**
 The game server needs the `l4d2_bans` plugin and the Bans module must be on. Bans by IP address (`sm_banip`) are not kept. A ban sent while the site was down is sent again every minute while the server runs. See [Bans > Bans given in the game](bans.md#bans-given-in-the-game).
+
+**An administrator chosen on the site has no rights on the game server.**
+The game server needs the `l4d2_admins` plugin and the **Game server administrators** module must be on. A change reaches the servers at once with the live server module, or within five minutes without it. Run `sm_playstats_admins_sync` in the server console to read the list now, and `sm_who` to see the flags of the players on the server. See [Game server administrators](administration.md#game-server-administrators).
 
 **I unbanned a player on the site and the server still refuses them.**
 The unban reaches the game servers through the live server module. With it off, run `sm_playstats_ban_sync <SteamID64>` in the server console, or `removeid` with the Steam ID. Since version 1.0.1, `l4d2_bans` keeps the bans in memory and no longer writes `cfg/banned_user.cfg`, so `writeid` is not needed.

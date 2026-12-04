@@ -70,7 +70,7 @@ Ambos tienen una carpeta llamada `left4dead2` con la misma estructura que la car
 
 | Archivo | Qué es |
 |---|---|
-| `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins` y `l4d2_bans`. |
+| `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` y `l4d2_admins`. |
 | `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon` y `l4d2_server_redirect`, que cargan los modos de partida. |
 | `addons/sourcemod/scripting/` | Sus fuentes, solo para compilar. |
 | `addons/sourcemod/translations/` | Los textos del chat. |
@@ -90,6 +90,7 @@ Los cuatro plugins de `optional/` solo se cargan con un modo de partida (paso 5)
 | `l4d2_weapon_skins` | Aplica las skins de armas que tienen los jugadores. | Tienda de skins de armas |
 | `l4d2_bans` | Envía los baneos del servidor al sitio y mantiene fuera a los jugadores baneados. | Baneos |
 | `l4d2_server_redirect` | Cuando los dos equipos están llenos y hay jugadores esperando como espectadores, avisa a los espectadores en el chat de otro servidor del sitio con plazas libres. Los jugadores de los otros servidores vienen de su `l4d2_gameinfo_sync`. | Servidor en vivo |
+| `l4d2_admins` | Da a los administradores elegidos en el sitio sus flags de SourceMod en el servidor, en lugar de `admins_simple.ini`. | Administradores de los servidores |
 
 ## Paso 4: define la dirección y el token
 
@@ -102,7 +103,7 @@ Los cuatro plugins de `optional/` solo se cargan con un modo de partida (paso 5)
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los siete plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
+Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los ocho plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
 
 `cfg/playstats.cfg` también activa `sm_stats_writestats 1`, que hace que `l4d2_playstats` escriba los archivos de estadísticas. Su valor por defecto es `0`, y los modos de partida ZoneMod de Competitive Rework no lo cambian. Si tus modos de partida ya lo definen con `confogl_addcvar`, borra esa línea de `cfg/playstats.cfg`.
 
@@ -120,6 +121,7 @@ sm plugins load optional/l4d2_show_patent_icon.smx
 sm plugins load l4d2_weapon_skins.smx
 sm plugins load l4d2_bans.smx
 sm plugins load optional/l4d2_server_redirect.smx
+sm plugins load l4d2_admins.smx
 ```
 
 Luego reinicia el servidor de juego.

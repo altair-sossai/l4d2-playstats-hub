@@ -39,9 +39,9 @@ public class SetupController(
         if (!await setupService.IsPendingAsync(cancellationToken))
             return Redirect("/");
 
-        var administrators = await administratorService.ListAsync(cancellationToken);
+        var hasAdministrator = await administratorService.AnySiteAdministratorAsync(cancellationToken);
 
-        if (administrators.Count == 0)
+        if (!hasAdministrator)
             return View(new SetupViewModel { Step = TokenStep, Token = token, DevelopmentSignIn = DevelopmentSignIn });
 
         if (!await currentUser.IsAdministratorAsync())

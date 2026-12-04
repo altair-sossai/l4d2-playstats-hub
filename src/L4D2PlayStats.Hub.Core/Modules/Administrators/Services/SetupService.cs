@@ -1,13 +1,11 @@
-using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Modules.Administrators.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
-using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Administrators.Services;
 
-public class SetupService(HubDbContext dbContext, ISettingsService settingsService, IAdministratorService administratorService) : ISetupService
+public class SetupService(ISettingsService settingsService, IAdministratorService administratorService) : ISetupService
 {
     public async Task<bool> IsPendingAsync(CancellationToken cancellationToken = default)
     {
@@ -18,7 +16,7 @@ public class SetupService(HubDbContext dbContext, ISettingsService settingsServi
 
     public async Task<string?> EnsureTokenAsync(CancellationToken cancellationToken = default)
     {
-        if (await dbContext.Administrators.AnyAsync(cancellationToken))
+        if (await administratorService.AnySiteAdministratorAsync(cancellationToken))
             return null;
 
         var setup = await settingsService.GetAsync<SetupSettings>(cancellationToken);
@@ -36,7 +34,7 @@ public class SetupService(HubDbContext dbContext, ISettingsService settingsServi
         if (string.IsNullOrWhiteSpace(token))
             return false;
 
-        if (await dbContext.Administrators.AnyAsync(cancellationToken))
+        if (await administratorService.AnySiteAdministratorAsync(cancellationToken))
             return false;
 
         var setup = await settingsService.GetAsync<SetupSettings>(cancellationToken);

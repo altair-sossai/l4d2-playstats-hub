@@ -79,6 +79,9 @@ Em [Moderação > Punições](moderation.pt.md#punições), adicione a punição
 **Como eu adiciono outro administrador?**
 Em [Administração > Administradores](administration.pt.md#administradores), com o SteamID64 dele. Se você não conseguir mais fazer login, use `playstats-hub add-admin <SteamID64>` no Linux.
 
+**Como deixo alguém admin só dos servidores de jogo?**
+Em [Administração > Administradores](administration.pt.md#administradores-dos-servidores-de-jogo), marque **Administrador dos servidores de jogo**, escolha as flags e deixe **Administrador do site** desmarcado. Esse jogador recebe as flags em todos os servidores e não vê a administração do site. O módulo **Administradores dos servidores** precisa estar ligado e os servidores precisam do plugin `l4d2_admins`.
+
 **Como eu organizo um campeonato?**
 Ligue **Campeonatos** em [Administração > Módulos](administration.pt.md#módulos) e crie o campeonato em **Administração > Campeonatos**: escolha o formato, adicione os participantes e as equipes e monte a primeira fase. Veja [Campeonatos > Para administradores](championships.pt.md#para-administradores).
 
@@ -126,6 +129,9 @@ As páginas de quem não entrou com a Steam (ranking, jogadores, partidas, ranki
 
 **Um banimento dado com sm_ban não aparece na página de Banimentos.**
 O servidor precisa do plugin `l4d2_bans` e o módulo Banimentos precisa estar ligado. Banimentos por endereço IP (`sm_banip`) não são guardados. Um banimento enviado com o site fora do ar é enviado de novo a cada minuto enquanto o servidor roda. Veja [Banimentos > Banimentos dados no jogo](bans.pt.md#banimentos-dados-no-jogo).
+
+**Um administrador escolhido no site não tem direitos no servidor.**
+O servidor precisa do plugin `l4d2_admins` e o módulo **Administradores dos servidores** precisa estar ligado. Uma mudança chega aos servidores na hora com o módulo do servidor ao vivo, ou em até cinco minutos sem ele. Rode `sm_playstats_admins_sync` no console do servidor para ler a lista agora, e `sm_who` para ver as flags dos jogadores no servidor. Veja [Administradores dos servidores de jogo](administration.pt.md#administradores-dos-servidores-de-jogo).
 
 **Desbani um jogador no site e o servidor ainda o recusa.**
 O desbanimento chega aos servidores pelo módulo do servidor ao vivo. Com ele desligado, rode `sm_playstats_ban_sync <SteamID64>` no console do servidor, ou `removeid` com o Steam ID. Desde a versão 1.0.1, o `l4d2_bans` guarda os banimentos na memória e não grava mais o `cfg/banned_user.cfg`, então o `writeid` não é necessário.
