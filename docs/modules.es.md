@@ -17,6 +17,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 - [Campeonatos](#campeonatos)
 - [Baneos](#baneos)
 - [Solicitudes de baneo](#solicitudes-de-baneo)
+- [Administradores de los servidores](#administradores-de-los-servidores)
 - [Anti-Cheat](#anti-cheat)
 - [Siempre activo](#siempre-activo)
   - [Servidores de juego y envío de estadísticas](#servidores-de-juego-y-envío-de-estadísticas)
@@ -24,6 +25,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
   - [Página de comandos](#página-de-comandos)
   - [Nombres forzados](#nombres-forzados)
   - [Administración](#administración)
+  - [API pública](#api-pública)
   - [Copias de seguridad](#copias-de-seguridad)
   - [Idiomas, temas y teléfonos](#idiomas-temas-y-teléfonos)
 
@@ -40,9 +42,10 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Campeonatos](#campeonatos) | Campeonatos con equipos, draft, fases y resultados. | Desactivado | | Ninguno además de las estadísticas |
 | [Baneos](#baneos) | Los jugadores baneados de los servidores de juego. | Desactivado | | `l4d2_bans` |
 | [Solicitudes de baneo](#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado | Baneos | |
+| [Administradores de los servidores](#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado | | `l4d2_admins` |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
-Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los siete plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
+Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los ocho plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
 
 ## Activar o desactivar un módulo
 
@@ -240,6 +243,21 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 - **Jugadores** con sesión de Steam escriben una solicitud con un motivo, la siguen y votan sí o no cuando la administración abre una votación.
 - **Administradores** leen cada solicitud primero: la rechazan, banean al momento o abren una votación, ven las cuentas relacionadas entre los votantes, anulan votos e impiden a quien abusa.
 
+## Administradores de los servidores
+
+| | |
+|---|---|
+| Para qué sirve | Guarda en el sitio los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad, en lugar del `admins_simple.ini` de cada servidor. |
+| Por defecto | Desactivado |
+| Necesita | `l4d2_admins` en los servidores de juego. Con el módulo [Servidor en vivo](#servidor-en-vivo), un cambio llega a los servidores al momento; sin él, cuando empieza un mapa o en hasta cinco minutos. |
+| Manual | [Administración > Administradores de los servidores de juego](manual/administration.es.md#administradores-de-los-servidores-de-juego) |
+
+![Los administradores](images/es/admin-administrators.webp)
+
+- **Administradores** del sitio eligen en **Administración > Administradores** quién es administrador del sitio, de los servidores de juego o de ambos, y pueden importar un `admins_simple.ini`.
+- **Administradores de los servidores de juego** reciben las flags y la inmunidad elegidas en todos los servidores de juego. No tienen acceso al área de administración del sitio.
+- **Los servidores de juego** leen la lista en `GET /api/server-administrators` con su token, y guardan una copia para cuando el sitio no responde.
+
 ## Anti-Cheat
 
 | | |
@@ -302,6 +320,12 @@ Manual: [Moderación > Nombres forzados](manual/moderation.es.md#nombres-forzado
 ![La vista general del área de administración](images/es/admin-overview.webp)
 
 Manual: [Administración](manual/administration.es.md), [Configuración inicial](manual/first-run.es.md).
+
+### API pública
+
+Cada sitio tiene una API pública con los mismos datos que muestran sus páginas: el ranking, los jugadores, las partidas, los campeonatos, los servidores en vivo, los baneos y más. Es de solo lectura, devuelve JSON y no necesita clave, y `/api/docs` es su referencia interactiva. Los endpoints de un módulo desactivado responden como no encontrados.
+
+Guía: [API pública](public-api.es.md).
 
 ### Copias de seguridad
 

@@ -50,7 +50,7 @@ How it was checked: every page was opened in a browser on a copy of real data (6
 
 | Item | Where today | Status | Notes |
 |---|---|---|---|
-| Links: Overview, Game servers, Modules, Settings, Game modes, Campaigns, Administrators | `Views/Shared/_AdminNav.cshtml:8` | `adapted` | The row of pills is now a side menu (`Views/Shared/_AdminMenu.cshtml`, in `_AdminLayout`) on every administrator page, grouped in Site, Game servers, Ranking, Skin shop and Anti-Cheat. The row was missing on the chat bans, Anti-Cheat and skin pages, so the administrator lost the way back; the menu is now always there. On phones it collapses into a control above the content that names the current page. |
+| Links: Overview, Game servers, Modules, Settings, Game modes, Campaigns, Administrators | `Views/Shared/_AdminNav.cshtml:8` | `adapted` | The row of pills is now a side menu (`Views/Shared/_AdminMenu.cshtml`, in `_AdminLayout`) on every administrator page, grouped in Site, Game servers, Ranking, Championships, Skin shop and Anti-Cheat. The row was missing on the chat bans, Anti-Cheat and skin pages, so the administrator lost the way back; the menu is now always there. On phones it collapses into a control above the content that names the current page. |
 | Link "Skins", only with the skin shop on | `Views/Shared/_AdminNav.cshtml:18` | `adapted` | Replaced by the four skin pages (Purchases, Prices, Catalog, Shop settings) in the Skin shop group of the side menu, which also replaces their own row of tabs. |
 | Link "Community ranking", only with the community ranking on | `Views/Shared/_AdminNav.cshtml:21` | `done` |  |
 | Link "Chat bans", only with the site chat on | `Views/Shared/_AdminNav.cshtml:24` | `done` |  |
@@ -181,13 +181,18 @@ How it was checked: every page was opened in a browser on a copy of real data (6
 | Item | Where today | Status | Notes |
 |---|---|---|---|
 | Page title and heading "Administrators", administration menu | `Views/Admin/Administrators.cshtml:3` | `done` |  |
-| Table column "Name" ("-" when there is none) | `Views/Admin/Administrators.cshtml:12` | `done` | Added the avatar of each administrator (hidden on phones); your own line is highlighted like "it is me" lines elsewhere. |
-| Table column "SteamID64", link to the Steam profile | `Views/Admin/Administrators.cshtml:13` | `adapted` | The link goes to the player page of the site, which offers the Steam profile. |
-| Table column "Since" | `Views/Admin/Administrators.cshtml:14` | `done` |  |
-| Button "Remove" (`POST /admin/administrators/{id}/delete`, asks "Remove this administrator?") | `Views/Admin/Administrators.cshtml:28` | `done` |  |
+| Table column "Name" ("-" when there is none) | `Views/Admin/Administrators.cshtml:12` | `adapted` | Added the avatar of each administrator (hidden on phones); your own line is highlighted like "it is me" lines elsewhere. Without a name the SteamID64 is shown, and the name links to the player page. The table now has the columns Name, Site and Game servers, 20 administrators per page. |
+| Table column "SteamID64", link to the Steam profile | `Views/Admin/Administrators.cshtml:13` | `adapted` | No longer a column: the Steam ID (`STEAM_0:x:y`) is shown under the name, which links to the player page of the site, which offers the Steam profile. |
+| Table column "Since" | `Views/Admin/Administrators.cshtml:14` | `adapted` | Moved to the "Details" window. |
+| Button "Remove" (`POST /admin/administrators/{id}/delete`, asks "Remove this administrator?") | `Views/Admin/Administrators.cshtml:28` | `adapted` | Asks "Remove this administrator? They lose the access to the site and to the game servers." |
 | Badge "You" on your own line, in place of the button | `Views/Admin/Administrators.cshtml:34` | `done` | `label label-default`. |
-| Panel "Add an administrator": "SteamID64" (number, required, placeholder), "Name" (100), button "Add" | `Views/Admin/Administrators.cshtml:46` | `done` |  |
-| Errors "That is not a valid SteamID64." and "You cannot remove yourself or the last administrator." | `Controllers/Admin/AdminController.cs:249`, `Controllers/Admin/AdminController.cs:258` | `done` |  |
+| Panel "Add an administrator": "SteamID64" (number, required, placeholder), "Name" (100), button "Add" | `Views/Admin/Administrators.cshtml:46` | `adapted` | The panel is now a window opened by the "Add" button above the list. The field "Steam ID or profile URL" takes a SteamID64, a `STEAM_x` or `[U:1:x]` ID or a profile link, with the player search; then "Name" (100) and the access: "Administrator of the site" and "Administrator of the game servers", with the flags, the "Root", "Full admin" and "Clear" shortcuts and the "Immunity" (0 to 100). "Save" asks for confirmation. |
+| Errors "That is not a valid SteamID64." and "You cannot remove yourself or the last administrator." | `Controllers/Admin/AdminController.cs:249`, `Controllers/Admin/AdminController.cs:258` | `adapted` | Kept, now in `Controllers/Admin/AdministratorsAdminController.cs`, with "Choose the site, the game servers or both. To take every access away, remove the administrator.", "Choose at least one flag for the game servers, and an immunity from 0 to 100." and "You cannot take your own access to the site away." |
+| Table columns "Site" and "Game servers" | new | `done` | Added. A check when the administrator has the site; the flags, or "Root" in red when the flag is `z`, when they have the game servers. |
+| Filter Everyone, Site, Game servers, with the button "Filter" (`?access=`) | new | `done` | Added. |
+| Button "Details" on each row | new | `done` | Added. Opens a window with the Steam ID, the site, the flags and their names, the commands they allow, the immunity, "Since" and "Last change". |
+| Button "Edit" on each row | new | `done` | Added. Opens the window of "Add" with the title "Edit the administrator" and the current access. |
+| Button "Import" and the window "Import from admins_simple.ini" (`POST /admin/administrators/import`) | new | `done` | Added. The message after the import counts the administrators added, updated and already the same, and the lines left out, listing up to 20 of them. |
 
 ## Campaigns (`/admin/campaigns`)
 

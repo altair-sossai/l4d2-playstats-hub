@@ -19,6 +19,16 @@ function typedPlayerName() {
     return livePlayersMissing() ? commandBuilderConfig.texts["Type the player name"] : null;
 }
 
+function builderCommands() {
+    var commands = {};
+
+    $.each(commandBuilderConfig.commands, function (index, command) {
+        commands[command.name] = { description: command.description, args: command.args };
+    });
+
+    return commands;
+}
+
 var terminal = new CommandBuilder({
     modal: '#terminal',
     list: '#commands',
@@ -29,104 +39,7 @@ var terminal = new CommandBuilder({
         back: commandBuilderConfig.texts["Back"],
         next: commandBuilderConfig.texts["Next"]
     },
-    commands: {
-        '!forcematch': {
-            description: commandBuilderConfig.texts["Forces the selection of a match mode"],
-            args: ['matchMode']
-        },
-        '!aac': {
-            description: commandBuilderConfig.texts["Turns anti-cheat on or off"],
-            args: ['antiCheatState']
-        },
-        '!resetmatch': {
-            description: commandBuilderConfig.texts["Unloads the current match mode"],
-            args: []
-        },
-        '!forcestart': {
-            description: commandBuilderConfig.texts["Forces the round to start without waiting for everyone to ready up"],
-            args: []
-        },
-        '!forcepause': {
-            description: commandBuilderConfig.texts["Pauses the match"],
-            args: []
-        },
-        '!forceunpause': {
-            description: commandBuilderConfig.texts["Unpauses the match"],
-            args: []
-        },
-        '!changelevel': {
-            description: commandBuilderConfig.texts["Changes the current campaign"],
-            args: ['campaign']
-        },
-        '!restartmap': {
-            description: commandBuilderConfig.texts["Restarts the current map"],
-            args: []
-        },
-        '!swapto': {
-            description: commandBuilderConfig.texts["Swaps players between teams"],
-            args: ['team', 'players']
-        },
-        '!swapteams': {
-            description: commandBuilderConfig.texts["Swaps both teams to the opposite side"],
-            args: []
-        },
-        '!givetank': {
-            description: commandBuilderConfig.texts["Sets which player will be the tank"],
-            args: ['infecteds']
-        },
-        '!tankshuffle': {
-            description: commandBuilderConfig.texts["Re-picks who will be the tank"],
-            args: []
-        },
-        '!kick': {
-            description: commandBuilderConfig.texts["Kicks a player from the server"],
-            args: ['players', 'reason']
-        },
-        '!votekick': {
-            description: commandBuilderConfig.texts["Initiates a vote to kick a player"],
-            args: ['players', 'reason']
-        },
-        '!ban': {
-            description: commandBuilderConfig.texts["Bans players for a specified amount of time"],
-            args: ['players', 'minutes', 'reason']
-        },
-        '!voteban': {
-            description: commandBuilderConfig.texts["Initiates a vote to ban a player"],
-            args: ['players', 'reason']
-        },
-        '!silence': {
-            description: commandBuilderConfig.texts["Silences a player"],
-            args: ['players']
-        },
-        '!unsilence': {
-            description: commandBuilderConfig.texts["Removes silence from a player"],
-            args: ['players']
-        },
-        '!gag': {
-            description: commandBuilderConfig.texts["Gags a player"],
-            args: ['players']
-        },
-        '!ungag': {
-            description: commandBuilderConfig.texts["Removes gag from a player"],
-            args: ['players']
-        },
-        '!mute': {
-            description: commandBuilderConfig.texts["Mutes a player"],
-            args: ['players']
-        },
-        '!unmute': {
-            description: commandBuilderConfig.texts["Unmutes a player"],
-            args: ['players']
-        },
-        '!slay': {
-            description: commandBuilderConfig.texts["Slays a player"],
-            args: ['players']
-        },
-        '!crash': {
-            description: commandBuilderConfig.texts["Causes the server to crash and restart to its initial state"],
-            args: []
-        }
-    },
+    commands: builderCommands(),
     dataSources: {
         wildcards: {
             title: commandBuilderConfig.texts["Select a wildcard"],
@@ -141,7 +54,7 @@ var terminal = new CommandBuilder({
                 return livePlayerNames('#survivors');
             }
         },
-        infecteds: {
+        infected: {
             title: commandBuilderConfig.texts["Select an infected"],
             input: typedPlayerName,
             items: function () {
@@ -163,7 +76,7 @@ var terminal = new CommandBuilder({
 
                 return []
                     .concat(sources.survivors.items())
-                    .concat(sources.infecteds.items())
+                    .concat(sources.infected.items())
                     .concat(sources.spectators.items())
                     .concat(sources.wildcards.items());
             }

@@ -41,6 +41,7 @@ As páginas para jogadores e para administradores estão indicadas na lista abai
 | [Páginas dentro do jogo](in-game-pages.pt.md) | Todos | As páginas leves que o `!ranking`, o `!comandos` e o `!commands` podem abrir dentro do Left 4 Dead 2. |
 | [Comandos do servidor de jogo](commands.pt.md) | Todos | A página Comandos: todos os comandos do servidor de jogo com exemplos, e os catálogos de onde vem o seu texto. |
 | [Idiomas, temas e celulares](languages-and-themes.pt.md) | Todos | Os três idiomas, o tema escuro e o tema claro, e o layout no celular. |
+| [API pública](../public-api.pt.md) | Desenvolvedores | A API JSON somente leitura com os dados do site, para bots, widgets e overlays: endpoints, limites e exemplos. |
 
 ### Administrando o site
 

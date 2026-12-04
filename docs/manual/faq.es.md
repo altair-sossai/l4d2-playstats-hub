@@ -77,7 +77,7 @@ A **Administración > Baneos**, con los demás baneos. Elige **Chat del sitio** 
 En [Moderación > Castigos](moderation.es.md#castigos), añade el castigo con una **Fecha del castigo** dentro de esa temporada. Cuenta en esa temporada, en su año y en todos los tiempos, y todos lo ven en la página del jugador. Revócalo para devolver los puntos y dejarlo público, u ocúltalo para que solo lo vean los administradores.
 
 **¿Cómo agrego otro administrador?**
-En [Administración > Administradores](administration.es.md#administradores), con su SteamID64. Si ya no puedes iniciar sesión, usa `playstats-hub add-admin <SteamID64>` en Linux.
+En [Administración > Administradores](administration.es.md#administradores), con su SteamID64, un Steam ID como `STEAM_1:0:123` o el enlace de su perfil de Steam, y el acceso: administrador del sitio, de los servidores de juego o de ambos. Si ya no puedes iniciar sesión, usa `playstats-hub add-admin <SteamID64>` en Linux.
 
 **¿Cómo hago que alguien sea admin solo de los servidores de juego?**
 En [Administración > Administradores](administration.es.md#administradores-de-los-servidores-de-juego), marca **Administrador de los servidores de juego**, elige las flags y deja **Administrador del sitio** sin marcar. Ese jugador recibe las flags en todos los servidores y no ve la administración del sitio. El módulo **Administradores de los servidores** debe estar encendido y los servidores necesitan el plugin `l4d2_admins`.

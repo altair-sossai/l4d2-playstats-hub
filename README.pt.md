@@ -39,7 +39,7 @@ Este repositório reúne a lógica para que qualquer dono de servidor possa roda
 - **Anti-Cheat.** A página que oferece o Anti-Cheat e quem precisa usá-lo nos servidores de jogo.
 - **Notificações.** Um sino avisa cada jogador do que diz respeito a ele: campeonatos, séries, punições, banimentos, presentes.
 - **Páginas para dentro do jogo.** O `!ranking` abre o ranking no navegador do próprio jogo, ou uma versão leve feita para ele, e `!comandos` / `!commands` abrem os comandos do servidor.
-- **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos e o Anti-Cheat. Veja [Módulos](#módulos).
+- **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos, os pedidos de banimento, os administradores dos servidores e o Anti-Cheat. Veja [Módulos](#módulos).
 - **Configuração guiada.** Um assistente de primeira configuração e uma página de status que mostra se cada servidor de jogo está conectado e o que está faltando.
 - **API pública.** O ranking, os jogadores, as partidas, os campeonatos, os servidores ao vivo e mais em JSON, somente leitura e sem chave, com uma referência interativa em `/api/docs`. Veja o [guia da API pública](docs/public-api.pt.md).
 - **Três idiomas.** Inglês, português e espanhol.
@@ -59,9 +59,11 @@ Cada recurso abaixo é um módulo que o administrador liga ou desliga. O [guia d
 | [Ranking da comunidade](docs/modules.pt.md#ranking-da-comunidade) | Um segundo ranking, votado pelos jogadores. | Desligado |
 | [Campeonatos](docs/modules.pt.md#campeonatos) | Campeonatos com equipes, draft, fases e resultados. | Desligado |
 | [Banimentos](docs/modules.pt.md#banimentos) | Os jogadores banidos dos servidores de jogo. | Desligado |
+| [Pedidos de banimento](docs/modules.pt.md#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado |
+| [Administradores dos servidores](docs/modules.pt.md#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado |
 | [Anti-Cheat](docs/modules.pt.md#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado |
 
-As notificações, a página de comandos, os nomes forçados, a administração e os backups estão [sempre ligados](docs/modules.pt.md#sempre-ligado).
+As notificações, a página de comandos, os nomes forçados, a administração, a API pública e os backups estão [sempre ligados](docs/modules.pt.md#sempre-ligado).
 
 ## Um passeio rápido
 
@@ -152,7 +154,7 @@ A migração aconteceu passo a passo. O l4d2-playstats-api e o l4d2-playstats-we
 | [docs/site-parity](docs/site-parity/README.pt.md) | Cada tela do site que está sendo substituído, item por item, e a situação dela aqui. |
 | [CONTRIBUTING.pt.md](CONTRIBUTING.pt.md) | Como o código está organizado e as regras para mudanças. |
 | [tools/screenshots](tools/screenshots/README.pt.md) | A ferramenta que tira as capturas de tela da documentação. |
-| [tools/e2e](tools/e2e/README.pt.md) | Os testes no navegador das principais páginas, rodados em todo push. |
+| [tools/e2e](tools/e2e/README.pt.md) | Os testes no navegador das principais páginas, rodados nos pushes para a `main` e nos pull requests que mudam a aplicação. |
 
 O inglês é o idioma padrão deste repositório. Todo documento também tem uma versão em português (`.pt.md`) e uma em espanhol (`.es.md`), exceto as propostas em [docs/proposals](docs/proposals), que são rascunhos em português.
 

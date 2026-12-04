@@ -199,6 +199,21 @@
     color: var(--cmd-admin);
 }
 
+.cmd-badge-flag {
+    border: 1px solid var(--cmd-admin-bg);
+    color: var(--cmd-admin);
+}
+
+.cmd-badge-flag-names {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+.cmd-badge-flag code {
+    padding: 0 4px;
+    color: inherit;
+    background: var(--cmd-admin-bg);
+}
+
 .cmd-label {
     display: block;
     margin-bottom: 4px;

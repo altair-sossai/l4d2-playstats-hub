@@ -53,4 +53,17 @@ public class AdministratorFileParserTests
         Assert.AreEqual("Alice", file.Administrators[0].Name);
         Assert.IsNull(file.Administrators[1].Name);
     }
+
+    [TestMethod]
+    [DataRow("// Admins\n//////////\n\"STEAM_0:0:1\" \"z\"")]
+    [DataRow("// Alice\n//\n\"STEAM_0:0:1\" \"z\"")]
+    [DataRow("// \"STEAM_0:1:16\" \"bce\" //example\n\"STEAM_0:0:1\" \"z\"")]
+    [DataRow("// ---- ----\n\"STEAM_0:0:1\" \"z\" //")]
+    public void DividersAndCommentedOutLinesAreNotNames(string text)
+    {
+        var file = AdministratorFileParser.Parse(text);
+
+        Assert.HasCount(1, file.Administrators);
+        Assert.IsNull(file.Administrators[0].Name);
+    }
 }

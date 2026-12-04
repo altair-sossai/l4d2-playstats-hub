@@ -28,6 +28,9 @@ public class CommandResult
     /// <example>false</example>
     public required bool Admin { get; init; }
 
+    /// <summary>For each name of an administrator command, the SourceMod flags that let an administrator use it. Empty for the commands of the players.</summary>
+    public required IReadOnlyList<CommandFlagsResult> Flags { get; init; }
+
     /// <summary>What the command does.</summary>
     public required string Description { get; init; }
 

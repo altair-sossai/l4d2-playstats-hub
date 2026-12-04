@@ -2,7 +2,7 @@
 
 🌐 [English](README.md) | [Português](README.pt.md) | **Español**
 
-Este proyecto reemplaza un sitio web existente, [l4d2-playstats-web](https://github.com/altair-sossai/l4d2-playstats-web) (en producción en [l4d2.com.br](https://l4d2.com.br/)). La regla para las páginas es estricta: todo lo que un visitante ve en el sitio antiguo debe estar en el nuevo, con el mismo aspecto. Por eso cada página se portó a partir de la vista antigua, sin rediseñarla, y se comprobó elemento por elemento.
+Este proyecto reemplaza un sitio web existente, [l4d2-playstats-web](https://github.com/altair-sossai/l4d2-playstats-web) (archivado; atendió [l4d2.com.br](https://l4d2.com.br/) hasta el 19 de noviembre de 2026). La regla para las páginas es estricta: todo lo que un visitante ve en el sitio antiguo debe estar en el nuevo, con el mismo aspecto. Por eso cada página se portó a partir de la vista antigua, sin rediseñarla, y se comprobó elemento por elemento.
 
 ## Contenido
 
@@ -19,11 +19,11 @@ Cada lista de verificación enumera todos los elementos de las pantallas antigua
 | Lista de verificación | Pantallas | Hechos | Adaptados | No portados |
 |---|---|---|---|---|
 | [site.es.md](site.es.md) | Layout, ranking, historial, patentes, Anti-Cheat, ajustes del Anti-Cheat | 99 | 43 | 1 |
-| [players.es.md](players.es.md) | Lista de jugadores, página del jugador, comparación, jugador fuera del ranking | 146 | 31 | 0 |
+| [players.es.md](players.es.md) | Lista de jugadores, página del jugador, comparación, jugador fuera del ranking | 142 | 35 | 0 |
 | [matches.es.md](matches.es.md) | Últimas partidas, detalles de la partida, estadísticas del mapa | 127 | 19 | 1 |
 | [server.es.md](server.es.md) | Servidor en vivo, chat, eventos del juego, baneos de chat | 148 | 31 | 1 |
 | [skins.es.md](skins.es.md) | Tienda de skins, regalos, precios, compras | 146 | 11 | 0 |
-| [admin.es.md](admin.es.md) | Páginas que solo existen aquí: asistente, administración, ranking de la comunidad | 178 | 17 | 1 |
+| [admin.es.md](admin.es.md) | Páginas que solo existen aquí: asistente, administración, ranking de la comunidad | 178 | 22 | 1 |
 
 Las cinco primeras comparan el hub con el sitio antiguo. La última compara las páginas que son nuevas aquí con su primera versión, que usaba otro aspecto, para que no se perdiera nada al convertirlas.
 

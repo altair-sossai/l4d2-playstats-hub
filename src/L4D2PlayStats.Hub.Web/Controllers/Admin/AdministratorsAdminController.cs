@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
+using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Administrators;
 using L4D2PlayStats.Hub.Core.Modules.Administrators.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Administrators.Models;
@@ -90,6 +91,7 @@ public class AdministratorsAdminController(
             await SyncAsync(cancellationToken);
 
         TempData[AppConsts.AdministratorsImportedTempData] = new[] { import.Added, import.Updated, import.Unchanged, import.Invalid.Count };
+        TempData[AppConsts.AdministratorsInvalidTempData] = import.Invalid.Take(AppConsts.AdministratorsInvalidShown).Select(line => Text.Clip(line, AppConsts.AdministratorsInvalidLineMaxLength)!).ToArray();
 
         return Redirect(AdministratorUrls.Admin(AdministratorListFilter.Servers, 1));
     }

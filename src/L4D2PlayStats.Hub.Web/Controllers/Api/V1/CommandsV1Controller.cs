@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Commands.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Commands.Contracts;
@@ -57,6 +58,7 @@ public class CommandsV1Controller(ISettingsService settingsService, ICommandCata
             Who = command.Who,
             When = command.When,
             Admin = command.IsAdmin(admin),
+            Flags = command.IsAdmin(admin) ? [.. command.Names.Select(name => (Name: name, Command: GameCommands.Find(name))).Where(item => item.Command != null).Select(item => new CommandFlagsResult { Name = item.Name, Flags = item.Command!.Flags })] : [],
             Description = command.Description,
             Examples = [.. command.Examples.Select(example => new CommandExampleResult { Code = example.Code, Text = example.Text })],
             Notes = command.Notes

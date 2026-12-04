@@ -77,7 +77,7 @@ Para **Administração > Banimentos**, com os outros banimentos. Escolha **Chat 
 Em [Moderação > Punições](moderation.pt.md#punições), adicione a punição com uma **Data da punição** dentro daquela temporada. Ela vale nessa temporada, no ano dela e em todo o período, e todos a veem na página do jogador. Revogue-a para devolver os pontos e mantê-la pública, ou oculte-a para que só os administradores a vejam.
 
 **Como eu adiciono outro administrador?**
-Em [Administração > Administradores](administration.pt.md#administradores), com o SteamID64 dele. Se você não conseguir mais fazer login, use `playstats-hub add-admin <SteamID64>` no Linux.
+Em [Administração > Administradores](administration.pt.md#administradores), com o SteamID64 dele, um Steam ID como `STEAM_1:0:123` ou o link do perfil Steam, e o acesso: administrador do site, dos servidores de jogo ou dos dois. Se você não conseguir mais fazer login, use `playstats-hub add-admin <SteamID64>` no Linux.
 
 **Como deixo alguém admin só dos servidores de jogo?**
 Em [Administração > Administradores](administration.pt.md#administradores-dos-servidores-de-jogo), marque **Administrador dos servidores de jogo**, escolha as flags e deixe **Administrador do site** desmarcado. Esse jogador recebe as flags em todos os servidores e não vê a administração do site. O módulo **Administradores dos servidores** precisa estar ligado e os servidores precisam do plugin `l4d2_admins`.

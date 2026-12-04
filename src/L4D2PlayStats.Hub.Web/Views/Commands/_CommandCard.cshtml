@@ -1,8 +1,11 @@
+@using L4D2PlayStats.Hub.Core.Modules.Commands.Helpers
+@using L4D2PlayStats.Hub.Core.Modules.Commands.Models
 @model (CommandEntry Command, bool AdminSection)
 
 @{
     var command = Model.Command;
     var admin = command.IsAdmin(Model.AdminSection);
+    var flagGroups = admin ? command.Names.Select(GameCommands.Find).OfType<GameCommand>().Distinct().GroupBy(item => item.Flags).ToList() : [];
 }
 
 <article class="cmd-card" id="command-@command.Id">
@@ -25,6 +28,20 @@
             @if (admin)
             {
                 <span class="cmd-badge cmd-badge-admin"><span class="glyphicon glyphicon-king" aria-hidden="true"></span>@L["Admin"]</span>
+            }
+            @foreach (var group in flagGroups)
+            {
+                <span class="cmd-badge cmd-badge-flag" title="@L["SourceMod flags that allow it; any one of them is enough"]">
+                    <span class="glyphicon glyphicon-flag" aria-hidden="true"></span>
+                    @if (flagGroups.Count > 1)
+                    {
+                        <span class="cmd-badge-flag-names">@string.Join(" ", group.Select(item => item.Name))</span>
+                    }
+                    @foreach (var flag in GameCommands.FlagsIn(group.Key))
+                    {
+                        <code>@flag.Letter</code> @ServerFlagTexts.Name(L, flag)
+                    }
+                </span>
             }
             @foreach (var who in command.Who)
             {

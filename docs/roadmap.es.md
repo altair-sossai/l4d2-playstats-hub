@@ -100,6 +100,8 @@ El núcleo siempre está activado: registro de servidores de juego, subida de es
 | Anti-Cheat | La página con la descarga y las instrucciones del Anti-Cheat. | Desactivado |
 | Campeonatos | Campeonatos con participantes, equipos, draft, fases de liga y eliminatoria, fechas y resultados. | Desactivado |
 | Baneos | Los baneos de los servidores de juego, con la lista pública, los baneos dados en el juego y las alertas de cuentas relacionadas. | Desactivado |
+| Solicitudes de baneo | Los jugadores piden el baneo de alguien con o contra quien jugaron, y la comunidad vota. Necesita los baneos. | Desactivado |
+| Administradores de los servidores | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad, leídos por el plugin `l4d2_admins`. | Desactivado |
 
 Un módulo desactivado desaparece del menú y sus páginas responden como no encontradas.
 
@@ -175,7 +177,7 @@ El navegador que está dentro del juego es Chromium 18, de 2012. Solo ejecuta ES
 
 - **Back-end.** Pruebas unitarias para el armado de partidas, la puntuación, las temporadas, las reglas de modos de juego, la puntuación de la comunidad y la tienda de skins. Pruebas a través de HTTP para cada página y para cada endpoint que llaman los plugins.
 - **Paridad.** Una prueba compara los rankings con una copia de los datos de producción. Coincide exactamente con la API antigua en las temporadas calculadas con las reglas actuales.
-- **Bases de datos.** Las mismas pruebas se ejecutan en SQLite, SQL Server, PostgreSQL y MySQL, y verifican que las migraciones de cada una coincidan con el modelo.
+- **Bases de datos.** Las mismas pruebas se ejecutan en SQLite, SQL Server, PostgreSQL y MySQL, y verifican que las migraciones de cada una coincidan con el modelo. SQLite se ejecuta en cada cambio; el workflow Databases ejecuta las otras tres cuando se inicia a mano desde la pestaña Actions.
 - **Plugins.** Todos los plugins se compilan en cada cambio.
 
 ## Despliegue
@@ -202,7 +204,7 @@ Un programa de consola aparte, fuera de este repositorio, mueve los datos de pro
 | 3. Sitio web | Ranking, historial, partidas, jugadores, patentes, página del Anti-Cheat, área de administración y las páginas dentro del juego, en tres idiomas. | Hecho; cada pantalla del sitio antiguo portada y comprobada elemento por elemento |
 | 4. Servidor en vivo | Estado en vivo por servidor, selector de servidor, chat del sitio, comandos remotos y baneos del chat. | Hecho; en uso en l4d2.com.br |
 | 5. Tienda de skins de armas | Tienda, regalos, reembolsos, importación del catálogo y reembolso de temporada. | Hecho, con el catálogo y las miniaturas del sitio actual; en uso en l4d2.com.br |
-| 6. Plugins | Los seis plugins con una sola dirección y un solo token, heartbeat y prueba de conexión. | Hecho; el servidor de juego de l4d2.com.br los usa desde el 19 de noviembre de 2026, y `l4d2_bans` desde el 28 de noviembre de 2026 |
+| 6. Plugins | Los seis plugins con una sola dirección y un solo token, heartbeat y prueba de conexión; `l4d2_server_redirect` y `l4d2_admins` llegaron después, ocho en total. | Hecho; el servidor de juego de l4d2.com.br los usa desde el 19 de noviembre de 2026, y `l4d2_bans` desde el 28 de noviembre de 2026 |
 | 7. Ranking de la comunidad | Página de votación, puntuación, límites y página de administración. | Hecho |
 | 8. Despliegue | Instalador para Linux, imagen de Docker, workflow de publicación y guías. | Hecho; publicado desde la v0.1.1, instalador e imagen probados a partir de la versión publicada; copia programada en Azure Storage desde la v0.9.0 |
 | 9. Migración | Importación de los datos de producción, cambio del sitio de producción y archivado de los repositorios antiguos. | Datos de producción importados y l4d2.com.br cambiado al sitio nuevo el 19 de noviembre de 2026 ([Cambiar desde el sitio antiguo](switch-from-old-site.es.md)); l4d2-playstats-api y l4d2-playstats-web archivados el 22 de noviembre de 2026, apuntando a este repositorio |

@@ -77,7 +77,7 @@ To **Administration > Bans**, with the other bans. Choose **Site chat** or **Com
 In [Moderation > Punishments](moderation.md#punishments), add the punishment with a **Punishment date** inside that season. It counts in that season, its year and all time, and everyone sees it on the player page. Revoke it to give the points back and keep it public, or hide it so only administrators see it.
 
 **How do I add another administrator?**
-In [Administration > Administrators](administration.md#administrators), with their SteamID64. If you cannot sign in any more, use `playstats-hub add-admin <SteamID64>` on Linux.
+In [Administration > Administrators](administration.md#administrators), with their SteamID64, a Steam ID such as `STEAM_1:0:123` or a link to their Steam profile, and the access: administrator of the site, of the game servers or both. If you cannot sign in any more, use `playstats-hub add-admin <SteamID64>` on Linux.
 
 **How do I make someone an admin of the game servers only?**
 In [Administration > Administrators](administration.md#game-server-administrators), tick **Administrator of the game servers**, choose the flags and leave **Administrator of the site** unticked. That player gets the flags on every game server and does not see the administration of the site. The module **Game server administrators** must be on and the servers need the `l4d2_admins` plugin.

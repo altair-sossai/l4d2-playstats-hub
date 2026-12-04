@@ -16,6 +16,8 @@ Esta página cobre a visão geral, os servidores de jogo, os módulos, as config
 | Configurações do Anti-Cheat | [Anti-Cheat > Para administradores](anti-cheat.pt.md#para-administradores) |
 | Campeonatos | [Campeonatos > Para administradores](championships.pt.md#para-administradores) |
 | Banimentos | [Banimentos > Para administradores](bans.pt.md#para-administradores) |
+| Pedidos de banimento | [Pedidos de banimento > Para administradores](ban-requests.pt.md#para-administradores) |
+| Punições | [Moderação > Punições](moderation.pt.md#punições) |
 
 Um item cujo módulo está desligado não aparece no menu.
 
@@ -38,8 +40,8 @@ Todas as páginas da administração têm o mesmo menu à esquerda, com a págin
 | Grupo | Páginas |
 |---|---|
 | Site | Visão geral, Configurações, Módulos, Administradores, Backup |
-| Servidores de jogo | Servidores de jogo, Comandos remotos, Conexões de jogadores, Nomes forçados, Banimentos, Chat do site |
-| Ranking | Modos de jogo, Campanhas, Patentes, Ranking da comunidade |
+| Servidores de jogo | Servidores de jogo, Comandos remotos, Conexões de jogadores, Nomes forçados, Banimentos, Pedidos de banimento, Chat do site |
+| Ranking | Modos de jogo, Campanhas, Patentes, Punições, Ranking da comunidade |
 | Campeonatos | Campeonatos |
 | Loja de skins | Compras, Preços, Catálogo, Configurações da loja |
 | Anti-Cheat | Configurações do Anti-Cheat |
@@ -201,24 +203,24 @@ O SteamID64 é o número longo no endereço de um perfil do Steam, como `7656119
 
 Os servidores de jogo leem os administradores do site pelo plugin `l4d2_admins`, em vez do `addons/sourcemod/configs/admins_simple.ini`. O [módulo](#módulos) **Administradores dos servidores** precisa estar ligado.
 
-Em **Administrador dos servidores de jogo**, marque as flags do SourceMod do jogador. Cada flag mostra o que permite; as mais usadas são:
+Em **Administrador dos servidores de jogo**, marque as flags do SourceMod do jogador. Cada flag mostra o que permite e os comandos do site que precisam dela, e a janela **Detalhes** de um administrador lista todos os comandos que ele pode usar. As mais usadas são:
 
 | Flag | Nome | O que permite nos servidores do L4D2 Competitive Rework |
 |---|---|---|
 | `b` | Admin genérico | O menu de admin (`!admin`), `sm_who` e o que os plugins dão a qualquer admin |
-| `c` | Expulsar | Expulsar jogadores |
-| `d` | Banir | Banir, forçar uma pausa ou um início (`sm_forcepause`, `sm_fs`) e registrar casters; a página ao vivo mostra o jogador como admin |
-| `g` | Trocar mapa | Trocar o mapa e parar um mix (`sm_stopmix`) |
-| `i` | Configs | Executar arquivos de config e forçar um modo de partida |
+| `c` | Expulsar | Expulsar jogadores, movê-los entre as equipes (`!swap`, `!swapto`, `!swapteams`), `!fix` e `!slots` |
+| `d` | Banir | Banir, forçar um início ou uma pausa, posicionar o Tank e a Witch e registrar casters; a página ao vivo mostra o jogador como admin |
+| `g` | Trocar mapa | Trocar o mapa (`!map`), os comandos do mix e as próximas campanhas |
+| `i` | Configs | Executar arquivos de config e forçar ou descarregar um modo de partida (`!forcematch`, `!resetmatch`) |
 | `j` | Chat | Mensagens de admin, mute de voz e bloqueio de chat |
 | `k` | Votações | Iniciar votações |
-| `z` | Root | Tudo, incluindo as flags que os plugins pedirem |
+| `z` | Root | Tudo, incluindo as flags que os plugins pedirem; `!aac`, `!skin` e `!crash` precisam dela |
 
 As outras flags são `a` (vaga reservada), `e` (tirar banimento), `f` (matar), `h` (variáveis do servidor), `l` (senha), `m` (RCON), `n` (cheats) e `o` a `t` (flags personalizadas, livres para os plugins que pedirem). **Root** marca só `z`, que já dá tudo; **Admin completo** marca todas as flags padrão de `a` a `n`; **Limpar** desmarca todas. A **Imunidade**, de 0 a 100, impede um admin de expulsar, banir ou matar um admin com imunidade maior; valores iguais seguem o `sm_immunity_mode` do servidor. Os grupos do SourceMod não são usados: cada administrador tem as suas próprias flags.
 
 Uma mudança chega aos servidores na hora pelo módulo do [servidor ao vivo](live-server.pt.md), e o plugin também lê a lista quando um mapa começa e a cada cinco minutos. Cada servidor guarda uma cópia da lista em `addons/sourcemod/data`, usada quando o site não responde.
 
-**Importar** lê o texto de um `admins_simple.ini`: cada linha com um Steam ID, como `"STEAM_0:1:12345678" "99:z"`, vira um administrador dos servidores de jogo com essas flags e essa imunidade, com o nome do comentário logo acima da linha. Linhas com grupo (`@nome`), endereço IP, nome ou senha ficam de fora e são contadas. O acesso ao site não muda, e um jogador que já está na lista mantém o nome. Depois de importar, deixe no arquivo só as contas que você quer como emergência, porque o servidor soma as flags do arquivo às do site.
+**Importar** lê o texto de um `admins_simple.ini`: cada linha com um Steam ID, como `"STEAM_0:1:12345678" "99:z"`, vira um administrador dos servidores de jogo com essas flags e essa imunidade, com o nome do comentário logo acima da linha; um comentário feito só de barras, ou que é uma linha de admin desligada com `//`, não dá nome. Linhas com grupo (`@nome`), endereço IP, nome ou senha, ou que não podem ser lidas, ficam de fora: a mensagem depois da importação conta essas linhas e lista as 20 primeiras. O acesso ao site não muda, e um jogador que já está na lista mantém o nome. Depois de importar, deixe no arquivo só as contas que você quer como emergência, porque o servidor soma as flags do arquivo às do site.
 
 ### A busca de jogadores
 

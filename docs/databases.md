@@ -21,7 +21,7 @@ L4D2 PlayStats Hub stores its data in a relational database. You choose which on
 | SQLite | The default. Nothing to install, and the whole database is one file. Right for almost every community. |
 | PostgreSQL, MySQL, SQL Server | You already run one of them, or the site is hosted where a file on disk is not reliable, such as Azure App Service. |
 
-The same automated tests pass on all four. The versions used in those tests are PostgreSQL 16, MySQL 8.4 and SQL Server 2022.
+The same automated tests pass on all four: on SQLite with every change, and on PostgreSQL, MySQL and SQL Server in the Databases workflow, which runs when started by hand from the Actions tab of GitHub. The versions used in those tests are PostgreSQL 16, MySQL 8.4 and SQL Server 2022.
 
 ## The two settings
 

@@ -1,6 +1,6 @@
 # Pruebas en el navegador
 
-Verifican las páginas principales del sitio en un Chrome o Edge headless, para que una regresión de diseño o de JavaScript rompa el build. Se ejecutan en cada push y pull request en [Browser tests](../../.github/workflows/browser-tests.yml) y necesitan Node 22 o más reciente, sin dependencias. Controlan el navegador con el [cdp.js](../screenshots/cdp.js) de la herramienta de capturas de pantalla.
+Verifican las páginas principales del sitio en un Chrome o Edge headless, para que una regresión de diseño o de JavaScript rompa el build. Se ejecutan en [Browser tests](../../.github/workflows/browser-tests.yml) en cada push a `main` y cada pull request, salvo cuando solo cambian archivos Markdown, `docs/` o `plugins/`, y se pueden iniciar a mano desde la pestaña Actions. Necesitan Node 22 o más reciente, sin dependencias. Controlan el navegador con el [cdp.js](../screenshots/cdp.js) de la herramienta de capturas de pantalla.
 
 ## Qué hacen
 

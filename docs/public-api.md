@@ -190,7 +190,7 @@ Always available.
 
 | Endpoint | What it returns |
 |---|---|
-| `GET /commands` | The chat commands of the game servers, in sections, without those of the features turned off. Takes `culture`. |
+| `GET /commands` | The chat commands of the game servers, in sections, without those of the features turned off. The administrator commands carry the SourceMod `flags` that allow them. Takes `culture`. |
 
 ## Examples
 

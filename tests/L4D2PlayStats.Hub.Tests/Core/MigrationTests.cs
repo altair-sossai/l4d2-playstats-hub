@@ -12,6 +12,7 @@ namespace L4D2PlayStats.Hub.Tests.Core;
 public class MigrationTests
 {
     private const string BeforePunishmentHistory = "AddGameServerDescription";
+    private const string BeforeServerAdministrators = "PunishmentHistory";
 
     [TestMethod]
     public async Task TheMigrationsCreateTheWholeDatabase()
@@ -36,6 +37,27 @@ public class MigrationTests
         using var dbContext = database.CreateContext();
 
         Assert.IsFalse(dbContext.Database.HasPendingModelChanges(), $"The model changed. Add a migration for {database.Provider}.");
+    }
+
+    [TestMethod]
+    public async Task TheAdministratorsOfBeforeKeepTheirAccessToTheSite()
+    {
+        using var database = new TestDatabase();
+        await using var dbContext = database.CreateContext();
+        var sql = dbContext.GetService<ISqlGenerationHelper>();
+
+        await dbContext.GetService<IMigrator>().MigrateAsync(BeforeServerAdministrators);
+
+        await dbContext.Database.ExecuteSqlRawAsync($"INSERT INTO {sql.DelimitIdentifier("Administrators")} ({sql.DelimitIdentifier("CommunityId")}, {sql.DelimitIdentifier("Name")}, {sql.DelimitIdentifier("AddedAtUtc")}) VALUES ({{0}}, {{1}}, {{2}})", StatisticsBuilder.PlayerA1, "Owner", new DateTime(2026, 8, 1));
+
+        await dbContext.Database.MigrateAsync();
+
+        var administrator = await dbContext.Administrators.AsNoTracking().SingleAsync();
+
+        Assert.AreEqual(StatisticsBuilder.PlayerA1, administrator.CommunityId);
+        Assert.IsTrue(administrator.SiteAccess);
+        Assert.IsNull(administrator.ServerFlags);
+        Assert.AreEqual(0, administrator.ServerImmunity);
     }
 
     [TestMethod]

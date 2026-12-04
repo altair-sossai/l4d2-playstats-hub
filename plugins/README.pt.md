@@ -137,7 +137,7 @@ A cvar do token é protegida: o jogo nunca envia o valor dela para os jogadores,
 
 A página que o `l4d2_ranking` abre é `<address><ranking_motd_path>?steamid=<SteamID64 of the player>`: a página inicial por padrão, `/ingame` para as páginas compactas. O `!comandos` e o `!commands` abrem `<address>/ingame/commands?steamid=...` (`ranking_commands_path`). O navegador dentro do jogo é o Chromium 18, de 2012, e não se espera que ele abra sites HTTPS atuais. Se o painel ficar em branco, sirva o site em HTTP simples em outro endereço ou porta e coloque esse endereço em `playstats_ingame_url`. Veja [docs/in-game-browser.pt.md](../docs/in-game-browser.pt.md).
 
-O `l4d2_gameinfo_sync` envia ao site o endereço IP de cada jogador que se conecta, e o site o usa para encontrar contas que compartilham um endereço. Ele também executa, como comandos do servidor, os comandos que os administradores do site enviam pela página **Comandos remotos**: quem controla uma conta de administrador do site pode executar qualquer comando do servidor, como com RCON. Ele também executa o `sm_aac sync` que o site enfileira depois de uma alteração nas configurações do Anti-Cheat, mesmo com o módulo de comandos remotos desligado.
+O `l4d2_gameinfo_sync` envia ao site o endereço IP de cada jogador que se conecta, e o site o usa para encontrar contas que compartilham um endereço. Ele também executa, como comandos do servidor, os comandos que os administradores do site enviam pela página **Comandos remotos**: quem controla uma conta de administrador do site pode executar qualquer comando do servidor, como com RCON. Ele também executa os comandos que o site enfileira sozinho, mesmo com o módulo de comandos remotos desligado, desde que o módulo do servidor ao vivo esteja ligado: `sm_aac sync` depois de uma alteração nas configurações do Anti-Cheat, `sm_playstats_ban_sync` depois que um banimento é dado, alterado ou retirado, e `sm_playstats_admins_sync` depois de uma mudança em **Administração → Administradores**.
 
 ## Modos de partida do L4D2 Competitive Rework
 
@@ -215,6 +215,7 @@ As skins que um jogador pode escolher vêm do site: o `weapon_skins.cfg` liga o 
 |---|---|---|
 | `sm_playstats_test` | Console do servidor, ou admins com a flag root | Chama o site na hora e mostra o resultado (veja abaixo). |
 | `sm_playstats_admins_sync` | Console do servidor; o site o envia depois de uma mudança em **Administração → Administradores** | Lê do site, na hora, os administradores dos servidores de jogo. |
+| `sm_playstats_ban_sync <SteamID64>` | Console do servidor; o site o envia depois que um banimento é dado, alterado ou retirado | Pergunta ao site sobre o banimento desse jogador: expulsa o jogador quando ele está banido, tira o banimento do servidor quando não está. |
 | `sm_ranking` (`!ranking`) | Todos | Abre a página do ranking dentro do jogo. |
 | `sm_comandos`, `sm_commands` (`!comandos`, `!commands`) | Todos | Abre a página com os comandos do servidor dentro do jogo. |
 | `sm_skin`, `sm_skins` (`!skin`) | Todos | `!skin` mostra a ajuda; `!skin next`, `!skin prev`, `!skin <name>` e `!skin default` escolhem a skin da arma na mão, ou da arma indicada depois; `!skin status` mostra as moedas e as skins que você tem. Os sobreviventes trocam de skin durante o ready-up. |

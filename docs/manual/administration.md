@@ -16,6 +16,8 @@ This page covers the overview, the game servers, the modules, the settings, the 
 | Anti-Cheat settings | [Anti-Cheat > For administrators](anti-cheat.md#for-administrators) |
 | Championships | [Championships > For administrators](championships.md#for-administrators) |
 | Bans | [Bans > For administrators](bans.md#for-administrators) |
+| Ban requests | [Ban requests > For administrators](ban-requests.md#for-administrators) |
+| Punishments | [Moderation > Punishments](moderation.md#punishments) |
 
 An item whose module is off is not in the menu.
 
@@ -38,8 +40,8 @@ Every administration page has the same menu on the left, with the page you are o
 | Group | Pages |
 |---|---|
 | Site | Overview, Settings, Modules, Administrators, Backup |
-| Game servers | Game servers, Remote commands, Player connections, Forced names, Bans, Site chat |
-| Ranking | Game modes, Campaigns, Patents, Community ranking |
+| Game servers | Game servers, Remote commands, Player connections, Forced names, Bans, Ban requests, Site chat |
+| Ranking | Game modes, Campaigns, Patents, Punishments, Community ranking |
 | Championships | Championships |
 | Skin shop | Purchases, Prices, Catalog, Shop settings |
 | Anti-Cheat | Anti-Cheat settings |
@@ -201,24 +203,24 @@ The SteamID64 is the long number in the address of a Steam profile, such as `765
 
 The game servers read their administrators from the site through the `l4d2_admins` plugin, instead of `addons/sourcemod/configs/admins_simple.ini`. The [module](#modules) **Game server administrators** must be on.
 
-Under **Administrator of the game servers**, tick the SourceMod flags of the player. Each flag shows what it allows; the most used are:
+Under **Administrator of the game servers**, tick the SourceMod flags of the player. Each flag shows what it allows and the commands of the site that need it, and the **Details** window of an administrator lists every command they can use. The most used are:
 
 | Flag | Name | What it allows on the servers of L4D2 Competitive Rework |
 |---|---|---|
 | `b` | Generic admin | The admin menu (`!admin`), `sm_who` and what plugins give to any admin |
-| `c` | Kick | Kicking players |
-| `d` | Ban | Banning, forcing a pause or a start (`sm_forcepause`, `sm_fs`) and registering casters; the live page shows the player as an admin |
-| `g` | Change map | Changing the map and stopping a mix (`sm_stopmix`) |
-| `i` | Configs | Running config files and forcing a match mode |
+| `c` | Kick | Kicking players, moving them between teams (`!swap`, `!swapto`, `!swapteams`), `!fix` and `!slots` |
+| `d` | Ban | Banning, forcing a start or a pause, placing the Tank and the Witch and registering casters; the live page shows the player as an admin |
+| `g` | Change map | Changing the map (`!map`), the mix commands and the next campaigns |
+| `i` | Configs | Running config files and forcing or unloading a match mode (`!forcematch`, `!resetmatch`) |
 | `j` | Chat | Admin messages, mutes and gags |
 | `k` | Votes | Starting votes |
-| `z` | Root | Everything, including the flags that plugins ask for |
+| `z` | Root | Everything, including the flags that plugins ask for; `!aac`, `!skin` and `!crash` need it |
 
 The other flags are `a` (reserved slot), `e` (unban), `f` (slay), `h` (server variables), `l` (password), `m` (RCON), `n` (cheats) and `o` to `t` (custom flags, free for plugins that ask for them). **Root** ticks only `z`, which already gives everything; **Full admin** ticks every standard flag from `a` to `n`; **Clear** unticks them all. The **Immunity**, from 0 to 100, keeps an admin from kicking, banning or slaying an admin with a higher immunity; equal values follow `sm_immunity_mode` of the server. SourceMod groups are not used: each administrator has their own flags.
 
 A change reaches the servers at once through the [live server](live-server.md) module, and the plugin also reads the list when a map starts and every five minutes. Each server keeps a copy of the list in `addons/sourcemod/data`, used when the site cannot be reached.
 
-**Import** reads the text of an `admins_simple.ini`: each line with a Steam ID, such as `"STEAM_0:1:12345678" "99:z"`, becomes an administrator of the game servers with those flags and that immunity, named by the comment right above the line. Lines with a group (`@name`), an IP address, a name or a password are left out and counted. The access to the site does not change, and a player already on the list keeps their name. After the import, keep in the file only the accounts you want as an emergency, since the server adds the flags of the file to the ones of the site.
+**Import** reads the text of an `admins_simple.ini`: each line with a Steam ID, such as `"STEAM_0:1:12345678" "99:z"`, becomes an administrator of the game servers with those flags and that immunity, named by the comment right above the line; a comment made only of slashes, or that is an admin line turned off with `//`, gives no name. Lines with a group (`@name`), an IP address, a name or a password, or that cannot be read, are left out: the message after the import counts them and lists the first 20. The access to the site does not change, and a player already on the list keeps their name. After the import, keep in the file only the accounts you want as an emergency, since the server adds the flags of the file to the ones of the site.
 
 ### The player search
 

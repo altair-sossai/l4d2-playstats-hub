@@ -17,6 +17,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 - [Championships](#championships)
 - [Bans](#bans)
 - [Ban requests](#ban-requests)
+- [Game server administrators](#game-server-administrators)
 - [Anti-Cheat](#anti-cheat)
 - [Always on](#always-on)
   - [Game servers and statistics upload](#game-servers-and-statistics-upload)
@@ -24,6 +25,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
   - [Commands page](#commands-page)
   - [Forced names](#forced-names)
   - [Administration](#administration)
+  - [Public API](#public-api)
   - [Backups](#backups)
   - [Languages, themes and phones](#languages-themes-and-phones)
 
@@ -40,9 +42,10 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Championships](#championships) | Championships with teams, draft, stages and results. | Off | | None besides the statistics |
 | [Bans](#bans) | The players banned from the game servers. | Off | | `l4d2_bans` |
 | [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
+| [Game server administrators](#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off | | `l4d2_admins` |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The seven plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The eight plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 
@@ -240,6 +243,21 @@ The games are normal matches of the server: they count for the ranking like any 
 - **Players** signed in with Steam write a request with a reason, follow it, and vote yes or no when the administration opens a vote.
 - **Administrators** read each request first: they refuse it, ban at once or open a vote, see the related accounts among the voters, annul votes, and block who abuses.
 
+## Game server administrators
+
+| | |
+|---|---|
+| What it is for | Keeps the administrators of the game servers on the site, with their SourceMod flags and immunity, instead of the `admins_simple.ini` of each server. |
+| Default | Off |
+| Needs | `l4d2_admins` on the game servers. With the [Live server](#live-server) module, a change reaches the servers at once; without it, when a map starts or within five minutes. |
+| Manual | [Administration > Game server administrators](manual/administration.md#game-server-administrators) |
+
+![The administrators](images/en/admin-administrators.webp)
+
+- **Administrators** of the site choose in **Administration > Administrators** who is an administrator of the site, of the game servers or both, and can import an `admins_simple.ini`.
+- **Administrators of the game servers** get the chosen flags and immunity on every game server. They have no access to the administration area of the site.
+- **The game servers** read the list from `GET /api/server-administrators` with their token, and keep a copy for when the site cannot be reached.
+
 ## Anti-Cheat
 
 | | |
@@ -302,6 +320,12 @@ Manual: [Moderation > Forced names](manual/moderation.md#forced-names).
 ![The overview of the administration area](images/en/admin-overview.webp)
 
 Manual: [Administration](manual/administration.md), [First-run setup](manual/first-run.md).
+
+### Public API
+
+Every site has a public API with the same data its pages show: the ranking, the players, the matches, the championships, the live servers, the bans and more. It is read-only, returns JSON and needs no key, and `/api/docs` is its interactive reference. The endpoints of a module that is off answer as not found.
+
+Guide: [Public API](public-api.md).
 
 ### Backups
 

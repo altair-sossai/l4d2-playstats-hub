@@ -1,6 +1,6 @@
 # Browser tests
 
-Checks the main pages of the site in a headless Chrome or Edge, so a layout or JavaScript regression fails the build. They run on every push and pull request in [Browser tests](../../.github/workflows/browser-tests.yml) and need Node 22 or later, with no dependencies. They drive the browser with [cdp.js](../screenshots/cdp.js) from the screenshot tool.
+Checks the main pages of the site in a headless Chrome or Edge, so a layout or JavaScript regression fails the build. They run in [Browser tests](../../.github/workflows/browser-tests.yml) on every push to `main` and every pull request, except when only Markdown files, `docs/` or `plugins/` change, and can be started by hand from the Actions tab. They need Node 22 or later, with no dependencies. They drive the browser with [cdp.js](../screenshots/cdp.js) from the screenshot tool.
 
 ## What it does
 

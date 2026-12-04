@@ -90,13 +90,14 @@ The game server always calls the site. The site never connects to the game serve
 | Any visitor | See the ranking, the matches, the players, the patents, the live server, the community ranking, the shop catalog, the championships, the bans, the commands page and the Anti-Cheat page. |
 | A signed-in player | Everything above, plus: buy and equip skins, vote in the community ranking (after enough matches), write in the site chat, ask to join a championship, and read the notifications. |
 | A captain or vice-captain | Everything above, plus the captain area: the draft, the name, tag and flag of the team, the dates, vetoes and campaigns. |
-| An administrator | Everything above, plus: the administration area, punishments, editing the score of a map, replacing a player in a match, giving skins as gifts, refunds, championships, bans, chat bans, forced names and remote commands. |
+| An administrator of the site | Everything above, plus: the administration area, punishments, editing the score of a map, replacing a player in a match, giving skins as gifts, refunds, championships, bans, chat bans, forced names and remote commands. |
+| An administrator of the game servers | What a signed-in player can, plus the SourceMod flags and immunity chosen on the site, on every game server, through the `l4d2_admins` plugin and the [Game server administrators](administration.md#game-server-administrators) module. No access to the administration area. An account can be an administrator of both. |
 
 The first administrator is the Steam account that finishes the [first-run setup](first-run.md). More administrators are added in [Administration > Administrators](administration.md#administrators).
 
 ## What the site does not do
 
-- It does not run or configure your game server. The plugins and their settings are on the game server side.
+- It does not run your game server. It only configures its administrators, through the `l4d2_admins` plugin. The plugins and their other settings stay on the game server side.
 - It does not keep the live match after the program restarts. The match in progress is kept in memory only.
 - It does not run more than one copy of itself. One site serves every game server.
 - It does not include the Anti-Cheat program. The Anti-Cheat page only offers a program published separately.

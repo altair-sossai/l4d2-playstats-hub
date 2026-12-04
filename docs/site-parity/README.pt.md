@@ -19,11 +19,11 @@ Cada checklist lista todos os itens das telas antigas de uma área: colunas, cam
 | Checklist | Telas | Prontos | Adaptados | Não portados |
 |---|---|---|---|---|
 | [site.pt.md](site.pt.md) | Layout, ranking, histórico, patentes, Anti-Cheat, configurações do Anti-Cheat | 99 | 43 | 1 |
-| [players.pt.md](players.pt.md) | Lista de jogadores, página do jogador, comparação, jogador fora do ranking | 146 | 31 | 0 |
+| [players.pt.md](players.pt.md) | Lista de jogadores, página do jogador, comparação, jogador fora do ranking | 142 | 35 | 0 |
 | [matches.pt.md](matches.pt.md) | Últimos jogos, detalhes da partida, estatísticas do mapa | 127 | 19 | 1 |
 | [server.pt.md](server.pt.md) | Servidor ao vivo, chat, eventos do jogo, banimentos de chat | 148 | 31 | 1 |
 | [skins.pt.md](skins.pt.md) | Loja de skins, presentes, preços, compras | 146 | 11 | 0 |
-| [admin.pt.md](admin.pt.md) | Páginas que só existem aqui: assistente, administração, ranking da comunidade | 178 | 17 | 1 |
+| [admin.pt.md](admin.pt.md) | Páginas que só existem aqui: assistente, administração, ranking da comunidade | 178 | 22 | 1 |
 
 Os cinco primeiros comparam o hub com o site antigo. O último compara as páginas que são novas aqui com a primeira versão delas, que usava outro visual, para que nada se perdesse na conversão.
 

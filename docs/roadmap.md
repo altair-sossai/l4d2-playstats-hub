@@ -100,6 +100,8 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 | Anti-Cheat | The page with the Anti-Cheat download and instructions. | Off |
 | Championships | Championships with participants, teams, draft, round robin and knockout stages, dates and results. | Off |
 | Bans | The bans of the game servers, with the public list, the bans given in the game and the alerts of related accounts. | Off |
+| Ban requests | Players ask for the ban of someone they played with or against, and the community votes. Needs the bans. | Off |
+| Game server administrators | The administrators of the game servers, with their SourceMod flags and immunity, read by the `l4d2_admins` plugin. | Off |
 
 A module that is off disappears from the menu and its pages answer as not found.
 
@@ -175,7 +177,7 @@ The browser inside the game is Chromium 18 from 2012. It runs ES5 only and has n
 
 - **Back end.** Unit tests for match assembly, scoring, seasons, game mode rules, the community rating and the skin shop. Tests through HTTP for every page and for every endpoint the plugins call.
 - **Parity.** A test compares the rankings with a copy of the production data. It matches the old API exactly for the seasons computed with the current rules.
-- **Databases.** The same tests run on SQLite, SQL Server, PostgreSQL and MySQL, and check that the migrations of each one match the model.
+- **Databases.** The same tests run on SQLite, SQL Server, PostgreSQL and MySQL, and check that the migrations of each one match the model. SQLite runs on every change; the Databases workflow runs the other three when started by hand from the Actions tab.
 - **Plugins.** Every plugin is compiled on each change.
 
 ## Deployment
@@ -202,7 +204,7 @@ A separate console program, outside this repository, moves the production data o
 | 3. Website | Ranking, history, matches, players, patents, Anti-Cheat page, admin area and the in-game pages, in three languages. | Done; every screen of the old site ported and checked item by item |
 | 4. Live server | Live state per server, server picker, site chat, remote commands and chat bans. | Done; in use on l4d2.com.br |
 | 5. Weapon skin shop | Shop, gifts, refunds, catalog import and season refund. | Done, with the catalog and the thumbnails of the current site; in use on l4d2.com.br |
-| 6. Plugins | The six plugins with one address and token, heartbeat and connection test. | Done; the game server of l4d2.com.br has used them since 19 November 2026, and `l4d2_bans` since 28 November 2026 |
+| 6. Plugins | The six plugins with one address and token, heartbeat and connection test; `l4d2_server_redirect` and `l4d2_admins` came later, for eight in all. | Done; the game server of l4d2.com.br has used them since 19 November 2026, and `l4d2_bans` since 28 November 2026 |
 | 7. Community ranking | Voting page, rating, limits and admin page. | Done |
 | 8. Deployment | Linux installer, Docker image, release workflow and guides. | Done; published since v0.1.1, installer and image tried from the published version; scheduled backup to Azure Storage from v0.9.0 |
 | 9. Migration | Import of the production data, switch of the production site, archiving of the old repositories. | Production data imported and l4d2.com.br switched to the new site on 19 November 2026 ([Switching from the old site](switch-from-old-site.md)); l4d2-playstats-api and l4d2-playstats-web archived on 22 November 2026, pointing to this repository |

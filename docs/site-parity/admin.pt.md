@@ -50,7 +50,7 @@ Como foi conferido: todas as páginas foram abertas em um navegador sobre uma c�
 
 | Item | Onde hoje | Situação | Observações |
 |---|---|---|---|
-| Links: Visão geral, Servidores de jogo, Módulos, Configurações, Modos de jogo, Campanhas, Administradores | `Views/Shared/_AdminNav.cshtml:8` | `adapted` | A fileira de pílulas agora é um menu lateral (`Views/Shared/_AdminMenu.cshtml`, no `_AdminLayout`) em todas as páginas de administrador, agrupado em Site, Servidores de jogo, Ranking, Loja de skins e Anti-Cheat. A fileira faltava nas páginas de bans de chat, do Anti-Cheat e de skins, e o administrador perdia o caminho de volta; agora o menu está sempre lá. No celular ele se recolhe em um controle acima do conteúdo que mostra a página atual. |
+| Links: Visão geral, Servidores de jogo, Módulos, Configurações, Modos de jogo, Campanhas, Administradores | `Views/Shared/_AdminNav.cshtml:8` | `adapted` | A fileira de pílulas agora é um menu lateral (`Views/Shared/_AdminMenu.cshtml`, no `_AdminLayout`) em todas as páginas de administrador, agrupado em Site, Servidores de jogo, Ranking, Campeonatos, Loja de skins e Anti-Cheat. A fileira faltava nas páginas de bans de chat, do Anti-Cheat e de skins, e o administrador perdia o caminho de volta; agora o menu está sempre lá. No celular ele se recolhe em um controle acima do conteúdo que mostra a página atual. |
 | Link "Skins", só com a loja de skins ligada | `Views/Shared/_AdminNav.cshtml:18` | `adapted` | Substituído pelas quatro páginas de skins (Compras, Preços, Catálogo, Configurações da loja) no grupo Loja de skins do menu lateral, que também substitui a fileira de abas delas. |
 | Link "Ranking da comunidade", só com o ranking da comunidade ligado | `Views/Shared/_AdminNav.cshtml:21` | `done` |  |
 | Link "Bans de chat", só com o chat do site ligado | `Views/Shared/_AdminNav.cshtml:24` | `done` |  |
@@ -181,13 +181,18 @@ Como foi conferido: todas as páginas foram abertas em um navegador sobre uma c�
 | Item | Onde hoje | Situação | Observações |
 |---|---|---|---|
 | Título da página e cabeçalho "Administradores", menu de administração | `Views/Admin/Administrators.cshtml:3` | `done` |  |
-| Coluna da tabela "Nome" ("-" quando não há) | `Views/Admin/Administrators.cshtml:12` | `done` | Adicionado o avatar de cada administrador (oculto no celular); a sua própria linha é destacada como as linhas "sou eu" do resto do site. |
-| Coluna da tabela "SteamID64", link para o perfil da Steam | `Views/Admin/Administrators.cshtml:13` | `adapted` | O link vai para a página do jogador no site, que oferece o perfil Steam. |
-| Coluna da tabela "Desde" | `Views/Admin/Administrators.cshtml:14` | `done` |  |
-| Botão "Remover" (`POST /admin/administrators/{id}/delete`, pergunta "Remover este administrador?") | `Views/Admin/Administrators.cshtml:28` | `done` |  |
+| Coluna da tabela "Nome" ("-" quando não há) | `Views/Admin/Administrators.cshtml:12` | `adapted` | Adicionado o avatar de cada administrador (oculto no celular); a sua própria linha é destacada como as linhas "sou eu" do resto do site. Sem nome, aparece o SteamID64, e o nome leva à página do jogador. A tabela agora tem as colunas Nome, Site e Servidores de jogo, com 20 administradores por página. |
+| Coluna da tabela "SteamID64", link para o perfil da Steam | `Views/Admin/Administrators.cshtml:13` | `adapted` | Não é mais uma coluna: o Steam ID (`STEAM_0:x:y`) aparece embaixo do nome, que leva à página do jogador no site, que oferece o perfil Steam. |
+| Coluna da tabela "Desde" | `Views/Admin/Administrators.cshtml:14` | `adapted` | Foi para a janela "Detalhes". |
+| Botão "Remover" (`POST /admin/administrators/{id}/delete`, pergunta "Remover este administrador?") | `Views/Admin/Administrators.cshtml:28` | `adapted` | Pergunta "Remover este administrador? Ele perde o acesso ao site e aos servidores de jogo." |
 | Badge "Você" na sua própria linha, no lugar do botão | `Views/Admin/Administrators.cshtml:34` | `done` | `label label-default`. |
-| Painel "Adicionar um administrador": "SteamID64" (número, obrigatório, placeholder), "Nome" (100), botão "Adicionar" | `Views/Admin/Administrators.cshtml:46` | `done` |  |
-| Erros "Esse não é um SteamID64 válido." e "Você não pode remover a si mesmo nem o último administrador." | `Controllers/Admin/AdminController.cs:249`, `Controllers/Admin/AdminController.cs:258` | `done` |  |
+| Painel "Adicionar um administrador": "SteamID64" (número, obrigatório, placeholder), "Nome" (100), botão "Adicionar" | `Views/Admin/Administrators.cshtml:46` | `adapted` | O painel agora é uma janela aberta pelo botão "Adicionar" acima da lista. O campo "Steam ID ou URL do perfil" aceita um SteamID64, um ID `STEAM_x` ou `[U:1:x]` ou o link de um perfil, com a busca de jogadores; depois vêm "Nome" (100) e o acesso: "Administrador do site" e "Administrador dos servidores de jogo", com as flags, os atalhos "Root", "Admin completo" e "Limpar" e a "Imunidade" (de 0 a 100). "Salvar" pede confirmação. |
+| Erros "Esse não é um SteamID64 válido." e "Você não pode remover a si mesmo nem o último administrador." | `Controllers/Admin/AdminController.cs:249`, `Controllers/Admin/AdminController.cs:258` | `adapted` | Mantidos, agora em `Controllers/Admin/AdministratorsAdminController.cs`, com "Escolha o site, os servidores de jogo ou os dois. Para tirar todo o acesso, remova o administrador.", "Escolha pelo menos uma flag para os servidores de jogo, e uma imunidade de 0 a 100." e "Você não pode tirar o seu próprio acesso ao site." |
+| Colunas da tabela "Site" e "Servidores de jogo" | novo | `done` | Adicionadas. Um check quando o administrador tem o site; as flags, ou "Root" em vermelho quando a flag é `z`, quando ele tem os servidores de jogo. |
+| Filtro Todos, Site, Servidores de jogo, com o botão "Filtrar" (`?access=`) | novo | `done` | Adicionado. |
+| Botão "Detalhes" em cada linha | novo | `done` | Adicionado. Abre uma janela com o Steam ID, o site, as flags e os nomes delas, os comandos que elas permitem, a imunidade, "Desde" e "Última alteração". |
+| Botão "Editar" em cada linha | novo | `done` | Adicionado. Abre a janela de "Adicionar" com o título "Editar o administrador" e o acesso atual. |
+| Botão "Importar" e a janela "Importar do admins_simple.ini" (`POST /admin/administrators/import`) | novo | `done` | Adicionado. A mensagem depois da importação conta os administradores adicionados, atualizados e já iguais, e as linhas deixadas de fora, listando até 20 delas. |
 
 ## Campanhas (`/admin/campaigns`)
 

@@ -39,7 +39,7 @@ Este repositorio reúne la lógica para que cualquier dueño de servidor pueda e
 - **Anti-Cheat.** La página que ofrece el Anti-Cheat y quién debe usarlo en los servidores de juego.
 - **Notificaciones.** Una campana avisa a cada jugador de lo que le concierne: campeonatos, series, castigos, baneos, regalos.
 - **Páginas para dentro del juego.** `!ranking` abre el ranking en el navegador del propio juego, o una versión ligera hecha para él, y `!comandos` / `!commands` abren los comandos del servidor.
-- **Módulos.** El administrador activa o desactiva el ranking, el servidor en vivo, el chat del sitio, los comandos remotos, la tienda de skins, el ranking de la comunidad, los campeonatos, los baneos y el Anti-Cheat. Consulta [Módulos](#módulos).
+- **Módulos.** El administrador activa o desactiva el ranking, el servidor en vivo, el chat del sitio, los comandos remotos, la tienda de skins, el ranking de la comunidad, los campeonatos, los baneos, las solicitudes de baneo, los administradores de los servidores y el Anti-Cheat. Consulta [Módulos](#módulos).
 - **Configuración guiada.** Un asistente de primera ejecución y una página de estado que muestra si cada servidor de juego está conectado y qué falta.
 - **API pública.** El ranking, los jugadores, las partidas, los campeonatos, los servidores en vivo y más en JSON, de solo lectura y sin clave, con una referencia interactiva en `/api/docs`. Mira la [guía de la API pública](docs/public-api.es.md).
 - **Tres idiomas.** Inglés, portugués y español.
@@ -59,9 +59,11 @@ Cada función de abajo es un módulo que el administrador activa o desactiva. La
 | [Ranking de la comunidad](docs/modules.es.md#ranking-de-la-comunidad) | Un segundo ranking, votado por los jugadores. | Desactivado |
 | [Campeonatos](docs/modules.es.md#campeonatos) | Campeonatos con equipos, draft, fases y resultados. | Desactivado |
 | [Baneos](docs/modules.es.md#baneos) | Los jugadores baneados de los servidores de juego. | Desactivado |
+| [Solicitudes de baneo](docs/modules.es.md#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado |
+| [Administradores de los servidores](docs/modules.es.md#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado |
 | [Anti-Cheat](docs/modules.es.md#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado |
 
-Las notificaciones, la página de comandos, los nombres forzados, la administración y las copias de seguridad están [siempre activas](docs/modules.es.md#siempre-activo).
+Las notificaciones, la página de comandos, los nombres forzados, la administración, la API pública y las copias de seguridad están [siempre activas](docs/modules.es.md#siempre-activo).
 
 ## Un recorrido rápido
 
@@ -152,7 +154,7 @@ La migración se hizo paso a paso. l4d2-playstats-api y l4d2-playstats-web se ar
 | [docs/site-parity](docs/site-parity/README.es.md) | Cada pantalla del sitio que se está reemplazando, elemento por elemento, y su estado aquí. |
 | [CONTRIBUTING.es.md](CONTRIBUTING.es.md) | Cómo está organizado el código y las reglas para los cambios. |
 | [tools/screenshots](tools/screenshots/README.es.md) | La herramienta que toma las capturas de pantalla de la documentación. |
-| [tools/e2e](tools/e2e/README.es.md) | Las pruebas en el navegador de las páginas principales, ejecutadas en cada push. |
+| [tools/e2e](tools/e2e/README.es.md) | Las pruebas en el navegador de las páginas principales, ejecutadas en los push a `main` y en los pull requests que cambian la aplicación. |
 
 El inglés es el idioma predeterminado de este repositorio. Cada documento tiene también una versión en portugués (`.pt.md`) y otra en español (`.es.md`), salvo las propuestas de [docs/proposals](docs/proposals), que son borradores en portugués.
 

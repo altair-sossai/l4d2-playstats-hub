@@ -50,7 +50,7 @@ Cómo se comprobó: cada página se abrió en un navegador sobre una copia de da
 
 | Elemento | Dónde hoy | Estado | Notas |
 |---|---|---|---|
-| Enlaces: Vista general, Servidores de juego, Módulos, Configuración, Modos de juego, Campañas, Administradores | `Views/Shared/_AdminNav.cshtml:8` | `adapted` | La fila de píldoras ahora es un menú lateral (`Views/Shared/_AdminMenu.cshtml`, en `_AdminLayout`) en todas las páginas de administrador, agrupado en Sitio, Servidores de juego, Ranking, Tienda de skins y Anti-Cheat. La fila faltaba en las páginas de baneos de chat, del Anti-Cheat y de skins, así que el administrador perdía el camino de vuelta; ahora el menú siempre está ahí. En teléfonos se recoge en un control encima del contenido que indica la página actual. |
+| Enlaces: Vista general, Servidores de juego, Módulos, Configuración, Modos de juego, Campañas, Administradores | `Views/Shared/_AdminNav.cshtml:8` | `adapted` | La fila de píldoras ahora es un menú lateral (`Views/Shared/_AdminMenu.cshtml`, en `_AdminLayout`) en todas las páginas de administrador, agrupado en Sitio, Servidores de juego, Ranking, Campeonatos, Tienda de skins y Anti-Cheat. La fila faltaba en las páginas de baneos de chat, del Anti-Cheat y de skins, así que el administrador perdía el camino de vuelta; ahora el menú siempre está ahí. En teléfonos se recoge en un control encima del contenido que indica la página actual. |
 | Enlace "Skins", solo con la tienda de skins activada | `Views/Shared/_AdminNav.cshtml:18` | `adapted` | Sustituido por las cuatro páginas de skins (Compras, Precios, Catálogo, Ajustes de la tienda) en el grupo Tienda de skins del menú lateral, que también sustituye su propia fila de pestañas. |
 | Enlace "Ranking de la comunidad", solo con el ranking de la comunidad activado | `Views/Shared/_AdminNav.cshtml:21` | `done` |  |
 | Enlace "Baneos de chat", solo con el chat del sitio activado | `Views/Shared/_AdminNav.cshtml:24` | `done` |  |
@@ -181,13 +181,18 @@ Cómo se comprobó: cada página se abrió en un navegador sobre una copia de da
 | Elemento | Dónde hoy | Estado | Notas |
 |---|---|---|---|
 | Título de página y encabezado "Administradores", menú de administración | `Views/Admin/Administrators.cshtml:3` | `done` |  |
-| Columna de la tabla "Nombre" ("-" cuando no hay ninguno) | `Views/Admin/Administrators.cshtml:12` | `done` | Se añadió el avatar de cada administrador (oculto en teléfonos); tu propia línea se resalta como las líneas "soy yo" de otros lugares. |
-| Columna de la tabla "SteamID64", enlace al perfil de Steam | `Views/Admin/Administrators.cshtml:13` | `adapted` | El enlace va a la página del jugador en el sitio, que ofrece el perfil de Steam. |
-| Columna de la tabla "Desde" | `Views/Admin/Administrators.cshtml:14` | `done` |  |
-| Botón "Quitar" (`POST /admin/administrators/{id}/delete`, pregunta "¿Quitar este administrador?") | `Views/Admin/Administrators.cshtml:28` | `done` |  |
+| Columna de la tabla "Nombre" ("-" cuando no hay ninguno) | `Views/Admin/Administrators.cshtml:12` | `adapted` | Se añadió el avatar de cada administrador (oculto en teléfonos); tu propia línea se resalta como las líneas "soy yo" de otros lugares. Sin nombre se muestra el SteamID64, y el nombre lleva a la página del jugador. La tabla ahora tiene las columnas Nombre, Sitio y Servidores de juego, con 20 administradores por página. |
+| Columna de la tabla "SteamID64", enlace al perfil de Steam | `Views/Admin/Administrators.cshtml:13` | `adapted` | Ya no es una columna: el Steam ID (`STEAM_0:x:y`) se muestra debajo del nombre, que lleva a la página del jugador en el sitio, que ofrece el perfil de Steam. |
+| Columna de la tabla "Desde" | `Views/Admin/Administrators.cshtml:14` | `adapted` | Pasó a la ventana "Detalles". |
+| Botón "Quitar" (`POST /admin/administrators/{id}/delete`, pregunta "¿Quitar este administrador?") | `Views/Admin/Administrators.cshtml:28` | `adapted` | Pregunta "¿Quitar a este administrador? Pierde el acceso al sitio y a los servidores de juego." |
 | Insignia "Tú" en tu propia línea, en lugar del botón | `Views/Admin/Administrators.cshtml:34` | `done` | `label label-default`. |
-| Panel "Añadir un administrador": "SteamID64" (número, obligatorio, placeholder), "Nombre" (100), botón "Añadir" | `Views/Admin/Administrators.cshtml:46` | `done` |  |
-| Errores "Ese no es un SteamID64 válido." y "No puedes quitarte a ti mismo ni al último administrador." | `Controllers/Admin/AdminController.cs:249`, `Controllers/Admin/AdminController.cs:258` | `done` |  |
+| Panel "Añadir un administrador": "SteamID64" (número, obligatorio, placeholder), "Nombre" (100), botón "Añadir" | `Views/Admin/Administrators.cshtml:46` | `adapted` | El panel ahora es una ventana que abre el botón "Añadir" encima de la lista. El campo "Steam ID o URL del perfil" acepta un SteamID64, un ID `STEAM_x` o `[U:1:x]` o el enlace de un perfil, con la búsqueda de jugadores; después vienen "Nombre" (100) y el acceso: "Administrador del sitio" y "Administrador de los servidores de juego", con las flags, los atajos "Root", "Admin completo" y "Limpiar" y la "Inmunidad" (de 0 a 100). "Guardar" pide confirmación. |
+| Errores "Ese no es un SteamID64 válido." y "No puedes quitarte a ti mismo ni al último administrador." | `Controllers/Admin/AdminController.cs:249`, `Controllers/Admin/AdminController.cs:258` | `adapted` | Se mantienen, ahora en `Controllers/Admin/AdministratorsAdminController.cs`, junto con "Elige el sitio, los servidores de juego o los dos. Para quitar todo el acceso, quita al administrador.", "Elige al menos una flag para los servidores de juego, y una inmunidad de 0 a 100." y "No puedes quitar tu propio acceso al sitio." |
+| Columnas de la tabla "Sitio" y "Servidores de juego" | nuevo | `done` | Añadidas. Una marca cuando el administrador tiene el sitio; las flags, o "Root" en rojo cuando la flag es `z`, cuando tiene los servidores de juego. |
+| Filtro Todos, Sitio, Servidores de juego, con el botón "Filtrar" (`?access=`) | nuevo | `done` | Añadido. |
+| Botón "Detalles" en cada fila | nuevo | `done` | Añadido. Abre una ventana con el Steam ID, el sitio, las flags y sus nombres, los comandos que permiten, la inmunidad, "Desde" y "Último cambio". |
+| Botón "Editar" en cada fila | nuevo | `done` | Añadido. Abre la ventana de "Añadir" con el título "Editar el administrador" y el acceso actual. |
+| Botón "Importar" y la ventana "Importar de admins_simple.ini" (`POST /admin/administrators/import`) | nuevo | `done` | Añadido. El mensaje después de la importación cuenta los administradores añadidos, actualizados y ya iguales, y las líneas dejadas fuera, y lista hasta 20 de ellas. |
 
 ## Campañas (`/admin/campaigns`)
 

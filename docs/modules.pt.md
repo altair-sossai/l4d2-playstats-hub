@@ -17,6 +17,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 - [Campeonatos](#campeonatos)
 - [Banimentos](#banimentos)
 - [Pedidos de banimento](#pedidos-de-banimento)
+- [Administradores dos servidores](#administradores-dos-servidores)
 - [Anti-Cheat](#anti-cheat)
 - [Sempre ligado](#sempre-ligado)
   - [Servidores de jogo e envio das estatísticas](#servidores-de-jogo-e-envio-das-estatísticas)
@@ -24,6 +25,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
   - [Página de comandos](#página-de-comandos)
   - [Nomes forçados](#nomes-forçados)
   - [Administração](#administração)
+  - [API pública](#api-pública)
   - [Backups](#backups)
   - [Idiomas, temas e celulares](#idiomas-temas-e-celulares)
 
@@ -40,9 +42,10 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Campeonatos](#campeonatos) | Campeonatos com equipes, draft, fases e resultados. | Desligado | | Nenhum além das estatísticas |
 | [Banimentos](#banimentos) | Os jogadores banidos dos servidores de jogo. | Desligado | | `l4d2_bans` |
 | [Pedidos de banimento](#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado | Banimentos | |
+| [Administradores dos servidores](#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado | | `l4d2_admins` |
 | [Anti-Cheat](#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado | | O plugin do Anti-Cheat, um projeto separado |
 
-Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os sete plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
+Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os oito plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
 
 ## Ligando e desligando um módulo
 
@@ -240,6 +243,21 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 - **Jogadores** logados com a Steam escrevem um pedido com um motivo, acompanham e votam sim ou não quando a administração abre uma votação.
 - **Administradores** leem cada pedido primeiro: recusam, banem na hora ou abrem uma votação, veem as contas relacionadas entre os votantes, anulam votos e impedem quem abusa.
 
+## Administradores dos servidores
+
+| | |
+|---|---|
+| Para que serve | Guarda no site os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade, no lugar do `admins_simple.ini` de cada servidor. |
+| Padrão | Desligado |
+| Precisa de | `l4d2_admins` nos servidores de jogo. Com o módulo [Servidor ao vivo](#servidor-ao-vivo), uma mudança chega aos servidores na hora; sem ele, quando um mapa começa ou em até cinco minutos. |
+| Manual | [Administração > Administradores dos servidores de jogo](manual/administration.pt.md#administradores-dos-servidores-de-jogo) |
+
+![Os administradores](images/pt/admin-administrators.webp)
+
+- **Administradores** do site escolhem em **Administração > Administradores** quem é administrador do site, dos servidores de jogo ou dos dois, e podem importar um `admins_simple.ini`.
+- **Administradores dos servidores de jogo** recebem as flags e a imunidade escolhidas em todos os servidores de jogo. Eles não têm acesso à área de administração do site.
+- **Os servidores de jogo** leem a lista em `GET /api/server-administrators` com o token deles, e guardam uma cópia para quando o site não responde.
+
 ## Anti-Cheat
 
 | | |
@@ -302,6 +320,12 @@ Manual: [Moderação > Nomes forçados](manual/moderation.pt.md#nomes-forçados)
 ![A visão geral da área de administração](images/pt/admin-overview.webp)
 
 Manual: [Administração](manual/administration.pt.md), [Configuração inicial](manual/first-run.pt.md).
+
+### API pública
+
+Todo site tem uma API pública com os mesmos dados que as páginas dele mostram: o ranking, os jogadores, as partidas, os campeonatos, os servidores ao vivo, os banimentos e mais. Ela é somente leitura, devolve JSON e não precisa de chave, e `/api/docs` é a referência interativa dela. Os endpoints de um módulo desligado respondem como não encontrados.
+
+Guia: [API pública](public-api.pt.md).
 
 ### Backups
 

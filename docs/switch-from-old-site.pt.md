@@ -153,18 +153,20 @@ Copie tudo o que está dentro da pasta `left4dead2` dos plugins (no zip da relea
 |---|---|
 | `addons/sourcemod/plugins/l4d2_gameinfo_sync.smx` e `l4d2_weapon_skins.smx` | Os antigos no mesmo lugar. |
 | `addons/sourcemod/plugins/optional/l4d2_playstats_sync.smx`, `l4d2_ranking.smx` e `l4d2_show_patent_icon.smx` | Os antigos no mesmo lugar, que o `shared_plugins.cfg` dos modos de partida já carrega. |
+| `addons/sourcemod/plugins/l4d2_bans.smx` e `l4d2_admins.smx` | Nada: eles são novos. Servem aos módulos [Banimentos](modules.pt.md#banimentos) e [Administradores dos servidores](modules.pt.md#administradores-dos-servidores). |
+| `addons/sourcemod/plugins/optional/l4d2_server_redirect.smx` | Nada: ele é novo. Serve ao módulo [Servidor ao vivo](modules.pt.md#servidor-ao-vivo). |
 | `addons/sourcemod/translations/**` | Os textos das versões antigas. Copie junto com os arquivos `.smx`: os textos do ranking mudaram. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | As mesmas armas e skins. |
 | `addons/sourcemod/scripting/**` | Os fontes, usados só para compilar. |
 | `cfg/playstats.cfg` | Nada: ele é novo. |
 
-Precisa existir só uma cópia de cada plugin. Nenhum dos cinco pode ficar em outra pasta, como um `l4d2_playstats_sync.smx` antigo na própria `addons/sourcemod/plugins/`.
+Precisa existir só uma cópia de cada plugin. Nenhum deles pode ficar em outra pasta, como um `l4d2_playstats_sync.smx` antigo na própria `addons/sourcemod/plugins/`.
 
 ### Mude as configurações
 
 | Arquivo | Mudança |
 |---|---|
-| `cfg/cfgogl/zonemod/shared_cvars.cfg` e `cfg/cfgogl/neomod/shared_cvars.cfg` | Apague `confogl_addcvar playstats_url ...`, a API antiga, que faria os cinco plugins apontarem de volta para ela em toda partida, e `confogl_addcvar ranking_url ...`, que não existe mais. Mantenha as outras linhas: `patent_icon_enabled`, `weapon_skins_*`, `gameinfo_*` e `anti_cheat_*` funcionam como antes. |
+| `cfg/cfgogl/zonemod/shared_cvars.cfg` e `cfg/cfgogl/neomod/shared_cvars.cfg` | Apague `confogl_addcvar playstats_url ...`, a API antiga, que faria os plugins apontarem de volta para ela em toda partida, e `confogl_addcvar ranking_url ...`, que não existe mais. Mantenha as outras linhas: `patent_icon_enabled`, `weapon_skins_*`, `gameinfo_*` e `anti_cheat_*` funcionam como antes. |
 | `cfg/server_secrets.cfg` | Apague `playstats_access_token`. Adicione `playstats_url` e `playstats_token` (abaixo). |
 | `cfg/server.cfg` | Defina `l4d2_web_url` com o endereço do site novo. Se quiser, adicione `sm plugins load optional/l4d2_playstats_sync.smx` no fim, para que o site veja o servidor enquanto nenhum modo de partida está carregado. |
 | `cfg/sharedplugins.cfg` | Opcional: as linhas `sm plugins load` do [Passo 5](game-server.pt.md#passo-5-carregue-os-plugins-nos-seus-modos-de-partida), para os modos de partida que ainda não carregam estes plugins (no `l4d2-zone-server`, todos os modos menos ZoneMod e NeoMod). |
@@ -191,7 +193,7 @@ sm_cvar l4d2_web_url "http://124.198.128.43:5090"
 ### Confira
 
 1. Reinicie o servidor de jogo enquanto ele está vazio e carregue um modo de partida, por exemplo com `!match`.
-2. No console do servidor, `sm plugins list` precisa mostrar os cinco plugins, nenhum com falha e nenhum duas vezes. Depois, `sm_playstats_test` precisa responder `Connected to the site`.
+2. No console do servidor, `sm plugins list` precisa mostrar os plugins que você copiou, nenhum com falha e nenhum duas vezes. Depois, `sm_playstats_test` precisa responder `Connected to the site`.
 3. No site novo, abra **Administração → Servidores de jogo** e o servidor. Ele precisa dizer **Conectado**, com a lista de conferência do [Passo 6](game-server.pt.md#passo-6-verifique-a-conexão).
 4. Jogue um mapa completo. A partida aparece em **Partidas**, a rodada em **Servidor**, e o chat do site chega ao jogo.
 5. No jogo, `!ranking` abre o painel do ranking. Com `weapon_skins_enabled 1`, `!skin status` responde; com `patent_icon_enabled 1`, os ícones das patentes aparecem antes da partida.
@@ -250,9 +252,9 @@ No l4d2.com.br uma release deste repositório atualiza o site e os plugins do se
 
 | O quê | Como |
 |---|---|
-| A release | Todo push na `main` que passa nas verificações (Build and test, Browser tests, Databases e Plugins, as que rodarem para ele) vira release pelo workflow [Auto release](../.github/workflows/auto-release.yml) do GitHub: ele marca o commit com a próxima versão de correção (`v0.10.1` vira `v0.10.2`) e roda o workflow [Release](../.github/workflows/release.yml) para ele. Um push que só muda documentação não roda verificações e não vira release. Só o commit mais recente da `main` vira release, e uma tag criada à mão continua funcionando como antes, por exemplo para começar uma nova versão menor. |
+| A release | Todo push na `main` que passa nas verificações (Build and test, Browser tests e Plugins, as que rodarem para ele; o Databases só roda à mão) vira release pelo workflow [Auto release](../.github/workflows/auto-release.yml) do GitHub: ele marca o commit com a próxima versão de correção (`v0.10.1` vira `v0.10.2`) e roda o workflow [Release](../.github/workflows/release.yml) para ele. Um push que só muda documentação não roda verificações e não vira release. Só o commit mais recente da `main` vira release, e uma tag criada à mão continua funcionando como antes, por exemplo para começar uma nova versão menor. |
 | O site | O pipeline `l4d2-playstats-hub` do Azure Pipelines, do [deploy/azure-pipelines.yml](../deploy/azure-pipelines.yml), roda a cada tag `v*`. Pela conexão SSH da VPS, ele espera o pacote Linux da release e roda o instalador com essa versão. Os dados e o `/etc/l4d2-playstats-hub/hub.env` são mantidos, então o site continua na porta `5000`. |
-| Os plugins | O pipeline do `l4d2-zone-server` roda depois dele, e a cada push no `master` dele. Ele baixa o `l4d2-playstats-hub-plugins.zip` da mesma release (a mais recente, num push), copia as pastas `plugins`, `translations` e `configs` por cima do `addons` do repositório, grava o `cfg/playstats_token.cfg` a partir da variável secreta `PLAYSTATS_TOKEN` do pipeline e publica. Os cinco plugins não ficam mais no `l4d2-zone-server`. |
+| Os plugins | O pipeline do `l4d2-zone-server` roda depois dele, e a cada push no `master` dele. Ele baixa o `l4d2-playstats-hub-plugins.zip` da mesma release (a mais recente, num push), copia as pastas `plugins`, `translations` e `configs` por cima do `addons` do repositório, grava o `cfg/playstats_token.cfg` a partir da variável secreta `PLAYSTATS_TOKEN` do pipeline e publica. Os plugins deste repositório não ficam mais no `l4d2-zone-server`. |
 
 O servidor de jogo lê o token no `cfg/playstats_token.cfg`, que o `cfg/server.cfg` roda logo depois do `server_secrets.cfg`, e os endereços no `cfg/server.cfg`:
 

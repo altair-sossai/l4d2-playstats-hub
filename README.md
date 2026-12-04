@@ -39,7 +39,7 @@ This repository brings the logic together so that any server owner can run the s
 - **Anti-Cheat.** The page that offers the Anti-Cheat, and who must use it on the game servers.
 - **Notifications.** A bell tells each player what concerns them: championships, series, punishments, bans, gifts.
 - **Pages for inside the game.** `!ranking` opens the ranking in the game's own browser, or a light version made for it, and `!comandos` / `!commands` open the commands of the server.
-- **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans and the Anti-Cheat on or off. See [Modules](#modules).
+- **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans, the ban requests, the game server administrators and the Anti-Cheat on or off. See [Modules](#modules).
 - **Guided setup.** A first-run wizard, and a status page that shows whether each game server is connected and what is missing.
 - **Public API.** The ranking, the players, the matches, the championships, the live servers and more in JSON, read-only and with no key, with an interactive reference at `/api/docs`. See the [public API guide](docs/public-api.md).
 - **Three languages.** English, Portuguese and Spanish.
@@ -59,9 +59,11 @@ Each feature below is a module the administrator turns on or off. The [modules g
 | [Community ranking](docs/modules.md#community-ranking) | A second ranking, voted by the players. | Off |
 | [Championships](docs/modules.md#championships) | Championships with teams, draft, stages and results. | Off |
 | [Bans](docs/modules.md#bans) | The players banned from the game servers. | Off |
+| [Ban requests](docs/modules.md#ban-requests) | Players ask for a ban, and the community votes. | Off |
+| [Game server administrators](docs/modules.md#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off |
 | [Anti-Cheat](docs/modules.md#anti-cheat) | The Anti-Cheat page and who must use it. | Off |
 
-The notifications, the commands page, the forced names, the administration and the backups are [always on](docs/modules.md#always-on).
+The notifications, the commands page, the forced names, the administration, the public API and the backups are [always on](docs/modules.md#always-on).
 
 ## A short tour
 
@@ -152,7 +154,7 @@ The migration happened step by step. l4d2-playstats-api and l4d2-playstats-web w
 | [docs/site-parity](docs/site-parity/README.md) | Every screen of the site being replaced, item by item, and its status here. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How the code is organised and the rules for changes. |
 | [tools/screenshots](tools/screenshots/README.md) | The tool that takes the screenshots of the documentation. |
-| [tools/e2e](tools/e2e/README.md) | The browser tests of the main pages, run on every push. |
+| [tools/e2e](tools/e2e/README.md) | The browser tests of the main pages, run on pushes to `main` and on pull requests that change the application. |
 
 English is the default language of this repository. Every document also has a Portuguese (`.pt.md`) and a Spanish (`.es.md`) version, except the proposals in [docs/proposals](docs/proposals), which are drafts in Portuguese.
 

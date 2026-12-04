@@ -94,7 +94,7 @@ El proyecto web sigue la misma idea: un controlador por archivo dentro de `Contr
 dotnet ef migrations add <Name> --project src/L4D2PlayStats.Hub.Migrations.Sqlite --startup-project src/L4D2PlayStats.Hub.Migrations.Sqlite
 ```
 
-Una prueba falla cuando el modelo y las migraciones de la base de datos en uso no coinciden.
+Una prueba falla cuando el modelo y las migraciones de la base de datos en uso no coinciden. Las verificaciones habituales solo se ejecutan en SQLite: después de agregar una migración, inicia a mano el workflow **Databases** desde la pestaña Actions, que ejecuta las pruebas en PostgreSQL, MySQL y SQL Server.
 
 ## Páginas web
 
@@ -110,7 +110,7 @@ Una prueba falla cuando el modelo y las migraciones de la base de datos en uso n
 - Los endpoints que llaman los plugins del servidor de juego viven bajo `/api`.
 - Cada llamada de un plugin lleva el encabezado `Authorization: <identifier>:<key>`. Pon `[GameServerAuthorize]` en la acción y lee quién llama con `HttpContext.GameServer()`.
 - Los identificadores que son valores SteamID64 viajan como cadenas en el JSON, porque no caben en un número de JavaScript.
-- Los plugins se publican por separado del sitio, así que un endpoint que ellos llaman conserva su ruta y la forma de su JSON. Una prueba cubre cada uno.
+- Los plugins se actualizan en los servidores de juego por separado del sitio, así que un endpoint que ellos llaman conserva su ruta y la forma de su JSON. Una prueba cubre cada uno.
 
 ## API pública
 

@@ -26,10 +26,9 @@ public static class AdministratorFileParser
 
             if (line.StartsWith(AppConsts.AdministratorFileCommentPrefix, StringComparison.Ordinal))
             {
-                var note = line[AppConsts.AdministratorFileCommentPrefix.Length..].Trim();
+                var note = line.TrimStart(AppConsts.AdministratorFileCommentPrefix[0]).Trim();
 
-                if (note.Length > 0)
-                    comment = note;
+                comment = IsName(note) ? note : null;
 
                 continue;
             }
@@ -40,12 +39,22 @@ public static class AdministratorFileParser
             if (communityId == null || !TryAccess(tokens[1], out var flags, out var immunity))
                 invalid.Add(line);
             else
-                administrators[communityId.Value] = new ImportedAdministrator(communityId.Value, Text.Clip(trailing ?? comment, AppConsts.PlayerNameColumnMaxLength), flags, immunity);
+                administrators[communityId.Value] = new ImportedAdministrator(communityId.Value, Text.Clip(IsName(trailing) ? trailing : comment, AppConsts.PlayerNameColumnMaxLength), flags, immunity);
 
             comment = null;
         }
 
         return new AdministratorFile([.. administrators.Values], invalid);
+    }
+
+    private static bool IsName(string? note)
+    {
+        if (string.IsNullOrEmpty(note) || !note.Any(char.IsLetterOrDigit))
+            return false;
+
+        var (tokens, _) = Tokens(note);
+
+        return tokens.Count != 2 || SteamIdParser.Parse(tokens[0]) == null;
     }
 
     private static (List<string> Tokens, string? Trailing) Tokens(string line)

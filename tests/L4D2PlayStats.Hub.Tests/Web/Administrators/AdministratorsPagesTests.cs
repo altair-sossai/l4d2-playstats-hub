@@ -44,6 +44,9 @@ public class AdministratorsPagesTests
         Assert.Contains($"data-admin-edit=\"{Alice}\" data-admin-name=\"Alice\" data-admin-site=\"false\" data-admin-flags=\"cdj\" data-admin-immunity=\"50\"", all);
         Assert.Contains("<code title=\"Kick, Ban, Chat\">cdj</code>", all);
         Assert.Contains("label label-danger\">Root", all);
+        Assert.Contains("!forcestart, !forcepause, !forceunpause, !swapto", all);
+        Assert.Contains("Every command", all);
+        Assert.Contains("<code>!crash</code>", all);
         Assert.Contains($"id=\"administrator-details-{Bob}\"", all);
         Assert.Contains("The Game server administrators module is off", all);
         Assert.Contains("id=\"admin-import-modal\"", all);
@@ -83,6 +86,7 @@ public class AdministratorsPagesTests
 
         Assert.AreEqual("/admin/administrators?access=servers", response.Headers.Location!.OriginalString);
         Assert.Contains("Import finished: 1 added, 0 updated, 0 already the same, 1 lines left out.", page);
+        Assert.Contains("<code>\"!127.0.0.1\" \"z\"</code>", page);
         Assert.Contains($"data-admin-edit=\"{Alice}\" data-admin-name=\"Alice\"", page);
     }
 

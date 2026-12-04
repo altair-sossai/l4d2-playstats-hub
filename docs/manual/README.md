@@ -41,6 +41,7 @@ Pages for players and pages for administrators are marked in the list below. The
 | [Pages inside the game](in-game-pages.md) | Everyone | The light pages that `!ranking`, `!comandos` and `!commands` can open inside Left 4 Dead 2. |
 | [Game server commands](commands.md) | Everyone | The Commands page: every command of the game server with examples, and the catalogs its text comes from. |
 | [Languages, themes and phones](languages-and-themes.md) | Everyone | The three languages, the dark and light themes, and the layout on a phone. |
+| [Public API](../public-api.md) | Developers | The read-only JSON API with the data of the site, for bots, widgets and overlays: endpoints, limits and examples. |
 
 ### Running the site
 

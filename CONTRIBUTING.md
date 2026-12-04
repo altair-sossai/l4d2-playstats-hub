@@ -94,7 +94,7 @@ The web project follows the same idea: one controller per file under `Controller
 dotnet ef migrations add <Name> --project src/L4D2PlayStats.Hub.Migrations.Sqlite --startup-project src/L4D2PlayStats.Hub.Migrations.Sqlite
 ```
 
-A test fails when the model and the migrations of the database in use do not match.
+A test fails when the model and the migrations of the database in use do not match. The usual checks only run on SQLite: after adding a migration, start the **Databases** workflow by hand from the Actions tab, which runs the tests on PostgreSQL, MySQL and SQL Server.
 
 ## Web pages
 
@@ -110,7 +110,7 @@ A test fails when the model and the migrations of the database in use do not mat
 - Endpoints called by the game server plugins live under `/api`.
 - Every call from a plugin carries the header `Authorization: <identifier>:<key>`. Put `[GameServerAuthorize]` on the action and read the caller with `HttpContext.GameServer()`.
 - Identifiers that are SteamID64 values travel as strings in JSON, because they do not fit in a JavaScript number.
-- The plugins are released separately from the site, so an endpoint they call keeps its path and its JSON shape. A test covers each one.
+- The plugins are updated on the game servers separately from the site, so an endpoint they call keeps its path and its JSON shape. A test covers each one.
 
 ## Public API
 

@@ -31,3 +31,23 @@
 .administrator-presets .btn {
     margin: 0 4px 4px 0;
 }
+
+.administrator-flags .administrator-flag-commands {
+    margin-top: 2px;
+    line-height: 1.8;
+}
+
+.administrator-flag-commands code {
+    margin-right: 2px;
+    white-space: nowrap;
+}
+
+.administrator-invalid-lines {
+    margin: 8px 0 0;
+    padding-left: 18px;
+}
+
+.administrator-invalid-lines code {
+    white-space: pre-wrap;
+    word-break: break-all;
+}

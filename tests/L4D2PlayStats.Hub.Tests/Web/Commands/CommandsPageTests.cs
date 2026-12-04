@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Tests.Support;
 
@@ -53,6 +54,27 @@ public class CommandsPageTests
         var page = (await client.GetStringAsync("/commands")).Replace("\r\n", "\n");
 
         Assert.Contains("<li class=\"active\">\n                            <a href=\"/commands\">", page);
+    }
+
+    [TestMethod]
+    public async Task TheAdministratorCommandsShowTheFlagsOfEachCommand()
+    {
+        using var factory = new HubWebFactory();
+        using var client = factory.Client();
+
+        await factory.CompleteSetupAsync();
+
+        var page = WebUtility.HtmlDecode(await client.GetStringAsync("/commands"));
+        using var json = JsonDocument.Parse(await client.GetStringAsync("/api/v1/commands"));
+        var commands = json.RootElement.EnumerateArray().SelectMany(section => section.GetProperty("commands").EnumerateArray()).ToDictionary(command => command.GetProperty("id").GetString()!);
+        var flags = commands["admin-sourcemod"].GetProperty("flags").EnumerateArray().ToDictionary(item => item.GetProperty("name").GetString()!, item => item.GetProperty("flags").GetString());
+
+        Assert.Contains("<span class=\"cmd-badge-flag-names\">!mute !gag</span>", page);
+        Assert.Contains("<code>i</code> Configs", page);
+        Assert.AreEqual("c", flags["!kick"]);
+        Assert.AreEqual("d", flags["!ban"]);
+        Assert.AreEqual("j", flags["!mute"]);
+        Assert.AreEqual(0, commands["queue-list"].GetProperty("flags").GetArrayLength());
     }
 
     [TestMethod]

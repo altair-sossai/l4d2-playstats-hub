@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using L4D2PlayStats.Hub.Core.Modules.Commands.Helpers;
 
 namespace L4D2PlayStats.Hub.Tests.Web;
 
@@ -22,6 +23,18 @@ public partial class TranslationTests
             .Where(key => !translations.ContainsKey(key))
             .OrderBy(key => key)
             .ToList();
+
+        Assert.IsEmpty(missing, $"Texts without a {culture} translation: {string.Join(" | ", missing)}");
+    }
+
+    [TestMethod]
+    [DataRow("pt-BR")]
+    [DataRow("es-ES")]
+    public void EveryTextOfTheGameCommandsIsTranslated(string culture)
+    {
+        var translations = Load(WebProjectDirectory(), culture);
+        var texts = GameCommands.All.Select(command => command.Description).Concat(GameCommands.Flags.SelectMany(flag => new[] { flag.Name, flag.Description }));
+        var missing = texts.Distinct().Where(text => !translations.ContainsKey(text)).ToList();
 
         Assert.IsEmpty(missing, $"Texts without a {culture} translation: {string.Join(" | ", missing)}");
     }

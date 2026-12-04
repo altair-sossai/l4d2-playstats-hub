@@ -137,7 +137,7 @@ The token cvar is protected: the game never sends its value to players, and Sour
 
 The page `l4d2_ranking` opens is `<address><ranking_motd_path>?steamid=<SteamID64 of the player>`: the home page by default, `/ingame` for the compact pages. `!comandos` and `!commands` open `<address>/ingame/commands?steamid=...` (`ranking_commands_path`). The browser inside the game is Chromium 18, from 2012, and is not expected to open current HTTPS sites. If the panel stays blank, serve the site over plain HTTP on another address or port and put that address in `playstats_ingame_url`. See [docs/in-game-browser.md](../docs/in-game-browser.md).
 
-`l4d2_gameinfo_sync` sends the IP address of each player who connects to the site, which uses it to find accounts that share an address. It also runs, as server commands, the commands that site administrators send from the **Remote commands** page: whoever controls an administrator account of the site can run any server command, like with RCON. It also runs the `sm_aac sync` the site queues after a change on the Anti-Cheat settings, even with the remote commands module off.
+`l4d2_gameinfo_sync` sends the IP address of each player who connects to the site, which uses it to find accounts that share an address. It also runs, as server commands, the commands that site administrators send from the **Remote commands** page: whoever controls an administrator account of the site can run any server command, like with RCON. It also runs the commands the site queues by itself, even with the remote commands module off, as long as the live server module is on: `sm_aac sync` after a change on the Anti-Cheat settings, `sm_playstats_ban_sync` after a ban is given, changed or lifted, and `sm_playstats_admins_sync` after a change in **Administration → Administrators**.
 
 ## L4D2 Competitive Rework match modes
 
@@ -215,6 +215,7 @@ The skins a player can choose come from the site: `weapon_skins.cfg` maps each s
 |---|---|---|
 | `sm_playstats_test` | Server console, or admins with the root flag | Calls the site right away and prints the result (see below). |
 | `sm_playstats_admins_sync` | Server console; the site sends it after a change in **Administration → Administrators** | Reads the administrators of the game servers from the site right away. |
+| `sm_playstats_ban_sync <SteamID64>` | Server console; the site sends it after a ban is given, changed or lifted | Asks the site about the ban of that player: kicks the player when banned, removes the ban of the server when not. |
 | `sm_ranking` (`!ranking`) | Everyone | Opens the in-game ranking page. |
 | `sm_comandos`, `sm_commands` (`!comandos`, `!commands`) | Everyone | Opens the page with the server commands inside the game. |
 | `sm_skin`, `sm_skins` (`!skin`) | Everyone | `!skin` shows the help; `!skin next`, `!skin prev`, `!skin <name>` and `!skin default` choose the skin of the weapon in hand, or of the weapon given after it; `!skin status` shows the coins and the skins owned. Survivors change skins during the ready-up. |

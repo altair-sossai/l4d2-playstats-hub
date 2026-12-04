@@ -83,10 +83,12 @@ public class LiveAdminTests
         Assert.Contains("data-target=\"#remote-command-modal\"", page);
         Assert.Contains("data-terminal", page);
         Assert.Contains("command-builder.js", page);
-        Assert.Contains("'!forcematch'", page);
+        Assert.Contains("\"name\":\"!forcematch\"", page);
+        Assert.Contains("\"name\":\"!map\"", page);
+        Assert.DoesNotContain("!restartmap", page);
         Assert.Contains("id=\"command\" name=\"command\"", page);
         Assert.Contains("command-builder.js", live);
-        Assert.Contains("'!forcematch'", live);
+        Assert.Contains("\"name\":\"!forcematch\"", live);
     }
 
     [TestMethod]

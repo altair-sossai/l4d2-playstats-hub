@@ -29,7 +29,7 @@ public Plugin myinfo =
     name        = "L4D2 - Administrators",
     author      = "Altair Sossai",
     description = "Gives the game server administrators chosen on L4D2 PlayStats Hub their SourceMod flags and immunity",
-    version     = "1.0.0",
+    version     = "1.0.1",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -206,6 +206,7 @@ bool LoadCache()
         return false;
 
     KeyValues cache = new KeyValues(CACHE_ROOT);
+    cache.SetEscapeSequences(true);
 
     if (!cache.ImportFromFile(path))
     {
@@ -243,6 +244,7 @@ void SaveCache()
     CachePath(path, sizeof(path));
 
     KeyValues cache = new KeyValues(CACHE_ROOT);
+    cache.SetEscapeSequences(true);
     cache.SetString("version", g_sVersion);
 
     Administrator administrator;

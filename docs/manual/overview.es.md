@@ -90,13 +90,14 @@ El servidor de juego siempre llama al sitio. El sitio nunca se conecta al servid
 | Cualquier visitante | Ver el ranking, las partidas, los jugadores, las patentes, el servidor en vivo, el ranking de la comunidad, el catálogo de la tienda, los campeonatos, los baneos, la página de comandos y la página del Anti-Cheat. |
 | Un jugador que inició sesión | Todo lo anterior, y además: comprar y equipar skins, votar en el ranking de la comunidad (después de suficientes partidas), escribir en el chat del sitio, pedir participar en un campeonato y leer las notificaciones. |
 | Un capitán o vicecapitán | Todo lo anterior, y además el área del capitán: el draft, el nombre, el tag y la bandera del equipo, las fechas, los vetos y las campañas. |
-| Un administrador | Todo lo anterior, y además: el área de administración, los castigos, editar el marcador de un mapa, cambiar un jugador en una partida, regalar skins, los reembolsos, los campeonatos, los baneos, los baneos del chat, los nombres forzados y los comandos remotos. |
+| Un administrador del sitio | Todo lo anterior, y además: el área de administración, los castigos, editar el marcador de un mapa, cambiar un jugador en una partida, regalar skins, los reembolsos, los campeonatos, los baneos, los baneos del chat, los nombres forzados y los comandos remotos. |
+| Un administrador de los servidores de juego | Lo que puede un jugador que inició sesión, y además las flags de SourceMod y la inmunidad elegidas en el sitio, en todos los servidores de juego, mediante el plugin `l4d2_admins` y el módulo [Administradores de los servidores](administration.es.md#administradores-de-los-servidores-de-juego). Sin acceso al área de administración. Una cuenta puede ser administradora de ambos. |
 
 El primer administrador es la cuenta de Steam que termina la [configuración inicial](first-run.es.md). Los demás administradores se agregan en [Administración > Administradores](administration.es.md#administradores).
 
 ## Lo que el sitio no hace
 
-- No ejecuta ni configura tu servidor de juego. Los plugins y sus ajustes están del lado del servidor de juego.
+- No ejecuta tu servidor de juego. Solo configura sus administradores, mediante el plugin `l4d2_admins`. Los plugins y sus demás ajustes están del lado del servidor de juego.
 - No conserva la partida en vivo después de que el programa se reinicia. La partida en curso se guarda solo en memoria.
 - No ejecuta más de una copia de sí mismo. Un solo sitio atiende a todos los servidores de juego.
 - No incluye el programa Anti-Cheat. La página del Anti-Cheat solo ofrece un programa publicado por separado.

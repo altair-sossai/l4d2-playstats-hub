@@ -1,32 +1,10 @@
 @model L4D2PlayStats.Hub.Web.Models.Administrators.AdministratorsAdminModel
 @using L4D2PlayStats.Hub.Core.Modules.Administrators.Enums
+@using L4D2PlayStats.Hub.Core.Modules.Commands.Helpers
 @{
     ViewData["Title"] = L["Administrators"].Value;
     var pagination = PaginationModel.Of(Model.Administrators, number => AdministratorUrls.Admin(Model.Access, number));
-    var flags = new (char Letter, string Name, string Description)[]
-    {
-        ('a', L["Reserved slot"].Value, L["Joins through a reserved slot when the server is full."].Value),
-        ('b', L["Generic admin"].Value, L["Basic admin access: the admin menu, sm_who and the commands that plugins give to any admin."].Value),
-        ('c', L["Kick"].Value, L["Kicks players."].Value),
-        ('d', L["Ban"].Value, L["Bans players, forces a pause or a start (sm_forcepause, sm_fs) and registers casters. The live page of the site shows these players as admins."].Value),
-        ('e', L["Unban"].Value, L["Lifts bans."].Value),
-        ('f', L["Slay"].Value, L["Kills or slaps players and chooses who gets the Tank."].Value),
-        ('g', L["Change map"].Value, L["Changes the map and stops a mix (sm_stopmix)."].Value),
-        ('h', L["Server variables"].Value, L["Changes the variables of the server (sm_cvar)."].Value),
-        ('i', L["Configs"].Value, L["Runs config files and forces a match mode."].Value),
-        ('j', L["Chat"].Value, L["Admin messages in the chat, mutes and gags."].Value),
-        ('k', L["Votes"].Value, L["Starts votes."].Value),
-        ('l', L["Password"].Value, L["Sets the password of the server."].Value),
-        ('m', L["RCON"].Value, L["Runs server commands through sm_rcon."].Value),
-        ('n', L["Cheats"].Value, L["Changes cheat variables and runs cheat commands."].Value),
-        ('o', L["Custom flag {0}", 1].Value, L["Free for plugins that ask for it."].Value),
-        ('p', L["Custom flag {0}", 2].Value, L["Free for plugins that ask for it."].Value),
-        ('q', L["Custom flag {0}", 3].Value, L["Free for plugins that ask for it."].Value),
-        ('r', L["Custom flag {0}", 4].Value, L["Free for plugins that ask for it."].Value),
-        ('s', L["Custom flag {0}", 5].Value, L["Free for plugins that ask for it."].Value),
-        ('t', L["Custom flag {0}", 6].Value, L["Free for plugins that ask for it."].Value),
-        (L4D2PlayStats.Hub.Core.AppConsts.AdministratorRootFlag, L["Root"].Value, L["Every permission, including the flags that plugins ask for."].Value)
-    };
+    var flags = GameCommands.Flags.Select(flag => (flag.Letter, Name: ServerFlagTexts.Name(L, flag), Description: L[flag.Description].Value, Commands: GameCommands.NeedingFlag(flag.Letter).Select(command => command.Name).ToList())).ToList();
     var accessOptions = new (AdministratorListFilter Value, string Label)[]
     {
         (AdministratorListFilter.All, L["Everyone"].Value),
@@ -53,7 +31,22 @@
 }
 @if (TempData[AppConsts.AdministratorsImportedTempData] is int[] imported && imported.Length == 4)
 {
-    <div class="alert @(imported[3] > 0 ? "alert-warning" : "alert-success")">@L["Import finished: {0} added, {1} updated, {2} already the same, {3} lines left out.", imported[0], imported[1], imported[2], imported[3]]</div>
+    <div class="alert @(imported[3] > 0 ? "alert-warning" : "alert-success")">
+        @L["Import finished: {0} added, {1} updated, {2} already the same, {3} lines left out.", imported[0], imported[1], imported[2], imported[3]]
+        @if (TempData[AppConsts.AdministratorsInvalidTempData] is string[] { Length: > 0 } invalid)
+        {
+            <ul class="administrator-invalid-lines">
+                @foreach (var line in invalid)
+                {
+                    <li><code>@line</code></li>
+                }
+            </ul>
+            @if (imported[3] > invalid.Length)
+            {
+                <span>@L["And {0} more.", imported[3] - invalid.Length]</span>
+            }
+        }
+    </div>
 }
 
 <div class="admin-toolbar">
@@ -99,6 +92,8 @@ else
             var name = DisplayNames.Apply(administrator.CommunityId, administrator.Name) ?? administrator.CommunityId.ToString();
             var serverFlags = administrator.ServerFlags ?? string.Empty;
             var flagNames = string.Join(", ", flags.Where(flag => serverFlags.Contains(flag.Letter)).Select(flag => flag.Name));
+            var allowed = GameCommands.Allowed(administrator.ServerFlags).Select(command => command.Name).ToList();
+            var allowedCommands = administrator.ServerFlags == null ? "-" : serverFlags.Contains(L4D2PlayStats.Hub.Core.AppConsts.AdministratorRootFlag) ? L["Every command"].Value : allowed.Count > 0 ? string.Join(", ", allowed) : L["None of the commands listed on the site"].Value;
             var lastChange = administrator.UpdatedAtUtc == null ? "-" : string.IsNullOrWhiteSpace(administrator.UpdatedByName) ? Display.DateTime(administrator.UpdatedAtUtc.Value, Model.TimeZone) : L["{0} by {1}", Display.DateTime(administrator.UpdatedAtUtc.Value, Model.TimeZone), DisplayNames.Apply(administrator.UpdatedByCommunityId, administrator.UpdatedByName)!].Value;
 
             <tr class="administrator-row @(administrator.CommunityId == Model.Current ? "it-is-me" : string.Empty)" data-community-id="@administrator.CommunityId">
@@ -142,6 +137,7 @@ else
                         new DetailsRow("Steam ID", SteamIds.DisplaySteamId(administrator.CommunityId)),
                         new DetailsRow(L["Site"].Value, administrator.SiteAccess ? L["Full access to the administration"].Value : L["No"].Value),
                         new DetailsRow(L["Game servers"].Value, administrator.ServerFlags == null ? L["No"].Value : $"{administrator.ServerFlags} ({flagNames})"),
+                        new DetailsRow(L["Commands"].Value, allowedCommands),
                         new DetailsRow(L["Immunity"].Value, administrator.ServerFlags == null ? "-" : administrator.ServerImmunity.ToString()),
                         new DetailsRow(L["Since"].Value, Display.Date(administrator.AddedAtUtc, Model.TimeZone)),
                         new DetailsRow(L["Last change"].Value, lastChange)
@@ -230,6 +226,20 @@ else
                                     <input type="checkbox" id="admin-flag-@flag.Letter" name="flags" value="@flag.Letter" data-admin-flag="@flag.Letter">
                                     <code>@flag.Letter</code> <strong>@flag.Name</strong>
                                     <span class="help-block">@flag.Description</span>
+                                    @if (flag.Commands.Count > 0)
+                                    {
+                                        <span class="help-block administrator-flag-commands">
+                                            @L["Commands:"]
+                                            @foreach (var name in flag.Commands)
+                                            {
+                                                <code>@name</code>
+                                            }
+                                            @if (flag.Letter == L4D2PlayStats.Hub.Core.AppConsts.AdministratorRootFlag)
+                                            {
+                                                @L["and every command of the other flags."]
+                                            }
+                                        </span>
+                                    }
                                 </label>
                             </div>
                         }

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using L4D2PlayStats.Hub.Core.Modules.Commands.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Web.Helpers;
@@ -62,6 +63,18 @@ public class CommandCatalogTests
                 Assert.IsTrue(command.Examples.All(example => !string.IsNullOrWhiteSpace(example.Code)), command.Id);
             }
         }
+    }
+
+    [TestMethod]
+    public void EveryAdministratorCommandOfThePageIsAGameCommand()
+    {
+        var unknown = Load("en")
+            .SelectMany(section => section.Commands.Where(command => command.IsAdmin(section.Admin)))
+            .SelectMany(command => command.Names)
+            .Where(name => GameCommands.Find(name) == null)
+            .ToList();
+
+        Assert.IsEmpty(unknown, $"Administrator commands missing from GameCommands: {string.Join(", ", unknown)}");
     }
 
     [TestMethod]
