@@ -14,10 +14,10 @@ public class LiveChangeTracker
     private DateTime _playersNotifiedAt = DateTime.MinValue;
     private bool _started;
 
-    public LiveChange Detect(LiveServerState state, GameServerSignal? signal, DateTime now, TimeSpan interval, TimeSpan feedInterval)
+    public LiveChange Detect(LiveServerState state, GameServerStatus status, DateTime now, TimeSpan interval, TimeSpan feedInterval)
     {
-        var snapshot = state.Snapshot();
-        var header = LiveFingerprint.Header(snapshot, signal);
+        var snapshot = state.Snapshot().For(status.State);
+        var header = LiveFingerprint.Header(snapshot, status.Signal);
         var players = LiveFingerprint.Players(snapshot);
         var feed = state.FeedSequence;
 

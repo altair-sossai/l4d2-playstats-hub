@@ -24,6 +24,8 @@ Con un solo servidor de juego, **Servidor** abre directamente su página en vivo
 
 Mientras un servidor está en línea, la barra del menú muestra junto al nombre del sitio una pequeña insignia verde con la cantidad de jugadores. Enlaza a la página del servidor. Ya viene completada con la página, así que el visitante ve enseguida que hay gente jugando (las páginas guardadas en la caché corta de páginas pueden mostrar una cantidad de hasta un minuto atrás). Después del primer movimiento del ratón, desplazamiento, toque o tecla en la página, se actualiza cada pocos segundos, y no mientras la pestaña está en segundo plano.
 
+Un servidor que deja de enviar datos aparece fuera de línea después de los segundos definidos por el administrador (90 por defecto), y desde entonces no muestra jugadores: la tarjeta, la insignia y la página en vivo cuentan cero, aunque el servidor de juego se haya caído o haya perdido la conexión sin avisar que los jugadores salieron. El mapa, la configuración y la ronda siguen en la página.
+
 Solo aparecen los servidores habilitados. Un servidor se habilita o deshabilita en su página en [Administración > Servidores de juego](administration.es.md#servidores-de-juego).
 
 ## La página en vivo

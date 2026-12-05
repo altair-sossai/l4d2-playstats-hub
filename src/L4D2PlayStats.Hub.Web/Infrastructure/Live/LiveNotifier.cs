@@ -39,7 +39,7 @@ public class LiveNotifier(
             foreach (var server in servers)
             {
                 var tracker = _trackers.GetOrAdd(server.Id, _ => new LiveChangeTracker());
-                var change = tracker.Detect(store.For(server.Id), presence.GetStatus(server).Signal, now, interval, feedInterval);
+                var change = tracker.Detect(store.For(server.Id), presence.GetStatus(server), now, interval, feedInterval);
 
                 if (change == LiveChange.None)
                     continue;
@@ -63,7 +63,7 @@ public class LiveNotifier(
         var tracker = new LiveChangeTracker();
         var interval = TimeSpan.FromMilliseconds(liveSettings.Current.RefreshInMilliseconds);
 
-        tracker.Detect(store.For(server.Id), presence.GetStatus(server).Signal, clock.UtcNow, interval, interval / 2);
+        tracker.Detect(store.For(server.Id), presence.GetStatus(server), clock.UtcNow, interval, interval / 2);
 
         return tracker;
     }

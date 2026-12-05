@@ -96,6 +96,7 @@ public class LiveStateTests
         using var scope = hub.Scope();
 
         var live = scope.ServiceProvider.GetRequiredService<ILiveDataService>();
+        var store = scope.ServiceProvider.GetRequiredService<ILiveServerStore>();
         var credentials = await hub.CreateServerAsync();
 
         live.UpdateScoreboard(credentials.Server, new LiveScoreboard { SurvivorScore = 10 });
@@ -103,13 +104,13 @@ public class LiveStateTests
         live.UpdatePlayers(credentials.Server, new PlayersCommand { Survivors = [new LiveSurvivor { CommunityId = "76561198000000001", Name = "Alice" }] });
 
         hub.Clock.Advance(Delay + TimeSpan.FromMinutes(CoreConsts.LiveScoreboardExpirationInMinutes) - TimeSpan.FromSeconds(1));
-        var alive = live.Snapshot(credentials.Server);
+        var alive = store.For(credentials.Server.Id).Snapshot();
 
         hub.Clock.Advance(TimeSpan.FromSeconds(1));
-        var scoreboardExpired = live.Snapshot(credentials.Server);
+        var scoreboardExpired = store.For(credentials.Server.Id).Snapshot();
 
         hub.Clock.Advance(TimeSpan.FromMinutes(CoreConsts.LivePlayersExpirationInMinutes));
-        var everythingExpired = live.Snapshot(credentials.Server);
+        var everythingExpired = store.For(credentials.Server.Id).Snapshot();
 
         Assert.IsNotNull(alive.Scoreboard);
         Assert.IsNull(scoreboardExpired.Scoreboard);

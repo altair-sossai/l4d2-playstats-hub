@@ -184,7 +184,7 @@ Status: `done` (same content and look), `adapted` (present, changed for the stat
 | Item | Where in the old site | Status | Notes |
 |---|---|---|---|
 | Everything from the game is shown 15 s late | `Core/GameInfo/GameInfo.cs:28` | done |  |
-| Configuration, round and players expire after 2 h, the scoreboard after 10 min | `Core/GameInfo/GameInfo.cs:33` | done |  |
+| Configuration, round and players expire after 2 h, the scoreboard after 10 min | `Core/GameInfo/GameInfo.cs:33` | done | Players are also hidden while the server is offline, so a crash does not leave them on the page for 2 h. |
 | Feed keeps items for 1 h, 250 at most | `Core/GameInfo/GameInfo.cs:27`, `Core/GameInfo/Structures/TimedFeed.cs:5` | done |  |
 | Chat binds are dropped ("gogogo", "tank tank", "r"...) | `Core/GameInfo/Filters/ChatBindBlacklist.cs` | done |  |
 | A player's message equal to the previous one is dropped | `Core/GameInfo/GameInfo.cs:122` | done |  |

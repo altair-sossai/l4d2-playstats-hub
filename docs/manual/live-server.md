@@ -24,6 +24,8 @@ With one game server, **Server** opens its live page directly. With two or more,
 
 While a server is online, the menu bar shows a small green badge with the number of players next to the site name. It links to the server page. It comes already filled in with the page, so visitors see at once that people are playing (pages kept in the short page cache can show a count up to a minute old). After the first mouse move, scroll, tap or key on the page it is refreshed every few seconds, and not while the tab is in the background.
 
+A server that stops sending data shows offline after the seconds set by the administrator (90 by default), and from then on it shows no players: the card, the badge and the live page count zero, even when the game server crashed or lost its connection without saying that the players left. The map, the configuration and the round stay on the page.
+
 Only enabled servers appear. A server is enabled or disabled on its page in [Administration > Game servers](administration.md#game-servers).
 
 ## The live page

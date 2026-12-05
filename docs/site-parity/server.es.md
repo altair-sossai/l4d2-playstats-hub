@@ -184,7 +184,7 @@ Estado: `done` (mismo contenido y aspecto), `adapted` (presente, cambiado por el
 | Elemento | Dónde en el sitio antiguo | Estado | Notas |
 |---|---|---|---|
 | Todo lo que viene del juego se muestra con 15 s de retraso | `Core/GameInfo/GameInfo.cs:28` | done |  |
-| La configuración, la ronda y los jugadores caducan a las 2 h, el marcador a los 10 min | `Core/GameInfo/GameInfo.cs:33` | done |  |
+| La configuración, la ronda y los jugadores caducan a las 2 h, el marcador a los 10 min | `Core/GameInfo/GameInfo.cs:33` | done | Los jugadores también se ocultan mientras el servidor está fuera de línea, para que una caída no los deje en la página 2 h. |
 | El feed conserva los elementos durante 1 h, 250 como máximo | `Core/GameInfo/GameInfo.cs:27`, `Core/GameInfo/Structures/TimedFeed.cs:5` | done |  |
 | Los binds de chat se descartan ("gogogo", "tank tank", "r"...) | `Core/GameInfo/Filters/ChatBindBlacklist.cs` | done |  |
 | Un mensaje de un jugador igual al anterior se descarta | `Core/GameInfo/GameInfo.cs:122` | done |  |

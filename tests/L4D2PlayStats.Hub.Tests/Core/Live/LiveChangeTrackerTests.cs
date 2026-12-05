@@ -2,6 +2,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models.Events;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Tests.Support;
 using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
@@ -53,6 +54,25 @@ public class LiveChangeTrackerTests
         Assert.AreEqual(LiveChange.None, early);
         Assert.AreEqual(LiveChange.Header | LiveChange.Players, published);
         Assert.AreEqual(LiveChange.None, again);
+    }
+
+    [TestMethod]
+    public void APlayerLeftBehindByAServerThatWentOfflineIsReportedAsGone()
+    {
+        var clock = new FakeClock();
+        var state = new LiveServerState(clock);
+        var tracker = new LiveChangeTracker();
+
+        state.Update(new PlayersCommand { Survivors = [new LiveSurvivor { CommunityId = Alice.ToString(), Name = "Alice", PermanentHealth = 80 }] });
+        clock.Advance(Delay);
+        Detect(tracker, state, clock);
+
+        clock.Advance(Interval);
+
+        var offline = tracker.Detect(state, new GameServerStatus { State = GameServerConnectionState.Offline }, clock.UtcNow, Interval, Interval / 2);
+
+        Assert.AreEqual(LiveChange.Header | LiveChange.Players, offline);
+        Assert.AreEqual(1, state.Snapshot().PlayerCount);
     }
 
     [TestMethod]
@@ -136,10 +156,10 @@ public class LiveChangeTrackerTests
         var state = new LiveServerState(clock);
         var tracker = new LiveChangeTracker();
 
-        tracker.Detect(state, new GameServerSignal { Map = "c2m1_highway" }, clock.UtcNow, Interval, Interval / 2);
+        tracker.Detect(state, Online(new GameServerSignal { Map = "c2m1_highway" }), clock.UtcNow, Interval, Interval / 2);
 
-        var same = tracker.Detect(state, new GameServerSignal { Map = "c2m1_highway", ReceivedAtUtc = clock.UtcNow.AddSeconds(5) }, clock.UtcNow, Interval, Interval / 2);
-        var other = tracker.Detect(state, new GameServerSignal { Map = "c2m2_fairgrounds" }, clock.UtcNow, Interval, Interval / 2);
+        var same = tracker.Detect(state, Online(new GameServerSignal { Map = "c2m1_highway", ReceivedAtUtc = clock.UtcNow.AddSeconds(5) }), clock.UtcNow, Interval, Interval / 2);
+        var other = tracker.Detect(state, Online(new GameServerSignal { Map = "c2m2_fairgrounds" }), clock.UtcNow, Interval, Interval / 2);
 
         Assert.AreEqual(LiveChange.None, same);
         Assert.AreEqual(LiveChange.Header, other);
@@ -147,6 +167,11 @@ public class LiveChangeTrackerTests
 
     private static LiveChange Detect(LiveChangeTracker tracker, LiveServerState state, FakeClock clock)
     {
-        return tracker.Detect(state, null, clock.UtcNow, Interval, Interval / 2);
+        return tracker.Detect(state, Online(), clock.UtcNow, Interval, Interval / 2);
+    }
+
+    private static GameServerStatus Online(GameServerSignal? signal = null)
+    {
+        return new GameServerStatus { State = GameServerConnectionState.Online, Signal = signal };
     }
 }
