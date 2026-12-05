@@ -165,11 +165,11 @@ public class LivePagesTests
         var badge = await client.GetFromJsonAsync<JsonElement>("/api/server");
         var servers = badge.GetProperty("servers").EnumerateArray().ToList();
 
-        Assert.Contains("<span id=\"server-status\" class=\"label label-success\">● 2 &#xB7; 1</span>", page);
+        Assert.Contains("<span id=\"server-status\" class=\"label label-success\">● 2/8 &#xB7; 1/8</span>", page);
         Assert.Contains("data-server=\"first\">2/8</span>", page);
         Assert.Contains("data-server=\"second\">1/8</span>", page);
         Assert.Contains("data-server=\"third\"></span>", page);
-        Assert.AreEqual("2 · 1", badge.GetProperty("badge").GetString());
+        Assert.AreEqual("2/8 · 1/8", badge.GetProperty("badge").GetString());
         Assert.AreEqual("first", badge.GetProperty("publicId").GetString());
         Assert.AreEqual(3, servers.Count);
         Assert.AreEqual("2/8", servers[0].GetProperty("badge").GetString());

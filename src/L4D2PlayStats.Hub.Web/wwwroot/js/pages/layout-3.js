@@ -1,6 +1,6 @@
 var layout3Config = JSON.parse(document.getElementById("layout-3-config").textContent);
 
-var titlePlayersRegex = /^🟢\s*\d+(\/\d+|(\s*·\s*\d+)+)\s*\|\s*/;
+var titlePlayersRegex = /^🟢\s*\d+\/\d+(\s*·\s*\d+\/\d+)*\s*\|\s*/;
 var liveServerEnabled = layout3Config.values.liveServer;
 var robotVisitor = new RegExp(layout3Config.values.robotUserAgentPattern, 'i').test(navigator.userAgent);
 var skinShopEnabled = layout3Config.values.skinShop;

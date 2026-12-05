@@ -23,14 +23,9 @@ public class ServerListViewModel
     {
         get
         {
-            var playing = Servers.Where(server => server.AnyPlayerConnected).ToList();
+            var playing = Servers.Select(PlayersOf).OfType<string>().ToList();
 
-            return playing.Count switch
-            {
-                0 => null,
-                1 => PlayersOf(playing[0]),
-                _ => string.Join(" · ", playing.Select(server => server.Players))
-            };
+            return playing.Count == 0 ? null : string.Join(" · ", playing);
         }
     }
 
