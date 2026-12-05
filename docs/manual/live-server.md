@@ -22,7 +22,7 @@ With one game server, **Server** opens its live page directly. With two or more,
 
 ![The server picker with two game servers](../images/en/servers.webp)
 
-While a server is online, the menu bar shows a small green badge with the number of players next to the site name. It links to the server page. It comes already filled in with the page, so visitors see at once that people are playing (pages kept in the short page cache can show a count up to a minute old). After the first mouse move, scroll, tap or key on the page it is refreshed every few seconds, and not while the tab is in the background.
+While a server is online, the menu bar shows a small green badge with the number of players next to the site name. With players on two or more servers, the same badge shows one number per server, in the order of the server tabs, such as `● 7 · 13`. It links to the server page. It comes already filled in with the page, so visitors see at once that people are playing (pages kept in the short page cache can show a count up to a minute old). After the first mouse move, scroll, tap or key on the page it is refreshed every few seconds, and not while the tab is in the background.
 
 A server that stops sending data shows offline after the seconds set by the administrator (90 by default), and from then on it shows no players: the card, the badge and the live page count zero, even when the game server crashed or lost its connection without saying that the players left. The map, the configuration and the round stay on the page.
 
@@ -34,7 +34,7 @@ Only enabled servers appear. A server is enabled or disabled on its page in [Adm
 
 From top to bottom:
 
-- **Server tabs**, to switch between servers when there are several.
+- **Server tabs**, to switch between servers when there are several. Each tab with players shows how many are connected and the slots, such as `7/30`, refreshed together with the badge of the menu bar.
 - **The header**: the name of the server, the configuration and the team size, and an **Anti-Cheat on** badge when the server reports that the Anti-Cheat is active. Under them, the description of the server, if the administrator wrote one.
 - **Server IP**, with a copy button. The ⓘ icon opens the address and, if set, the alternative address (such as a DNS name).
 - **Players**: players connected and slots.

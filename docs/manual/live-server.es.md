@@ -22,7 +22,7 @@ Con un solo servidor de juego, **Servidor** abre directamente su página en vivo
 
 ![El selector de servidores con dos servidores de juego](../images/es/servers.webp)
 
-Mientras un servidor está en línea, la barra del menú muestra junto al nombre del sitio una pequeña insignia verde con la cantidad de jugadores. Enlaza a la página del servidor. Ya viene completada con la página, así que el visitante ve enseguida que hay gente jugando (las páginas guardadas en la caché corta de páginas pueden mostrar una cantidad de hasta un minuto atrás). Después del primer movimiento del ratón, desplazamiento, toque o tecla en la página, se actualiza cada pocos segundos, y no mientras la pestaña está en segundo plano.
+Mientras un servidor está en línea, la barra del menú muestra junto al nombre del sitio una pequeña insignia verde con la cantidad de jugadores. Con jugadores en dos o más servidores, la misma insignia muestra un número por servidor, en el orden de las pestañas de servidores, como `● 7 · 13`. Enlaza a la página del servidor. Ya viene completada con la página, así que el visitante ve enseguida que hay gente jugando (las páginas guardadas en la caché corta de páginas pueden mostrar una cantidad de hasta un minuto atrás). Después del primer movimiento del ratón, desplazamiento, toque o tecla en la página, se actualiza cada pocos segundos, y no mientras la pestaña está en segundo plano.
 
 Un servidor que deja de enviar datos aparece fuera de línea después de los segundos definidos por el administrador (90 por defecto), y desde entonces no muestra jugadores: la tarjeta, la insignia y la página en vivo cuentan cero, aunque el servidor de juego se haya caído o haya perdido la conexión sin avisar que los jugadores salieron. El mapa, la configuración y la ronda siguen en la página.
 
@@ -34,7 +34,7 @@ Solo aparecen los servidores habilitados. Un servidor se habilita o deshabilita 
 
 De arriba abajo:
 
-- **Pestañas de servidores**, para cambiar entre servidores cuando hay varios.
+- **Pestañas de servidores**, para cambiar entre servidores cuando hay varios. Cada pestaña con jugadores muestra cuántos están conectados y las plazas, como `7/30`, actualizada junto con la insignia de la barra del menú.
 - **El encabezado**: el nombre del servidor, la configuración y el tamaño de equipo, y una insignia **Anti-Cheat activado** cuando el servidor informa que el Anti-Cheat está activo. Debajo, la descripción del servidor, si el administrador escribió una.
 - **IP del Servidor**, con un botón para copiar. El ícono ⓘ abre la dirección y, si está definida, la dirección alternativa (como un nombre DNS).
 - **Jugadores**: jugadores conectados y plazas.

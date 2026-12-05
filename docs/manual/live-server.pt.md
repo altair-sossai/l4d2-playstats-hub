@@ -22,7 +22,7 @@ Com um único servidor de jogo, **Servidor** abre direto a página ao vivo dele.
 
 ![A escolha de servidor com dois servidores de jogo](../images/pt/servers.webp)
 
-Enquanto um servidor está online, a barra do menu mostra um pequeno selo verde com o número de jogadores ao lado do nome do site. Ele leva à página do servidor. Ele já vem preenchido com a página, então o visitante vê na hora que tem gente jogando (páginas guardadas no cache curto de páginas podem mostrar um número de até um minuto atrás). Depois do primeiro movimento do mouse, rolagem, toque ou tecla na página, ele é atualizado a cada poucos segundos, e não enquanto a aba está em segundo plano.
+Enquanto um servidor está online, a barra do menu mostra um pequeno selo verde com o número de jogadores ao lado do nome do site. Com jogadores em dois ou mais servidores, o mesmo selo mostra um número por servidor, na ordem das abas dos servidores, como `● 7 · 13`. Ele leva à página do servidor. Ele já vem preenchido com a página, então o visitante vê na hora que tem gente jogando (páginas guardadas no cache curto de páginas podem mostrar um número de até um minuto atrás). Depois do primeiro movimento do mouse, rolagem, toque ou tecla na página, ele é atualizado a cada poucos segundos, e não enquanto a aba está em segundo plano.
 
 Um servidor que para de mandar dados aparece offline depois dos segundos definidos pelo administrador (90 por padrão), e a partir daí não mostra mais jogadores: o cartão, o selo e a página ao vivo contam zero, mesmo quando o servidor de jogo caiu ou perdeu a conexão sem avisar que os jogadores saíram. O mapa, a configuração e o round continuam na página.
 
@@ -34,7 +34,7 @@ Só os servidores ativados aparecem. Um servidor é ativado ou desativado na pá
 
 De cima para baixo:
 
-- **Abas dos servidores**, para trocar de servidor quando há vários.
+- **Abas dos servidores**, para trocar de servidor quando há vários. Cada aba com jogadores mostra quantos estão conectados e as vagas, como `7/30`, atualizada junto com o selo da barra do menu.
 - **O cabeçalho**: o nome do servidor, a configuração e o tamanho das equipes, e um selo **Anti-Cheat ligado** quando o servidor informa que o Anti-Cheat está ativo. Abaixo deles, a descrição do servidor, se o administrador escreveu uma.
 - **IP do servidor**, com um botão de copiar. O ícone ⓘ abre o endereço e, se estiver definido, o endereço alternativo (como um nome DNS).
 - **Jogadores**: jogadores conectados e vagas.

@@ -40,8 +40,8 @@
         <ul id="server-picker" class="nav nav-pills server-switch">
             @foreach (var other in Model.Servers)
             {
-                <li role="presentation" class="@(other.Id == card.Server.Id ? "active" : null)">
-                    <a href="@AppConsts.ServersUrl/@other.PublicId">@other.Name</a>
+                <li role="presentation" class="@(other.Server.Id == card.Server.Id ? "active" : null)">
+                    <a href="@AppConsts.ServersUrl/@other.Server.PublicId">@other.Server.Name <span class="label label-success server-players" data-server="@other.Server.PublicId">@ServerListViewModel.PlayersOf(other)</span></a>
                 </li>
             }
         </ul>

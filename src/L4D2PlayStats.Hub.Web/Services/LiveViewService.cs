@@ -52,12 +52,7 @@ public class LiveViewService(
 
     public async Task<ServerCardViewModel?> MainServerAsync(CancellationToken cancellationToken = default)
     {
-        var list = await ListAsync(cancellationToken);
-
-        return list.Servers
-            .OrderByDescending(server => server.Players)
-            .ThenByDescending(server => server.Online)
-            .FirstOrDefault();
+        return (await ListAsync(cancellationToken)).Main;
     }
 
     public Task<ServerCardViewModel> CardAsync(GameServer server, CancellationToken cancellationToken = default)
@@ -100,7 +95,7 @@ public class LiveViewService(
         return new LiveServerViewModel
         {
             Card = await PlayersAsync(server, cancellationToken),
-            Servers = await EnabledServersAsync(cancellationToken),
+            Servers = (await ListAsync(cancellationToken)).Servers,
             Feed = await FeedAsync(server, 0, cancellationToken),
             ChatEnabled = chatEnabled,
             RemoteCommandsEnabled = modules.IsEnabled(HubModule.RemoteCommands),

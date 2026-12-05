@@ -11,9 +11,9 @@
     var returnUrl = Uri.EscapeDataString(ErrorPages.OriginalPathAndQuery(Context));
     var ranking = modules.IsEnabled(HubModule.Ranking);
     var liveServer = modules.IsEnabled(HubModule.LiveServer);
-    var mainServer = liveServer ? await LiveView.MainServerAsync(Context.RequestAborted) : null;
-    var playersOnline = mainServer is { Players: > 0 };
-    var connectAddress = mainServer?.Server.Address;
+    var serverList = liveServer ? await LiveView.ListAsync(Context.RequestAborted) : null;
+    var playersBadge = serverList?.PlayersBadge;
+    var connectAddress = serverList?.Main?.Server.Address;
     var skinShop = modules.IsEnabled(HubModule.SkinShop);
     var communityRanking = modules.IsEnabled(HubModule.CommunityRanking);
     var antiCheat = modules.IsEnabled(HubModule.AntiCheat);
@@ -128,10 +128,10 @@
             }
             @if (liveServer)
             {
-                <a id="server-info" class="navbar-brand server-info pulsate" href="/servers" title="@L["Server"]" style="@(playersOnline ? null : "display:none;")">
-                    <span id="server-status" class="label label-success">@if (playersOnline)
+                <a id="server-info" class="navbar-brand server-info pulsate" href="/servers" title="@L["Server"]" style="@(playersBadge != null ? null : "display:none;")">
+                    <span id="server-status" class="label label-success">@if (playersBadge != null)
                         {
-                            <text>● @mainServer!.Players/@mainServer.MaxPlayers</text>
+                            <text>● @playersBadge</text>
                         }</span>
                 </a>
             }

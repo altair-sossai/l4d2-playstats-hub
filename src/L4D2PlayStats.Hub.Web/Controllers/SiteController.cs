@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Web.Infrastructure.Branding;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
+using L4D2PlayStats.Hub.Web.Models.Live;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
@@ -48,7 +49,8 @@ public class SiteController(BrandingStore brandingStore, ILiveViewService liveVi
     [OutputCache(PolicyName = AppConsts.ServerSummaryCachePolicy)]
     public async Task<IActionResult> Server(CancellationToken cancellationToken)
     {
-        var server = await liveViewService.MainServerAsync(cancellationToken);
+        var list = await liveViewService.ListAsync(cancellationToken);
+        var server = list.Main;
         if (server == null)
             return Ok(null);
 
@@ -59,7 +61,9 @@ public class SiteController(BrandingStore brandingStore, ILiveViewService liveVi
             address = server.Server.Address,
             map = server.Map,
             players = server.Players,
-            max_players = server.MaxPlayers
+            max_players = server.MaxPlayers,
+            badge = list.PlayersBadge,
+            servers = list.Servers.Select(other => new { publicId = other.Server.PublicId, badge = ServerListViewModel.PlayersOf(other) })
         });
     }
 }

@@ -34,7 +34,7 @@ Status: `done` (same content and look), `adapted` (present, changed for the stat
 | `copyTextToClipboard` with popover and failure message | _Layout.cshtml:290-304 | done | |
 | Navbar toggle button for phones | _Layout.cshtml:313-318 | done | |
 | Logo linking to the home page | _Layout.cshtml:319-321 | adapted | The logo is uploaded by the administrator (it was a fixed file with the old site's name). Without one, the site name is shown as text. |
-| Players online badge next to the logo, pulsating, linking to the server page | _Layout.cshtml:322-324 | done | Shown only when the live server module is on. Rendered on the server with the page (count and connect icon), then refreshed by the polling. |
+| Players online badge next to the logo, pulsating, linking to the server page | _Layout.cshtml:322-324 | done | Shown only when the live server module is on. Rendered on the server with the page (count and connect icon), then refreshed by the polling. With players on two or more servers it shows one number per server (`● 7 · 13`), and the server tabs of the live page show the players of each server. |
 | Menu: Ranking, Last matches, Server, Skins, Anti-Cheat | _Layout.cshtml:329-343 | done | Each item follows its module. Community (new) comes right after Ranking. When the items do not fit in one line, the last ones move into "More" by themselves. |
 | Menu "More": Players, Patents, History, with icons and a divider | _Layout.cshtml:344-369 | adapted | History was merged into the players list and left the menu (November 2026); Commands, new here, was added. |
 | Menu "Admin" for administrators: Chat bans, Skin purchases, Skin prices, with icons | _Layout.cshtml:370-398 | done | Plus the hub's Administration area and the Anti-Cheat settings. |
@@ -46,7 +46,7 @@ Status: `done` (same content and look), `adapted` (present, changed for the stat
 | Footer links (server repository, GitHub, Steam) | _Layout.cshtml:507-521 | adapted | The three fixed links became the setting `SiteSettings.FooterLinks` (one per line). The default is a link to the project. |
 | Floating "connect" icon with the server address in the tooltip, hidden on phones | _Layout.cshtml:524-529, Controllers/ConnectController.cs | adapted | The address comes from the registered game server with the most players (`/connect`), not from a fixed setting. Hidden when no server has an address. |
 | jQuery, Bootstrap, diffDOM, Chart.js and lity scripts | _Layout.cshtml:531-535 | done | |
-| Players online in the browser tab title ("🟢 5/8 \| ...") and the 4 second refresh | _Layout.cshtml:539-543, 585-608 | adapted | `GET /api/server` with the same fields (`players`, `max_players`), every 4 seconds, starting only after the visitor first moves the mouse, scrolls, taps or types, and paused while the tab is in the background. |
+| Players online in the browser tab title ("🟢 5/8 \| ...") and the 4 second refresh | _Layout.cshtml:539-543, 585-608 | adapted | `GET /api/server` with the same fields (`players`, `max_players`), plus `badge` (the text of the badge, also used in the title) and `servers` (the badge of each server tab), every 4 seconds, starting only after the visitor first moves the mouse, scrolls, taps or types, and paused while the tab is in the background. |
 | `pulsate` animation | _Layout.cshtml:556-583, 705-707 | done | |
 | Charts created from `data-chart` when they scroll into view | _Layout.cshtml:610-641, 683-685, 713 | done | |
 | `isObject` helper | _Layout.cshtml:643-645 | done | |

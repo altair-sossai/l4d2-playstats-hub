@@ -1,4 +1,6 @@
 using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models.Events;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
@@ -54,8 +56,8 @@ public class LivePagesTests
         Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
         Assert.AreEqual(HttpStatusCode.OK, second.StatusCode);
         Assert.Contains("server-picker", body);
-        Assert.Contains("<a href=\"/servers/first\">First</a>", body);
-        Assert.Contains("<a href=\"/servers/second\">Second</a>", body);
+        Assert.Contains("<a href=\"/servers/first\">First <span class=\"label label-success server-players\" data-server=\"first\"></span></a>", body);
+        Assert.Contains("<a href=\"/servers/second\">Second <span class=\"label label-success server-players\" data-server=\"second\"></span></a>", body);
         Assert.DoesNotContain("id=\"game-info-chat\"", body);
     }
 
@@ -126,6 +128,54 @@ public class LivePagesTests
         Assert.AreEqual(HttpStatusCode.OK, list.StatusCode);
         Assert.Contains("/servers/first", body);
         Assert.Contains("/servers/second", body);
+    }
+
+    [TestMethod]
+    public async Task WhenSeveralServersHavePlayersTheBadgesCountEachOne()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client();
+
+        await factory.CompleteSetupAsync();
+
+        var first = await factory.CreateServerAsync("First");
+        var second = await factory.CreateServerAsync("Second");
+        await factory.CreateServerAsync("Third");
+
+        await factory.RunAsync(services =>
+        {
+            var live = services.GetRequiredService<ILiveDataService>();
+
+            live.UpdatePlayers(first.Server, new PlayersCommand
+            {
+                Survivors = [new LiveSurvivor { CommunityId = "76561198000000001", Name = "AliceTheSurvivor", IsPlayerAlive = true, PermanentHealth = 80 }],
+                Infecteds = [new LiveInfected { CommunityId = "76561198000000002", Name = "BobTheInfected" }]
+            });
+            live.UpdatePlayers(second.Server, new PlayersCommand
+            {
+                Spectators = [new LivePlayer { CommunityId = "76561198000000003", Name = "CarolTheSpectator" }]
+            });
+
+            return Task.CompletedTask;
+        });
+
+        factory.PassTheDelay();
+
+        var page = await client.GetStringAsync("/servers/second");
+        var badge = await client.GetFromJsonAsync<JsonElement>("/api/server");
+        var servers = badge.GetProperty("servers").EnumerateArray().ToList();
+
+        Assert.Contains("<span id=\"server-status\" class=\"label label-success\">● 2 &#xB7; 1</span>", page);
+        Assert.Contains("data-server=\"first\">2/8</span>", page);
+        Assert.Contains("data-server=\"second\">1/8</span>", page);
+        Assert.Contains("data-server=\"third\"></span>", page);
+        Assert.AreEqual("2 · 1", badge.GetProperty("badge").GetString());
+        Assert.AreEqual("first", badge.GetProperty("publicId").GetString());
+        Assert.AreEqual(3, servers.Count);
+        Assert.AreEqual("2/8", servers[0].GetProperty("badge").GetString());
+        Assert.AreEqual("second", servers[1].GetProperty("publicId").GetString());
+        Assert.AreEqual("1/8", servers[1].GetProperty("badge").GetString());
+        Assert.IsFalse(servers[2].TryGetProperty("badge", out _));
     }
 
     [TestMethod]

@@ -167,7 +167,7 @@ public class PublicApiCachingTests
         var badge = JsonDocument.Parse(await first.Content.ReadAsStringAsync()).RootElement;
 
         Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
-        CollectionAssert.AreEqual(Sorted("publicId", "name", "address", "map", "players", "max_players"), Keys(badge));
+        CollectionAssert.AreEqual(Sorted("publicId", "name", "address", "map", "players", "max_players", "servers"), Keys(badge));
         Assert.AreEqual("Badge | Competitive", badge.GetProperty("name").GetString());
         Assert.AreEqual(8, badge.GetProperty("max_players").GetInt32());
         Assert.IsNull(first.Headers.Age);

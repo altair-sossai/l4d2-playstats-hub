@@ -1,6 +1,6 @@
 var layout3Config = JSON.parse(document.getElementById("layout-3-config").textContent);
 
-var titlePlayersRegex = /^🟢\s*\d+\/\d+\s*\|\s*/;
+var titlePlayersRegex = /^🟢\s*\d+(\/\d+|(\s*·\s*\d+)+)\s*\|\s*/;
 var liveServerEnabled = layout3Config.values.liveServer;
 var robotVisitor = new RegExp(layout3Config.values.robotUserAgentPattern, 'i').test(navigator.userAgent);
 var skinShopEnabled = layout3Config.values.skinShop;
@@ -55,7 +55,9 @@ function updateServerInfo() {
                 $('#connect-icon').hide();
             }
 
-            if (!serverInfo || serverInfo.players == 0) {
+            updateServerPicker(serverInfo ? serverInfo.servers : null);
+
+            if (!serverInfo || !serverInfo.badge) {
                 $('#server-info').hide();
                 $('#game-info-chat').hide();
                 document.title = baseTitle;
@@ -63,15 +65,23 @@ function updateServerInfo() {
                 return;
             }
 
-            $('#server-status').text('● ' + serverInfo.players + '/' + serverInfo.max_players);
+            $('#server-status').text('● ' + serverInfo.badge);
             $('#server-info').show();
             $('#game-info-chat').show();
             fitNavbar();
-            document.title = '🟢 ' + serverInfo.players + '/' + serverInfo.max_players + ' | ' + baseTitle;
+            document.title = '🟢 ' + serverInfo.badge + ' | ' + baseTitle;
         },
         complete: function () {
             setTimeout(nextServerInfo, 4000);
         }
+    });
+}
+
+function updateServerPicker(servers) {
+    (servers || []).forEach(function (server) {
+        $('#server-picker .server-players').filter(function () {
+            return this.getAttribute('data-server') === server.publicId;
+        }).text(server.badge || '');
     });
 }
 
