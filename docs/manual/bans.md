@@ -53,6 +53,7 @@ A ban says what the player can no longer do. Choose one or more:
 | Ask for a new name | Asking for another name. | Always |
 | Buy skins | Buying skins. The player keeps and equips the ones they have. | Skin shop is on |
 | Ask to join the championships | Asking for a place. The administration can still add the player. | Championships is on |
+| Show streaming channels | Showing [streaming channels](streaming-channels.md) and asking for new ones. Hiding and removing still work. The channels of the player disappear from the site while the ban lasts, and come back when it ends. | Streaming channels is on |
 
 A player has one active ban for each of them, so a week without chat and a permanent ban from the servers are two bans, each with its reason and its end. Every ban keeps its history. The player reads the reason and the end on the page of what is blocked, and all the own bans on top of the bans page.
 

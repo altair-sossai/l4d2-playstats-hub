@@ -170,6 +170,7 @@
                 </td>
             </tr>
         }
+        @await Html.PartialAsync("_StreamChannels", new PlayerStreamChannelsModel(firstPlayer.CommunityId, secondPlayer?.CommunityId, true))
         @await Html.PartialAsync("_SteamFacts", new PlayerSteamFactsModel(Model.FirstPlayerSteam, Model.SecondPlayerSteam, true))
         <tr class="hide-mobile">
             <th class="vertical-align-middle">@L["Patent"]:</th>

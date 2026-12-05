@@ -1,0 +1,12 @@
+.stream-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 2px 8px 2px 0;
+    white-space: nowrap;
+}
+
+    .stream-chip .stream-icon {
+        width: 16px;
+        height: 16px;
+    }

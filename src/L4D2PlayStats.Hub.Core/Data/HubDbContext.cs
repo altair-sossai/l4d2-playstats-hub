@@ -13,6 +13,7 @@ using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Skins;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles;
+using L4D2PlayStats.Hub.Core.Modules.Streams;
 using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Data;
@@ -54,6 +55,7 @@ public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubS
     public DbSet<ChampionshipJoinRequest> ChampionshipJoinRequests => Set<ChampionshipJoinRequest>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<NotificationRead> NotificationReads => Set<NotificationRead>();
+    public DbSet<StreamChannel> StreamChannels => Set<StreamChannel>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {

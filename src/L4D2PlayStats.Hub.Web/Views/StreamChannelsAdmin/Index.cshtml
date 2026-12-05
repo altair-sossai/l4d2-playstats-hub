@@ -1,0 +1,72 @@
+@model StreamChannelsAdminModel
+@{
+    ViewData["Title"] = L["Streaming channels"].Value;
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.StreamChannelsRequestsTab, L["Requests"].Value, "inbox", Model.Waiting),
+        new AdminTab(AppConsts.StreamChannelsListTab, L["Channels"].Value, "facetime-video", Model.Channels.TotalItems)
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.StreamChannelsRequestsTab, AppConsts.StreamChannelsListTab));
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/stream-channels.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3>@L["Streaming channels"]</h3>
+</div>
+
+<p class="text-muted">
+    @L["The channels the players asked to show. Open a link before you approve it, to check that the channel belongs to the player and has nothing improper. To stop a player from showing channels and asking again, give a ban that blocks streaming channels."]
+    @FieldHelp.Tip(L["Approve shows the channel as the player asked. Refuse keeps the channel as it was and tells the player why. Remove the channel takes an approved channel off the site at once, without a request of the player."])
+</p>
+
+<div class="admin-toolbar">
+    <form method="get" class="admin-filters" action="@AppConsts.StreamChannelsAdminUrl">
+        <div class="input-group admin-search">
+            <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or channel"]" aria-label="@L["Name, Steam ID or channel"]">
+            <span class="input-group-btn">
+                <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
+                    <span class="glyphicon glyphicon-search"></span>
+                </button>
+            </span>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.Search))
+        {
+            <a class="btn btn-link" href="@AppConsts.StreamChannelsAdminUrl">@L["Clear filters"]</a>
+        }
+    </form>
+</div>
+
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.StreamChannelsRequestsTab)" id="@AdminTabs.PaneId(AppConsts.StreamChannelsRequestsTab)">
+        @if (Model.Requests.TotalItems == 0)
+        {
+            <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No request is waiting."] : L["No request matches the search."])</div>
+        }
+        else
+        {
+            @await Html.PartialAsync("_Table", new StreamChannelTableModel("request", Model.Requests, Model.TimeZone, Model.ReturnUrl))
+            @await Html.PartialAsync("_Pagination", PaginationModel.Of(Model.Requests, number => StreamChannelUrls.Requests(Model.Search, number)))
+        }
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.StreamChannelsListTab)" id="@AdminTabs.PaneId(AppConsts.StreamChannelsListTab)">
+        @if (Model.Channels.TotalItems == 0)
+        {
+            <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No channel yet."] : L["No channel matches the search."])</div>
+        }
+        else
+        {
+            @await Html.PartialAsync("_Table", new StreamChannelTableModel("channel", Model.Channels, Model.TimeZone, Model.ReturnUrl))
+            @await Html.PartialAsync("_Pagination", PaginationModel.Of(Model.Channels, number => StreamChannelUrls.Channels(Model.Search, number)))
+        }
+    </div>
+</div>
+
+@await Html.PartialAsync("_DetailsModal")

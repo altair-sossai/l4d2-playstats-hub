@@ -15,7 +15,8 @@ public static class BanScopesExtensions
         [BanScopes.BanVotes] = HubModule.BanRequests,
         [BanScopes.NameRequests] = null,
         [BanScopes.SkinPurchases] = HubModule.SkinShop,
-        [BanScopes.Championships] = HubModule.Championships
+        [BanScopes.Championships] = HubModule.Championships,
+        [BanScopes.StreamChannels] = HubModule.StreamChannels
     };
 
     public static IEnumerable<BanScopes> Each(this BanScopes scopes)

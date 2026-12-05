@@ -3,6 +3,7 @@ const { championshipChecks } = require('./championships');
 const { banChecks } = require('./bans');
 const { banRequestChecks } = require('./ban-requests');
 const { punishmentChecks } = require('./punishments');
+const { streamChecks } = require('./streams');
 const { sleep } = require('./browser');
 
 const phone = 390;
@@ -33,6 +34,7 @@ const adminPages = [
     { path: '/admin/site-chat' },
     { path: '/admin/bans' },
     { path: '/admin/punishments' },
+    { path: '/admin/channels' },
     { path: '/admin/remote-commands' },
     { path: '/admin/player-connections' },
     { path: '/admin/anti-cheat' },
@@ -686,7 +688,8 @@ function checks(context) {
         ...championshipChecks(context),
         ...banChecks(context),
         ...banRequestChecks(context),
-        ...punishmentChecks()
+        ...punishmentChecks(),
+        ...streamChecks(context)
     ];
 }
 

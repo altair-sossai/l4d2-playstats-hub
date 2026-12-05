@@ -1,0 +1,44 @@
+@model PlayerStreamChannelsModel
+@inject ISettingsService Settings
+@inject ICurrentUser CurrentUser
+@inject L4D2PlayStats.Hub.Core.Modules.Streams.Services.Contracts.IStreamChannelService StreamChannels
+@{
+    var modules = await Settings.GetAsync<ModuleSettings>();
+}
+@if (modules.IsEnabled(HubModule.StreamChannels))
+{
+    var ids = Model.Second == null ? new[] { Model.First } : new[] { Model.First, Model.Second.Value };
+    var channels = await StreamChannels.VisibleAsync(ids, Context.RequestAborted);
+    var first = channels.GetValueOrDefault(Model.First) ?? [];
+    var second = Model.Second == null ? [] : channels.GetValueOrDefault(Model.Second.Value) ?? [];
+    var mine = CurrentUser.ItIsMe(Model.First);
+
+    void RenderChannels(IEnumerable<StreamChannelLink> links)
+    {
+        foreach (var link in links)
+        {
+            <a class="stream-chip" href="@link.Url" target="_blank" rel="noopener nofollow" title="@link.Platform: @link.Text">
+                <img src="@StreamDisplay.Icon(link.Platform)" alt="@link.Platform" class="stream-icon"/>@link.Text
+            </a>
+        }
+    }
+
+    @if (first.Count > 0 || second.Count > 0 || mine)
+    {
+        <tr class="stream-channels">
+            <th>@L["Channels"]:</th>
+            <td class="@(Model.Wide ? "fact-wide" : null)" data-label="@L["Channels"]:" colspan="@(Model.Wide ? "5" : null)">
+                @{ RenderChannels(first); }
+                @if (mine)
+                {
+                    <a class="btn btn-link btn-xs" href="@AppConsts.StreamChannelsUrl">@(first.Count == 0 ? L["Add your channels"] : L["Manage channels"])</a>
+                }
+                @if (second.Count > 0)
+                {
+                    <span class="separator"> | </span>
+                    <span class="second">@{ RenderChannels(second); }</span>
+                }
+            </td>
+        </tr>
+    }
+}

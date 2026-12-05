@@ -51,6 +51,10 @@ De arriba abajo:
 
 La página se actualiza sola. El sitio le avisa en cuanto algo cambia y, cuando esa conexión no se puede abrir, la página vuelve a consultar por su cuenta.
 
+### Sigue en vivo
+
+Con el módulo [Canales de streaming](streaming-channels.es.md), un jugador conectado al servidor que tiene un canal aprobado recibe el icono y la @ de cada canal junto al nombre. Un panel **Sigue en vivo** a la derecha de los mensajes del chat, debajo de ellos en un teléfono, lista a esos jugadores, una línea para cada uno con la foto y el nombre, y a la derecha un botón grande con el icono de cada canal.
+
 ## Eventos y chat
 
 El panel **Mensajes de chat** lista, con lo más reciente abajo:

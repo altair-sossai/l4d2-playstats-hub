@@ -25,6 +25,9 @@
 
     servers.Add((AppConsts.ForcedNamesUrl, L["Forced names"].Value, L["Forced names"].Value, "tag"));
 
+    if (modules.IsEnabled(HubModule.StreamChannels))
+        servers.Add((AppConsts.StreamChannelsAdminUrl, L["Streaming channels"].Value, L["Streaming channels"].Value, "facetime-video"));
+
     servers.Add((AppConsts.BansAdminUrl, L["Bans"].Value, L["Bans"].Value, "~/imgs/menu/bans.svg"));
 
     if (modules.IsEnabled(HubModule.BanRequests))

@@ -9,6 +9,9 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Live.Models;
+using L4D2PlayStats.Hub.Core.Modules.Streams.Models;
+using L4D2PlayStats.Hub.Core.Modules.Streams.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Models.Live;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
@@ -24,7 +27,8 @@ public class LiveViewService(
     ISiteClock siteClock,
     IBanService banService,
     ICurrentUser currentUser,
-    ICampaignImageService campaignImageService) : ILiveViewService
+    ICampaignImageService campaignImageService,
+    IStreamChannelService streamChannelService) : ILiveViewService
 {
     public Task<GameServer?> FindServerAsync(string publicId, CancellationToken cancellationToken = default)
     {
@@ -56,21 +60,33 @@ public class LiveViewService(
             .FirstOrDefault();
     }
 
-    public async Task<ServerCardViewModel> CardAsync(GameServer server, CancellationToken cancellationToken = default)
+    public Task<ServerCardViewModel> CardAsync(GameServer server, CancellationToken cancellationToken = default)
+    {
+        return CardAsync(server, false, cancellationToken);
+    }
+
+    public Task<ServerCardViewModel> PlayersAsync(GameServer server, CancellationToken cancellationToken = default)
+    {
+        return CardAsync(server, true, cancellationToken);
+    }
+
+    private async Task<ServerCardViewModel> CardAsync(GameServer server, bool channels, CancellationToken cancellationToken)
     {
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         var catalog = await campaignService.GetCatalogAsync(cancellationToken);
         var status = presence.GetStatus(server);
         var campaign = LiveServerFacts.Campaign(catalog, status.Signal?.Map);
+        var snapshot = liveDataService.Snapshot(server);
 
         return new ServerCardViewModel
         {
             Server = server,
             Status = status,
-            Snapshot = liveDataService.Snapshot(server),
+            Snapshot = snapshot,
             Campaign = campaign,
             CampaignImage = campaignImageService.Url(campaign),
-            AntiCheatPage = modules.IsEnabled(HubModule.AntiCheat)
+            AntiCheatPage = modules.IsEnabled(HubModule.AntiCheat),
+            Channels = channels && modules.IsEnabled(HubModule.StreamChannels) ? await streamChannelService.VisibleAsync(PlayerIds(snapshot), cancellationToken) : new Dictionary<long, List<StreamChannelLink>>()
         };
     }
 
@@ -83,7 +99,7 @@ public class LiveViewService(
 
         return new LiveServerViewModel
         {
-            Card = await CardAsync(server, cancellationToken),
+            Card = await PlayersAsync(server, cancellationToken),
             Servers = await EnabledServersAsync(cancellationToken),
             Feed = await FeedAsync(server, 0, cancellationToken),
             ChatEnabled = chatEnabled,
@@ -102,5 +118,10 @@ public class LiveViewService(
             Items = liveDataService.FeedAfter(server, after),
             TimeZone = await siteClock.ZoneAsync(cancellationToken)
         };
+    }
+
+    private static List<long> PlayerIds(LiveSnapshot snapshot)
+    {
+        return snapshot.Survivors.Cast<LivePlayer>().Concat(snapshot.Infecteds).Concat(snapshot.Spectators).Where(player => !player.IsBot && player.Id != null).Select(player => player.Id!.Value).ToList();
     }
 }

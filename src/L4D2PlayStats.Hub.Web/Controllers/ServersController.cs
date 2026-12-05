@@ -77,7 +77,7 @@ public class ServersController(
         if (server == null)
             return NotFound();
 
-        return PartialView("_Players", await liveViewService.CardAsync(server, cancellationToken));
+        return PartialView("_Players", await liveViewService.PlayersAsync(server, cancellationToken));
     }
 
     [HttpGet("/servers/{publicId}/feed")]

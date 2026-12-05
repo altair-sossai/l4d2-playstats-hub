@@ -1,0 +1,54 @@
+@model StreamChannelTableModel
+<table class="table table-striped table-hover table-bordered table-condensed admin-table stream-admin-table" style="margin-bottom: 0">
+    <thead>
+    <tr>
+        <th class="stream-col-photo hide-mobile"></th>
+        <th>@L["Player"]</th>
+        <th>@L["Channel"]</th>
+        <th class="text-center hide-mobile">@L["Status"]</th>
+        <th class="stream-col-action"></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var row in Model.Rows.Items)
+    {
+        var channel = row.Channel;
+        var name = DisplayNames.Apply(channel.CommunityId, row.Name ?? channel.CommunityId.ToString());
+        var status = channel.Status();
+        var subject = channel.Subject();
+        var template = $"stream-{Model.Key}-{channel.Id}";
+
+        <tr data-stream-channel-id="@channel.Id">
+            <td class="text-center vertical-align-middle slim hide-mobile">
+                <img src="@AppConsts.AvatarUrl@channel.CommunityId" alt="@name" class="stream-avatar" onerror="imgOnError(this)"/>
+            </td>
+            <td class="vertical-align-middle">
+                <a href="@PlayerUrls.Details(channel.CommunityId)" target="_blank">@name</a>
+            </td>
+            <td class="vertical-align-middle stream-channel">
+                <img src="@StreamDisplay.Icon(channel.Platform)" alt="@channel.Platform" title="@channel.Platform" class="stream-icon"/>
+                @if (subject != null)
+                {
+                    <a href="@subject.Url" target="_blank" rel="noopener nofollow">@subject.Text</a>
+                }
+                <small class="stream-sub">
+                    <span class="label label-@StreamDisplay.StatusStyle(status) stream-status-mobile">@L[StreamDisplay.Status(status)]</span>
+                    @if (channel.Request is { } request)
+                    {
+                        @L[StreamDisplay.Request(request)]
+                    }
+                </small>
+            </td>
+            <td class="text-center vertical-align-middle hide-mobile">
+                <span class="label label-@StreamDisplay.StatusStyle(status)">@L[StreamDisplay.Status(status)]</span>
+            </td>
+            <td class="text-center vertical-align-middle slim">
+                @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel(template, $"{name} · {channel.Platform}"))
+                <template id="@template">
+                    @await Html.PartialAsync("_Details", new StreamChannelDetailsModel(row, name, Model.TimeZone, Model.ReturnUrl))
+                </template>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

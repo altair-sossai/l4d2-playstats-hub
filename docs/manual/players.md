@@ -77,6 +77,7 @@ An address that is not a valid SteamID64, such as `/player/0` or `/player/abc`, 
 | Ranking | Position in the ranking of the period. |
 | Steam ID, Profile URL | The account, with copy buttons and a link to the Steam profile. |
 | Name, Previous names | The [name of the player](#the-player-name), and the other names used in the matches. |
+| Channels | The approved [streaming channels](streaming-channels.md) of the player. On your own page, a link to add or manage yours. |
 | Hours in Left 4 Dead 2, Steam level, Steam account created, VAC bans, Game bans | The [Steam data](#steam-data) of the account. |
 | Patent, XP | The patent and experience in the season. See [Patents](patents.md). |
 | Games, Wins, Loss, Win rate, Rage quit | As in the [ranking](ranking.md#the-ranking-page). |

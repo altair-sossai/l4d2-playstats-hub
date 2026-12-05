@@ -26,5 +26,11 @@
   "Rarity.Rare": "Rare",
   "Rarity.Uncommon": "Uncommon",
   "Shared.PlayerPickerModal.FromHistory": "History",
-  "Skins.Index.EquipSuccessText": "<b>{0}</b> is now equipped on your weapon ({1})."
+  "Skins.Index.EquipSuccessText": "<b>{0}</b> is now equipped on your weapon ({1}).",
+  "StreamRequest.Add": "show the channel",
+  "StreamRequest.Replace": "change the channel",
+  "StreamStatus.Approved": "Approved",
+  "StreamStatus.Hidden": "Hidden",
+  "StreamStatus.Refused": "Refused",
+  "StreamStatus.Waiting": "Waiting"
 }

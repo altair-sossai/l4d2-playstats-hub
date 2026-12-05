@@ -32,6 +32,9 @@ A new season started. The past season is in the period selector of the ranking a
 **My name is old or wrong.**
 The site shows one name everywhere: the name an administrator forced, otherwise the name you used most often in all your matches, of every season, otherwise your Steam name. Your other names are under **Previous names** on your page. To use another name, ask for it in **My name**, in the settings menu: it changes when an administrator approves the request. See [Players > The player name](players.md#the-player-name).
 
+**How do I show my Twitch, YouTube, Kick or TikTok channel?**
+Open **My channels** in the settings menu and send the address of your channel. It appears on your page and on the live page while you play, after an administrator approves it. See [Streaming channels](streaming-channels.md).
+
 **How do I get stars?**
 One star for each SI MVP and each CI MVP award in a ranked match. See [Weapon skin shop > Stars](skin-shop.md#stars).
 

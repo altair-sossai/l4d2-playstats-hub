@@ -25,6 +25,7 @@
         @await Html.PartialAsync("_CommunityStyles", Model.Community)
     }
     <link rel="stylesheet" href="~/css/pages/players-player-not-found.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/stream-chips.css" asp-append-version="true"/>
 }
 
 <h4 class="text-center">@L["Player details"]</h4>
@@ -111,6 +112,7 @@
                         @await Html.PartialAsync("_CopyButton", Model.Steam3)
                     </td>
                 </tr>
+                @await Html.PartialAsync("_StreamChannels", new PlayerStreamChannelsModel(Model.CommunityId, null, false))
                 @await Html.PartialAsync("_SteamFacts", new PlayerSteamFactsModel(Model.Steam, null, false))
                 @if (Model.LastConnectedAtUtc.HasValue)
                 {

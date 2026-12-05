@@ -38,6 +38,7 @@ Pages for players and pages for administrators are marked in the list below. The
 | [Notifications](notifications.md) | Everyone | The bell in the top bar, the notifications page, and who is told about each event. |
 | [Bans](bans.md) | Everyone | The players banned from the game servers: the public list, the warning on the player page, the bans given in the game, related accounts and alerts. |
 | [Ban requests](ban-requests.md) | Everyone | Asking for the ban of a player, who sees a request, the vote and what the administration decides. |
+| [Streaming channels](streaming-channels.md) | Everyone | Players show the YouTube, Twitch, Kick and TikTok channels where they stream, after the administration approves them, on their page and on the live page. |
 | [Pages inside the game](in-game-pages.md) | Everyone | The light pages that `!ranking`, `!comandos` and `!commands` can open inside Left 4 Dead 2. |
 | [Game server commands](commands.md) | Everyone | The Commands page: every command of the game server with examples, and the catalogs its text comes from. |
 | [Languages, themes and phones](languages-and-themes.md) | Everyone | The three languages, the dark and light themes, and the layout on a phone. |

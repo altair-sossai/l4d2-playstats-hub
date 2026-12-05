@@ -57,7 +57,7 @@
 </div>
 
 <div id="@(Model.SingleServer ? "game-info-chat" : null)" class="row @(Model.SingleServer ? null : "game-info-chat-own")" style="margin-top: 20px; @(card.AnyPlayerConnected ? string.Empty : "display: none")">
-    <div class="col-md-6 col-sm-12">
+    <div class="col-md-6 col-sm-12 live-chat-column">
         <div class="panel panel-default">
             <div class="panel-heading feed-heading">
                 <span>@L["Chat messages"]</span>
@@ -129,6 +129,11 @@
                     </a>
                 }
             </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12 live-follow-column">
+        <div id="game-info-follow">
+            @await Html.PartialAsync("_Follow", card)
         </div>
     </div>
 </div>

@@ -1,0 +1,110 @@
+@model StreamChannelDetailsModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var channel = Model.Row.Channel;
+    var approved = channel.Approved();
+    var requested = channel.Requested();
+    var refused = channel.Refused();
+    var status = channel.Status();
+    var action = $"{AppConsts.StreamChannelsAdminUrl}/{channel.Id}";
+}
+<div class="details-player">
+    <img src="@AppConsts.AvatarUrl@channel.CommunityId" alt="@Model.Name" onerror="imgOnError(this)"/>
+    <div>
+        <a href="@PlayerUrls.Details(channel.CommunityId)" target="_blank"><strong>@Model.Name</strong></a><br/>
+        <small class="text-muted">@SteamIds.DisplaySteamId(channel.CommunityId)</small>
+    </div>
+</div>
+<dl class="details-list">
+    <div>
+        <dt>@L["Platform"]</dt>
+        <dd><img src="@StreamDisplay.Icon(channel.Platform)" alt="" class="stream-icon"/> @channel.Platform</dd>
+    </div>
+    <div>
+        <dt>@L["Status"]</dt>
+        <dd><span class="label label-@StreamDisplay.StatusStyle(status)">@L[StreamDisplay.Status(status)]</span></dd>
+    </div>
+    <div>
+        <dt>@L["Approved channel"]</dt>
+        <dd>
+            @if (approved != null)
+            {
+                <a href="@approved.Url" target="_blank" rel="noopener nofollow">@approved.Url</a>
+                @if (channel.ApprovedAtUtc != null)
+                {
+                    <br/><small class="text-muted">@Display.DateTime(channel.ApprovedAtUtc.Value, Model.TimeZone)</small>
+                }
+            }
+            else
+            {
+                <span>—</span>
+            }
+        </dd>
+    </div>
+    @if (channel.Request is { } request)
+    {
+        <div>
+            <dt>@L["Request"]</dt>
+            <dd>
+                <strong>@L[StreamDisplay.Request(request)]</strong>
+                @if (requested != null)
+                {
+                    <br/><a href="@requested.Url" target="_blank" rel="noopener nofollow">@requested.Url</a>
+                }
+                <br/><small class="text-muted">@Display.DateTime(channel.RequestedAtUtc!.Value, Model.TimeZone)</small>
+            </dd>
+        </div>
+    }
+    @if (channel.RefusedAtUtc != null)
+    {
+        <div>
+            <dt>@L["Last refusal"]</dt>
+            <dd>
+                @L[StreamDisplay.Request(channel.RefusedRequest!.Value)]
+                @if (refused != null)
+                {
+                    <span>@refused.Text</span>
+                }
+                @if (!string.IsNullOrEmpty(channel.RefusalReason))
+                {
+                    <br/><span>@channel.RefusalReason</span>
+                }
+                <br/><small class="text-muted">@Display.DateTime(channel.RefusedAtUtc.Value, Model.TimeZone)</small>
+            </dd>
+        </div>
+    }
+</dl>
+@if (channel.Request != null)
+{
+    <div class="stream-decision">
+        <form method="post" asp-antiforgery="true" action="@action/approve" data-confirm="@L["Approve this request? The player is told about it, and the channel shows on the site as asked."]">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+            <button class="btn btn-success btn-block" type="submit">
+                <span class="glyphicon glyphicon-ok"></span> @L["Approve"]
+            </button>
+        </form>
+        <form method="post" asp-antiforgery="true" action="@action/refuse" data-confirm="@L["Refuse this request? The player is told about it, with the reason."]">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+            <div class="form-group">
+                <label>@L["Reason of the refusal"]</label>
+                <input class="form-control" name="reason" type="text" maxlength="@CoreConsts.StreamChannelReasonMaxLength" placeholder="@L["Optional. The player sees it."]">
+            </div>
+            <button class="btn btn-danger btn-block" type="submit">
+                <span class="glyphicon glyphicon-remove"></span> @L["Refuse"]
+            </button>
+        </form>
+    </div>
+}
+@if (approved != null)
+{
+    <form class="stream-decision" method="post" asp-antiforgery="true" action="@action/revoke" data-confirm="@L["Remove this channel now? It leaves the site at once, together with any request about it, and the player is told about it."]">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+        <div class="form-group">
+            <label>@L["Reason of the removal"]</label>
+            <input class="form-control" name="reason" type="text" maxlength="@CoreConsts.StreamChannelReasonMaxLength" placeholder="@L["Optional. The player sees it."]">
+        </div>
+        <button class="btn btn-default btn-block" type="submit">
+            <span class="glyphicon glyphicon-trash"></span> @L["Remove the channel"]
+        </button>
+    </form>
+}

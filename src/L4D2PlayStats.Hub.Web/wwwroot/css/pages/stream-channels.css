@@ -1,0 +1,53 @@
+.stream-icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: -4px;
+}
+
+.stream-channel {
+    overflow-wrap: anywhere;
+}
+
+.stream-sub {
+    display: block;
+    margin-top: 3px;
+    opacity: .85;
+}
+
+.stream-wait {
+    white-space: nowrap;
+}
+
+.stream-avatar {
+    width: 40px;
+    border-radius: 5px;
+}
+
+.stream-col-photo {
+    width: 48px;
+}
+
+.stream-col-action {
+    width: 1%;
+}
+
+.stream-admin-table .stream-sub .label {
+    display: none;
+    margin-right: 4px;
+}
+
+.stream-decision {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(128, 128, 128, .25);
+}
+
+    .stream-decision form + form {
+        margin-top: 15px;
+    }
+
+@media (max-width: 767px) {
+    .stream-admin-table .stream-sub .label {
+        display: inline-block;
+    }
+}

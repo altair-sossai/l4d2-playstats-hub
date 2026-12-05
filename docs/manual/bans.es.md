@@ -53,6 +53,7 @@ Un baneo dice qué ya no puede hacer el jugador. Elige uno o más:
 | Pedir un nombre nuevo | Pedir otro nombre. | Siempre |
 | Comprar skins | Comprar skins. El jugador conserva y equipa las que tiene. | Tienda de skins está activada |
 | Pedir participar en los campeonatos | Pedir una plaza. La administración aún puede añadir al jugador. | Campeonatos está activado |
+| Mostrar canales de streaming | Mostrar [canales de streaming](streaming-channels.es.md) y pedir nuevos. Ocultar y quitar siguen funcionando. Los canales del jugador desaparecen del sitio mientras dure el baneo, y vuelven cuando termina. | Canales de streaming está activado |
 
 Un jugador tiene un baneo activo para cada una, así que una semana sin chat y un baneo permanente de los servidores son dos baneos, cada uno con su motivo y su final. Cada baneo guarda su historial. El jugador lee el motivo y el final en la página de lo que está impedido, y todos sus baneos arriba en la página de baneos.
 

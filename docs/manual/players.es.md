@@ -77,6 +77,7 @@ Una dirección que no es un SteamID64 válido, como `/player/0` o `/player/abc`,
 | Ranking | Posición en el ranking del período. |
 | Steam ID, URL del perfil | La cuenta, con botones para copiar y un enlace al perfil de Steam. |
 | Nombre, Nombres anteriores | El [nombre del jugador](#el-nombre-del-jugador) y los otros nombres usados en las partidas. |
+| Canales | Los [canales de streaming](streaming-channels.es.md) aprobados del jugador. En tu propia página, un enlace para añadir o gestionar los tuyos. |
 | Horas en Left 4 Dead 2, Nivel de Steam, Cuenta de Steam creada el, Baneos VAC, Baneos de juego | Los [datos de Steam](#datos-de-steam) de la cuenta. |
 | Patente, XP | La patente y la experiencia en la temporada. Consulta [Patentes](patents.es.md). |
 | Juegos, Victorias, Derrotas, Porcentaje de victorias, Rage quit | Como en el [ranking](ranking.es.md#la-página-del-ranking). |

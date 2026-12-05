@@ -25,6 +25,14 @@
         };
     }
 
+    void RenderStreamIcons(LivePlayer player)
+    {
+        foreach (var channel in Model.ChannelsOf(player))
+        {
+            <a class="stream-live-icon" href="@channel.LiveUrl" target="_blank" rel="noopener nofollow" data-toggle="tooltip" data-placement="top" title="@L["Follow {0} on {1}", player.Name ?? string.Empty, channel.Platform]"><img src="@StreamDisplay.Icon(channel.Platform)" alt="@channel.Platform"/><span>@StreamDisplay.ShortHandle(channel)</span></a>
+        }
+    }
+
     string ProgressBarWidth(decimal percentage)
     {
         return $"{Math.Round(percentage * 100, 2).ToString(CultureInfo.InvariantCulture)}%";
@@ -105,6 +113,7 @@
                                 </td>
                                 <td>
                                     <a href="@LiveDisplay.PlayerUrl(survivor)" target="_blank">@survivor.Name</a>
+                                    @{ RenderStreamIcons(survivor); }
 
                                     @if (survivor.IsAdmin)
                                     {
@@ -291,6 +300,7 @@
                                     <a href="@LiveDisplay.PlayerUrl(infected)" target="_blank">
                                         @infected.Name
                                     </a>
+                                    @{ RenderStreamIcons(infected); }
 
                                     @if (infected.IsAdmin)
                                     {
@@ -383,11 +393,15 @@
                 <a href="@LiveDisplay.PlayerUrl(spectator)" target="_blank" class="label label-default" id="spectator-@spectator.CommunityId">
                     @spectator.Name
                 </a>
+                RenderStreamIcons(spectator);
             }
         </div>
     </div>
 }
 
+<template data-live-follow>
+    @await Html.PartialAsync("_Follow", Model)
+</template>
 </div>
 
 @functions {

@@ -53,6 +53,7 @@ Um banimento diz o que o jogador não pode mais fazer. Escolha um ou mais:
 | Pedir um nome novo | Pedir outro nome. | Sempre |
 | Comprar skins | Comprar skins. O jogador mantém e equipa as que tem. | Loja de skins está ligada |
 | Pedir para participar dos campeonatos | Pedir uma vaga. A administração ainda pode adicionar o jogador. | Campeonatos está ligado |
+| Mostrar canais de live | Mostrar [canais de live](streaming-channels.pt.md) e pedir novos. Ocultar e remover continuam funcionando. Os canais do jogador somem do site enquanto o banimento durar, e voltam quando ele termina. | Canais de live está ligado |
 
 Um jogador tem um banimento ativo para cada uma delas, então uma semana sem chat e um banimento permanente dos servidores são dois banimentos, cada um com seu motivo e seu fim. Todo banimento guarda o histórico. O jogador lê o motivo e o fim na página do que está impedido, e todos os próprios banimentos no topo da página de banimentos.
 

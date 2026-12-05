@@ -11,5 +11,6 @@ public enum NotificationTopic
     Skins,
     Seasons,
     Backups,
-    Bans
+    Bans,
+    StreamChannels
 }

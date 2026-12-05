@@ -31,5 +31,8 @@ public enum BanScopes
     SkinPurchases = 64,
 
     /// <summary>Taking part in championships.</summary>
-    Championships = 128
+    Championships = 128,
+
+    /// <summary>Showing streaming channels on the site.</summary>
+    StreamChannels = 256
 }

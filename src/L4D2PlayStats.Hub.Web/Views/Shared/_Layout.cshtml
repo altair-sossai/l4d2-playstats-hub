@@ -311,6 +311,15 @@
                                     @L["My name"]
                                 </a>
                             </li>
+                            if (modules.IsEnabled(HubModule.StreamChannels))
+                            {
+                                <li>
+                                    <a href="@AppConsts.StreamChannelsUrl">
+                                        <img src="~/imgs/menu/channels.svg" alt="@L["My channels"]" title="@L["My channels"]" class="img-responsive img-header-icon">
+                                        @L["My channels"]
+                                    </a>
+                                </li>
+                            }
                             <li>
                                 <form id="logout-form" method="post" action="/logout?returnUrl=@returnUrl" style="display: none">
                                     @Html.AntiForgeryToken()

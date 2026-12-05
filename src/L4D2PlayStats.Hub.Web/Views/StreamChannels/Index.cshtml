@@ -1,0 +1,169 @@
+@model StreamChannelsModel
+@inject IBanViewService BanViews
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var banned = await BanViews.OwnAsync(BanScopes.StreamChannels) != null;
+    ViewData["Title"] = L["My channels"].Value;
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/stream-channels.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3><span class="glyphicon glyphicon-facetime-video"></span> @L["My channels"]</h3>
+</div>
+
+<p class="text-muted">@L["Add the channels where you stream. After an administrator approves a channel, it is shown on your page and on the server page while you play, so others can follow you live."]</p>
+<p class="text-muted">@L["One channel per platform. A new channel or a change of address goes to the administration, one request at a time for each channel: wait for the answer before asking again. Hiding, showing and removing a channel happen at once."]</p>
+
+@await Html.PartialAsync("_BannedFrom", BanScopes.StreamChannels)
+
+<table class="table table-striped table-bordered table-condensed table-responsive admin-table stream-table" style="margin-bottom: 0">
+    <thead>
+    <tr>
+        <th>@L["Platform"]</th>
+        <th>@L["Channel"]</th>
+        <th class="text-center">@L["Status"]</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var platform in StreamDisplay.Platforms)
+    {
+        var channel = Model.Of(platform);
+        var approved = channel?.Approved();
+        var status = channel?.Status();
+        var modal = $"stream-ask-{platform.ToString().ToLowerInvariant()}";
+        var action = $"{AppConsts.StreamChannelsUrl}/{platform}";
+
+        <tr data-stream-platform="@platform">
+            <td class="vertical-align-middle" data-label="@L["Platform"]">
+                <img src="@StreamDisplay.Icon(platform)" alt="" class="stream-icon"/> <strong>@platform</strong>
+            </td>
+            <td class="vertical-align-middle stream-channel" data-label="@L["Channel"]">
+                @if (approved != null)
+                {
+                    <a href="@approved.Url" target="_blank" rel="noopener nofollow">@approved.Text</a>
+                }
+                else
+                {
+                    <span class="text-muted">@L["Not added"]</span>
+                }
+                @if (channel?.Request is { } request)
+                {
+                    <small class="stream-sub">
+                        @L["Waiting"]: @L[StreamDisplay.Request(request)]
+                        @if (channel.Requested() is { } requested)
+                        {
+                            <a href="@requested.Url" target="_blank" rel="noopener nofollow">@requested.Text</a>
+                        }
+                    </small>
+                }
+                else if (channel?.RefusedAtUtc != null)
+                {
+                    <small class="stream-sub text-danger">
+                        @L[StreamDisplay.Status(StreamChannelStatus.Refused)]: @L[StreamDisplay.Request(channel.RefusedRequest!.Value)] @channel.Refused()?.Text
+                        @if (!string.IsNullOrEmpty(channel.RefusalReason))
+                        {
+                            <span>· @channel.RefusalReason</span>
+                        }
+                    </small>
+                }
+            </td>
+            <td class="text-center vertical-align-middle" data-label="@L["Status"]">
+                @if (status != null && (approved != null || status == StreamChannelStatus.Waiting))
+                {
+                    <span class="label label-@StreamDisplay.StatusStyle(status.Value)">@L[StreamDisplay.Status(status.Value)]</span>
+                }
+                else
+                {
+                    <span class="text-muted">—</span>
+                }
+            </td>
+            <td class="text-center vertical-align-middle slim admin-actions admin-row-actions">
+                @if (!banned && channel?.Request != null)
+                {
+                    <span class="text-muted stream-wait" title="@L["Wait for the answer of the administration to change this channel again."]">
+                        <span class="glyphicon glyphicon-time"></span> @L["Waiting for the administration"]
+                    </span>
+                }
+                else if (!banned)
+                {
+                    <button class="btn btn-xs @(approved == null ? "btn-primary" : "btn-default")" type="button" data-toggle="modal" data-target="#@modal">
+                        <span class="glyphicon glyphicon-@(approved == null ? "plus" : "pencil")"></span> @(approved == null ? L["Add"] : L["Change"])
+                    </button>
+                }
+                @if (approved != null && channel!.Hidden && !banned)
+                {
+                    <form method="post" asp-antiforgery="true" action="@action/show" data-confirm="@L["Show this channel again? It comes back to your page and to the server page at once."]">
+                        <button class="btn btn-xs btn-default" type="submit">
+                            <span class="glyphicon glyphicon-eye-open"></span> @L["Show"]
+                        </button>
+                    </form>
+                }
+                else if (approved != null && !channel!.Hidden)
+                {
+                    <form method="post" asp-antiforgery="true" action="@action/hide" data-confirm="@L["Hide this channel? It leaves your page and the server page at once, and you can show it again whenever you want."]">
+                        <button class="btn btn-xs btn-default" type="submit">
+                            <span class="glyphicon glyphicon-eye-close"></span> @L["Hide"]
+                        </button>
+                    </form>
+                }
+                @if (approved != null || channel?.Request != null)
+                {
+                    <form method="post" asp-antiforgery="true" action="@action/remove" data-confirm="@L["Remove this channel? It leaves the site at once, together with any request about it. To show it again, you send it for approval again."]">
+                        <button class="btn btn-xs btn-danger" type="submit">
+                            <span class="glyphicon glyphicon-trash"></span> @L["Remove"]
+                        </button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!banned)
+{
+    @foreach (var platform in StreamDisplay.Platforms)
+    {
+        var channel = Model.Of(platform);
+
+        if (channel?.Request != null)
+        {
+            continue;
+        }
+
+        var modal = $"stream-ask-{platform.ToString().ToLowerInvariant()}";
+        var title = channel?.Channel == null ? L["Add the {0} channel", platform] : L["Change the {0} channel", platform];
+
+        <div class="modal fade" id="@modal" tabindex="-1" role="dialog" aria-labelledby="@modal-title">
+            <div class="modal-dialog" role="document">
+                <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.StreamChannelsUrl/@platform" data-confirm="@L["Send this channel for approval? The administration checks that it is yours and approves or refuses it."]">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="@modal-title"><img src="@StreamDisplay.Icon(platform)" alt="" class="stream-icon"/> @title</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label for="@modal-link">@L["Link of the channel"]</label>
+                            <input class="form-control" id="@modal-link" name="link" type="text" required maxlength="@CoreConsts.StreamLinkInputMaxLength" autocomplete="off" placeholder="@StreamDisplay.Example(platform)">
+                            <span class="help-block">@L["Paste the address of your channel, such as {0}. Only your own channel: the administration refuses channels of other people.", StreamDisplay.Example(platform)]</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-send"></span> @L["Send for approval"]
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+}

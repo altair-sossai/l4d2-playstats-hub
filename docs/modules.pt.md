@@ -18,6 +18,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 - [Banimentos](#banimentos)
 - [Pedidos de banimento](#pedidos-de-banimento)
 - [Administradores dos servidores](#administradores-dos-servidores)
+- [Canais de live](#canais-de-live)
 - [Anti-Cheat](#anti-cheat)
 - [Sempre ligado](#sempre-ligado)
   - [Servidores de jogo e envio das estatísticas](#servidores-de-jogo-e-envio-das-estatísticas)
@@ -43,6 +44,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Banimentos](#banimentos) | Os jogadores banidos dos servidores de jogo. | Desligado | | `l4d2_bans` |
 | [Pedidos de banimento](#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado | Banimentos | |
 | [Administradores dos servidores](#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado | | `l4d2_admins` |
+| [Canais de live](#canais-de-live) | Os canais onde os jogadores fazem live, mostrados enquanto eles jogam. | Desligado | | Nenhum |
 | [Anti-Cheat](#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado | | O plugin do Anti-Cheat, um projeto separado |
 
 Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os oito plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
@@ -257,6 +259,19 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 - **Administradores** do site escolhem em **Administração > Administradores** quem é administrador do site, dos servidores de jogo ou dos dois, e podem importar um `admins_simple.ini`.
 - **Administradores dos servidores de jogo** recebem as flags e a imunidade escolhidas em todos os servidores de jogo. Eles não têm acesso à área de administração do site.
 - **Os servidores de jogo** leem a lista em `GET /api/server-administrators` com o token deles, e guardam uma cópia para quando o site não responde.
+
+## Canais de live
+
+| | |
+|---|---|
+| Para que serve | Permite que os jogadores mostrem os canais do YouTube, Twitch, Kick e TikTok onde fazem live, depois que a administração aprova cada um. |
+| Padrão | Desligado |
+| Precisa de | Nada. Com o módulo [Servidor ao vivo](#servidor-ao-vivo), os canais também aparecem na página ao vivo enquanto o jogador está conectado. |
+| Manual | [Canais de live](manual/streaming-channels.pt.md) |
+
+- **Jogadores** adicionam um canal para cada plataforma em **Meus canais**, e pedem para trocá-lo. Um canal novo ou uma troca espera a administração, um pedido por vez para cada canal; ocultar, mostrar e remover valem na hora.
+- **Administradores** aprovam ou recusam os pedidos em **Administração > Canais de live**, e podem apagar um canal na hora. Um banimento que bloqueia os canais de live oculta os canais de um jogador e impede os pedidos.
+- **Visitantes** veem os canais na página do jogador e, enquanto o jogador está conectado, um painel **Acompanhe ao vivo** na página ao vivo.
 
 ## Anti-Cheat
 

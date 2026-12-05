@@ -2226,6 +2226,74 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.ToTable("StatisticsFiles");
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Streams.StreamChannel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("ApprovedAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("ApprovedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Channel")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Platform")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RefusalReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<DateTime?>("RefusedAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("RefusedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("RefusedChannel")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("RefusedRequest")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("Request")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("RequestedAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("RequestedChannel")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommunityId", "Platform")
+                        .IsUnique();
+
+                    b.HasIndex("Platform", "Channel");
+
+                    b.HasIndex("Platform", "RequestedChannel");
+
+                    b.HasIndex("Request", "RequestedAtUtc");
+
+                    b.ToTable("StreamChannels", (string)null);
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReportVote", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReport", null)

@@ -10,6 +10,7 @@ public interface ILiveViewService
     Task<ServerListViewModel> ListAsync(CancellationToken cancellationToken = default);
     Task<ServerCardViewModel?> MainServerAsync(CancellationToken cancellationToken = default);
     Task<ServerCardViewModel> CardAsync(GameServer server, CancellationToken cancellationToken = default);
+    Task<ServerCardViewModel> PlayersAsync(GameServer server, CancellationToken cancellationToken = default);
     Task<LiveServerViewModel> LiveAsync(GameServer server, CancellationToken cancellationToken = default);
     Task<LiveFeedViewModel> FeedAsync(GameServer server, long after, CancellationToken cancellationToken = default);
 }

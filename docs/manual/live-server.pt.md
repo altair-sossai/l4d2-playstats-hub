@@ -51,6 +51,10 @@ De cima para baixo:
 
 A página se atualiza sozinha. O site a avisa assim que algo muda, e ela pergunta de novo por conta própria quando esse canal não pode ser aberto.
 
+### Acompanhe ao vivo
+
+Com o módulo [Canais de live](streaming-channels.pt.md), um jogador conectado ao servidor que tem um canal aprovado ganha o ícone e o @ de cada canal ao lado do nome. Um painel **Acompanhe ao vivo** à direita das mensagens do chat, abaixo delas no celular, lista esses jogadores, uma linha para cada um com a foto e o nome, e à direita um botão grande com o ícone de cada canal.
+
 ## Eventos e chat
 
 O painel **Mensagens do chat** lista, com as mais recentes embaixo:

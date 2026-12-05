@@ -18,6 +18,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 - [Baneos](#baneos)
 - [Solicitudes de baneo](#solicitudes-de-baneo)
 - [Administradores de los servidores](#administradores-de-los-servidores)
+- [Canales de streaming](#canales-de-streaming)
 - [Anti-Cheat](#anti-cheat)
 - [Siempre activo](#siempre-activo)
   - [Servidores de juego y envío de estadísticas](#servidores-de-juego-y-envío-de-estadísticas)
@@ -43,6 +44,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Baneos](#baneos) | Los jugadores baneados de los servidores de juego. | Desactivado | | `l4d2_bans` |
 | [Solicitudes de baneo](#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado | Baneos | |
 | [Administradores de los servidores](#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado | | `l4d2_admins` |
+| [Canales de streaming](#canales-de-streaming) | Los canales donde los jugadores transmiten en vivo, mostrados mientras juegan. | Desactivado | | Ninguno |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
 Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los ocho plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
@@ -257,6 +259,19 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 - **Administradores** del sitio eligen en **Administración > Administradores** quién es administrador del sitio, de los servidores de juego o de ambos, y pueden importar un `admins_simple.ini`.
 - **Administradores de los servidores de juego** reciben las flags y la inmunidad elegidas en todos los servidores de juego. No tienen acceso al área de administración del sitio.
 - **Los servidores de juego** leen la lista en `GET /api/server-administrators` con su token, y guardan una copia para cuando el sitio no responde.
+
+## Canales de streaming
+
+| | |
+|---|---|
+| Para qué sirve | Permite que los jugadores muestren los canales de YouTube, Twitch, Kick y TikTok donde transmiten en vivo, después de que la administración apruebe cada uno. |
+| Por defecto | Desactivado |
+| Necesita | Nada. Con el módulo [Servidor en vivo](#servidor-en-vivo), los canales también aparecen en la página en vivo mientras el jugador está conectado. |
+| Manual | [Canales de streaming](manual/streaming-channels.es.md) |
+
+- **Los jugadores** añaden un canal para cada plataforma en **Mis canales**, y piden cambiarlo. Un canal nuevo o un cambio espera a la administración, una solicitud a la vez para cada canal; ocultar, mostrar y quitar se hacen de inmediato.
+- **Los administradores** aprueban o rechazan las solicitudes en **Administración > Canales de streaming**, y pueden borrar un canal de inmediato. Un baneo que bloquea los canales de streaming oculta los canales de un jugador e impide las solicitudes.
+- **Los visitantes** ven los canales en la página del jugador y, mientras el jugador está conectado, un panel **Sigue en vivo** en la página en vivo.
 
 ## Anti-Cheat
 

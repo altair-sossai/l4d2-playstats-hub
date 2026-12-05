@@ -2147,6 +2147,72 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.ToTable("StatisticsFiles");
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Streams.StreamChannel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ApprovedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("ApprovedBy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Channel")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Platform")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RefusalReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RefusedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("RefusedBy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RefusedChannel")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("RefusedRequest")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("Request")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("RequestedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RequestedChannel")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommunityId", "Platform")
+                        .IsUnique();
+
+                    b.HasIndex("Platform", "Channel");
+
+                    b.HasIndex("Platform", "RequestedChannel");
+
+                    b.HasIndex("Request", "RequestedAtUtc");
+
+                    b.ToTable("StreamChannels", (string)null);
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReportVote", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReport", null)

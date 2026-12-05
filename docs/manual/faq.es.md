@@ -32,6 +32,9 @@ Empezó una temporada nueva. La temporada pasada está en el selector de períod
 **Mi nombre es viejo o está mal.**
 El sitio muestra un solo nombre en todas partes: el nombre que forzó un administrador; si no, el que más usaste en todas tus partidas, de todas las temporadas; si no, tu nombre de Steam. Tus otros nombres están en **Nombres anteriores**, en tu página. Para usar otro nombre, pídelo en **Mi nombre**, en el menú de configuración: cambia cuando un administrador aprueba la solicitud. Consulta [Jugadores > El nombre del jugador](players.es.md#el-nombre-del-jugador).
 
+**¿Cómo muestro mi canal de Twitch, YouTube, Kick o TikTok?**
+Abre **Mis canales** en el menú de ajustes y envía la dirección de tu canal. Aparece en tu página y en la página en vivo mientras juegas, después de que un administrador lo apruebe. Consulta [Canales de streaming](streaming-channels.es.md).
+
 **¿Cómo consigo estrellas?**
 Una estrella por cada premio de MVP de SI y de MVP de CI en una partida del ranking. Consulta [Tienda de skins de armas > Estrellas](skin-shop.es.md#estrellas).
 

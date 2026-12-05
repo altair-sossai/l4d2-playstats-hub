@@ -51,6 +51,10 @@ From top to bottom:
 
 The page updates by itself. The site tells it as soon as something changes, and it asks again on its own when that link cannot be opened.
 
+### Follow live
+
+With the [Streaming channels](streaming-channels.md) module, a player connected to the server who has an approved channel gets the icon and the @ of each channel next to the name. A **Follow live** panel to the right of the chat messages, below them on a phone, lists these players, one line each with the photo and the name, and on the right a large button with the icon of each channel.
+
 ## Events and chat
 
 The **Chat messages** panel lists, newest at the bottom:

@@ -1,0 +1,35 @@
+@model ServerCardViewModel
+@{
+    var streamers = Model.Streamers;
+}
+@if (streamers.Count > 0)
+{
+    <div class="panel panel-default stream-follow">
+        <div class="panel-heading">
+            <span class="stream-live-dot"></span> @L["Follow live"]
+        </div>
+        <div class="stream-follow-list">
+            @foreach (var streamer in streamers)
+            {
+                var name = streamer.Name ?? string.Empty;
+
+                <div class="stream-follow-item" id="streamer-@streamer.CommunityId">
+                    <a class="stream-follow-player" href="@LiveDisplay.PlayerUrl(streamer)" target="_blank">
+                        <img src="@LiveDisplay.Avatar(streamer)" alt="@name" onerror="imgOnError(this)" class="stream-follow-avatar"/>
+                        <span class="stream-follow-name">@name</span>
+                    </a>
+                    <div class="stream-follow-links">
+                        @foreach (var channel in Model.ChannelsOf(streamer))
+                        {
+                            var label = L["Follow {0} on {1}", name, channel.Platform].Value;
+
+                            <a class="btn btn-default stream-follow-button" href="@channel.LiveUrl" target="_blank" rel="noopener nofollow" title="@label" aria-label="@label">
+                                <img src="@StreamDisplay.Icon(channel.Platform)" alt="@channel.Platform" class="stream-icon"/>
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}

@@ -16,6 +16,7 @@ public static class BanTexts
             BanScopes.NameRequests => "Name requests",
             BanScopes.SkinPurchases => "Skin purchases",
             BanScopes.Championships => "Championships",
+            BanScopes.StreamChannels => "Streaming channels",
             _ => "Game servers"
         };
     }
@@ -31,6 +32,7 @@ public static class BanTexts
             BanScopes.NameRequests => "Ask for a new name",
             BanScopes.SkinPurchases => "Buy skins",
             BanScopes.Championships => "Ask to join the championships",
+            BanScopes.StreamChannels => "Show streaming channels",
             _ => "Join the game servers"
         };
     }
@@ -46,6 +48,7 @@ public static class BanTexts
             BanScopes.NameRequests => CoreConsts.NameRequestsBannedMessage,
             BanScopes.SkinPurchases => "You can no longer buy skins.",
             BanScopes.Championships => CoreConsts.ChampionshipsBannedMessage,
+            BanScopes.StreamChannels => CoreConsts.StreamChannelsBannedMessage,
             _ => "You were banned from the game servers."
         };
     }

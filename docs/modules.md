@@ -18,6 +18,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 - [Bans](#bans)
 - [Ban requests](#ban-requests)
 - [Game server administrators](#game-server-administrators)
+- [Streaming channels](#streaming-channels)
 - [Anti-Cheat](#anti-cheat)
 - [Always on](#always-on)
   - [Game servers and statistics upload](#game-servers-and-statistics-upload)
@@ -43,6 +44,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Bans](#bans) | The players banned from the game servers. | Off | | `l4d2_bans` |
 | [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
 | [Game server administrators](#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off | | `l4d2_admins` |
+| [Streaming channels](#streaming-channels) | The channels where the players stream, shown while they play. | Off | | None |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
 Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The eight plugins of this repository are described in [the plugins guide](../plugins/README.md).
@@ -257,6 +259,19 @@ The games are normal matches of the server: they count for the ranking like any 
 - **Administrators** of the site choose in **Administration > Administrators** who is an administrator of the site, of the game servers or both, and can import an `admins_simple.ini`.
 - **Administrators of the game servers** get the chosen flags and immunity on every game server. They have no access to the administration area of the site.
 - **The game servers** read the list from `GET /api/server-administrators` with their token, and keep a copy for when the site cannot be reached.
+
+## Streaming channels
+
+| | |
+|---|---|
+| What it is for | Lets players show the YouTube, Twitch, Kick and TikTok channels where they stream, after the administration approves each one. |
+| Default | Off |
+| Needs | Nothing. With the [Live server](#live-server) module, the channels also appear on the live page while the player is connected. |
+| Manual | [Streaming channels](manual/streaming-channels.md) |
+
+- **Players** add one channel for each platform in **My channels**, and ask to change it. A new channel or a change waits for the administration, one request at a time for each channel; hiding, showing and removing happen at once.
+- **Administrators** approve or refuse the requests in **Administration > Streaming channels**, and can remove a channel at once. A ban that blocks streaming channels hides the channels of a player and stops the requests.
+- **Visitors** see the channels on the player page and, while the player is connected, a **Follow live** panel on the live page.
 
 ## Anti-Cheat
 

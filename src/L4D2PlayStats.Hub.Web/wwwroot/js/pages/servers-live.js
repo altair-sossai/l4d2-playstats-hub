@@ -66,7 +66,19 @@ function loadPlayers(done) {
         timeout: requestTimeout,
         success: function (html) {
             var target = document.getElementById('game-info-players');
-            sync(target, html);
+            var follow = document.getElementById('game-info-follow');
+            var source = document.createElement('div');
+            source.innerHTML = html;
+
+            var template = source.querySelector('template[data-live-follow]');
+
+            if (template)
+                template.parentNode.removeChild(template);
+
+            sync(target, source.innerHTML);
+
+            if (follow)
+                sync(follow, template ? template.innerHTML : '');
 
             $('.game-info-chat-own').toggle(!$(target).children('div').first().hasClass('hidden'));
         },
