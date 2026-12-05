@@ -58,6 +58,19 @@ public class VoteInviteTests
     }
 
     [TestMethod]
+    public async Task APlayerWithNobodyLeftToCompareDoesNotSeeTheInvite()
+    {
+        using var site = new CommunityWebSite();
+
+        await site.StartAsync(new CommunityRankingSettings { MinimumMatchesToVote = 1, MinimumMatchesToBeCandidate = 2 });
+
+        using var voter = site.Factory.Client(site.Voter);
+
+        Assert.DoesNotContain(Invite, await voter.GetStringAsync(CommunityPage));
+        Assert.DoesNotContain(Invite, await voter.GetStringAsync("/"));
+    }
+
+    [TestMethod]
     public async Task ABlockedPlayerDoesNotSeeTheInvite()
     {
         using var site = new CommunityWebSite();

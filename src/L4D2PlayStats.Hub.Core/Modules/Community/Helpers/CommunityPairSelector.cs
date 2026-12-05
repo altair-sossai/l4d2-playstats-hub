@@ -12,6 +12,11 @@ public static class CommunityPairSelector
         return SelectFrom(familiar, judged, random) ?? SelectFrom(candidates, judged, random);
     }
 
+    public static bool Any(IReadOnlyList<CommunityCandidate> candidates, IReadOnlySet<CommunityPair> judged)
+    {
+        return candidates.Any(candidate => Opponents(candidate, candidates, judged).Any());
+    }
+
     private static CommunityPair? SelectFrom(IReadOnlyList<CommunityCandidate> pool, IReadOnlySet<CommunityPair> judged, ICommunityRandomService random)
     {
         var anchors = pool

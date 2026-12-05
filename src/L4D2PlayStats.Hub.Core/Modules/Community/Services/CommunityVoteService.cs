@@ -39,7 +39,12 @@ public class CommunityVoteService(
         if (await playerService.MatchesAsync(voterId, cancellationToken) < settings.MinimumMatchesToVote)
             return false;
 
-        return await VotesLeftAsync(voterId, settings, cancellationToken) > 0;
+        if (await VotesLeftAsync(voterId, settings, cancellationToken) == 0)
+            return false;
+
+        var selection = await SelectionAsync(voterId, settings, cancellationToken);
+
+        return CommunityPairSelector.Any(selection.Candidates, selection.Judged);
     }
 
     public async Task<CommunityBallot> BallotAsync(long voterId, CancellationToken cancellationToken = default)
