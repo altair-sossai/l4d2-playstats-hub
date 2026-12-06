@@ -344,6 +344,11 @@
         <div class="alert alert-success" style="margin-top: 15px">@L["Saved."]</div>
     }
 
+    @if (championships)
+    {
+        @await Html.PartialAsync("_DraftBanner")
+    }
+
     @RenderBody()
 
     <hr/>

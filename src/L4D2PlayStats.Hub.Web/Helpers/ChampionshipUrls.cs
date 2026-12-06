@@ -20,6 +20,21 @@ public static class ChampionshipUrls
         return $"{Page(slug)}/{AppConsts.ChampionshipCaptainPath}";
     }
 
+    public static string Draft(string slug)
+    {
+        return $"{Page(slug)}/{AppConsts.ChampionshipDraftTab}";
+    }
+
+    public static string DraftBoard(string slug)
+    {
+        return $"{Page(slug)}/{AppConsts.ChampionshipDraftBoardPath}";
+    }
+
+    public static string CaptainDraftBoard(string slug)
+    {
+        return $"{Captain(slug)}/{AppConsts.ChampionshipDraftBoardPath}";
+    }
+
     public static string Admin(int championshipId)
     {
         return $"{AppConsts.AdminChampionshipsUrl}/{championshipId.ToString(CultureInfo.InvariantCulture)}";

@@ -1,16 +1,22 @@
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Infrastructure;
+using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 
-public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, IChampionshipLoadService loader, IChampionshipRandomService random, IChampionshipLogService log, IChampionshipNotificationService notify) : IChampionshipDraftService
+public class ChampionshipDraftService(HubDbContext dbContext, HubState hubState, IClock clock, IChampionshipLoadService loader, IChampionshipRandomService random, IChampionshipLogService log, IChampionshipNotificationService notify) : IChampionshipDraftService
 {
     public async Task DrawOrderAsync(int championshipId, long? by, CancellationToken cancellationToken = default)
     {
+        await using var gate = await Gate(championshipId, cancellationToken);
+
         var championship = await Load(championshipId, cancellationToken);
 
         if (!IsOrdered(championship))
@@ -47,6 +53,8 @@ public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, ICha
 
     private async Task<ChampionshipDraftPick> PickAsync(int championshipId, long communityId, long? by, bool captain, CancellationToken cancellationToken)
     {
+        await using var gate = await Gate(championshipId, cancellationToken);
+
         var championship = await Load(championshipId, cancellationToken);
 
         if (!IsOrdered(championship))
@@ -74,6 +82,8 @@ public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, ICha
 
     public async Task<ChampionshipDraftPick> SpinAsync(int championshipId, long? by, CancellationToken cancellationToken = default)
     {
+        await using var gate = await Gate(championshipId, cancellationToken);
+
         var championship = await Load(championshipId, cancellationToken);
 
         if (championship.DraftMethod != ChampionshipDraftMethod.Roulette)
@@ -100,6 +110,8 @@ public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, ICha
 
     public async Task<int> DrawPotsAsync(int championshipId, long? by, CancellationToken cancellationToken = default)
     {
+        await using var gate = await Gate(championshipId, cancellationToken);
+
         var championship = await Load(championshipId, cancellationToken);
 
         if (championship.DraftMethod != ChampionshipDraftMethod.Pots)
@@ -142,6 +154,8 @@ public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, ICha
 
     public async Task UndoAsync(int championshipId, long? by, CancellationToken cancellationToken = default)
     {
+        await using var gate = await Gate(championshipId, cancellationToken);
+
         var championship = await Load(championshipId, cancellationToken);
         var last = championship.DraftPicks.MaxBy(pick => pick.Number) ?? throw new ChampionshipException("There is no pick to undo.");
         var team = championship.Teams.FirstOrDefault(item => item.Id == last.TeamId);
@@ -156,6 +170,8 @@ public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, ICha
 
     public async Task ResetAsync(int championshipId, long? by, CancellationToken cancellationToken = default)
     {
+        await using var gate = await Gate(championshipId, cancellationToken);
+
         var championship = await Load(championshipId, cancellationToken);
 
         foreach (var pick in championship.DraftPicks.ToList())
@@ -203,6 +219,77 @@ public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, ICha
         return null;
     }
 
+    public static List<ChampionshipTeam> Queue(Championship championship, int count)
+    {
+        var order = championship.Teams.Where(team => team.DraftPosition != null).OrderBy(team => team.DraftPosition).ToList();
+        var queue = new List<ChampionshipTeam>();
+
+        if (order.Count == 0 || order.Count != championship.Teams.Count)
+            return queue;
+
+        var members = order.ToDictionary(team => team.Id, team => team.Members.Count);
+        var free = Free(championship).Count;
+        var snake = championship.DraftMethod == ChampionshipDraftMethod.Snake;
+        var start = championship.DraftPicks.Count;
+
+        while (queue.Count < count && free > 0)
+        {
+            var next = NextWithRoom(order, members, championship.RosterSize, start, snake);
+
+            if (next == null)
+                break;
+
+            queue.Add(next);
+            members[next.Id]++;
+            free--;
+            start++;
+        }
+
+        return queue;
+    }
+
+    public static int TotalPicks(Championship championship)
+    {
+        var room = championship.Teams.Sum(team => Math.Max(0, championship.RosterSize - team.Members.Count));
+
+        return championship.DraftPicks.Count + Math.Min(room, Free(championship).Count);
+    }
+
+    public async Task<List<ChampionshipLiveDraft>> LiveAsync(CancellationToken cancellationToken = default)
+    {
+        var ids = await dbContext.Championships.AsNoTracking()
+            .Where(championship => championship.Status != ChampionshipStatus.Draft && championship.Status != ChampionshipStatus.Finished && championship.Status != ChampionshipStatus.Cancelled)
+            .Where(championship => championship.DraftMethod == ChampionshipDraftMethod.Snake || championship.DraftMethod == ChampionshipDraftMethod.Linear)
+            .Where(championship => dbContext.ChampionshipTeams.Any(team => team.ChampionshipId == championship.Id && team.DraftPosition != null))
+            .Select(championship => championship.Id)
+            .ToListAsync(cancellationToken);
+
+        var drafts = new List<ChampionshipLiveDraft>();
+
+        foreach (var id in ids)
+        {
+            var championship = await loader.LoadAsync(id, false, cancellationToken);
+
+            if (championship != null && OnTheClock(championship) != null)
+                drafts.Add(new ChampionshipLiveDraft(championship.Id, championship.Slug, championship.Name));
+        }
+
+        return drafts;
+    }
+
+    private static ChampionshipTeam? NextWithRoom(List<ChampionshipTeam> order, Dictionary<int, int> members, int rosterSize, int start, bool snake)
+    {
+        for (var index = start; index < start + order.Count * AppConsts.ChampionshipMaxRoster; index++)
+        {
+            var team = order[DraftOrder.Position(index, order.Count, snake)];
+
+            if (members[team.Id] < rosterSize)
+                return team;
+        }
+
+        return null;
+    }
+
     public static List<long> Free(Championship championship)
     {
         var taken = championship.Teams.SelectMany(team => team.Members).Select(member => member.CommunityId).ToHashSet();
@@ -225,6 +312,11 @@ public class ChampionshipDraftService(HubDbContext dbContext, IClock clock, ICha
         championship.DraftPicks.Add(pick);
 
         return pick;
+    }
+
+    private Task<SemaphoreRelease> Gate(int championshipId, CancellationToken cancellationToken)
+    {
+        return hubState.GateAsync($"{AppConsts.ChampionshipDraftGatePrefix}{championshipId}", cancellationToken);
     }
 
     private async Task<Championship> Load(int championshipId, CancellationToken cancellationToken)

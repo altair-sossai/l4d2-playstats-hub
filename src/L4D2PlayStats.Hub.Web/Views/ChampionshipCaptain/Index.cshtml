@@ -22,6 +22,15 @@
     @await Html.PartialAsync("_AdminStyles")
     @await Html.PartialAsync("_AdministrationStyles")
     <link rel="stylesheet" href="~/css/pages/championships.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/draft-live.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/championship-draft.css" asp-append-version="true"/>
+}
+
+@section Scripts {
+    @if (draft)
+    {
+        @await Html.PartialAsync("~/Views/Championships/_DraftLiveScripts.cshtml", new ChampionshipDraftLiveModel(championship.Slug, ChampionshipUrls.CaptainDraftBoard(championship.Slug)))
+    }
 }
 
 <ol class="breadcrumb championship-breadcrumb">

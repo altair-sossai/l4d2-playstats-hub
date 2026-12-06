@@ -1,3 +1,5 @@
+using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
+
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 
 public interface IChampionshipDraftService
@@ -9,4 +11,5 @@ public interface IChampionshipDraftService
     Task<int> DrawPotsAsync(int championshipId, long? by, CancellationToken cancellationToken = default);
     Task UndoAsync(int championshipId, long? by, CancellationToken cancellationToken = default);
     Task ResetAsync(int championshipId, long? by, CancellationToken cancellationToken = default);
+    Task<List<ChampionshipLiveDraft>> LiveAsync(CancellationToken cancellationToken = default);
 }

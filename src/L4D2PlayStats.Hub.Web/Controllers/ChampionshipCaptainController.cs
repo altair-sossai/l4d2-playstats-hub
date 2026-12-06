@@ -58,8 +58,29 @@ public class ChampionshipCaptainController(
             Team = team,
             Captain = team.CaptainCommunityId == Me,
             Tasks = CaptainTasks.Of(championship, team, clock.UtcNow),
-            Free = new PagedListModel<long>(ChampionshipDraftService.Free(championship).OrderByDescending(id => page.Hours(id) ?? -1).ToList(), freePage, AppConsts.ChampionshipFreePageSize)
+            Board = Board(page, team, freePage)
         });
+    }
+
+    [HttpGet(AppConsts.ChampionshipDraftBoardPath)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> DraftBoard(string slug, int freePage = 1, CancellationToken cancellationToken = default)
+    {
+        var (championship, team) = await FindAsync(slug, cancellationToken);
+
+        if (championship == null || team == null)
+            return NotFound();
+
+        var page = await viewService.PageAsync(championship, AppConsts.ChampionshipCaptainPath, null, cancellationToken);
+
+        return PartialView("~/Views/Championships/_DraftBoard.cshtml", Board(page, team, freePage));
+    }
+
+    private static ChampionshipDraftBoardModel Board(ChampionshipPageModel page, ChampionshipTeam team, int freePage)
+    {
+        var url = ChampionshipUrls.Captain(page.Championship.Slug);
+
+        return ChampionshipDraftBoardModel.Create(page, team, freePage, number => AdminListUrls.TabPage(url, AppConsts.ChampionshipCaptainDraftTab, AppConsts.ChampionshipFreePageQuery, number), $"{url}/draft/pick");
     }
 
     [HttpPost("identity")]

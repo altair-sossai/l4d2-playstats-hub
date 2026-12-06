@@ -1,0 +1,5 @@
+@using L4D2PlayStats.Hub.Web.Infrastructure.Live
+@model ChampionshipDraftLiveModel
+<script src="~/lib/signalr/signalr.min.js" asp-append-version="true"></script>
+<script type="application/json" id="championship-draft-config">{ "texts": { "Your turn!": @Json.Serialize(L["Your turn!"].Value) }, "values": { "slug": @Json.Serialize(Model.Slug), "boardUrl": @Json.Serialize(Model.BoardUrl), "liveHubUrl": @Json.Serialize(AppConsts.LiveHubUrl), "watchMethod": @Json.Serialize(nameof(LiveHub.WatchDraft)), "changedMethod": @Json.Serialize(AppConsts.DraftHubChangedMethod), "safetyRefreshInterval": @Json.Serialize(AppConsts.DraftPageSafetyRefreshInMilliseconds), "pollInterval": @Json.Serialize(AppConsts.DraftPagePollInMilliseconds), "requestTimeout": @Json.Serialize(AppConsts.DraftPageRequestTimeoutInMilliseconds), "retryInterval": @Json.Serialize(AppConsts.LiveHubRetryInMilliseconds) } }</script>
+<script src="~/js/pages/championship-draft.js" asp-append-version="true"></script>

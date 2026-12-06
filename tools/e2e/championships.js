@@ -133,6 +133,44 @@ async function captainOnTheClock(browser, slug, captains) {
     return null;
 }
 
+async function liveDraft(browser, slug, captains) {
+    await as(browser, null);
+
+    const deadline = Date.now() + 10000;
+    let banner = false;
+
+    while (!banner && Date.now() < deadline) {
+        await browser.open('/championships');
+        banner = await browser.eval(`!!document.querySelector('.draft-banner:not(.hidden) a[href="/championships/${slug}/draft"]')`);
+
+        if (!banner)
+            await sleep(1000);
+    }
+
+    expect(banner, 'No banner invites the visitors to follow the draft');
+
+    const captain = await captainOnTheClock(browser, slug, captains);
+
+    expect(captain, 'No captain is on the clock after the draw');
+    await browser.open(`/championships/${slug}/draft`);
+    await ok(browser, 'The live draft page');
+    expect(await browser.eval(`!!document.querySelector('.draft-live .draft-live-dot') && !document.querySelector('.draft-banner') && !document.querySelector('form[action$="/draft/pick"]')`), 'The public draft page is not live, shows the banner or has a form to pick');
+
+    const before = await browser.eval(`Number(document.querySelector('.draft-board').getAttribute('data-draft-pick'))`);
+
+    await browser.eval('window.liveDraftNotReloaded = true');
+
+    const picked = await browser.eval(`(async () => {
+        const html = await (await fetch('/championships/${slug}/captain?tab=draft')).text();
+        const form = new DOMParser().parseFromString(html, 'text/html').querySelector('form[action$="/captain/draft/pick"]');
+        const response = await fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form) });
+        return response.ok;
+    })()`);
+
+    expect(picked, 'The captain could not pick from the live draft page');
+    await browser.until(`window.liveDraftNotReloaded === true && Number(document.querySelector('.draft-board').getAttribute('data-draft-pick')) === ${before + 1}`, 'the live draft page showing the pick by itself');
+}
+
 async function captainPicks(browser, slug, captains, picks) {
     for (let index = 0; index < picks; index++) {
         const captain = await captainOnTheClock(browser, slug, captains);
@@ -595,7 +633,8 @@ function championshipChecks(context) {
 
                 await tab(browser, url, 'draft');
                 await post(browser, `form[action="${url}/draft/order"]`, {}, 'Drawing the order of the captains');
-                await captainPicks(browser, 'copa-mata-mata-e2e', [0, 1, 2, 3].map(team => players[team * 4]), 6);
+                await liveDraft(browser, 'copa-mata-mata-e2e', [0, 1, 2, 3].map(team => players[team * 4]));
+                await captainPicks(browser, 'copa-mata-mata-e2e', [0, 1, 2, 3].map(team => players[team * 4]), 5);
                 await as(browser, admin);
                 await tab(browser, url, 'draft');
                 await shot(browser, context, 'championships-admin-draft');

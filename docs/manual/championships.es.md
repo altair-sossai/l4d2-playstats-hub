@@ -54,7 +54,7 @@ Una sección sin nada que mostrar se omite. Las otras pestañas van más a fondo
 |---|---|
 | Reglas | Las reglas escritas por la administración, en el idioma de la página cuando hay traducción. |
 | Equipos | Cada equipo con su bandera, capitán, vicecapitán y jugadores, con las horas de Left 4 Dead 2 de cada uno. |
-| Draft | El orden de los capitanes y cada elección, cuando los equipos se formaron por draft, ruleta o bombos. |
+| Draft | El orden de los capitanes y cada elección, cuando los equipos se formaron por draft, ruleta o bombos. Durante un draft en serpiente o en línea es en vivo: una marca roja **Sucediendo en tiempo real**, el equipo que elige ahora y el siguiente con sus capitanes, las próximas elecciones, cada equipo con sus jugadores y plazas libres, los jugadores todavía libres y las elecciones hechas, todo actualizado solo con cada elección de un capitán, sin recargar. |
 | Clasificación | La tabla de cada fase de liga y de cada grupo, con los equipos que pasan a la siguiente fase marcados en verde. |
 | Cuadro | El cuadro de cada fase eliminatoria, ronda a ronda, con el partido por el tercer puesto cuando lo hay. |
 | Juegos | Todas las series por fase y jornada, con su fecha, su plazo y su resultado. |
@@ -83,7 +83,7 @@ El área del capitán empieza con la lista de lo que tu equipo tiene que hacer, 
 | Pestaña | Qué haces en ella |
 |---|---|
 | Equipo | **Cambiar nombre, sigla o bandera** envía un nuevo nombre, sigla o bandera (una imagen cuadrada, idealmente de 1024 × 1024 píxeles, PNG, JPG, WEBP o GIF de hasta 2 MB) para su aprobación. Hasta que la administración lo apruebe, la página indica que está en espera y los demás jugadores siguen viendo los actuales; **Retirar el cambio** lo deshace. Cuando la administración lo rechaza, el motivo aparece aquí. **Quitar la bandera** quita la bandera al instante. La tabla lista los jugadores del equipo, y el capitán hace vicecapitán a uno de ellos o quita al vicecapitán. |
-| Draft | En un draft en serpiente o en línea, el orden de los capitanes, las elecciones hechas y los jugadores sin equipo. Cuando es el turno de tu equipo, **Elegir** pone al jugador en tu equipo y elige el siguiente equipo. No hay límite de tiempo y nada pasa en vivo: cada capitán elige cuando puede, el mismo día o el siguiente. |
+| Draft | En un draft en serpiente o en línea, el orden de los capitanes, las elecciones hechas y los jugadores sin equipo. Cuando es el turno de tu equipo, **Elegir** pone al jugador en tu equipo y elige el siguiente equipo. No hay límite de tiempo: cada capitán elige cuando puede, el mismo día o el siguiente. La pestaña se actualiza sola cuando otro capitán elige, así que puede quedar abierta; cuando llega el turno de tu equipo con la pestaña en segundo plano, su título parpadea **¡Tu turno!**. |
 | Series | Cada serie de tu equipo, con su fecha y su estado. **Fechas** lista las propuestas de los dos equipos: propón una fecha (tu propuesta ya sale aceptada por tu equipo) y acepta o rechaza las del otro equipo. Cuando los dos equipos aceptan la misma fecha, la serie queda programada. Los equipos no pueden eliminar una fecha confirmada. Cada equipo puede tener como máximo 5 fechas esperando respuesta, y una fecha que ya pasó solo se puede rechazar. **Vetar** (cuando la fase tiene vetos) veta una campaña antes del primer juego: no se elige ni se sortea en la serie, y no se puede cambiar. **Campañas** (cuando los equipos las eligen) elige la campaña de los juegos de tu turno: el mejor cabeza de serie el primer juego, el otro equipo el segundo, y así sucesivamente; el desempate se sortea solo cuando hace falta. |
 
 El vicecapitán puede hacer todo lo que hace el capitán, menos elegir al vicecapitán. Las horas están en la zona horaria del sitio, que se muestra en la pestaña Series. Los resultados siempre salen de las partidas del servidor: los capitanes no escriben ni cambian marcadores.
@@ -140,7 +140,7 @@ La pestaña avisa cuando hay equipos en espera de aprobación. Un jugador solo p
 
 ### Draft
 
-Los botones de arriba siguen el método elegido en la configuración, y **Deshacer la última elección** y **Reiniciar el draft** deshacen las elecciones. Cada elección aparece en la página pública del Draft.
+Los botones de arriba siguen el método elegido en la configuración, y **Deshacer la última elección** y **Reiniciar el draft** deshacen las elecciones. Cada elección aparece al momento en la página pública del Draft. Desde el sorteo del orden hasta que se llena la última plaza, todas las páginas del sitio muestran un banner, para todos, con sesión o sin ella, diciendo que los equipos se están formando e invitando a **Seguir en vivo** en la página del Draft; cada visitante puede cerrarlo con la ×.
 
 | Método | Cómo funciona |
 |---|---|

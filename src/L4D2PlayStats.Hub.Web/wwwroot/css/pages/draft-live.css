@@ -1,0 +1,114 @@
+.draft-live-dot {
+    flex: none;
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e5322d;
+    box-shadow: 0 0 0 0 rgba(229, 50, 45, .7);
+    animation: draft-live-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes draft-live-pulse {
+    0% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(229, 50, 45, .7);
+    }
+
+    70% {
+        opacity: .35;
+        box-shadow: 0 0 0 8px rgba(229, 50, 45, 0);
+    }
+
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(229, 50, 45, 0);
+    }
+}
+
+.draft-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 12px 0 4px;
+    padding: 12px 40px 12px 16px;
+    border: 1px solid rgba(217, 83, 79, .6);
+    border-radius: 6px;
+    background: linear-gradient(110deg, rgba(217, 83, 79, .22), rgba(240, 173, 78, .12));
+    box-shadow: 0 0 18px rgba(217, 83, 79, .15);
+}
+
+.draft-banner-live {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border: 1px solid rgba(217, 83, 79, .7);
+    border-radius: 999px;
+    color: #ff6b66;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.draft-banner-text {
+    flex: 1;
+    min-width: 0;
+}
+
+    .draft-banner-text strong {
+        display: block;
+        font-size: 16px;
+    }
+
+    .draft-banner-text > span {
+        display: block;
+        opacity: .85;
+    }
+
+.draft-banner-button {
+    flex: none;
+    font-weight: bold;
+}
+
+.draft-banner-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    opacity: .6;
+}
+
+    .draft-banner-close:hover {
+        opacity: 1;
+    }
+
+@media (max-width: 767px) {
+    .draft-banner {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .draft-banner-text {
+        flex-basis: 100%;
+        order: 2;
+    }
+
+    .draft-banner-button {
+        order: 3;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .draft-live-dot {
+        animation: none;
+    }
+}

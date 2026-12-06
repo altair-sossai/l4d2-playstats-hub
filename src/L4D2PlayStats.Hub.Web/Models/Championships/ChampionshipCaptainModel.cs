@@ -10,7 +10,7 @@ public class ChampionshipCaptainModel
     public required ChampionshipTeam Team { get; init; }
     public required bool Captain { get; init; }
     public required List<ChampionshipCaptainTask> Tasks { get; init; }
-    public required PagedListModel<long> Free { get; init; }
+    public required ChampionshipDraftBoardModel Board { get; init; }
 
     public Championship Championship => Page.Championship;
 

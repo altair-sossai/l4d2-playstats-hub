@@ -27,6 +27,14 @@ public class ChampionshipLogService(HubDbContext dbContext, IClock clock) : ICha
         });
     }
 
+    public async Task<int> LatestAsync(int championshipId, CancellationToken cancellationToken = default)
+    {
+        return await dbContext.ChampionshipLogs.AsNoTracking()
+            .Where(log => log.ChampionshipId == championshipId)
+            .Select(log => (int?)log.Id)
+            .MaxAsync(cancellationToken) ?? 0;
+    }
+
     public Task<Page<ChampionshipLog>> PageAsync(int championshipId, int page, int size, CancellationToken cancellationToken = default)
     {
         return dbContext.ChampionshipLogs.AsNoTracking()
