@@ -1232,3 +1232,378 @@ h2.championship-section-title {
 .championship-table td {
     vertical-align: middle !important;
 }
+
+.championship-bracket-home .championship-section-head small {
+    font-size: 55%;
+    font-weight: normal;
+    margin-left: 6px;
+}
+
+.bracket-home-hint {
+    margin: -4px 0 14px;
+}
+
+.bracket-home {
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+}
+
+.bracket-home-round {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 250px;
+    min-width: 250px;
+}
+
+.bracket-home-round-title {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .7;
+    margin-bottom: 10px;
+}
+
+.bracket-home-round-series {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    flex: 1;
+    gap: 16px;
+}
+
+.bracket-match {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    color: inherit;
+    background: rgba(127, 127, 127, .07);
+    border: 1px solid rgba(127, 127, 127, .3);
+    border-radius: 6px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.bracket-match:hover,
+.bracket-match:focus {
+    border-color: rgba(240, 173, 78, .85);
+    box-shadow: 0 0 0 2px rgba(240, 173, 78, .18);
+    outline: none;
+}
+
+.bracket-home-round:not(:last-child) .bracket-match::after,
+.bracket-home-round:not(:first-child) .bracket-match::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    border-top: 2px solid rgba(127, 127, 127, .35);
+}
+
+.bracket-home-round:not(:last-child) .bracket-match::after {
+    right: -15px;
+}
+
+.bracket-home-round:not(:first-child) .bracket-match::before {
+    left: -15px;
+}
+
+.bracket-match-team {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(127, 127, 127, .18);
+}
+
+.bracket-match .championship-team-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.bracket-match-team.empty .championship-team-badge {
+    opacity: .35;
+}
+
+.bracket-match-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bracket-match-score {
+    min-width: 24px;
+    text-align: right;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.bracket-match-team.winner {
+    font-weight: bold;
+}
+
+.bracket-match-team.loser {
+    opacity: .5;
+}
+
+.bracket-slot-source {
+    font-size: 13px;
+    font-style: italic;
+    opacity: .7;
+}
+
+.bracket-match-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 0 0 6px 6px;
+    background: rgba(127, 127, 127, .08);
+}
+
+.bracket-match-more {
+    white-space: nowrap;
+    opacity: .6;
+}
+
+.bracket-match:hover .bracket-match-more,
+.bracket-match:focus .bracket-match-more {
+    opacity: 1;
+}
+
+.bracket-match.status-bye {
+    border-style: dashed;
+}
+
+.bracket-home-third {
+    max-width: 300px;
+    margin-top: 18px;
+}
+
+.series-when {
+    white-space: nowrap;
+}
+
+.series-when-scheduled {
+    color: #f0ad4e;
+    font-weight: bold;
+}
+
+.series-when-live {
+    color: #d9534f;
+    font-weight: bold;
+}
+
+.series-when-finished {
+    color: #5cb85c;
+}
+
+.series-when-open,
+.series-when-waiting,
+.series-when-bye {
+    opacity: .75;
+}
+
+.championship-live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d9534f;
+    animation: championship-live-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes championship-live-pulse {
+    50% {
+        opacity: .3;
+    }
+}
+
+.series-details-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 14px;
+}
+
+.series-details-round {
+    font-weight: bold;
+    opacity: .8;
+}
+
+.series-details-head .series-when {
+    font-size: 15px;
+    white-space: normal;
+}
+
+.series-details-note {
+    margin-bottom: 12px;
+}
+
+.series-details-teams {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 12px;
+}
+
+.series-details-teams.series-details-single {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+}
+
+.series-details-team {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid rgba(127, 127, 127, .3);
+    border-radius: 6px;
+}
+
+.series-details-team.winner {
+    border-color: rgba(92, 184, 92, .8);
+}
+
+.series-details-team-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.series-details-team-head strong {
+    flex: 1;
+    min-width: 0;
+}
+
+.series-details-team .championship-team-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.series-details-wins {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.series-details-vs {
+    align-self: center;
+    font-size: 24px;
+    font-weight: bold;
+    opacity: .5;
+}
+
+.series-details-roster {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.series-details-roster li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.series-details-roster li a {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.series-details-empty {
+    margin: 0;
+}
+
+.series-details-games {
+    margin: 16px 0 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.series-details-games li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 6px 0;
+    border-top: 1px solid rgba(127, 127, 127, .18);
+}
+
+.series-details-score {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.series-details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+@media (max-width: 767px) {
+    .bracket-home {
+        flex-direction: column;
+        gap: 18px;
+        overflow: visible;
+    }
+
+    .bracket-home-round {
+        min-width: 0;
+        flex: none;
+    }
+
+    .bracket-home-round-title {
+        text-align: left;
+    }
+
+    .bracket-home-round .bracket-match::before,
+    .bracket-home-round .bracket-match::after {
+        display: none;
+    }
+
+    .bracket-home-third {
+        max-width: none;
+    }
+
+    .series-details-teams {
+        grid-template-columns: 1fr;
+    }
+
+    .series-details-vs {
+        justify-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .championship-live-dot {
+        animation: none;
+    }
+}
+
+.championship-team-badge.championship-team-badge-empty {
+    background: rgba(127, 127, 127, .35);
+    color: rgba(255, 255, 255, .8);
+}

@@ -49,4 +49,11 @@ public static class Display
     {
         return SiteTime.FromUtc(utc, timeZone).ToString(AppConsts.ShortDateTimeFormat, CultureInfo.CurrentUICulture);
     }
+
+    public static string WeekdayDateTime(DateTime utc, TimeZoneInfo timeZone)
+    {
+        var local = SiteTime.FromUtc(utc, timeZone);
+
+        return $"{local.ToString(AppConsts.WeekdayFormat, CultureInfo.CurrentUICulture)} {local.ToString(AppConsts.ShortDateTimeFormat, CultureInfo.CurrentUICulture)}";
+    }
 }

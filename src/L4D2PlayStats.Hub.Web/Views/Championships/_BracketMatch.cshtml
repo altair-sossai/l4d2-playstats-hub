@@ -1,0 +1,36 @@
+@model (ChampionshipPageModel Page, ChampionshipSeries Series)
+@{
+    var owner = Model.Page;
+    var series = Model.Series;
+    var status = owner.SeriesStatus(series);
+    var progress = owner.Progress(series);
+    var started = series.Games.Any(game => game.IsPlayed || game.IsInProgress);
+    var single = series.Games.Count == 1 && series.BestOf == 1 ? series.Games[0] : null;
+    var sides = series.Bye ? new[] { series.TeamAId != null } : new[] { true, false };
+    var title = series.Bye
+        ? $"{owner.TeamName(series.TeamAId ?? series.TeamBId)} · {L["Bye"].Value}"
+        : $"{(series.TeamAId != null ? owner.TeamName(series.TeamAId) : "?")} × {(series.TeamBId != null ? owner.TeamName(series.TeamBId) : "?")}";
+}
+
+<button type="button" class="bracket-match status-@status.ToString().ToLowerInvariant()" data-details="#series-details-@series.Id" data-details-title="@title" data-details-wide>
+    @foreach (var slotA in sides)
+    {
+        var teamId = slotA ? series.TeamAId : series.TeamBId;
+        var winner = series.Finished && !series.Bye && teamId != null && series.WinnerTeamId == teamId;
+        var loser = series.Finished && !series.Bye && teamId != null && series.WinnerTeamId != teamId;
+        var score = single != null ? (slotA ? single.TeamATotal : single.TeamBTotal) : slotA ? progress.WinsA : progress.WinsB;
+
+        <span class="bracket-match-team @(winner ? "winner" : null) @(loser ? "loser" : null) @(teamId == null ? "empty" : null)">
+            @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, teamId))
+            <span class="bracket-match-name">@await Html.PartialAsync("_BracketSlot", (owner, series, slotA))</span>
+            @if (started && !series.Bye)
+            {
+                <span class="bracket-match-score">@score.ToString("N0", CultureInfo.CurrentCulture)</span>
+            }
+        </span>
+    }
+    <span class="bracket-match-foot">
+        @await Html.PartialAsync("_SeriesWhen", (owner, series))
+        <span class="bracket-match-more">@L["Details"] <span class="glyphicon glyphicon-chevron-right"></span></span>
+    </span>
+</button>

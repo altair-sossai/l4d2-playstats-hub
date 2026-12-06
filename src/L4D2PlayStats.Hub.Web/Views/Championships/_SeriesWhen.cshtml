@@ -1,0 +1,30 @@
+@model (ChampionshipPageModel Page, ChampionshipSeries Series)
+@{
+    var series = Model.Series;
+    var status = Model.Page.SeriesStatus(series);
+    var played = series.Games.Where(game => game.PlayedAtUtc != null).Select(game => game.PlayedAtUtc!.Value).DefaultIfEmpty().Max();
+}
+@if (status == ChampionshipSeriesStatus.Bye)
+{
+    <span class="series-when series-when-bye"><span class="glyphicon glyphicon-forward"></span> @L["Bye"]</span>
+}
+else if (series.Finished)
+{
+    <span class="series-when series-when-finished"><span class="glyphicon glyphicon-ok"></span> @L["Finished"]@(played != default ? $" · {Display.Date(played, Model.Page.TimeZone)}" : "")</span>
+}
+else if (series.Games.Any(game => game.IsInProgress))
+{
+    <span class="series-when series-when-live"><span class="championship-live-dot"></span> @L["Being played now"]</span>
+}
+else if (series.ScheduledAtUtc != null)
+{
+    <span class="series-when series-when-scheduled"><span class="glyphicon glyphicon-calendar"></span> @Display.WeekdayDateTime(series.ScheduledAtUtc.Value, Model.Page.TimeZone)</span>
+}
+else if (status == ChampionshipSeriesStatus.Waiting)
+{
+    <span class="series-when series-when-waiting"><span class="glyphicon glyphicon-hourglass"></span> @L["Waiting for the teams"]</span>
+}
+else
+{
+    <span class="series-when series-when-open"><span class="glyphicon glyphicon-calendar"></span> @L["Date to be agreed"]@(series.DeadlineUtc != null ? $" · {L["play by {0}", Display.Date(series.DeadlineUtc.Value, Model.Page.TimeZone)].Value}" : "")</span>
+}

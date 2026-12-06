@@ -301,6 +301,8 @@ async function landing(browser, context, slug, expected, suffix = '') {
                 watch: document.querySelectorAll('#watch .championship-watch-link').length,
                 teams: document.querySelectorAll('#teams .championship-team-card').length,
                 captains: document.querySelectorAll('#teams .championship-team-card .label-warning').length,
+                players: document.querySelectorAll('#teams .championship-team-card .player-chip-avatar').length,
+                bracket: document.querySelectorAll('#bracket .bracket-match').length,
                 participants: document.querySelectorAll('#participants .championship-person').length,
                 stages: document.querySelectorAll('#format .championship-stage').length,
                 podium: !!document.querySelector('#podium .podium-place.first'),
@@ -317,7 +319,7 @@ async function landing(browser, context, slug, expected, suffix = '') {
         for (const [name, value] of Object.entries(expected))
             expect(page[name] === value, `The landing of ${slug} at ${width}px has ${name} ${JSON.stringify(page[name])}, expected ${JSON.stringify(value)}`);
 
-        const known = ['about', 'join', 'watch', 'games', 'teams', 'participants', 'format', 'podium', 'gallery'];
+        const known = page.order[0] === 'bracket' ? ['bracket', 'join', 'watch', 'games', 'teams', 'participants', 'about', 'format', 'podium', 'gallery'] : ['about', 'join', 'watch', 'games', 'teams', 'participants', 'format', 'podium', 'gallery'];
         const positions = page.order.map(id => known.indexOf(id));
 
         expect(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])), `The sections of ${slug} are out of order: ${page.order.join(', ')}`);
@@ -593,7 +595,7 @@ function championshipChecks(context) {
                 await as(browser, null);
                 await publicPages(browser, context, 'liga-e2e-2026', ['', 'rules', 'teams', 'standings', 'games', 'statistics'], 'The league');
 
-                await landing(browser, context, 'liga-e2e-2026', { banner: true, logo: true, watch: 1, teams: 4, captains: 4, participants: 16, stages: 1, podium: true, gallery: 4, countdown: false });
+                await landing(browser, context, 'liga-e2e-2026', { banner: true, logo: true, watch: 1, teams: 4, captains: 4, players: 16, participants: 0, bracket: 0, stages: 1, podium: true, gallery: 4, countdown: false });
 
                 await browser.open('/championships/liga-e2e-2026/statistics');
                 const rows = await browser.eval(`document.querySelectorAll('.championship-statistics tbody tr').length`);
@@ -716,7 +718,7 @@ function championshipChecks(context) {
                 await publicPages(browser, context, 'copa-mata-mata-e2e', ['', 'teams', 'bracket', 'games'], 'The cup');
                 await browser.open('/championships/copa-mata-mata-e2e');
                 expect(await browser.eval(`document.querySelectorAll('.championship-podium .podium-place').length`) === 3, 'The cup does not show the three places');
-                await landing(browser, context, 'copa-mata-mata-e2e', { banner: true, logo: true, watch: 2, teams: 4, captains: 4, participants: 16, stages: 1, podium: true, gallery: 3 });
+                await landing(browser, context, 'copa-mata-mata-e2e', { banner: true, logo: true, watch: 2, teams: 4, captains: 4, players: 16, participants: 0, bracket: 4, stages: 1, podium: true, gallery: 3 });
             }
         },
         {
@@ -820,7 +822,7 @@ function championshipChecks(context) {
                 expect(await browser.eval(`document.querySelectorAll('.bracket-round').length`) === 3, 'The bracket of six teams does not have three rounds');
                 expect(await browser.eval(`document.querySelectorAll('.bracket-round:first-child a.championship-series.status-bye').length`) === 2, 'The two best seeds do not have a bye');
                 await publicPages(browser, context, 'liga-com-mata-mata-e2e', ['', 'standings', 'bracket', 'draft'], 'The league with knockout');
-                await landing(browser, context, 'liga-com-mata-mata-e2e', { banner: false, logo: true, watch: 0, teams: 6, participants: 12, stages: 2, podium: false, gallery: 0, countdown: true });
+                await landing(browser, context, 'liga-com-mata-mata-e2e', { banner: false, logo: true, watch: 0, teams: 6, participants: 0, stages: 2, podium: false, gallery: 0, countdown: true });
                 expect(await browser.eval(`/^\\d{2}$/.test(document.querySelector('[data-countdown-seconds]').innerText.trim())`), 'The countdown does not show the seconds');
 
                 await as(browser, null, phone);

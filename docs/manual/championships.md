@@ -46,11 +46,13 @@ The first tab, **Overview**, is the page of the championship itself, read from t
 2. **Registration**, when the championship takes requests to join: see [Asking to join](#asking-to-join).
 3. **Where to watch**: buttons to the live stream and the videos, when the administration gave the links.
 4. **Games**: the next game, with a countdown to its date and the buttons **Series page** and **Add to calendar**, the other scheduled games and the latest results. **All games** opens the Games tab.
-5. **Teams**: each team with its captain and vice-captain. **Rosters** opens the Teams tab.
-6. **Participants**: the photo and the name of each player of the championship, each one linked to the page of the player.
+5. **Teams**: each team with all its players, the captain and the vice-captain marked. **Rosters** opens the Teams tab.
+6. **Participants**: the photo and the name of each player of the championship, each one linked to the page of the player, while some player has no team yet.
 7. **Format**: each stage in order, with its type, groups, best of and campaign rule, whether it is finished, in progress, up next or later, and how many series were played.
 8. **Podium**: the champion, the runner-up and the third place, when the championship is finished.
 9. **Gallery**: the photos and art of the championship; a click opens each one in full size.
+
+Once a knockout stage is built, the page opens with the **Bracket** instead: each round side by side (one under the other on a phone), each series with its teams, the score once it starts and its date, **Date to be agreed** with the deadline, **Bye** or **Waiting for the teams**, and a slot not known yet tells where its team comes from, such as **Winner of Team C vs Team B**. A click on a series opens a window with both teams and their players, who plays whom, the date and the games, with **Series page** and **Add to calendar**. Below come the Games, Where to watch and Teams, and About moves down, after the teams.
 
 A section without anything to show is left out. The other tabs go deeper:
 

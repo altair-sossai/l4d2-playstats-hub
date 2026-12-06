@@ -29,6 +29,7 @@ public static partial class AppConsts
     public const string ShortTimeFormat = "HH:mm";
     public const string ShortDateTimeFormat = "g";
     public const string ShortDateFormat = "d";
+    public const string WeekdayFormat = "ddd";
     public const int PaginationWindow = 2;
     public const int NavbarDesktopWidth = 768;
     public const int PlayerPickerPreviousNames = 5;

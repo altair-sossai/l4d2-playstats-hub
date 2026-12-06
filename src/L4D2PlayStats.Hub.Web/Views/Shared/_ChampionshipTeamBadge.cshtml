@@ -7,6 +7,10 @@
 {
     <img src="@flag" alt="" class="championship-team-badge" loading="lazy"/>
 }
+else if (team == null)
+{
+    <span class="championship-team-badge championship-team-badge-empty" aria-hidden="true">?</span>
+}
 else
 {
     <span class="championship-team-badge" style="--championship-hue: @ChampionshipBadges.Hue(Model.TeamId ?? 0)">@ChampionshipBadges.Initials(team?.Name, team?.Tag)</span>

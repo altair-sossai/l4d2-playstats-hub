@@ -694,5 +694,14 @@
   "The page updates by itself: there is no need to reload it.": "A página se atualiza sozinha: não é preciso recarregá-la.",
   "Live": "Ao vivo",
   "The teams of {0} are being formed right now": "{0}: as equipes estão sendo montadas agora",
-  "The captains are choosing their players live. Follow every pick as it happens.": "Os capitães estão escolhendo os jogadores em tempo real. Acompanhe cada escolha na hora em que ela acontece."
+  "The captains are choosing their players live. Follow every pick as it happens.": "Os capitães estão escolhendo os jogadores em tempo real. Acompanhe cada escolha na hora em que ela acontece.",
+  "Winner of {0} vs {1}": "Vencedor de {0} × {1}",
+  "Loser of {0} vs {1}": "Perdedor de {0} × {1}",
+  "To be defined": "A definir",
+  "Being played now": "Jogando agora",
+  "Date to be agreed": "Data a combinar",
+  "play by {0}": "jogar até {0}",
+  "{0} has a bye in this round and goes straight to the next one.": "{0} está de folga nesta fase e vai direto para a próxima.",
+  "The players appear once the team is known.": "Os jogadores aparecem quando a equipe for definida.",
+  "Click a game to see the teams, their players and the dates.": "Clique em um confronto para ver as equipes, os jogadores e as datas."
 }

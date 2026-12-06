@@ -46,11 +46,13 @@ La primera pestaña, **Visión general**, es la página del campeonato en sí, l
 2. **Inscripciones**, cuando el campeonato acepta solicitudes para participar: ver [Pedir participar](#pedir-participar).
 3. **Dónde ver**: botones a la transmisión y a los vídeos, cuando la administración dio los enlaces.
 4. **Juegos**: el próximo juego, con una cuenta regresiva hasta su fecha y los botones **Página de la serie** y **Añadir al calendario**, los otros juegos programados y los últimos resultados. **Todos los juegos** abre la pestaña Juegos.
-5. **Equipos**: cada equipo con su capitán y su vicecapitán. **Plantillas** abre la pestaña Equipos.
-6. **Participantes**: la foto y el nombre de cada jugador del campeonato, cada uno con el enlace a la página del jugador.
+5. **Equipos**: cada equipo con todos sus jugadores, con el capitán y el vicecapitán marcados. **Plantillas** abre la pestaña Equipos.
+6. **Participantes**: la foto y el nombre de cada jugador del campeonato, cada uno con el enlace a la página del jugador, mientras algún jugador todavía no tiene equipo.
 7. **Formato**: cada fase en orden, con su tipo, grupos, al mejor de y regla de campañas, si está finalizada, en curso, a continuación o después, y cuántas series se jugaron.
 8. **Podio**: el campeón, el subcampeón y el tercer puesto, cuando el campeonato terminó.
 9. **Galería**: las fotos y artes del campeonato; un clic abre cada una en tamaño grande.
+
+Cuando se arma una fase de eliminatoria, la página abre con el **Cuadro**: cada ronda lado a lado (una debajo de la otra en el celular), cada serie con sus equipos, el marcador cuando empieza y su fecha, **Fecha por acordar** con el plazo, **Pase directo** o **Esperando a los equipos**, y una plaza todavía sin definir dice de dónde viene su equipo, como **Ganador de Equipo C × Equipo B**. Un clic en una serie abre una ventana con los dos equipos y sus jugadores, quién juega contra quién, la fecha y los juegos, con **Página de la serie** y **Añadir al calendario**. Debajo vienen Juegos, Dónde ver y Equipos, y Acerca de baja después de los equipos.
 
 Una sección sin nada que mostrar se omite. Las otras pestañas van más a fondo:
 

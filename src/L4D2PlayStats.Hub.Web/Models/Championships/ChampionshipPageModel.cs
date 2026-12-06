@@ -73,7 +73,11 @@ public class ChampionshipPageModel
 
     public bool HasBracket => ChampionshipStages.WithBracket(Championship).Count > 0;
 
-    public bool HasDraft => Championship.DraftPicks.Count > 0 || Championship.Teams.Any(team => team.DraftPosition != null);
+    public ChampionshipStage? FeaturedBracket => ChampionshipStages.WithBracket(Championship).LastOrDefault();
+
+    public bool ShowsParticipants => Championship.Teams.Count == 0 || PlayersWithoutTeam.Count > 0;
+
+    public bool HasDraft =>Championship.DraftPicks.Count > 0 || Championship.Teams.Any(team => team.DraftPosition != null);
 
     public bool HasGames => ChampionshipStages.WithGames(Championship).Count > 0;
 
@@ -115,6 +119,18 @@ public class ChampionshipPageModel
     public string? GroupName(ChampionshipSeries series)
     {
         return ChampionshipStages.GroupName(StageOf(series), series);
+    }
+
+    public (ChampionshipSeries Series, bool Loser)? Source(ChampionshipSeries series, bool slotA)
+    {
+        var winner = AllSeries.FirstOrDefault(item => item.NextSeriesId == series.Id && item.NextSlotA == slotA);
+
+        if (winner != null)
+            return (winner, false);
+
+        var loser = AllSeries.FirstOrDefault(item => item.LoserNextSeriesId == series.Id && item.LoserNextSlotA == slotA);
+
+        return loser == null ? null : (loser, true);
     }
 
     public SeriesProgress Progress(ChampionshipSeries series)

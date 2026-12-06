@@ -46,11 +46,13 @@ A primeira aba, **Visão geral**, é a página do campeonato em si, lida de cima
 2. **Inscrições**, quando o campeonato aceita pedidos para participar: veja [Pedindo para participar](#pedindo-para-participar).
 3. **Onde assistir**: botões para a transmissão e os vídeos, quando a administração informou os links.
 4. **Jogos**: o próximo jogo, com uma contagem regressiva até a data e os botões **Página da série** e **Adicionar à agenda**, os outros jogos marcados e os últimos resultados. **Todos os jogos** abre a aba Jogos.
-5. **Equipes**: cada equipe com o capitão e o vice. **Elencos** abre a aba Equipes.
-6. **Participantes**: a foto e o nome de cada jogador do campeonato, cada um com o link para a página do jogador.
+5. **Equipes**: cada equipe com todos os jogadores, com o capitão e o vice marcados. **Elencos** abre a aba Equipes.
+6. **Participantes**: a foto e o nome de cada jogador do campeonato, cada um com o link para a página do jogador, enquanto algum jogador ainda está sem equipe.
 7. **Formato**: cada fase em ordem, com o tipo, os grupos, a melhor de e a regra das campanhas, se está finalizada, em andamento, a seguir ou depois, e quantas séries foram jogadas.
 8. **Pódio**: o campeão, o vice e o terceiro lugar, quando o campeonato terminou.
 9. **Galeria**: as fotos e artes do campeonato; um clique abre cada uma em tamanho grande.
+
+Depois que uma fase de mata-mata é montada, a página abre com a **Chave**: cada rodada lado a lado (uma embaixo da outra no celular), cada série com as equipes, o placar quando começa e a data, **Data a combinar** com o prazo, **Folga** ou **Aguardando as equipes**, e uma vaga ainda indefinida diz de onde vem a equipe, como **Vencedor de Equipe C × Equipe B**. Um clique em uma série abre uma janela com as duas equipes e os jogadores, quem joga contra quem, a data e os jogos, com **Página da série** e **Adicionar à agenda**. Abaixo vêm Jogos, Onde assistir e Equipes, e Sobre desce para depois das equipes.
 
 Uma seção sem nada para mostrar fica de fora. As outras abas vão mais a fundo:
 

@@ -1,0 +1,20 @@
+@model (ChampionshipPageModel Page, ChampionshipSeries Series, bool SlotA)
+@{
+    var teamId = Model.SlotA ? Model.Series.TeamAId : Model.Series.TeamBId;
+    var source = teamId == null ? Model.Page.Source(Model.Series, Model.SlotA) : null;
+}
+@if (teamId != null)
+{
+    @await Html.PartialAsync("_ChampionshipTeamName", (Model.Page, teamId))
+}
+else if (source is { } from && (from.Series.TeamAId != null || from.Series.TeamBId != null))
+{
+    var a = from.Series.TeamAId != null ? Model.Page.TeamName(from.Series.TeamAId) : "?";
+    var b = from.Series.TeamBId != null ? Model.Page.TeamName(from.Series.TeamBId) : "?";
+
+    <span class="bracket-slot-source">@(from.Loser ? L["Loser of {0} vs {1}", a, b] : L["Winner of {0} vs {1}", a, b])</span>
+}
+else
+{
+    <span class="bracket-slot-source">@L["To be defined"]</span>
+}

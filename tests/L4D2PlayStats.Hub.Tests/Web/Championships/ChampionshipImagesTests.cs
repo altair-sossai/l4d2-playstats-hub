@@ -272,7 +272,7 @@ public class ChampionshipImagesTests
     }
 
     [TestMethod]
-    public async Task TheLandingShowsTheWatchLinksTheNextGameTheTeamsTheParticipantsTheFormatAndThePodium()
+    public async Task TheLandingShowsTheBracketTheWatchLinksTheNextGameTheRostersTheFormatAndThePodium()
     {
         using var factory = await ChampionshipWeb.FactoryAsync();
         using var visitor = factory.Client();
@@ -328,7 +328,12 @@ public class ChampionshipImagesTests
         Assert.Contains(">BT</span>", landing);
         Assert.Contains("Alpha Wolves", landing);
         Assert.Contains($"href=\"/player/{FirstPlayer}\"", landing);
-        Assert.AreEqual(4, Regex.Matches(landing, "class=\"championship-person\"").Count);
+        Assert.DoesNotContain("id=\"participants\"", landing);
+        Assert.AreEqual(4, Regex.Matches(landing[landing.IndexOf("id=\"teams\"", StringComparison.Ordinal)..], "class=\"player-chip-avatar\"").Count);
+        Assert.IsLessThan(landing.IndexOf("id=\"about\"", StringComparison.Ordinal), landing.IndexOf("id=\"bracket\"", StringComparison.Ordinal));
+        Assert.Contains($"data-details=\"#series-details-{seriesId}\"", landing);
+        Assert.Contains($"<template id=\"series-details-{seriesId}\">", landing);
+        Assert.Contains("id=\"details-modal\"", landing);
         Assert.Contains("championship-stage state-running", landing);
         Assert.DoesNotContain("id=\"podium\"", landing);
         Assert.DoesNotContain("id=\"gallery\"", landing);
