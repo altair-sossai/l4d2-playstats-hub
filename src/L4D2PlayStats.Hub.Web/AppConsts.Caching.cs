@@ -15,6 +15,8 @@ public static partial class AppConsts
     public const string PageCacheThemeKey = "theme";
     public const string PageCacheInGameKey = "ingame";
     public const string PageCacheDataKey = "data";
+    public const string PageCacheDraftKey = "draft";
+    public const string PageCacheDraftSeparator = ",";
     public static readonly string[] PageCacheRefusedCacheControls = ["no-store", "no-cache", "private"];
     public const string StaticFileVersionParameter = "v";
     public const string VersionedStaticFileCacheControl = "public, max-age=31536000, immutable";

@@ -1,0 +1,234 @@
+@model ChampionshipDraftBoardModel
+@{
+    var championship = Model.Championship;
+    var view = Model.Page;
+    var onTheClock = Model.OnTheClock;
+    var next = Model.Next;
+    var order = Model.Order;
+    var free = Model.Free;
+    var captainMode = Model.PickUrl != null;
+    var pagination = PaginationModel.Of(free, Model.FreePageUrl);
+    var picks = Model.Picks;
+}
+
+<div class="draft-board@(Model.Live ? " draft-board-live" : "")" data-draft-live="@(Model.Live ? "true" : "false")" data-draft-mine="@(Model.Mine ? "true" : "false")" data-draft-pick="@Model.PickNumber">
+    <div class="draft-status">
+        @if (Model.Live)
+        {
+            <span class="draft-live"><span class="draft-live-dot" aria-hidden="true"></span> @L["Happening live"]</span>
+        }
+        else if (Model.Complete)
+        {
+            <span class="draft-done"><span class="glyphicon glyphicon-ok"></span> @L["The draft is complete."]</span>
+        }
+        else
+        {
+            <span class="draft-waiting"><span class="glyphicon glyphicon-hourglass"></span> @L["The administration has not drawn the order of the draft yet."]</span>
+        }
+        <span class="draft-status-facts">
+            <span>@L["Method"]: <strong>@ChampionshipTexts.DraftMethod(L, championship.DraftMethod)</strong></span>
+            <span>@L["{0} teams of {1} players", championship.Teams.Count, championship.RosterSize]</span>
+            @if (Model.Live)
+            {
+                <span>@L["Pick {0} of {1}", Model.PickNumber, Model.TotalPicks]</span>
+                <span>@L["Round {0} of {1}", Model.Round(Model.PickNumber), Model.Rounds]</span>
+            }
+        </span>
+    </div>
+
+    @if (captainMode)
+    {
+        if (Model.Mine)
+        {
+            <div class="alert alert-success draft-your-turn"><span class="glyphicon glyphicon-hand-right"></span> <strong>@L["It is the turn of your team."]</strong> @L["Choose a player below."]</div>
+        }
+        else if (onTheClock != null)
+        {
+            <div class="alert alert-info"><span class="glyphicon glyphicon-hourglass"></span> @L["Now it is the turn of {0}. Your team chooses when its turn comes.", onTheClock.Name]</div>
+        }
+    }
+
+    @if (onTheClock != null)
+    {
+        <div class="draft-turns">
+            <div class="draft-turn draft-turn-now">
+                <div class="draft-turn-label">@L["Choosing now"]</div>
+                <div class="draft-turn-team">@await Html.PartialAsync("_ChampionshipTeamName", (view, (int?)onTheClock.Id))</div>
+                @if (onTheClock.CaptainCommunityId is { } nowCaptain)
+                {
+                    <div class="draft-turn-captain">@await Html.PartialAsync("_PlayerChip", new PlayerChipModel(nowCaptain, DisplayNames.Apply(nowCaptain, view.PlayerName(nowCaptain)), false))</div>
+                }
+            </div>
+            <div class="draft-turn draft-turn-next">
+                <div class="draft-turn-label">@L["Next to choose"]</div>
+                @if (next != null)
+                {
+                    <div class="draft-turn-team">@await Html.PartialAsync("_ChampionshipTeamName", (view, (int?)next.Id))</div>
+                    @if (next.CaptainCommunityId is { } nextCaptain)
+                    {
+                        <div class="draft-turn-captain">@await Html.PartialAsync("_PlayerChip", new PlayerChipModel(nextCaptain, DisplayNames.Apply(nextCaptain, view.PlayerName(nextCaptain)), false))</div>
+                    }
+                }
+                else
+                {
+                    <div class="draft-turn-team text-muted">@L["This is the last pick."]</div>
+                }
+            </div>
+        </div>
+        @if (Model.Queue.Count > 2)
+        {
+            <ol class="draft-queue" aria-label="@L["Next picks"]">
+                <li class="draft-queue-title">@L["Next picks"]:</li>
+                @for (var index = 0; index < Model.Queue.Count; index++)
+                {
+                    <li class="@(index == 0 ? "draft-queue-now" : null)"><span class="draft-queue-number">@(Model.PickNumber + index)</span> @Model.Queue[index].Name</li>
+                }
+            </ol>
+        }
+    }
+
+    <div class="row draft-columns@(captainMode ? " draft-columns-captain" : "")">
+        <div class="@(captainMode ? "col-md-7" : "col-md-8")">
+            <h4 class="championship-section-title">@L["Teams"]</h4>
+            <div class="draft-teams">
+                @foreach (var team in order.Count == championship.Teams.Count ? order : view.Teams)
+                {
+                    var members = Model.Members(team);
+                    var state = team.Id == onTheClock?.Id ? "draft-team-now" : team.Id == next?.Id ? "draft-team-next" : null;
+
+                    <div class="draft-team @state@(team.Id == Model.Team?.Id ? " draft-team-mine" : "")">
+                        <div class="draft-team-head">
+                            @if (team.DraftPosition != null)
+                            {
+                                <span class="draft-team-position" title="@L["Order of the captains"]">@team.DraftPosition</span>
+                            }
+                            <span class="draft-team-name">@await Html.PartialAsync("_ChampionshipTeamName", (view, (int?)team.Id))</span>
+                            <span class="draft-team-count">@members.Count / @championship.RosterSize</span>
+                        </div>
+                        @if (team.Id == onTheClock?.Id)
+                        {
+                            <div class="draft-team-state draft-team-state-now">@L["Choosing now"]</div>
+                        }
+                        else if (team.Id == next?.Id)
+                        {
+                            <div class="draft-team-state">@L["Next to choose"]</div>
+                        }
+                        @if (team.Id == Model.Team?.Id)
+                        {
+                            <div class="draft-team-state draft-team-state-mine">@L["Your team"]</div>
+                        }
+                        <ul class="draft-team-members">
+                            @foreach (var communityId in members)
+                            {
+                                var pick = Model.PickOf(communityId);
+
+                                <li>
+                                    <img src="@AppConsts.AvatarUrl@communityId" alt="" class="draft-avatar" loading="lazy" onerror="imgOnError(this)"/>
+                                    <span class="draft-member-name">@DisplayNames.Apply(communityId, view.PlayerName(communityId))</span>
+                                    @if (communityId == team.CaptainCommunityId)
+                                    {
+                                        <span class="label label-warning">@L["Captain"]</span>
+                                    }
+                                    else if (pick != null)
+                                    {
+                                        <span class="draft-member-pick" title="@L["Pick {0} of {1}", pick.Value, Model.TotalPicks]">#@pick</span>
+                                    }
+                                </li>
+                            }
+                            @for (var slot = members.Count; slot < championship.RosterSize; slot++)
+                            {
+                                <li class="draft-team-slot">@L["Open place"]</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="draft-col-free @(captainMode ? "col-md-5" : "col-md-4")">
+            <h4 class="championship-section-title">@L["Players without a team"] <span class="badge">@free.TotalItems</span></h4>
+            @if (free.TotalItems == 0)
+            {
+                <div class="admin-list">
+                    <div class="admin-empty">@L["Every player is in a team."]</div>
+                </div>
+            }
+            else
+            {
+                <table class="table table-striped table-hover table-bordered table-condensed admin-table draft-free">
+                    <thead>
+                    <tr>
+                        <th>@L["Player"]</th>
+                        <th class="text-center">@L["Hours"]</th>
+                        @if (Model.CanPick)
+                        {
+                            <th></th>
+                        }
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var communityId in free.Items)
+                    {
+                        var hours = view.Hours(communityId);
+                        var name = DisplayNames.Apply(communityId, view.PlayerName(communityId));
+
+                        <tr>
+                            <td class="vertical-align-middle">
+                                @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(communityId, name, true, true))
+                            </td>
+                            <td class="text-center vertical-align-middle">@(hours == null ? "—" : Display.Number(hours.Value))</td>
+                            @if (Model.CanPick)
+                            {
+                                <td class="text-center vertical-align-middle slim">
+                                    <form method="post" asp-antiforgery="true" action="@Model.PickUrl" data-confirm="@L["Choose {0} for your team?", name]">
+                                        <input type="hidden" name="communityId" value="@communityId"/>
+                                        <button class="btn btn-xs btn-success" type="submit">
+                                            <span class="glyphicon glyphicon-ok"></span> @L["Choose"]
+                                        </button>
+                                    </form>
+                                </td>
+                            }
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                @await Html.PartialAsync("_Pagination", pagination)
+            }
+
+            <h4 class="championship-section-title">@L["Picks"]</h4>
+            @if (picks.Count == 0)
+            {
+                <p class="text-muted">@L["No pick yet."]</p>
+            }
+            else
+            {
+                <table class="table table-striped table-bordered table-condensed admin-table draft-picks">
+                    <thead>
+                    <tr>
+                        <th class="text-center">#</th>
+                        @if (order.Count > 0)
+                        {
+                            <th class="text-center">@L["Round"]</th>
+                        }
+                        <th>@L["Team"]</th>
+                        <th>@L["Player"]</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var pick in picks)
+                    {
+                        <tr class="@(pick.TeamId == Model.Team?.Id ? "info" : null)">
+                            <td class="text-center slim">@pick.Number</td>
+                            @if (order.Count > 0)
+                            {
+                                <td class="text-center slim">@Model.Round(pick.Number)</td>
+                            }
+                            <td>@await Html.PartialAsync("_ChampionshipTeamName", (view, (int?)pick.TeamId))</td>
+                            <td>@DisplayNames.Apply(pick.CommunityId, view.PlayerName(pick.CommunityId))</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

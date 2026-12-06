@@ -1,6 +1,7 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Web.Infrastructure.InGame;
+using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
@@ -10,7 +11,7 @@ namespace L4D2PlayStats.Hub.Web.Infrastructure.Caching;
 
 public class PageCachePolicy : IOutputCachePolicy
 {
-    public ValueTask CacheRequestAsync(OutputCacheContext context, CancellationToken cancellation)
+    public async ValueTask CacheRequestAsync(OutputCacheContext context, CancellationToken cancellation)
     {
         var httpContext = context.HttpContext;
         var cacheable = IsCacheable(httpContext);
@@ -27,7 +28,8 @@ public class PageCachePolicy : IOutputCachePolicy
         context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheInGameKey] = InGameBrowser.IsInGame(httpContext).ToString(CultureInfo.InvariantCulture);
         context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheDataKey] = httpContext.RequestServices.GetRequiredService<HubState>().DataVersion.ToString(CultureInfo.InvariantCulture);
 
-        return ValueTask.CompletedTask;
+        if (cacheable)
+            context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheDraftKey] = await LiveDraftsAsync(httpContext, cancellation);
     }
 
     public ValueTask ServeFromCacheAsync(OutputCacheContext context, CancellationToken cancellation)
@@ -72,6 +74,13 @@ public class PageCachePolicy : IOutputCachePolicy
         var cacheControl = response.Headers.CacheControl.ToString();
 
         return !AppConsts.PageCacheRefusedCacheControls.Any(directive => cacheControl.Contains(directive, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static async Task<string> LiveDraftsAsync(HttpContext httpContext, CancellationToken cancellation)
+    {
+        var drafts = await httpContext.RequestServices.GetRequiredService<IDraftBannerService>().LiveAsync(cancellation);
+
+        return string.Join(AppConsts.PageCacheDraftSeparator, drafts.Select(draft => draft.Id.ToString(CultureInfo.InvariantCulture)));
     }
 
     private static string Theme(HttpRequest request)

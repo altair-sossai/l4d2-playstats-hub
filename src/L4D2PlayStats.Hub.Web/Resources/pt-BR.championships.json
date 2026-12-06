@@ -680,5 +680,19 @@
   "{0} was cancelled.": "{0} foi cancelado.",
   "{0} won the series against {1} by walkover in {2}.": "{0} venceu a série contra {1} por W.O. em {2}.",
   "{0} won the series against {1} in {2}.": "{0} venceu a série contra {1} em {2}.",
-  "{0}/{1} players": "{0}/{1} jogadores"
+  "{0}/{1} players": "{0}/{1} jogadores",
+  "Happening live": "Acontecendo em tempo real",
+  "{0} teams of {1} players": "{0} equipes de {1} jogadores",
+  "Pick {0} of {1}": "Escolha {0} de {1}",
+  "Round {0} of {1}": "Rodada {0} de {1}",
+  "Choosing now": "Escolhendo agora",
+  "Next to choose": "Próximo a escolher",
+  "This is the last pick.": "Esta é a última escolha.",
+  "Next picks": "Próximas escolhas",
+  "Open place": "Vaga aberta",
+  "Your turn!": "Sua vez!",
+  "The page updates by itself: there is no need to reload it.": "A página se atualiza sozinha: não é preciso recarregá-la.",
+  "Live": "Ao vivo",
+  "The teams of {0} are being formed right now": "{0}: as equipes estão sendo montadas agora",
+  "The captains are choosing their players live. Follow every pick as it happens.": "Os capitães estão escolhendo os jogadores em tempo real. Acompanhe cada escolha na hora em que ela acontece."
 }

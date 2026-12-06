@@ -58,7 +58,7 @@ A section without anything to show is left out. The other tabs go deeper:
 |---|---|
 | Rules | The rules written by the administration, in the language of the page when there is a translation. |
 | Teams | Each team with its flag, captain, vice-captain and players, with the hours of Left 4 Dead 2 of each one. |
-| Draft | The order of the captains and every pick, when the teams were formed by a draft, a roulette or pots. |
+| Draft | The order of the captains and every pick, when the teams were formed by a draft, a roulette or pots. During a snake or linear draft it is live: a red **Happening live** mark, the team choosing now and the next one with their captains, the next picks, each team with its players and open places, the players still free and the picks so far, all updated by themselves as each captain chooses, with no need to reload. |
 | Standings | The table of each round robin stage and group, with the teams that move on to the next stage marked in green. |
 | Bracket | The bracket of each knockout stage, round by round, with the third place series when there is one. |
 | Games | Every series by stage and round, with its date, its deadline and its result. |
@@ -99,7 +99,7 @@ The captain area starts with the list of what your team has to do, each one a li
 | Tab | What you do there |
 |---|---|
 | Team | **Change name, tag or flag** sends a new name, tag or flag (a square image, ideally 1024 × 1024 pixels, PNG, JPG, WEBP or GIF up to 2 MB) for approval. Until the administration approves it, the page says it is waiting and the other players keep seeing the current ones; **Withdraw the change** takes it back. When the administration refuses it, the reason appears here. **Remove the flag** takes the flag off at once. The table lists the players of the team, and the captain makes one of them the vice-captain or removes the vice-captain. |
-| Draft | In a snake or linear draft, the order of the captains, the picks made and the players without a team. When it is the turn of your team, **Choose** puts the player in your team and the next team chooses. There is no time limit and nothing happens live: each captain chooses when they can, on the same day or the next. |
+| Draft | In a snake or linear draft, the order of the captains, the picks made and the players without a team. When it is the turn of your team, **Choose** puts the player in your team and the next team chooses. There is no time limit: each captain chooses when they can, on the same day or the next. The tab updates by itself when another captain chooses, so it can stay open; when the turn of your team comes while the tab is in the background, its title blinks **Your turn!**. |
 | Series | Each series of your team, with its date and status. **Dates** lists the proposals of both teams: propose a date (your proposal is already accepted by your team), and accept or refuse the ones of the other team. When both teams accept the same date, the series is scheduled. A confirmed date cannot be deleted by the teams. Each team can have at most 5 dates waiting for an answer, and a date that has passed can only be refused. **Veto** (when the stage has vetoes) vetoes one campaign before the first game: it is not chosen nor drawn in the series, and cannot be changed. **Campaigns** (when the teams choose them) chooses the campaign of the games of your turn: the best seed the first game, the other team the second, and so on; the decider is drawn only when it is needed. |
 
 ![The Team tab of the captain area](../images/en/championship-captain-team.webp)
@@ -170,7 +170,7 @@ The tab warns when teams are waiting for approval. A player can only be in one t
 
 ![The draft, with the team on the clock](../images/en/admin-championship-draft.webp)
 
-The buttons at the top follow the method chosen in the settings, and **Undo the last pick** and **Reset the draft** take the picks back. Every pick appears on the public Draft page.
+The buttons at the top follow the method chosen in the settings, and **Undo the last pick** and **Reset the draft** take the picks back. Every pick appears on the public Draft page at once. From the draw of the order until the last place is filled, every page of the site shows a banner, to everyone signed in or not, saying the teams are being formed and inviting to **Follow live** on the Draft page; each visitor can close it with the ×.
 
 | Method | How it works |
 |---|---|

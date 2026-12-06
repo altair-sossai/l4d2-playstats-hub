@@ -97,6 +97,9 @@ builder.Services.AddHostedService<NotificationCleanupBackgroundService>();
 builder.Services.AddHostedService<BanReportBackgroundService>();
 builder.Services.AddSingleton<LiveWatchers>();
 builder.Services.AddSingleton<LiveNotifier>();
+builder.Services.AddHostedService<DraftPushBackgroundService>();
+builder.Services.AddSingleton<DraftWatchers>();
+builder.Services.AddSingleton<DraftNotifier>();
 builder.Services.AddSignalR();
 
 builder.Services

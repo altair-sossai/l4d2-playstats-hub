@@ -58,7 +58,7 @@ Uma seção sem nada para mostrar fica de fora. As outras abas vão mais a fundo
 |---|---|
 | Regras | As regras escritas pela administração, no idioma da página quando há tradução. |
 | Equipes | Cada equipe com bandeira, capitão, vice e jogadores, com as horas de Left 4 Dead 2 de cada um. |
-| Draft | A ordem dos capitães e cada escolha, quando as equipes foram formadas por draft, roleta ou potes. |
+| Draft | A ordem dos capitães e cada escolha, quando as equipes foram formadas por draft, roleta ou potes. Durante um draft em serpentina ou em linha ela é ao vivo: uma marca vermelha **Acontecendo em tempo real**, a equipe escolhendo agora e a próxima com seus capitães, as próximas escolhas, cada equipe com seus jogadores e vagas abertas, os jogadores ainda livres e as escolhas feitas, tudo atualizado sozinho a cada escolha de um capitão, sem precisar recarregar. |
 | Classificação | A tabela de cada fase de pontos corridos e de cada grupo, com as equipes que avançam para a próxima fase marcadas em verde. |
 | Chave | A chave de cada fase de mata-mata, rodada a rodada, com a disputa de terceiro lugar quando existe. |
 | Jogos | Todas as séries por fase e rodada, com a data, o prazo e o resultado. |
@@ -99,7 +99,7 @@ A área do capitão começa com a lista do que sua equipe tem a fazer, cada item
 | Aba | O que você faz nela |
 |---|---|
 | Equipe | **Alterar nome, sigla ou bandeira** envia um novo nome, sigla ou bandeira (uma imagem quadrada, de preferência 1024 × 1024 pixels, PNG, JPG, WEBP ou GIF de até 2 MB) para aprovação. Até a administração aprovar, a página avisa que está aguardando e os outros jogadores continuam vendo os atuais; **Retirar a alteração** desfaz o envio. Quando a administração recusa, o motivo aparece aqui. **Remover a bandeira** tira a bandeira na hora. A tabela lista os jogadores da equipe, e o capitão torna um deles o vice-capitão ou tira o vice-capitão. |
-| Draft | Num draft em serpentina ou em linha, a ordem dos capitães, as escolhas feitas e os jogadores sem equipe. Quando é a vez da sua equipe, **Escolher** coloca o jogador na sua equipe e a próxima equipe escolhe. Não há limite de tempo e nada acontece ao vivo: cada capitão escolhe quando pode, no mesmo dia ou no seguinte. |
+| Draft | Num draft em serpentina ou em linha, a ordem dos capitães, as escolhas feitas e os jogadores sem equipe. Quando é a vez da sua equipe, **Escolher** coloca o jogador na sua equipe e a próxima equipe escolhe. Não há limite de tempo: cada capitão escolhe quando pode, no mesmo dia ou no seguinte. A aba se atualiza sozinha quando outro capitão escolhe, então pode ficar aberta; quando chega a vez da sua equipe com a aba em segundo plano, o título dela pisca **Sua vez!**. |
 | Séries | Cada série da sua equipe, com a data e o status. **Datas** lista as propostas das duas equipes: proponha uma data (sua proposta já sai aceita pela sua equipe) e aceite ou recuse as da outra equipe. Quando as duas equipes aceitam a mesma data, a série fica marcada. Uma data confirmada não pode ser excluída pelas equipes. Cada equipe pode ter no máximo 5 datas esperando resposta, e uma data que já passou só pode ser recusada. **Vetar** (quando a fase tem vetos) veta uma campanha antes do primeiro jogo: ela não é escolhida nem sorteada na série, e o veto não pode ser mudado. **Campanhas** (quando as equipes escolhem) escolhe a campanha dos jogos da vez da sua equipe: a melhor cabeça de chave o primeiro jogo, a outra equipe o segundo, e assim por diante; o desempate é sorteado só quando é necessário. |
 
 ![A aba Equipe da área do capitão](../images/pt/championship-captain-team.webp)
@@ -170,7 +170,7 @@ A aba avisa quando há equipes aguardando aprovação. Um jogador só pode estar
 
 ![O draft, com a equipe da vez](../images/pt/admin-championship-draft.webp)
 
-Os botões no topo seguem o método escolhido nas configurações, e **Desfazer a última escolha** e **Recomeçar o draft** desfazem as escolhas. Cada escolha aparece na página pública do Draft.
+Os botões no topo seguem o método escolhido nas configurações, e **Desfazer a última escolha** e **Recomeçar o draft** desfazem as escolhas. Cada escolha aparece na hora na página pública do Draft. Do sorteio da ordem até a última vaga ser preenchida, todas as páginas do site mostram um banner, para todos, logados ou não, dizendo que as equipes estão sendo montadas e convidando a **Acompanhe ao vivo** na página do Draft; cada visitante pode fechá-lo no ×.
 
 | Método | Como funciona |
 |---|---|

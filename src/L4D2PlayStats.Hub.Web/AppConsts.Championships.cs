@@ -57,6 +57,17 @@ public static partial class AppConsts
     public const string ChampionshipCaptainTeamTab = "team";
     public const string ChampionshipCaptainDraftTab = "draft";
     public const string ChampionshipCaptainSeriesTab = "series";
+    public const string ChampionshipDraftBoardPath = "draft/board";
+    public const int ChampionshipDraftQueueSize = 6;
+    public const string DraftHubGroupPrefix = "draft:";
+    public const string DraftHubChangedMethod = "draftChanged";
+    public const int DraftPushIntervalInMilliseconds = 1000;
+    public const int DraftPageSafetyRefreshInMilliseconds = 30000;
+    public const int DraftPagePollInMilliseconds = 5000;
+    public const int DraftPageRequestTimeoutInMilliseconds = 10000;
+    public const int DraftBannerCacheInSeconds = 5;
+    public const int DraftBannerHiddenHours = 6;
+    public const string DraftBannerCacheKey = "draft-banner";
     public const string ChampionshipFlagUnsupportedMessage = "The flag must be a PNG, JPG, WEBP or GIF image.";
     public const string ChampionshipFlagTooLargeMessage = "The flag is too large: the limit is 2 MB.";
     public const int ChampionshipGameCloseIntervalInSeconds = 60;

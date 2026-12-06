@@ -1,0 +1,278 @@
+.draft-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin: 4px 0 14px;
+}
+
+.draft-status-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    opacity: .85;
+}
+
+.draft-live,
+.draft-done,
+.draft-waiting {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+.draft-live {
+    border: 1px solid rgba(217, 83, 79, .7);
+    background: rgba(217, 83, 79, .16);
+    color: #ff6b66;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.draft-done {
+    border: 1px solid rgba(92, 184, 92, .6);
+    background: rgba(92, 184, 92, .14);
+}
+
+.draft-waiting {
+    border: 1px solid rgba(240, 173, 78, .6);
+    background: rgba(240, 173, 78, .14);
+}
+
+.draft-turns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.draft-turn {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid rgba(128, 128, 128, .35);
+    border-radius: 6px;
+    background: rgba(128, 128, 128, .08);
+}
+
+.draft-turn-now {
+    border-color: rgba(240, 173, 78, .8);
+    background: linear-gradient(110deg, rgba(240, 173, 78, .22), rgba(217, 83, 79, .10));
+    box-shadow: 0 0 16px rgba(240, 173, 78, .18);
+}
+
+.draft-turn-label {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    opacity: .75;
+}
+
+.draft-turn-team {
+    margin: 2px 0 4px;
+    font-size: 20px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.draft-turn-captain .player-chip-avatar,
+.draft-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+.draft-queue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+    .draft-queue li {
+        padding: 2px 10px;
+        border: 1px solid rgba(128, 128, 128, .35);
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .draft-queue .draft-queue-title {
+        padding-left: 0;
+        border: 0;
+        opacity: .75;
+    }
+
+    .draft-queue .draft-queue-now {
+        border-color: rgba(240, 173, 78, .8);
+        font-weight: bold;
+    }
+
+.draft-queue-number {
+    margin-right: 4px;
+    opacity: .7;
+}
+
+.draft-teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.draft-team {
+    padding: 10px 12px;
+    border: 1px solid rgba(128, 128, 128, .35);
+    border-radius: 6px;
+    background: rgba(128, 128, 128, .06);
+}
+
+.draft-team-now {
+    border-color: rgba(240, 173, 78, .9);
+    box-shadow: 0 0 0 1px rgba(240, 173, 78, .6), 0 0 18px rgba(240, 173, 78, .25);
+}
+
+.draft-team-next {
+    border-color: rgba(91, 192, 222, .7);
+}
+
+.draft-team-mine {
+    background: rgba(51, 122, 183, .12);
+}
+
+.draft-team-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+}
+
+.draft-team-position {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    background: rgba(128, 128, 128, .25);
+    font-size: 12px;
+}
+
+.draft-team-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.draft-team-count {
+    flex: none;
+    font-size: 12px;
+    opacity: .75;
+}
+
+.draft-team-state {
+    display: inline-block;
+    margin: 6px 6px 0 0;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(91, 192, 222, .2);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.draft-team-state-now {
+    background: rgba(240, 173, 78, .3);
+}
+
+.draft-team-state-mine {
+    background: rgba(51, 122, 183, .35);
+}
+
+.draft-team-members {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .draft-team-members li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 30px;
+        padding: 3px 0;
+        border-top: 1px solid rgba(128, 128, 128, .2);
+    }
+
+.draft-member-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.draft-member-pick {
+    flex: none;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.draft-team-members .draft-team-slot {
+    justify-content: center;
+    margin-top: 4px;
+    border: 1px dashed rgba(128, 128, 128, .45);
+    border-radius: 5px;
+    font-size: 12px;
+    opacity: .6;
+}
+
+.draft-free .player-chip-avatar {
+    border-radius: 5px;
+}
+
+@media (max-width: 767px) {
+    .draft-turn-team {
+        font-size: 17px;
+    }
+
+    .draft-teams {
+        grid-template-columns: 1fr;
+    }
+}
+
+.draft-columns-captain {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+    .draft-columns-captain:before,
+    .draft-columns-captain:after {
+        display: none;
+    }
+
+    .draft-columns-captain > [class*="col-"] {
+        width: 100%;
+    }
+
+    .draft-columns-captain .draft-col-free {
+        order: -1;
+    }
+
+@media (min-width: 992px) {
+    .draft-columns-captain > .col-md-7 {
+        width: 58.33333333%;
+    }
+
+    .draft-columns-captain > .col-md-5 {
+        width: 41.66666667%;
+    }
+}

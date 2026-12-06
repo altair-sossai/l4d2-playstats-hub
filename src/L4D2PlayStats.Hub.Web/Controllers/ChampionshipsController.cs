@@ -92,6 +92,35 @@ public class ChampionshipsController(
         return Page(slug, AppConsts.ChampionshipOverviewTab, cancellationToken);
     }
 
+    [HttpGet(AppConsts.ChampionshipsUrl + "/{slug}/" + AppConsts.ChampionshipDraftTab)]
+    public async Task<IActionResult> Draft(string slug, int freePage = 1, CancellationToken cancellationToken = default)
+    {
+        var board = await DraftBoardAsync(slug, freePage, cancellationToken);
+
+        return board == null ? NotFound() : View(board);
+    }
+
+    [HttpGet(AppConsts.ChampionshipsUrl + "/{slug}/" + AppConsts.ChampionshipDraftBoardPath)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> DraftBoard(string slug, int freePage = 1, CancellationToken cancellationToken = default)
+    {
+        var board = await DraftBoardAsync(slug, freePage, cancellationToken);
+
+        return board == null ? NotFound() : PartialView("_DraftBoard", board);
+    }
+
+    private async Task<ChampionshipDraftBoardModel?> DraftBoardAsync(string slug, int freePage, CancellationToken cancellationToken)
+    {
+        var championship = await FindAsync(slug, cancellationToken);
+
+        if (championship == null)
+            return null;
+
+        var page = await viewService.PageAsync(championship, AppConsts.ChampionshipDraftTab, null, cancellationToken);
+
+        return ChampionshipDraftBoardModel.Create(page, null, freePage, number => QueryUrl.Build(ChampionshipUrls.Draft(championship.Slug), (AppConsts.ChampionshipFreePageQuery, number)), null);
+    }
+
     [HttpGet(AppConsts.ChampionshipsUrl + "/{slug}/{tab}")]
     public Task<IActionResult> Tab(string slug, string tab, CancellationToken cancellationToken)
     {

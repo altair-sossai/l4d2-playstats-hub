@@ -22,6 +22,7 @@ public static partial class AppConsts
     public const char ChampionshipTiebreakerSeparator = ',';
     public const int ChampionshipMaxTeams = 64;
     public const int ChampionshipMaxRoster = 20;
+    public const string ChampionshipDraftGatePrefix = "championship-draft:";
     public const int ChampionshipMaxPlayersPerGame = 8;
     public const int ChampionshipDefaultPlayersPerGame = 4;
     public const int ChampionshipMaxBestOf = 7;
