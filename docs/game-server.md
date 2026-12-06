@@ -250,7 +250,7 @@ Both answer `401` when the key is missing or wrong, or when none was generated, 
 
 ## The ranking inside the game
 
-`!ranking` opens the ranking of the home page of the site in the game's own browser; `ranking_motd_path "/ingame"` opens a simpler, compact version instead. `!comandos` and `!commands` open the commands page of that compact version, `/ingame/commands` (`ranking_commands_path`). Pages opened from the game do not show the invitation to vote in the community ranking. That browser is from 2012 and is not expected to open current HTTPS sites, so give it a plain HTTP address of your site in `cfg/playstats.cfg`:
+`!ranking` opens the ranking of the home page of the site in the game's own browser, and `!comandos` and `!commands` open the Commands page of the site, `/commands` (`ranking_commands_path`). Pages opened from the game do not show the invitation to vote in the community ranking. That browser is from 2012 and is not expected to open current HTTPS sites, so give it a plain HTTP address of your site in `cfg/playstats.cfg`:
 
 ```text
 playstats_ingame_url "http://203.0.113.10:5080"

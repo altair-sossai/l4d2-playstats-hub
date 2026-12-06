@@ -94,7 +94,7 @@ Medido contra un servidor HTTP sin cifrar en la misma máquina.
 
 La compilación del juego usada en la prueba se cerró sola antes de que la página llegara a estos dos grupos, por un motivo ajeno al navegador.
 
-- **HTTPS.** Un navegador de 2012 es anterior a las versiones de TLS que exigen los servidores actuales, así que se espera que las páginas HTTPS fallen. La configuración de producción lo respalda: el plugin abre el ranking por HTTP sin cifrar. Hasta que se mida, las páginas dentro del juego deberían ser accesibles por HTTP.
+- **HTTPS.** Un navegador de 2012 es anterior a las versiones de TLS que exigen los servidores actuales, así que se espera que las páginas HTTPS fallen. La configuración de producción lo respalda: el plugin abre el ranking por HTTP sin cifrar. Hasta que se mida, las páginas que se abren dentro del juego deberían ser accesibles por HTTP.
 - **Carga de bibliotecas reales.** En la prueba no se cargó ninguna biblioteca. La siguiente sección saca sus conclusiones de las mediciones de arriba y de la sintaxis encontrada en el archivo publicado de cada biblioteca.
 
 ## Qué significa esto para el front-end
@@ -121,9 +121,9 @@ La compilación del juego usada en la prueba se cerró sola antes de que la pág
 - Servida por HTTP sin cifrar.
 - Las actualizaciones en vivo pueden usar polling, Server-Sent Events o WebSocket, pero el código del cliente tiene que ser ES5 escrito a mano.
 
-**El enfoque adoptado:** dos capas en lugar de limitar todo el sitio a 2012.
+**El enfoque adoptado:** un solo sitio, sin páginas aparte para el juego.
 
 - El sitio principal mantiene la base del sitio que reemplaza: Bootstrap 3 y jQuery, que se sabe que funcionan dentro del juego, con Chart.js y diffDOM.
-- Cuatro páginas para el juego viven bajo `/ingame`: el ranking de la temporada, el resumen del jugador que abrió el panel, las últimas partidas y los comandos del servidor. Siguen las reglas de arriba. `!comandos` y `!commands` abren la página de comandos, y `!ranking` abre la página del ranking cuando `ranking_motd_path` es `/ingame`.
+- El panel del juego abre las propias páginas del sitio principal: `!ranking` abre la página de inicio, y `!comandos` y `!commands` abren la página Comandos.
 
-Las páginas disponibles dentro del juego existen por duplicado, así que ese conjunto se mantiene pequeño. Una prueba falla si alguna de ellas empieza a usar algo que este navegador no tiene. La [hoja de ruta](roadmap.es.md#front-end) tiene el resto de las decisiones de front-end.
+La [hoja de ruta](roadmap.es.md#front-end) tiene el resto de las decisiones de front-end.

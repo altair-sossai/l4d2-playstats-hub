@@ -103,7 +103,7 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 
 | Module | What it contains | Needs | Default | When it is off |
 |---|---|---|---|---|
-| Ranking and statistics | Ranking, matches, players, patents, punishments and the pages inside the game. | | On | The first page shows a short welcome text. Matches are still built from the files, out of sight. The player links still open the [basic player page](players.md#a-player-without-statistics), with the Steam profile, but without statistics. |
+| Ranking and statistics | Ranking, matches, players, patents and punishments. | | On | The first page shows a short welcome text. Matches are still built from the files, out of sight. The player links still open the [basic player page](players.md#a-player-without-statistics), with the Steam profile, but without statistics. |
 | Live server | The match in progress on each server. | | On | No **Server** menu item. The plugins' live data is refused. The related accounts and player connections are not shown, whatever [Privacy](#privacy) says. |
 | Site chat | Writing in the game chat from the live page, its limits and the chat bans. | Live server | Off | No chat box on the live page and no **Site chat** page. |
 | Remote commands | Commands sent by administrators from the site to a game server. | Live server | Off | No **Remote commands** page and no terminal on the live page. |
@@ -127,7 +127,7 @@ To stop one action and keep the module visible, use a [pause](pauses.md). **Read
 
 | Setting | What it does |
 |---|---|
-| Site name | Shown in the menu when there is no logo, in the title of every page, and in the pages inside the game. |
+| Site name | Shown in the menu when there is no logo and in the title of every page. |
 | Public address of the site | The address written in the instructions for the game servers (`playstats_url`). Leave it empty to use the address you are using now. Fill it when you open the administration through a different address than the game servers use, for example `https://stats.example.com`. |
 | Default language | The language of visitors who did not choose one. |
 | Time zone | The clock of the site: dates on the pages, the day for the vote limits, and the start and end of each season. Use a name such as `America/Sao_Paulo` or `Europe/Lisbon`. |

@@ -22,19 +22,17 @@ public class TankWipePagesTests
         using var factory = new HubWebFactory();
         using var client = factory.Client();
 
-        var (wiper, wipes) = await UploadMatchAsync(factory);
+        var (wiper, _) = await UploadMatchAsync(factory);
         var match = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Matches.AsNoTracking().SingleAsync());
         var file = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().StatisticsFiles.AsNoTracking().OrderBy(f => f.FileDate).FirstAsync());
 
-        var home = await client.GetStringAsync("/");
+        var home =await client.GetStringAsync("/");
         var players = await client.GetStringAsync("/players");
         var byTankWipes = WebUtility.HtmlDecode(await client.GetStringAsync("/players?orderBy=TankWipes&asc=False"));
         var player = await client.GetStringAsync($"/player/{wiper}");
         var list = await client.GetStringAsync("/matches");
         var details = await client.GetStringAsync($"/matches/{match.Id}");
         var map = await client.GetStringAsync($"/matches/{match.Id}/statistics/{file.Id}");
-        var inGame = await client.GetStringAsync($"/ingame?steamid={wiper}");
-        var inGamePlayer = await client.GetStringAsync($"/ingame/player?steamid={wiper}");
 
         Assert.Contains("Tank wipes", home);
         Assert.Contains("Tank wipes", players);
@@ -45,9 +43,6 @@ public class TankWipePagesTests
         Assert.Contains(TankIcon, list);
         Assert.Contains("Tank wipes", details);
         Assert.Contains(TankIcon, map);
-        Assert.Contains("Tank wipes", inGame);
-        Assert.Contains("Tank wipes", inGamePlayer);
-        Assert.Contains($"<div class=\"big\">{wipes}</div>", inGamePlayer);
     }
 
     [TestMethod]

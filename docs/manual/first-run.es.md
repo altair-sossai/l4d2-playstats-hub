@@ -45,7 +45,7 @@ El código se vuelve a mostrar con `playstats-hub setup-code` en Linux, o en el 
 
 | Campo | Qué hace |
 |---|---|
-| Nombre del sitio | Se muestra en el menú (cuando no hay logo), en el título de las páginas y en las páginas dentro del juego. |
+| Nombre del sitio | Se muestra en el menú (cuando no hay logo) y en el título de las páginas. |
 | Logo del sitio (opcional) | Una imagen que se muestra en el menú en lugar del nombre. PNG, JPG, WEBP o GIF, de hasta 1 MB. |
 | Idioma predeterminado | El idioma de un visitante que no eligió ninguno. Cada visitante puede cambiarlo en el menú. |
 | Zona horaria | El reloj que se usa para las fechas del sitio y para el inicio y el fin de cada temporada. Elige la zona horaria de tu comunidad. |

@@ -94,7 +94,7 @@ Measured against a plain HTTP server on the same machine.
 
 The test game build closed by itself before the page reached these two groups, for a reason unrelated to the browser.
 
-- **HTTPS.** A browser from 2012 predates the TLS versions that current servers require, so HTTPS pages are expected to fail. The production setup supports this: the plugin opens the ranking over plain HTTP. Until it is measured, in-game pages should be reachable over HTTP.
+- **HTTPS.** A browser from 2012 predates the TLS versions that current servers require, so HTTPS pages are expected to fail. The production setup supports this: the plugin opens the ranking over plain HTTP. Until it is measured, the pages opened in the game should be reachable over HTTP.
 - **Loading real libraries.** No library was loaded in the test. The next section draws its conclusions from the measurements above and from the syntax found in each library's published file.
 
 ## What this means for the front end
@@ -121,9 +121,9 @@ The test game build closed by itself before the page reached these two groups, f
 - Served over plain HTTP.
 - Live updates can use polling, Server-Sent Events or WebSocket, but the client code has to be hand-written ES5.
 
-**The approach taken:** two layers instead of holding the whole site to 2012.
+**The approach taken:** one site, with no separate pages for the game.
 
 - The main site keeps the stack of the site it replaces: Bootstrap 3 and jQuery, which are known to work in game, with Chart.js and diffDOM.
-- Four pages for the game live under `/ingame`: the season ranking, the summary of the player who opened the panel, the latest matches and the commands of the server. They follow the rules above. `!comandos` and `!commands` open the commands page, and `!ranking` opens the ranking page when `ranking_motd_path` is `/ingame`.
+- The game panel opens the main site's own pages: `!ranking` opens the home page, and `!comandos` and `!commands` open the Commands page.
 
-The pages available in game exist twice, so that set stays small. A test fails if one of them starts using something this browser lacks. The [roadmap](roadmap.md#front-end) has the rest of the front-end decisions.
+The [roadmap](roadmap.md#front-end) has the rest of the front-end decisions.

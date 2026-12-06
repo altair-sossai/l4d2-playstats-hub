@@ -11,7 +11,7 @@
 #define INGAME_PATH_CVAR "ranking_motd_path"
 #define INGAME_DEFAULT_PATH "/"
 #define COMMANDS_PATH_CVAR "ranking_commands_path"
-#define COMMANDS_DEFAULT_PATH "/ingame/commands"
+#define COMMANDS_DEFAULT_PATH "/commands"
 #define INGAME_PATH_LENGTH 128
 #define INGAME_URL_LENGTH 384
 #define SCHEME_SEPARATOR "://"
@@ -26,7 +26,7 @@ public Plugin myinfo =
     name        = "L4D2 - Ranking",
     author      = "Altair Sossai",
     description = "Opens the ranking of L4D2 PlayStats Hub in the game",
-    version     = "2.3.0",
+    version     = "2.4.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -46,7 +46,7 @@ public void OnPluginStart()
     PlayStatsHub_CreateConVars();
 
     hInGameUrl = CreateConVar(INGAME_URL_CVAR, "", "Address the game opens for the in-game pages, without a trailing slash. When empty, playstats_url is used");
-    hInGamePath = CreateConVar(INGAME_PATH_CVAR, INGAME_DEFAULT_PATH, "Page the ranking window opens, from the root of the site. \"/\" opens the ranking of the home page, \"/ingame\" the compact in-game page");
+    hInGamePath = CreateConVar(INGAME_PATH_CVAR, INGAME_DEFAULT_PATH, "Page the ranking window opens, from the root of the site");
     hCommandsPath = CreateConVar(COMMANDS_PATH_CVAR, COMMANDS_DEFAULT_PATH, "Page the commands window opens, from the root of the site");
     hShowMOTDPanel = CreateConVar("ranking_show_motd_panel", "1", "Show MOTD panel with the ranking site URL", FCVAR_NOTIFY, true, 0.0, true, 1.0);
 

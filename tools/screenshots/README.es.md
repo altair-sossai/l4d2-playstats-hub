@@ -9,9 +9,9 @@ Toma las capturas de pantalla que usa la documentación y las guarda en `docs/im
 | `terminal` | El instalador y los comandos de Docker, dibujados como ventanas de terminal a partir de la salida grabada en [terminal/](terminal/). Las mismas imágenes van a la carpeta de cada idioma. | Nada más. |
 | `wizard` | Cada paso del asistente de configuración inicial, desde el código de configuración hasta el sitio terminado. | Un sitio iniciado sobre una carpeta de datos vacía, y su código de configuración. |
 | `switch` | La instalación de l4d2.com.br para [Cambiar desde el sitio antiguo](../../docs/switch-from-old-site.es.md): el asistente y las páginas de administración con los valores de ese sitio, y la vista general después de la importación. | Un sitio iniciado sobre una carpeta de datos vacía, su código de configuración y el logo del sitio. Para la vista general, la carpeta de datos después de la importación. |
-| `site` | Todas las páginas públicas, la tienda de skins, el ranking de la comunidad, los campeonatos, los baneos, las notificaciones, las páginas dentro del juego, el diseño para teléfono, los dos temas y todas las páginas de administración. | Un sitio con datos, con la sesión iniciada mediante el inicio de sesión de desarrollo. |
+| `site` | Todas las páginas públicas, la tienda de skins, el ranking de la comunidad, los campeonatos, los baneos, las notificaciones, el diseño para teléfono, los dos temas y todas las páginas de administración. | Un sitio con datos, con la sesión iniciada mediante el inicio de sesión de desarrollo. |
 
-Las listas de capturas están en [site.js](site.js), [wizard.js](wizard.js) y [terminal-shots.json](terminal-shots.json). Cada captura tiene un nombre, una página, un ancho (1280 para escritorio, 390 para teléfono, 900x450 para las páginas dentro del juego), las acciones que se hacen antes de la captura y lo que se conserva: la página completa, la parte visible o un elemento. Las imágenes son WebP con calidad 80. Después de abrir una página, la herramienta mueve el puntero una vez, como lo haría un visitante, ya que el sitio solo pide los jugadores en línea, que se muestran en la barra del menú, después de la primera interacción.
+Las listas de capturas están en [site.js](site.js), [wizard.js](wizard.js) y [terminal-shots.json](terminal-shots.json). Cada captura tiene un nombre, una página, un ancho (1280 para escritorio, 390 para teléfono), las acciones que se hacen antes de la captura y lo que se conserva: la página completa, la parte visible o un elemento. Las imágenes son WebP con calidad 80. Después de abrir una página, la herramienta mueve el puntero una vez, como lo haría un visitante, ya que el sitio solo pide los jugadores en línea, que se muestran en la barra del menú, después de la primera interacción.
 
 ## Ejecutar el sitio para la herramienta
 
@@ -107,7 +107,7 @@ node tools/screenshots/capture.js terminal
 | `--base` | Dirección del sitio. |
 | `--lang` | `en`, `pt` o `es`. Define el idioma de la interfaz antes de la primera captura. |
 | `--admin` | SteamID64 de un administrador de ese sitio. |
-| `--player` | SteamID64 que se usa para la página del jugador, la tienda, las conexiones de jugadores y las páginas dentro del juego. Sus compras se reembolsan antes de las capturas de la tienda, para que pueda volver a comprar. Predeterminado: el primer jugador del ranking. |
+| `--player` | SteamID64 que se usa para la página del jugador, la tienda y las conexiones de jugadores. Sus compras se reembolsan antes de las capturas de la tienda, para que pueda volver a comprar. Predeterminado: el primer jugador del ranking. |
 | `--voter` | SteamID64 de un jugador que todavía puede votar hoy, para la página de votación. Predeterminado: `--player`. |
 | `--banned` | SteamID64 que se usa en las capturas del baneo del chat. Predeterminado: `--player`. |
 | `--token` | Token de un servidor de juego, `identifier:key`. Repítelo para un segundo servidor. |

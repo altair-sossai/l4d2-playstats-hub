@@ -9,9 +9,9 @@ Takes the screenshots used by the documentation and saves them in `docs/images/<
 | `terminal` | The installer and the Docker commands, rendered as terminal windows from the recorded output in [terminal/](terminal/). The same images go to every language folder. | Nothing else. |
 | `wizard` | Every step of the first-run wizard, from the setup code to the finished site. | A site started on an empty data folder, and its setup code. |
 | `switch` | The installation of l4d2.com.br for [Switching from the old site](../../docs/switch-from-old-site.md): the wizard and the administration pages with the values of that site, and the overview after the import. | A site started on an empty data folder, its setup code and the logo of the site. For the overview, the data folder after the import. |
-| `site` | Every public page, the skin shop, the community ranking, the championships, the bans, the notifications, the in-game pages, the phone layout, both themes and every administration page. | A site with data, signed in through the development sign-in. |
+| `site` | Every public page, the skin shop, the community ranking, the championships, the bans, the notifications, the phone layout, both themes and every administration page. | A site with data, signed in through the development sign-in. |
 
-The lists of shots are in [site.js](site.js), [wizard.js](wizard.js) and [terminal-shots.json](terminal-shots.json). Each shot has a name, a page, a width (1280 for desktop, 390 for phone, 900x450 for the in-game pages), the actions done before the capture, and what to keep: the full page, the visible part, or one element. Images are WebP at quality 80. After opening a page the tool moves the pointer once, as a visitor would, since the site asks for the players online, shown in the menu bar, only after the first interaction.
+The lists of shots are in [site.js](site.js), [wizard.js](wizard.js) and [terminal-shots.json](terminal-shots.json). Each shot has a name, a page, a width (1280 for desktop, 390 for phone), the actions done before the capture, and what to keep: the full page, the visible part, or one element. Images are WebP at quality 80. After opening a page the tool moves the pointer once, as a visitor would, since the site asks for the players online, shown in the menu bar, only after the first interaction.
 
 ## Running the site for it
 
@@ -107,7 +107,7 @@ node tools/screenshots/capture.js terminal
 | `--base` | Address of the site. |
 | `--lang` | `en`, `pt` or `es`. It sets the interface language before the first shot. |
 | `--admin` | SteamID64 of an administrator of that site. |
-| `--player` | SteamID64 used for the player page, the shop, the player connections and the in-game pages. Its purchases are refunded before the shop shots, so it can buy again. Default: the first player of the ranking. |
+| `--player` | SteamID64 used for the player page, the shop and the player connections. Its purchases are refunded before the shop shots, so it can buy again. Default: the first player of the ranking. |
 | `--voter` | SteamID64 of a player who can still vote today, for the voting page. Default: `--player`. |
 | `--banned` | SteamID64 used in the chat ban shots. Default: `--player`. |
 | `--token` | Token of a game server, `identifier:key`. Repeat it for a second server. |

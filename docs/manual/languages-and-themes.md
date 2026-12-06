@@ -14,7 +14,7 @@ The site speaks three languages, has a dark and a light theme, and works on a ph
 
 ## Languages
 
-The site is in **English**, **Portuguese** and **Spanish**. Every page is translated, including the administration area, the pages inside the game and the Anti-Cheat page.
+The site is in **English**, **Portuguese** and **Spanish**. Every page is translated, including the administration area and the Anti-Cheat page.
 
 - A visitor chooses the language in the settings menu, the gear icon at the right of the menu bar. The choice is remembered in that browser.
 - A visitor who never chose one sees the **default language**, set by the administrator in [Settings > Site](administration.md#site).

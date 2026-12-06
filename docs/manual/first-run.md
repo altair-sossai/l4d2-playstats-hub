@@ -45,7 +45,7 @@ The code is shown again with `playstats-hub setup-code` on Linux, or in the log 
 
 | Field | What it does |
 |---|---|
-| Site name | Shown in the menu (when there is no logo), in the title of the pages and in the pages inside the game. |
+| Site name | Shown in the menu (when there is no logo) and in the title of the pages. |
 | Site logo (optional) | An image shown in the menu in place of the name. PNG, JPG, WEBP or GIF, up to 1 MB. |
 | Default language | The language of a visitor who has not chosen one. Each visitor can change it in the menu. |
 | Time zone | The clock used for dates on the site and for the start and end of each season. Choose the time zone of your community. |

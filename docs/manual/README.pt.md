@@ -39,7 +39,6 @@ As páginas para jogadores e para administradores estão indicadas na lista abai
 | [Banimentos](bans.pt.md) | Todos | Os jogadores banidos dos servidores: a lista pública, o aviso na página do jogador, os banimentos dados no jogo, contas relacionadas e alertas. |
 | [Pedidos de banimento](ban-requests.pt.md) | Todos | Pedir o banimento de um jogador, quem vê um pedido, a votação e o que a administração decide. |
 | [Canais de live](streaming-channels.pt.md) | Todos | Os jogadores mostram os canais do YouTube, Twitch, Kick e TikTok onde fazem live, depois que a administração os aprova, na sua página e na página ao vivo. |
-| [Páginas dentro do jogo](in-game-pages.pt.md) | Todos | As páginas leves que o `!ranking`, o `!comandos` e o `!commands` podem abrir dentro do Left 4 Dead 2. |
 | [Comandos do servidor de jogo](commands.pt.md) | Todos | A página Comandos: todos os comandos do servidor de jogo com exemplos, e os catálogos de onde vem o seu texto. |
 | [Idiomas, temas e celulares](languages-and-themes.pt.md) | Todos | Os três idiomas, o tema escuro e o tema claro, e o layout no celular. |
 | [API pública](../public-api.pt.md) | Desenvolvedores | A API JSON somente leitura com os dados do site, para bots, widgets e overlays: endpoints, limites e exemplos. |

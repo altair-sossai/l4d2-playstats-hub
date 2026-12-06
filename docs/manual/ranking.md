@@ -103,7 +103,7 @@ A tank wipe is a round half in which the player, as Tank, took down all the surv
 
 The statistics file has no field for it, so the site works it out from each round half: no survivor was standing at the end, and the Tank's time stopped in the same second as the round, which only happens when a Tank is still up. The wipe goes to the infected player who did the most damage as Tank in that half. A Tank driven by a bot, or one that never hit a survivor, gives no tank wipe.
 
-Tank wipes are shown in the ranking, the players list, the player page, the matches and the in-game pages. Each one adds experience (50 by default, see [Settings](#settings)); they give no stars for the skin shop.
+Tank wipes are shown in the ranking, the players list, the player page and the matches. Each one adds experience (50 by default, see [Settings](#settings)); they give no stars for the skin shop.
 
 ## Punishments
 

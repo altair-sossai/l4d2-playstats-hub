@@ -143,7 +143,7 @@ public class ErrorPagesTests
     }
 
     [TestMethod]
-    public async Task TheApiTheInGamePagesAndStaticFilesKeepABareStatus()
+    public async Task TheApiAndStaticFilesKeepABareStatus()
     {
         using var factory = new HubWebFactory();
 
@@ -151,7 +151,7 @@ public class ErrorPagesTests
 
         using var client = Client(factory);
 
-        foreach (var address in new[] { "/api/no-such-endpoint", "/api/matches/999999", "/ingame/no-such-page", "/css/no-such-file.css", "/imgs/no-such-image.png" })
+        foreach (var address in new[] { "/api/no-such-endpoint", "/api/matches/999999","/css/no-such-file.css", "/imgs/no-such-image.png" })
         {
             var response = await client.GetAsync(address);
             var body = await response.Content.ReadAsStringAsync();
@@ -187,7 +187,7 @@ public class ErrorPagesTests
     }
 
     [TestMethod]
-    public async Task AnApiOrInGameExceptionDoesNotGetTheSitePage()
+    public async Task AnApiExceptionDoesNotGetTheSitePage()
     {
         using var factory = new HubWebFactory();
 
@@ -197,13 +197,9 @@ public class ErrorPagesTests
         using var client = Client(broken);
 
         var api = await client.GetAsync("/api/ranking");
-        var inGame = await client.GetAsync("/ingame");
 
         Assert.AreEqual(HttpStatusCode.InternalServerError, api.StatusCode);
         Assert.AreEqual(string.Empty, await api.Content.ReadAsStringAsync());
-        Assert.AreEqual(HttpStatusCode.InternalServerError, inGame.StatusCode);
-        Assert.AreEqual("500 Internal Server Error", await inGame.Content.ReadAsStringAsync());
-        Assert.AreEqual("text/plain", inGame.Content.Headers.ContentType!.MediaType);
     }
 
     private static WebApplicationFactory<Program> Broken(HubWebFactory factory, LogCollector logs)

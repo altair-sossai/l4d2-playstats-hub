@@ -75,8 +75,8 @@ O [CONTRIBUTING.pt.md](../CONTRIBUTING.pt.md) descreve as pastas e as regras de 
 | Plugins | Voltados para servidores baseados no L4D2 Competitive Rework. Um endereço e um token para todos eles. |
 | Comandos remotos | Enviar comandos do site para um servidor de jogo é um módulo, desligado por padrão, com log de auditoria. |
 | Anti-cheat | Um módulo, desligado por padrão, que mostra a página do Anti-Cheat com o download e as instruções. O programa Anti-Cheat e o serviço dele são projetos separados. |
-| Front-end | Duas camadas: o site principal, para os navegadores atuais, e algumas páginas feitas para o navegador dentro do jogo. |
-| Páginas dentro do jogo | Só o essencial: o ranking da temporada, o resumo do jogador que abriu o painel, as últimas partidas e os comandos do servidor. |
+| Front-end | Um único site: o painel do jogo abre páginas do site principal, sem páginas separadas para o jogo. |
+| Painel do jogo | O `!ranking` abre a página inicial, e o `!comandos` e o `!commands`, a página Comandos. |
 | Área administrativa | Renderizada no servidor, como o resto do site. Um framework de página única, como o Angular, é permitido se alguma tela precisar, e não é usado. |
 | Docker | Oferecido como alternativa ao script de instalação. O contêiner roda o site com um usuário sem privilégios e tem verificação de saúde. |
 | Dados antigos | Importados e recalculados. Não há compatibilidade retroativa com o armazenamento antigo. |
@@ -171,7 +171,7 @@ Um checklist mostra o que foi encontrado: conexão, plugin de envio, gravação 
 O navegador dentro do jogo é o Chromium 18, de 2012. Ele roda apenas ES5 e não tem flexbox, grid nem propriedades personalizadas. As medições estão em [in-game-browser.pt.md](in-game-browser.pt.md).
 
 - **Site principal.** Páginas renderizadas no servidor que mantêm o visual e o conteúdo do site que este projeto substitui: Bootstrap 3 com os temas escuro e claro, jQuery, Chart.js e diffDOM, sem etapa de build com Node. Cada página do site antigo foi portada item por item; os checklists estão em [site-parity](site-parity/README.pt.md). As páginas que são novas aqui (assistente, administração, ranking da comunidade) seguem o mesmo visual.
-- **Páginas dentro do jogo.** Quatro páginas somente leitura em `/ingame`, sem script, que cabem no painel do jogo. Um teste falha se elas começarem a usar algo que aquele navegador não tem.
+- **Dentro do jogo.** O painel do jogo abre páginas do site principal, cujo Bootstrap 3 e jQuery sabidamente funcionam lá: o `!ranking` abre a página inicial, e o `!comandos` e o `!commands`, a página Comandos.
 
 ## Testes
 
@@ -201,7 +201,7 @@ Um programa de console separado, fora deste repositório, move os dados de produ
 |---|---|---|
 | 1. Fundação | Banco de dados, configurações e módulos, login com a Steam, assistente, cadastro e status de servidores de jogo. | Concluída |
 | 2. Estatísticas e ranking | Envio, montagem de partidas, pontuação, punições, temporadas e regras de modos de jogo. | Concluída |
-| 3. Site | Ranking, histórico, partidas, jogadores, patentes, página do Anti-Cheat, área administrativa e as páginas dentro do jogo, em três idiomas. | Concluída; cada tela do site antigo portada e conferida item por item |
+| 3. Site | Ranking, histórico, partidas, jogadores, patentes, página do Anti-Cheat e área administrativa, em três idiomas. | Concluída; cada tela do site antigo portada e conferida item por item |
 | 4. Servidor ao vivo | Estado ao vivo por servidor, seletor de servidor, chat do site, comandos remotos e banimentos do chat. | Concluída; em uso em l4d2.com.br |
 | 5. Loja de skins de armas | Loja, presentes, reembolsos, importação do catálogo e reembolso de temporada. | Concluída, com o catálogo e as miniaturas do site atual; em uso em l4d2.com.br |
 | 6. Plugins | Os seis plugins com um endereço e um token, heartbeat e teste de conexão; o `l4d2_server_redirect` e o `l4d2_admins` vieram depois, somando oito. | Concluída; o servidor de jogo de l4d2.com.br os usa desde 19 de novembro de 2026, e o `l4d2_bans` desde 28 de novembro de 2026 |

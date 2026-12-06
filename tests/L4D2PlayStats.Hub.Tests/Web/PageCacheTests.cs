@@ -17,7 +17,6 @@ namespace L4D2PlayStats.Hub.Tests.Web;
 [TestClass]
 public class PageCacheTests
 {
-    private const long Stranger = 76561198000000999;
     private const string AuthenticationCookie = ".AspNetCore.Cookies=signed-in";
     private const string TempDataCookie = ".AspNetCore.Mvc.CookieTempDataProvider=message";
 
@@ -29,7 +28,7 @@ public class PageCacheTests
 
         await StartAsync(factory);
 
-        foreach (var path in new[] { "/", "/players", $"/player/{StatisticsBuilder.PlayerA1}", "/matches", "/players?period=all-time", "/ingame" })
+        foreach (var path in new[] { "/", "/players", $"/player/{StatisticsBuilder.PlayerA1}", "/matches", "/players?period=all-time" })
         {
             var first = await GetAsync(client, path);
             var second = await GetAsync(client, path);
@@ -137,25 +136,6 @@ public class PageCacheTests
         Assert.Contains("<html lang=\"es-ES\">", spanish.Html);
         Assert.IsTrue(spanishAgain.Cached);
         Assert.Contains("<html lang=\"es-ES\">", spanishAgain.Html);
-    }
-
-    [TestMethod]
-    public async Task TheInGamePanelKeepsOnePagePerPlayer()
-    {
-        using var factory = new HubWebFactory();
-        using var client = factory.Client();
-
-        await StartAsync(factory);
-
-        var player = await GetAsync(client, $"/ingame/player?steamid={StatisticsBuilder.PlayerA1}");
-        var stranger = await GetAsync(client, $"/ingame/player?steamid={Stranger}");
-        var playerAgain = await GetAsync(client, $"/ingame/player?steamid={StatisticsBuilder.PlayerA1}");
-
-        Assert.AreEqual(HttpStatusCode.OK, player.Status);
-        Assert.IsFalse(stranger.Cached);
-        Assert.AreNotEqual(player.Html, stranger.Html);
-        Assert.IsTrue(playerAgain.Cached);
-        Assert.AreEqual(player.Html, playerAgain.Html);
     }
 
     [TestMethod]

@@ -68,7 +68,7 @@ See [Administration > Modules](manual/administration.md#modules).
 | What it is for | Turns every match played on your servers into a ranking, a history and a page for each player. |
 | Default | On |
 | Needs | `l4d2_playstats_sync` on the game servers. Optional: `l4d2_ranking` for `!ranking` inside the game, and `l4d2_show_patent_icon` for the patent icons. |
-| Manual | [Ranking](manual/ranking.md), [Seasons and history](manual/seasons-and-history.md), [Patents](manual/patents.md), [Matches](manual/matches.md), [Players](manual/players.md), [Game modes and campaigns](manual/game-modes-and-campaigns.md), [Pages inside the game](manual/in-game-pages.md), [Moderation > Punishments](manual/moderation.md#punishments) |
+| Manual | [Ranking](manual/ranking.md), [Seasons and history](manual/seasons-and-history.md), [Patents](manual/patents.md), [Matches](manual/matches.md), [Players](manual/players.md), [Game modes and campaigns](manual/game-modes-and-campaigns.md), [Moderation > Punishments](manual/moderation.md#punishments) |
 
 The ranking of the current season opens the site: position, patent, experience, wins and losses, MVPs, tank wipes, win rate and rage quits. A selector opens the other seasons, a whole year or all time.
 

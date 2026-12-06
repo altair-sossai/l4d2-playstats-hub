@@ -44,7 +44,7 @@ Quando o módulo do ranking da comunidade está ligado, um quadro embaixo do ava
 
 ## O nome do jogador
 
-O site mostra um nome para cada jogador, o mesmo em todas as páginas: os rankings, a página do jogador, as partidas e suas estatísticas, o servidor ao vivo e seu chat, o ranking da comunidade, as páginas do jogo, as buscas, as APIs e a administração. Ele é escolhido nesta ordem:
+O site mostra um nome para cada jogador, o mesmo em todas as páginas: os rankings, a página do jogador, as partidas e suas estatísticas, o servidor ao vivo e seu chat, o ranking da comunidade, as buscas, as APIs e a administração. Ele é escolhido nesta ordem:
 
 1. O [nome forçado](moderation.pt.md#nomes-forçados), quando um administrador definiu um ou aprovou o [pedido](moderation.pt.md#pedidos-de-nome) do jogador.
 2. O nome que o jogador mais usou em todas as partidas do site, de todas as temporadas.

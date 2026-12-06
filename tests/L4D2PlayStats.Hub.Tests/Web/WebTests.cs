@@ -268,8 +268,7 @@ public class WebTests
         string[] pages =
         [
             "/", "/matches", $"/matches/{match.Id}", "/players", "/patents", "/players?period=all-time", $"/players?year={now.Year}", "/players?sort=WinRate", "/players?orderBy=WinRate",
-            $"/player/{StatisticsBuilder.PlayerA1}", "/ingame", $"/ingame?steamid={StatisticsBuilder.PlayerA1}",
-            $"/ingame/player?steamid={StatisticsBuilder.PlayerA1}", "/ingame/matches"
+            $"/player/{StatisticsBuilder.PlayerA1}", "/commands", $"/?steamid={StatisticsBuilder.PlayerA1}", $"/commands?steamid={StatisticsBuilder.PlayerA1}"
         ];
 
         foreach (var page in pages)
@@ -281,96 +280,30 @@ public class WebTests
     }
 
     [TestMethod]
-    public async Task TheGameHasACommandsTabWithThePlayerCommandsOnly()
+    public async Task TheOldInGameAddressesOpenThePagesOfTheSite()
     {
         using var factory = new HubWebFactory();
         using var client = factory.Client();
 
         await factory.CompleteSetupAsync();
 
-        var page = await client.GetStringAsync($"/ingame/commands?steamid={StatisticsBuilder.PlayerA1}");
-        var ranking = await client.GetStringAsync("/ingame");
-
-        Assert.Contains("<code>!mix</code>", page);
-        Assert.Contains("<code>!ready</code>", page);
-        Assert.Contains("href=\"#commands-mix\"", page);
-        Assert.DoesNotContain("<code>!stopmix</code>", page);
-        Assert.DoesNotContain("commands-admin", page);
-        Assert.Contains($"href=\"/ingame/player?steamid={StatisticsBuilder.PlayerA1}\"", page);
-        Assert.Contains("href=\"/ingame/commands\"", ranking);
-    }
-
-    [TestMethod]
-    public async Task ThePagesForTheGameUseNothingTheOldBrowserLacks()
-    {
-        using var factory = new HubWebFactory();
-
-        await factory.CompleteSetupAsync();
-
-        var credentials = await factory.CreateServerAsync();
-        using var server = factory.ServerClient(credentials);
-        using var client = factory.Client();
-
-        var now = RecentNight();
-
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", now, 1, 300, 200));
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", now.AddMinutes(15), 2, 600, 500));
-
-        string[] forbidden = ["<script", "display: flex", "display:flex", "display: grid", "display:grid", "var(--", "calc(", "vh;", "vw;", "<link", ".webp", ".avif"];
-
-        foreach (var page in new[] { "/ingame", $"/ingame/player?steamid={StatisticsBuilder.PlayerA1}", "/ingame/matches", "/ingame/commands" })
+        var expected = new Dictionary<string, string>
         {
-            var html = await client.GetStringAsync(page);
+            ["/ingame"] = "/",
+            [$"/ingame?steamid={StatisticsBuilder.PlayerA1}"] = $"/?steamid={StatisticsBuilder.PlayerA1}",
+            [$"/ingame/player?steamid={StatisticsBuilder.PlayerA1}"] = $"/?steamid={StatisticsBuilder.PlayerA1}",
+            ["/ingame/matches"] = "/",
+            ["/ingame/commands"] = "/commands",
+            [$"/ingame/commands?steamid={StatisticsBuilder.PlayerA1}"] = $"/commands?steamid={StatisticsBuilder.PlayerA1}"
+        };
 
-            foreach (var text in forbidden)
-                Assert.DoesNotContain(text, html, $"{page} contains {text}");
+        foreach (var (address, target) in expected)
+        {
+            var response = await client.GetAsync(address);
+
+            Assert.AreEqual(HttpStatusCode.MovedPermanently, response.StatusCode, address);
+            Assert.AreEqual(target, response.Headers.Location!.OriginalString, address);
         }
-    }
-
-    [TestMethod]
-    public async Task TheMatchesForTheGameShowTheDateInTheLanguageOfTheSite()
-    {
-        using var factory = new HubWebFactory();
-
-        await factory.CompleteSetupAsync();
-
-        var credentials = await factory.CreateServerAsync();
-        using var server = factory.ServerClient(credentials);
-        using var client = factory.Client();
-
-        var now = RecentNight();
-
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", now, 1, 300, 200));
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", now.AddMinutes(15), 2, 600, 500));
-        await factory.SaveAsync(new SiteSettings { DefaultCulture = "pt-BR" });
-
-        var last = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Matches.Select(match => match.LastFileDate).SingleAsync());
-        var html = await client.GetStringAsync("/ingame/matches");
-
-        Assert.Contains(last.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture), html);
-    }
-
-    [TestMethod]
-    public async Task ThePageForTheGameHighlightsThePlayerWhoOpenedIt()
-    {
-        using var factory = new HubWebFactory();
-
-        await factory.CompleteSetupAsync();
-
-        var credentials = await factory.CreateServerAsync();
-        using var server = factory.ServerClient(credentials);
-        using var client = factory.Client();
-
-        var now = RecentNight();
-
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", now, 1, 300, 200));
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", now.AddMinutes(15), 2, 600, 500));
-
-        var anonymous = await client.GetStringAsync("/ingame");
-        var mine = await client.GetStringAsync($"/ingame?steamid={StatisticsBuilder.PlayerA1}");
-
-        Assert.DoesNotContain("class=\"me\"", anonymous);
-        Assert.Contains("class=\"me\"", mine);
     }
 
     [TestMethod]
@@ -388,7 +321,7 @@ public class WebTests
         Assert.AreEqual(HttpStatusCode.OK, home.StatusCode);
         Assert.DoesNotContain("href=\"/matches\"", body);
 
-        foreach (var page in new[] { "/matches", "/players", "/patents", "/ranking/all-time", "/ingame", "/api/ranking", "/api/players/patents" })
+        foreach (var page in new[] { "/matches", "/players", "/patents", "/ranking/all-time", "/api/ranking", "/api/players/patents" })
             Assert.AreEqual(HttpStatusCode.NotFound, (await client.GetAsync(page)).StatusCode, page);
     }
 

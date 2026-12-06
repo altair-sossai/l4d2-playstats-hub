@@ -250,7 +250,7 @@ As duas respondem `401` quando a chave falta ou está errada, ou quando nenhuma 
 
 ## O ranking dentro do jogo
 
-O `!ranking` abre o ranking da página inicial do site no navegador do próprio jogo; com `ranking_motd_path "/ingame"` ele abre uma versão mais simples e compacta. O `!comandos` e o `!commands` abrem a página de comandos dessa versão compacta, `/ingame/commands` (`ranking_commands_path`). As páginas abertas pelo jogo não mostram o convite para votar no ranking da comunidade. Esse navegador é de 2012 e não se espera que ele abra sites HTTPS atuais, então dê a ele um endereço HTTP simples do seu site no `cfg/playstats.cfg`:
+O `!ranking` abre o ranking da página inicial do site no navegador do próprio jogo, e o `!comandos` e o `!commands` abrem a página Comandos do site, `/commands` (`ranking_commands_path`). As páginas abertas pelo jogo não mostram o convite para votar no ranking da comunidade. Esse navegador é de 2012 e não se espera que ele abra sites HTTPS atuais, então dê a ele um endereço HTTP simples do seu site no `cfg/playstats.cfg`:
 
 ```text
 playstats_ingame_url "http://203.0.113.10:5080"

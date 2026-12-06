@@ -73,7 +73,7 @@ public class PeriodGroupingTests
     }
 
     [TestMethod]
-    public async Task TheMatchesListAndTheInGamePagesNameTheSeasonLikeThePeriodSelector()
+    public async Task TheMatchesListAndThePlayerPageNameTheSeasonLikeThePeriodSelector()
     {
         using var factory = new HubWebFactory();
         using var client = factory.Client();
@@ -85,14 +85,11 @@ public class PeriodGroupingTests
         var name = $"From {current.StartsAt:MM}/{current.StartsAt:yyyy} to {last:MM}/{last:yyyy}";
 
         var matches = await client.GetStringAsync("/matches");
-        var inGame = await client.GetStringAsync("/ingame");
         var player = await client.GetStringAsync($"/player/{StatisticsBuilder.PlayerA1}");
 
         Assert.Contains($"\">{name}</option>", matches);
-        Assert.Contains($"<div class=\"season\">{name}</div>", inGame);
         Assert.Contains($"{name} (Current season)", player);
         Assert.DoesNotContain(" – ", matches);
-        Assert.DoesNotContain(" – ", inGame);
     }
 
     [TestMethod]

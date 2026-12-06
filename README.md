@@ -38,7 +38,7 @@ This repository brings the logic together so that any server owner can run the s
 - **Bans.** The bans of every game server in one public list, with the ones given in the game arriving by themselves and alerts of related accounts.
 - **Anti-Cheat.** The page that offers the Anti-Cheat, and who must use it on the game servers.
 - **Notifications.** A bell tells each player what concerns them: championships, series, punishments, bans, gifts.
-- **Pages for inside the game.** `!ranking` opens the ranking in the game's own browser, or a light version made for it, and `!comandos` / `!commands` open the commands of the server.
+- **Inside the game.** `!ranking` opens the ranking in the game's own browser, and `!comandos` / `!commands` open the commands of the server.
 - **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans, the ban requests, the game server administrators and the Anti-Cheat on or off. See [Modules](#modules).
 - **Guided setup.** A first-run wizard, and a status page that shows whether each game server is connected and what is missing.
 - **Public API.** The ranking, the players, the matches, the championships, the live servers and more in JSON, read-only and with no key, with an interactive reference at `/api/docs`. See the [public API guide](docs/public-api.md).

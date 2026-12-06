@@ -3,7 +3,6 @@ using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.WebUtilities;
 
 namespace L4D2PlayStats.Hub.Web.Controllers;
 
@@ -22,9 +21,6 @@ public class ErrorController(ILogger<ErrorController> logger) : Controller
             logger.LogError(exception.Error, "Unhandled exception during request: {Method} {Path}", Request.Method, exception.Path);
 
         Response.StatusCode = code;
-
-        if (ErrorPages.IsInGame(HttpContext))
-            return Content($"{code} {ReasonPhrases.GetReasonPhrase(code)}", AppConsts.PlainTextContentType);
 
         if (!ErrorPages.ShowsPage(HttpContext))
             return new EmptyResult();

@@ -75,8 +75,8 @@ One ASP.NET Core application that is the website, the API for the plugins, the a
 | Plugins | Target servers based on L4D2 Competitive Rework. One address and one token for all of them. |
 | Remote commands | Sending commands from the site to a game server is a module, off by default, with an audit log. |
 | Anti-cheat | A module, off by default, that shows the Anti-Cheat page with the download and the instructions. The Anti-Cheat program and its service are separate projects. |
-| Front end | Two layers: the main site for current browsers, and a few pages made for the browser inside the game. |
-| In-game pages | Only the essentials: the season ranking, the summary of the player who opened the panel, the latest matches and the commands of the server. |
+| Front end | One site: the game panel opens pages of the main site, with no separate pages for the game. |
+| Game panel | `!ranking` opens the home page, and `!comandos` and `!commands` the Commands page. |
 | Admin area | Server-rendered like the rest of the site. A single-page framework such as Angular is allowed if a screen needs it, and is not used. |
 | Docker | Offered as an alternative to the install script. The container runs the site as an unprivileged user and has a health check. |
 | Old data | Imported and recalculated. There is no backward compatibility with the old storage. |
@@ -171,7 +171,7 @@ A checklist shows what was found: connection, upload plugin, statistics writing,
 The browser inside the game is Chromium 18 from 2012. It runs ES5 only and has no flexbox, grid or custom properties. The measurements are in [in-game-browser.md](in-game-browser.md).
 
 - **Main site.** Server-rendered pages that keep the look and the content of the site this project replaces: Bootstrap 3 with its dark and light themes, jQuery, Chart.js and diffDOM, with no Node build step. Every page of the old site was ported item by item; the checklists are in [site-parity](site-parity/README.md). The pages that are new here (wizard, administration, community ranking) follow the same look.
-- **In-game pages.** Four read-only pages under `/ingame`, with no script, that fit the game's panel. A test fails if they start using something that browser lacks.
+- **Inside the game.** The game panel opens pages of the main site, whose Bootstrap 3 and jQuery are known to work there: `!ranking` opens the home page, and `!comandos` and `!commands` the Commands page.
 
 ## Tests
 
@@ -201,7 +201,7 @@ A separate console program, outside this repository, moves the production data o
 |---|---|---|
 | 1. Foundation | Database, settings and modules, Steam sign-in, wizard, game server registration and status. | Done |
 | 2. Statistics and ranking | Upload, match assembly, scoring, punishments, seasons and game mode rules. | Done |
-| 3. Website | Ranking, history, matches, players, patents, Anti-Cheat page, admin area and the in-game pages, in three languages. | Done; every screen of the old site ported and checked item by item |
+| 3. Website | Ranking, history, matches, players, patents, Anti-Cheat page and admin area, in three languages. | Done; every screen of the old site ported and checked item by item |
 | 4. Live server | Live state per server, server picker, site chat, remote commands and chat bans. | Done; in use on l4d2.com.br |
 | 5. Weapon skin shop | Shop, gifts, refunds, catalog import and season refund. | Done, with the catalog and the thumbnails of the current site; in use on l4d2.com.br |
 | 6. Plugins | The six plugins with one address and token, heartbeat and connection test; `l4d2_server_redirect` and `l4d2_admins` came later, for eight in all. | Done; the game server of l4d2.com.br has used them since 19 November 2026, and `l4d2_bans` since 28 November 2026 |

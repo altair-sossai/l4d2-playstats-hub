@@ -75,8 +75,8 @@ Una sola aplicación ASP.NET Core que es el sitio web, la API para los plugins, 
 | Plugins | Están pensados para servidores basados en L4D2 Competitive Rework. Una sola dirección y un solo token para todos. |
 | Comandos remotos | Enviar comandos desde el sitio a un servidor de juego es un módulo, desactivado de forma predeterminada, con un registro de auditoría. |
 | Anti-cheat | Un módulo, desactivado de forma predeterminada, que muestra la página del Anti-Cheat con la descarga y las instrucciones. El programa Anti-Cheat y su servicio son proyectos aparte. |
-| Front-end | Dos capas: el sitio principal para navegadores actuales, y unas pocas páginas hechas para el navegador que está dentro del juego. |
-| Páginas dentro del juego | Solo lo esencial: el ranking de la temporada, el resumen del jugador que abrió el panel, las últimas partidas y los comandos del servidor. |
+| Front-end | Un solo sitio: el panel del juego abre páginas del sitio principal, sin páginas aparte para el juego. |
+| Panel del juego | `!ranking` abre la página de inicio, y `!comandos` y `!commands`, la página Comandos. |
 | Área de administración | Renderizada en el servidor, como el resto del sitio. Se permite un framework de página única como Angular si una pantalla lo necesita, pero no se usa. |
 | Docker | Se ofrece como alternativa al script de instalación. El contenedor ejecuta el sitio con un usuario sin privilegios y tiene comprobación de estado. |
 | Datos antiguos | Se importan y se recalculan. No hay compatibilidad hacia atrás con el almacenamiento antiguo. |
@@ -171,7 +171,7 @@ Una lista de verificación muestra qué se encontró: conexión, plugin de subid
 El navegador que está dentro del juego es Chromium 18, de 2012. Solo ejecuta ES5 y no tiene flexbox, grid ni propiedades personalizadas. Las mediciones están en [in-game-browser.es.md](in-game-browser.es.md).
 
 - **Sitio principal.** Páginas renderizadas en el servidor que mantienen el aspecto y el contenido del sitio que este proyecto reemplaza: Bootstrap 3 con sus temas oscuro y claro, jQuery, Chart.js y diffDOM, sin ningún paso de compilación con Node. Cada página del sitio antiguo se portó elemento por elemento; las listas de comprobación están en [site-parity](site-parity/README.es.md). Las páginas que son nuevas aquí (asistente, administración, ranking de la comunidad) siguen el mismo aspecto.
-- **Páginas dentro del juego.** Cuatro páginas de solo lectura bajo `/ingame`, sin scripts, que caben en el panel del juego. Una prueba falla si empiezan a usar algo que ese navegador no tiene.
+- **Dentro del juego.** El panel del juego abre páginas del sitio principal, cuyos Bootstrap 3 y jQuery se sabe que funcionan allí: `!ranking` abre la página de inicio, y `!comandos` y `!commands`, la página Comandos.
 
 ## Pruebas
 
@@ -201,7 +201,7 @@ Un programa de consola aparte, fuera de este repositorio, mueve los datos de pro
 |---|---|---|
 | 1. Base | Base de datos, ajustes y módulos, inicio de sesión con Steam, asistente, registro y estado de los servidores de juego. | Hecho |
 | 2. Estadísticas y ranking | Subida, armado de partidas, puntuación, sanciones, temporadas y reglas de modos de juego. | Hecho |
-| 3. Sitio web | Ranking, historial, partidas, jugadores, patentes, página del Anti-Cheat, área de administración y las páginas dentro del juego, en tres idiomas. | Hecho; cada pantalla del sitio antiguo portada y comprobada elemento por elemento |
+| 3. Sitio web | Ranking, historial, partidas, jugadores, patentes, página del Anti-Cheat y área de administración, en tres idiomas. | Hecho; cada pantalla del sitio antiguo portada y comprobada elemento por elemento |
 | 4. Servidor en vivo | Estado en vivo por servidor, selector de servidor, chat del sitio, comandos remotos y baneos del chat. | Hecho; en uso en l4d2.com.br |
 | 5. Tienda de skins de armas | Tienda, regalos, reembolsos, importación del catálogo y reembolso de temporada. | Hecho, con el catálogo y las miniaturas del sitio actual; en uso en l4d2.com.br |
 | 6. Plugins | Los seis plugins con una sola dirección y un solo token, heartbeat y prueba de conexión; `l4d2_server_redirect` y `l4d2_admins` llegaron después, ocho en total. | Hecho; el servidor de juego de l4d2.com.br los usa desde el 19 de noviembre de 2026, y `l4d2_bans` desde el 28 de noviembre de 2026 |

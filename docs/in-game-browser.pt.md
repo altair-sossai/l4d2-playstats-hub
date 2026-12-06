@@ -94,7 +94,7 @@ Medido com um servidor HTTP simples na mesma máquina.
 
 A build de teste do jogo fechou sozinha antes que a página chegasse a estes dois grupos, por um motivo sem relação com o navegador.
 
-- **HTTPS.** Um navegador de 2012 é anterior às versões de TLS que os servidores atuais exigem, então a expectativa é que páginas HTTPS falhem. O ambiente de produção reforça isso: o plugin abre o ranking por HTTP simples. Até que isso seja medido, as páginas dentro do jogo devem ser acessíveis por HTTP.
+- **HTTPS.** Um navegador de 2012 é anterior às versões de TLS que os servidores atuais exigem, então a expectativa é que páginas HTTPS falhem. O ambiente de produção reforça isso: o plugin abre o ranking por HTTP simples. Até que isso seja medido, as páginas abertas no jogo devem ser acessíveis por HTTP.
 - **Carregamento de bibliotecas reais.** Nenhuma biblioteca foi carregada no teste. A próxima seção tira suas conclusões das medições acima e da sintaxe encontrada no arquivo publicado de cada biblioteca.
 
 ## O que isso significa para o front-end
@@ -121,9 +121,9 @@ A build de teste do jogo fechou sozinha antes que a página chegasse a estes doi
 - Servida por HTTP simples.
 - Atualizações ao vivo podem usar polling, Server-Sent Events ou WebSocket, mas o código do cliente precisa ser ES5 escrito à mão.
 
-**A abordagem adotada:** duas camadas, em vez de prender o site inteiro a 2012.
+**A abordagem adotada:** um único site, sem páginas separadas para o jogo.
 
 - O site principal mantém a base do site que ele substitui: Bootstrap 3 e jQuery, que sabidamente funcionam dentro do jogo, com Chart.js e diffDOM.
-- Quatro páginas para o jogo ficam em `/ingame`: o ranking da temporada, o resumo do jogador que abriu o painel, as últimas partidas e os comandos do servidor. Elas seguem as regras acima. O `!comandos` e o `!commands` abrem a página de comandos, e o `!ranking` abre a página do ranking quando `ranking_motd_path` é `/ingame`.
+- O painel do jogo abre as próprias páginas do site principal: o `!ranking` abre a página inicial, e o `!comandos` e o `!commands` abrem a página Comandos.
 
-As páginas disponíveis no jogo existem em dobro, por isso esse conjunto é mantido pequeno. Um teste falha se uma delas começar a usar algo que este navegador não tem. O [roadmap](roadmap.pt.md#front-end) tem o restante das decisões de front-end.
+O [roadmap](roadmap.pt.md#front-end) tem o restante das decisões de front-end.

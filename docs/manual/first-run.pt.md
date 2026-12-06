@@ -45,7 +45,7 @@ O código pode ser mostrado de novo com `playstats-hub setup-code` no Linux, ou 
 
 | Campo | O que faz |
 |---|---|
-| Nome do site | Aparece no menu (quando não há logo), no título das páginas e nas páginas dentro do jogo. |
+| Nome do site | Aparece no menu (quando não há logo) e no título das páginas. |
 | Logo do site (opcional) | Uma imagem mostrada no menu no lugar do nome. PNG, JPG, WEBP ou GIF, de até 1 MB. |
 | Idioma padrão | O idioma de um visitante que ainda não escolheu um. Cada visitante pode mudar o idioma no menu. |
 | Fuso horário | O relógio usado nas datas do site e no início e no fim de cada temporada. Escolha o fuso horário da sua comunidade. |

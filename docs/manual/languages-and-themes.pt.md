@@ -14,7 +14,7 @@ O site fala três idiomas, tem um tema escuro e um claro, e funciona no celular.
 
 ## Idiomas
 
-O site está em **inglês**, **português** e **espanhol**. Todas as páginas são traduzidas, inclusive a área de administração, as páginas dentro do jogo e a página do Anti-Cheat.
+O site está em **inglês**, **português** e **espanhol**. Todas as páginas são traduzidas, inclusive a área de administração e a página do Anti-Cheat.
 
 - O visitante escolhe o idioma no menu de configurações, o ícone de engrenagem à direita da barra do menu. A escolha fica salva naquele navegador.
 - Um visitante que nunca escolheu um vê o **idioma padrão**, definido pelo administrador em [Configurações > Site](administration.pt.md#site).

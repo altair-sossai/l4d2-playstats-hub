@@ -40,8 +40,7 @@ public static partial class AppConsts
     public const int LoginCookieInDays = 30;
 
     public const string ResourcesFolder = "Resources";
-    public const int InGameRankingPlayers = 50;
-    public const int InGameMatches = 10;
+    public const int PatentsApiDefaultPlayers = 50;
 
     public const int RankingPageSize = 100;
     public const int RankingApiMaxPlayers = 5000;

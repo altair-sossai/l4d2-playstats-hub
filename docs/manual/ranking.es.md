@@ -103,7 +103,7 @@ Un tank wipe es una mitad de ronda en la que el jugador, como Tank, derribó a t
 
 El archivo de estadísticas no tiene un campo para esto, así que el sitio lo deduce de cada mitad de ronda: ningún superviviente seguía en pie al final, y el tiempo del Tank se detuvo en el mismo segundo que el de la ronda, lo que solo ocurre cuando todavía hay un Tank vivo. El tank wipe va para el jugador infectado que hizo más daño como Tank en esa mitad. Un Tank controlado por un bot, o uno que nunca golpeó a un superviviente, no da tank wipe.
 
-Los tank wipes se muestran en el ranking, la lista de jugadores, la página del jugador, las partidas y las páginas dentro del juego. Cada uno suma experiencia (50 por defecto, consulta [Configuración](#configuración)); no dan estrellas para la tienda de skins.
+Los tank wipes se muestran en el ranking, la lista de jugadores, la página del jugador y las partidas. Cada uno suma experiencia (50 por defecto, consulta [Configuración](#configuración)); no dan estrellas para la tienda de skins.
 
 ## Castigos
 

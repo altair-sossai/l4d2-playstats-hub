@@ -68,7 +68,7 @@ Consulta [Administración > Módulos](manual/administration.es.md#módulos).
 | Para qué sirve | Convierte cada partida jugada en tus servidores en un ranking, un historial y una página para cada jugador. |
 | Por defecto | Activado |
 | Necesita | `l4d2_playstats_sync` en los servidores de juego. Opcionales: `l4d2_ranking` para `!ranking` dentro del juego y `l4d2_show_patent_icon` para los íconos de patente. |
-| Manual | [Ranking](manual/ranking.es.md), [Temporadas e historia](manual/seasons-and-history.es.md), [Patentes](manual/patents.es.md), [Partidas](manual/matches.es.md), [Jugadores](manual/players.es.md), [Modos de juego y campañas](manual/game-modes-and-campaigns.es.md), [Páginas dentro del juego](manual/in-game-pages.es.md), [Moderación > Castigos](manual/moderation.es.md#castigos) |
+| Manual | [Ranking](manual/ranking.es.md), [Temporadas e historia](manual/seasons-and-history.es.md), [Patentes](manual/patents.es.md), [Partidas](manual/matches.es.md), [Jugadores](manual/players.es.md), [Modos de juego y campañas](manual/game-modes-and-campaigns.es.md), [Moderación > Castigos](manual/moderation.es.md#castigos) |
 
 El ranking de la temporada actual abre el sitio: posición, patente, experiencia, victorias y derrotas, MVP, tank wipes, porcentaje de victorias y rage quits. Un selector abre las otras temporadas, un año entero o todo el tiempo.
 

@@ -28,11 +28,6 @@ public static class ErrorPages
         return string.IsNullOrEmpty(accept) || accept.Contains(AppConsts.HtmlContentType, StringComparison.OrdinalIgnoreCase);
     }
 
-    public static bool IsInGame(HttpContext context)
-    {
-        return OriginalPath(context).StartsWithSegments(AppConsts.InGamePath, StringComparison.OrdinalIgnoreCase);
-    }
-
     public static PathString OriginalPath(HttpContext context)
     {
         var exception = context.Features.Get<IExceptionHandlerPathFeature>();

@@ -152,7 +152,7 @@ The unban reaches the game servers through the live server module. With it off, 
 | Matches arrive but are all **Casual** | No game mode rule counts them. The overview warns about configurations with no rule. See [Game modes](game-modes-and-campaigns.md#game-modes). |
 | A custom campaign makes one match per map | The campaign is not in the list, and unknown maps are joined only when they follow each other within 2 hours. [Add the campaign](game-modes-and-campaigns.md#campaigns), then reprocess. |
 | The live server page is empty | The live server module must be on, `l4d2_gameinfo_sync` must be loaded, and a match must be in progress. After a restart of the site, wait for the next update from the game server. |
-| `!ranking` opens an empty panel | The game cannot open the HTTPS address. Set `playstats_ingame_url` to a plain HTTP address of the site. See [Pages inside the game](in-game-pages.md#the-address-used-by-the-game). |
+| `!ranking` opens an empty panel | The game cannot open the HTTPS address. Set `playstats_ingame_url` to a plain HTTP address of the site. See [The ranking inside the game](../game-server.md#the-ranking-inside-the-game). |
 | Avatars do not load | They are downloaded in the background. Wait a few minutes, or set a Steam Web API key in [Settings](administration.md#site). |
 | Players were signed out after moving the site | The `keys` folder was not copied. They only need to sign in again. |
 | Skin pictures do not load | The thumbnails of the skins that come with the hub are served by the site. For the photos, and for the thumbnails of skins added later, check **Address of the assets** in the [shop settings](skin-shop.md#shop-settings); empty uses the address of the current server. |

@@ -38,7 +38,7 @@ Este repositório reúne a lógica para que qualquer dono de servidor possa roda
 - **Banimentos.** Os banimentos de todos os servidores de jogo em uma lista pública, com os dados no jogo chegando sozinhos e alertas de contas relacionadas.
 - **Anti-Cheat.** A página que oferece o Anti-Cheat e quem precisa usá-lo nos servidores de jogo.
 - **Notificações.** Um sino avisa cada jogador do que diz respeito a ele: campeonatos, séries, punições, banimentos, presentes.
-- **Páginas para dentro do jogo.** O `!ranking` abre o ranking no navegador do próprio jogo, ou uma versão leve feita para ele, e `!comandos` / `!commands` abrem os comandos do servidor.
+- **Dentro do jogo.** O `!ranking` abre o ranking no navegador do próprio jogo, e `!comandos` / `!commands` abrem os comandos do servidor.
 - **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos, os pedidos de banimento, os administradores dos servidores e o Anti-Cheat. Veja [Módulos](#módulos).
 - **Configuração guiada.** Um assistente de primeira configuração e uma página de status que mostra se cada servidor de jogo está conectado e o que está faltando.
 - **API pública.** O ranking, os jogadores, as partidas, os campeonatos, os servidores ao vivo e mais em JSON, somente leitura e sem chave, com uma referência interativa em `/api/docs`. Veja o [guia da API pública](docs/public-api.pt.md).

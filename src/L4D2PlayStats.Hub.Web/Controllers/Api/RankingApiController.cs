@@ -30,7 +30,7 @@ public class RankingApiController(IRankingService rankingService) : ControllerBa
     }
 
     [HttpGet("api/players/patents")]
-    public async Task<IActionResult> Patents([FromQuery] int count = AppConsts.InGameRankingPlayers, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Patents([FromQuery] int count = AppConsts.PatentsApiDefaultPlayers, CancellationToken cancellationToken = default)
     {
         var ranking = await rankingService.CurrentAsync(cancellationToken);
 

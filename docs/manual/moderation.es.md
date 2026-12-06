@@ -109,7 +109,7 @@ Después de un bloqueo o de un nombre forzado, el mensaje de la página dice cu�
 
 **Administración > Nombres forzados** guarda una lista de jugadores que siempre deben usar un nombre fijo.
 
-- En el sitio, el nombre forzado reemplaza el nombre del jugador en todas partes: los rankings, la página del jugador, las partidas y sus estadísticas, el servidor en vivo, el chat, el ranking de la comunidad, las páginas dentro del juego y la administración. La búsqueda de jugadores también encuentra al jugador por el nombre forzado. Los nombres usados antes siguen en la lista de nombres anteriores.
+- En el sitio, el nombre forzado reemplaza el nombre del jugador en todas partes: los rankings, la página del jugador, las partidas y sus estadísticas, el servidor en vivo, el chat, el ranking de la comunidad y la administración. La búsqueda de jugadores también encuentra al jugador por el nombre forzado. Los nombres usados antes siguen en la lista de nombres anteriores.
 - En los servidores de juego, el plugin `l4d2_forced_names` le cambia el nombre al jugador cuando entra y cada vez que este cambia su nombre. Con `l4d2_forced_names_hub 1`, el plugin lee esta lista al comienzo de cada ronda y la combina con su archivo `configs/forced_names.cfg`; cuando los dos tienen el mismo jugador, vale el nombre del sitio.
 
 ![Los nombres forzados](../images/es/admin-forced-names.webp)
