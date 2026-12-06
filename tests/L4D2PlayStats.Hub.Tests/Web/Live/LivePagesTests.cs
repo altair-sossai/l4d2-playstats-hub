@@ -56,8 +56,8 @@ public class LivePagesTests
         Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
         Assert.AreEqual(HttpStatusCode.OK, second.StatusCode);
         Assert.Contains("server-picker", body);
-        Assert.Contains("<a href=\"/servers/first\">First <span class=\"label label-success server-players\" data-server=\"first\"></span></a>", body);
-        Assert.Contains("<a href=\"/servers/second\">Second <span class=\"label label-success server-players\" data-server=\"second\"></span></a>", body);
+        Assert.Contains("<a href=\"/servers/first\" title=\"First\"><span class=\"server-name\">First</span> <span class=\"label label-success server-players\" data-server=\"first\"></span></a>", body);
+        Assert.Contains("<a href=\"/servers/second\" title=\"Second\"><span class=\"server-name\">Second</span> <span class=\"label label-success server-players\" data-server=\"second\"></span></a>", body);
         Assert.DoesNotContain("id=\"game-info-chat\"", body);
     }
 

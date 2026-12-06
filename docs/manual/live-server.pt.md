@@ -34,7 +34,7 @@ Só os servidores ativados aparecem. Um servidor é ativado ou desativado na pá
 
 De cima para baixo:
 
-- **Abas dos servidores**, para trocar de servidor quando há vários. Cada aba com jogadores mostra quantos estão conectados e as vagas, como `7/30`, atualizada junto com o selo da barra do menu.
+- **Abas dos servidores**, para trocar de servidor quando há vários. Cada aba com jogadores mostra quantos estão conectados e as vagas, como `7/30`, atualizada junto com o selo da barra do menu. No celular as abas ficam em uma linha, e um nome que não cabe termina em "…".
 - **O cabeçalho**: o nome do servidor, a configuração e o tamanho das equipes, e um selo **Anti-Cheat ligado** quando o servidor informa que o Anti-Cheat está ativo. Abaixo deles, a descrição do servidor, se o administrador escreveu uma.
 - **IP do servidor**, com um botão de copiar. O ícone ⓘ abre o endereço e, se estiver definido, o endereço alternativo (como um nome DNS).
 - **Jogadores**: jogadores conectados e vagas.

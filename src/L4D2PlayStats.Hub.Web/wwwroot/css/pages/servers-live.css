@@ -126,6 +126,43 @@
     margin-bottom: 15px;
 }
 
+@media (max-width: 767px) {
+    .server-switch {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+        .server-switch:before,
+        .server-switch:after {
+            display: none;
+        }
+
+        .server-switch > li {
+            float: none;
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+            .server-switch > li > a {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 4px;
+                padding: 8px 6px;
+                white-space: nowrap;
+            }
+
+        .server-switch .server-name {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .server-switch .server-players {
+            flex-shrink: 0;
+        }
+}
+
 #game-info-header .server-description {
     margin-top: 5px;
     font-size: 12px;

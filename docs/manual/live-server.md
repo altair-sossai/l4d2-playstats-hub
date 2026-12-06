@@ -34,7 +34,7 @@ Only enabled servers appear. A server is enabled or disabled on its page in [Adm
 
 From top to bottom:
 
-- **Server tabs**, to switch between servers when there are several. Each tab with players shows how many are connected and the slots, such as `7/30`, refreshed together with the badge of the menu bar.
+- **Server tabs**, to switch between servers when there are several. Each tab with players shows how many are connected and the slots, such as `7/30`, refreshed together with the badge of the menu bar. On a phone the tabs stay on one line, and a name that does not fit ends in "…".
 - **The header**: the name of the server, the configuration and the team size, and an **Anti-Cheat on** badge when the server reports that the Anti-Cheat is active. Under them, the description of the server, if the administrator wrote one.
 - **Server IP**, with a copy button. The ⓘ icon opens the address and, if set, the alternative address (such as a DNS name).
 - **Players**: players connected and slots.

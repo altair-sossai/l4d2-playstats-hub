@@ -34,7 +34,7 @@ Solo aparecen los servidores habilitados. Un servidor se habilita o deshabilita 
 
 De arriba abajo:
 
-- **Pestañas de servidores**, para cambiar entre servidores cuando hay varios. Cada pestaña con jugadores muestra cuántos están conectados y las plazas, como `7/30`, actualizada junto con la insignia de la barra del menú.
+- **Pestañas de servidores**, para cambiar entre servidores cuando hay varios. Cada pestaña con jugadores muestra cuántos están conectados y las plazas, como `7/30`, actualizada junto con la insignia de la barra del menú. En el móvil las pestañas quedan en una línea, y un nombre que no cabe termina en "…".
 - **El encabezado**: el nombre del servidor, la configuración y el tamaño de equipo, y una insignia **Anti-Cheat activado** cuando el servidor informa que el Anti-Cheat está activo. Debajo, la descripción del servidor, si el administrador escribió una.
 - **IP del Servidor**, con un botón para copiar. El ícono ⓘ abre la dirección y, si está definida, la dirección alternativa (como un nombre DNS).
 - **Jugadores**: jugadores conectados y plazas.
