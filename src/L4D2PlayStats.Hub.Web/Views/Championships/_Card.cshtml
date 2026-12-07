@@ -26,7 +26,7 @@
         {
             <span class="championship-card-champion"><span class="championship-trophy" aria-hidden="true">🏆</span> @L["Champion"]: @if (Model is { ChampionTeamId: not null, ChampionFlag: not null })
             {
-                <img src="@ChampionshipUrls.Flag(Model.ChampionTeamId.Value, Model.ChampionFlag)" alt="" class="team-flag" loading="lazy"/>
+                <img src="@ChampionshipUrls.Flag(Model.ChampionTeamId.Value, Model.ChampionFlag)" alt="" class="team-flag team-flag-lg" loading="lazy"/>
             }
             <strong>@Model.Champion</strong></span>
         }

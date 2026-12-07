@@ -263,8 +263,12 @@ public class ChampionshipCaptainTests
 
         var badge = $"<img src=\"{Regex.Escape(flag)}[^\"]*\" alt=\"\" class=\"championship-team-badge\"";
 
-        Assert.MatchesRegex(badge, await visitor.GetStringAsync($"/championships/{championship.Slug}/series/{series.Id}"));
+        var zoom = $"<a href=\"{Regex.Escape(flag)}[^\"]*\" class=\"championship-team-badge-zoom\" data-lity";
+
+        Assert.MatchesRegex(zoom, await visitor.GetStringAsync($"/championships/{championship.Slug}/series/{series.Id}"));
+        Assert.MatchesRegex(zoom, await visitor.GetStringAsync($"/championships/{championship.Slug}/teams"));
         Assert.MatchesRegex(badge, await visitor.GetStringAsync($"/championships/{championship.Slug}/teams"));
+        Assert.DoesNotMatchRegex("<button[^>]*class=\"bracket-match[^\"]*\"(?:(?!</button>)[\\s\\S])*<a ",await visitor.GetStringAsync("/championships/" + championship.Slug));
         Assert.Contains(flag, await visitor.GetStringAsync($"/championships/{championship.Slug}/statistics"));
         Assert.IsGreaterThan(1, Regex.Count(await captain.GetStringAsync("/championships/" + championship.Slug), Regex.Escape(flag)));
         Assert.Contains(flag, await admin.GetStringAsync($"{adminUrl}?tab=participants"));

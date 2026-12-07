@@ -158,12 +158,12 @@
                             <div class="championship-next-stage">@stage.Name · @ChampionshipTexts.Round(L, stage, next.Round, Model.Rounds(stage))@(next.BestOf > 1 ? $" · {L["Best of {0}", next.BestOf].Value}" : "")</div>
                             <div class="championship-next-teams">
                                 <div class="championship-next-team">
-                                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, next.TeamAId))
+                                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, next.TeamAId, true))
                                     <strong>@Model.TeamName(next.TeamAId)</strong>
                                 </div>
                                 <span class="championship-next-vs">@L["vs"]</span>
                                 <div class="championship-next-team">
-                                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, next.TeamBId))
+                                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, next.TeamBId, true))
                                     <strong>@Model.TeamName(next.TeamBId)</strong>
                                 </div>
                             </div>
@@ -229,7 +229,7 @@
 
                 <div class="panel panel-default championship-team-card">
                     <div class="championship-team-card-head">
-                        @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id))
+                        @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id, true))
                         <div class="championship-team-card-name">
                             <a href="@url/@AppConsts.ChampionshipTeamsTab">@team.Name</a>
                             <small class="text-muted">@L["{0} players", team.Members.Count]</small>

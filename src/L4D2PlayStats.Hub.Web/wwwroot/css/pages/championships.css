@@ -549,10 +549,53 @@ h2.championship-section-title {
 }
 
 .championship-next .championship-team-badge {
-    width: 112px;
-    height: 112px;
-    border-radius: 18px;
-    font-size: 30px;
+    width: 128px;
+    height: 128px;
+    border-radius: 20px;
+    font-size: 34px;
+}
+
+.championship-team-badge-zoom {
+    display: inline-flex;
+    flex: 0 0 auto;
+    position: relative;
+    border-radius: 12px;
+    cursor: zoom-in;
+}
+
+.championship-team-badge-zoom .championship-team-badge {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.championship-team-badge-zoom:hover .championship-team-badge,
+.championship-team-badge-zoom:focus-visible .championship-team-badge {
+    transform: scale(1.04);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .5);
+}
+
+.championship-team-badge-zoom::after {
+    content: "e003";
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-family: "Glyphicons Halflings";
+    font-size: 12px;
+    color: #fff;
+    background: rgba(0, 0, 0, .6);
+    opacity: 0;
+    transition: opacity .15s ease;
+    pointer-events: none;
+}
+
+.championship-team-badge-zoom:hover::after,
+.championship-team-badge-zoom:focus-visible::after {
+    opacity: 1;
 }
 
 .championship-countdown {
@@ -609,27 +652,32 @@ h2.championship-section-title {
 
 .championship-team-card-head {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     margin-bottom: 14px;
+    text-align: center;
 }
 
 .championship-team-card-head .championship-team-badge {
-    width: 88px;
-    height: 88px;
-    border-radius: 14px;
-    font-size: 26px;
+    width: 132px;
+    height: 132px;
+    border-radius: 20px;
+    font-size: 36px;
 }
 
 .championship-team-card-name {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    max-width: 100%;
     min-width: 0;
 }
 
 .championship-team-card-name a {
+    max-width: 100%;
     overflow: hidden;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: bold;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -973,20 +1021,23 @@ h2.championship-section-title {
 
 .championship-team .panel-heading {
     display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 12px;
+    padding: 18px 15px 14px;
+    text-align: center;
 }
 
 .championship-team .panel-heading .championship-team-badge {
-    width: 72px;
-    height: 72px;
-    border-radius: 12px;
-    font-size: 22px;
+    width: 148px;
+    height: 148px;
+    border-radius: 22px;
+    font-size: 40px;
 }
 
 .championship-team .panel-title {
     min-width: 0;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
     overflow-wrap: anywhere;
 }
@@ -1039,10 +1090,10 @@ h2.championship-section-title {
 }
 
 .championship-series-big .championship-team-badge {
-    width: 128px;
-    height: 128px;
-    border-radius: 20px;
-    font-size: 36px;
+    width: 168px;
+    height: 168px;
+    border-radius: 24px;
+    font-size: 44px;
 }
 
 .championship-series-big .team.winner {
@@ -1149,10 +1200,10 @@ h2.championship-section-title {
     }
 
     .championship-next .championship-team-badge {
-        width: 80px;
-        height: 80px;
-        border-radius: 14px;
-        font-size: 22px;
+        width: 96px;
+        height: 96px;
+        border-radius: 16px;
+        font-size: 26px;
     }
 
     .championship-next-team strong {
@@ -1199,15 +1250,15 @@ h2.championship-section-title {
     }
 
     .championship-series-big .championship-team-badge {
-        width: 76px;
-        height: 76px;
-        border-radius: 13px;
-        font-size: 22px;
+        width: 104px;
+        height: 104px;
+        border-radius: 16px;
+        font-size: 28px;
     }
 
     .championship-team-card-head .championship-team-badge {
-        width: 72px;
-        height: 72px;
+        width: 120px;
+        height: 120px;
     }
 
     .championship-series-big .score {
@@ -1550,10 +1601,10 @@ h2.championship-section-title {
 }
 
 .series-details-team .championship-team-badge {
-    width: 72px;
-    height: 72px;
-    border-radius: 12px;
-    font-size: 20px;
+    width: 96px;
+    height: 96px;
+    border-radius: 16px;
+    font-size: 26px;
 }
 
 .series-details-wins {

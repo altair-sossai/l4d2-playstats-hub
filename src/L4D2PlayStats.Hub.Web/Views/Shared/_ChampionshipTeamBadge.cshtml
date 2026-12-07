@@ -1,9 +1,13 @@
-@model (ChampionshipPageModel Page, int? TeamId)
+@model (ChampionshipPageModel Page, int? TeamId, bool Zoom)
 @{
     var team = Model.Page.Team(Model.TeamId);
     var flag = Model.Page.FlagUrl(Model.TeamId);
 }
-@if (flag != null)
+@if (flag != null && Model.Zoom)
+{
+    <a href="@flag" class="championship-team-badge-zoom" data-lity data-lity-options='{"handler":"image"}' aria-label="@L["Open the flag of {0}", team?.Name ?? ""]" title="@L["Open the flag of {0}", team?.Name ?? ""]"><img src="@flag" alt="" class="championship-team-badge" loading="lazy"/></a>
+}
+else if (flag != null)
 {
     <img src="@flag" alt="" class="championship-team-badge" loading="lazy"/>
 }

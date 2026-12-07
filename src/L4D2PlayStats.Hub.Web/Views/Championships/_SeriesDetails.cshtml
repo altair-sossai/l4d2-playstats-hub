@@ -35,7 +35,7 @@
             }
             <div class="series-details-team @(winner ? "winner" : null)">
                 <div class="series-details-team-head">
-                    @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, team?.Id))
+                    @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, team?.Id, true))
                     <strong>@await Html.PartialAsync("_BracketSlot", (owner, series, slot))</strong>
                     @if (!series.Bye && series.Games.Any(game => game.IsPlayed || game.IsInProgress))
                     {

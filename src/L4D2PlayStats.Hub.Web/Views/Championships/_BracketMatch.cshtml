@@ -21,7 +21,7 @@
         var score = single != null ? (slotA ? single.TeamATotal : single.TeamBTotal) : slotA ? progress.WinsA : progress.WinsB;
 
         <span class="bracket-match-team @(winner ? "winner" : null) @(loser ? "loser" : null) @(teamId == null ? "empty" : null)">
-            @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, teamId))
+            @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, teamId, false))
             <span class="bracket-match-name">@await Html.PartialAsync("_BracketSlot", (owner, series, slotA))</span>
             @if (started && !series.Bye)
             {
