@@ -27,7 +27,7 @@ public Plugin myinfo =
     name        = "L4D2 - Server Redirect",
     author      = "Altair Sossai",
     description = "Tells the spectators of a full server about another server of L4D2 PlayStats Hub where they can play",
-    version     = "1.1.0",
+    version     = "1.2.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -160,18 +160,13 @@ void ShowServer(const char[] name, const char[] address, int players)
         MarkNotified(client);
 
         if (players <= 0)
-        {
-            CPrintToChat(client, "%T %T", "Tag", client, "ServerEmpty", client, name, address);
-            continue;
-        }
+            CPrintToChat(client, "%T %T", "Tag", client, "ServerEmpty", client, name);
+        else if (players == 1)
+            CPrintToChat(client, "%T %T", "Tag", client, "ServerOnePlayer", client, name);
+        else
+            CPrintToChat(client, "%T %T", "Tag", client, "ServerPlayers", client, name, players);
 
-        if (players == 1)
-        {
-            CPrintToChat(client, "%T %T", "Tag", client, "ServerOnePlayer", client, name, address);
-            continue;
-        }
-
-        CPrintToChat(client, "%T %T", "Tag", client, "ServerPlayers", client, name, players, address);
+        CPrintToChat(client, "%T", "Connect", client, address);
     }
 }
 

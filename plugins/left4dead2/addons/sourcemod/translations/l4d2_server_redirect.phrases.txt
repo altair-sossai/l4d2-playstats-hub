@@ -6,17 +6,22 @@
     }
     "ServerEmpty"
     {
-        "#format"    "{1:s},{2:s}"
-        "en"         "The server {olive}{1}{default} is empty now. Want to play instead of waiting? Type in the console: {green}connect {2}"
+        "#format"    "{1:s}"
+        "en"         "{olive}{1}{default} is empty. Play there:"
     }
     "ServerOnePlayer"
     {
-        "#format"    "{1:s},{2:s}"
-        "en"         "The server {olive}{1}{default} has only 1 player connected. Want to play instead of waiting? Type in the console: {green}connect {2}"
+        "#format"    "{1:s}"
+        "en"         "{olive}{1}{default} has 1 player. Play there:"
     }
     "ServerPlayers"
     {
-        "#format"    "{1:s},{2:d},{3:s}"
-        "en"         "The server {olive}{1}{default} has only {2} players connected. Want to play instead of waiting? Type in the console: {green}connect {3}"
+        "#format"    "{1:s},{2:d}"
+        "en"         "{olive}{1}{default} has {2} players. Play there:"
+    }
+    "Connect"
+    {
+        "#format"    "{1:s}"
+        "en"         "{green}connect {1}"
     }
 }
