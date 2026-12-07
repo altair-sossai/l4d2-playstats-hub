@@ -84,7 +84,7 @@ public class GameServerDescriptionPageTests
     }
 
     [TestMethod]
-    public async Task TheServersPageAndTheLiveHeaderShowTheDescriptionAsPlainText()
+    public async Task TheLiveHeaderShowsTheDescriptionAsPlainText()
     {
         using var factory = new LiveWebFactory();
         using var client = factory.Client();
@@ -96,18 +96,11 @@ public class GameServerDescriptionPageTests
         await factory.CreateServerAsync("Second");
         await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetDescriptionAsync(credentials.Server.Id, "<b>Casual</b> & relaxed"));
 
-        var cards = await client.GetStringAsync("/servers?cards=true");
-        var page = await client.GetStringAsync("/servers");
         var header = await client.GetStringAsync("/servers/test-server/header");
         var other = await client.GetStringAsync("/servers/second/header");
 
-        foreach (var html in new[] { cards, page, header })
-        {
-            Assert.Contains("<div class=\"server-description\">&lt;b&gt;Casual&lt;/b&gt; &amp; relaxed</div>", html);
-            Assert.DoesNotContain("<b>Casual</b>", html);
-        }
-
-        Assert.AreEqual(1, cards.Split("class=\"server-description\"").Length - 1);
+        Assert.Contains("<div class=\"server-description\">&lt;b&gt;Casual&lt;/b&gt; &amp; relaxed</div>", header);
+        Assert.DoesNotContain("<b>Casual</b>", header);
         Assert.DoesNotContain("server-description", other);
     }
 

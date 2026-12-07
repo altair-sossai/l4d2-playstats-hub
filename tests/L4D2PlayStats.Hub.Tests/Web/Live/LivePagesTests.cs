@@ -35,7 +35,7 @@ public class LivePagesTests
     }
 
     [TestMethod]
-    public async Task WithTwoServersTheVisitorPicksWhichOneToWatch()
+    public async Task WithTwoEmptyServersTheListGoesToTheFirstOne()
     {
         using var factory = new LiveWebFactory();
         using var client = factory.Client();
@@ -45,14 +45,12 @@ public class LivePagesTests
         await factory.CreateServerAsync("Second");
 
         var list = await client.GetAsync("/servers");
-        var listBody = await list.Content.ReadAsStringAsync();
         var first = await client.GetAsync("/servers/first");
         var second = await client.GetAsync("/servers/second");
         var body = await second.Content.ReadAsStringAsync();
 
-        Assert.AreEqual(HttpStatusCode.OK, list.StatusCode);
-        Assert.Contains("/servers/first", listBody);
-        Assert.Contains("/servers/second", listBody);
+        Assert.AreEqual(HttpStatusCode.Redirect, list.StatusCode);
+        Assert.AreEqual("/servers/first", list.Headers.Location?.OriginalString);
         Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
         Assert.AreEqual(HttpStatusCode.OK, second.StatusCode);
         Assert.Contains("server-picker", body);
@@ -85,16 +83,13 @@ public class LivePagesTests
         factory.PassTheDelay();
 
         var list = await client.GetAsync("/servers");
-        var cards = await client.GetAsync("/servers?cards=true");
 
         Assert.AreEqual(HttpStatusCode.Redirect, list.StatusCode);
         Assert.AreEqual("/servers/second", list.Headers.Location?.OriginalString);
-        Assert.AreEqual(HttpStatusCode.OK, cards.StatusCode);
-        Assert.Contains("/servers/first", await cards.Content.ReadAsStringAsync());
     }
 
     [TestMethod]
-    public async Task WhenSeveralServersHavePlayersTheVisitorStillPicks()
+    public async Task WhenSeveralServersHavePlayersTheListGoesToTheBusiestOne()
     {
         using var factory = new LiveWebFactory();
         using var client = factory.Client();
@@ -114,6 +109,46 @@ public class LivePagesTests
             });
             live.UpdatePlayers(second.Server, new PlayersCommand
             {
+                Spectators =
+                [
+                    new LivePlayer { CommunityId = "76561198000000003", Name = "CarolTheSpectator" },
+                    new LivePlayer { CommunityId = "76561198000000004", Name = "DaveTheSpectator" }
+                ]
+            });
+
+            return Task.CompletedTask;
+        });
+
+        factory.PassTheDelay();
+
+        var list = await client.GetAsync("/servers");
+
+        Assert.AreEqual(HttpStatusCode.Redirect, list.StatusCode);
+        Assert.AreEqual("/servers/second", list.Headers.Location?.OriginalString);
+    }
+
+    [TestMethod]
+    public async Task WhenTheBusiestServersTieTheListGoesToTheFirstOfThem()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client();
+
+        await factory.CompleteSetupAsync();
+        await factory.CreateServerAsync("Empty");
+
+        var first = await factory.CreateServerAsync("First");
+        var second = await factory.CreateServerAsync("Second");
+
+        await factory.RunAsync(services =>
+        {
+            var live = services.GetRequiredService<ILiveDataService>();
+
+            live.UpdatePlayers(first.Server, new PlayersCommand
+            {
+                Spectators = [new LivePlayer { CommunityId = "76561198000000001", Name = "AliceTheSpectator" }]
+            });
+            live.UpdatePlayers(second.Server, new PlayersCommand
+            {
                 Spectators = [new LivePlayer { CommunityId = "76561198000000003", Name = "CarolTheSpectator" }]
             });
 
@@ -123,11 +158,9 @@ public class LivePagesTests
         factory.PassTheDelay();
 
         var list = await client.GetAsync("/servers");
-        var body = await list.Content.ReadAsStringAsync();
 
-        Assert.AreEqual(HttpStatusCode.OK, list.StatusCode);
-        Assert.Contains("/servers/first", body);
-        Assert.Contains("/servers/second", body);
+        Assert.AreEqual(HttpStatusCode.Redirect, list.StatusCode);
+        Assert.AreEqual("/servers/first", list.Headers.Location?.OriginalString);
     }
 
     [TestMethod]
@@ -238,7 +271,6 @@ public class LivePagesTests
         var secondPage = await client.GetStringAsync("/servers/second");
         var header = await client.GetStringAsync("/servers/first/header");
         var players = await client.GetStringAsync("/servers/first/players");
-        var cards = await client.GetStringAsync("/servers?cards=true");
 
         Assert.Contains("ZoneMod v2.9", firstPage);
         Assert.Contains("AliceTheSurvivor", firstPage);
@@ -253,7 +285,6 @@ public class LivePagesTests
         Assert.Contains("812", header);
         Assert.Contains("2nd round", header);
         Assert.Contains("AliceTheSurvivor", players);
-        Assert.Contains("ZoneMod v2.9", cards);
     }
 
     [TestMethod]
@@ -297,11 +328,9 @@ public class LivePagesTests
         await factory.CreateServerAsync("Hidden");
         await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().CreateAsync("Public", "play.example.com:27015"));
 
-        var list = await client.GetStringAsync("/servers");
         var hidden = await client.GetStringAsync("/servers/hidden");
         var visible = await client.GetStringAsync("/servers/public");
 
-        Assert.Contains("steam://connect/play.example.com:27015", list);
         Assert.Contains("steam://connect/play.example.com:27015", visible);
         Assert.DoesNotContain("steam://connect/", hidden);
     }

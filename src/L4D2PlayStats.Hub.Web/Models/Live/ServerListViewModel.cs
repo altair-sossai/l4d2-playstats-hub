@@ -4,15 +4,10 @@ public class ServerListViewModel
 {
     public IReadOnlyList<ServerCardViewModel> Servers { get; init; } = [];
 
-    public ServerCardViewModel? OnlyServerWithPlayers
-    {
-        get
-        {
-            var playing = Servers.Where(server => server.AnyPlayerConnected).Take(2).ToList();
-
-            return playing.Count == 1 ? playing[0] : null;
-        }
-    }
+    public ServerCardViewModel? Busiest => Servers
+        .Where(server => server.AnyPlayerConnected)
+        .OrderByDescending(server => server.Players)
+        .FirstOrDefault() ?? Servers.FirstOrDefault();
 
     public ServerCardViewModel? Main => Servers
         .OrderByDescending(server => server.Players)

@@ -18,13 +18,11 @@ The **Server** page shows the match in progress on each of your game servers: th
 
 ## Choosing a server
 
-With one game server, **Server** opens its live page directly. With two or more, it shows a card for each server with its state, map, configuration, score and number of players, and, under the name, the description the administrator wrote for it, if any, such as who the server is for. **Watch** opens the live page of that server, and the button next to it copies the `connect` command. When only one of them has people connected, playing or spectating, **Server** goes straight to the live page of that server instead; the cards come back when two or more servers have people, or none has.
-
-![The server picker with two game servers](../images/en/servers.webp)
+**Server** always opens the live page of a server. With two or more game servers, it opens the one with the most people connected, playing or spectating; when two have the same number, the first of them in the order of the server tabs, and when nobody is connected, the first server. The tabs at the top of the live page switch to the others.
 
 While a server is online, the menu bar shows a small green badge with the number of players next to the site name. With players on two or more servers, the same badge shows the players and slots of each server, in the order of the server tabs, such as `● 7/30 · 13/30`. It links to the server page. It comes already filled in with the page, so visitors see at once that people are playing (pages kept in the short page cache can show a count up to a minute old). After the first mouse move, scroll, tap or key on the page it is refreshed every few seconds, and not while the tab is in the background.
 
-A server that stops sending data shows offline after the seconds set by the administrator (90 by default), and from then on it shows no players: the card, the badge and the live page count zero, even when the game server crashed or lost its connection without saying that the players left. The map, the configuration and the round stay on the page.
+A server that stops sending data shows offline after the seconds set by the administrator (90 by default), and from then on it shows no players: the tab, the badge and the live page count zero, even when the game server crashed or lost its connection without saying that the players left. The map, the configuration and the round stay on the page.
 
 Only enabled servers appear. A server is enabled or disabled on its page in [Administration > Game servers](administration.md#game-servers).
 

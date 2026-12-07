@@ -71,30 +71,6 @@ public class LiveParityPageTests
     }
 
     [TestMethod]
-    public async Task ThePickerRefreshesItselfWithAPartial()
-    {
-        using var factory = new LiveWebFactory();
-        using var client = factory.Client();
-
-        await factory.CompleteSetupAsync();
-        await factory.CreateServerAsync("First");
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().CreateAsync("Second", "play.example.com:27015"));
-
-        var page = await client.WithScriptsAsync("/servers");
-        var cards = await client.GetStringAsync("/servers?cards=true");
-
-        Assert.Contains("<html", page);
-        Assert.Contains("id=\"server-cards\"", page);
-        Assert.Contains("+ '?cards=true'", page);
-        Assert.DoesNotContain("<html", cards);
-        Assert.Contains("id=\"server-card-first\"", cards);
-        Assert.Contains("id=\"server-card-second\"", cards);
-        Assert.Contains("connect play.example.com:27015", cards);
-        Assert.DoesNotContain("htmx", page);
-        Assert.DoesNotContain("bootstrap.bundle", page);
-    }
-
-    [TestMethod]
     public async Task TheLivePageShowsEveryIconAndLabelOfThePlayers()
     {
         using var factory = new LiveWebFactory();

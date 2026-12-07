@@ -28,24 +28,23 @@ public class ServersController(
     IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet("/servers")]
-    public async Task<IActionResult> Index(bool cards = false, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
         ViewBag.Server = AppConsts.ActiveMenu;
 
         var servers = await liveViewService.EnabledServersAsync(cancellationToken);
 
-        if (servers.Count == 1 && !cards)
-            return View("Live", await liveViewService.LiveAsync(servers[0], cancellationToken));
+        switch (servers.Count)
+        {
+            case 0:
+                return View();
+            case 1:
+                return View("Live", await liveViewService.LiveAsync(servers[0], cancellationToken));
+        }
 
-        var model = await liveViewService.ListAsync(cancellationToken);
-        if (cards)
-            return PartialView("_Cards", model);
+        var busiest = (await liveViewService.ListAsync(cancellationToken)).Busiest!;
 
-        var playing = model.OnlyServerWithPlayers;
-        if (playing != null)
-            return RedirectToAction(nameof(Live), new { publicId = playing.Server.PublicId });
-
-        return View(model);
+        return RedirectToAction(nameof(Live), new { publicId = busiest.Server.PublicId });
     }
 
     [HttpGet("/servers/{publicId}")]

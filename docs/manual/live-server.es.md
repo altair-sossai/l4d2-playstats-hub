@@ -18,13 +18,11 @@ La página **Servidor** muestra la partida en curso en cada uno de tus servidore
 
 ## Elegir un servidor
 
-Con un solo servidor de juego, **Servidor** abre directamente su página en vivo. Con dos o más, muestra una tarjeta por servidor con su estado, mapa, configuración, marcador y cantidad de jugadores, y, debajo del nombre, la descripción que el administrador escribió para él, si la hay, como para quién es el servidor. **Seguir** abre la página en vivo de ese servidor, y el botón de al lado copia el comando `connect`. Cuando solo uno de ellos tiene gente conectada, jugando o mirando, **Servidor** va directamente a la página en vivo de ese servidor; las tarjetas vuelven cuando dos o más servidores tienen gente, o ninguno.
-
-![El selector de servidores con dos servidores de juego](../images/es/servers.webp)
+**Servidor** siempre abre la página en vivo de un servidor. Con dos o más servidores de juego, abre el que tiene más gente conectada, jugando o mirando; cuando dos tienen la misma cantidad, el primero de ellos en el orden de las pestañas de servidores, y cuando no hay nadie conectado, el primer servidor. Las pestañas arriba de la página en vivo cambian a los demás.
 
 Mientras un servidor está en línea, la barra del menú muestra junto al nombre del sitio una pequeña insignia verde con la cantidad de jugadores. Con jugadores en dos o más servidores, la misma insignia muestra los jugadores y las plazas de cada servidor, en el orden de las pestañas de servidores, como `● 7/30 · 13/30`. Enlaza a la página del servidor. Ya viene completada con la página, así que el visitante ve enseguida que hay gente jugando (las páginas guardadas en la caché corta de páginas pueden mostrar una cantidad de hasta un minuto atrás). Después del primer movimiento del ratón, desplazamiento, toque o tecla en la página, se actualiza cada pocos segundos, y no mientras la pestaña está en segundo plano.
 
-Un servidor que deja de enviar datos aparece fuera de línea después de los segundos definidos por el administrador (90 por defecto), y desde entonces no muestra jugadores: la tarjeta, la insignia y la página en vivo cuentan cero, aunque el servidor de juego se haya caído o haya perdido la conexión sin avisar que los jugadores salieron. El mapa, la configuración y la ronda siguen en la página.
+Un servidor que deja de enviar datos aparece fuera de línea después de los segundos definidos por el administrador (90 por defecto), y desde entonces no muestra jugadores: la pestaña, la insignia y la página en vivo cuentan cero, aunque el servidor de juego se haya caído o haya perdido la conexión sin avisar que los jugadores salieron. El mapa, la configuración y la ronda siguen en la página.
 
 Solo aparecen los servidores habilitados. Un servidor se habilita o deshabilita en su página en [Administración > Servidores de juego](administration.es.md#servidores-de-juego).
 

@@ -72,7 +72,7 @@ La pestaña **Servidores de juego** lista los servidores, 20 por página, con su
 | Nombre del servidor | El nombre que se muestra en el sitio. |
 | Dirección a la que se conectan los jugadores (opcional) | Se muestra en la página del servidor en vivo con un botón para copiar, y la usa el botón `connect`. Por ejemplo `play.example.com:27015` o una IP y un puerto. |
 | Dirección alternativa, como un nombre DNS (opcional) | Se muestra junto a la dirección, como una segunda forma de conectarse. |
-| Descripción (opcional) | Un texto simple y corto, de hasta 300 caracteres, que se muestra debajo del nombre en las tarjetas de los servidores y en la página del servidor en vivo para ayudar a los jugadores a elegir, como "para quien quiere jugar en serio" y "para quien quiere jugar tranquilo". No cambia cómo cuenta el servidor para el ranking. |
+| Descripción (opcional) | Un texto simple y corto, de hasta 300 caracteres, que se muestra debajo del nombre en la página del servidor en vivo para ayudar a los jugadores a elegir, como "para quien quiere jugar en serio" y "para quien quiere jugar tranquilo". No cambia cómo cuenta el servidor para el ranking. |
 
 ![Añadir un servidor de juego](../images/es/admin-servers-add.webp)
 

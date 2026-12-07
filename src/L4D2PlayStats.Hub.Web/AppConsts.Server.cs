@@ -4,7 +4,6 @@ public static partial class AppConsts
 {
     public const int LivePageRequestTimeoutInMilliseconds = 2000;
     public const int LivePageMaxFeedItems = 300;
-    public const int ServerPickerRefreshInMilliseconds = 10000;
     public const string LiveHubUrl = "/hubs/live";
     public const string LiveHubGroupPrefix = "live:";
     public const string LiveHubChangedMethod = "changed";

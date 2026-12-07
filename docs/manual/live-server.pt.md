@@ -18,13 +18,11 @@ A página **Servidor** mostra a partida em andamento em cada um dos seus servido
 
 ## Escolhendo um servidor
 
-Com um único servidor de jogo, **Servidor** abre direto a página ao vivo dele. Com dois ou mais, aparece um cartão para cada servidor com o estado, o mapa, a configuração, o placar e o número de jogadores, e, abaixo do nome, a descrição que o administrador escreveu para ele, se houver, como para quem o servidor é. **Acompanhar** abre a página ao vivo daquele servidor, e o botão ao lado copia o comando `connect`. Quando só um deles tem gente conectada, jogando ou assistindo, **Servidor** vai direto para a página ao vivo desse servidor; os cartões voltam quando dois ou mais servidores têm gente, ou nenhum tem.
-
-![A escolha de servidor com dois servidores de jogo](../images/pt/servers.webp)
+**Servidor** sempre abre a página ao vivo de um servidor. Com dois ou mais servidores de jogo, abre o que tem mais gente conectada, jogando ou assistindo; quando dois têm o mesmo número, o primeiro deles na ordem das abas dos servidores, e quando não há ninguém conectado, o primeiro servidor. As abas no topo da página ao vivo trocam para os outros.
 
 Enquanto um servidor está online, a barra do menu mostra um pequeno selo verde com o número de jogadores ao lado do nome do site. Com jogadores em dois ou mais servidores, o mesmo selo mostra os jogadores e as vagas de cada servidor, na ordem das abas dos servidores, como `● 7/30 · 13/30`. Ele leva à página do servidor. Ele já vem preenchido com a página, então o visitante vê na hora que tem gente jogando (páginas guardadas no cache curto de páginas podem mostrar um número de até um minuto atrás). Depois do primeiro movimento do mouse, rolagem, toque ou tecla na página, ele é atualizado a cada poucos segundos, e não enquanto a aba está em segundo plano.
 
-Um servidor que para de mandar dados aparece offline depois dos segundos definidos pelo administrador (90 por padrão), e a partir daí não mostra mais jogadores: o cartão, o selo e a página ao vivo contam zero, mesmo quando o servidor de jogo caiu ou perdeu a conexão sem avisar que os jogadores saíram. O mapa, a configuração e o round continuam na página.
+Um servidor que para de mandar dados aparece offline depois dos segundos definidos pelo administrador (90 por padrão), e a partir daí não mostra mais jogadores: a aba, o selo e a página ao vivo contam zero, mesmo quando o servidor de jogo caiu ou perdeu a conexão sem avisar que os jogadores saíram. O mapa, a configuração e o round continuam na página.
 
 Só os servidores ativados aparecem. Um servidor é ativado ou desativado na página dele em [Administração > Servidores de jogo](administration.pt.md#servidores-de-jogo).
 
