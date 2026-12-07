@@ -541,6 +541,7 @@ h2.championship-section-title {
     border-radius: 10px;
     font-size: 14px;
     font-weight: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
     letter-spacing: .02em;
     color: #fff;
     background: linear-gradient(135deg, hsl(var(--championship-hue), 60%, 46%), hsl(var(--championship-hue), 55%, 28%));
@@ -548,10 +549,10 @@ h2.championship-section-title {
 }
 
 .championship-next .championship-team-badge {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
-    font-size: 19px;
+    width: 112px;
+    height: 112px;
+    border-radius: 18px;
+    font-size: 30px;
 }
 
 .championship-countdown {
@@ -609,8 +610,15 @@ h2.championship-section-title {
 .championship-team-card-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.championship-team-card-head .championship-team-badge {
+    width: 88px;
+    height: 88px;
+    border-radius: 14px;
+    font-size: 26px;
 }
 
 .championship-team-card-name {
@@ -621,7 +629,7 @@ h2.championship-section-title {
 
 .championship-team-card-name a {
     overflow: hidden;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -880,6 +888,12 @@ h2.championship-section-title {
     font-weight: bold;
 }
 
+.championship-series-team .team-flag {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+}
+
 .championship-series-score {
     font-weight: bold;
     text-align: center;
@@ -957,6 +971,26 @@ h2.championship-section-title {
     margin-bottom: 20px;
 }
 
+.championship-team .panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.championship-team .panel-heading .championship-team-badge {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.championship-team .panel-title {
+    min-width: 0;
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
 .championship-team .panel-title small {
     margin-left: 4px;
 }
@@ -994,8 +1028,21 @@ h2.championship-section-title {
     font-size: 20px;
 }
 
-.championship-series-big .team:first-child {
-    text-align: right;
+.championship-series-big .team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.championship-series-big .championship-team-badge {
+    width: 128px;
+    height: 128px;
+    border-radius: 20px;
+    font-size: 36px;
 }
 
 .championship-series-big .team.winner {
@@ -1102,9 +1149,10 @@ h2.championship-section-title {
     }
 
     .championship-next .championship-team-badge {
-        width: 48px;
-        height: 48px;
-        font-size: 15px;
+        width: 80px;
+        height: 80px;
+        border-radius: 14px;
+        font-size: 22px;
     }
 
     .championship-next-team strong {
@@ -1148,6 +1196,18 @@ h2.championship-section-title {
     .championship-series-big {
         font-size: 15px;
         gap: 8px;
+    }
+
+    .championship-series-big .championship-team-badge {
+        width: 76px;
+        height: 76px;
+        border-radius: 13px;
+        font-size: 22px;
+    }
+
+    .championship-team-card-head .championship-team-badge {
+        width: 72px;
+        height: 72px;
     }
 
     .championship-series-big .score {
@@ -1322,10 +1382,10 @@ h2.championship-section-title {
 }
 
 .bracket-match .championship-team-badge {
-    width: 28px;
-    height: 28px;
-    border-radius: 5px;
-    font-size: 10px;
+    width: 48px;
+    height: 48px;
+    border-radius: 9px;
+    font-size: 14px;
 }
 
 .bracket-match-team.empty .championship-team-badge {
@@ -1479,7 +1539,7 @@ h2.championship-section-title {
 .series-details-team-head {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 12px;
     margin-bottom: 10px;
     font-size: 16px;
 }
@@ -1490,10 +1550,10 @@ h2.championship-section-title {
 }
 
 .series-details-team .championship-team-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
-    font-size: 12px;
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    font-size: 20px;
 }
 
 .series-details-wins {

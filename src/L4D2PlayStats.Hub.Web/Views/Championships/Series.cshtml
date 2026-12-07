@@ -22,7 +22,10 @@
 <div class="panel panel-default championship-series-card">
     <div class="panel-body">
         <div class="championship-series-big">
-            <div class="team @(series.Finished && series.WinnerTeamId == series.TeamAId ? "winner" : null)">@await Html.PartialAsync("_ChampionshipTeamName", (Model, series.TeamAId))</div>
+            <div class="team @(series.Finished && series.WinnerTeamId == series.TeamAId ? "winner" : null)">
+                @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, series.TeamAId))
+                <span>@Model.TeamName(series.TeamAId)</span>
+            </div>
             <div class="score">@progress.WinsA <span class="sep">×</span> @progress.WinsB</div>
             <div class="team @(series.Finished && series.WinnerTeamId == series.TeamBId ? "winner" : null)">@if (series.Bye)
                 {
@@ -30,7 +33,8 @@
                 }
                 else
                 {
-                    @await Html.PartialAsync("_ChampionshipTeamName", (Model, series.TeamBId))
+                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, series.TeamBId))
+                    <span>@Model.TeamName(series.TeamBId)</span>
                 }</div>
         </div>
         <div class="text-center text-muted championship-series-details">

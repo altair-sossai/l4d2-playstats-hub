@@ -5,7 +5,7 @@
 }
 @if (teamId != null)
 {
-    @await Html.PartialAsync("_ChampionshipTeamName", (Model.Page, teamId))
+    @Model.Page.TeamName(teamId)
 }
 else if (source is { } from && (from.Series.TeamAId != null || from.Series.TeamBId != null))
 {

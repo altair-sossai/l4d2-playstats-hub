@@ -239,6 +239,19 @@
     border-radius: 5px;
 }
 
+.draft-turn-team .team-flag {
+    width: 44px;
+    height: 44px;
+    margin-right: 8px;
+    border-radius: 8px;
+}
+
+.draft-team-name .team-flag {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+}
+
 @media (max-width: 767px) {
     .draft-turn-team {
         font-size: 17px;

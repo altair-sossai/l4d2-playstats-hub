@@ -21,11 +21,8 @@
         <div class="col-sm-6 col-lg-3">
             <div class="panel panel-default championship-team">
                 <div class="panel-heading">
+                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id))
                     <h3 class="panel-title">
-                        @if (team.Flag != null)
-                        {
-                            <img src="@ChampionshipUrls.Flag(team)" alt="" class="team-flag team-flag-lg" loading="lazy"/>
-                        }
                         @team.Name
                         @if (!string.IsNullOrWhiteSpace(team.Tag))
                         {

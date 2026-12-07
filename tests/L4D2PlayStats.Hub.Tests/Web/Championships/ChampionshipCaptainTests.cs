@@ -261,7 +261,10 @@ public class ChampionshipCaptainTests
         var series = (await ChampionshipWeb.LoadAsync(factory, championship.Id)).Stages.Single().Series.Single();
         var flag = $"/championship-flags/{teamId}?v=";
 
-        Assert.Contains(flag, await visitor.GetStringAsync($"/championships/{championship.Slug}/series/{series.Id}"));
+        var badge = $"<img src=\"{Regex.Escape(flag)}[^\"]*\" alt=\"\" class=\"championship-team-badge\"";
+
+        Assert.MatchesRegex(badge, await visitor.GetStringAsync($"/championships/{championship.Slug}/series/{series.Id}"));
+        Assert.MatchesRegex(badge, await visitor.GetStringAsync($"/championships/{championship.Slug}/teams"));
         Assert.Contains(flag, await visitor.GetStringAsync($"/championships/{championship.Slug}/statistics"));
         Assert.IsGreaterThan(1, Regex.Count(await captain.GetStringAsync("/championships/" + championship.Slug), Regex.Escape(flag)));
         Assert.Contains(flag, await admin.GetStringAsync($"{adminUrl}?tab=participants"));
