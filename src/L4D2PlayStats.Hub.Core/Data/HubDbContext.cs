@@ -8,6 +8,7 @@ using L4D2PlayStats.Hub.Core.Modules.Matches;
 using L4D2PlayStats.Hub.Core.Modules.Notifications;
 using L4D2PlayStats.Hub.Core.Modules.Players;
 using L4D2PlayStats.Hub.Core.Modules.Punishments;
+using L4D2PlayStats.Hub.Core.Modules.Queue;
 using L4D2PlayStats.Hub.Core.Modules.Seasons;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Settings;
@@ -56,6 +57,9 @@ public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubS
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<NotificationRead> NotificationReads => Set<NotificationRead>();
     public DbSet<StreamChannel> StreamChannels => Set<StreamChannel>();
+    public DbSet<QueueEntry> QueueEntries => Set<QueueEntry>();
+    public DbSet<QueueStarter> QueueStarters => Set<QueueStarter>();
+    public DbSet<QueueGame> QueueGames => Set<QueueGame>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {

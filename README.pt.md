@@ -39,7 +39,7 @@ Este repositório reúne a lógica para que qualquer dono de servidor possa roda
 - **Anti-Cheat.** A página que oferece o Anti-Cheat e quem precisa usá-lo nos servidores de jogo.
 - **Notificações.** Um sino avisa cada jogador do que diz respeito a ele: campeonatos, séries, punições, banimentos, presentes.
 - **Dentro do jogo.** O `!ranking` abre o ranking no navegador do próprio jogo, e `!comandos` / `!commands` abrem os comandos do servidor.
-- **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos, os pedidos de banimento, os administradores dos servidores e o Anti-Cheat. Veja [Módulos](#módulos).
+- **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos, os pedidos de banimento, os administradores dos servidores, a fila compartilhada e o Anti-Cheat. Veja [Módulos](#módulos).
 - **Configuração guiada.** Um assistente de primeira configuração e uma página de status que mostra se cada servidor de jogo está conectado e o que está faltando.
 - **API pública.** O ranking, os jogadores, as partidas, os campeonatos, os servidores ao vivo e mais em JSON, somente leitura e sem chave, com uma referência interativa em `/api/docs`. Veja o [guia da API pública](docs/public-api.pt.md).
 - **Três idiomas.** Inglês, português e espanhol.
@@ -61,6 +61,7 @@ Cada recurso abaixo é um módulo que o administrador liga ou desliga. O [guia d
 | [Banimentos](docs/modules.pt.md#banimentos) | Os jogadores banidos dos servidores de jogo. | Desligado |
 | [Pedidos de banimento](docs/modules.pt.md#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado |
 | [Administradores dos servidores](docs/modules.pt.md#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado |
+| [Fila compartilhada](docs/modules.pt.md#fila-compartilhada) | Uma só fila de jogadores para todos os servidores de jogo. | Desligado |
 | [Anti-Cheat](docs/modules.pt.md#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado |
 
 As notificações, a página de comandos, os nomes forçados, a administração, a API pública e os backups estão [sempre ligados](docs/modules.pt.md#sempre-ligado).

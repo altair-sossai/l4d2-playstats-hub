@@ -15,7 +15,7 @@ $buildTime = '__TIME__=\"build\"'
 $root = $PSScriptRoot
 $scripting = Join-Path $root "left4dead2\addons\sourcemod\scripting"
 $plugins = Join-Path $root "left4dead2\addons\sourcemod\plugins"
-$optionalPlugins = @("l4d2_playstats_sync", "l4d2_ranking", "l4d2_server_redirect", "l4d2_show_patent_icon")
+$optionalPlugins = @("l4d2_playstats_sync", "l4d2_ranking", "l4d2_server_redirect", "l4d2_shared_queue", "l4d2_show_patent_icon")
 
 function Get-PluginPath {
     param([string]$Name)

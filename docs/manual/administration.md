@@ -109,6 +109,7 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 | Remote commands | Commands sent by administrators from the site to a game server. | Live server | Off | No **Remote commands** page and no terminal on the live page. |
 | Weapon skin shop | Stars, purchases, gifts and equipped skins. | Ranking | Off | No **Skins** menu item, no stars in the menu bar, no Skins tab on the player page. The game server gets no skins. |
 | Community ranking | Pairwise voting and its ranking. | | Off | No **Community** menu item. |
+| Shared queue | One queue of players for every game server, kept by the site for the `l4d2_shared_queue` plugin. | | Off | The site does not answer the plugin, and each game server keeps a queue of its own. |
 | Anti-Cheat | The page with the Anti-Cheat download and instructions, and who must use the Anti-Cheat on the game servers. | | Off | No **Anti-Cheat** menu item and no **Anti-Cheat settings** page. The anti-cheat plugin gets no mode or lists from the site. |
 | Championships | Championships with participants, teams, draft, stages, brackets, dates and results. | | Off | No **Championships** menu item and no **Championships** page in the administration. |
 | Bans | The players banned from the game servers, the bans given in the game, and the alerts of related accounts. | | Off | No **Bans** item in the **More** menu, no warning on the player pages, no import and no alerts. The **Bans** page of the administration stays for what the other modules block. The game servers let everyone in. |

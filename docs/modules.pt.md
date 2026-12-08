@@ -19,6 +19,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 - [Pedidos de banimento](#pedidos-de-banimento)
 - [Administradores dos servidores](#administradores-dos-servidores)
 - [Canais de live](#canais-de-live)
+- [Fila compartilhada](#fila-compartilhada)
 - [Anti-Cheat](#anti-cheat)
 - [Sempre ligado](#sempre-ligado)
   - [Servidores de jogo e envio das estatísticas](#servidores-de-jogo-e-envio-das-estatísticas)
@@ -45,9 +46,10 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Pedidos de banimento](#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado | Banimentos | |
 | [Administradores dos servidores](#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado | | `l4d2_admins` |
 | [Canais de live](#canais-de-live) | Os canais onde os jogadores fazem live, mostrados enquanto eles jogam. | Desligado | | Nenhum |
+| [Fila compartilhada](#fila-compartilhada) | Uma só fila de jogadores para todos os servidores de jogo. | Desligado | | `l4d2_shared_queue`, no lugar do `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado | | O plugin do Anti-Cheat, um projeto separado |
 
-Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os oito plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
+Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os nove plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
 
 ## Ligando e desligando um módulo
 
@@ -272,6 +274,19 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 - **Jogadores** adicionam um canal para cada plataforma em **Meus canais**, e pedem para trocá-lo. Um canal novo ou uma troca espera a administração, um pedido por vez para cada canal; ocultar, mostrar e remover valem na hora.
 - **Administradores** aprovam ou recusam os pedidos em **Administração > Canais de live**, e podem apagar um canal na hora. Um banimento que bloqueia os canais de live oculta os canais de um jogador e impede os pedidos.
 - **Visitantes** veem os canais na página do jogador e, enquanto o jogador está conectado, um painel **Acompanhe ao vivo** na página ao vivo.
+
+## Fila compartilhada
+
+| | |
+|---|---|
+| Para que serve | Mantém uma só fila de jogadores para todos os servidores de jogo, para que um jogador que perde um jogo e vai para outro servidor não passe na frente de quem está esperando lá. |
+| Padrão | Desligado |
+| Precisa de | `l4d2_shared_queue` nos servidores de jogo, carregado no lugar do `l4d2_queue` do Competitive Rework. |
+| Manual | Nenhum: a fila não tem página no site. As configurações estão no [guia dos plugins](../plugins/README.pt.md). |
+
+- **Jogadores** usam os mesmos comandos de antes: `!fila` mostra a fila do servidor onde estão, numerada a partir de 1, e `!vaga` pede uma vaga.
+- **As regras** são as do `l4d2_queue`: os jogadores entram no fim da fila conforme chegam, no início de um novo jogo os vencedores vão para o começo e os perdedores, embaralhados, para o fim, e quem sai mantém o lugar por `l4d2_shared_queue_disconnect_timeout` segundos (300 por padrão). A fila é uma só para todos os servidores: cada servidor vê só os próprios jogadores, na ordem da fila compartilhada, e quem muda de servidor mantém o lugar.
+- **Administradores** só ligam o módulo. Com ele desligado, o site não responde ao plugin, e cada servidor mantém uma fila própria, como o `l4d2_queue` faz.
 
 ## Anti-Cheat
 

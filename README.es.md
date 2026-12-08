@@ -39,7 +39,7 @@ Este repositorio reúne la lógica para que cualquier dueño de servidor pueda e
 - **Anti-Cheat.** La página que ofrece el Anti-Cheat y quién debe usarlo en los servidores de juego.
 - **Notificaciones.** Una campana avisa a cada jugador de lo que le concierne: campeonatos, series, castigos, baneos, regalos.
 - **Dentro del juego.** `!ranking` abre el ranking en el navegador del propio juego, y `!comandos` / `!commands` abren los comandos del servidor.
-- **Módulos.** El administrador activa o desactiva el ranking, el servidor en vivo, el chat del sitio, los comandos remotos, la tienda de skins, el ranking de la comunidad, los campeonatos, los baneos, las solicitudes de baneo, los administradores de los servidores y el Anti-Cheat. Consulta [Módulos](#módulos).
+- **Módulos.** El administrador activa o desactiva el ranking, el servidor en vivo, el chat del sitio, los comandos remotos, la tienda de skins, el ranking de la comunidad, los campeonatos, los baneos, las solicitudes de baneo, los administradores de los servidores, la cola compartida y el Anti-Cheat. Consulta [Módulos](#módulos).
 - **Configuración guiada.** Un asistente de primera ejecución y una página de estado que muestra si cada servidor de juego está conectado y qué falta.
 - **API pública.** El ranking, los jugadores, las partidas, los campeonatos, los servidores en vivo y más en JSON, de solo lectura y sin clave, con una referencia interactiva en `/api/docs`. Mira la [guía de la API pública](docs/public-api.es.md).
 - **Tres idiomas.** Inglés, portugués y español.
@@ -61,6 +61,7 @@ Cada función de abajo es un módulo que el administrador activa o desactiva. La
 | [Baneos](docs/modules.es.md#baneos) | Los jugadores baneados de los servidores de juego. | Desactivado |
 | [Solicitudes de baneo](docs/modules.es.md#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado |
 | [Administradores de los servidores](docs/modules.es.md#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado |
+| [Cola compartida](docs/modules.es.md#cola-compartida) | Una sola cola de jugadores para todos los servidores de juego. | Desactivado |
 | [Anti-Cheat](docs/modules.es.md#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado |
 
 Las notificaciones, la página de comandos, los nombres forzados, la administración, la API pública y las copias de seguridad están [siempre activas](docs/modules.es.md#siempre-activo).

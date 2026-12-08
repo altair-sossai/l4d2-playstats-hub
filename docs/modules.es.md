@@ -19,6 +19,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 - [Solicitudes de baneo](#solicitudes-de-baneo)
 - [Administradores de los servidores](#administradores-de-los-servidores)
 - [Canales de streaming](#canales-de-streaming)
+- [Cola compartida](#cola-compartida)
 - [Anti-Cheat](#anti-cheat)
 - [Siempre activo](#siempre-activo)
   - [Servidores de juego y envío de estadísticas](#servidores-de-juego-y-envío-de-estadísticas)
@@ -45,9 +46,10 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Solicitudes de baneo](#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado | Baneos | |
 | [Administradores de los servidores](#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado | | `l4d2_admins` |
 | [Canales de streaming](#canales-de-streaming) | Los canales donde los jugadores transmiten en vivo, mostrados mientras juegan. | Desactivado | | Ninguno |
+| [Cola compartida](#cola-compartida) | Una sola cola de jugadores para todos los servidores de juego. | Desactivado | | `l4d2_shared_queue`, en lugar de `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
-Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los ocho plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
+Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los nueve plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
 
 ## Activar o desactivar un módulo
 
@@ -272,6 +274,19 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 - **Los jugadores** añaden un canal para cada plataforma en **Mis canales**, y piden cambiarlo. Un canal nuevo o un cambio espera a la administración, una solicitud a la vez para cada canal; ocultar, mostrar y quitar se hacen de inmediato.
 - **Los administradores** aprueban o rechazan las solicitudes en **Administración > Canales de streaming**, y pueden borrar un canal de inmediato. Un baneo que bloquea los canales de streaming oculta los canales de un jugador e impide las solicitudes.
 - **Los visitantes** ven los canales en la página del jugador y, mientras el jugador está conectado, un panel **Sigue en vivo** en la página en vivo.
+
+## Cola compartida
+
+| | |
+|---|---|
+| Para qué sirve | Mantiene una sola cola de jugadores para todos los servidores de juego, para que un jugador que pierde una partida y pasa a otro servidor no se adelante a quienes esperan allí. |
+| Por defecto | Desactivado |
+| Necesita | `l4d2_shared_queue` en los servidores de juego, cargado en lugar del `l4d2_queue` de Competitive Rework. |
+| Manual | Ninguno: la cola no tiene página en el sitio. Sus ajustes están en la [guía de los plugins](../plugins/README.es.md). |
+
+- **Los jugadores** usan los mismos comandos de antes: `!fila` muestra la cola del servidor donde están, numerada desde 1, y `!vaga` pide una plaza.
+- **Las reglas** son las de `l4d2_queue`: los jugadores entran al final de la cola a medida que llegan, al comienzo de una nueva partida los ganadores van al principio y los perdedores, mezclados, al final, y quien sale mantiene su lugar durante `l4d2_shared_queue_disconnect_timeout` segundos (300 por defecto). La cola es una sola para todos los servidores: cada servidor ve solo a sus propios jugadores, en el orden de la cola compartida, y quien cambia de servidor mantiene su lugar.
+- **Los administradores** solo encienden el módulo. Con él apagado, el sitio no responde al plugin, y cada servidor mantiene una cola propia, como hace `l4d2_queue`.
 
 ## Anti-Cheat
 

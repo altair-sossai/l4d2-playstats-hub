@@ -16,6 +16,7 @@ public class ModuleSettings
     public bool BanRequests { get; set; }
     public bool ServerAdministrators { get; set; }
     public bool StreamChannels { get; set; }
+    public bool Queue { get; set; }
 
     public bool IsEnabled(HubModule module)
     {
@@ -33,6 +34,7 @@ public class ModuleSettings
             HubModule.BanRequests => BanRequests && Bans,
             HubModule.ServerAdministrators => ServerAdministrators,
             HubModule.StreamChannels => StreamChannels,
+            HubModule.Queue => Queue,
             _ => false
         };
     }

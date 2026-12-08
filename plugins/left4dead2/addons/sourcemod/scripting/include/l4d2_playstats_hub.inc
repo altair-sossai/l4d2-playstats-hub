@@ -54,7 +54,8 @@ static const char g_sPlayStatsHubPlugins[][] =
     "l4d2_weapon_skins",
     "l4d2_bans",
     "l4d2_server_redirect",
-    "l4d2_admins"
+    "l4d2_admins",
+    "l4d2_shared_queue"
 };
 
 static ConVar g_hPlayStatsHubUrl;

@@ -39,7 +39,7 @@ This repository brings the logic together so that any server owner can run the s
 - **Anti-Cheat.** The page that offers the Anti-Cheat, and who must use it on the game servers.
 - **Notifications.** A bell tells each player what concerns them: championships, series, punishments, bans, gifts.
 - **Inside the game.** `!ranking` opens the ranking in the game's own browser, and `!comandos` / `!commands` open the commands of the server.
-- **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans, the ban requests, the game server administrators and the Anti-Cheat on or off. See [Modules](#modules).
+- **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans, the ban requests, the game server administrators, the shared queue and the Anti-Cheat on or off. See [Modules](#modules).
 - **Guided setup.** A first-run wizard, and a status page that shows whether each game server is connected and what is missing.
 - **Public API.** The ranking, the players, the matches, the championships, the live servers and more in JSON, read-only and with no key, with an interactive reference at `/api/docs`. See the [public API guide](docs/public-api.md).
 - **Three languages.** English, Portuguese and Spanish.
@@ -61,6 +61,7 @@ Each feature below is a module the administrator turns on or off. The [modules g
 | [Bans](docs/modules.md#bans) | The players banned from the game servers. | Off |
 | [Ban requests](docs/modules.md#ban-requests) | Players ask for a ban, and the community votes. | Off |
 | [Game server administrators](docs/modules.md#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off |
+| [Shared queue](docs/modules.md#shared-queue) | One queue of players for every game server. | Off |
 | [Anti-Cheat](docs/modules.md#anti-cheat) | The Anti-Cheat page and who must use it. | Off |
 
 The notifications, the commands page, the forced names, the administration, the public API and the backups are [always on](docs/modules.md#always-on).

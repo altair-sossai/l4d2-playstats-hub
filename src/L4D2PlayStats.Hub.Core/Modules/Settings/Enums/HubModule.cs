@@ -13,5 +13,6 @@ public enum HubModule
     Bans,
     BanRequests,
     ServerAdministrators,
-    StreamChannels
+    StreamChannels,
+    Queue
 }

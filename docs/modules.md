@@ -19,6 +19,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 - [Ban requests](#ban-requests)
 - [Game server administrators](#game-server-administrators)
 - [Streaming channels](#streaming-channels)
+- [Shared queue](#shared-queue)
 - [Anti-Cheat](#anti-cheat)
 - [Always on](#always-on)
   - [Game servers and statistics upload](#game-servers-and-statistics-upload)
@@ -45,9 +46,10 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
 | [Game server administrators](#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off | | `l4d2_admins` |
 | [Streaming channels](#streaming-channels) | The channels where the players stream, shown while they play. | Off | | None |
+| [Shared queue](#shared-queue) | One queue of players for every game server. | Off | | `l4d2_shared_queue`, instead of `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The eight plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The nine plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 
@@ -272,6 +274,19 @@ The games are normal matches of the server: they count for the ranking like any 
 - **Players** add one channel for each platform in **My channels**, and ask to change it. A new channel or a change waits for the administration, one request at a time for each channel; hiding, showing and removing happen at once.
 - **Administrators** approve or refuse the requests in **Administration > Streaming channels**, and can remove a channel at once. A ban that blocks streaming channels hides the channels of a player and stops the requests.
 - **Visitors** see the channels on the player page and, while the player is connected, a **Follow live** panel on the live page.
+
+## Shared queue
+
+| | |
+|---|---|
+| What it is for | Keeps one queue of players for every game server, so a player who loses a game and moves to another server does not get ahead of the players waiting there. |
+| Default | Off |
+| Needs | `l4d2_shared_queue` on the game servers, loaded instead of the `l4d2_queue` of Competitive Rework. |
+| Manual | None: the queue has no page on the site. Its settings are in the [plugins guide](../plugins/README.md). |
+
+- **Players** use the same commands as before: `!fila` shows the queue of the server they are on, numbered from 1, and `!vaga` asks for a slot.
+- **The rules** are those of `l4d2_queue`: players join the end of the queue as they arrive, at the start of a new game the winners go to the front and the losers, shuffled, to the end, and a player who leaves keeps the place for `l4d2_shared_queue_disconnect_timeout` seconds (300 by default). The queue is one for every server: each server sees only its own players, in the order of the shared queue, and a player who changes server keeps the place.
+- **Administrators** only turn the module on. With it off, the site does not answer the plugin, and each server keeps a queue of its own, as `l4d2_queue` does.
 
 ## Anti-Cheat
 
