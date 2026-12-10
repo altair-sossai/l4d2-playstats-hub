@@ -74,11 +74,20 @@
     var local = SiteTime.FromUtc(next.ScheduledAtUtc, zone);
     var time = local.ToString(AppConsts.ShortTimeFormat, CultureInfo.InvariantCulture);
     var day = $"{local.ToString(AppConsts.WeekdayFormat, CultureInfo.CurrentUICulture)} {Display.Date(next.ScheduledAtUtc, zone)}";
+    var onAir = next.OnAir(now);
+    var live = next.InProgress || next.ScheduledAtUtc <= now;
 
-    <div class="next-game-banner hidden" data-draft-banner="next-@next.SeriesId-@next.ScheduledAtUtc.Ticks">
+    <div class="next-game-banner @(onAir ? "next-game-banner-onair" : null) @(onAir && live ? "next-game-banner-live" : null) hidden" data-draft-banner="next-@next.SeriesId-@next.ScheduledAtUtc.Ticks@(onAir ? "-onair" : null)">
         <a class="next-game-banner-link" href="@href" aria-label="@L["See the game {0} against {1}", next.TeamA, next.TeamB]"></a>
         <div class="next-game-banner-when">
-            <small>@L["Next game"]</small>
+            @if (onAir)
+            {
+                <small class="next-game-banner-live-tag"><span class="draft-live-dot" aria-hidden="true"></span> @(live ? L["Live now"] : L["Starts soon"])</small>
+            }
+            else
+            {
+                <small>@L["Next game"]</small>
+            }
             <strong>@when</strong>
             <span>@time</span>
         </div>
@@ -88,6 +97,13 @@
             <span class="next-game-banner-team team-b">@await Html.PartialAsync("_TeamFlag", (next.TeamBId, next.TeamB, next.FlagB))<span class="next-game-banner-name">@next.TeamB</span></span>
         </div>
         <div class="next-game-banner-info"><span class="glyphicon glyphicon-calendar"></span> @day · @next.Championship</div>
+        @if (onAir)
+        {
+            <div class="next-game-banner-watch">
+                <span class="next-game-banner-watch-label">@L["Watch it on:"]</span>
+                @await Html.PartialAsync("_BroadcastButtons", (next.Broadcasts, "btn-danger btn-sm"))
+            </div>
+        }
         <span class="btn btn-primary next-game-banner-button">
             <span class="glyphicon glyphicon-eye-open"></span> @L["See the game"]
         </span>

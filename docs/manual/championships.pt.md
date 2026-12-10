@@ -18,6 +18,7 @@ O módulo Campeonatos organiza campeonatos disputados nos servidores de jogo da 
   - [Criando um campeonato](#criando-um-campeonato)
   - [Configurações](#configurações)
   - [Regras](#regras)
+  - [Transmissões](#transmissões)
   - [Participantes](#participantes)
   - [Equipes](#equipes)
   - [Draft](#draft)
@@ -40,11 +41,11 @@ O módulo Campeonatos organiza campeonatos disputados nos servidores de jogo da 
 
 Cada campeonato tem seu endereço, como `/championships/copa-2027`. Toda página do campeonato começa com o banner, o logo, o nome, o status e as datas, seguidos das abas. No celular as abas internas mostram um cabeçalho mais curto, sem o caminho, e as abas ficam em uma linha que rola para o lado e gruda no topo da tela. O banner do próximo jogo não aparece em nenhuma página do próprio campeonato.
 
-A primeira aba, **Visão geral**, é a página do campeonato em si. Ela abre com o **próximo jogo**, feito para ser visto primeiro no celular: as equipes com as bandeiras, a fase, a rodada e a melhor de, a data com uma contagem regressiva (ou **Jogando agora** e o placar enquanto é jogado), e um cartão por jogo com a imagem da campanha, quem a escolheu (**Escolha de Equipe A**, **Sorteada pelo site**, o desempate **Sorteada depois das duas escolhas** e depois **Sorteada pelo site, jogada só se precisar**, ou **A definir**), o jogo sendo jogado ou o próximo, o vencedor de cada jogo jogado e as campanhas vetadas. **Equipes e jogadores** abre a janela da série, e **Página da série**, **Adicionar à agenda** e **Assistir ao vivo** (quando há transmissão) ficam ao lado. Depois vêm os outros jogos marcados e os últimos resultados (**Todos os jogos** abre a aba Jogos), e o resto da página, lido de cima para baixo:
+A primeira aba, **Visão geral**, é a página do campeonato em si. Ela abre com o **próximo jogo**, feito para ser visto primeiro no celular: as equipes com as bandeiras, a fase, a rodada e a melhor de, a data com uma contagem regressiva (ou **Jogando agora** e o placar enquanto é jogado), e um cartão por jogo com a imagem da campanha, quem a escolheu (**Escolha de Equipe A**, **Sorteada pelo site**, o desempate **Sorteada depois das duas escolhas** e depois **Sorteada pelo site, jogada só se precisar**, ou **A definir**), o jogo sendo jogado ou o próximo, o vencedor de cada jogo jogado e as campanhas vetadas. **Equipes e jogadores** abre a janela da série, e **Página da série** e **Adicionar à agenda** ficam ao lado, e embaixo deles **Transmissão** tem um botão para cada canal onde os jogos são transmitidos, quando a administração cadastrou algum. De alguns minutos antes do jogo até ele terminar (veja [Transmissões](#transmissões)), os canais sobem para uma faixa com **Começa em breve**, ou **Ao vivo agora** quando o jogo começa, e **Assista em:** com um botão vermelho para cada canal. Depois vêm os outros jogos marcados e os últimos resultados (**Todos os jogos** abre a aba Jogos), e o resto da página, lido de cima para baixo:
 
 1. **Sobre**: a descrição e uma lista curta com o que o cabeçalho não mostra: as datas (quando definidas), as vagas (quando há limite), o tamanho de cada jogo, como 4 contra 4, a formação das equipes, o modo de jogo, o horário sugerido e o Anti-Cheat.
 2. **Inscrições**, quando o campeonato aceita pedidos para participar: veja [Pedindo para participar](#pedindo-para-participar).
-3. **Onde assistir**: botões para a transmissão e os vídeos, quando a administração informou os links.
+3. **Onde assistir**: um botão para cada transmissão, com o título, o ícone do YouTube, Twitch, Kick ou TikTok (uma câmera para qualquer outro site) e o endereço, na ordem escolhida pela administração, e um botão para os vídeos quando há link.
 4. **Equipes**: cada equipe em um cartão com a bandeira ao lado dos jogadores, duas por linha no computador. O capitão tem uma estrela cheia e o vice uma estrela vazada, com o nome ao passar o mouse e uma legenda embaixo das equipes. **Elencos** abre a aba Equipes.
 5. **Participantes**: a foto e o nome de cada jogador do campeonato, cada um com o link para a página do jogador, enquanto algum jogador ainda está sem equipe.
 6. **Formato**: cada fase em ordem, com os grupos, a melhor de e a regra das campanhas, se está finalizada, em andamento, a seguir ou depois, e uma linha do tempo das rodadas: verde quando terminou, laranja enquanto é jogada e cinza depois, cada uma com quantas séries foram jogadas e o prazo.
@@ -56,6 +57,8 @@ Depois que uma fase de mata-mata é montada, a **Chave** vem logo depois dos jog
 #### O banner do próximo jogo
 
 Alguns dias antes de uma série marcada (3 por padrão, veja [Configurações](#configurações)), toda página do site mostra um banner no topo, para todos, logados ou não: **Equipe A vs Equipe B** com as bandeiras, **Hoje**, **Amanhã** ou **Em 2 dias**, a data e o campeonato. Só aparece o jogo mais próximo de todos os campeonatos, nunca mais de um, e ele fica até 3 horas depois do horário do jogo. **Ver o jogo** abre a página do campeonato com a janela daquela série já aberta; o mesmo acontece com qualquer link para a página que termine em `?series=<número>`. O banner não aparece na página daquele campeonato, e cada visitante pode fechá-lo no ×: ele volta 12 horas depois.
+
+Quando o campeonato tem [transmissões](#transmissões), o banner ganha destaque de alguns minutos antes do jogo (30 por padrão) até ele terminar: fica laranja com **Começa em breve** e depois vermelho com **Ao vivo agora**, e mostra **Assista em:** com um botão para cada canal, para que qualquer pessoa em qualquer página do site abra a transmissão com um clique. Quem fechou o banner antes o vê de novo quando o destaque começa.
 
 Uma seção sem nada para mostrar fica de fora. As outras abas vão mais a fundo:
 
@@ -89,7 +92,7 @@ A administração aprova ou recusa cada pedido. Depois de aprovado você é part
 
 ![A página de uma série, com a data e os jogos](../images/pt/championship-series.webp)
 
-Uma série é o confronto de duas equipes: um jogo (melhor de 1) ou mais (melhor de 3, melhor de 5). A página mostra o placar em jogos, o status, a data com os botões **Adicionar ao Google Agenda** e **Baixar .ics**, o prazo, os vetos e cada jogo com a campanha, quem a escolheu, o placar e o link para a partida do servidor.
+Uma série é o confronto de duas equipes: um jogo (melhor de 1) ou mais (melhor de 3, melhor de 5). A página mostra o placar em jogos, o status, a data com os botões **Adicionar ao Google Agenda** e **Baixar .ics**, o prazo, os vetos e cada jogo com a campanha, quem a escolheu, o placar e o link para a partida do servidor. De alguns minutos antes do jogo até ele terminar, uma faixa no topo mostra **Começa em breve** ou **Ao vivo agora** com um botão para cada [transmissão](#transmissões) do campeonato, e o evento adicionado à agenda lista as transmissões.
 
 Um jogo decidido por penalidade mostra os pontos descontados. No mata-mata, um jogo que não é mais necessário, como o terceiro depois de um 2 a 0, aparece como **Não necessário**. Um jogo sendo disputado no servidor aparece como **Em andamento**, com o placar dos mapas jogados até agora.
 
@@ -145,19 +148,26 @@ Um campeonato novo é um rascunho, visto só pelos administradores, e a página 
 
 Um único formulário, salvo com o botão **Salvar** no rodapé:
 
-- **Campeonato**: nome, endereço, descrição curta, datas de início e fim, modo de jogo (como ZoneMod v2.9.1b) e os links da transmissão e dos vídeos.
+- **Campeonato**: nome, endereço, descrição curta, datas de início e fim, modo de jogo (como ZoneMod v2.9.1b) e o link dos vídeos. Os canais ao vivo ficam na aba [Transmissões](#transmissões).
 - **Status**: Rascunho, Participantes, Formação das equipes, Em andamento, Finalizado ou Cancelado, com o motivo do cancelamento. Montar a primeira fase coloca o campeonato em andamento. Marque como finalizado depois da final: o histórico passa a mostrar o campeão.
 - **Equipes e jogadores**: jogadores por jogo, jogadores por equipe (o máximo de jogadores de uma equipe, contando os reservas), vagas (o máximo de participantes), a formação das equipes (manual, roleta, potes, draft em serpentina ou draft em linha) se as equipes podem ter reservas e se os **jogadores podem pedir para participar** (veja [Pedidos para participar](#participantes)).
 - **Jogos**: o **dia sugerido** e o **horário sugerido**, só uma sugestão, mostrada na página do campeonato e preenchida quando um capitão propõe uma data (os capitães podem escolher outro dia e outra hora), e se **o Anti-Cheat é obrigatório para todos**, mostrado na página do campeonato, na página de cada série e aos capitães. Os servidores de jogo exigem o Anti-Cheat conforme as [configurações do Anti-Cheat](anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat).
 - **Campanhas**: as campanhas que podem ser escolhidas, vetadas ou sorteadas neste campeonato, pelos capitães ou pela administração. **Só as originais** marca as campanhas que vêm com o jogo. Não marque nenhuma para permitir todas. O mínimo de mapas de cada fase continua valendo, e uma campanha já escolhida para um jogo continua nele.
 - **Imagens**: o **banner**, uma imagem larga como 1920 × 600 mostrada no topo de toda página do campeonato e no cartão dele; o **logo**, uma imagem quadrada como 512 × 512; e a **galeria**, até 12 fotos e artes mostradas no fim da página. Cada uma é um arquivo PNG, JPG, WEBP ou GIF de até 2 MB. Escolha um arquivo só para trocar: salvar sem arquivo mantém a imagem atual. **Remover o banner**, **Remover o logo** e **Remover** embaixo de cada imagem da galeria apagam a imagem ao salvar. Um arquivo que não é uma dessas imagens, um arquivo acima do limite ou mais de 12 imagens na galeria é recusado, e aí nada do formulário é salvo. Os arquivos ficam na pasta de dados do hub, em `branding/championships`, então vão junto com os backups, e cada mudança é registrada no histórico.
 - **Banner do próximo jogo (dias antes)**: quantos dias antes de uma série marcada o [banner do próximo jogo](#o-banner-do-próximo-jogo) aparece no topo de toda página, 3 por padrão, no máximo 30. Só aparece o jogo mais próximo de todos os campeonatos. 0 desliga o banner para este campeonato.
+- **Destacar as transmissões (minutos antes)**: quantos minutos antes da data de uma série as [transmissões](#transmissões) ganham destaque no banner do site, no próximo jogo e na página da série, 30 por padrão, no máximo 720. O destaque fica enquanto um jogo da série está em andamento, ou até 3 horas depois da data. 0 destaca só a partir do horário do jogo.
 - **Resultados**: se as partidas do servidor são ligadas sozinhas aos jogos, as **Horas de tolerância** (quantas horas antes ou depois da data da série a partida pode começar, 6 por padrão) e **Encerrar depois de (minutos)** (quanto tempo um jogo em andamento espera por novas estatísticas antes de terminar, 60 por padrão). Veja [Jogos e resultados](#jogos-e-resultados).
 - **Nomes nos servidores**: com **Colocar a sigla da equipe na frente dos nomes forçados**, os jogadores das duas equipes de uma série que estão na lista de [nomes forçados](moderation.pt.md#nomes-forçados) jogam nos servidores como `SIGLA | Nome`, com a sigla aprovada da equipe. Começa **Começa (minutos antes)** da data da série (30 por padrão, no máximo 720) e termina **Termina (horas depois)** dela (3 por padrão, no máximo 24); um jogo ainda em andamento mantém a sigla até terminar. Os servidores leem os nomes no começo de cada round, então o nome muda no round seguinte. O site continua mostrando o nome forçado sem a sigla, e um jogador sem nome forçado mantém o próprio nome: adicione um nome forçado para o jogador que deve mostrar a sigla.
 
 ### Regras
 
 As regras em inglês, português e espanhol, uma abaixo da outra, salvas com o botão **Salvar** no rodapé da aba. Elas são escritas em Markdown: `#` títulos, `-` listas, `**negrito**`, `*itálico*` e `[links](https://...)`. A página mostra o texto do idioma do visitante, ou o em inglês.
+
+### Transmissões
+
+Os canais onde os jogos são transmitidos ao vivo, como o canal oficial na Twitch e uma narração em português no YouTube, até 10. **Adicionar** abre uma janela com o **Título**, o nome mostrado no botão, e o **Link**, o endereço do canal (precisa começar com http:// ou https://). Links do YouTube, Twitch, Kick e TikTok mostram o ícone da plataforma; qualquer outro site mostra uma câmera. Em cada linha, as setas mudam a ordem, **Editar** muda o título ou o link e **Excluir** remove a transmissão, cada um depois de uma confirmação; toda mudança aparece nas páginas na hora e fica no histórico.
+
+As transmissões aparecem em **Onde assistir** na página do campeonato e embaixo do próximo jogo, nesta ordem. Um campeonato com uma só transmissão também a mostra no cabeçalho das abas internas; com mais, o cabeçalho mostra quantas são e leva a Onde assistir. Dos minutos definidos em **Destacar as transmissões** na aba Configurações antes de cada jogo até ele terminar, elas ganham destaque no [banner do próximo jogo](#o-banner-do-próximo-jogo), no próximo jogo da página e na página da série. A API pública as entrega em `broadcasts`, e `streamUrl` mantém a primeira para clientes antigos.
 
 ### Participantes
 

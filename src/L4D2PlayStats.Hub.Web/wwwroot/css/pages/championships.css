@@ -2502,3 +2502,89 @@ h2.championship-section-title {
         white-space: normal;
     }
 }
+
+.championship-watch-icon img {
+    width: 26px;
+    height: 26px;
+}
+
+.watch-now {
+    margin: 14px auto 4px;
+    padding: 12px 14px;
+    max-width: 720px;
+    border: 1px solid rgba(217, 83, 79, .75);
+    border-radius: 10px;
+    background: rgba(217, 83, 79, .16);
+    box-shadow: 0 0 18px rgba(217, 83, 79, .25);
+    text-align: center;
+}
+
+.watch-now-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+    .watch-now-title strong {
+        color: #ff6b66;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+.watch-now:not(.watch-now-live) .championship-live-dot {
+    animation: none;
+    background: #f0ad4e;
+    box-shadow: none;
+}
+
+.watch-now:not(.watch-now-live) {
+    border-color: rgba(240, 173, 78, .75);
+    background: rgba(240, 173, 78, .12);
+    box-shadow: 0 0 18px rgba(240, 173, 78, .2);
+}
+
+    .watch-now:not(.watch-now-live) .watch-now-title strong {
+        color: #f0ad4e;
+    }
+
+.watch-now .broadcast-button {
+    font-weight: bold;
+}
+
+.next-game-broadcasts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.next-game-broadcasts-label {
+    font-size: 13px;
+    opacity: .85;
+}
+
+.championship-series-watch {
+    margin-bottom: 18px;
+}
+
+    .championship-series-watch .watch-now {
+        margin-top: 0;
+    }
+
+@media (max-width: 767px) {
+    .watch-now .broadcast-buttons .btn,
+    .next-game-broadcasts .broadcast-buttons {
+        width: 100%;
+    }
+
+    .watch-now .broadcast-buttons .btn {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+    }
+}

@@ -1,0 +1,10 @@
+@model (IReadOnlyList<ChampionshipBroadcastLink> Links, string ButtonClass)
+<div class="broadcast-buttons">
+    @foreach (var link in Model.Links)
+    {
+        <a class="btn @Model.ButtonClass broadcast-button" href="@link.Url" target="_blank" rel="noopener">
+            @await Html.PartialAsync("_BroadcastIcon", link.Url)
+            <span>@link.Title</span>
+        </a>
+    }
+</div>

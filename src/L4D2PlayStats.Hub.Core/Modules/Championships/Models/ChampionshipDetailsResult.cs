@@ -41,9 +41,12 @@ public class ChampionshipDetailsResult : ChampionshipSummaryResult
     /// <example>Snake</example>
     public required ChampionshipDraftMethod DraftMethod { get; init; }
 
-    /// <summary>Address of the live stream of the games. Absent when there is none.</summary>
+    /// <summary>Address of the first broadcast in <see cref="Broadcasts"/>, kept for older clients. Absent when there is none.</summary>
     /// <example>https://www.twitch.tv/example</example>
     public string? StreamUrl { get; init; }
+
+    /// <summary>The channels where the games are streamed live, in the order the administration chose. Empty when there are none.</summary>
+    public required IReadOnlyList<ChampionshipBroadcastResult> Broadcasts { get; init; }
 
     /// <summary>Address of the recorded videos of the games. Absent when there is none.</summary>
     /// <example>https://www.youtube.com/@example</example>

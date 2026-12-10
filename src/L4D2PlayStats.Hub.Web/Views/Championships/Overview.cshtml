@@ -141,20 +141,31 @@
         </section>
     }
 
-    @if (!string.IsNullOrWhiteSpace(championship.StreamUrl) || !string.IsNullOrWhiteSpace(championship.VideosUrl))
+    @if (Model.Broadcasts.Count > 0 || !string.IsNullOrWhiteSpace(championship.VideosUrl))
     {
-        <section class="championship-section" id="watch">
+        <section class="championship-section" id="@AppConsts.ChampionshipWatchSection">
             <div class="championship-section-head">
                 <h2>@L["Where to watch"]</h2>
             </div>
             <div class="championship-watch">
-                @if (!string.IsNullOrWhiteSpace(championship.StreamUrl))
+                @foreach (var broadcast in Model.Broadcasts)
                 {
-                    <a class="championship-watch-link championship-watch-live" href="@championship.StreamUrl" target="_blank" rel="noopener">
-                        <span class="championship-watch-icon"><span class="glyphicon glyphicon-facetime-video"></span></span>
+                    var icon = StreamDisplay.IconOf(broadcast.Url);
+
+                    <a class="championship-watch-link championship-watch-live" href="@broadcast.Url" target="_blank" rel="noopener">
+                        <span class="championship-watch-icon">
+                            @if (icon != null)
+                            {
+                                <img src="@icon" alt=""/>
+                            }
+                            else
+                            {
+                                <span class="glyphicon glyphicon-facetime-video"></span>
+                            }
+                        </span>
                         <span class="championship-watch-text">
-                            <strong>@L["Watch live"]</strong>
-                            <small>@ChampionshipBadges.Host(championship.StreamUrl)</small>
+                            <strong>@broadcast.Title</strong>
+                            <small>@L["Live"] · @ChampionshipBadges.Host(broadcast.Url)</small>
                         </span>
                         <span class="glyphicon glyphicon-new-window championship-watch-go"></span>
                     </a>

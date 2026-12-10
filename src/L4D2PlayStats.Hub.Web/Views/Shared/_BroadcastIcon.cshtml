@@ -1,0 +1,12 @@
+@model string
+@{
+    var icon = StreamDisplay.IconOf(Model);
+}
+@if (icon != null)
+{
+    <img src="@icon" alt="" class="stream-icon broadcast-icon"/>
+}
+else
+{
+    <span class="glyphicon glyphicon-facetime-video broadcast-icon" aria-hidden="true"></span>
+}

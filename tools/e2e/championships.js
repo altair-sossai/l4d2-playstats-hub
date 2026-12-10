@@ -102,6 +102,15 @@ async function settings(browser, url, values) {
     await ok(browser, `The settings of ${url}`);
 }
 
+async function broadcast(browser, url, title, link) {
+    await tab(browser, url, 'broadcasts');
+    await modal(browser, '[data-target="#broadcast-add-modal"]', '#broadcast-add-modal');
+    await browser.fill({ '#broadcast-add-modal-name': title, '#broadcast-add-modal-url': link });
+    await save(browser, '#broadcast-add-modal', `Adding the broadcast ${title} to ${url}`);
+    expect(await browser.eval(`!!document.querySelector('.admin-tabs li.active a[data-admin-tab="broadcasts"]')`), 'Adding a broadcast does not come back to the Broadcasts tab');
+    expect(await browser.eval(`[...document.querySelectorAll('.admin-table strong')].some(cell => cell.textContent === ${JSON.stringify(title)})`), `The broadcast ${title} is not listed`);
+}
+
 async function rules(browser, url, values) {
     await tab(browser, url, 'rules');
     await browser.fill(Object.fromEntries(Object.entries(values).map(([name, value]) => [`#${name}`, value])));
@@ -508,10 +517,11 @@ function championshipChecks(context) {
                     Description: 'Every team plays every other team once, with one campaign drawn for each round.',
                     PlayersPerGame: 4,
                     RosterSize: 4,
-                    GameConfiguration: fixtures.configuration,
-                    StreamUrl: 'https://www.twitch.tv/example'
+                    GameConfiguration: fixtures.configuration
                 });
                 await shot(browser, context, 'championships-admin-settings');
+                await broadcast(browser, url, 'Official Twitch', 'https://www.twitch.tv/example');
+                await shot(browser, context, 'championships-admin-broadcasts');
                 await rules(browser, url, {
                     Rules: '# Format\n- Every team plays every other team **once**.\n- A win gives 3 points, a draw 1.\n\n## Schedule\nThe captains agree on the dates.',
                     RulesPortuguese: '# Formato\n- Todas as equipes se enfrentam **uma vez**.\n- Vitória vale 3 pontos, empate 1.\n\n## Datas\nOs capitães combinam as datas.',
@@ -626,7 +636,8 @@ function championshipChecks(context) {
 
                 const url = await create(browser, 'Copa Mata-Mata E2E', 'Knockout');
 
-                await settings(browser, url, { Slug: 'copa-mata-mata-e2e', PlayersPerGame: 4, RosterSize: 4, DraftMethod: 'Snake', status: 'TeamFormation', Description: 'Four captains draft their teams and play a knockout to the final, with a match for the third place.', StreamUrl: 'https://www.twitch.tv/example', VideosUrl: 'https://www.youtube.com/@example' });
+                await settings(browser, url, { Slug: 'copa-mata-mata-e2e', PlayersPerGame: 4, RosterSize: 4, DraftMethod: 'Snake', status: 'TeamFormation', Description: 'Four captains draft their teams and play a knockout to the final, with a match for the third place.', VideosUrl: 'https://www.youtube.com/@example' });
+                await broadcast(browser, url, 'Official Twitch', 'https://www.twitch.tv/example');
                 await images(browser, url, { hue: 0, banner: true, logo: 'MM', gallery: 3 });
                 await participants(browser, url, players);
 
@@ -1027,7 +1038,8 @@ function championshipChecks(context) {
 
                 const open = await create(browser, 'Copa Aberta E2E', 'Knockout');
 
-                await settings(browser, open, { Slug: 'copa-aberta-e2e', Description: 'Registrations are open: ask for a place and the administration approves each request.', PlayersPerGame: 2, RosterSize: 2, MaxParticipants: 8, JoinRequests: true, status: 'Participants', StreamUrl: 'https://www.twitch.tv/example', startsOn: '2027-02-01' });
+                await settings(browser, open, { Slug: 'copa-aberta-e2e', Description: 'Registrations are open: ask for a place and the administration approves each request.', PlayersPerGame: 2, RosterSize: 2, MaxParticipants: 8, JoinRequests: true, status: 'Participants', startsOn: '2027-02-01' });
+                await broadcast(browser, open, 'Official Twitch', 'https://www.twitch.tv/example');
                 await images(browser, open, { hue: 40, banner: true, logo: 'CA' });
                 await participants(browser, open, players.slice(10, 13));
 

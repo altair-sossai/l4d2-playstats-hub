@@ -13,7 +13,6 @@ public class ChampionshipConfiguration : IEntityTypeConfiguration<Championship>
         builder.Property(e => e.Rules).HasMaxLength(AppConsts.ChampionshipRulesMaxLength);
         builder.Property(e => e.RulesPortuguese).HasMaxLength(AppConsts.ChampionshipRulesMaxLength);
         builder.Property(e => e.RulesSpanish).HasMaxLength(AppConsts.ChampionshipRulesMaxLength);
-        builder.Property(e => e.StreamUrl).HasMaxLength(AppConsts.ChampionshipUrlMaxLength);
         builder.Property(e => e.VideosUrl).HasMaxLength(AppConsts.ChampionshipUrlMaxLength);
         builder.Property(e => e.BannerImage).HasMaxLength(AppConsts.ChampionshipImageMaxLength);
         builder.Property(e => e.LogoImage).HasMaxLength(AppConsts.ChampionshipImageMaxLength);
@@ -24,6 +23,7 @@ public class ChampionshipConfiguration : IEntityTypeConfiguration<Championship>
         builder.HasMany(e => e.Participants).WithOne().HasForeignKey(e => e.ChampionshipId).OnDelete(DeleteBehavior.Cascade);
         builder.HasMany(e => e.Teams).WithOne().HasForeignKey(e => e.ChampionshipId).OnDelete(DeleteBehavior.Cascade);
         builder.HasMany(e => e.Stages).WithOne().HasForeignKey(e => e.ChampionshipId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasMany(e => e.Broadcasts).WithOne().HasForeignKey(e => e.ChampionshipId).OnDelete(DeleteBehavior.Cascade);
         builder.HasMany(e => e.Campaigns).WithOne().HasForeignKey(e => e.ChampionshipId).OnDelete(DeleteBehavior.Cascade);
         builder.HasMany(e => e.DraftPicks).WithOne().HasForeignKey(e => e.ChampionshipId).OnDelete(DeleteBehavior.Cascade);
         builder.Ignore(e => e.IsPublic);

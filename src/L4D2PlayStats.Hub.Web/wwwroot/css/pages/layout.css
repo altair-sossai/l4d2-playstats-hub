@@ -384,3 +384,36 @@ a, a:visited, a:hover, a:active {
     display: inline-block;
     margin: 1px 0;
 }
+
+.broadcast-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+    vertical-align: -4px;
+}
+
+span.broadcast-icon {
+    width: auto;
+    height: auto;
+    vertical-align: -1px;
+}
+
+.broadcast-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.broadcast-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+}
+
+    .broadcast-button span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }

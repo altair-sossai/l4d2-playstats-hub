@@ -466,6 +466,9 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("varchar(80)");
 
+                    b.Property<int>("BroadcastMinutesBefore")
+                        .HasColumnType("int");
+
                     b.Property<string>("CancelReason")
                         .HasMaxLength(300)
                         .HasColumnType("varchar(300)");
@@ -541,10 +544,6 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
-                    b.Property<string>("StreamUrl")
-                        .HasMaxLength(300)
-                        .HasColumnType("varchar(300)");
-
                     b.Property<bool>("Substitutes")
                         .HasColumnType("tinyint(1)");
 
@@ -576,6 +575,35 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .IsUnique();
 
                     b.ToTable("Championships");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int>("ChampionshipId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChampionshipId", "Order");
+
+                    b.ToTable("ChampionshipBroadcasts");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipCampaign", b =>
@@ -2327,6 +2355,15 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
+                        .WithMany("Broadcasts")
+                        .HasForeignKey("ChampionshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipCampaign", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Campaigns.Campaign", null)
@@ -2632,6 +2669,8 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", b =>
                 {
+                    b.Navigation("Broadcasts");
+
                     b.Navigation("Campaigns");
 
                     b.Navigation("DraftPicks");

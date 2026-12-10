@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.Streams.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Streams.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Streams.Models;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
@@ -17,6 +18,11 @@ public static class StreamDisplay
     public static string Icon(StreamPlatform platform)
     {
         return AppConsts.StreamIconsPath + platform.ToString().ToLowerInvariant() + AppConsts.StreamIconExtension;
+    }
+
+    public static string? IconOf(string url)
+    {
+        return StreamLinks.PlatformOf(url) is { } platform ? Icon(platform) : null;
     }
 
     public static string Example(StreamPlatform platform)

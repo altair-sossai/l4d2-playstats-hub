@@ -18,6 +18,7 @@ The Championships module organizes championships played on the game servers of t
   - [Creating a championship](#creating-a-championship)
   - [Settings](#settings)
   - [Rules](#rules)
+  - [Broadcasts](#broadcasts)
   - [Participants](#participants)
   - [Teams](#teams)
   - [Draft](#draft)
@@ -40,11 +41,11 @@ The Championships module organizes championships played on the game servers of t
 
 Each championship has its own address, such as `/championships/cup-2027`. Every page of the championship starts with its banner, its logo, its name, its status and its dates, followed by its tabs. On a phone the inner tabs show a shorter header, without the path, and the tabs stay in one line that scrolls sideways and sticks to the top of the screen. The banner of the next game is not shown on any page of its own championship.
 
-The first tab, **Overview**, is the page of the championship itself. It opens with the **next game**, made to be seen first on a phone: the teams with their flags, the stage, the round and the best of, the date with a countdown (or **Being played now** and the score while it is played), and one card per game with the picture of its campaign, who chose it (**Pick of Team A**, **Drawn by the site**, the decider **Drawn after both picks** and then **Drawn by the site, played only if needed**, or **To be defined**), the game being played or up next, the winner of each game played, and the campaigns vetoed. **Teams and players** opens the window of the series, **Series page**, **Add to calendar** and **Watch live** (when there is a stream) are next to it. Then come the other scheduled games and the latest results (**All games** opens the Games tab), and the rest of the page, read from top to bottom:
+The first tab, **Overview**, is the page of the championship itself. It opens with the **next game**, made to be seen first on a phone: the teams with their flags, the stage, the round and the best of, the date with a countdown (or **Being played now** and the score while it is played), and one card per game with the picture of its campaign, who chose it (**Pick of Team A**, **Drawn by the site**, the decider **Drawn after both picks** and then **Drawn by the site, played only if needed**, or **To be defined**), the game being played or up next, the winner of each game played, and the campaigns vetoed. **Teams and players** opens the window of the series, **Series page** and **Add to calendar** are next to it, and under them **Broadcast** has one button for each channel where the games are streamed, when the administration added any. From a few minutes before the game until it ends (see [Broadcasts](#broadcasts)), the channels move up into a strip with **Starts soon**, or **Live now** once the game starts, and **Watch it on:** with a red button for each channel. Then come the other scheduled games and the latest results (**All games** opens the Games tab), and the rest of the page, read from top to bottom:
 
 1. **About**: the description and a short list of facts that the header does not show: the dates (when set), the places (when there is a limit), the size of each game, such as 4 vs 4, the team formation, the game mode, the suggested time and the Anti-Cheat.
 2. **Registration**, when the championship takes requests to join: see [Asking to join](#asking-to-join).
-3. **Where to watch**: buttons to the live stream and the videos, when the administration gave the links.
+3. **Where to watch**: one button for each broadcast, with its title, the icon of YouTube, Twitch, Kick or TikTok (a camera for any other site) and the address, in the order chosen by the administration, and a button to the videos when there is a link.
 4. **Teams**: each team as a card with its flag beside its players, two per row on a computer. The captain has a filled star and the vice-captain an outlined one, with their names when the mouse is over them and a legend under the teams. **Rosters** opens the Teams tab.
 5. **Participants**: the photo and the name of each player of the championship, each one linked to the page of the player, while some player has no team yet.
 6. **Format**: each stage in order, with its groups, best of and campaign rule, whether it is finished, in progress, up next or later, and a timeline of its rounds: green when finished, orange while being played and gray later, each with how many series were played and its deadline.
@@ -56,6 +57,8 @@ Once a knockout stage is built, the **Bracket** comes right after the games, bef
 #### The banner of the next game
 
 A few days before a scheduled series (3 by default, see [Settings](#settings)), every page of the site shows a banner at the top, to everyone signed in or not: **Team A vs Team B** with their flags, **Today**, **Tomorrow** or **In 2 days**, the date and the championship. Only the nearest game of all the championships appears, never more than one, and it stays until 3 hours after the time of the game. **See the game** opens the page of the championship with the window of that series already open; the same happens with any link to the page that ends in `?series=<number>`. The banner does not appear on the page of that championship, and each visitor can close it with the ×: it comes back 12 hours later.
+
+When the championship has [broadcasts](#broadcasts), the banner stands out from a few minutes before the game (30 by default) until it ends: it turns orange with **Starts soon** and then red with **Live now**, and shows **Watch it on:** with a button for each channel, so anyone on any page of the site can open the stream with one click. A visitor who closed the banner before sees it again when it starts to stand out.
 
 A section without anything to show is left out. The other tabs go deeper:
 
@@ -89,7 +92,7 @@ The administration approves or refuses each request. Once it is approved you are
 
 ![The page of a series, with its date and its games](../images/en/championship-series.webp)
 
-A series is the meeting of two teams: one game (best of 1) or more (best of 3, best of 5). Its page shows the score in games, the status, the date with the buttons **Add to Google Calendar** and **Download .ics**, the deadline, the vetoes and each game with its campaign, who chose it, the score and the link to the match of the server.
+A series is the meeting of two teams: one game (best of 1) or more (best of 3, best of 5). Its page shows the score in games, the status, the date with the buttons **Add to Google Calendar** and **Download .ics**, the deadline, the vetoes and each game with its campaign, who chose it, the score and the link to the match of the server. From a few minutes before the game until it ends, a strip at the top shows **Starts soon** or **Live now** with a button for each [broadcast](#broadcasts) of the championship, and the event added to a calendar lists the broadcasts.
 
 A game decided by a penalty shows the points taken off. In a knockout, a game that is not needed any more, such as the third game after a 2–0, appears as **Not needed**. A game being played on the server appears as **In progress**, with the score of the maps played so far.
 
@@ -145,19 +148,26 @@ A new championship is a draft, seen only by the administrators, and its page ope
 
 One form, saved with the **Save** button at the bottom:
 
-- **Championship**: name, address, short description, start and end dates, game mode (such as ZoneMod v2.9.1b), and the links of the live stream and the videos.
+- **Championship**: name, address, short description, start and end dates, game mode (such as ZoneMod v2.9.1b) and the link of the videos. The live channels are on the [Broadcasts](#broadcasts) tab.
 - **Status**: Draft, Participants, Team formation, In progress, Finished or Cancelled, with the reason of the cancellation. Building the first stage puts the championship in progress. Mark it as finished after the final: the history then shows the champion.
 - **Teams and players**: players per game, players per team (the most players a team can have, counting the substitutes), places (the most participants), the team formation (manual, roulette, pots, snake draft or linear draft) whether the teams can have substitutes and whether **players can ask to join** (see [Requests to join](#participants)).
 - **Games**: the **suggested day** and the **suggested time**, only a suggestion, shown on the page of the championship and filled in when a captain proposes a date (the captains can choose another day and time), and whether **the Anti-Cheat is mandatory for everyone**, shown on the page of the championship, on the page of each series and to the captains. The game servers ask for the Anti-Cheat according to the [Anti-Cheat settings](anti-cheat.md#who-must-use-the-anti-cheat).
 - **Campaigns**: the campaigns that can be chosen, vetoed or drawn in this championship, by the captains or by the administration. **Only the original ones** selects the campaigns that come with the game. Select none to allow all of them. The minimum of maps of each stage still applies, and a campaign already chosen for a game stays.
 - **Images**: the **banner**, a wide image such as 1920 × 600 shown at the top of every page of the championship and on its card; the **logo**, a square image such as 512 × 512; and the **gallery**, up to 12 photos and art shown at the end of the page. Each one is a PNG, JPG, WEBP or GIF file of up to 2 MB. Choose a file only to change it: saving without a file keeps the current image. **Remove the banner**, **Remove the logo** and **Remove** under each image of the gallery delete it when you save. A file that is not one of these images, a file over the limit or more than 12 images in the gallery is refused, and then nothing of the form is saved. The files are kept in the data folder of the hub, in `branding/championships`, so they go with the backups, and each change is written in the history.
 - **Banner of the next game (days before)**: how many days before a scheduled series the [banner of the next game](#the-banner-of-the-next-game) appears at the top of every page, 3 by default, at most 30. Only the nearest game of all the championships appears. 0 turns it off for this championship.
+- **Highlight the broadcasts (minutes before)**: how many minutes before the date of a series its [broadcasts](#broadcasts) stand out on the banner of the site, the next game and the page of the series, 30 by default, at most 720. They stay highlighted while a game of the series is in progress, or until 3 hours after the date. 0 highlights them only from the time of the game.
 - **Results**: whether the matches of the server are linked to the games by themselves, the **hours of tolerance** (how many hours before or after the date of the series the match can start, 6 by default) and **End after (minutes)** (how long a game in progress waits for new statistics before it ends, 60 by default). See [Games and results](#games-and-results).
 - **Names on the servers**: with **Put the tag of the team in front of the forced names**, the players of both teams of a series who are on the list of [forced names](moderation.md#forced-names) play on the game servers as `TAG | Name`, with the approved tag of the team. It starts **Starts (minutes before)** the date of the series (30 by default, at most 720) and ends **Ends (hours after)** it (3 by default, at most 24); a game still in progress keeps the tag until it ends. The servers read the names at the start of each round, so the name changes on the next round. The site keeps showing the forced name without the tag, and a player without a forced name keeps their own name: add a forced name for a player who should show the tag.
 
 ### Rules
 
 The rules in English, Portuguese and Spanish, one under the other, saved with the **Save** button at the bottom of the tab. They are written in Markdown: `#` titles, `-` lists, `**bold**`, `*italic*` and `[links](https://...)`. The page shows the text of the language of the visitor, or the English one.
+
+### Broadcasts
+
+The channels where the games are streamed live, such as the official channel on Twitch and a commentary in Portuguese on YouTube, up to 10. **Add** opens a window with the **Title**, the name shown on the button, and the **Link**, the address of the channel (it must start with http:// or https://). Links of YouTube, Twitch, Kick and TikTok show the icon of the platform; any other site shows a camera. On each row, the arrows change the order, **Edit** changes the title or the link and **Delete** removes the broadcast, each after a confirmation; every change shows on the pages at once and is written in the history.
+
+The broadcasts are listed under **Where to watch** on the page of the championship and under the next game, in this order. A championship with only one broadcast also shows it in the header of the inner tabs; with more, the header shows how many there are and leads to Where to watch. From the minutes set in **Highlight the broadcasts** on the Settings tab before each game until it ends, they stand out on the [banner of the next game](#the-banner-of-the-next-game), on the next game of the page and on the page of the series. The public API gives them in `broadcasts`, and `streamUrl` keeps the first one for older clients.
 
 ### Participants
 

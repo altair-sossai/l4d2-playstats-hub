@@ -23,6 +23,7 @@ public static partial class AppConsts
     public const string ChampionshipStatisticsTab = "statistics";
     public const string ChampionshipAdminSettingsTab = "settings";
     public const string ChampionshipAdminRulesTab = "rules";
+    public const string ChampionshipAdminBroadcastsTab = "broadcasts";
     public const string ChampionshipAdminParticipantsTab = "participants";
     public const string ChampionshipAdminTeamsTab = "teams";
     public const string ChampionshipAdminDraftTab = "draft";
@@ -79,6 +80,7 @@ public static partial class AppConsts
     public const int ChampionshipGameCloseIntervalInSeconds = 60;
     public const string ChampionshipImagesFolder = "championships";
     public const string ChampionshipJoinSection = "join";
+    public const string ChampionshipWatchSection = "watch";
     public const string ChampionshipImagesUrl = Core.AppConsts.ChampionshipImagesPath;
     public const string ChampionshipBannerImage = "banner";
     public const string ChampionshipLogoImage = "logo";

@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Punishments;
 using L4D2PlayStats.Hub.Core.Modules.Punishments.Enums;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -13,6 +14,7 @@ public class MigrationTests
 {
     private const string BeforePunishmentHistory = "AddGameServerDescription";
     private const string BeforeServerAdministrators = "PunishmentHistory";
+    private const string BeforeChampionshipBroadcasts = "ChampionshipTeamTagNames";
 
     [TestMethod]
     public async Task TheMigrationsCreateTheWholeDatabase()
@@ -115,6 +117,39 @@ public class MigrationTests
 
         CollectionAssert.AreEqual(new[] { 150 }, points);
         CollectionAssert.AreEqual(new[] { seasonId }, seasons);
+    }
+
+    [TestMethod]
+    public async Task TheLinkOfTheLiveStreamBecomesTheFirstBroadcastAndComesBackWhenMigratingBack()
+    {
+        using var database = new TestDatabase();
+        await using var dbContext = database.CreateContext();
+        var sql = dbContext.GetService<ISqlGenerationHelper>();
+        var now = new DateTime(2026, 12, 1);
+
+        await dbContext.Database.MigrateAsync();
+
+        dbContext.Championships.AddRange(
+            new Championship { Name = "Cup", Slug = "cup", CreatedAtUtc = now, UpdatedAtUtc = now, Broadcasts = [new ChampionshipBroadcast { Title = "YouTube PT", Url = "https://www.youtube.com/@cup", Order = 2 }, new ChampionshipBroadcast { Title = "Official", Url = "https://www.Twitch.tv/cup", Order = 1 }] },
+            new Championship { Name = "League", Slug = "league", CreatedAtUtc = now, UpdatedAtUtc = now, Broadcasts = [new ChampionshipBroadcast { Title = "Site", Url = "https://example.com/live", Order = 1 }] },
+            new Championship { Name = "Quiet", Slug = "quiet", CreatedAtUtc = now, UpdatedAtUtc = now });
+
+        await dbContext.SaveChangesAsync();
+        dbContext.ChangeTracker.Clear();
+        await dbContext.GetService<IMigrator>().MigrateAsync(BeforeChampionshipBroadcasts);
+
+        var links = await dbContext.Database.SqlQueryRaw<string>($"SELECT COALESCE({sql.DelimitIdentifier("StreamUrl")}, '') AS {sql.DelimitIdentifier("Value")} FROM {sql.DelimitIdentifier("Championships")} ORDER BY {sql.DelimitIdentifier("Id")}").ToListAsync();
+
+        CollectionAssert.AreEqual(new[] { "https://www.Twitch.tv/cup", "https://example.com/live", "" }, links);
+
+        await dbContext.Database.MigrateAsync();
+
+        var broadcasts = await dbContext.ChampionshipBroadcasts.AsNoTracking().OrderBy(broadcast => broadcast.ChampionshipId).ToListAsync();
+
+        CollectionAssert.AreEqual(new[] { "Twitch", "Live stream" }, broadcasts.Select(broadcast => broadcast.Title).ToArray());
+        CollectionAssert.AreEqual(new[] { "https://www.Twitch.tv/cup", "https://example.com/live" }, broadcasts.Select(broadcast => broadcast.Url).ToArray());
+        Assert.IsTrue(broadcasts.All(broadcast => broadcast.Order == 1));
+        Assert.IsTrue(await dbContext.Championships.AllAsync(championship => championship.BroadcastMinutesBefore == 30));
     }
 
     [TestMethod]

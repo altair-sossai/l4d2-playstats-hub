@@ -51,6 +51,18 @@ public class ChampionshipPageModel
         return left < TimeSpan.Zero ? TimeSpan.Zero : left;
     }
 
+    public List<ChampionshipBroadcastLink> Broadcasts => ChampionshipBroadcasts.Links(Championship);
+
+    public bool OnAir(ChampionshipSeries series)
+    {
+        return ChampionshipBroadcasts.IsOnAir(Championship, series, NowUtc);
+    }
+
+    public bool Started(ChampionshipSeries series)
+    {
+        return series.Games.Any(game => game.IsInProgress) || series.ScheduledAtUtc <= NowUtc;
+    }
+
     public List<long> Participants => ChampionshipTeams.Participants(Championship);
 
     public ChampionshipStageState StageState(ChampionshipStage stage)

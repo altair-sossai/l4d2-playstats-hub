@@ -19,6 +19,13 @@
 @await Html.PartialAsync("_Header", Model)
 @await Html.PartialAsync("_ChampionshipAntiCheat", Model)
 
+@if (Model.OnAir(series))
+{
+    <div class="championship-series-watch">
+        @await Html.PartialAsync("_WatchNow", (Model, series))
+    </div>
+}
+
 <div class="panel panel-default championship-series-card">
     <div class="panel-body">
         <div class="championship-series-big">
@@ -54,7 +61,7 @@
             @if (series.ScheduledAtUtc != null)
             {
                 var start = series.ScheduledAtUtc.Value;
-                var google = $"{AppConsts.ChampionshipGoogleCalendarUrl}&text={Uri.EscapeDataString($"{title} - {championship.Name}")}&dates={ChampionshipDates.Calendar(start)}/{ChampionshipDates.Calendar(start.AddMinutes(AppConsts.ChampionshipCalendarDurationInMinutes))}&details={Uri.EscapeDataString(championship.StreamUrl ?? string.Empty)}";
+                var google = $"{AppConsts.ChampionshipGoogleCalendarUrl}&text={Uri.EscapeDataString($"{title} - {championship.Name}")}&dates={ChampionshipDates.Calendar(start)}/{ChampionshipDates.Calendar(start.AddMinutes(AppConsts.ChampionshipCalendarDurationInMinutes))}&details={Uri.EscapeDataString(ChampionshipCalendarTexts.Details(Model.Broadcasts, null))}";
 
                 <strong><span class="glyphicon glyphicon-calendar"></span> @Display.WeekdayDateTime(start, Model.TimeZone)</strong>
                 @if (!series.Finished)

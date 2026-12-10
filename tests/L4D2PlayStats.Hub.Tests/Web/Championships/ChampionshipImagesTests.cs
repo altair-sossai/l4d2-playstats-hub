@@ -289,8 +289,9 @@ public class ChampionshipImagesTests
             await championships.UpdateAsync(championship.Id, new ChampionshipSettingsForm
             {
                 Name = "Copa Vitrine", Description = "The best four players of the server.", PlayersPerGame = 2, RosterSize = 2, GameConfiguration = "ZoneMod 2.9",
-                StreamUrl = "https://www.twitch.tv/example", VideosUrl = "https://www.youtube.com/@example", StartsOn = new DateTime(2026, 12, 1), EndsOn = new DateTime(2026, 12, 20)
+                VideosUrl = "https://www.youtube.com/@example", StartsOn = new DateTime(2026, 12, 1), EndsOn = new DateTime(2026, 12, 20)
             }, null);
+            await services.GetRequiredService<IChampionshipBroadcastService>().AddAsync(championship.Id, "Official Twitch", "https://www.twitch.tv/example", null);
             await teamService.AddParticipantsAsync(championship.Id, Enumerable.Range(0, 4).Select(index => FirstPlayer + index).ToList(), null);
 
             var teamA = await teamService.CreateTeamAsync(championship.Id, "Alpha Wolves", "ALP", null);
@@ -320,7 +321,8 @@ public class ChampionshipImagesTests
         Assert.Contains("The best four players of the server.", landing);
         Assert.Contains("ZoneMod 2.9", landing);
         Assert.Contains("href=\"https://www.twitch.tv/example\"", landing);
-        Assert.Contains("<small>twitch.tv</small>", landing);
+        Assert.Contains("twitch.tv</small>", landing);
+        Assert.Contains("<strong>Official Twitch</strong>", landing);
         Assert.Contains("<small>youtube.com</small>", landing);
         Assert.MatchesRegex("data-countdown=\"\\d{4}-\\d{2}-\\d{2}T[^\"]+Z\"", landing);
         Assert.Contains($"href=\"/championships/{slug}/series/{seriesId}/calendar.ics\"", landing);

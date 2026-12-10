@@ -8,6 +8,7 @@
     {
         new(AppConsts.ChampionshipAdminSettingsTab, L["Settings"].Value, "cog"),
         new(AppConsts.ChampionshipAdminRulesTab, L["Rules"].Value, "book"),
+        new(AppConsts.ChampionshipAdminBroadcastsTab, L["Broadcasts"].Value, "facetime-video", championship.Broadcasts.Count),
         new(AppConsts.ChampionshipAdminParticipantsTab, L["Participants"].Value, "user", championship.Participants.Count),
         new(AppConsts.ChampionshipAdminTeamsTab, L["Teams"].Value, "flag", championship.Teams.Count)
     };
@@ -66,6 +67,9 @@
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminRulesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminRulesTab)">
         @await Html.PartialAsync("_Rules", Model)
     </div>
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminBroadcastsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminBroadcastsTab)">
+        @await Html.PartialAsync("_Broadcasts", Model)
+    </div>
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminParticipantsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminParticipantsTab)">
         @await Html.PartialAsync("_Participants", Model)
     </div>
@@ -89,6 +93,7 @@
     </div>
 </div>
 
+@await Html.PartialAsync("_BroadcastsModals", Model)
 @await Html.PartialAsync("_ParticipantsModals", Model)
 @await Html.PartialAsync("_TeamsModals", Model)
 @await Html.PartialAsync("_StagesModals", Model)

@@ -86,7 +86,7 @@ public class ChampionshipQueryService(HubDbContext dbContext, IPlayerNameService
         var candidates = await dbContext.ChampionshipSeries.AsNoTracking()
             .Where(series => !series.Finished && !series.Bye && series.TeamAId != null && series.TeamBId != null && series.ScheduledAtUtc != null && series.ScheduledAtUtc >= from && series.ScheduledAtUtc <= until)
             .Join(dbContext.ChampionshipStages, series => series.StageId, stage => stage.Id, (series, stage) => new { series.Id, series.ScheduledAtUtc, series.TeamAId, series.TeamBId, stage.ChampionshipId })
-            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Id, item.ScheduledAtUtc, item.TeamAId, item.TeamBId, item.ChampionshipId, championship.Slug, championship.Name, championship.Status, championship.NextGameBannerDays })
+            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Id, item.ScheduledAtUtc, item.TeamAId, item.TeamBId, item.ChampionshipId, championship.Slug, championship.Name, championship.Status, championship.NextGameBannerDays, championship.BroadcastMinutesBefore })
             .Where(item => item.Status == ChampionshipStatus.Running && item.NextGameBannerDays > 0)
             .ToListAsync(cancellationToken);
 
@@ -104,6 +104,18 @@ public class ChampionshipQueryService(HubDbContext dbContext, IPlayerNameService
         if (!teams.TryGetValue(next.TeamAId!.Value, out var teamA) || !teams.TryGetValue(next.TeamBId!.Value, out var teamB))
             return null;
 
-        return new ChampionshipNextGame(next.ChampionshipId, next.Slug, next.Name, next.Id, next.ScheduledAtUtc!.Value, teamA.Id, teamA.Name, teamA.Flag, teamB.Id, teamB.Name, teamB.Flag);
+        var broadcasts = await dbContext.ChampionshipBroadcasts.AsNoTracking()
+            .Where(broadcast => broadcast.ChampionshipId == next.ChampionshipId)
+            .OrderBy(broadcast => broadcast.Order).ThenBy(broadcast => broadcast.Id)
+            .Select(broadcast => new ChampionshipBroadcastLink(broadcast.Title, broadcast.Url))
+            .ToListAsync(cancellationToken);
+        var inProgress = await dbContext.ChampionshipGames.AsNoTracking().AnyAsync(game => game.SeriesId == next.Id && game.Status == ChampionshipGameStatus.InProgress, cancellationToken);
+
+        return new ChampionshipNextGame(next.ChampionshipId, next.Slug, next.Name, next.Id, next.ScheduledAtUtc!.Value, teamA.Id, teamA.Name, teamA.Flag, teamB.Id, teamB.Name, teamB.Flag)
+        {
+            Broadcasts = broadcasts,
+            BroadcastMinutesBefore = next.BroadcastMinutesBefore,
+            InProgress = inProgress
+        };
     }
 }

@@ -38,6 +38,7 @@ public class ChampionshipsAdminController(
     IChampionshipFlagService flagService,
     IChampionshipImageService imageService,
     IChampionshipJoinService joinService,
+    IChampionshipBroadcastService broadcastService,
     ISiteClock siteClock,
     ICurrentUser currentUser,
     IStringLocalizer<SharedResource> L) : AdminControllerBase
@@ -155,6 +156,32 @@ public class ChampionshipsAdminController(
     public Task<IActionResult> SaveRules(int id, string? rules, string? rulesPortuguese, string? rulesSpanish, CancellationToken cancellationToken)
     {
         return Run(() => championshipService.UpdateRulesAsync(id, rules, rulesPortuguese, rulesSpanish, Me, cancellationToken), null, Address(id, AppConsts.ChampionshipAdminRulesTab));
+    }
+
+    [HttpPost("{id:int}/broadcasts")]
+    public Task<IActionResult> AddBroadcast(int id, string? title, string? url, CancellationToken cancellationToken)
+    {
+        return Run(() => broadcastService.AddAsync(id, title, url, Me, cancellationToken), null, Address(id, AppConsts.ChampionshipAdminBroadcastsTab));
+    }
+
+    [HttpPost("{id:int}/broadcasts/{broadcastId:int}")]
+    public Task<IActionResult> UpdateBroadcast(int id, int broadcastId, string? title, string? url, CancellationToken cancellationToken)
+    {
+        return Run(() => broadcastService.UpdateAsync(id, broadcastId, title, url, Me, cancellationToken), null, Address(id, AppConsts.ChampionshipAdminBroadcastsTab));
+    }
+
+    [HttpPost("{id:int}/broadcasts/{broadcastId:int}/{operation}")]
+    public Task<IActionResult> Broadcast(int id, int broadcastId, string operation, CancellationToken cancellationToken)
+    {
+        var back = Address(id, AppConsts.ChampionshipAdminBroadcastsTab);
+
+        return operation switch
+        {
+            "up" => Run(() => broadcastService.MoveAsync(id, broadcastId, true, Me, cancellationToken), null, back),
+            "down" => Run(() => broadcastService.MoveAsync(id, broadcastId, false, Me, cancellationToken), null, back),
+            "delete" => Run(() => broadcastService.DeleteAsync(id, broadcastId, Me, cancellationToken), null, back),
+            _ => Task.FromResult<IActionResult>(NotFound())
+        };
     }
 
     [HttpPost("{id:int}/participants")]

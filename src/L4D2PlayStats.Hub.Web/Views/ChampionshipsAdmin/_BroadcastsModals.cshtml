@@ -1,0 +1,43 @@
+@model ChampionshipAdminModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var broadcasts = ChampionshipBroadcasts.Ordered(Model.Championship);
+    var forms = new List<(string Id, string Title, string Action, string Confirm, ChampionshipBroadcast? Broadcast)>
+    {
+        ("broadcast-add-modal", L["Add a broadcast"].Value, $"{Model.Url}/broadcasts", L["Add this broadcast to the page of the championship?"].Value, null)
+    };
+
+    forms.AddRange(broadcasts.Select(broadcast => ($"broadcast-edit-modal-{broadcast.Id}", L["Edit the broadcast"].Value, $"{Model.Url}/broadcasts/{broadcast.Id}", L["Save the changes to this broadcast? The page of the championship changes at once."].Value, (ChampionshipBroadcast?)broadcast)));
+}
+
+@foreach (var form in forms)
+{
+    <div class="modal fade" id="@form.Id" tabindex="-1" role="dialog" aria-labelledby="@form.Id-title">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content" method="post" asp-antiforgery="true" action="@form.Action" data-confirm="@form.Confirm">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="@form.Id-title">@form.Title</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="@form.Id-name">@L["Title"] @FieldHelp.Tip(L["The name shown on the button, such as Official Twitch or YouTube - commentary in Portuguese."])</label>
+                        <input class="form-control" id="@form.Id-name" name="title" value="@form.Broadcast?.Title" required maxlength="@CoreConsts.ChampionshipBroadcastTitleMaxLength" autocomplete="off">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0">
+                        <label for="@form.Id-url">@L["Link"] @FieldHelp.Tip(L["The address of the channel. YouTube, Twitch, Kick and TikTok links show the icon of the platform; any other site shows a camera."])</label>
+                        <input type="url" class="form-control" id="@form.Id-url" name="url" value="@form.Broadcast?.Url" required maxlength="@CoreConsts.ChampionshipUrlMaxLength" placeholder="https://www.twitch.tv/..." autocomplete="off">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

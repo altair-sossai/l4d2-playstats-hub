@@ -321,3 +321,70 @@
         animation: none;
     }
 }
+
+.next-game-banner.next-game-banner-onair {
+    grid-template-areas: "when match button" "when info button" "when watch button";
+    border-color: rgba(240, 173, 78, .85);
+    background: radial-gradient(ellipse at center, rgba(240, 173, 78, .26), rgba(240, 173, 78, .06) 70%);
+    box-shadow: 0 0 22px rgba(240, 173, 78, .3);
+}
+
+.next-game-banner.next-game-banner-live {
+    border-color: rgba(229, 50, 45, .9);
+    background: radial-gradient(ellipse at center, rgba(229, 50, 45, .3), rgba(229, 50, 45, .07) 70%);
+    box-shadow: 0 0 22px rgba(229, 50, 45, .35);
+}
+
+.next-game-banner-onair .next-game-banner-when strong {
+    color: #f0ad4e;
+}
+
+.next-game-banner-live .next-game-banner-when strong {
+    color: #ff6b66;
+}
+
+.next-game-banner-live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.next-game-banner-onair:not(.next-game-banner-live) .draft-live-dot {
+    background: #f0ad4e;
+    animation: none;
+    box-shadow: none;
+}
+
+.next-game-banner-watch {
+    position: relative;
+    z-index: 2;
+    grid-area: watch;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+    margin-top: 4px;
+}
+
+.next-game-banner-watch-label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media (max-width: 767px) {
+    .next-game-banner.next-game-banner-onair {
+        grid-template-columns: 1fr;
+        grid-template-areas: "when" "match" "info" "watch" "button";
+    }
+
+    .next-game-banner-watch .broadcast-buttons {
+        width: 100%;
+    }
+
+    .next-game-banner-watch .broadcast-buttons .btn {
+        flex: 1 1 calc(50% - 6px);
+        justify-content: center;
+    }
+}

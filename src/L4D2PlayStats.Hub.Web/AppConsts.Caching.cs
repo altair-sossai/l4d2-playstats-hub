@@ -18,6 +18,9 @@ public static partial class AppConsts
     public const string PageCacheDraftKey = "draft";
     public const string PageCacheDraftSeparator = ",";
     public const string PageCacheNextGameKey = "next-game";
+    public const string PageCacheNextGameWaiting = "waiting";
+    public const string PageCacheNextGameSoon = "soon";
+    public const string PageCacheNextGameLive = "live";
     public static readonly string[] PageCacheRefusedCacheControls = ["no-store", "no-cache", "private"];
     public const string StaticFileVersionParameter = "v";
     public const string VersionedStaticFileCacheControl = "public, max-age=31536000, immutable";

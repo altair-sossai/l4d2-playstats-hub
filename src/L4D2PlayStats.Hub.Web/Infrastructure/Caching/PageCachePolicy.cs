@@ -1,5 +1,6 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Infrastructure;
+using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.InGame;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -90,7 +91,13 @@ public class PageCachePolicy : IOutputCachePolicy
     {
         var next = await httpContext.RequestServices.GetRequiredService<IDraftBannerService>().NextGameAsync(cancellation);
 
-        return next == null ? string.Empty : $"{next.SeriesId.ToString(CultureInfo.InvariantCulture)}{AppConsts.PageCacheDraftSeparator}{next.ScheduledAtUtc.Ticks.ToString(CultureInfo.InvariantCulture)}";
+        if (next == null)
+            return string.Empty;
+
+        var now = httpContext.RequestServices.GetRequiredService<IClock>().UtcNow;
+        var state = !next.OnAir(now) ? AppConsts.PageCacheNextGameWaiting : next.InProgress || next.ScheduledAtUtc <= now ? AppConsts.PageCacheNextGameLive : AppConsts.PageCacheNextGameSoon;
+
+        return $"{next.SeriesId.ToString(CultureInfo.InvariantCulture)}{AppConsts.PageCacheDraftSeparator}{next.ScheduledAtUtc.Ticks.ToString(CultureInfo.InvariantCulture)}{AppConsts.PageCacheDraftSeparator}{state}";
     }
 
     private static string Theme(HttpRequest request)

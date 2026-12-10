@@ -14,7 +14,6 @@ public class Championship
     public string? RulesPortuguese { get; set; }
     public string? RulesSpanish { get; set; }
     public ChampionshipStatus Status { get; set; }
-    public string? StreamUrl { get; set; }
     public string? VideosUrl { get; set; }
     public string? BannerImage { get; set; }
     public string? LogoImage { get; set; }
@@ -39,6 +38,7 @@ public class Championship
     public DayOfWeek? SuggestedWeekday { get; set; }
     public int? SuggestedMinute { get; set; }
     public int NextGameBannerDays { get; set; } = AppConsts.ChampionshipDefaultNextGameBannerDays;
+    public int BroadcastMinutesBefore { get; set; } = AppConsts.ChampionshipDefaultBroadcastMinutesBefore;
     public string? CancelReason { get; set; }
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
@@ -47,6 +47,7 @@ public class Championship
     public List<ChampionshipStage> Stages { get; set; } = [];
     public List<ChampionshipDraftPick> DraftPicks { get; set; } = [];
     public List<ChampionshipCampaign> Campaigns { get; set; } = [];
+    public List<ChampionshipBroadcast> Broadcasts { get; set; } = [];
 
     public bool IsPublic => Status != ChampionshipStatus.Draft;
 

@@ -15,6 +15,8 @@
     var title = $"{owner.TeamName(series.TeamAId)} × {owner.TeamName(series.TeamBId)}";
     var scheduled = series.ScheduledAtUtc;
     var left = scheduled == null ? TimeSpan.Zero : owner.Countdown(series);
+    var broadcasts = owner.Broadcasts;
+    var onAir = owner.OnAir(series);
 }
 
 <section class="championship-section next-game-section" id="next-game">
@@ -72,6 +74,11 @@
                 }
             }
 
+            @if (onAir)
+            {
+                @await Html.PartialAsync("_WatchNow", (owner, series))
+            }
+
             @await Html.PartialAsync("_SeriesMaps", (owner, series))
 
             <div class="next-game-actions">
@@ -83,11 +90,14 @@
                 {
                     <a class="btn btn-default" href="@url/calendar.ics"><span class="glyphicon glyphicon-calendar"></span> @L["Add to calendar"]</a>
                 }
-                @if (!string.IsNullOrWhiteSpace(championship.StreamUrl))
-                {
-                    <a class="btn btn-danger" href="@championship.StreamUrl" target="_blank" rel="noopener"><span class="glyphicon glyphicon-facetime-video"></span> @L["Watch live"]</a>
-                }
             </div>
+            @if (!onAir && broadcasts.Count > 0)
+            {
+                <div class="next-game-broadcasts">
+                    <span class="next-game-broadcasts-label"><span class="glyphicon glyphicon-facetime-video"></span> @L["Broadcast"]</span>
+                    @await Html.PartialAsync("_BroadcastButtons", ((IReadOnlyList<ChampionshipBroadcastLink>)broadcasts, "btn-default btn-sm"))
+                </div>
+            }
         </div>
     </div>
 </section>

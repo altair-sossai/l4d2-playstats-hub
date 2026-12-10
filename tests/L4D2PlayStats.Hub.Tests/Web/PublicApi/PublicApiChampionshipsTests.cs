@@ -75,7 +75,8 @@ public class PublicApiChampionshipsTests
         var row = standings[0].GetProperty("groups")[0].GetProperty("standings")[0];
         var game = series.GetProperty("games")[0];
 
-        CollectionAssert.AreEqual(Sorted("id", "slug", "name", "status", "startsOn", "teamCount", "participantCount", "url", "playersPerGame", "rosterSize", "substitutes", "joinRequests", "antiCheatRequired", "draftMethod", "galleryUrls", "stages", "campaigns", "participants"), Keys(details));
+        CollectionAssert.AreEqual(Sorted("id", "slug", "name", "status", "startsOn", "teamCount", "participantCount", "url", "playersPerGame", "rosterSize", "substitutes", "joinRequests", "antiCheatRequired", "draftMethod", "broadcasts", "galleryUrls", "stages", "campaigns", "participants"), Keys(details));
+        Assert.AreEqual(0, details.GetProperty("broadcasts").GetArrayLength());
         Assert.AreEqual(championship.Id, details.GetProperty("id").GetInt32());
         Assert.AreEqual("RoundRobin", details.GetProperty("stages")[0].GetProperty("type").GetString());
         Assert.IsTrue(details.GetProperty("stages")[0].GetProperty("generated").GetBoolean());

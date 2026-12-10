@@ -133,8 +133,7 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.Name = Required(form.Name);
         championship.Slug = await UniqueSlugAsync(slug, id, cancellationToken);
         championship.Description = Text.Clip(form.Description, AppConsts.ChampionshipDescriptionMaxLength);
-        championship.StreamUrl = Url(form.StreamUrl);
-        championship.VideosUrl = Url(form.VideosUrl);
+        championship.VideosUrl = ChampionshipBroadcasts.Link(form.VideosUrl);
         championship.GameConfiguration = Text.Clip(form.GameConfiguration, AppConsts.ChampionshipConfigurationMaxLength);
         championship.PlayersPerGame = Math.Clamp(form.PlayersPerGame, 1, AppConsts.ChampionshipMaxPlayersPerGame);
         championship.RosterSize = Math.Clamp(form.RosterSize, championship.PlayersPerGame, AppConsts.ChampionshipMaxRoster);
@@ -153,6 +152,7 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.SuggestedMinute = form.SuggestedMinute is >= 0 and < AppConsts.MinutesPerDay ? form.SuggestedMinute : null;
         championship.SuggestedWeekday = championship.SuggestedMinute != null && form.SuggestedWeekday is { } weekday && Enum.IsDefined(weekday) ? weekday : null;
         championship.NextGameBannerDays = Math.Clamp(form.NextGameBannerDays, 0, AppConsts.ChampionshipMaxNextGameBannerDays);
+        championship.BroadcastMinutesBefore = Math.Clamp(form.BroadcastMinutesBefore, 0, AppConsts.ChampionshipMaxBroadcastMinutesBefore);
         await SetCampaignsAsync(championship, form.CampaignIds, cancellationToken);
         championship.StartsOn = form.StartsOn?.Date;
         championship.EndsOn = form.EndsOn?.Date;
@@ -327,19 +327,6 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         return string.IsNullOrEmpty(trimmed) ? null : trimmed;
     }
 
-
-    private static string? Url(string? value)
-    {
-        var trimmed = Text.Clip(value, AppConsts.ChampionshipUrlMaxLength);
-
-        if (trimmed == null)
-            return null;
-
-        if (!Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps)
-            throw new ChampionshipException("Links must start with http:// or https://.");
-
-        return trimmed;
-    }
 
     private static ChampionshipException NotFound()
     {

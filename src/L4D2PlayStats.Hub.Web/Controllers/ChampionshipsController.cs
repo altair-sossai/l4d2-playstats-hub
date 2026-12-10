@@ -162,7 +162,7 @@ public class ChampionshipsController(
             .AppendLine($"DTSTART:{ChampionshipDates.Calendar(start)}")
             .AppendLine($"DTEND:{ChampionshipDates.Calendar(start.AddMinutes(AppConsts.ChampionshipCalendarDurationInMinutes))}")
             .AppendLine($"SUMMARY:{Escape(title)}")
-            .AppendLine($"DESCRIPTION:{Escape(championship.StreamUrl ?? url)}")
+            .AppendLine($"DESCRIPTION:{Escape(ChampionshipCalendarTexts.Details(model.Broadcasts, url))}")
             .AppendLine($"URL:{url}")
             .AppendLine("END:VEVENT")
             .AppendLine("END:VCALENDAR")

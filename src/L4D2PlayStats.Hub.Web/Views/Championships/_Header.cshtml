@@ -63,9 +63,13 @@
                 {
                     <span><span class="glyphicon glyphicon-cog"></span> @championship.GameConfiguration</span>
                 }
-                @if (!landing && !string.IsNullOrWhiteSpace(championship.StreamUrl))
+                @if (!landing && Model.Broadcasts.Count == 1)
                 {
-                    <a href="@championship.StreamUrl" target="_blank" rel="noopener"><span class="glyphicon glyphicon-facetime-video"></span> @L["Live stream"]</a>
+                    <a href="@Model.Broadcasts[0].Url" target="_blank" rel="noopener"><span class="glyphicon glyphicon-facetime-video"></span> @Model.Broadcasts[0].Title</a>
+                }
+                else if (!landing && Model.Broadcasts.Count > 1)
+                {
+                    <a href="@url#@AppConsts.ChampionshipWatchSection"><span class="glyphicon glyphicon-facetime-video"></span> @L["{0} broadcasts", Model.Broadcasts.Count]</a>
                 }
                 @if (!landing && !string.IsNullOrWhiteSpace(championship.VideosUrl))
                 {

@@ -47,12 +47,8 @@
                         <label for="GameConfiguration">@L["Game mode"] @FieldHelp.Tip(L["Shown on the page, such as ZoneMod v2.9.1b."])</label>
                         <input class="form-control" id="GameConfiguration" name="GameConfiguration" value="@championship.GameConfiguration" maxlength="@CoreConsts.ChampionshipConfigurationMaxLength">
                     </div>
-                    <div class="form-group">
-                        <label for="StreamUrl">@L["Live stream link"]</label>
-                        <input class="form-control" id="StreamUrl" name="StreamUrl" value="@championship.StreamUrl" placeholder="https://www.twitch.tv/..." maxlength="@CoreConsts.ChampionshipUrlMaxLength">
-                    </div>
                     <div class="form-group" style="margin-bottom: 0">
-                        <label for="VideosUrl">@L["Videos link"]</label>
+                        <label for="VideosUrl">@L["Videos link"] @FieldHelp.Tip(L["The recorded videos of the games. The live channels are on the Broadcasts tab."])</label>
                         <input class="form-control" id="VideosUrl" name="VideosUrl" value="@championship.VideosUrl" placeholder="https://www.youtube.com/..." maxlength="@CoreConsts.ChampionshipUrlMaxLength">
                     </div>
                 </div>
@@ -152,6 +148,10 @@
                 <div class="col-sm-6 form-group">
                     <label for="NextGameBannerDays">@L["Banner of the next game (days before)"] @FieldHelp.Tip(L["How many days before a scheduled series the banner with the next game appears at the top of every page of the site. Only the nearest game of all the championships is shown. 0 turns it off for this championship."])</label>
                     <input type="number" class="form-control" id="NextGameBannerDays" name="NextGameBannerDays" min="0" max="@CoreConsts.ChampionshipMaxNextGameBannerDays" value="@championship.NextGameBannerDays">
+                </div>
+                <div class="col-sm-6 form-group">
+                    <label for="BroadcastMinutesBefore">@L["Highlight the broadcasts (minutes before)"] @FieldHelp.Tip(L["How many minutes before the date of a series its broadcasts stand out on the banner of the site, the next game and the page of the series. They stay highlighted until the game ends or {0} hours after the date. 0 highlights them only from the time of the game.", CoreConsts.ChampionshipNextGameLiveHours])</label>
+                    <input type="number" class="form-control" id="BroadcastMinutesBefore" name="BroadcastMinutesBefore" min="0" max="@CoreConsts.ChampionshipMaxBroadcastMinutesBefore" value="@championship.BroadcastMinutesBefore">
                 </div>
             </div>
             <div class="checkbox" style="margin-top: 0">

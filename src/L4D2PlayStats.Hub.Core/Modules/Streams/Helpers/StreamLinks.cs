@@ -56,6 +56,17 @@ public static class StreamLinks
         return platform == StreamPlatform.TikTok ? AppConsts.StreamHandlePrefix + channel : channel;
     }
 
+    public static StreamPlatform? PlatformOf(string? url)
+    {
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
+            return null;
+
+        if (uri.Host.Equals(AppConsts.YouTubeShortHost, StringComparison.OrdinalIgnoreCase))
+            return StreamPlatform.YouTube;
+
+        return Enum.GetValues<StreamPlatform>().Cast<StreamPlatform?>().FirstOrDefault(platform => Hosts(platform!.Value).Contains(uri.Host, StringComparer.OrdinalIgnoreCase));
+    }
+
     public static string Handle(string channel)
     {
         var name = channel[(channel.LastIndexOf('/') + 1)..];

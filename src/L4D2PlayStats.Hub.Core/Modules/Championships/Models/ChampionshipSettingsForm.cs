@@ -7,7 +7,6 @@ public class ChampionshipSettingsForm
     public string Name { get; set; } = string.Empty;
     public string? Slug { get; set; }
     public string? Description { get; set; }
-    public string? StreamUrl { get; set; }
     public string? VideosUrl { get; set; }
     public string? GameConfiguration { get; set; }
     public int PlayersPerGame { get; set; } = AppConsts.ChampionshipDefaultPlayersPerGame;
@@ -27,6 +26,7 @@ public class ChampionshipSettingsForm
     public DayOfWeek? SuggestedWeekday { get; set; }
     public int? SuggestedMinute { get; set; }
     public int NextGameBannerDays { get; set; } = AppConsts.ChampionshipDefaultNextGameBannerDays;
+    public int BroadcastMinutesBefore { get; set; } = AppConsts.ChampionshipDefaultBroadcastMinutesBefore;
     public List<int> CampaignIds { get; set; } = [];
     public DateTime? StartsOn { get; set; }
     public DateTime? EndsOn { get; set; }

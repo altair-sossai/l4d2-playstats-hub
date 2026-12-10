@@ -1,0 +1,13 @@
+@model (ChampionshipPageModel Page, ChampionshipSeries Series)
+@{
+    var started = Model.Page.Started(Model.Series);
+}
+
+<div class="watch-now @(started ? "watch-now-live" : null)" id="watch-now">
+    <div class="watch-now-title">
+        <span class="championship-live-dot" aria-hidden="true"></span>
+        <strong>@(started ? L["Live now"] : L["Starts soon"])</strong>
+        <span>@L["Watch it on:"]</span>
+    </div>
+    @await Html.PartialAsync("_BroadcastButtons", ((IReadOnlyList<ChampionshipBroadcastLink>)Model.Page.Broadcasts, "btn-danger"))
+</div>

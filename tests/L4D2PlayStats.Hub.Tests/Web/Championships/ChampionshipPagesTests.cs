@@ -82,8 +82,9 @@ public partial class ChampionshipPagesTests
         await HubWebFactory.PostFormAsync(admin, url, url, new Dictionary<string, string>
         {
             ["Name"] = "Liga Teste", ["Slug"] = "liga-teste", ["PlayersPerGame"] = "2", ["RosterSize"] = "2", ["DraftMethod"] = "Manual", ["Substitutes"] = "false",
-            ["startsOn"] = "2026-12-01", ["endsOn"] = "2026-12-20", ["StreamUrl"] = "https://www.twitch.tv/example"
+            ["startsOn"] = "2026-12-01", ["endsOn"] = "2026-12-20"
         });
+        await HubWebFactory.PostFormAsync(admin, $"{url}?tab=broadcasts", $"{url}/broadcasts", new Dictionary<string, string> { ["title"] = "Official Twitch", ["url"] = "https://www.twitch.tv/example" });
 
         var rulesSaved = await HubWebFactory.PostFormAsync(admin, $"{url}?tab=rules", $"{url}/rules", new Dictionary<string, string> { ["rules"] = "# Format\n- Every team plays **every** other team", ["rulesPortuguese"] = "# Formato" });
 
