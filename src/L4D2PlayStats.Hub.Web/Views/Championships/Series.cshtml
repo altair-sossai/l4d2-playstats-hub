@@ -111,7 +111,7 @@
                 <tr class="@(game.Status == ChampionshipGameStatus.NotNeeded ? "text-muted championship-not-needed" : null)">
                     <td class="text-center">@game.Number</td>
                     <td>
-                        @(Model.CampaignName(game.CampaignId) ?? (GamePlan.IsDecider(game, series.BestOf) && stage.CampaignRule == ChampionshipCampaignRule.Picks ? L["Drawn when needed"].Value : "—"))
+                        @(Model.CampaignName(game.CampaignId) ?? (GamePlan.IsDecider(game, series.BestOf) && stage.CampaignRule == ChampionshipCampaignRule.Picks ? L["Drawn after both picks"].Value : "—"))
                         @if (game.CampaignId != null)
                         {
                             <small class="text-muted">· @ChampionshipTexts.CampaignSource(L, game.CampaignSource, Model.Team(game.PickedByTeamId)?.Name)</small>

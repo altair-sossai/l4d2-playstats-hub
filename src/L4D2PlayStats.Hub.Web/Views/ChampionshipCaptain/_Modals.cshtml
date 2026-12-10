@@ -213,7 +213,7 @@
                         }
                         else
                         {
-                            <p class="text-muted">@L["Your team chooses the campaign of the games of its turn. The decider is drawn only when it is needed."]</p>
+                            <p class="text-muted">@L["Your team chooses the campaign of the games of its turn. The decider is drawn by the site as soon as both teams choose theirs."]</p>
                             @foreach (var game in series.Games.Where(game => game.Status == ChampionshipGameStatus.Pending && GamePlan.PickedByTeamA(game, series.BestOf) == teamA).OrderBy(game => game.Number))
                             {
                                 <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/games/@game.Id/pick" class="form-group" data-confirm="@L["Choose this campaign for the game? Both teams see it on the page of the series."]">

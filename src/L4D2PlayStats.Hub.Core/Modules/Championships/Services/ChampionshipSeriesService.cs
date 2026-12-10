@@ -350,6 +350,36 @@ public class ChampionshipSeriesService(
     }
 
 
+    public async Task<int> DrawDecidersAsync(CancellationToken cancellationToken = default)
+    {
+        var seriesIds = await dbContext.ChampionshipGames.AsNoTracking()
+            .Where(game => game.CampaignId == null && game.Status == ChampionshipGameStatus.Pending && !game.Replay)
+            .Join(dbContext.ChampionshipSeries, game => game.SeriesId, series => series.Id, (game, series) => new { game.Number, Series = series })
+            .Where(item => !item.Series.Finished && !item.Series.Walkover && item.Series.TeamAId != null && item.Series.TeamBId != null && item.Series.BestOf % 2 == 1 && item.Number == item.Series.BestOf)
+            .Where(item => !dbContext.ChampionshipGames.Any(other => other.SeriesId == item.Series.Id && other.Number < item.Number && other.CampaignId == null))
+            .Join(dbContext.ChampionshipStages, item => item.Series.StageId, stage => stage.Id, (item, stage) => new { item.Series, stage.ChampionshipId, stage.CampaignRule, stage.Veto })
+            .Where(item => item.CampaignRule == ChampionshipCampaignRule.Picks && (!item.Veto || item.Series.TeamAVetoCampaignId != null && item.Series.TeamBVetoCampaignId != null))
+            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Series.Id, championship.Status })
+            .Where(item => item.Status == ChampionshipStatus.Running)
+            .Select(item => item.Id)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        var drawn = 0;
+
+        foreach (var seriesId in seriesIds)
+        {
+            var (championship, _, series) = await loader.SeriesAsync(seriesId, cancellationToken);
+
+            await ApplyAsync(championship, series, cancellationToken);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            dbContext.ChangeTracker.Clear();
+            drawn++;
+        }
+
+        return drawn;
+    }
+
     private static IEnumerable<ChampionshipGame> Games(Championship championship)
     {
         return championship.Stages.SelectMany(stage => stage.Series).SelectMany(series => series.Games);

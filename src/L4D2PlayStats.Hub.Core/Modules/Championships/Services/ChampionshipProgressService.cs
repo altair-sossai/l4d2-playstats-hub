@@ -35,7 +35,7 @@ public class ChampionshipProgressService(IChampionshipRandomService random) : IC
             game.Status = series.Finished || series.Walkover ? ChampionshipGameStatus.NotNeeded : ChampionshipGameStatus.Pending;
 
         if (!series.Finished && series.HasTeams)
-            DrawNextDecider(championship, stage, series, campaigns);
+            DrawDecider(championship, stage, series, campaigns);
 
         Propagate(championship, stage, series, campaigns);
     }
@@ -89,7 +89,7 @@ public class ChampionshipProgressService(IChampionshipRandomService random) : IC
         }
     }
 
-    private void DrawNextDecider(Championship championship, ChampionshipStage stage, ChampionshipSeries series, IReadOnlyList<ChampionshipCampaignOption> campaigns)
+    private void DrawDecider(Championship championship, ChampionshipStage stage, ChampionshipSeries series, IReadOnlyList<ChampionshipCampaignOption> campaigns)
     {
         if (stage.CampaignRule != ChampionshipCampaignRule.Picks)
             return;
@@ -98,15 +98,12 @@ public class ChampionshipProgressService(IChampionshipRandomService random) : IC
             return;
 
         var games = series.Games.OrderBy(game => game.Number).ToList();
-        var next = games.FirstOrDefault(game => game.Status == ChampionshipGameStatus.Pending);
+        var decider = games.FirstOrDefault(game => game is { Status: ChampionshipGameStatus.Pending, CampaignId: null } && GamePlan.IsDecider(game, series.BestOf));
 
-        if (next == null || next.CampaignId != null || !GamePlan.IsDecider(next, series.BestOf))
+        if (decider == null || games.Any(game => game.Number < decider.Number && game.CampaignId == null))
             return;
 
-        if (games.Any(game => game.Number < next.Number && game.CampaignId == null))
-            return;
-
-        DrawCampaign(championship, stage, series, next, campaigns);
+        DrawCampaign(championship, stage, series, decider, campaigns);
     }
 
     private void Propagate(Championship championship, ChampionshipStage stage, ChampionshipSeries series, IReadOnlyList<ChampionshipCampaignOption> campaigns)

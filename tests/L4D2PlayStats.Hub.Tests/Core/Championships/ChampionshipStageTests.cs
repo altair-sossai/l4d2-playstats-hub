@@ -160,7 +160,7 @@ public class ChampionshipStageTests
     }
 
     [TestMethod]
-    public async Task TheDeciderIsDrawnOnlyAtOneAllAndAvoidsThePicksAndTheVetoes()
+    public async Task TheDeciderIsDrawnOnceBothTeamsPickAndAvoidsThePicksAndTheVetoes()
     {
         using var hub = new TestHub();
 
@@ -186,18 +186,53 @@ public class ChampionshipStageTests
         await Assert.ThrowsExactlyAsync<ChampionshipException>(() => hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[0].Id, campaigns[1].Id, captainA)));
 
         await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[0].Id, campaigns[2].Id, captainA));
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[1].Id, campaigns[3].Id, captainB));
 
         Assert.IsNull(Series(await LoadAsync(hub, championship.Id), series1).Games.Single(game => game.Number == 3).CampaignId);
 
-        await ResultAsync(hub, games[0].Id, 600, 400);
-        await ResultAsync(hub, games[1].Id, 300, 400);
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[1].Id, campaigns[3].Id, captainB));
 
         var decider = Series(await LoadAsync(hub, championship.Id), series1).Games.Single(game => game.Number == 3);
 
         Assert.IsNotNull(decider.CampaignId);
         Assert.AreEqual(ChampionshipCampaignSource.Draw, decider.CampaignSource);
+        Assert.AreEqual(ChampionshipGameStatus.Pending, decider.Status);
         CollectionAssert.DoesNotContain(new[] { campaigns[0].Id, campaigns[1].Id, campaigns[2].Id, campaigns[3].Id }, decider.CampaignId!.Value);
+
+        await ResultAsync(hub, games[0].Id, 600, 400);
+        await ResultAsync(hub, games[1].Id, 300, 400);
+
+        Assert.AreEqual(decider.CampaignId, Series(await LoadAsync(hub, championship.Id), series1).Games.Single(game => game.Number == 3).CampaignId);
+    }
+
+    [TestMethod]
+    public async Task ASeriesWhosePicksWereMadeBeforeGetsItsDeciderDrawnOnce()
+    {
+        using var hub = new TestHub();
+
+        var championship = await CreateAsync(hub, "Cup", Knockout());
+        var stageId = (await LoadAsync(hub, championship.Id)).Stages.Single().Id;
+
+        await TeamsAsync(hub, championship.Id, 2);
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipStageService>().UpdateAsync(stageId, new ChampionshipStageForm { Name = "Final", Type = ChampionshipStageType.Knockout, BestOf = 3, FinalBestOf = 3, CampaignRule = ChampionshipCampaignRule.Picks, Veto = false, Tiebreakers = [] }, Admin));
+        await GenerateAsync(hub, stageId);
+
+        var series = (await LoadAsync(hub, championship.Id)).Stages.Single().Series.Single();
+        var campaigns = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().CampaignsAsync());
+        var games = series.Games.OrderBy(game => game.Number).ToList();
+
+        Assert.AreEqual(0, await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().DrawDecidersAsync()));
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[0].Id, campaigns[0].Id, FirstPlayer));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[1].Id, campaigns[1].Id, FirstPlayer + 100));
+        await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipGames.Where(game => game.Id == games[2].Id).ExecuteUpdateAsync(setters => setters.SetProperty(game => game.CampaignId, (int?)null).SetProperty(game => game.CampaignSource, (ChampionshipCampaignSource?)null)));
+
+        Assert.AreEqual(1, await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().DrawDecidersAsync()));
+        Assert.AreEqual(0, await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().DrawDecidersAsync()));
+
+        var decider = Series(await LoadAsync(hub, championship.Id), series.Id).Games.Single(game => game.Number == 3);
+
+        Assert.AreEqual(ChampionshipCampaignSource.Draw, decider.CampaignSource);
+        CollectionAssert.DoesNotContain(new[] { campaigns[0].Id, campaigns[1].Id }, decider.CampaignId!.Value);
     }
 
     [TestMethod]

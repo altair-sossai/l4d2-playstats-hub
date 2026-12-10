@@ -254,8 +254,8 @@ else
                 _ => item.CampaignId == null ? Encode(L["Game {0} has already been played.", item.GameNumber ?? 1]) : L["{0}, chosen by {1}.", Strong(view.CampaignName(item.CampaignId)), Encode(view.TeamName(item.TeamId))]
             },
             ChampionshipChecklistStep.Decider => item.CampaignId == null
-                ? Encode(L["Drawn by the site only if the series needs this game. Nobody needs to do anything."])
-                : L["{0}, drawn by the site.", Strong(view.CampaignName(item.CampaignId))],
+                ? Encode(L["Drawn by the site as soon as both teams choose their campaigns, and played only if the series needs it. Nobody needs to do anything."])
+                : L["{0}, drawn by the site. It is played only if the series needs it.", Strong(view.CampaignName(item.CampaignId))],
             ChampionshipChecklistStep.Campaigns => item.State == ChampionshipChecklistState.Done
                 ? string.Join(" · ", series!.Games.Where(game => game.CampaignId != null).OrderBy(game => game.Number).Select(game => L["Game {0}: {1}", game.Number, Strong(view.CampaignName(game.CampaignId))].Value))
                 : Encode(stage!.CampaignRule == ChampionshipCampaignRule.RoundDraw ? L["The site draws the campaign of the round. Nobody in the team needs to do anything."] : L["The administration of the site chooses the campaigns. Nobody in the team needs to do anything."]),

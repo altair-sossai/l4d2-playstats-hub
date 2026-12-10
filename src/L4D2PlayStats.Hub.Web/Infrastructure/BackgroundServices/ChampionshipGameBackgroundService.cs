@@ -21,6 +21,11 @@ public class ChampionshipGameBackgroundService(IServiceProvider serviceProvider,
 
                     if (closed > 0)
                         logger.LogInformation("Ended {Games} championship games with no new statistics", closed);
+
+                    var drawn = await scope.ServiceProvider.GetRequiredService<IChampionshipSeriesService>().DrawDecidersAsync(stoppingToken);
+
+                    if (drawn > 0)
+                        logger.LogInformation("Drew the decider of {Series} championship series whose teams chose their campaigns", drawn);
                 }
             }
             catch (Exception exception) when (exception is not OperationCanceledException)

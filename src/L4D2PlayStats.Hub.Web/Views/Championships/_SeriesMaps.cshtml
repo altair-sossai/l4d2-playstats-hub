@@ -21,12 +21,13 @@
                 ? game.CampaignSource switch
                 {
                     ChampionshipCampaignSource.Pick when game.PickedByTeamId != null => L["Pick of {0}", owner.TeamName(game.PickedByTeamId)].Value,
+                    ChampionshipCampaignSource.Draw when decider && !game.IsPlayed && !game.IsInProgress => L["Drawn by the site, played only if needed"].Value,
                     ChampionshipCampaignSource.Draw => L["Drawn by the site"].Value,
                     _ => L["Chosen by the administration"].Value
                 }
                 : stage.CampaignRule == ChampionshipCampaignRule.Picks && picker != null
                     ? L["{0} chooses", owner.TeamName(picker == true ? series.TeamAId : series.TeamBId)].Value
-                    : decider ? L["Drawn only if needed"].Value : L["To be defined"].Value;
+                    : decider ? L["Drawn after both picks"].Value : L["To be defined"].Value;
 
             <li class="series-map series-map-@state">
                 <div class="series-map-image">
