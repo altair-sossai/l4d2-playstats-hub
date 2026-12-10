@@ -292,6 +292,31 @@
                     </div>
                 </div>
             </div>
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title"><span class="glyphicon glyphicon-tag"></span> @L["Names on the servers"]</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="checkbox" style="margin-top: 0">
+                        <label for="TeamTagNames">
+                            <input type="checkbox" id="TeamTagNames" name="TeamTagNames" value="true" checked="@championship.TeamTagNames">
+                            <input type="hidden" name="TeamTagNames" value="false">
+                            @L["Put the tag of the team in front of the forced names"]
+                            @FieldHelp.More(L["Around the date of each series, the players of both teams who have a forced name play on the game servers as TAG | Name."], L["Tag of the team in the names"], L["The name is the tag of the team, a bar and the forced name of the player, such as {0}. Only players on the list of forced names get it: add a forced name for a player who should show the tag.\nIt starts the minutes set below before the date of the series and ends the hours set below after it, or when no game of the series is still in progress. The game servers read the names at the start of each round, so the name changes on the next round.\nOnly the approved tag of the team is used, and the site keeps showing the forced name without the tag.", "ABC" + CoreConsts.ChampionshipTeamTagSeparator + "Name"])
+                        </label>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 form-group" style="margin-bottom: 0">
+                            <label for="TeamTagMinutesBefore">@L["Starts (minutes before)"] @FieldHelp.Tip(L["How many minutes before the date of the series the players get the tag."])</label>
+                            <input type="number" class="form-control" id="TeamTagMinutesBefore" name="TeamTagMinutesBefore" min="0" max="@CoreConsts.ChampionshipMaxTeamTagMinutesBefore" value="@championship.TeamTagMinutesBefore">
+                        </div>
+                        <div class="col-sm-6 form-group" style="margin-bottom: 0">
+                            <label for="TeamTagHoursAfter">@L["Ends (hours after)"] @FieldHelp.Tip(L["How many hours after the date of the series the tag is taken off. A game still in progress keeps it until it ends."])</label>
+                            <input type="number" class="form-control" id="TeamTagHoursAfter" name="TeamTagHoursAfter" min="0" max="@CoreConsts.ChampionshipMaxTeamTagHoursAfter" value="@championship.TeamTagHoursAfter">
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
     @await Html.PartialAsync("_FormSaveButton")

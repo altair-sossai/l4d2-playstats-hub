@@ -30,6 +30,9 @@ public class Championship
     public bool AutoLinkMatches { get; set; } = true;
     public int AutoLinkHours { get; set; } = AppConsts.ChampionshipDefaultAutoLinkHours;
     public int AutoCloseMinutes { get; set; } = AppConsts.ChampionshipDefaultAutoCloseMinutes;
+    public bool TeamTagNames { get; set; }
+    public int TeamTagMinutesBefore { get; set; } = AppConsts.ChampionshipDefaultTeamTagMinutesBefore;
+    public int TeamTagHoursAfter { get; set; } = AppConsts.ChampionshipDefaultTeamTagHoursAfter;
     public DateTime? StartsOn { get; set; }
     public DateTime? EndsOn { get; set; }
     public bool AntiCheatRequired { get; set; }

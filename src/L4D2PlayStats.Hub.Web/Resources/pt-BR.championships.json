@@ -806,5 +806,14 @@
   "Series won (W), drawn (D) and lost (L), games won and lost, and the balance of points scored minus points conceded.": "Séries com vitória (V), empate (E) e derrota (D), jogos ganhos e perdidos, e o saldo de pontos feitos menos sofridos.",
   "Each team vetoes one campaign first.": "Primeiro, cada equipe veta uma campanha.",
   "There is a series for the third place.": "Há uma série pelo terceiro lugar.",
-  "The matches played on the server are linked to the games by themselves.": "As partidas jogadas no servidor são ligadas aos jogos sozinhas."
+  "The matches played on the server are linked to the games by themselves.": "As partidas jogadas no servidor são ligadas aos jogos sozinhas.",
+  "Names on the servers": "Nomes nos servidores",
+  "Put the tag of the team in front of the forced names": "Colocar a sigla da equipe na frente dos nomes forçados",
+  "Around the date of each series, the players of both teams who have a forced name play on the game servers as TAG | Name.": "Perto da data de cada série, os jogadores das duas equipes que têm nome forçado jogam nos servidores como SIGLA | Nome.",
+  "Tag of the team in the names": "Sigla da equipe nos nomes",
+  "The name is the tag of the team, a bar and the forced name of the player, such as {0}. Only players on the list of forced names get it: add a forced name for a player who should show the tag.\nIt starts the minutes set below before the date of the series and ends the hours set below after it, or when no game of the series is still in progress. The game servers read the names at the start of each round, so the name changes on the next round.\nOnly the approved tag of the team is used, and the site keeps showing the forced name without the tag.": "O nome é a sigla da equipe, uma barra e o nome forçado do jogador, como {0}. Só os jogadores da lista de nomes forçados recebem a sigla: adicione um nome forçado para o jogador que deve mostrá-la.\nComeça os minutos definidos abaixo antes da data da série e termina as horas definidas abaixo depois dela, ou quando nenhum jogo da série ainda estiver em andamento. Os servidores de jogo leem os nomes no início de cada round, então o nome muda no round seguinte.\nSó a sigla aprovada da equipe é usada, e o site continua mostrando o nome forçado sem a sigla.",
+  "Starts (minutes before)": "Começa (minutos antes)",
+  "How many minutes before the date of the series the players get the tag.": "Quantos minutos antes da data da série os jogadores recebem a sigla.",
+  "Ends (hours after)": "Termina (horas depois)",
+  "How many hours after the date of the series the tag is taken off. A game still in progress keeps it until it ends.": "Quantas horas depois da data da série a sigla é retirada. Um jogo ainda em andamento a mantém até terminar."
 }

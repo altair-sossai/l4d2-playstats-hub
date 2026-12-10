@@ -111,6 +111,7 @@ After a block or a forced name, the message on the page says how many related ac
 
 - On the site, the forced name replaces the name of the player everywhere: the rankings, the player page, the matches and their statistics, the live server, the chat, the community ranking and the administration. The player search also finds the player by the forced name. The names the player used before still appear in the list of previous names.
 - On the game servers, the `l4d2_forced_names` plugin renames the player when they join and every time they change their name. With `l4d2_forced_names_hub 1`, the plugin reads this list at the start of each round and joins it to its `configs/forced_names.cfg` file; when both have the same player, the name from the site wins.
+- During a championship, the list read by the game servers can carry the tag of the team in front of the name, such as `TAG | Name`, around the date of each series. It is turned on in the [settings of the championship](championships.md#settings) and only changes the names on the game servers.
 
 ![The forced names](../images/en/admin-forced-names.webp)
 

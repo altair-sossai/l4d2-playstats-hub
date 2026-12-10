@@ -552,6 +552,15 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<int?>("SuggestedWeekday")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("TeamTagHoursAfter")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TeamTagMinutesBefore")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("TeamTagNames")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("TEXT");
 

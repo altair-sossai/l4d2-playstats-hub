@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
@@ -8,12 +9,14 @@ namespace L4D2PlayStats.Hub.Web.Controllers.Api;
 [ApiController]
 [Route(AppConsts.ForcedNamesApiRoute)]
 [GameServerAuthorize]
-public class ForcedNamesApiController(IForcedNameStore forcedNames) : ControllerBase
+public class ForcedNamesApiController(IForcedNameStore forcedNames, IChampionshipTagNameService tagNames) : ControllerBase
 {
     [HttpGet]
-    public IActionResult Get()
+    public async Task<IActionResult> Get(CancellationToken cancellationToken)
     {
-        return Ok(forcedNames.All
+        var names = await tagNames.ApplyAsync(forcedNames.All, cancellationToken);
+
+        return Ok(names
             .OrderBy(entry => entry.Key)
             .Select(entry => new
             {

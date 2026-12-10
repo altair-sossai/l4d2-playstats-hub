@@ -111,6 +111,7 @@ Depois de um bloqueio ou de um nome forçado, a mensagem na página diz quantas 
 
 - No site, o nome forçado substitui o nome do jogador em todos os lugares: os rankings, a página do jogador, as partidas e suas estatísticas, o servidor ao vivo, o chat, o ranking da comunidade e a administração. A busca de jogadores também encontra o jogador pelo nome forçado. Os nomes usados antes continuam na lista de nomes anteriores.
 - Nos servidores de jogo, o plugin `l4d2_forced_names` troca o nome do jogador quando ele entra e toda vez que ele muda de nome. Com `l4d2_forced_names_hub 1`, o plugin lê esta lista no começo de cada round e junta com o arquivo `configs/forced_names.cfg`; quando os dois têm o mesmo jogador, vale o nome do site.
+- Durante um campeonato, a lista lida pelos servidores de jogo pode levar a sigla da equipe na frente do nome, como `SIGLA | Nome`, perto da data de cada série. Isso é ligado nas [configurações do campeonato](championships.pt.md#configurações) e só muda os nomes nos servidores de jogo.
 
 ![Os nomes forçados](../images/pt/admin-forced-names.webp)
 

@@ -571,6 +571,15 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<int?>("SuggestedWeekday")
                         .HasColumnType("integer");
 
+                    b.Property<int>("TeamTagHoursAfter")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TeamTagMinutesBefore")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("TeamTagNames")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("timestamp without time zone");
 

@@ -146,6 +146,9 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.AutoLinkMatches = form.AutoLinkMatches;
         championship.AutoLinkHours = Math.Clamp(form.AutoLinkHours, 1, AppConsts.ChampionshipMaxAutoLinkHours);
         championship.AutoCloseMinutes = Math.Clamp(form.AutoCloseMinutes, AppConsts.ChampionshipMinAutoCloseMinutes, AppConsts.ChampionshipMaxAutoCloseMinutes);
+        championship.TeamTagNames = form.TeamTagNames;
+        championship.TeamTagMinutesBefore = Math.Clamp(form.TeamTagMinutesBefore, 0, AppConsts.ChampionshipMaxTeamTagMinutesBefore);
+        championship.TeamTagHoursAfter = Math.Clamp(form.TeamTagHoursAfter, 0, AppConsts.ChampionshipMaxTeamTagHoursAfter);
         championship.AntiCheatRequired = form.AntiCheatRequired;
         championship.SuggestedMinute = form.SuggestedMinute is >= 0 and < AppConsts.MinutesPerDay ? form.SuggestedMinute : null;
         championship.SuggestedWeekday = championship.SuggestedMinute != null && form.SuggestedWeekday is { } weekday && Enum.IsDefined(weekday) ? weekday : null;
