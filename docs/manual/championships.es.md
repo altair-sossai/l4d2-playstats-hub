@@ -65,8 +65,8 @@ Una sección sin nada que mostrar se omite. Las otras pestañas van más a fondo
 | Equipos | Cada equipo con su bandera, capitán, vicecapitán y jugadores, con las horas de Left 4 Dead 2 de cada uno. |
 | Draft | El orden de los capitanes y cada elección, cuando los equipos se formaron por draft, ruleta o bombos. Durante un draft en serpiente o en línea es en vivo: una marca roja **Sucediendo en tiempo real**, el equipo que elige ahora y el siguiente con sus capitanes, las próximas elecciones, cada equipo con sus jugadores y plazas libres, los jugadores todavía libres y las elecciones hechas, todo actualizado solo con cada elección de un capitán, sin recargar. |
 | Clasificación | La tabla de cada fase de liga y de cada grupo, con los equipos que pasan a la siguiente fase marcados en verde. |
-| Cuadro | El cuadro de cada fase eliminatoria, ronda a ronda, con el partido por el tercer puesto cuando lo hay. |
-| Juegos | Todas las series por fase y jornada, con su fecha, su plazo y su resultado. |
+| Cuadro | El cuadro de cada fase eliminatoria, ronda a ronda, con el partido por el tercer puesto cuando lo hay, en las mismas tarjetas de la visión general (una debajo de la otra en el celular). Un clic en una serie abre su ventana con los equipos, los jugadores, la fecha y las campañas. |
+| Juegos | Todas las series por fase y jornada, con su fecha, su plazo y su resultado, en las mismas tarjetas; un clic abre la ventana de la serie. |
 | Estadísticas | Las series y los juegos ganados por cada equipo, y los números de cada jugador en los juegos vinculados a partidas del servidor: MVPs, daño SI, comunes, skeets, levels, crowns, daño al Tank y muertes. |
 
 Una pestaña solo aparece cuando tiene algo que mostrar.

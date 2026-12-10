@@ -73,5 +73,17 @@ public class ChampionshipBracketLandingTests
         Assert.AreEqual(4, Regex.Matches(details, "class=\"player-chip-avatar\"").Count);
         Assert.AreEqual(2, Regex.Matches(details, ">Captain</span>").Count);
         Assert.Contains($"href=\"/championships/{slug}/series/{played.Id}\"", details);
+
+        foreach (var tab in new[] { "bracket", "games" })
+        {
+            var page = await visitor.GetStringAsync($"/championships/{slug}/{tab}");
+
+            Assert.Contains($"class=\"bracket-match status-pending\" data-details=\"#series-details-{played.Id}\"", page);
+            Assert.Contains($"<template id=\"series-details-{played.Id}\">", page);
+            Assert.Contains($"<template id=\"series-details-{final.Id}\">", page);
+            Assert.Contains("id=\"details-modal\"", page);
+            Assert.Contains("/js/pages/championships-overview.js", page);
+            Assert.DoesNotContain("class=\"championship-series ", page);
+        }
     }
 }

@@ -65,8 +65,8 @@ Uma seção sem nada para mostrar fica de fora. As outras abas vão mais a fundo
 | Equipes | Cada equipe com bandeira, capitão, vice e jogadores, com as horas de Left 4 Dead 2 de cada um. |
 | Draft | A ordem dos capitães e cada escolha, quando as equipes foram formadas por draft, roleta ou potes. Durante um draft em serpentina ou em linha ela é ao vivo: uma marca vermelha **Acontecendo em tempo real**, a equipe escolhendo agora e a próxima com seus capitães, as próximas escolhas, cada equipe com seus jogadores e vagas abertas, os jogadores ainda livres e as escolhas feitas, tudo atualizado sozinho a cada escolha de um capitão, sem precisar recarregar. |
 | Classificação | A tabela de cada fase de pontos corridos e de cada grupo, com as equipes que avançam para a próxima fase marcadas em verde. |
-| Chave | A chave de cada fase de mata-mata, rodada a rodada, com a disputa de terceiro lugar quando existe. |
-| Jogos | Todas as séries por fase e rodada, com a data, o prazo e o resultado. |
+| Chave | A chave de cada fase de mata-mata, rodada a rodada, com a disputa de terceiro lugar quando existe, nos mesmos cartões da visão geral (um embaixo do outro no celular). Um clique em uma série abre a janela dela com as equipes, os jogadores, a data e as campanhas. |
+| Jogos | Todas as séries por fase e rodada, com a data, o prazo e o resultado, nos mesmos cartões; um clique abre a janela da série. |
 | Estatísticas | As séries e os jogos vencidos por cada equipe, e os números de cada jogador nos jogos ligados a partidas do servidor: MVPs, dano SI, comuns, skeets, levels, crowns, dano no Tank e mortes. |
 
 Uma aba só aparece quando tem algo a mostrar.

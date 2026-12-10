@@ -1,0 +1,9 @@
+@model (ChampionshipPageModel Page, ChampionshipSeries Series)
+@{
+    var stage = Model.Page.StageOf(Model.Series);
+}
+
+<div class="series-card">
+    <small class="series-card-caption">@stage.Name · @(Model.Series.ThirdPlace ? L["Third place"].Value : ChampionshipTexts.Round(L, stage, Model.Series.Round, Model.Page.Rounds(stage)))</small>
+    @await Html.PartialAsync("_BracketMatch", (Model.Page, Model.Series))
+</div>

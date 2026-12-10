@@ -65,8 +65,8 @@ A section without anything to show is left out. The other tabs go deeper:
 | Teams | Each team with its flag, captain, vice-captain and players, with the hours of Left 4 Dead 2 of each one. |
 | Draft | The order of the captains and every pick, when the teams were formed by a draft, a roulette or pots. During a snake or linear draft it is live: a red **Happening live** mark, the team choosing now and the next one with their captains, the next picks, each team with its players and open places, the players still free and the picks so far, all updated by themselves as each captain chooses, with no need to reload. |
 | Standings | The table of each round robin stage and group, with the teams that move on to the next stage marked in green. |
-| Bracket | The bracket of each knockout stage, round by round, with the third place series when there is one. |
-| Games | Every series by stage and round, with its date, its deadline and its result. |
+| Bracket | The bracket of each knockout stage, round by round, with the third place series when there is one, in the same cards as the overview (one under the other on a phone). A click on a series opens its window with the teams, the players, the date and the campaigns. |
+| Games | Every series by stage and round, with its date, its deadline and its result, in the same cards; a click opens the window of the series. |
 | Statistics | The series and games won by each team, and the numbers of each player in the games linked to matches of the server: MVPs, SI damage, commons, skeets, levels, crowns, tank damage and deaths. |
 
 A tab only appears when it has something to show.

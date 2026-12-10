@@ -56,11 +56,13 @@
                 var start = series.ScheduledAtUtc.Value;
                 var google = $"{AppConsts.ChampionshipGoogleCalendarUrl}&text={Uri.EscapeDataString($"{title} - {championship.Name}")}&dates={ChampionshipDates.Calendar(start)}/{ChampionshipDates.Calendar(start.AddMinutes(AppConsts.ChampionshipCalendarDurationInMinutes))}&details={Uri.EscapeDataString(championship.StreamUrl ?? string.Empty)}";
 
-                <strong><span class="glyphicon glyphicon-calendar"></span> @Display.DateTime(start, Model.TimeZone)</strong>
+                <strong><span class="glyphicon glyphicon-calendar"></span> @Display.WeekdayDateTime(start, Model.TimeZone)</strong>
                 @if (!series.Finished)
                 {
-                    <a class="btn btn-default btn-xs" href="@google" target="_blank" rel="noopener">@L["Add to Google Calendar"]</a>
-                    <a class="btn btn-default btn-xs" href="@url/calendar.ics">@L["Download .ics"]</a>
+                    <div class="championship-series-calendar">
+                        <a class="btn btn-default btn-sm" href="@google" target="_blank" rel="noopener"><span class="glyphicon glyphicon-calendar"></span> @L["Add to Google Calendar"]</a>
+                        <a class="btn btn-default btn-sm" href="@url/calendar.ics"><span class="glyphicon glyphicon-download-alt"></span> @L["Download .ics"]</a>
+                    </div>
                 }
             }
             else if (!series.Finished)
@@ -94,7 +96,11 @@
 
 @if (series.Games.Count > 0)
 {
-    <div class="panel panel-default">
+    <h3 class="championship-subtitle">@L["Campaigns of the series"]</h3>
+    @await Html.PartialAsync("_SeriesMaps", (Model, series))
+
+    <h3 class="championship-subtitle">@L["Details of the games"]</h3>
+    <div class="panel panel-default table-responsive">
         <table class="table table-condensed championship-games">
             <thead>
             <tr>
@@ -114,7 +120,7 @@
                         @(Model.CampaignName(game.CampaignId) ?? (GamePlan.IsDecider(game, series.BestOf) && stage.CampaignRule == ChampionshipCampaignRule.Picks ? L["Drawn after both picks"].Value : "—"))
                         @if (game.CampaignId != null)
                         {
-                            <small class="text-muted">· @ChampionshipTexts.CampaignSource(L, game.CampaignSource, Model.Team(game.PickedByTeamId)?.Name)</small>
+                            <small class="text-muted hidden-xs">· @ChampionshipTexts.CampaignSource(L, game.CampaignSource, Model.Team(game.PickedByTeamId)?.Name)</small>
                         }
                         @if (game.Replay)
                         {

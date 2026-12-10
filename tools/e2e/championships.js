@@ -657,7 +657,7 @@ function championshipChecks(context) {
                 await shot(browser, context, 'championship-copa-mata-mata-e2e-draft');
 
                 await browser.open('/championships/copa-mata-mata-e2e/bracket');
-                const semifinal = await browser.eval(`(() => { const link = document.querySelector('.bracket-round:first-child a.championship-series'); return { url: link.getAttribute('href'), id: Number(link.getAttribute('href').split('/').pop()), a: link.querySelector('.team-a').innerText.trim(), b: link.querySelector('.team-b').innerText.trim() }; })()`);
+                const semifinal = await browser.eval(`(() => { const card = document.querySelector('.bracket-home-round:first-child .bracket-match'); const id = Number(card.getAttribute('data-details').split('-').pop()); const names = card.querySelectorAll('.bracket-match-name'); return { url: '/championships/copa-mata-mata-e2e/series/' + id, id, a: names[0].innerText.trim(), b: names[1].innerText.trim() }; })()`);
 
                 await as(browser, admin);
                 await tab(browser, url, 'teams');
@@ -819,8 +819,8 @@ function championshipChecks(context) {
                 await as(browser, null);
                 await browser.open('/championships/liga-com-mata-mata-e2e/bracket');
                 await ok(browser, 'The bracket with byes');
-                expect(await browser.eval(`document.querySelectorAll('.bracket-round').length`) === 3, 'The bracket of six teams does not have three rounds');
-                expect(await browser.eval(`document.querySelectorAll('.bracket-round:first-child a.championship-series.status-bye').length`) === 2, 'The two best seeds do not have a bye');
+                expect(await browser.eval(`document.querySelectorAll('.bracket-home-round').length`) === 3, 'The bracket of six teams does not have three rounds');
+                expect(await browser.eval(`document.querySelectorAll('.bracket-home-round:first-child .bracket-match.status-bye').length`) === 2, 'The two best seeds do not have a bye');
                 await publicPages(browser, context, 'liga-com-mata-mata-e2e', ['', 'standings', 'bracket', 'draft'], 'The league with knockout');
                 await landing(browser, context, 'liga-com-mata-mata-e2e', { banner: false, logo: true, watch: 0, teams: 6, participants: 0, stages: 2, podium: false, gallery: 0, countdown: true });
                 expect(await browser.eval(`/^\\d{2}$/.test(document.querySelector('[data-countdown-seconds]').innerText.trim())`), 'The countdown does not show the seconds');

@@ -1,0 +1,11 @@
+@model (ChampionshipPageModel Page, IReadOnlyList<ChampionshipSeries> Series)
+
+@foreach (var series in Model.Series)
+{
+    <button type="button" class="hidden" data-details="#series-details-@series.Id" data-details-title="@(series.Bye ? Model.Page.TeamName(series.TeamAId ?? series.TeamBId) : $"{Model.Page.TeamName(series.TeamAId)} × {Model.Page.TeamName(series.TeamBId)}")" data-details-wide aria-hidden="true" tabindex="-1"></button>
+    <template id="series-details-@series.Id">
+        @await Html.PartialAsync("_SeriesDetails", (Model.Page, series))
+    </template>
+}
+
+@await Html.PartialAsync("_DetailsModal")

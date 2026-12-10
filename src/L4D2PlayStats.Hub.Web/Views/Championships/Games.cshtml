@@ -1,7 +1,8 @@
 @model ChampionshipPageModel
 @{
     ViewData["PageMetadata"] = new PageMetadata { Title = $"{L["Games"].Value} - {Model.Championship.Name}", Description = L["Games and results of {0}.", Model.Championship.Name] };
-    var url = ChampionshipUrls.Page(Model.Championship.Slug);
+    var stages = ChampionshipStages.WithGames(Model.Championship).ToList();
+    var details = stages.SelectMany(ChampionshipStages.Schedule).ToList();
 }
 
 @section Styles {
@@ -10,41 +11,47 @@
 
 @await Html.PartialAsync("_Header", Model)
 
-@foreach (var stage in ChampionshipStages.WithGames(Model.Championship))
+<p class="bracket-home-hint text-muted"><span class="glyphicon glyphicon-hand-up"></span> @L["Click a game to see the teams, their players and the dates."]</p>
+
+@foreach (var stage in stages)
 {
     var rounds = Model.Rounds(stage);
 
-    <h4>@stage.Name</h4>
-    <div class="row">
+    <section class="championship-section">
+        <div class="championship-section-head">
+            <h2>@stage.Name</h2>
+        </div>
         @foreach (var round in ChampionshipStages.Schedule(stage).GroupBy(series => (series.Round, series.ThirdPlace)))
         {
-            var deadline = stage.Series.Where(round.Contains).Select(series => series.DeadlineUtc).FirstOrDefault(value => value != null);
+            var deadline = round.Select(series => series.DeadlineUtc).FirstOrDefault(value => value != null);
 
-            <div class="col-md-6">
-                <div class="panel panel-default">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">
-                            @(round.Key.ThirdPlace ? L["Third place"].Value : ChampionshipTexts.Round(L, stage, round.Key.Round, rounds))
-                            @if (deadline != null)
-                            {
-                                <small class="pull-right text-muted">@L["Until {0}", Display.DateTime(deadline.Value, Model.TimeZone)]</small>
-                            }
-                        </h3>
-                    </div>
-                    <div class="panel-body championship-series-list">
-                        @foreach (var series in round)
+            <h3 class="championship-subtitle championship-round-title">
+                @(round.Key.ThirdPlace ? L["Third place"].Value : ChampionshipTexts.Round(L, stage, round.Key.Round, rounds))
+                @if (deadline != null)
+                {
+                    <small class="text-muted">@L["Until {0}", Display.DateTime(deadline.Value, Model.TimeZone)]</small>
+                }
+            </h3>
+            <div class="series-card-grid">
+                @foreach (var series in round)
+                {
+                    var group = Model.GroupName(series);
+
+                    <div class="series-card">
+                        @if (group != null && stage.Groups.Count > 1)
                         {
-                            var group = Model.GroupName(series);
-
-                            @if (group != null && stage.Groups.Count > 1)
-                            {
-                                <small class="text-muted championship-group-tag">@L["Group {0}", group]</small>
-                            }
-                            @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", false))
+                            <small class="series-card-caption">@L["Group {0}", group]</small>
                         }
+                        @await Html.PartialAsync("_BracketMatch", (Model, series))
                     </div>
-                </div>
+                }
             </div>
         }
-    </div>
+    </section>
+}
+
+@await Html.PartialAsync("_SeriesDetailsTemplates", (Model, (IReadOnlyList<ChampionshipSeries>)details))
+
+@section Scripts {
+    @await Html.PartialAsync("_OverviewScripts")
 }

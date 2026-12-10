@@ -12,7 +12,7 @@
     var participants = Model.Participants;
     var shown = participants.Take(AppConsts.ChampionshipHeroParticipants).ToList();
     var gallery = Model.GalleryUrls;
-    var scheduled = upcoming.Count > 0 || !championship.IsOver;
+
     var bracketFirst = Model.FeaturedBracket != null;
     var details = (Model.FeaturedBracket?.Series ?? []).Concat(Model.AllSeries.Where(series => series.HasTeams)).Distinct().ToList();
 
@@ -37,48 +37,37 @@
         @await Html.PartialAsync("_NextGame", (Model, next))
     }
 
-    @if (Model.HasGames || upcoming.Count > 0 || recent.Count > 0)
+    @if (upcoming.Count > 0 || recent.Count > 0)
     {
-    <section class="championship-section" id="games">
-        <div class="championship-section-head">
-            <h2>@L["Games"]</h2>
-            @if (Model.HasGames)
+        <section class="championship-section" id="games">
+            <div class="championship-section-head">
+                <h2>@L["Games"]</h2>
+                @if (Model.HasGames)
+                {
+                    <a href="@url/@AppConsts.ChampionshipGamesTab">@L["All games"] <span class="glyphicon glyphicon-chevron-right"></span></a>
+                }
+            </div>
+            @if (upcoming.Count > 0)
             {
-                <a href="@url/@AppConsts.ChampionshipGamesTab">@L["All games"] <span class="glyphicon glyphicon-chevron-right"></span></a>
-            }
-        </div>
-        <div class="row">
-            @if (scheduled)
-            {
-            <div class="col-md-7">
                 <h3 class="championship-subtitle">@(next != null ? L["Then"] : L["Next games"])</h3>
-                <div class="championship-series-list">
-                    @if (upcoming.Count == 0)
-                    {
-                        <p class="text-muted">@(next != null ? L["No other game is scheduled."] : L["No game is scheduled."])</p>
-                    }
+                <div class="series-card-grid">
                     @foreach (var series in upcoming)
                     {
-                        @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", true))
+                        @await Html.PartialAsync("_SeriesCard", (Model, series))
                     }
                 </div>
-            </div>
             }
-            <div class="@(scheduled ? "col-md-5" : "col-md-12")">
+            @if (recent.Count > 0)
+            {
                 <h3 class="championship-subtitle">@L["Latest results"]</h3>
-                <div class="championship-series-list @(scheduled ? null : "championship-results-wide")">
-                    @if (recent.Count == 0)
-                    {
-                        <p class="text-muted">@L["No game was played yet."]</p>
-                    }
+                <div class="series-card-grid">
                     @foreach (var series in recent)
                     {
-                        @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", true))
+                        @await Html.PartialAsync("_SeriesCard", (Model, series))
                     }
                 </div>
-            </div>
-        </div>
-    </section>
+            }
+        </section>
     }
 
     @if (bracketFirst)
@@ -377,17 +366,8 @@
     }
 </div>
 
-@foreach (var series in details)
-{
-    <button type="button" class="hidden" data-details="#series-details-@series.Id" data-details-title="@(series.Bye ? Model.TeamName(series.TeamAId ?? series.TeamBId) : $"{Model.TeamName(series.TeamAId)} × {Model.TeamName(series.TeamBId)}")" data-details-wide aria-hidden="true" tabindex="-1"></button>
-    <template id="series-details-@series.Id">
-        @await Html.PartialAsync("_SeriesDetails", (Model, series))
-    </template>
-}
-
-@await Html.PartialAsync("_DetailsModal")
+@await Html.PartialAsync("_SeriesDetailsTemplates", (Model, (IReadOnlyList<ChampionshipSeries>)details))
 
 @section Scripts {
-    <script type="application/json" id="championships-overview-config">{ "values": { "tickInterval": 1000, "seriesQuery": @Json.Serialize(AppConsts.ChampionshipSeriesQuery) } }</script>
-    <script src="~/js/pages/championships-overview.js" asp-append-version="true"></script>
+    @await Html.PartialAsync("_OverviewScripts")
 }

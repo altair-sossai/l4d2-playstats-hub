@@ -798,5 +798,8 @@
   "Drawn by the site, played only if needed": "Sorteada pelo site, jogada só se precisar",
   "Your team chooses the campaign of the games of its turn. The decider is drawn by the site as soon as both teams choose theirs.": "A sua equipe escolhe a campanha dos jogos da vez dela. O desempate é sorteado pelo site assim que as duas equipes escolhem as delas.",
   "Drawn by the site as soon as both teams choose their campaigns, and played only if the series needs it. Nobody needs to do anything.": "Sorteada pelo site assim que as duas equipes escolhem as campanhas delas, e jogada só se a série precisar. Ninguém precisa fazer nada.",
-  "{0}, drawn by the site. It is played only if the series needs it.": "{0}, sorteada pelo site. Só é jogada se a série precisar."
+  "{0}, drawn by the site. It is played only if the series needs it.": "{0}, sorteada pelo site. Só é jogada se a série precisar.",
+  "Details of the games": "Detalhes dos jogos",
+  "won - drawn - lost": "vitórias - empates - derrotas",
+  "won - lost": "vitórias - derrotas"
 }

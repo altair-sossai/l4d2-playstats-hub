@@ -1,7 +1,8 @@
 @model ChampionshipPageModel
 @{
     ViewData["PageMetadata"] = new PageMetadata { Title = $"{L["Bracket"].Value} - {Model.Championship.Name}", Description = L["Bracket of {0}.", Model.Championship.Name] };
-    var url = ChampionshipUrls.Page(Model.Championship.Slug);
+    var stages = ChampionshipStages.WithBracket(Model.Championship).ToList();
+    var details = stages.SelectMany(stage => stage.Series).ToList();
 }
 
 @section Styles {
@@ -10,35 +11,43 @@
 
 @await Html.PartialAsync("_Header", Model)
 
-@foreach (var stage in ChampionshipStages.WithBracket(Model.Championship))
+<p class="bracket-home-hint text-muted"><span class="glyphicon glyphicon-hand-up"></span> @L["Click a game to see the teams, their players and the dates."]</p>
+
+@foreach (var stage in stages)
 {
     var rounds = Model.Rounds(stage);
     var third = ChampionshipStages.ThirdPlace(stage);
 
-    <h4>@stage.Name</h4>
-    <div class="championship-bracket">
-        @for (var round = 1; round <= rounds; round++)
-        {
-            var current = round;
-
-            <div class="bracket-round">
-                <div class="bracket-round-title">@ChampionshipTexts.Round(L, stage, round, rounds)</div>
-                <div class="bracket-round-series">
-                    @foreach (var series in ChampionshipStages.BracketRound(stage, current))
-                    {
-                        <div class="bracket-slot">
-                            @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", false))
-                        </div>
-                    }
+    <section class="championship-section championship-bracket-home">
+        <div class="championship-section-head">
+            <h2>@stage.Name <small class="text-muted">@L["Best of {0}", stage.BestOf]</small></h2>
+        </div>
+        <div class="bracket-home">
+            @for (var round = 1; round <= rounds; round++)
+            {
+                <div class="bracket-home-round">
+                    <div class="bracket-home-round-title">@ChampionshipTexts.Round(L, stage, round, rounds)</div>
+                    <div class="bracket-home-round-series">
+                        @foreach (var series in ChampionshipStages.BracketRound(stage, round))
+                        {
+                            @await Html.PartialAsync("_BracketMatch", (Model, series))
+                        }
+                    </div>
                 </div>
+            }
+        </div>
+        @if (third != null)
+        {
+            <div class="bracket-home-third">
+                <div class="bracket-home-round-title">@L["Third place"]</div>
+                @await Html.PartialAsync("_BracketMatch", (Model, third))
             </div>
         }
-    </div>
-    @if (third != null)
-    {
-        <div class="championship-third">
-            <div class="bracket-round-title">@L["Third place"]</div>
-            @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, third, $"{url}/series/{third.Id}", false))
-        </div>
-    }
+    </section>
+}
+
+@await Html.PartialAsync("_SeriesDetailsTemplates", (Model, (IReadOnlyList<ChampionshipSeries>)details))
+
+@section Scripts {
+    @await Html.PartialAsync("_OverviewScripts")
 }
