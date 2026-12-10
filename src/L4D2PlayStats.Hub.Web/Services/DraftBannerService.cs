@@ -22,15 +22,13 @@ public class DraftBannerService(IMemoryCache memoryCache, IChampionshipDraftServ
 
     public async Task<ChampionshipNextGame?> NextGameAsync(CancellationToken cancellationToken = default)
     {
-        if (memoryCache.TryGetValue(AppConsts.NextGameBannerCacheKey, out NextGameEntry? cached) && cached != null)
-            return cached.Game;
+        if (memoryCache.TryGetValue(AppConsts.NextGameBannerCacheKey, out ChampionshipNextGame? cached))
+            return cached;
 
         var game = await queryService.NextGameAsync(clock.UtcNow, cancellationToken);
 
-        memoryCache.Set(AppConsts.NextGameBannerCacheKey, new NextGameEntry(game), TimeSpan.FromSeconds(AppConsts.NextGameBannerCacheInSeconds));
+        memoryCache.Set(AppConsts.NextGameBannerCacheKey, game, TimeSpan.FromSeconds(AppConsts.NextGameBannerCacheInSeconds));
 
         return game;
     }
-
-    private record NextGameEntry(ChampionshipNextGame? Game);
 }

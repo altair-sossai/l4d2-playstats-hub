@@ -1,3 +1,4 @@
+@using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers
 @using L4D2PlayStats.Hub.Web.Infrastructure.InGame
 @using Microsoft.AspNetCore.Html
 @inject L4D2PlayStats.Hub.Core.Infrastructure.Contracts.IClock Clock
@@ -68,10 +69,10 @@
 {
     var href = QueryUrl.Build(ChampionshipUrls.Page(next.Slug), (AppConsts.ChampionshipSeriesQuery, next.SeriesId.ToString(CultureInfo.InvariantCulture)));
     var now = Clock.UtcNow;
-    var days = (TimeZoneInfo.ConvertTimeFromUtc(next.ScheduledAtUtc, zone).Date - TimeZoneInfo.ConvertTimeFromUtc(now, zone).Date).Days;
+    var days = (SiteTime.FromUtc(next.ScheduledAtUtc, zone).Date - SiteTime.FromUtc(now, zone).Date).Days;
     var when = next.ScheduledAtUtc <= now ? L["Now"].Value : days <= 0 ? L["Today"].Value : days == 1 ? L["Tomorrow"].Value : L["In {0} days", days].Value;
 
-    <div class="draft-banner next-game-banner hidden" data-draft-banner="next-@next.SeriesId-@next.ScheduledAtUtc.Ticks" data-banner-hidden-hours="@AppConsts.NextGameBannerHiddenHours">
+    <div class="draft-banner next-game-banner hidden" data-draft-banner="next-@next.SeriesId-@next.ScheduledAtUtc.Ticks">
         <a class="next-game-banner-link" href="@href" aria-label="@L["See the game {0} against {1}", next.TeamA, next.TeamB]"></a>
         <span class="next-game-banner-when">
             <small>@L["Next game"]</small>
@@ -92,7 +93,7 @@
     </div>
 }
 
-<script type="application/json" id="draft-banner-config">{ "values": { "hiddenMilliseconds": @Json.Serialize((long)TimeSpan.FromHours(AppConsts.DraftBannerHiddenHours).TotalMilliseconds) } }</script>
+<script type="application/json" id="draft-banner-config">{ "values": { "hiddenMilliseconds": @Json.Serialize((long)TimeSpan.FromHours(AppConsts.DraftBannerHiddenHours).TotalMilliseconds), "nextGameHiddenMilliseconds": @Json.Serialize((long)TimeSpan.FromHours(AppConsts.NextGameBannerHiddenHours).TotalMilliseconds) } }</script>
 <script src="~/js/pages/draft-banner.js" asp-append-version="true"></script>
 
 @functions {

@@ -4,9 +4,6 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 
-/// <summary>
-/// Everything the captain and the vice-captain of a team go through in a championship, step by step: what is done, what waits for the team, for the other team or for the administration.
-/// </summary>
 public static class CaptainChecklist
 {
     public static List<ChampionshipChecklistGroup> Of(Championship championship, ChampionshipTeam team, DateTime now)

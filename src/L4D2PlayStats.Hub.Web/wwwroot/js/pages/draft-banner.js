@@ -12,9 +12,7 @@ var draftBannerConfig = JSON.parse(document.getElementById("draft-banner-config"
     }
 
     function hiddenFor(banner) {
-        var hours = parseInt(banner.getAttribute('data-banner-hidden-hours') || '', 10);
-
-        return isNaN(hours) ? draftBannerConfig.values.hiddenMilliseconds : hours * 3600000;
+        return banner.classList.contains('next-game-banner') ? draftBannerConfig.values.nextGameHiddenMilliseconds : draftBannerConfig.values.hiddenMilliseconds;
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-draft-banner]'), function (banner) {

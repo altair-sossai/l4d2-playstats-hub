@@ -2,9 +2,6 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 
-/// <summary>
-/// The steps of the team (no series) or of one series of the team, in the order they are done.
-/// </summary>
 public record ChampionshipChecklistGroup(ChampionshipSeries? Series, List<ChampionshipChecklistItem> Items)
 {
     public int Done => Items.Count(item => item.State == ChampionshipChecklistState.Done);

@@ -73,6 +73,7 @@ public static partial class AppConsts
     public const string NextGameBannerCacheKey = "next-game-banner";
     public const int NextGameBannerHiddenHours = 12;
     public const string ChampionshipSeriesQuery = "series";
+    public const string CaptainTeamsItemKey = "captain-teams";
     public const string ChampionshipFlagUnsupportedMessage = "The flag must be a PNG, JPG, WEBP or GIF image.";
     public const string ChampionshipFlagTooLargeMessage = "The flag is too large: the limit is 2 MB.";
     public const int ChampionshipGameCloseIntervalInSeconds = 60;
