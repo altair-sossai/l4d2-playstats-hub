@@ -4,11 +4,13 @@
     var championship = Model.Championship;
     var team = Model.Team;
     var view = Model.Page;
+    var tab = AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ChampionshipCaptainTasksTab, AppConsts.ChampionshipCaptainTeamTab, AppConsts.ChampionshipCaptainDraftTab, AppConsts.ChampionshipCaptainSeriesTab);
 }
 
 <div class="modal fade" id="captain-identity-modal" tabindex="-1" role="dialog" aria-labelledby="captain-identity-title">
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/identity" enctype="multipart/form-data" data-confirm="@L["Send this name, tag and flag to the administration? They only appear to the other players after they are approved."]">
+            <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
                     <span aria-hidden="true">&times;</span>
@@ -41,6 +43,36 @@
         </form>
     </div>
 </div>
+
+@if (Model.Captain)
+{
+    <div class="modal fade" id="captain-vice-modal" tabindex="-1" role="dialog" aria-labelledby="captain-vice-title">
+        <div class="modal-dialog modal-sm" role="document">
+            <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/vice" data-confirm="@L["Make this player the vice-captain? The vice-captain can do everything in the captain area, except choosing the vice-captain."]">
+                <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="captain-vice-title">@L["Choose the vice-captain"]</h4>
+                </div>
+                <div class="modal-body">
+                    <label for="captain-vice">@L["Player"]</label>
+                    <select class="form-control" name="communityId" id="captain-vice" required>
+                        @foreach (var member in team.Members.Where(member => member.CommunityId != team.CaptainCommunityId).OrderBy(member => view.PlayerName(member.CommunityId)))
+                        {
+                            <option value="@member.CommunityId" selected="@(member.CommunityId == team.ViceCaptainCommunityId)">@DisplayNames.Apply(member.CommunityId, view.PlayerName(member.CommunityId))</option>
+                        }
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-star-empty"></span> @L["Make vice-captain"]</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
 
 @foreach (var series in Model.Series.Where(item => !item.Finished && championship.Status == ChampionshipStatus.Running))
 {
@@ -93,6 +125,7 @@
                                         else if (!mineProposal)
                                         {
                                             <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/proposals/@proposal.Id/answer">
+                                                <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
                                                 <button type="submit" name="accept" value="true" class="btn btn-success btn-xs" disabled="@(myAnswer == ChampionshipAnswer.Accepted)" data-confirm="@L["Accept this date? When both teams accept the same date, the series is scheduled for it."]">@L["Accept"]</button>
                                                 <button type="submit" name="accept" value="false" class="btn btn-default btn-xs" disabled="@(myAnswer == ChampionshipAnswer.Refused)" data-confirm="@L["Refuse this date? The other team needs to propose another one."]">@L["Refuse"]</button>
                                             </form>
@@ -100,6 +133,7 @@
                                         else
                                         {
                                             <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/proposals/@proposal.Id/delete" data-confirm="@L["Delete this proposal?"]">
+                                                <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
                                                 <button type="submit" class="btn btn-danger btn-xs">@L["Delete"]</button>
                                             </form>
                                         }
@@ -110,6 +144,7 @@
                         </table>
                     }
                     <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/proposals" class="championship-propose" data-confirm="@L["Propose this date to the other team? Your team already accepts it, and the series is scheduled when the other team accepts it too."]">
+                        <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
                         <label for="captain-date-@series.Id">@L["Propose a date"]</label>
                         <div class="input-group">
                             <input type="datetime-local" class="form-control" id="captain-date-@series.Id" name="date" required value="@ChampionshipDates.SuggestedInput(championship, view.NowUtc, view.TimeZone)" data-utc-offset="@((int)view.TimeZone.GetUtcOffset(DateTime.UtcNow).TotalMinutes)">
@@ -135,6 +170,7 @@
         <div class="modal fade" id="captain-veto-modal-@series.Id" tabindex="-1" role="dialog" aria-labelledby="captain-veto-title-@series.Id">
             <div class="modal-dialog modal-sm" role="document">
                 <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/veto" data-confirm="@L["The veto cannot be changed. Veto this campaign?"]">
+                    <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
                             <span aria-hidden="true">&times;</span>
@@ -181,6 +217,7 @@
                             @foreach (var game in series.Games.Where(game => game.Status == ChampionshipGameStatus.Pending && GamePlan.PickedByTeamA(game, series.BestOf) == teamA).OrderBy(game => game.Number))
                             {
                                 <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/games/@game.Id/pick" class="form-group" data-confirm="@L["Choose this campaign for the game? Both teams see it on the page of the series."]">
+                                    <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
                                     <label for="captain-pick-@game.Id">@L["Campaign of game {0}", game.Number]</label>
                                     <div class="input-group">
                                         <select class="form-control" id="captain-pick-@game.Id" name="campaignId">

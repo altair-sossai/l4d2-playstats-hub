@@ -1,7 +1,7 @@
 @inject L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts.IChampionshipCaptainService Captains
 @inject ICurrentUser CurrentUser
 @{
-    var teams = CurrentUser.CommunityId == null ? [] : await Captains.TeamsAsync(CurrentUser.CommunityId.Value, Context.RequestAborted);
+    var teams = await CaptainTeams.OfAsync(Context, Captains, CurrentUser.CommunityId);
     var pending = teams.Sum(team => team.Tasks.Count);
 }
 @if (teams.Count > 0)

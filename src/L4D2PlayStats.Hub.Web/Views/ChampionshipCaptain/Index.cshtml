@@ -5,7 +5,11 @@
     var view = Model.Page;
     var series = Model.Series;
     var draft = L4D2PlayStats.Hub.Core.Modules.Championships.Services.ChampionshipDraftService.IsOrdered(championship) && (championship.DraftPicks.Count > 0 || championship.Teams.Any(item => item.DraftPosition != null));
-    var tabList = new List<AdminTab> { new(AppConsts.ChampionshipCaptainTeamTab, L["Team"].Value, "flag", team.Members.Count) };
+    var tabList = new List<AdminTab>
+    {
+        new(AppConsts.ChampionshipCaptainTasksTab, L["Tasks"].Value, "check", Model.Tasks.Count),
+        new(AppConsts.ChampionshipCaptainTeamTab, L["Team"].Value, "flag", team.Members.Count)
+    };
 
     if (draft)
         tabList.Add(new AdminTab(AppConsts.ChampionshipCaptainDraftTab, L["Draft"].Value, "random", Model.Tasks.Count(task => task.Kind == ChampionshipCaptainTaskKind.DraftTurn)));
@@ -61,36 +65,12 @@
     </div>
 }
 
-@if (Model.Tasks.Count > 0)
-{
-    <div class="alert alert-warning championship-tasks">
-        <strong><span class="glyphicon glyphicon-exclamation-sign"></span> @L["Things to do for your team ({0}):", Model.Tasks.Count]</strong>
-        <ul>
-            @foreach (var task in Model.Tasks)
-            {
-                var target = task.Kind switch
-                {
-                    ChampionshipCaptainTaskKind.DraftTurn => AppConsts.ChampionshipCaptainDraftTab,
-                    ChampionshipCaptainTaskKind.IdentityRejected => AppConsts.ChampionshipCaptainTeamTab,
-                    _ => AppConsts.ChampionshipCaptainSeriesTab
-                };
-                var title = task.SeriesId == null ? null : series.FirstOrDefault(item => item.Id == task.SeriesId);
-
-                <li>
-                    <a href="@AdminTabs.Url(Model.Url, target)">@ChampionshipTexts.CaptainTask(L, task, title == null ? null : view.TeamName(title.TeamAId == team.Id ? title.TeamBId : title.TeamAId))</a>
-                </li>
-            }
-        </ul>
-    </div>
-}
-else
-{
-    <div class="alert alert-success championship-tasks"><span class="glyphicon glyphicon-ok"></span> @L["Nothing to do for now."]</div>
-}
-
 @await Html.PartialAsync("_AdminTabs", tabs)
 
 <div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipCaptainTasksTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipCaptainTasksTab)">
+        @await Html.PartialAsync("_Tasks", Model)
+    </div>
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipCaptainTeamTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipCaptainTeamTab)">
         @await Html.PartialAsync("_Team", Model)
     </div>

@@ -42,6 +42,8 @@ public class ChampionshipPageModel
 
     public ChampionshipSeries? NextSeries => Upcoming().FirstOrDefault(series => series.ScheduledAtUtc >= NowUtc);
 
+    public ChampionshipSeries? Spotlight => AllSeries.FirstOrDefault(series => series is { Finished: false, Bye: false } && series.HasTeams && series.Games.Any(game => game.IsInProgress)) ?? Upcoming().FirstOrDefault();
+
     public TimeSpan Countdown(ChampionshipSeries series)
     {
         var left = (series.ScheduledAtUtc ?? NowUtc) - NowUtc;

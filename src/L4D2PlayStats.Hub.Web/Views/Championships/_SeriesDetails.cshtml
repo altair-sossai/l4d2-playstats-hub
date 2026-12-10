@@ -7,7 +7,6 @@
     var progress = owner.Progress(series);
     var url = $"{owner.Url}/series/{series.Id}";
     var sides = series.Bye ? new[] { true } : new[] { true, false };
-    var games = series.Games.OrderBy(game => game.Number).Where(game => game.CampaignId != null || game.IsPlayed || game.IsInProgress).ToList();
 }
 
 <div class="series-details">
@@ -73,32 +72,9 @@
         }
     </div>
 
-    @if (games.Count > 0)
+    @if (!series.Bye)
     {
-        <ol class="series-details-games">
-            @foreach (var game in games)
-            {
-                <li>
-                    <strong>@L["Game {0}", game.Number]</strong>
-                    @if (game.CampaignId != null)
-                    {
-                        <span>@owner.CampaignName(game.CampaignId)</span>
-                    }
-                    @if (game.IsPlayed || game.IsInProgress)
-                    {
-                        <span class="series-details-score">@game.TeamATotal.ToString("N0", CultureInfo.CurrentCulture) × @game.TeamBTotal.ToString("N0", CultureInfo.CurrentCulture)</span>
-                    }
-                    @if (game.IsInProgress)
-                    {
-                        <span class="label label-warning">@L["In progress"]</span>
-                    }
-                    else if (game.PlayedAtUtc != null)
-                    {
-                        <small class="text-muted">@Display.DateTime(game.PlayedAtUtc.Value, owner.TimeZone)</small>
-                    }
-                </li>
-            }
-        </ol>
+        @await Html.PartialAsync("_SeriesMaps", (owner, series))
     }
 
     @if (!series.Bye)

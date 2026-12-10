@@ -107,6 +107,140 @@
     }
 }
 
+
+.captain-banner {
+    border-color: rgba(240, 173, 78, .7);
+    background: linear-gradient(110deg, rgba(240, 173, 78, .25), rgba(240, 173, 78, .08));
+    box-shadow: 0 0 18px rgba(240, 173, 78, .15);
+}
+
+.captain-banner-icon {
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #f0ad4e;
+    color: #fff;
+    font-size: 20px;
+}
+
+    .captain-banner-icon .badge {
+        position: absolute;
+        top: -7px;
+        right: -9px;
+        background: #d9534f;
+        color: #fff;
+    }
+
+.next-game-banner {
+    border-color: rgba(51, 122, 183, .7);
+    background: linear-gradient(110deg, rgba(51, 122, 183, .3), rgba(91, 192, 222, .1));
+    box-shadow: 0 0 18px rgba(51, 122, 183, .2);
+    cursor: pointer;
+}
+
+    .next-game-banner:hover {
+        border-color: #5bc0de;
+    }
+
+.next-game-banner-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 6px;
+}
+
+.next-game-banner .draft-banner-close {
+    z-index: 2;
+}
+
+.next-game-banner-when {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 78px;
+    padding: 4px 10px;
+    border: 1px solid rgba(91, 192, 222, .6);
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+    .next-game-banner-when small {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        opacity: .85;
+    }
+
+    .next-game-banner-when strong {
+        font-size: 16px;
+        color: #5bc0de;
+    }
+
+.next-game-banner-teams {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.next-game-banner-team {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.next-game-banner .championship-team-badge {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    object-fit: cover;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, hsl(var(--championship-hue), 60%, 46%), hsl(var(--championship-hue), 55%, 28%));
+}
+
+.next-game-banner-vs {
+    font-size: 13px;
+    text-transform: uppercase;
+    opacity: .7;
+}
+
+@media (max-width: 767px) {
+    .next-game-banner-when {
+        flex-direction: row;
+        gap: 8px;
+        order: 1;
+    }
+
+    .next-game-banner-teams {
+        font-size: 16px;
+    }
+
+    .next-game-banner-team {
+        flex: 1 1 100%;
+    }
+
+    .next-game-banner-vs {
+        flex: 1 1 100%;
+        padding-left: 8px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .draft-live-dot {
         animation: none;

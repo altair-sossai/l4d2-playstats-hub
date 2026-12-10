@@ -1,0 +1,106 @@
+@using L4D2PlayStats.Hub.Web.Infrastructure.InGame
+@using Microsoft.AspNetCore.Html
+@inject L4D2PlayStats.Hub.Core.Infrastructure.Contracts.IClock Clock
+@inject IDraftBannerService Banners
+@inject L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts.IChampionshipCaptainService Captains
+@inject ICurrentUser CurrentUser
+@inject ISiteClock SiteClock
+@{
+    if (InGameBrowser.IsInGame(Context))
+        return;
+
+    var path = Context.Request.Path.Value ?? string.Empty;
+    var drafts = (await Banners.LiveAsync(Context.RequestAborted))
+        .Where(draft => !path.StartsWith(ChampionshipUrls.Draft(draft.Slug), StringComparison.OrdinalIgnoreCase) && !path.StartsWith(ChampionshipUrls.Captain(draft.Slug), StringComparison.OrdinalIgnoreCase))
+        .ToList();
+    var captainTeams = (await CaptainTeams.OfAsync(Context, Captains, CurrentUser.CommunityId))
+        .Where(team => team.Tasks.Count > 0 && !path.StartsWith(ChampionshipUrls.Captain(team.Slug), StringComparison.OrdinalIgnoreCase))
+        .ToList();
+    var next = await Banners.NextGameAsync(Context.RequestAborted);
+
+    if (next != null && string.Equals(path.TrimEnd('/'), ChampionshipUrls.Page(next.Slug), StringComparison.OrdinalIgnoreCase))
+        next = null;
+
+    if (drafts.Count == 0 && captainTeams.Count == 0 && next == null)
+        return;
+
+    var zone = await SiteClock.ZoneAsync(Context.RequestAborted);
+}
+
+<link rel="stylesheet" href="~/css/pages/draft-live.css" asp-append-version="true"/>
+
+@foreach (var team in captainTeams)
+{
+    var signature = string.Join("-", team.Tasks.Select(task => $"{(int)task.Kind}.{task.SeriesId}.{task.GameNumber}"));
+
+    <div class="draft-banner captain-banner hidden" data-draft-banner="captain-@team.TeamId-@signature" data-captain-banner="@team.TeamId">
+        <span class="captain-banner-icon" aria-hidden="true">
+            <span class="glyphicon glyphicon-tower"></span>
+            <span class="badge">@team.Tasks.Count</span>
+        </span>
+        <div class="draft-banner-text">
+            <strong>@L["Your team {0} has something to do", team.Team] <small>· @team.Championship</small></strong>
+            <span>@L["Next: {0}.", ChampionshipTexts.CaptainTask(L, team.Tasks[0], null)] @(team.Tasks.Count > 1 ? L["And {0} more.", team.Tasks.Count - 1].Value : null)</span>
+        </div>
+        <a class="btn btn-warning draft-banner-button" href="@ChampionshipUrls.Captain(team.Slug)">
+            <span class="glyphicon glyphicon-check"></span> @L["See the task list"]
+        </a>
+        <button type="button" class="draft-banner-close" aria-label="@L["Close"]" title="@L["Close"]">&times;</button>
+    </div>
+}
+
+@foreach (var draft in drafts)
+{
+    <div class="draft-banner hidden" data-draft-banner="@draft.Id">
+        <span class="draft-banner-live"><span class="draft-live-dot" aria-hidden="true"></span> @L["Live"]</span>
+        <div class="draft-banner-text">
+            <strong>@L["The teams of {0} are being formed right now", draft.Name]</strong>
+            <span>@L["The captains are choosing their players live. Follow every pick as it happens."]</span>
+        </div>
+        <a class="btn btn-danger draft-banner-button" href="@ChampionshipUrls.Draft(draft.Slug)">
+            <span class="glyphicon glyphicon-eye-open"></span> @L["Follow live"]
+        </a>
+        <button type="button" class="draft-banner-close" aria-label="@L["Close"]" title="@L["Close"]">&times;</button>
+    </div>
+}
+
+@if (next != null)
+{
+    var href = QueryUrl.Build(ChampionshipUrls.Page(next.Slug), (AppConsts.ChampionshipSeriesQuery, next.SeriesId.ToString(CultureInfo.InvariantCulture)));
+    var now = Clock.UtcNow;
+    var days = (TimeZoneInfo.ConvertTimeFromUtc(next.ScheduledAtUtc, zone).Date - TimeZoneInfo.ConvertTimeFromUtc(now, zone).Date).Days;
+    var when = next.ScheduledAtUtc <= now ? L["Now"].Value : days <= 0 ? L["Today"].Value : days == 1 ? L["Tomorrow"].Value : L["In {0} days", days].Value;
+
+    <div class="draft-banner next-game-banner hidden" data-draft-banner="next-@next.SeriesId-@next.ScheduledAtUtc.Ticks" data-banner-hidden-hours="@AppConsts.NextGameBannerHiddenHours">
+        <a class="next-game-banner-link" href="@href" aria-label="@L["See the game {0} against {1}", next.TeamA, next.TeamB]"></a>
+        <span class="next-game-banner-when">
+            <small>@L["Next game"]</small>
+            <strong>@when</strong>
+        </span>
+        <div class="draft-banner-text">
+            <div class="next-game-banner-teams">
+                <span class="next-game-banner-team">@NextFlag(next.TeamAId, next.TeamA, next.FlagA)<span>@next.TeamA</span></span>
+                <span class="next-game-banner-vs">@L["vs"]</span>
+                <span class="next-game-banner-team">@NextFlag(next.TeamBId, next.TeamB, next.FlagB)<span>@next.TeamB</span></span>
+            </div>
+            <span><span class="glyphicon glyphicon-calendar"></span> @Display.WeekdayDateTime(next.ScheduledAtUtc, zone) · @next.Championship</span>
+        </div>
+        <span class="btn btn-primary draft-banner-button next-game-banner-button">
+            <span class="glyphicon glyphicon-eye-open"></span> @L["See the game"]
+        </span>
+        <button type="button" class="draft-banner-close" aria-label="@L["Close"]" title="@L["Close"]">&times;</button>
+    </div>
+}
+
+<script type="application/json" id="draft-banner-config">{ "values": { "hiddenMilliseconds": @Json.Serialize((long)TimeSpan.FromHours(AppConsts.DraftBannerHiddenHours).TotalMilliseconds) } }</script>
+<script src="~/js/pages/draft-banner.js" asp-append-version="true"></script>
+
+@functions {
+    private IHtmlContent NextFlag(int teamId, string name, string? flag)
+    {
+        if (flag != null)
+            return new HtmlString($"<img src=\"{System.Net.WebUtility.HtmlEncode(ChampionshipUrls.Flag(teamId, flag))}\" alt=\"\" class=\"championship-team-badge\"/>");
+
+        return new HtmlString($"<span class=\"championship-team-badge\" style=\"--championship-hue: {ChampionshipBadges.Hue(teamId)}\">{System.Net.WebUtility.HtmlEncode(ChampionshipBadges.Initials(name, null))}</span>");
+    }
+}

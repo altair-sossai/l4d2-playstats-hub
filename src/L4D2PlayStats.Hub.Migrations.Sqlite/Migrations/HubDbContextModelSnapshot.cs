@@ -507,6 +507,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("NextGameBannerDays")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("PlayersPerGame")
                         .HasColumnType("INTEGER");
 

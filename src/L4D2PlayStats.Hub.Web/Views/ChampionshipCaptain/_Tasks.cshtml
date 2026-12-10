@@ -1,0 +1,338 @@
+@model ChampionshipCaptainModel
+@using Microsoft.AspNetCore.Html
+@{
+    var team = Model.Team;
+    var view = Model.Page;
+    var pending = Model.Tasks.Count;
+    var waiting = Model.Checklist.Any(group => group.TheirsPending);
+}
+
+<p class="admin-lead">@L["Everything your team goes through in the championship, step by step. Each item says who needs to act now, and the items already done are checked."]</p>
+
+@if (pending > 0)
+{
+    <div class="alert alert-warning captain-summary">
+        <span class="glyphicon glyphicon-exclamation-sign"></span> <strong>@L["Your team has {0} pending task(s).", pending]</strong> @L["The button of each item does it."]
+    </div>
+}
+else if (waiting)
+{
+    <div class="alert alert-info captain-summary">
+        <span class="glyphicon glyphicon-hourglass"></span> <strong>@L["Nothing is pending on the side of your team."]</strong> @L["Now the other team needs to do its part: see below who it is."]
+    </div>
+}
+else
+{
+    <div class="alert alert-success captain-summary">
+        <span class="glyphicon glyphicon-ok"></span> <strong>@L["Nothing to do for now."]</strong>
+    </div>
+}
+
+@foreach (var group in Model.Checklist)
+{
+    var series = group.Series;
+    var stage = series == null ? null : view.StageOf(series);
+    var opponent = series == null ? null : series.TeamAId == team.Id ? series.TeamBId : series.TeamAId;
+    var number = 0;
+
+    <section class="captain-checklist @(group.OursPending ? "captain-checklist-ours" : group.TheirsPending ? "captain-checklist-theirs" : "captain-checklist-clear")" data-checklist="@(series?.Id.ToString() ?? "team")">
+        <header class="captain-checklist-header">
+            <div class="captain-checklist-title">
+                @if (series == null)
+                {
+                    <h4>@L["Your team"]: @await Html.PartialAsync("_ChampionshipTeamName", (view, (int?)team.Id))</h4>
+                }
+                else
+                {
+                    <h4>@L["Against"] @await Html.PartialAsync("_ChampionshipTeamName", (view, opponent))</h4>
+                    <div class="small text-muted">@stage!.Name · @(series.ThirdPlace ? L["Third place"].Value : ChampionshipTexts.Round(L, stage, series.Round, view.Rounds(stage))) · @L["Best of {0}", series.BestOf]</div>
+                }
+            </div>
+            <div class="captain-checklist-status">
+                @if (group.OursPending)
+                {
+                    <span class="label label-warning">@L["Your turn"]</span>
+                }
+                else if (group.TheirsPending)
+                {
+                    <span class="label label-info">@L["Waiting for the other team"]</span>
+                }
+                else
+                {
+                    <span class="label label-success">@L["Nothing pending"]</span>
+                }
+                @if (group.Counted > 0)
+                {
+                    <div class="captain-checklist-progress" title="@L["{0} of {1} done", group.Done, group.Counted]">
+                        <div class="captain-checklist-bar"><span style="width: @((int)Math.Round(100.0 * group.Done / group.Counted))%"></span></div>
+                        <span class="small">@L["{0} of {1} done", group.Done, group.Counted]</span>
+                    </div>
+                }
+            </div>
+        </header>
+        <ol class="captain-steps">
+            @foreach (var item in group.Items)
+            {
+                number++;
+
+                <li class="captain-step captain-step-@item.State.ToString().ToLowerInvariant()" data-step="@item.Step" data-state="@item.State">
+                    <span class="captain-step-mark" aria-hidden="true">
+                        @switch (item.State)
+                        {
+                            case ChampionshipChecklistState.Done:
+                                <span class="glyphicon glyphicon-ok"></span>
+                                break;
+                            case ChampionshipChecklistState.Ours:
+                                <span class="glyphicon glyphicon-hand-right"></span>
+                                break;
+                            case ChampionshipChecklistState.Theirs:
+                                <span class="glyphicon glyphicon-hourglass"></span>
+                                break;
+                            case ChampionshipChecklistState.Administration:
+                                <span class="glyphicon glyphicon-time"></span>
+                                break;
+                            case ChampionshipChecklistState.Locked:
+                                <span class="glyphicon glyphicon-lock"></span>
+                                break;
+                            default:
+                                <text>@number</text>
+                                break;
+                        }
+                    </span>
+                    <div class="captain-step-body">
+                        <div class="captain-step-head">
+                            <strong class="captain-step-title">@Title(item, opponent)</strong>
+                            <span class="label @StateLabel(item.State)">@StateText(item.State)</span>
+                        </div>
+                        @if (item.Task != null)
+                        {
+                            <div class="captain-step-todo">@ChampionshipTexts.CaptainTask(L, item.Task, opponent == null ? null : view.TeamName(opponent))</div>
+                        }
+                        <div class="captain-step-text">@Html.Raw(Description(item, series, stage, opponent))</div>
+                        @if (item.State == ChampionshipChecklistState.Theirs && item.TeamId != null)
+                        {
+                            var leaders = Model.Leaders(item.TeamId);
+
+                            <div class="captain-step-waiting">
+                                <div>
+                                    <span class="glyphicon glyphicon-hourglass"></span>
+                                    @L["Now the one who needs to do this is the team"]
+                                    <strong>@await Html.PartialAsync("_ChampionshipTeamName", (view, item.TeamId))</strong>
+                                    @if (leaders.Count > 0)
+                                    {
+                                        <span class="captain-step-leaders">
+                                            (@for (var index = 0; index < leaders.Count; index++)
+                                            {
+                                                if (index > 0)
+                                                {
+                                                    <span class="captain-step-or">@L["or"]</span>
+                                                }
+                                                <span class="captain-step-leader">@await Html.PartialAsync("_PlayerChip", new PlayerChipModel(leaders[index], DisplayNames.Apply(leaders[index], view.PlayerName(leaders[index]))))</span>
+                                            })
+                                        </span>
+                                    }
+                                </div>
+                                <div class="captain-step-nudge">@(leaders.Count == 1 ? L["Remind this player to do their part, so the turn comes back to your team."] : L["Remind these players to do their part, so the turn comes back to your team."])</div>
+                            </div>
+                        }
+                        @{
+                            var action = Action(item, series);
+                        }
+                        @if (action != null)
+                        {
+                            <div class="captain-step-action">@action</div>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    </section>
+}
+
+@functions {
+    private string Title(ChampionshipChecklistItem item, int? opponent)
+    {
+        return item.Step switch
+        {
+            ChampionshipChecklistStep.Draft => L["Draft of the players"],
+            ChampionshipChecklistStep.Identity => L["Name, tag and flag"],
+            ChampionshipChecklistStep.ViceCaptain => L["Vice-captain"],
+            ChampionshipChecklistStep.Date => L["Date of the series"],
+            ChampionshipChecklistStep.Veto => L["Veto of your team"],
+            ChampionshipChecklistStep.OpponentVeto => L["Veto of {0}", Model.Page.TeamName(opponent)],
+            ChampionshipChecklistStep.Pick => L["Campaign of game {0}", item.GameNumber ?? 1],
+            ChampionshipChecklistStep.Decider => L["Campaign of game {0} (decider)", item.GameNumber ?? 1],
+            ChampionshipChecklistStep.Campaigns => L["Campaigns of the series"],
+            _ => L["Play the series"]
+        };
+    }
+
+    private string StateText(ChampionshipChecklistState state)
+    {
+        return state switch
+        {
+            ChampionshipChecklistState.Done => L["Done"],
+            ChampionshipChecklistState.Ours => L["Your turn"],
+            ChampionshipChecklistState.Theirs => L["Their turn"],
+            ChampionshipChecklistState.Administration => L["With the administration"],
+            ChampionshipChecklistState.Locked => L["Later"],
+            ChampionshipChecklistState.Optional => L["Optional"],
+            _ => L["Coming up"]
+        };
+    }
+
+    private static string StateLabel(ChampionshipChecklistState state)
+    {
+        return state switch
+        {
+            ChampionshipChecklistState.Done => "label-success",
+            ChampionshipChecklistState.Ours => "label-warning",
+            ChampionshipChecklistState.Theirs => "label-info",
+            ChampionshipChecklistState.Administration => "label-primary",
+            _ => "label-default"
+        };
+    }
+
+    private string Strong(string? text)
+    {
+        return $"<strong>{System.Net.WebUtility.HtmlEncode(text ?? "—")}</strong>";
+    }
+
+    private string Encode(string text)
+    {
+        return System.Net.WebUtility.HtmlEncode(text);
+    }
+
+    private string Date(DateTime? utc)
+    {
+        return utc == null ? "—" : Display.DateTime(utc.Value, Model.Page.TimeZone);
+    }
+
+    private string Description(ChampionshipChecklistItem item, ChampionshipSeries? series, ChampionshipStage? stage, int? opponent)
+    {
+        var view = Model.Page;
+        var team = Model.Team;
+        var them = view.TeamName(opponent);
+
+        return item.Step switch
+        {
+            ChampionshipChecklistStep.Draft => item.State switch
+            {
+                ChampionshipChecklistState.Ours => Encode(L["Choose one player among the ones still free. There is no time limit, but the other teams wait for your pick."]),
+                ChampionshipChecklistState.Theirs => Encode(L["Your team waits for its turn in the draft."]),
+                ChampionshipChecklistState.Administration => Encode(L["The administration of the site still has to draw the order of the draft."]),
+                _ => Encode(L["The draft is over. Your team has {0} players.", team.Members.Count])
+            },
+            ChampionshipChecklistStep.Identity => item.State switch
+            {
+                ChampionshipChecklistState.Ours => Encode(string.IsNullOrWhiteSpace(team.RejectionReason) ? L["The administration of the site refused the last change of the team. Send it again."] : L["The administration of the site refused the last change of the team: {0}. Send it again.", team.RejectionReason]),
+                ChampionshipChecklistState.Administration => Encode(L["Sent. Now the administration of the site needs to approve it; until then the other players see the current name and flag."]),
+                ChampionshipChecklistState.Done => L["Approved: {0}.", Strong(team.Tag == null ? team.Name : $"{team.Name} [{team.Tag}]")],
+                _ => Encode(L["Not required. Send a name, a tag and a flag for your team; they appear after the administration of the site approves them."])
+            },
+            ChampionshipChecklistStep.ViceCaptain => item.State == ChampionshipChecklistState.Done
+                ? L["{0} helps you: the vice-captain can do everything here, except choosing the vice-captain.", Strong(DisplayNames.Apply(team.ViceCaptainCommunityId!.Value, view.PlayerName(team.ViceCaptainCommunityId.Value)))]
+                : Encode(L["Not required. Choose a player of the team to help you: the vice-captain can do everything here too."]),
+            ChampionshipChecklistStep.Date => item.State switch
+            {
+                ChampionshipChecklistState.Ours when item.Task?.Kind == ChampionshipCaptainTaskKind.AnswerDate => L["{0} proposed {1}. Accept it or refuse it: when both teams accept the same date, the series is scheduled.", Strong(them), Strong(Date(item.DateUtc))],
+                ChampionshipChecklistState.Ours => Encode(L["Propose a day and time to {0}. The series is scheduled when both teams accept the same date.", them]) + Deadline(series),
+                ChampionshipChecklistState.Theirs => L["Your team proposed {0}. The series is scheduled when {1} accepts it.", Strong(Date(item.DateUtc)), Strong(them)] + Deadline(series),
+                _ => item.DateUtc == null ? Encode(L["The series has already started."]) : L["Scheduled for {0}.", Strong(Date(item.DateUtc))]
+            },
+            ChampionshipChecklistStep.Veto => item.State == ChampionshipChecklistState.Ours
+                ? Encode(L["Choose one campaign that will not be played in this series. The veto cannot be changed."])
+                : item.CampaignId == null ? Encode(L["The series started without a veto of your team."]) : L["Your team vetoed {0}.", Strong(view.CampaignName(item.CampaignId))],
+            ChampionshipChecklistStep.OpponentVeto => item.State == ChampionshipChecklistState.Theirs
+                ? Encode(L["{0} still has to veto a campaign. The campaigns of the games are chosen only after both vetoes.", them])
+                : item.CampaignId == null ? Encode(L["The series started without a veto of {0}.", them]) : L["{0} vetoed {1}.", Encode(them), Strong(view.CampaignName(item.CampaignId))],
+            ChampionshipChecklistStep.Pick => item.State switch
+            {
+                ChampionshipChecklistState.Ours => Encode(L["Your team chooses the campaign of game {0} among the ones not vetoed.", item.GameNumber ?? 1]),
+                ChampionshipChecklistState.Theirs => Encode(L["{0} chooses the campaign of game {1}.", them, item.GameNumber ?? 1]),
+                ChampionshipChecklistState.Locked => Encode(item.TeamId == team.Id ? L["Your team chooses it after both teams veto a campaign."] : L["{0} chooses it after both teams veto a campaign.", them]),
+                _ => item.CampaignId == null ? Encode(L["Game {0} has already been played.", item.GameNumber ?? 1]) : L["{0}, chosen by {1}.", Strong(view.CampaignName(item.CampaignId)), Encode(view.TeamName(item.TeamId))]
+            },
+            ChampionshipChecklistStep.Decider => item.CampaignId == null
+                ? Encode(L["Drawn by the site only if the series needs this game. Nobody needs to do anything."])
+                : L["{0}, drawn by the site.", Strong(view.CampaignName(item.CampaignId))],
+            ChampionshipChecklistStep.Campaigns => item.State == ChampionshipChecklistState.Done
+                ? string.Join(" · ", series!.Games.Where(game => game.CampaignId != null).OrderBy(game => game.Number).Select(game => L["Game {0}: {1}", game.Number, Strong(view.CampaignName(game.CampaignId))].Value))
+                : Encode(stage!.CampaignRule == ChampionshipCampaignRule.RoundDraw ? L["The site draws the campaign of the round. Nobody in the team needs to do anything."] : L["The administration of the site chooses the campaigns. Nobody in the team needs to do anything."]),
+            _ => PlayText(series!)
+        };
+    }
+
+    private string Deadline(ChampionshipSeries? series)
+    {
+        return series?.DeadlineUtc == null ? string.Empty : " " + Encode(L["Deadline: {0}", Display.DateTime(series.DeadlineUtc.Value, Model.Page.TimeZone)]);
+    }
+
+    private string PlayText(ChampionshipSeries series)
+    {
+        var progress = Model.Page.Progress(series);
+        var teamA = series.TeamAId == Model.Team.Id;
+
+        if (series.Games.Any(game => game.IsPlayed || game.IsInProgress))
+            return L["The series is being played. Score of your team: {0}.", Strong(teamA ? $"{progress.WinsA} × {progress.WinsB}" : $"{progress.WinsB} × {progress.WinsA}")];
+
+        if (series.ScheduledAtUtc != null)
+            return L["On {0}, both teams join the server. The games are linked to the series by themselves.", Strong(Date(series.ScheduledAtUtc))];
+
+        return Encode(L["After the date is agreed, both teams play on the server on the day."]);
+    }
+
+    private IHtmlContent? Action(ChampionshipChecklistItem item, ChampionshipSeries? series)
+    {
+        string? target = null;
+        string? href = null;
+        string? text = null;
+        var primary = item.State == ChampionshipChecklistState.Ours;
+
+        switch (item.Step)
+        {
+            case ChampionshipChecklistStep.Draft when item.State == ChampionshipChecklistState.Ours:
+                href = AdminTabs.Url(Model.Url, AppConsts.ChampionshipCaptainDraftTab);
+                text = L["Click here to choose a player"];
+                break;
+            case ChampionshipChecklistStep.Identity when item.State is ChampionshipChecklistState.Ours or ChampionshipChecklistState.Optional:
+                target = "#captain-identity-modal";
+                text = item.State == ChampionshipChecklistState.Ours ? L["Click here to send it again"] : L["Click here to send them"];
+                break;
+            case ChampionshipChecklistStep.ViceCaptain when item.State == ChampionshipChecklistState.Optional && Model.Captain && Model.Team.Members.Count > 1:
+                target = "#captain-vice-modal";
+                text = L["Click here to choose the vice-captain"];
+                break;
+            case ChampionshipChecklistStep.Date when item.State == ChampionshipChecklistState.Ours:
+                target = $"#captain-dates-modal-{series!.Id}";
+                text = item.Task?.Kind == ChampionshipCaptainTaskKind.AnswerDate ? L["Click here to answer"] : L["Click here to propose a date"];
+                break;
+            case ChampionshipChecklistStep.Date when item.State == ChampionshipChecklistState.Theirs:
+                target = $"#captain-dates-modal-{series!.Id}";
+                text = L["See or change the proposals"];
+                break;
+            case ChampionshipChecklistStep.Veto when item.State == ChampionshipChecklistState.Ours:
+                target = $"#captain-veto-modal-{series!.Id}";
+                text = L["Click here to veto a campaign"];
+                break;
+            case ChampionshipChecklistStep.Pick when item.State == ChampionshipChecklistState.Ours:
+                target = $"#captain-campaigns-modal-{series!.Id}";
+                text = L["Click here to choose the campaign"];
+                break;
+            case ChampionshipChecklistStep.Play:
+                href = ChampionshipUrls.Series(Model.Championship.Slug, series!.Id);
+                text = L["See the page of the series"];
+                break;
+        }
+
+        if (text == null)
+            return null;
+
+        var css = primary ? "btn btn-warning btn-sm captain-step-button" : "btn btn-default btn-xs";
+        var icon = primary ? "<span class=\"glyphicon glyphicon-hand-right\"></span> " : string.Empty;
+
+        return href != null
+            ? new HtmlString($"<a class=\"{css}\" href=\"{Encode(href)}\">{icon}{Encode(text)}</a>")
+            : new HtmlString($"<button type=\"button\" class=\"{css}\" data-toggle=\"modal\" data-target=\"{target}\">{icon}{Encode(text)}</button>");
+    }
+}

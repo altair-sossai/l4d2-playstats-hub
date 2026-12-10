@@ -77,4 +77,33 @@ public class ChampionshipQueryService(HubDbContext dbContext, IPlayerNameService
             .Join(dbContext.Championships, team => team.ChampionshipId, championship => championship.Id, (team, championship) => new ChampionshipTeamFlag(team.ChampionshipId, team.Flag, team.PendingFlag, championship.Status, team.CaptainCommunityId, team.ViceCaptainCommunityId))
             .FirstOrDefaultAsync(cancellationToken);
     }
+
+    public async Task<ChampionshipNextGame?> NextGameAsync(DateTime nowUtc, CancellationToken cancellationToken = default)
+    {
+        var from = nowUtc.AddHours(-AppConsts.ChampionshipNextGameLiveHours);
+        var until = nowUtc.AddDays(AppConsts.ChampionshipMaxNextGameBannerDays);
+
+        var candidates = await dbContext.ChampionshipSeries.AsNoTracking()
+            .Where(series => !series.Finished && !series.Bye && series.TeamAId != null && series.TeamBId != null && series.ScheduledAtUtc != null && series.ScheduledAtUtc >= from && series.ScheduledAtUtc <= until)
+            .Join(dbContext.ChampionshipStages, series => series.StageId, stage => stage.Id, (series, stage) => new { series.Id, series.ScheduledAtUtc, series.TeamAId, series.TeamBId, stage.ChampionshipId })
+            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Id, item.ScheduledAtUtc, item.TeamAId, item.TeamBId, item.ChampionshipId, championship.Slug, championship.Name, championship.Status, championship.NextGameBannerDays })
+            .Where(item => item.Status == ChampionshipStatus.Running && item.NextGameBannerDays > 0)
+            .ToListAsync(cancellationToken);
+
+        var next = candidates
+            .Where(item => item.ScheduledAtUtc!.Value <= nowUtc.AddDays(item.NextGameBannerDays))
+            .OrderBy(item => item.ScheduledAtUtc)
+            .ThenBy(item => item.Id)
+            .FirstOrDefault();
+
+        if (next == null)
+            return null;
+
+        var teams = await dbContext.ChampionshipTeams.AsNoTracking().Where(team => team.Id == next.TeamAId || team.Id == next.TeamBId).ToDictionaryAsync(team => team.Id, cancellationToken);
+
+        if (!teams.TryGetValue(next.TeamAId!.Value, out var teamA) || !teams.TryGetValue(next.TeamBId!.Value, out var teamB))
+            return null;
+
+        return new ChampionshipNextGame(next.ChampionshipId, next.Slug, next.Name, next.Id, next.ScheduledAtUtc!.Value, teamA.Id, teamA.Name, teamA.Flag, teamB.Id, teamB.Name, teamB.Flag);
+    }
 }

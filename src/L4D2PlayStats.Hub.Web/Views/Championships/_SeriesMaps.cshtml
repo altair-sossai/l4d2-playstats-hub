@@ -1,0 +1,68 @@
+@model (ChampionshipPageModel Page, ChampionshipSeries Series)
+@inject ICampaignImageService Images
+@{
+    var owner = Model.Page;
+    var series = Model.Series;
+    var stage = owner.StageOf(series);
+    var games = series.Games.OrderBy(game => game.Number).ToList();
+    var current = games.FirstOrDefault(game => game.IsInProgress) ?? (series.Finished ? null : games.FirstOrDefault(game => !game.IsPlayed));
+}
+
+@if (games.Count > 0)
+{
+    <ol class="series-maps" aria-label="@L["Campaigns of the series"]">
+        @foreach (var game in games)
+        {
+            var name = owner.CampaignName(game.CampaignId);
+            var picker = GamePlan.PickedByTeamA(game, series.BestOf);
+            var decider = picker == null && stage.CampaignRule == ChampionshipCampaignRule.Picks;
+            var state = game.IsInProgress ? "live" : game.IsPlayed ? "played" : game == current ? "next" : "later";
+            var who = game.CampaignId != null
+                ? game.CampaignSource switch
+                {
+                    ChampionshipCampaignSource.Pick when game.PickedByTeamId != null => L["Pick of {0}", owner.TeamName(game.PickedByTeamId)].Value,
+                    ChampionshipCampaignSource.Draw => L["Drawn by the site"].Value,
+                    _ => L["Chosen by the administration"].Value
+                }
+                : stage.CampaignRule == ChampionshipCampaignRule.Picks && picker != null
+                    ? L["{0} chooses", owner.TeamName(picker == true ? series.TeamAId : series.TeamBId)].Value
+                    : decider ? L["Drawn only if needed"].Value : L["To be defined"].Value;
+
+            <li class="series-map series-map-@state">
+                <div class="series-map-image">
+                    <img src="@(name == null ? Images.NoImage : Images.Url(name))" alt="" loading="lazy"/>
+                    <span class="series-map-number">@L["Game {0}", game.Number]@(decider ? $" · {L["Decider"].Value}" : "")</span>
+                    @if (game.IsInProgress)
+                    {
+                        <span class="series-map-flag series-map-flag-live"><span class="championship-live-dot"></span> @L["Live"]</span>
+                    }
+                    else if (state == "next" && !series.Finished)
+                    {
+                        <span class="series-map-flag">@L["Up next"]</span>
+                    }
+                </div>
+                <div class="series-map-body">
+                    <strong class="series-map-name">@(name ?? L["Campaign not defined yet"].Value)</strong>
+                    <small class="series-map-who">@who</small>
+                    @if (game.IsPlayed || game.IsInProgress)
+                    {
+                        <span class="series-map-score">@game.TeamATotal.ToString("N0", CultureInfo.CurrentCulture) × @game.TeamBTotal.ToString("N0", CultureInfo.CurrentCulture)</span>
+                        @if (game.IsPlayed && !game.IsTie)
+                        {
+                            <small class="series-map-winner"><span class="glyphicon glyphicon-star"></span> @L["{0} won", owner.TeamName(game.TeamATotal > game.TeamBTotal ? series.TeamAId : series.TeamBId)]</small>
+                        }
+                    }
+                </div>
+            </li>
+        }
+    </ol>
+}
+
+@if (stage.Veto && (series.TeamAVetoCampaignId != null || series.TeamBVetoCampaignId != null))
+{
+    <div class="series-maps-vetoes">
+        <span class="glyphicon glyphicon-ban-circle"></span> @L["Vetoes"]:
+        <span>@owner.TeamName(series.TeamAId): <strong>@(owner.CampaignName(series.TeamAVetoCampaignId) ?? "—")</strong></span>
+        <span>@owner.TeamName(series.TeamBId): <strong>@(owner.CampaignName(series.TeamBVetoCampaignId) ?? "—")</strong></span>
+    </div>
+}

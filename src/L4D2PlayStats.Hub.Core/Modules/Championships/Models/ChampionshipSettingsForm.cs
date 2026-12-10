@@ -23,6 +23,7 @@ public class ChampionshipSettingsForm
     public bool AntiCheatRequired { get; set; }
     public DayOfWeek? SuggestedWeekday { get; set; }
     public int? SuggestedMinute { get; set; }
+    public int NextGameBannerDays { get; set; } = AppConsts.ChampionshipDefaultNextGameBannerDays;
     public List<int> CampaignIds { get; set; } = [];
     public DateTime? StartsOn { get; set; }
     public DateTime? EndsOn { get; set; }

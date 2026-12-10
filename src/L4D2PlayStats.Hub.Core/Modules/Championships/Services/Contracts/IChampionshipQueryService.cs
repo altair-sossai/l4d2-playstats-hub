@@ -10,4 +10,5 @@ public interface IChampionshipQueryService
     Task<List<ChampionshipPlayerStatistics>> StatisticsAsync(Championship championship, CancellationToken cancellationToken = default);
     Task<ChampionshipMatchLink?> MatchLinkAsync(int matchId, CancellationToken cancellationToken = default);
     Task<ChampionshipTeamFlag?> FlagAsync(int teamId, CancellationToken cancellationToken = default);
+    Task<ChampionshipNextGame?> NextGameAsync(DateTime nowUtc, CancellationToken cancellationToken = default);
 }

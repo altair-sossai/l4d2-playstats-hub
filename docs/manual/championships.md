@@ -40,19 +40,22 @@ The Championships module organizes championships played on the game servers of t
 
 Each championship has its own address, such as `/championships/cup-2027`. Every page of the championship starts with its banner, its logo, its name, its status and its dates, followed by its tabs.
 
-The first tab, **Overview**, is the page of the championship itself, read from top to bottom:
+The first tab, **Overview**, is the page of the championship itself. It opens with the **next game**, made to be seen first on a phone: the teams with their flags, the stage, the round and the best of, the date with a countdown (or **Being played now** and the score while it is played), and one card per game with the picture of its campaign, who chose it (**Pick of Team A**, **Drawn by the site**, the decider **Drawn only if needed**, or **To be defined**), the game being played or up next, the winner of each game played, and the campaigns vetoed. **Teams and players** opens the window of the series, **Series page**, **Add to calendar** and **Watch live** (when there is a stream) are next to it. Then come the other scheduled games and the latest results (**All games** opens the Games tab), and the rest of the page, read from top to bottom:
 
 1. **About**: the description and the key facts: the dates, the number of teams and of participants (with the places, when there is a limit), the size of each game, such as 4 vs 4, the team formation and the game mode.
 2. **Registration**, when the championship takes requests to join: see [Asking to join](#asking-to-join).
 3. **Where to watch**: buttons to the live stream and the videos, when the administration gave the links.
-4. **Games**: the next game, with a countdown to its date and the buttons **Series page** and **Add to calendar**, the other scheduled games and the latest results. **All games** opens the Games tab.
-5. **Teams**: each team with all its players, the captain and the vice-captain marked. **Rosters** opens the Teams tab.
-6. **Participants**: the photo and the name of each player of the championship, each one linked to the page of the player, while some player has no team yet.
-7. **Format**: each stage in order, with its type, groups, best of and campaign rule, whether it is finished, in progress, up next or later, and how many series were played.
-8. **Podium**: the champion, the runner-up and the third place, when the championship is finished.
-9. **Gallery**: the photos and art of the championship; a click opens each one in full size.
+4. **Teams**: each team with all its players, the captain and the vice-captain marked. **Rosters** opens the Teams tab.
+5. **Participants**: the photo and the name of each player of the championship, each one linked to the page of the player, while some player has no team yet.
+6. **Format**: each stage in order, with its type, groups, best of and campaign rule, whether it is finished, in progress, up next or later, and how many series were played.
+7. **Podium**: the champion, the runner-up and the third place, when the championship is finished.
+8. **Gallery**: the photos and art of the championship; a click opens each one in full size.
 
-Once a knockout stage is built, the page opens with the **Bracket** instead: each round side by side (one under the other on a phone), each series with its teams, the score once it starts and its date, **Date to be agreed** with the deadline, **Bye** or **Waiting for the teams**, and a slot not known yet tells where its team comes from, such as **Winner of Team C vs Team B**. A click on a series opens a window with both teams and their players, who plays whom, the date and the games, with **Series page** and **Add to calendar**. Below come the Games, Where to watch and Teams, and About moves down, after the teams.
+Once a knockout stage is built, the **Bracket** comes right after the games, before About: each round side by side (one under the other on a phone), each series with its teams, the score once it starts and its date, **Date to be agreed** with the deadline, **Bye** or **Waiting for the teams**, and a slot not known yet tells where its team comes from, such as **Winner of Team C vs Team B**. A click on a series opens a window with both teams and their players, who plays whom, the date and the same cards of the games, with **Series page** and **Add to calendar**. Below come Where to watch and Teams, and About moves down, after the teams.
+
+#### The banner of the next game
+
+A few days before a scheduled series (3 by default, see [Settings](#settings)), every page of the site shows a banner at the top, to everyone signed in or not: **Team A vs Team B** with their flags, **Today**, **Tomorrow** or **In 2 days**, the date and the championship. Only the nearest game of all the championships appears, never more than one, and it stays until 3 hours after the time of the game. **See the game** opens the page of the championship with the window of that series already open; the same happens with any link to the page that ends in `?series=<number>`. The banner does not appear on the page of that championship, and each visitor can close it with the ×: it comes back 12 hours later.
 
 A section without anything to show is left out. The other tabs go deeper:
 
@@ -96,7 +99,14 @@ A game decided by a penalty shows the points taken off. In a knockout, a game th
 
 The pages of a championship only show information. What a captain or a vice-captain does for the team is in a separate page, the **captain area**, at `/championships/<address>/captain`. Sign in with Steam: when you lead a team of a championship that is not a draft nor over, a tower icon appears next to your photo at the top of every page, with a red number when your team has something to do, and the pages of the championship show **Open the captain area**.
 
-The captain area starts with the list of what your team has to do, each one a link to its tab, and has these tabs:
+The first tab, **Tasks**, is the task list of your team, with a number when something is waiting for you. It starts by saying whether your team has something to do, then shows one block for the team and one block for each series still open, each with a progress bar and how many steps are done. Every step, in the order it happens (choosing the players in a draft, the name, tag and flag, the vice-captain, the date of the series, the veto of each team, the campaign of each game, the decider and playing the series), shows one of these marks:
+
+- **Done**, with a green check and what was decided, such as the vetoed campaign or the confirmed date.
+- **Your turn**, in orange, with what to do and a button on the step itself, such as **Click here to veto a campaign** or **Click here to answer**, which opens the same window as the other tabs.
+- **Their turn**: **Now the one who needs to do this is the team X**, with the photo and the name of its captain and its vice-captain (**player A or player B**), and a reminder to ask them to do their part, so the turn comes back to your team.
+- **With the administration**, when the step waits for the administrators, such as a name sent for approval; **Later**, when it depends on an earlier step, such as choosing a campaign before both vetoes; **Optional**, such as the flag or the vice-captain; and **Coming up**, for what nobody needs to do yet.
+
+While your team has something to do, the other pages of the site show a banner at the top with the number of tasks and the next one, and **See the task list** opens this tab. Each captain or vice-captain can close it with the ×, and it comes back when something new is waiting. The other tabs are:
 
 | Tab | What you do there |
 |---|---|
@@ -141,6 +151,7 @@ One form, saved with the **Save** button at the bottom:
 - **Games**: the **suggested day** and the **suggested time**, only a suggestion, shown on the page of the championship and filled in when a captain proposes a date (the captains can choose another day and time), and whether **the Anti-Cheat is mandatory for everyone**, shown on the page of the championship, on the page of each series and to the captains. The game servers ask for the Anti-Cheat according to the [Anti-Cheat settings](anti-cheat.md#who-must-use-the-anti-cheat).
 - **Campaigns**: the campaigns that can be chosen, vetoed or drawn in this championship, by the captains or by the administration. **Only the original ones** selects the campaigns that come with the game. Select none to allow all of them. The minimum of maps of each stage still applies, and a campaign already chosen for a game stays.
 - **Images**: the **banner**, a wide image such as 1920 × 600 shown at the top of every page of the championship and on its card; the **logo**, a square image such as 512 × 512; and the **gallery**, up to 12 photos and art shown at the end of the page. Each one is a PNG, JPG, WEBP or GIF file of up to 2 MB. Choose a file only to change it: saving without a file keeps the current image. **Remove the banner**, **Remove the logo** and **Remove** under each image of the gallery delete it when you save. A file that is not one of these images, a file over the limit or more than 12 images in the gallery is refused, and then nothing of the form is saved. The files are kept in the data folder of the hub, in `branding/championships`, so they go with the backups, and each change is written in the history.
+- **Banner of the next game (days before)**: how many days before a scheduled series the [banner of the next game](#the-banner-of-the-next-game) appears at the top of every page, 3 by default, at most 30. Only the nearest game of all the championships appears. 0 turns it off for this championship.
 - **Results**: whether the matches of the server are linked to the games by themselves, the **hours of tolerance** (how many hours before or after the date of the series the match can start, 6 by default) and **End after (minutes)** (how long a game in progress waits for new statistics before it ends, 60 by default). See [Games and results](#games-and-results).
 
 ### Rules

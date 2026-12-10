@@ -29,7 +29,10 @@ public class PageCachePolicy : IOutputCachePolicy
         context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheDataKey] = httpContext.RequestServices.GetRequiredService<HubState>().DataVersion.ToString(CultureInfo.InvariantCulture);
 
         if (cacheable)
+        {
             context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheDraftKey] = await LiveDraftsAsync(httpContext, cancellation);
+            context.CacheVaryByRules.VaryByValues[AppConsts.PageCacheNextGameKey] = await NextGameAsync(httpContext, cancellation);
+        }
     }
 
     public ValueTask ServeFromCacheAsync(OutputCacheContext context, CancellationToken cancellation)
@@ -81,6 +84,13 @@ public class PageCachePolicy : IOutputCachePolicy
         var drafts = await httpContext.RequestServices.GetRequiredService<IDraftBannerService>().LiveAsync(cancellation);
 
         return string.Join(AppConsts.PageCacheDraftSeparator, drafts.Select(draft => draft.Id.ToString(CultureInfo.InvariantCulture)));
+    }
+
+    private static async Task<string> NextGameAsync(HttpContext httpContext, CancellationToken cancellation)
+    {
+        var next = await httpContext.RequestServices.GetRequiredService<IDraftBannerService>().NextGameAsync(cancellation);
+
+        return next == null ? string.Empty : $"{next.SeriesId.ToString(CultureInfo.InvariantCulture)}{AppConsts.PageCacheDraftSeparator}{next.ScheduledAtUtc.Ticks.ToString(CultureInfo.InvariantCulture)}";
     }
 
     private static string Theme(HttpRequest request)

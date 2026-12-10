@@ -3,7 +3,6 @@
     var stage = Model.FeaturedBracket!;
     var rounds = Model.Rounds(stage);
     var third = ChampionshipStages.ThirdPlace(stage);
-    var shown = Enumerable.Range(1, rounds).SelectMany(round => ChampionshipStages.BracketRound(stage, round)).Concat(third != null ? new[] { third } : Array.Empty<ChampionshipSeries>()).ToList();
 }
 
 <section class="championship-section championship-bracket-home" id="bracket">
@@ -35,11 +34,5 @@
             <div class="bracket-home-round-title">@L["Third place"]</div>
             @await Html.PartialAsync("_BracketMatch", (Model, third))
         </div>
-    }
-    @foreach (var series in shown)
-    {
-        <template id="series-details-@series.Id">
-            @await Html.PartialAsync("_SeriesDetails", (Model, series))
-        </template>
     }
 </section>

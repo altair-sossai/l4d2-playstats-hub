@@ -47,7 +47,7 @@ public class ChampionshipBracketLandingTests
         });
 
         var landing = await visitor.GetStringAsync($"/championships/{slug}");
-        var bracket = landing[landing.IndexOf("id=\"bracket\"", StringComparison.Ordinal)..landing.IndexOf("id=\"games\"", StringComparison.Ordinal)];
+        var bracket = landing[landing.IndexOf("id=\"bracket\"", StringComparison.Ordinal)..landing.IndexOf("id=\"teams\"", StringComparison.Ordinal)];
         var bye = series.Single(item => item.Bye);
         var played = series.Single(item => item is { Bye: false, Round: 1 });
         var final = series.Single(item => item.Round == 2);
@@ -55,18 +55,18 @@ public class ChampionshipBracketLandingTests
         Assert.HasCount(3, series);
         Assert.AreEqual(3, Regex.Matches(bracket, "class=\"bracket-match ").Count);
         Assert.Contains("class=\"bracket-match status-bye\"", bracket);
-        Assert.Contains("has a bye in this round and goes straight to the next one.", bracket);
+        Assert.Contains("has a bye in this round and goes straight to the next one.", landing);
         Assert.Contains("Date to be agreed", bracket);
         Assert.MatchesRegex("Winner of (Alpha|Bravo|Charlie) vs (Alpha|Bravo|Charlie)", bracket);
-        Assert.Contains("The players appear once the team is known.", bracket);
+        Assert.Contains("The players appear once the team is known.", landing);
 
         foreach (var item in new[] { bye, played, final })
         {
             Assert.Contains($"data-details=\"#series-details-{item.Id}\"", bracket);
-            Assert.Contains($"<template id=\"series-details-{item.Id}\">", bracket);
+            Assert.Contains($"<template id=\"series-details-{item.Id}\">", landing);
         }
 
-        var details = bracket[bracket.IndexOf($"<template id=\"series-details-{played.Id}\">", StringComparison.Ordinal)..];
+        var details = landing[landing.IndexOf($"<template id=\"series-details-{played.Id}\">", StringComparison.Ordinal)..];
 
         details = details[..details.IndexOf("</template>", StringComparison.Ordinal)];
 

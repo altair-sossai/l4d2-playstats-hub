@@ -329,7 +329,7 @@ public class ChampionshipImagesTests
         Assert.Contains("Alpha Wolves", landing);
         Assert.Contains($"href=\"/player/{FirstPlayer}\"", landing);
         Assert.DoesNotContain("id=\"participants\"", landing);
-        Assert.AreEqual(4, Regex.Matches(landing[landing.IndexOf("id=\"teams\"", StringComparison.Ordinal)..], "class=\"player-chip-avatar\"").Count);
+        Assert.AreEqual(4, Regex.Matches(landing[landing.IndexOf("id=\"teams\"", StringComparison.Ordinal)..landing.IndexOf("id=\"format\"", StringComparison.Ordinal)], "class=\"player-chip-avatar\"").Count);
         Assert.IsLessThan(landing.IndexOf("id=\"about\"", StringComparison.Ordinal), landing.IndexOf("id=\"bracket\"", StringComparison.Ordinal));
         Assert.Contains($"data-details=\"#series-details-{seriesId}\"", landing);
         Assert.Contains($"<template id=\"series-details-{seriesId}\">", landing);

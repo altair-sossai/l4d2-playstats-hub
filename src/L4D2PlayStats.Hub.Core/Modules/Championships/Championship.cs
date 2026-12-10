@@ -35,6 +35,7 @@ public class Championship
     public bool AntiCheatRequired { get; set; }
     public DayOfWeek? SuggestedWeekday { get; set; }
     public int? SuggestedMinute { get; set; }
+    public int NextGameBannerDays { get; set; } = AppConsts.ChampionshipDefaultNextGameBannerDays;
     public string? CancelReason { get; set; }
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }

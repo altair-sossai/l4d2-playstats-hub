@@ -154,7 +154,7 @@ async function liveDraft(browser, slug, captains) {
     expect(captain, 'No captain is on the clock after the draw');
     await browser.open(`/championships/${slug}/draft`);
     await ok(browser, 'The live draft page');
-    expect(await browser.eval(`!!document.querySelector('.draft-live .draft-live-dot') && !document.querySelector('.draft-banner') && !document.querySelector('form[action$="/draft/pick"]')`), 'The public draft page is not live, shows the banner or has a form to pick');
+    expect(await browser.eval(`!!document.querySelector('.draft-live .draft-live-dot') && !document.querySelector('.draft-banner:not(.captain-banner)') && !document.querySelector('form[action$="/draft/pick"]')`), 'The public draft page is not live, shows the banner or has a form to pick');
 
     const before = await browser.eval(`Number(document.querySelector('.draft-board').getAttribute('data-draft-pick'))`);
 
@@ -307,7 +307,7 @@ async function landing(browser, context, slug, expected, suffix = '') {
                 stages: document.querySelectorAll('#format .championship-stage').length,
                 podium: !!document.querySelector('#podium .podium-place.first'),
                 gallery: Array.from(document.querySelectorAll('#gallery a[data-lity] img')).filter(loaded).length,
-                countdown: !!document.querySelector('.championship-next [data-countdown]'),
+                countdown: !!document.querySelector('#next-game [data-countdown]'),
                 join: !!document.querySelector('#join'),
                 order: Array.from(document.querySelectorAll('.championship-landing > section')).map(section => section.id)
             };
@@ -319,7 +319,7 @@ async function landing(browser, context, slug, expected, suffix = '') {
         for (const [name, value] of Object.entries(expected))
             expect(page[name] === value, `The landing of ${slug} at ${width}px has ${name} ${JSON.stringify(page[name])}, expected ${JSON.stringify(value)}`);
 
-        const known = page.order[0] === 'bracket' ? ['bracket', 'join', 'watch', 'games', 'teams', 'participants', 'about', 'format', 'podium', 'gallery'] : ['about', 'join', 'watch', 'games', 'teams', 'participants', 'format', 'podium', 'gallery'];
+        const known = page.order.includes('bracket') ? ['next-game', 'games', 'bracket', 'join', 'watch', 'teams', 'participants', 'about', 'format', 'podium', 'gallery'] : ['next-game', 'games', 'about', 'join', 'watch', 'teams', 'participants', 'format', 'podium', 'gallery'];
         const positions = page.order.map(id => known.indexOf(id));
 
         expect(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])), `The sections of ${slug} are out of order: ${page.order.join(', ')}`);
@@ -676,7 +676,7 @@ function championshipChecks(context) {
                 expect(await browser.eval(`!document.querySelector('form[action$="/veto"], form[action$="/pick"], form[action$="/proposals"]')`), 'The public series page still has forms of the captains');
                 expect(await browser.eval(`!!document.querySelector('.championship-captain-link a[href="/championships/${slug}/captain"]')`), 'The captain has no link to the captain area');
                 await captainArea(browser, slug, 'series');
-                expect(await browser.eval(`document.querySelector('.championship-tasks').innerText.includes('Veto a campaign against')`), 'The captain area does not ask for the veto');
+                expect(await browser.eval(`document.querySelector('#tab-tasks').textContent.includes('Veto a campaign against')`), 'The captain area does not ask for the veto');
                 await shot(browser, context, 'championship-captain-series');
                 await captainModal(browser, slug, 'veto', semifinal.id);
                 await shot(browser, context, 'championship-captain-veto');
@@ -963,7 +963,7 @@ function championshipChecks(context) {
 
                 await as(browser, captainB);
                 await captainArea(browser, slug, 'series');
-                expect(await browser.eval(`document.querySelector('.championship-tasks').innerText.includes('Answer the date proposed by Lobos E2E')`), 'The other captain is not asked to answer the date');
+                expect(await browser.eval(`document.querySelector('#tab-tasks').textContent.includes('Answer the date proposed by Lobos E2E')`), 'The other captain is not asked to answer the date');
                 await captainModal(browser, slug, 'dates', series);
                 await post(browser, `#captain-dates-modal-${series} form[action$="/answer"]`, {}, 'Accepting the date of the final');
 

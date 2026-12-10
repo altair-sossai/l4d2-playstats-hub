@@ -5,15 +5,16 @@
     var championship = Model.Championship;
     var url = Model.Url;
     var podium = Model.Podium;
-    var next = Model.NextSeries;
+    var next = Model.Spotlight;
     var upcoming = Model.Upcoming().Where(series => series != next).ToList();
     var recent = Model.Recent();
     var teams = Model.Teams;
     var participants = Model.Participants;
     var shown = participants.Take(AppConsts.ChampionshipHeroParticipants).ToList();
     var gallery = Model.GalleryUrls;
-    var scheduled = next != null || upcoming.Count > 0 || !championship.IsOver;
+    var scheduled = upcoming.Count > 0 || !championship.IsOver;
     var bracketFirst = Model.FeaturedBracket != null;
+    var details = (Model.FeaturedBracket?.Series ?? []).Concat(Model.AllSeries.Where(series => series.HasTeams)).Distinct().ToList();
 
     ViewData["PageMetadata"] = new PageMetadata
     {
@@ -31,6 +32,55 @@
 @await Html.PartialAsync("_Header", Model)
 
 <div class="championship-landing">
+    @if (next != null)
+    {
+        @await Html.PartialAsync("_NextGame", (Model, next))
+    }
+
+    @if (Model.HasGames || upcoming.Count > 0 || recent.Count > 0)
+    {
+    <section class="championship-section" id="games">
+        <div class="championship-section-head">
+            <h2>@L["Games"]</h2>
+            @if (Model.HasGames)
+            {
+                <a href="@url/@AppConsts.ChampionshipGamesTab">@L["All games"] <span class="glyphicon glyphicon-chevron-right"></span></a>
+            }
+        </div>
+        <div class="row">
+            @if (scheduled)
+            {
+            <div class="col-md-7">
+                <h3 class="championship-subtitle">@(next != null ? L["Then"] : L["Next games"])</h3>
+                <div class="championship-series-list">
+                    @if (upcoming.Count == 0)
+                    {
+                        <p class="text-muted">@(next != null ? L["No other game is scheduled."] : L["No game is scheduled."])</p>
+                    }
+                    @foreach (var series in upcoming)
+                    {
+                        @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", true))
+                    }
+                </div>
+            </div>
+            }
+            <div class="@(scheduled ? "col-md-5" : "col-md-12")">
+                <h3 class="championship-subtitle">@L["Latest results"]</h3>
+                <div class="championship-series-list @(scheduled ? null : "championship-results-wide")">
+                    @if (recent.Count == 0)
+                    {
+                        <p class="text-muted">@L["No game was played yet."]</p>
+                    }
+                    @foreach (var series in recent)
+                    {
+                        @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", true))
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+    }
+
     @if (bracketFirst)
     {
         @await Html.PartialAsync("_FeaturedBracket", Model)
@@ -134,80 +184,6 @@
             </div>
         </section>
     }
-
-    <section class="championship-section" id="games">
-        <div class="championship-section-head">
-            <h2>@L["Games"]</h2>
-            @if (Model.HasGames)
-            {
-                <a href="@url/@AppConsts.ChampionshipGamesTab">@L["All games"] <span class="glyphicon glyphicon-chevron-right"></span></a>
-            }
-        </div>
-        <div class="row">
-            @if (scheduled)
-            {
-            <div class="col-md-7">
-                <h3 class="championship-subtitle">@L["Next games"]</h3>
-                @if (next != null)
-                {
-                    var stage = Model.StageOf(next);
-                    var left = Model.Countdown(next);
-
-                    <div class="panel panel-default championship-next">
-                        <div class="panel-body">
-                            <div class="championship-next-stage">@stage.Name · @ChampionshipTexts.Round(L, stage, next.Round, Model.Rounds(stage))@(next.BestOf > 1 ? $" · {L["Best of {0}", next.BestOf].Value}" : "")</div>
-                            <div class="championship-next-teams">
-                                <div class="championship-next-team">
-                                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, next.TeamAId, true))
-                                    <strong>@Model.TeamName(next.TeamAId)</strong>
-                                </div>
-                                <span class="championship-next-vs">@L["vs"]</span>
-                                <div class="championship-next-team">
-                                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, next.TeamBId, true))
-                                    <strong>@Model.TeamName(next.TeamBId)</strong>
-                                </div>
-                            </div>
-                            <div class="championship-countdown" data-countdown="@DateTime.SpecifyKind(next.ScheduledAtUtc!.Value, DateTimeKind.Utc).ToString("o", CultureInfo.InvariantCulture)" role="timer">
-                                <span><strong data-countdown-days>@left.Days.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Days"]</small></span>
-                                <span><strong data-countdown-hours>@left.Hours.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Hours"]</small></span>
-                                <span><strong data-countdown-minutes>@left.Minutes.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Minutes"]</small></span>
-                                <span><strong data-countdown-seconds>@left.Seconds.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Seconds"]</small></span>
-                            </div>
-                            <div class="championship-next-when text-muted"><span class="glyphicon glyphicon-time"></span> @Display.DateTime(next.ScheduledAtUtc.Value, Model.TimeZone)</div>
-                            <div class="championship-next-actions">
-                                <a class="btn btn-primary btn-sm" href="@url/series/@next.Id">@L["Series page"]</a>
-                                <a class="btn btn-default btn-sm" href="@url/series/@next.Id/calendar.ics"><span class="glyphicon glyphicon-calendar"></span> @L["Add to calendar"]</a>
-                            </div>
-                        </div>
-                    </div>
-                }
-                <div class="championship-series-list">
-                    @if (next == null && upcoming.Count == 0)
-                    {
-                        <p class="text-muted">@L["No game is scheduled."]</p>
-                    }
-                    @foreach (var series in upcoming)
-                    {
-                        @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", true))
-                    }
-                </div>
-            </div>
-            }
-            <div class="@(scheduled ? "col-md-5" : "col-md-12")">
-                <h3 class="championship-subtitle">@L["Latest results"]</h3>
-                <div class="championship-series-list @(scheduled ? null : "championship-results-wide")">
-                    @if (recent.Count == 0)
-                    {
-                        <p class="text-muted">@L["No game was played yet."]</p>
-                    }
-                    @foreach (var series in recent)
-                    {
-                        @await Html.PartialAsync("_SeriesRow", new ChampionshipSeriesRowModel(Model, series, $"{url}/series/{series.Id}", true))
-                    }
-                </div>
-            </div>
-        </div>
-    </section>
 
     <section class="championship-section" id="teams">
         <div class="championship-section-head">
@@ -401,12 +377,17 @@
     }
 </div>
 
-@if (bracketFirst)
+@foreach (var series in details)
 {
-    @await Html.PartialAsync("_DetailsModal")
+    <button type="button" class="hidden" data-details="#series-details-@series.Id" data-details-title="@(series.Bye ? Model.TeamName(series.TeamAId ?? series.TeamBId) : $"{Model.TeamName(series.TeamAId)} × {Model.TeamName(series.TeamBId)}")" data-details-wide aria-hidden="true" tabindex="-1"></button>
+    <template id="series-details-@series.Id">
+        @await Html.PartialAsync("_SeriesDetails", (Model, series))
+    </template>
 }
 
+@await Html.PartialAsync("_DetailsModal")
+
 @section Scripts {
-    <script type="application/json" id="championships-overview-config">{ "values": { "tickInterval": 1000 } }</script>
+    <script type="application/json" id="championships-overview-config">{ "values": { "tickInterval": 1000, "seriesQuery": @Json.Serialize(AppConsts.ChampionshipSeriesQuery) } }</script>
     <script src="~/js/pages/championships-overview.js" asp-append-version="true"></script>
 }

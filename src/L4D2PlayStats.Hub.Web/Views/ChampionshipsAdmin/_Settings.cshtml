@@ -148,6 +148,12 @@
                     <input type="time" class="form-control" id="suggestedTime" name="suggestedTime" value="@ChampionshipDates.TimeInput(championship.SuggestedMinute)">
                 </div>
             </div>
+            <div class="row">
+                <div class="col-sm-6 form-group">
+                    <label for="NextGameBannerDays">@L["Banner of the next game (days before)"] @FieldHelp.Tip(L["How many days before a scheduled series the banner with the next game appears at the top of every page of the site. Only the nearest game of all the championships is shown. 0 turns it off for this championship."])</label>
+                    <input type="number" class="form-control" id="NextGameBannerDays" name="NextGameBannerDays" min="0" max="@CoreConsts.ChampionshipMaxNextGameBannerDays" value="@championship.NextGameBannerDays">
+                </div>
+            </div>
             <div class="checkbox" style="margin-top: 0">
                 <label for="CaptainsPaused">
                     <input type="checkbox" id="CaptainsPaused" name="CaptainsPaused" value="true" checked="@championship.CaptainsPaused">

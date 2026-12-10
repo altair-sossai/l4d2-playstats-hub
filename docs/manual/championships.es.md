@@ -40,19 +40,22 @@ El módulo Campeonatos organiza campeonatos jugados en los servidores de juego d
 
 Cada campeonato tiene su dirección, como `/championships/copa-2027`. Cada página del campeonato empieza con su banner, su logotipo, su nombre, su estado y sus fechas, seguidos de sus pestañas.
 
-La primera pestaña, **Visión general**, es la página del campeonato en sí, leída de arriba abajo:
+La primera pestaña, **Visión general**, es la página del campeonato en sí. Abre con el **próximo juego**, hecho para verse primero en el celular: los equipos con sus banderas, la fase, la ronda y el al mejor de, la fecha con una cuenta regresiva (o **Jugando ahora** y el marcador mientras se juega), y una tarjeta por juego con la imagen de su campaña, quién la eligió (**Elección de Equipo A**, **Sorteada por el sitio**, el desempate **Sorteada solo si hace falta**, o **Por definir**), el juego en curso o el siguiente, el ganador de cada juego jugado y las campañas vetadas. **Equipos y jugadores** abre la ventana de la serie, y **Página de la serie**, **Añadir al calendario** y **Ver en vivo** (cuando hay transmisión) están al lado. Después vienen los otros juegos programados y los últimos resultados (**Todos los juegos** abre la pestaña Juegos), y el resto de la página, leída de arriba abajo:
 
 1. **Acerca de**: la descripción y los datos principales: las fechas, el número de equipos y de participantes (con las plazas, cuando hay límite), el tamaño de cada juego, como 4 contra 4, la formación de equipos y el modo de juego.
 2. **Inscripciones**, cuando el campeonato acepta solicitudes para participar: ver [Pedir participar](#pedir-participar).
 3. **Dónde ver**: botones a la transmisión y a los vídeos, cuando la administración dio los enlaces.
-4. **Juegos**: el próximo juego, con una cuenta regresiva hasta su fecha y los botones **Página de la serie** y **Añadir al calendario**, los otros juegos programados y los últimos resultados. **Todos los juegos** abre la pestaña Juegos.
-5. **Equipos**: cada equipo con todos sus jugadores, con el capitán y el vicecapitán marcados. **Plantillas** abre la pestaña Equipos.
-6. **Participantes**: la foto y el nombre de cada jugador del campeonato, cada uno con el enlace a la página del jugador, mientras algún jugador todavía no tiene equipo.
-7. **Formato**: cada fase en orden, con su tipo, grupos, al mejor de y regla de campañas, si está finalizada, en curso, a continuación o después, y cuántas series se jugaron.
-8. **Podio**: el campeón, el subcampeón y el tercer puesto, cuando el campeonato terminó.
-9. **Galería**: las fotos y artes del campeonato; un clic abre cada una en tamaño grande.
+4. **Equipos**: cada equipo con todos sus jugadores, con el capitán y el vicecapitán marcados. **Plantillas** abre la pestaña Equipos.
+5. **Participantes**: la foto y el nombre de cada jugador del campeonato, cada uno con el enlace a la página del jugador, mientras algún jugador todavía no tiene equipo.
+6. **Formato**: cada fase en orden, con su tipo, grupos, al mejor de y regla de campañas, si está finalizada, en curso, a continuación o después, y cuántas series se jugaron.
+7. **Podio**: el campeón, el subcampeón y el tercer puesto, cuando el campeonato terminó.
+8. **Galería**: las fotos y artes del campeonato; un clic abre cada una en tamaño grande.
 
-Cuando se arma una fase de eliminatoria, la página abre con el **Cuadro**: cada ronda lado a lado (una debajo de la otra en el celular), cada serie con sus equipos, el marcador cuando empieza y su fecha, **Fecha por acordar** con el plazo, **Pase directo** o **Esperando a los equipos**, y una plaza todavía sin definir dice de dónde viene su equipo, como **Ganador de Equipo C × Equipo B**. Un clic en una serie abre una ventana con los dos equipos y sus jugadores, quién juega contra quién, la fecha y los juegos, con **Página de la serie** y **Añadir al calendario**. Debajo vienen Juegos, Dónde ver y Equipos, y Acerca de baja después de los equipos.
+Cuando se arma una fase de eliminatoria, el **Cuadro** viene justo después de los juegos, antes de Acerca de: cada ronda lado a lado (una debajo de la otra en el celular), cada serie con sus equipos, el marcador cuando empieza y su fecha, **Fecha por acordar** con el plazo, **Pase directo** o **Esperando a los equipos**, y una plaza todavía sin definir dice de dónde viene su equipo, como **Ganador de Equipo C × Equipo B**. Un clic en una serie abre una ventana con los dos equipos y sus jugadores, quién juega contra quién, la fecha y las mismas tarjetas de los juegos, con **Página de la serie** y **Añadir al calendario**. Debajo vienen Dónde ver y Equipos, y Acerca de baja después de los equipos.
+
+#### El banner del próximo juego
+
+Unos días antes de una serie programada (3 por defecto, consulta [Configuración](#configuración)), cada página del sitio muestra un banner arriba, para todos, con sesión o sin ella: **Equipo A vs Equipo B** con sus banderas, **Hoy**, **Mañana** o **En 2 días**, la fecha y el campeonato. Solo aparece el juego más cercano de todos los campeonatos, nunca más de uno, y se queda hasta 3 horas después de la hora del juego. **Ver el juego** abre la página del campeonato con la ventana de esa serie ya abierta; lo mismo pasa con cualquier enlace a la página que termine en `?series=<número>`. El banner no aparece en la página de ese campeonato, y cada visitante puede cerrarlo con la ×: vuelve 12 horas después.
 
 Una sección sin nada que mostrar se omite. Las otras pestañas van más a fondo:
 
@@ -96,7 +99,14 @@ Un juego decidido por una penalización muestra los puntos descontados. En una e
 
 Las páginas de un campeonato solo muestran información. Lo que un capitán o un vicecapitán hace por su equipo está en una página aparte, el **área del capitán**, en `/championships/<dirección>/captain`. Inicia sesión con Steam: cuando lideras un equipo de un campeonato que no es un borrador ni terminó, aparece un icono de torre junto a tu foto arriba en todas las páginas, con un número rojo cuando tu equipo tiene algo que hacer, y las páginas del campeonato muestran **Abrir el área del capitán**.
 
-El área del capitán empieza con la lista de lo que tu equipo tiene que hacer, cada cosa con un enlace a su pestaña, y tiene estas pestañas:
+La primera pestaña, **Tareas**, es la lista de tareas de tu equipo, con un número cuando algo te espera. Empieza diciendo si tu equipo tiene algo que hacer y después muestra un bloque para el equipo y un bloque para cada serie todavía abierta, cada uno con una barra de progreso y cuántos pasos están hechos. Cada paso, en el orden en que ocurre (elegir a los jugadores en un draft, el nombre, la etiqueta y la bandera, el vicecapitán, la fecha de la serie, el veto de cada equipo, la campaña de cada juego, el desempate y jugar la serie), muestra una de estas marcas:
+
+- **Hecha**, con una marca verde y lo que se decidió, como la campaña vetada o la fecha confirmada.
+- **Tu turno**, en naranja, con lo que hay que hacer y un botón en el propio paso, como **Haz clic aquí para vetar una campaña** o **Haz clic aquí para responder**, que abre la misma ventana que las otras pestañas.
+- **Su turno**: **Ahora quien tiene que hacerlo es el equipo X**, con la foto y el nombre de su capitán y de su vicecapitán (**jugador A o jugador B**), y un recordatorio para pedirles a esos jugadores que hagan su parte, para que el turno vuelva a tu equipo.
+- **Con la administración**, cuando el paso espera a los administradores, como un nombre enviado para aprobación; **Después**, cuando depende de un paso anterior, como elegir una campaña antes de los dos vetos; **Opcional**, como la bandera o el vicecapitán; y **Próximamente**, para lo que nadie tiene que hacer todavía.
+
+Mientras tu equipo tiene algo que hacer, las otras páginas del sitio muestran un banner arriba con el número de tareas y la siguiente, y **Ver la lista de tareas** abre esta pestaña. Cada capitán o vicecapitán puede cerrarlo con la ×, y vuelve cuando algo nuevo esté esperando. Las otras pestañas son:
 
 | Pestaña | Qué haces en ella |
 |---|---|
@@ -141,6 +151,7 @@ Un único formulario, guardado con el botón **Guardar** al pie:
 - **Juegos**: el **día sugerido** y el **horario sugerido**, solo una sugerencia, mostrada en la página del campeonato y rellenada cuando un capitán propone una fecha (los capitanes pueden elegir otro día y otra hora), y si **el Anti-Cheat es obligatorio para todos**, mostrado en la página del campeonato, en la página de cada serie y a los capitanes. Los servidores de juego exigen el Anti-Cheat según la [configuración del Anti-Cheat](anti-cheat.es.md#quién-debe-usar-el-anti-cheat).
 - **Campañas**: las campañas que pueden elegirse, vetarse o sortearse en este campeonato, por los capitanes o por la administración. **Solo las originales** marca las campañas que vienen con el juego. No marques ninguna para permitirlas todas. El mínimo de mapas de cada fase sigue valiendo, y una campaña ya elegida para un juego se queda en él.
 - **Imágenes**: el **banner**, una imagen ancha como 1920 × 600 que se muestra arriba de cada página del campeonato y en su tarjeta; el **logotipo**, una imagen cuadrada como 512 × 512; y la **galería**, hasta 12 fotos y artes que se muestran al final de la página. Cada una es un archivo PNG, JPG, WEBP o GIF de hasta 2 MB. Elige un archivo solo para cambiarla: guardar sin archivo mantiene la imagen actual. **Quitar el banner**, **Quitar el logotipo** y **Quitar** debajo de cada imagen de la galería la borran al guardar. Un archivo que no es una de estas imágenes, un archivo por encima del límite o más de 12 imágenes en la galería se rechaza, y entonces no se guarda nada del formulario. Los archivos quedan en la carpeta de datos del hub, en `branding/championships`, así que van con las copias de seguridad, y cada cambio queda en el historial.
+- **Banner del próximo juego (días antes)**: cuántos días antes de una serie programada aparece el [banner del próximo juego](#el-banner-del-próximo-juego) arriba de cada página, 3 por defecto, como máximo 30. Solo aparece el juego más cercano de todos los campeonatos. 0 lo apaga para este campeonato.
 - **Resultados**: si las partidas del servidor se vinculan solas a los juegos, las **Horas de tolerancia** (cuántas horas antes o después de la fecha de la serie puede empezar la partida, 6 por defecto) y **Terminar después de (minutos)** (cuánto espera un juego en curso por nuevas estadísticas antes de terminar, 60 por defecto). Consulta [Juegos y resultados](#juegos-y-resultados).
 
 ### Reglas

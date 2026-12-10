@@ -40,19 +40,22 @@ O módulo Campeonatos organiza campeonatos disputados nos servidores de jogo da 
 
 Cada campeonato tem seu endereço, como `/championships/copa-2027`. Toda página do campeonato começa com o banner, o logo, o nome, o status e as datas, seguidos das abas.
 
-A primeira aba, **Visão geral**, é a página do campeonato em si, lida de cima para baixo:
+A primeira aba, **Visão geral**, é a página do campeonato em si. Ela abre com o **próximo jogo**, feito para ser visto primeiro no celular: as equipes com as bandeiras, a fase, a rodada e a melhor de, a data com uma contagem regressiva (ou **Jogando agora** e o placar enquanto é jogado), e um cartão por jogo com a imagem da campanha, quem a escolheu (**Escolha de Equipe A**, **Sorteada pelo site**, o desempate **Sorteada só se precisar**, ou **A definir**), o jogo sendo jogado ou o próximo, o vencedor de cada jogo jogado e as campanhas vetadas. **Equipes e jogadores** abre a janela da série, e **Página da série**, **Adicionar à agenda** e **Assistir ao vivo** (quando há transmissão) ficam ao lado. Depois vêm os outros jogos marcados e os últimos resultados (**Todos os jogos** abre a aba Jogos), e o resto da página, lido de cima para baixo:
 
 1. **Sobre**: a descrição e os dados principais: as datas, o número de equipes e de participantes (com as vagas, quando há limite), o tamanho de cada jogo, como 4 contra 4, a formação das equipes e o modo de jogo.
 2. **Inscrições**, quando o campeonato aceita pedidos para participar: veja [Pedindo para participar](#pedindo-para-participar).
 3. **Onde assistir**: botões para a transmissão e os vídeos, quando a administração informou os links.
-4. **Jogos**: o próximo jogo, com uma contagem regressiva até a data e os botões **Página da série** e **Adicionar à agenda**, os outros jogos marcados e os últimos resultados. **Todos os jogos** abre a aba Jogos.
-5. **Equipes**: cada equipe com todos os jogadores, com o capitão e o vice marcados. **Elencos** abre a aba Equipes.
-6. **Participantes**: a foto e o nome de cada jogador do campeonato, cada um com o link para a página do jogador, enquanto algum jogador ainda está sem equipe.
-7. **Formato**: cada fase em ordem, com o tipo, os grupos, a melhor de e a regra das campanhas, se está finalizada, em andamento, a seguir ou depois, e quantas séries foram jogadas.
-8. **Pódio**: o campeão, o vice e o terceiro lugar, quando o campeonato terminou.
-9. **Galeria**: as fotos e artes do campeonato; um clique abre cada uma em tamanho grande.
+4. **Equipes**: cada equipe com todos os jogadores, com o capitão e o vice marcados. **Elencos** abre a aba Equipes.
+5. **Participantes**: a foto e o nome de cada jogador do campeonato, cada um com o link para a página do jogador, enquanto algum jogador ainda está sem equipe.
+6. **Formato**: cada fase em ordem, com o tipo, os grupos, a melhor de e a regra das campanhas, se está finalizada, em andamento, a seguir ou depois, e quantas séries foram jogadas.
+7. **Pódio**: o campeão, o vice e o terceiro lugar, quando o campeonato terminou.
+8. **Galeria**: as fotos e artes do campeonato; um clique abre cada uma em tamanho grande.
 
-Depois que uma fase de mata-mata é montada, a página abre com a **Chave**: cada rodada lado a lado (uma embaixo da outra no celular), cada série com as equipes, o placar quando começa e a data, **Data a combinar** com o prazo, **Folga** ou **Aguardando as equipes**, e uma vaga ainda indefinida diz de onde vem a equipe, como **Vencedor de Equipe C × Equipe B**. Um clique em uma série abre uma janela com as duas equipes e os jogadores, quem joga contra quem, a data e os jogos, com **Página da série** e **Adicionar à agenda**. Abaixo vêm Jogos, Onde assistir e Equipes, e Sobre desce para depois das equipes.
+Depois que uma fase de mata-mata é montada, a **Chave** vem logo depois dos jogos, antes de Sobre: cada rodada lado a lado (uma embaixo da outra no celular), cada série com as equipes, o placar quando começa e a data, **Data a combinar** com o prazo, **Folga** ou **Aguardando as equipes**, e uma vaga ainda indefinida diz de onde vem a equipe, como **Vencedor de Equipe C × Equipe B**. Um clique em uma série abre uma janela com as duas equipes e os jogadores, quem joga contra quem, a data e os mesmos cartões dos jogos, com **Página da série** e **Adicionar à agenda**. Abaixo vêm Onde assistir e Equipes, e Sobre desce para depois das equipes.
+
+#### O banner do próximo jogo
+
+Alguns dias antes de uma série marcada (3 por padrão, veja [Configurações](#configurações)), toda página do site mostra um banner no topo, para todos, logados ou não: **Equipe A vs Equipe B** com as bandeiras, **Hoje**, **Amanhã** ou **Em 2 dias**, a data e o campeonato. Só aparece o jogo mais próximo de todos os campeonatos, nunca mais de um, e ele fica até 3 horas depois do horário do jogo. **Ver o jogo** abre a página do campeonato com a janela daquela série já aberta; o mesmo acontece com qualquer link para a página que termine em `?series=<número>`. O banner não aparece na página daquele campeonato, e cada visitante pode fechá-lo no ×: ele volta 12 horas depois.
 
 Uma seção sem nada para mostrar fica de fora. As outras abas vão mais a fundo:
 
@@ -96,7 +99,14 @@ Um jogo decidido por penalidade mostra os pontos descontados. No mata-mata, um j
 
 As páginas de um campeonato só mostram informações. O que um capitão ou um vice-capitão faz pela equipe fica numa página separada, a **área do capitão**, em `/championships/<endereço>/captain`. Entre com a Steam: quando você lidera uma equipe de um campeonato que não é rascunho nem terminou, um ícone de torre aparece ao lado da sua foto no topo de todas as páginas, com um número vermelho quando sua equipe tem algo a fazer, e as páginas do campeonato mostram **Abrir a área do capitão**.
 
-A área do capitão começa com a lista do que sua equipe tem a fazer, cada item com um link para a aba dele, e tem estas abas:
+A primeira aba, **Tarefas**, é a lista de tarefas da sua equipe, com um número quando algo espera por você. Ela começa dizendo se sua equipe tem algo a fazer e depois mostra um bloco para a equipe e um bloco para cada série ainda aberta, cada um com uma barra de progresso e quantas etapas foram feitas. Cada etapa, na ordem em que acontece (escolher os jogadores em um draft, o nome, a tag e a bandeira, o vice-capitão, a data da série, o veto de cada equipe, a campanha de cada jogo, o desempate e jogar a série), mostra uma destas marcas:
+
+- **Feito**, com um visto verde e o que foi decidido, como a campanha vetada ou a data confirmada.
+- **Sua vez**, em laranja, com o que fazer e um botão na própria etapa, como **Clique aqui para vetar uma campanha** ou **Clique aqui para responder**, que abre a mesma janela das outras abas.
+- **Vez deles**: **Agora quem precisa fazer isso é a equipe X**, com a foto e o nome do capitão e do vice dela (**jogador A ou jogador B**), e um lembrete para cobrar esses jogadores, para que a vez volte para a sua equipe.
+- **Com a administração**, quando a etapa espera pelos administradores, como um nome enviado para aprovação; **Depois**, quando depende de uma etapa anterior, como escolher uma campanha antes dos dois vetos; **Opcional**, como a bandeira ou o vice-capitão; e **Em breve**, para o que ninguém precisa fazer ainda.
+
+Enquanto sua equipe tem algo a fazer, as outras páginas do site mostram um banner no topo com o número de tarefas e a próxima delas, e **Ver a lista de tarefas** abre esta aba. Cada capitão ou vice pode fechá-lo no ×, e ele volta quando algo novo estiver esperando. As outras abas são:
 
 | Aba | O que você faz nela |
 |---|---|
@@ -141,6 +151,7 @@ Um único formulário, salvo com o botão **Salvar** no rodapé:
 - **Jogos**: o **dia sugerido** e o **horário sugerido**, só uma sugestão, mostrada na página do campeonato e preenchida quando um capitão propõe uma data (os capitães podem escolher outro dia e outra hora), e se **o Anti-Cheat é obrigatório para todos**, mostrado na página do campeonato, na página de cada série e aos capitães. Os servidores de jogo exigem o Anti-Cheat conforme as [configurações do Anti-Cheat](anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat).
 - **Campanhas**: as campanhas que podem ser escolhidas, vetadas ou sorteadas neste campeonato, pelos capitães ou pela administração. **Só as originais** marca as campanhas que vêm com o jogo. Não marque nenhuma para permitir todas. O mínimo de mapas de cada fase continua valendo, e uma campanha já escolhida para um jogo continua nele.
 - **Imagens**: o **banner**, uma imagem larga como 1920 × 600 mostrada no topo de toda página do campeonato e no cartão dele; o **logo**, uma imagem quadrada como 512 × 512; e a **galeria**, até 12 fotos e artes mostradas no fim da página. Cada uma é um arquivo PNG, JPG, WEBP ou GIF de até 2 MB. Escolha um arquivo só para trocar: salvar sem arquivo mantém a imagem atual. **Remover o banner**, **Remover o logo** e **Remover** embaixo de cada imagem da galeria apagam a imagem ao salvar. Um arquivo que não é uma dessas imagens, um arquivo acima do limite ou mais de 12 imagens na galeria é recusado, e aí nada do formulário é salvo. Os arquivos ficam na pasta de dados do hub, em `branding/championships`, então vão junto com os backups, e cada mudança é registrada no histórico.
+- **Banner do próximo jogo (dias antes)**: quantos dias antes de uma série marcada o [banner do próximo jogo](#o-banner-do-próximo-jogo) aparece no topo de toda página, 3 por padrão, no máximo 30. Só aparece o jogo mais próximo de todos os campeonatos. 0 desliga o banner para este campeonato.
 - **Resultados**: se as partidas do servidor são ligadas sozinhas aos jogos, as **Horas de tolerância** (quantas horas antes ou depois da data da série a partida pode começar, 6 por padrão) e **Encerrar depois de (minutos)** (quanto tempo um jogo em andamento espera por novas estatísticas antes de terminar, 60 por padrão). Veja [Jogos e resultados](#jogos-e-resultados).
 
 ### Regras

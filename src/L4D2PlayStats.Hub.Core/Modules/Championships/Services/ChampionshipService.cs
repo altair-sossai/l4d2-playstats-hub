@@ -127,6 +127,7 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.AntiCheatRequired = form.AntiCheatRequired;
         championship.SuggestedMinute = form.SuggestedMinute is >= 0 and < AppConsts.MinutesPerDay ? form.SuggestedMinute : null;
         championship.SuggestedWeekday = championship.SuggestedMinute != null && form.SuggestedWeekday is { } weekday && Enum.IsDefined(weekday) ? weekday : null;
+        championship.NextGameBannerDays = Math.Clamp(form.NextGameBannerDays, 0, AppConsts.ChampionshipMaxNextGameBannerDays);
         await SetCampaignsAsync(championship, form.CampaignIds, cancellationToken);
         championship.StartsOn = form.StartsOn?.Date;
         championship.EndsOn = form.EndsOn?.Date;

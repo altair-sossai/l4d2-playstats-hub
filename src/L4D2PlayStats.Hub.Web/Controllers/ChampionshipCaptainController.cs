@@ -61,7 +61,7 @@ public class ChampionshipCaptainController(
             Page = page,
             Team = team,
             Captain = team.CaptainCommunityId == Me,
-            Tasks = CaptainTasks.Of(championship, team, clock.UtcNow),
+            Checklist = CaptainChecklist.Of(championship, team, clock.UtcNow),
             Board = Board(page, team, freePage)
         });
     }
@@ -180,6 +180,8 @@ public class ChampionshipCaptainController(
         if (championship == null || team == null)
             return NotFound();
 
-        return await RunAsync<ChampionshipException>(() => ActAsync(championship, team, action), () => Redirect(AdminTabs.Url(ChampionshipUrls.Captain(championship.Slug), tab)));
+        var back = AdminTabs.Active(Request.HasFormContentType ? Request.Form[AppConsts.AdminTabQuery].ToString() : null, tab, AppConsts.ChampionshipCaptainTasksTab, AppConsts.ChampionshipCaptainTeamTab, AppConsts.ChampionshipCaptainDraftTab, AppConsts.ChampionshipCaptainSeriesTab);
+
+        return await RunAsync<ChampionshipException>(() => ActAsync(championship, team, action), () => Redirect(AdminTabs.Url(ChampionshipUrls.Captain(championship.Slug), back)));
     }
 }

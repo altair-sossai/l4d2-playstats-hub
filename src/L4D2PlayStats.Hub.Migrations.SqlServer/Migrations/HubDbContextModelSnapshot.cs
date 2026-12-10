@@ -527,6 +527,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int>("NextGameBannerDays")
+                        .HasColumnType("int");
+
                     b.Property<int>("PlayersPerGame")
                         .HasColumnType("int");
 

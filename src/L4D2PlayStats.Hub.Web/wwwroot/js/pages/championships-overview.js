@@ -1,6 +1,26 @@
 var championshipsOverviewConfig = JSON.parse(document.getElementById("championships-overview-config").textContent);
 
 $(function () {
+    function openRequestedSeries() {
+        var id;
+
+        try {
+            id = new URLSearchParams(window.location.search).get(championshipsOverviewConfig.values.seriesQuery);
+        } catch (e) {
+            return;
+        }
+
+        if (!id || !/^\d+$/.test(id))
+            return;
+
+        var $trigger = $('[data-details="#series-details-' + id + '"]').first();
+
+        if ($trigger.length > 0)
+            $trigger.trigger('click');
+    }
+
+    openRequestedSeries();
+
     var $countdowns = $('[data-countdown]');
 
     if ($countdowns.length === 0)

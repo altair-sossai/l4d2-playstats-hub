@@ -1,0 +1,93 @@
+@model (ChampionshipPageModel Page, ChampionshipSeries Series)
+@inject ICampaignImageService Images
+@{
+    var owner = Model.Page;
+    var series = Model.Series;
+    var championship = owner.Championship;
+    var stage = owner.StageOf(series);
+    var round = series.ThirdPlace ? L["Third place"].Value : ChampionshipTexts.Round(L, stage, series.Round, owner.Rounds(stage));
+    var live = series.Games.Any(game => game.IsInProgress);
+    var started = series.Games.Any(game => game.IsPlayed || game.IsInProgress);
+    var progress = owner.Progress(series);
+    var current = series.Games.OrderBy(game => game.Number).FirstOrDefault(game => game.IsInProgress) ?? series.Games.OrderBy(game => game.Number).FirstOrDefault(game => !game.IsPlayed);
+    var cover = owner.CampaignName(current?.CampaignId) ?? series.Games.OrderBy(game => game.Number).Select(game => owner.CampaignName(game.CampaignId)).FirstOrDefault(name => name != null);
+    var url = $"{owner.Url}/series/{series.Id}";
+    var title = $"{owner.TeamName(series.TeamAId)} × {owner.TeamName(series.TeamBId)}";
+    var scheduled = series.ScheduledAtUtc;
+    var left = scheduled == null ? TimeSpan.Zero : owner.Countdown(series);
+}
+
+<section class="championship-section next-game-section" id="next-game">
+    <div class="next-game @(live ? "next-game-live" : null) @(cover != null ? "has-cover" : null)">
+        @if (cover != null)
+        {
+            <img class="next-game-cover" src="@Images.Url(cover)" alt=""/>
+        }
+        <div class="next-game-shade"></div>
+        <div class="next-game-content">
+            <div class="next-game-kicker">
+                @if (live)
+                {
+                    <span class="next-game-tag next-game-tag-live"><span class="championship-live-dot"></span> @L["Being played now"]</span>
+                }
+                else
+                {
+                    <span class="next-game-tag"><span class="glyphicon glyphicon-fire"></span> @L["Next game"]</span>
+                }
+                <span class="next-game-stage">@stage.Name · @round@(series.BestOf > 1 ? $" · {L["Best of {0}", series.BestOf].Value}" : "")</span>
+            </div>
+
+            <button type="button" class="next-game-teams" data-details="#series-details-@series.Id" data-details-title="@title" data-details-wide aria-label="@L["See the teams, their players and the dates of {0}", title]">
+                <span class="next-game-team">
+                    @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, series.TeamAId, false))
+                    <strong>@owner.TeamName(series.TeamAId)</strong>
+                </span>
+                <span class="next-game-versus">
+                    @if (started)
+                    {
+                        <span class="next-game-score">@progress.WinsA<small>×</small>@progress.WinsB</span>
+                    }
+                    else
+                    {
+                        <span class="next-game-vs">@L["vs"]</span>
+                    }
+                </span>
+                <span class="next-game-team">
+                    @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, series.TeamBId, false))
+                    <strong>@owner.TeamName(series.TeamBId)</strong>
+                </span>
+            </button>
+
+            @if (scheduled != null)
+            {
+                <div class="next-game-when"><span class="glyphicon glyphicon-calendar"></span> @Display.WeekdayDateTime(scheduled.Value, owner.TimeZone)</div>
+                @if (!live && scheduled > owner.NowUtc)
+                {
+                    <div class="championship-countdown next-game-countdown" data-countdown="@DateTime.SpecifyKind(scheduled.Value, DateTimeKind.Utc).ToString("o", CultureInfo.InvariantCulture)" role="timer">
+                        <span><strong data-countdown-days>@left.Days.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Days"]</small></span>
+                        <span><strong data-countdown-hours>@left.Hours.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Hours"]</small></span>
+                        <span><strong data-countdown-minutes>@left.Minutes.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Minutes"]</small></span>
+                        <span><strong data-countdown-seconds>@left.Seconds.ToString("00", CultureInfo.InvariantCulture)</strong><small>@L["Seconds"]</small></span>
+                    </div>
+                }
+            }
+
+            @await Html.PartialAsync("_SeriesMaps", (owner, series))
+
+            <div class="next-game-actions">
+                <button type="button" class="btn btn-primary" data-details="#series-details-@series.Id" data-details-title="@title" data-details-wide>
+                    <span class="glyphicon glyphicon-user"></span> @L["Teams and players"]
+                </button>
+                <a class="btn btn-default" href="@url"><span class="glyphicon glyphicon-list-alt"></span> @L["Series page"]</a>
+                @if (scheduled != null && !series.Finished)
+                {
+                    <a class="btn btn-default" href="@url/calendar.ics"><span class="glyphicon glyphicon-calendar"></span> @L["Add to calendar"]</a>
+                }
+                @if (!string.IsNullOrWhiteSpace(championship.StreamUrl))
+                {
+                    <a class="btn btn-danger" href="@championship.StreamUrl" target="_blank" rel="noopener"><span class="glyphicon glyphicon-facetime-video"></span> @L["Watch live"]</a>
+                }
+            </div>
+        </div>
+    </div>
+</section>

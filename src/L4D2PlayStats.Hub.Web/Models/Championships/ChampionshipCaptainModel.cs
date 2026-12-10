@@ -9,10 +9,19 @@ public class ChampionshipCaptainModel
     public required ChampionshipPageModel Page { get; init; }
     public required ChampionshipTeam Team { get; init; }
     public required bool Captain { get; init; }
-    public required List<ChampionshipCaptainTask> Tasks { get; init; }
+    public required List<ChampionshipChecklistGroup> Checklist { get; init; }
     public required ChampionshipDraftBoardModel Board { get; init; }
 
+    public List<ChampionshipCaptainTask> Tasks => Checklist.SelectMany(group => group.Items).Where(item => item.Task != null).Select(item => item.Task!).ToList();
+
     public Championship Championship => Page.Championship;
+
+    public List<long> Leaders(int? teamId)
+    {
+        var team = Page.Team(teamId);
+
+        return team == null ? [] : new[] { team.CaptainCommunityId, team.ViceCaptainCommunityId }.OfType<long>().Distinct().ToList();
+    }
 
     public string Url => ChampionshipUrls.Captain(Championship.Slug);
 
