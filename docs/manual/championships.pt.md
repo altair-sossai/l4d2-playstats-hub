@@ -32,26 +32,26 @@ O módulo Campeonatos organiza campeonatos disputados nos servidores de jogo da 
 
 ![A página de campeonatos](../images/pt/championships.webp)
 
-**Campeonatos** no menu mostra cada campeonato em um cartão com o banner, o logo, o status, as equipes, os jogadores e a data de início: os em andamento no topo, em cartões maiores, e abaixo o histórico dos finalizados e cancelados, com o campeão de cada um. Um campeonato sem banner ganha um fundo colorido, e um sem logo mostra as iniciais. Um campeonato em rascunho não aparece: só os administradores o veem.
+**Campeonatos** no menu mostra cada campeonato em um cartão com o banner, o logo, o status, as equipes, os jogadores e a data de início: os em andamento no topo, em cartões maiores, e abaixo o histórico dos finalizados e cancelados, com o campeão de cada um. Um campeonato em andamento também mostra a fase atual com quantas séries foram jogadas e o próximo jogo com as bandeiras e a data. Um campeonato sem banner ganha uma faixa colorida baixa em vez de uma imagem alta. Um campeonato sem banner ganha um fundo colorido, e um sem logo mostra as iniciais. Um campeonato em rascunho não aparece: só os administradores o veem.
 
 ### A página de um campeonato
 
 ![A página de um campeonato](../images/pt/championship.webp)
 
-Cada campeonato tem seu endereço, como `/championships/copa-2027`. Toda página do campeonato começa com o banner, o logo, o nome, o status e as datas, seguidos das abas.
+Cada campeonato tem seu endereço, como `/championships/copa-2027`. Toda página do campeonato começa com o banner, o logo, o nome, o status e as datas, seguidos das abas. No celular as abas internas mostram um cabeçalho mais curto, sem o caminho, e as abas ficam em uma linha que rola para o lado e gruda no topo da tela. O banner do próximo jogo não aparece em nenhuma página do próprio campeonato.
 
 A primeira aba, **Visão geral**, é a página do campeonato em si. Ela abre com o **próximo jogo**, feito para ser visto primeiro no celular: as equipes com as bandeiras, a fase, a rodada e a melhor de, a data com uma contagem regressiva (ou **Jogando agora** e o placar enquanto é jogado), e um cartão por jogo com a imagem da campanha, quem a escolheu (**Escolha de Equipe A**, **Sorteada pelo site**, o desempate **Sorteada depois das duas escolhas** e depois **Sorteada pelo site, jogada só se precisar**, ou **A definir**), o jogo sendo jogado ou o próximo, o vencedor de cada jogo jogado e as campanhas vetadas. **Equipes e jogadores** abre a janela da série, e **Página da série**, **Adicionar à agenda** e **Assistir ao vivo** (quando há transmissão) ficam ao lado. Depois vêm os outros jogos marcados e os últimos resultados (**Todos os jogos** abre a aba Jogos), e o resto da página, lido de cima para baixo:
 
-1. **Sobre**: a descrição e os dados principais: as datas, o número de equipes e de participantes (com as vagas, quando há limite), o tamanho de cada jogo, como 4 contra 4, a formação das equipes e o modo de jogo.
+1. **Sobre**: a descrição e uma lista curta com o que o cabeçalho não mostra: as datas (quando definidas), as vagas (quando há limite), o tamanho de cada jogo, como 4 contra 4, a formação das equipes, o modo de jogo, o horário sugerido e o Anti-Cheat.
 2. **Inscrições**, quando o campeonato aceita pedidos para participar: veja [Pedindo para participar](#pedindo-para-participar).
 3. **Onde assistir**: botões para a transmissão e os vídeos, quando a administração informou os links.
-4. **Equipes**: cada equipe com todos os jogadores, com o capitão e o vice marcados. **Elencos** abre a aba Equipes.
+4. **Equipes**: cada equipe em um cartão com a bandeira ao lado dos jogadores, duas por linha no computador. O capitão tem uma estrela cheia e o vice uma estrela vazada, com o nome ao passar o mouse e uma legenda embaixo das equipes. **Elencos** abre a aba Equipes.
 5. **Participantes**: a foto e o nome de cada jogador do campeonato, cada um com o link para a página do jogador, enquanto algum jogador ainda está sem equipe.
-6. **Formato**: cada fase em ordem, com o tipo, os grupos, a melhor de e a regra das campanhas, se está finalizada, em andamento, a seguir ou depois, e quantas séries foram jogadas.
+6. **Formato**: cada fase em ordem, com os grupos, a melhor de e a regra das campanhas, se está finalizada, em andamento, a seguir ou depois, e uma linha do tempo das rodadas: verde quando terminou, laranja enquanto é jogada e cinza depois, cada uma com quantas séries foram jogadas e o prazo.
 7. **Pódio**: o campeão, o vice e o terceiro lugar, quando o campeonato terminou.
 8. **Galeria**: as fotos e artes do campeonato; um clique abre cada uma em tamanho grande.
 
-Depois que uma fase de mata-mata é montada, a **Chave** vem logo depois dos jogos, antes de Sobre: cada rodada lado a lado (uma embaixo da outra no celular), cada série com as equipes, o placar quando começa e a data, **Data a combinar** com o prazo, **Folga** ou **Aguardando as equipes**, e uma vaga ainda indefinida diz de onde vem a equipe, como **Vencedor de Equipe C × Equipe B**. Um clique em uma série abre uma janela com as duas equipes e os jogadores, quem joga contra quem, a data e os mesmos cartões dos jogos, com **Página da série** e **Adicionar à agenda**. Abaixo vêm Onde assistir e Equipes, e Sobre desce para depois das equipes.
+Depois que uma fase de mata-mata é montada, a **Chave** vem logo depois dos jogos, antes de Sobre: cada rodada lado a lado (uma embaixo da outra no celular), cada série com as equipes, o placar quando começa e a data, **Data a combinar** com o prazo, **Folga** ou **Aguardando as equipes**, e uma vaga ainda indefinida diz de onde vem a equipe, como **Vencedor de Equipe C × Equipe B**. Um clique em uma série abre uma janela com a rodada e a data, as duas bandeiras com o placar da série, os mesmos cartões dos jogos e, embaixo, os jogadores das duas equipes lado a lado, com **Página da série** e **Adicionar à agenda**. Abaixo vêm Onde assistir e Equipes, e Sobre desce para depois das equipes.
 
 #### O banner do próximo jogo
 
@@ -61,13 +61,13 @@ Uma seção sem nada para mostrar fica de fora. As outras abas vão mais a fundo
 
 | Aba | O que mostra |
 |---|---|
-| Regras | As regras escritas pela administração, no idioma da página quando há tradução. |
-| Equipes | Cada equipe com bandeira, capitão, vice e jogadores, com as horas de Left 4 Dead 2 de cada um. |
+| Regras | **Como funciona**, escrito pelo site a partir das configurações: o tamanho de cada jogo, a formação das equipes, o Anti-Cheat e, para cada fase, o tipo, a melhor de, os grupos, os vetos, a regra das campanhas, a disputa de terceiro lugar e os pontos. Abaixo vêm as regras escritas pela administração, no idioma da página quando há tradução. |
+| Equipes | Cada equipe com bandeira, capitão e vice (as estrelas) e jogadores, com as horas de Left 4 Dead 2 de cada um; **—** quer dizer que as horas são privadas na Steam. Os cartões de uma linha ficam com a mesma altura, mesmo com um nome de equipe longo. |
 | Draft | A ordem dos capitães e cada escolha, quando as equipes foram formadas por draft, roleta ou potes. Durante um draft em serpentina ou em linha ela é ao vivo: uma marca vermelha **Acontecendo em tempo real**, a equipe escolhendo agora e a próxima com seus capitães, as próximas escolhas, cada equipe com seus jogadores e vagas abertas, os jogadores ainda livres e as escolhas feitas, tudo atualizado sozinho a cada escolha de um capitão, sem precisar recarregar. |
 | Classificação | A tabela de cada fase de pontos corridos e de cada grupo, com as equipes que avançam para a próxima fase marcadas em verde. |
 | Chave | A chave de cada fase de mata-mata, rodada a rodada, com a disputa de terceiro lugar quando existe, nos mesmos cartões da visão geral (um embaixo do outro no celular). Um clique em uma série abre a janela dela com as equipes, os jogadores, a data e as campanhas. |
 | Jogos | Todas as séries por fase e rodada, com a data, o prazo e o resultado, nos mesmos cartões; um clique abre a janela da série. |
-| Estatísticas | As séries e os jogos vencidos por cada equipe, e os números de cada jogador nos jogos ligados a partidas do servidor: MVPs, dano SI, comuns, skeets, levels, crowns, dano no Tank e mortes. |
+| Estatísticas | Para cada equipe as séries com vitória (V), empate (E, só quando há empates) e derrota (D), os jogos ganhos e perdidos e o saldo de pontos, tudo visível no celular, e no computador também os pontos feitos e sofridos, e os números de cada jogador nos jogos ligados a partidas do servidor: MVPs, dano SI, comuns, skeets, levels, crowns, dano no Tank e mortes. |
 
 Uma aba só aparece quando tem algo a mostrar.
 

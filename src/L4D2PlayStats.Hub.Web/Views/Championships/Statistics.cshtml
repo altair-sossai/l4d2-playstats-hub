@@ -3,6 +3,7 @@
     ViewData["PageMetadata"] = new PageMetadata { Title = $"{L["Statistics"].Value} - {Model.Championship.Name}", Description = L["Statistics of the players and teams of {0}.", Model.Championship.Name] };
     var stats = Model.Statistics;
     var teamRows = Model.TeamRecords;
+    var draws = teamRows.Any(row => row.Draws > 0);
 }
 
 @section Styles {
@@ -15,42 +16,42 @@
 <div class="panel panel-default">
     <div class="panel-heading"><h3 class="panel-title">@L["Teams"]</h3></div>
     <div class="championship-table">
-        <table class="table table-condensed table-hover">
+        <table class="table table-condensed table-hover championship-team-records">
             <thead>
             <tr>
                 <th>@L["Team"]</th>
-                <th class="text-center" title="@L["Series won, drawn and lost"]">@L["Series"]</th>
-                <th class="text-center hide-mobile" title="@L["Games won and lost"]">@L["Games"]</th>
+                <th class="text-center">@L["Series"]</th>
+                <th class="text-center">@L["Games"]</th>
+                <th class="text-center">@L["Balance"]</th>
                 <th class="text-center hide-mobile">@L["Points scored"]</th>
                 <th class="text-center hide-mobile">@L["Points conceded"]</th>
-                <th class="details-cell"></th>
             </tr>
             </thead>
             <tbody>
             @foreach (var row in teamRows)
             {
+                var balance = row.Scored - row.Conceded;
+
                 <tr>
                     <td>@await Html.PartialAsync("_ChampionshipTeamName", (Model, (int?)row.Team.Id))</td>
-                    <td class="text-center">@row.Wins - @row.Draws - @row.Losses</td>
-                    <td class="text-center hide-mobile">@row.GameWins - @row.GameLosses</td>
+                    <td class="text-center text-nowrap">
+                        <span class="record-pill record-win" title="@L["Series won"]">@L["{0} W", row.Wins]</span>
+                        @if (draws)
+                        {
+                            <span class="record-pill record-draw" title="@L["Series drawn"]">@L["{0} D", row.Draws]</span>
+                        }
+                        <span class="record-pill record-loss" title="@L["Series lost"]">@L["{0} L", row.Losses]</span>
+                    </td>
+                    <td class="text-center text-nowrap" title="@L["Games won and lost"]">@row.GameWins-@row.GameLosses</td>
+                    <td class="text-center text-nowrap record-balance @(balance > 0 ? "record-up" : balance < 0 ? "record-down" : null)">@(balance > 0 ? "+" : "")@balance.ToString("N0", CultureInfo.CurrentCulture)</td>
                     <td class="text-center hide-mobile">@row.Scored.ToString("N0", CultureInfo.CurrentCulture)</td>
                     <td class="text-center hide-mobile">@row.Conceded.ToString("N0", CultureInfo.CurrentCulture)</td>
-                    <td class="details-cell">
-                        @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"team-statistics-{row.Team.Id}", row.Team.Name))
-                        <template id="team-statistics-@row.Team.Id">@await Html.PartialAsync("_DetailsList", new[]
-                        {
-                            new DetailsRow(L["Series won, drawn and lost"].Value, $"{row.Wins} - {row.Draws} - {row.Losses}"),
-                            new DetailsRow(L["Games won and lost"].Value, $"{row.GameWins} - {row.GameLosses}"),
-                            new DetailsRow(L["Points scored"].Value, row.Scored.ToString("N0", CultureInfo.CurrentCulture)),
-                            new DetailsRow(L["Points conceded"].Value, row.Conceded.ToString("N0", CultureInfo.CurrentCulture))
-                        })</template>
-                    </td>
                 </tr>
             }
             </tbody>
         </table>
     </div>
-    <div class="panel-footer small text-muted">@L["Series"]: @L["won - drawn - lost"]. @L["Games"]: @L["won - lost"].</div>
+    <div class="panel-footer small text-muted">@L["Series won (W), drawn (D) and lost (L), games won and lost, and the balance of points scored minus points conceded."]</div>
 </div>
 
 <div class="panel panel-default">

@@ -1,7 +1,6 @@
 @model ChampionshipPageModel
 @{
     var championship = Model.Championship;
-    var teams = Model.Teams;
     var participants = Model.Participants;
     var places = championship.MaxParticipants;
 }
@@ -12,27 +11,20 @@
         <p class="championship-lead">@championship.Description</p>
     }
     <dl class="championship-facts">
-        <div class="championship-fact">
-            <dt><span class="glyphicon glyphicon-calendar"></span> @L["Dates"]</dt>
-            <dd>
-                @if (championship.StartsOn != null)
-                {
-                    @championship.StartsOn.Value.ToString("d", CultureInfo.CurrentCulture)@(championship.EndsOn != null ? $" – {championship.EndsOn.Value.ToString("d", CultureInfo.CurrentCulture)}" : "")
-                }
-                else
-                {
-                    @L["To be announced"]
-                }
-            </dd>
-        </div>
-        <div class="championship-fact">
-            <dt><span class="glyphicon glyphicon-flag"></span> @L["Teams"]</dt>
-            <dd>@teams.Count.ToString("N0", CultureInfo.CurrentCulture)</dd>
-        </div>
-        <div class="championship-fact">
-            <dt><span class="glyphicon glyphicon-user"></span> @L["Participants"]</dt>
-            <dd>@(places != null ? L["{0} of {1}", participants.Count, places.Value].Value : participants.Count.ToString("N0", CultureInfo.CurrentCulture))</dd>
-        </div>
+        @if (championship.StartsOn != null)
+        {
+            <div class="championship-fact">
+                <dt><span class="glyphicon glyphicon-calendar"></span> @L["Dates"]</dt>
+                <dd>@championship.StartsOn.Value.ToString("d", CultureInfo.CurrentCulture)@(championship.EndsOn != null ? $" – {championship.EndsOn.Value.ToString("d", CultureInfo.CurrentCulture)}" : "")</dd>
+            </div>
+        }
+        @if (places != null)
+        {
+            <div class="championship-fact">
+                <dt><span class="glyphicon glyphicon-user"></span> @L["Participants"]</dt>
+                <dd>@L["{0} of {1}", participants.Count, places.Value]</dd>
+            </div>
+        }
         <div class="championship-fact">
             <dt><span class="glyphicon glyphicon-transfer"></span> @L["Games"]</dt>
             <dd>@L["{0} vs {0}", championship.PlayersPerGame]</dd>

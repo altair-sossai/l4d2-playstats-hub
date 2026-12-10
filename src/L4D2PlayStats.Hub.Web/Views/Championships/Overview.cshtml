@@ -264,10 +264,9 @@
             @foreach (var stage in Model.Stages)
             {
                 var state = Model.StageState(stage);
-                var finished = stage.Series.Count(series => series.Finished && !series.Bye);
-                var total = stage.Series.Count(series => !series.Bye);
-                var percent = total == 0 ? 0 : finished * 100 / total;
                 var link = stage.IsKnockout ? AppConsts.ChampionshipBracketTab : AppConsts.ChampionshipStandingsTab;
+                var type = ChampionshipTexts.StageType(L, stage.Type);
+                var stageRounds = Model.Rounds(stage);
 
                 <li class="championship-stage state-@state.ToString().ToLowerInvariant()">
                     <span class="championship-stage-number">@stage.Order</span>
@@ -278,12 +277,15 @@
                                 <span class="label @ChampionshipTexts.StageStateLabel(state)">@ChampionshipTexts.StageState(L, state)</span>
                             </div>
                             <div class="small">
-                                @ChampionshipTexts.StageType(L, stage.Type)
+                                @if (!string.Equals(type, stage.Name, StringComparison.CurrentCultureIgnoreCase))
+                                {
+                                    <text>@type · </text>
+                                }
                                 @if (!stage.IsKnockout && stage.GroupCount > 1)
                                 {
-                                    <text> · @L["{0} groups", stage.GroupCount]</text>
+                                    <text>@L["{0} groups", stage.GroupCount] · </text>
                                 }
-                                · @L["Best of {0}", stage.BestOf]
+                                @L["Best of {0}", stage.BestOf]
                                 @if (stage.IsKnockout && stage.FinalBestOf != stage.BestOf)
                                 {
                                     <text> · @L["final best of {0}", stage.FinalBestOf]</text>
@@ -296,12 +298,27 @@
                             <div class="small text-muted">@ChampionshipTexts.CampaignRule(L, stage.CampaignRule)</div>
                             @if (stage.Generated)
                             {
-                                <div class="championship-stage-progress">
-                                    <div class="progress">
-                                        <div class="progress-bar @(state == ChampionshipStageState.Finished ? "progress-bar-success" : null)" role="progressbar" aria-valuenow="@percent" aria-valuemin="0" aria-valuemax="100" style="width: @percent%"></div>
-                                    </div>
-                                    <a class="small" href="@url/@link">@L["{0} of {1} series", finished, total]</a>
-                                </div>
+                                <ol class="championship-rounds">
+                                    @foreach (var round in ChampionshipStages.Schedule(stage).Where(series => !series.ThirdPlace).GroupBy(series => series.Round))
+                                    {
+                                        var done = round.Count(series => series.Finished);
+                                        var count = round.Count();
+                                        var started = done > 0 || round.Any(series => series.Games.Any(game => game.IsPlayed || game.IsInProgress));
+                                        var roundState = done == count ? "done" : started ? "now" : "later";
+                                        var deadline = round.Select(series => series.DeadlineUtc).FirstOrDefault(value => value != null);
+
+                                        <li class="championship-round championship-round-@roundState">
+                                            <a href="@url/@link">@ChampionshipTexts.Round(L, stage, round.Key, stageRounds)</a>
+                                            <small>
+                                                @L["{0} of {1} series", done, count]
+                                                @if (deadline != null && roundState != "done")
+                                                {
+                                                    <text> · @L["Until {0}", Display.DateTime(deadline.Value, Model.TimeZone)]</text>
+                                                }
+                                            </small>
+                                        </li>
+                                    }
+                                </ol>
                             }
                         </div>
                     </div>

@@ -1,10 +1,13 @@
 @model ChampionshipSummary
+@inject ISiteClock SiteClock
 @{
     var banner = ChampionshipUrls.Image(Model.Id, Model.BannerImage);
     var logo = ChampionshipUrls.Image(Model.Id, Model.LogoImage);
+    var next = Model.NextGame;
+    var zone = next != null ? await SiteClock.ZoneAsync() : null;
 }
 
-<a class="panel panel-default championship-card status-@Model.Status.ToString().ToLowerInvariant()" href="@ChampionshipUrls.Page(Model.Slug)" style="--championship-hue: @ChampionshipBadges.Hue(Model.Id)">
+<a class="panel panel-default championship-card status-@Model.Status.ToString().ToLowerInvariant() @(banner == null ? "no-banner" : null)" href="@ChampionshipUrls.Page(Model.Slug)" style="--championship-hue: @ChampionshipBadges.Hue(Model.Id)">
     <span class="championship-card-banner">
         @if (banner != null)
         {
@@ -42,5 +45,26 @@
                 <span><span class="glyphicon glyphicon-calendar"></span> @Model.StartsOn.Value.ToString("d", CultureInfo.CurrentCulture)</span>
             }
         </span>
+        @if (Model.CurrentStage != null && Model.CurrentStageTotal > 0)
+        {
+            <span class="championship-card-progress">
+                <small>@Model.CurrentStage</small>
+                <span class="championship-card-bar"><span style="width: @(Model.CurrentStageDone * 100 / Model.CurrentStageTotal)%"></span></span>
+                <small>@L["{0} of {1} series", Model.CurrentStageDone, Model.CurrentStageTotal]</small>
+            </span>
+        }
+        @if (next != null)
+        {
+            <span class="championship-card-next">
+                <small>@L["Next game"] · @Display.WeekdayDateTime(next.ScheduledAtUtc, zone!)</small>
+                <span class="championship-card-next-teams">
+                    @await Html.PartialAsync("_TeamFlag", (next.TeamAId, next.TeamA, next.FlagA))
+                    <span>@next.TeamA</span>
+                    <span class="championship-card-vs">@L["vs"]</span>
+                    <span>@next.TeamB</span>
+                    @await Html.PartialAsync("_TeamFlag", (next.TeamBId, next.TeamB, next.FlagB))
+                </span>
+            </span>
+        }
     </span>
 </a>

@@ -1,6 +1,5 @@
 @using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers
 @using L4D2PlayStats.Hub.Web.Infrastructure.InGame
-@using Microsoft.AspNetCore.Html
 @inject L4D2PlayStats.Hub.Core.Infrastructure.Contracts.IClock Clock
 @inject IDraftBannerService Banners
 @inject L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts.IChampionshipCaptainService Captains
@@ -19,7 +18,7 @@
         .ToList();
     var next = await Banners.NextGameAsync(Context.RequestAborted);
 
-    if (next != null && string.Equals(path.TrimEnd('/'), ChampionshipUrls.Page(next.Slug), StringComparison.OrdinalIgnoreCase))
+    if (next != null && ChampionshipUrls.IsWithin(path, next.Slug))
         next = null;
 
     if (drafts.Count == 0 && captainTeams.Count == 0 && next == null)
@@ -84,9 +83,9 @@
             <span>@time</span>
         </div>
         <div class="next-game-banner-match">
-            <span class="next-game-banner-team team-a">@NextFlag(next.TeamAId, next.TeamA, next.FlagA)<span class="next-game-banner-name">@next.TeamA</span></span>
+            <span class="next-game-banner-team team-a">@await Html.PartialAsync("_TeamFlag", (next.TeamAId, next.TeamA, next.FlagA))<span class="next-game-banner-name">@next.TeamA</span></span>
             <span class="next-game-banner-vs">@L["vs"]</span>
-            <span class="next-game-banner-team team-b">@NextFlag(next.TeamBId, next.TeamB, next.FlagB)<span class="next-game-banner-name">@next.TeamB</span></span>
+            <span class="next-game-banner-team team-b">@await Html.PartialAsync("_TeamFlag", (next.TeamBId, next.TeamB, next.FlagB))<span class="next-game-banner-name">@next.TeamB</span></span>
         </div>
         <div class="next-game-banner-info"><span class="glyphicon glyphicon-calendar"></span> @day · @next.Championship</div>
         <span class="btn btn-primary next-game-banner-button">
@@ -99,12 +98,3 @@
 <script type="application/json" id="draft-banner-config">{ "values": { "hiddenMilliseconds": @Json.Serialize((long)TimeSpan.FromHours(AppConsts.DraftBannerHiddenHours).TotalMilliseconds), "nextGameHiddenMilliseconds": @Json.Serialize((long)TimeSpan.FromHours(AppConsts.NextGameBannerHiddenHours).TotalMilliseconds) } }</script>
 <script src="~/js/pages/draft-banner.js" asp-append-version="true"></script>
 
-@functions {
-    private IHtmlContent NextFlag(int teamId, string name, string? flag)
-    {
-        if (flag != null)
-            return new HtmlString($"<img src=\"{System.Net.WebUtility.HtmlEncode(ChampionshipUrls.Flag(teamId, flag))}\" alt=\"\" class=\"championship-team-badge\"/>");
-
-        return new HtmlString($"<span class=\"championship-team-badge\" style=\"--championship-hue: {ChampionshipBadges.Hue(teamId)}\">{System.Net.WebUtility.HtmlEncode(ChampionshipBadges.Initials(name, null))}</span>");
-    }
-}

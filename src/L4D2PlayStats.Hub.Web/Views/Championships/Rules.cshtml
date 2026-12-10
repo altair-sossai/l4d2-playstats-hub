@@ -1,5 +1,6 @@
 @model ChampionshipPageModel
 @{
+    var rules = Model.Rules(CultureInfo.CurrentUICulture.Name);
     ViewData["PageMetadata"] = new PageMetadata { Title = $"{L["Rules"].Value} - {Model.Championship.Name}", Description = L["Rules of {0}.", Model.Championship.Name] };
 }
 
@@ -9,8 +10,16 @@
 
 @await Html.PartialAsync("_Header", Model)
 
-<div class="panel panel-default">
-    <div class="panel-body championship-rules">
-        @ChampionshipMarkdown.Render(Model.Rules(CultureInfo.CurrentUICulture.Name))
+@if (Model.Stages.Count > 0)
+{
+    @await Html.PartialAsync("_RulesSummary", Model)
+}
+
+@if (!string.IsNullOrWhiteSpace(rules))
+{
+    <div class="panel panel-default">
+        <div class="panel-body championship-rules">
+            @ChampionshipMarkdown.Render(rules)
+        </div>
     </div>
-</div>
+}

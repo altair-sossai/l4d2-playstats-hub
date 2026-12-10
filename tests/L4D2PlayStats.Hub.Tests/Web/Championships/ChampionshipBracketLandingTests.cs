@@ -85,5 +85,23 @@ public class ChampionshipBracketLandingTests
             Assert.Contains("/js/pages/championships-overview.js", page);
             Assert.DoesNotContain("class=\"championship-series ", page);
         }
+
+        var rules = await visitor.GetStringAsync($"/championships/{slug}/rules");
+
+        Assert.Contains("class=\"panel panel-info championship-rules-summary\"", rules);
+        Assert.Contains("How it works", rules);
+        Assert.Contains($"href=\"/championships/{slug}/rules\"", landing);
+
+        var statistics = await visitor.GetStringAsync($"/championships/{slug}/statistics");
+
+        Assert.Contains("class=\"record-pill record-win\"", statistics);
+        Assert.Contains("record-balance", statistics);
+        Assert.DoesNotContain("team-statistics-", statistics);
+
+        var teams = await visitor.GetStringAsync($"/championships/{slug}/teams");
+
+        Assert.Contains("title=\"Hours hidden on Steam\"", teams);
+        Assert.Contains("class=\"championship-teams\"", teams);
+        Assert.Contains("championship-role-legend", teams);
     }
 }

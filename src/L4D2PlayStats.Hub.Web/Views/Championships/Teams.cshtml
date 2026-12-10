@@ -41,9 +41,13 @@
                     <li class="list-group-item championship-player">
                         @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(member.CommunityId, DisplayNames.Apply(member.CommunityId, Model.PlayerName(member.CommunityId))))
                         @await Html.PartialAsync("_ChampionshipRole", (team, member.CommunityId))
-                        @if (hours != null)
+                        @if (hours is > 0)
                         {
-                            <small class="text-muted pull-right">@L["{0} h", hours.Value.ToString("N0", CultureInfo.CurrentCulture)]</small>
+                            <small class="text-muted pull-right championship-hours" title="@L["Hours of Left 4 Dead 2 on Steam"]"><span class="glyphicon glyphicon-time"></span> @L["{0} h", hours.Value.ToString("N0", CultureInfo.CurrentCulture)]</small>
+                        }
+                        else
+                        {
+                            <small class="text-muted pull-right championship-hours" title="@L["Hours hidden on Steam"]" data-toggle="tooltip" data-placement="left">—</small>
                         }
                     </li>
                 }

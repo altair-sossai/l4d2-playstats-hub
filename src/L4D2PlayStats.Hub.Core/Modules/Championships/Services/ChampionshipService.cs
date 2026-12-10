@@ -33,7 +33,7 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
     {
         var query = dbContext.Championships.AsNoTracking().Where(championship => championship.Status != ChampionshipStatus.Draft && championship.Status != ChampionshipStatus.Finished && championship.Status != ChampionshipStatus.Cancelled);
 
-        return (await Summaries(query, cancellationToken))
+        return (await Summaries(query, clock.UtcNow, cancellationToken))
             .OrderByDescending(summary => summary.StartsOn ?? summary.CreatedAtUtc)
             .ThenByDescending(summary => summary.Id)
             .ToList();
@@ -42,12 +42,12 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
     private async Task<Page<ChampionshipSummary>> PageOfAsync(IQueryable<Championship> ordered, int page, int size, CancellationToken cancellationToken)
     {
         var ids = await ordered.Select(championship => championship.Id).ToPageAsync(page, size, cancellationToken);
-        var summaries = (await Summaries(dbContext.Championships.AsNoTracking().Where(championship => ids.Items.Contains(championship.Id)), cancellationToken)).ToDictionary(summary => summary.Id);
+        var summaries = (await Summaries(dbContext.Championships.AsNoTracking().Where(championship => ids.Items.Contains(championship.Id)), clock.UtcNow, cancellationToken)).ToDictionary(summary => summary.Id);
 
         return ids.Map(id => summaries[id]);
     }
 
-    private static async Task<List<ChampionshipSummary>> Summaries(IQueryable<Championship> source, CancellationToken cancellationToken)
+    private static async Task<List<ChampionshipSummary>> Summaries(IQueryable<Championship> source, DateTime nowUtc, CancellationToken cancellationToken)
     {
         var query = source
             .Include(championship => championship.Teams)
@@ -64,15 +64,37 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
             {
                 var podium = ChampionshipPodiums.Final(championship);
                 var names = championship.Teams.ToDictionary(team => team.Id, team => team.Name);
+                var running = championship.Status == ChampionshipStatus.Running;
+                var stage = running ? championship.Stages.OrderBy(item => item.Order).FirstOrDefault(item => item.Generated && item.Series.Any(series => !series.Bye && !series.Finished)) : null;
+                var played = stage?.Series.Where(series => !series.Bye).ToList() ?? [];
 
                 return new ChampionshipSummary(championship.Id, championship.Name, championship.Slug, championship.Description, championship.Status, championship.StartsOn, championship.EndsOn,
                     championship.Teams.Count, championship.Participants.Count,
                     podium.Champion == null ? null : names.GetValueOrDefault(podium.Champion.Value),
                     podium.RunnerUp == null ? null : names.GetValueOrDefault(podium.RunnerUp.Value),
                     championship.CreatedAtUtc, championship.BannerImage, championship.LogoImage,
-                    podium.Champion, championship.Teams.FirstOrDefault(team => team.Id == podium.Champion)?.Flag);
+                    podium.Champion, championship.Teams.FirstOrDefault(team => team.Id == podium.Champion)?.Flag,
+                    stage?.Name, played.Count(series => series.Finished), played.Count, running ? NextGame(championship, nowUtc) : null);
             })
             .ToList();
+    }
+
+    private static ChampionshipNextGame? NextGame(Championship championship, DateTime nowUtc)
+    {
+        var from = nowUtc.AddHours(-AppConsts.ChampionshipNextGameLiveHours);
+        var series = championship.Stages
+            .SelectMany(stage => stage.Series)
+            .Where(item => item is { Finished: false, Bye: false, TeamAId: not null, TeamBId: not null, ScheduledAtUtc: not null } && item.ScheduledAtUtc >= from)
+            .OrderBy(item => item.ScheduledAtUtc)
+            .ThenBy(item => item.Id)
+            .FirstOrDefault();
+        var teamA = championship.Teams.FirstOrDefault(team => team.Id == series?.TeamAId);
+        var teamB = championship.Teams.FirstOrDefault(team => team.Id == series?.TeamBId);
+
+        if (series == null || teamA == null || teamB == null)
+            return null;
+
+        return new ChampionshipNextGame(championship.Id, championship.Slug, championship.Name, series.Id, series.ScheduledAtUtc!.Value, teamA.Id, teamA.Name, teamA.Flag, teamB.Id, teamB.Name, teamB.Flag);
     }
 
     public async Task<Championship> CreateAsync(string name, IReadOnlyList<ChampionshipStageTemplate> stages, long? createdBy, CancellationToken cancellationToken = default)

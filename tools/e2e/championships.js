@@ -176,8 +176,10 @@ async function captainPicks(browser, slug, captains, picks) {
         const captain = await captainOnTheClock(browser, slug, captains);
 
         expect(captain, `No captain is on the clock at pick ${index + 1}`);
+        const before = await browser.eval(`Number(document.querySelector('.draft-board').getAttribute('data-draft-pick'))`);
+
         await post(browser, 'form[action$="/captain/draft/pick"]', {}, `Captain pick ${index + 1}`);
-        expect(await browser.eval(`!!document.querySelector('.main-container > .alert-success')`), `Captain pick ${index + 1} was not saved`);
+        await browser.until(`!!document.querySelector('.main-container > .alert-success') || Number((document.querySelector('.draft-board') || { getAttribute: () => 0 }).getAttribute('data-draft-pick')) > ${before}`, `captain pick ${index + 1} to be saved`);
     }
 }
 

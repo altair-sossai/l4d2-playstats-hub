@@ -105,7 +105,7 @@
     <script type="application/json" id="layout-1-config">{ "values": { "copyFailed": @Json.Serialize(L["It was not possible to copy the text automatically. Please copy it manually."].Value), "emptyAvatarUrl": @Json.Serialize(AppConsts.EmptyAvatarUrl) } }</script>
     <script src="~/js/pages/layout-1.js" asp-append-version="true"></script>
 </head>
-<body>
+<body class="@(light ? "theme-light" : null)">
 
 <nav class="navbar navbar-default">
     <div class="container-fluid main-container">

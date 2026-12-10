@@ -32,26 +32,26 @@ The Championships module organizes championships played on the game servers of t
 
 ![The championships page](../images/en/championships.webp)
 
-**Championships** in the menu shows each championship as a card with its banner, its logo, its status, its teams, its players and its start date: the ones in progress at the top, in larger cards, and the history of the finished and cancelled ones below, with the champion of each. A championship without a banner gets a colored background, and one without a logo shows its initials. A championship in draft is not listed: only the administrators see it.
+**Championships** in the menu shows each championship as a card with its banner, its logo, its status, its teams, its players and its start date: the ones in progress at the top, in larger cards, and the history of the finished and cancelled ones below, with the champion of each. A championship in progress also shows its current stage with how many series were played and its next game with the flags and the date. A championship without a banner gets a short colored strip instead of a tall picture. A championship without a banner gets a colored background, and one without a logo shows its initials. A championship in draft is not listed: only the administrators see it.
 
 ### The page of a championship
 
 ![The page of a championship](../images/en/championship.webp)
 
-Each championship has its own address, such as `/championships/cup-2027`. Every page of the championship starts with its banner, its logo, its name, its status and its dates, followed by its tabs.
+Each championship has its own address, such as `/championships/cup-2027`. Every page of the championship starts with its banner, its logo, its name, its status and its dates, followed by its tabs. On a phone the inner tabs show a shorter header, without the path, and the tabs stay in one line that scrolls sideways and sticks to the top of the screen. The banner of the next game is not shown on any page of its own championship.
 
 The first tab, **Overview**, is the page of the championship itself. It opens with the **next game**, made to be seen first on a phone: the teams with their flags, the stage, the round and the best of, the date with a countdown (or **Being played now** and the score while it is played), and one card per game with the picture of its campaign, who chose it (**Pick of Team A**, **Drawn by the site**, the decider **Drawn after both picks** and then **Drawn by the site, played only if needed**, or **To be defined**), the game being played or up next, the winner of each game played, and the campaigns vetoed. **Teams and players** opens the window of the series, **Series page**, **Add to calendar** and **Watch live** (when there is a stream) are next to it. Then come the other scheduled games and the latest results (**All games** opens the Games tab), and the rest of the page, read from top to bottom:
 
-1. **About**: the description and the key facts: the dates, the number of teams and of participants (with the places, when there is a limit), the size of each game, such as 4 vs 4, the team formation and the game mode.
+1. **About**: the description and a short list of facts that the header does not show: the dates (when set), the places (when there is a limit), the size of each game, such as 4 vs 4, the team formation, the game mode, the suggested time and the Anti-Cheat.
 2. **Registration**, when the championship takes requests to join: see [Asking to join](#asking-to-join).
 3. **Where to watch**: buttons to the live stream and the videos, when the administration gave the links.
-4. **Teams**: each team with all its players, the captain and the vice-captain marked. **Rosters** opens the Teams tab.
+4. **Teams**: each team as a card with its flag beside its players, two per row on a computer. The captain has a filled star and the vice-captain an outlined one, with their names when the mouse is over them and a legend under the teams. **Rosters** opens the Teams tab.
 5. **Participants**: the photo and the name of each player of the championship, each one linked to the page of the player, while some player has no team yet.
-6. **Format**: each stage in order, with its type, groups, best of and campaign rule, whether it is finished, in progress, up next or later, and how many series were played.
+6. **Format**: each stage in order, with its groups, best of and campaign rule, whether it is finished, in progress, up next or later, and a timeline of its rounds: green when finished, orange while being played and gray later, each with how many series were played and its deadline.
 7. **Podium**: the champion, the runner-up and the third place, when the championship is finished.
 8. **Gallery**: the photos and art of the championship; a click opens each one in full size.
 
-Once a knockout stage is built, the **Bracket** comes right after the games, before About: each round side by side (one under the other on a phone), each series with its teams, the score once it starts and its date, **Date to be agreed** with the deadline, **Bye** or **Waiting for the teams**, and a slot not known yet tells where its team comes from, such as **Winner of Team C vs Team B**. A click on a series opens a window with both teams and their players, who plays whom, the date and the same cards of the games, with **Series page** and **Add to calendar**. Below come Where to watch and Teams, and About moves down, after the teams.
+Once a knockout stage is built, the **Bracket** comes right after the games, before About: each round side by side (one under the other on a phone), each series with its teams, the score once it starts and its date, **Date to be agreed** with the deadline, **Bye** or **Waiting for the teams**, and a slot not known yet tells where its team comes from, such as **Winner of Team C vs Team B**. A click on a series opens a window with the round and the date, both flags with the score of the series, the same cards of the games and, below, the players of both teams side by side, with **Series page** and **Add to calendar**. Below come Where to watch and Teams, and About moves down, after the teams.
 
 #### The banner of the next game
 
@@ -61,13 +61,13 @@ A section without anything to show is left out. The other tabs go deeper:
 
 | Tab | What it shows |
 |---|---|
-| Rules | The rules written by the administration, in the language of the page when there is a translation. |
-| Teams | Each team with its flag, captain, vice-captain and players, with the hours of Left 4 Dead 2 of each one. |
+| Rules | **How it works**, written by the site from the settings: the size of each game, the team formation, the Anti-Cheat and, for each stage, its type, best of, groups, vetoes, campaign rule, third place series and points. Below come the rules written by the administration, in the language of the page when there is a translation. |
+| Teams | Each team with its flag, captain and vice-captain (the stars) and players, with the hours of Left 4 Dead 2 of each one; **—** means the hours are private on Steam. The cards of a row keep the same height, even with a long team name. |
 | Draft | The order of the captains and every pick, when the teams were formed by a draft, a roulette or pots. During a snake or linear draft it is live: a red **Happening live** mark, the team choosing now and the next one with their captains, the next picks, each team with its players and open places, the players still free and the picks so far, all updated by themselves as each captain chooses, with no need to reload. |
 | Standings | The table of each round robin stage and group, with the teams that move on to the next stage marked in green. |
 | Bracket | The bracket of each knockout stage, round by round, with the third place series when there is one, in the same cards as the overview (one under the other on a phone). A click on a series opens its window with the teams, the players, the date and the campaigns. |
 | Games | Every series by stage and round, with its date, its deadline and its result, in the same cards; a click opens the window of the series. |
-| Statistics | The series and games won by each team, and the numbers of each player in the games linked to matches of the server: MVPs, SI damage, commons, skeets, levels, crowns, tank damage and deaths. |
+| Statistics | For each team the series won (W), drawn (D, only when there are draws) and lost (L), the games won and lost and the balance of points, all visible on a phone, plus the points scored and conceded on a computer, and the numbers of each player in the games linked to matches of the server: MVPs, SI damage, commons, skeets, levels, crowns, tank damage and deaths. |
 
 A tab only appears when it has something to show.
 

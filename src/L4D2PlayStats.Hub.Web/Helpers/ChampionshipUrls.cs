@@ -11,6 +11,14 @@ public static class ChampionshipUrls
         return ChampionshipLinks.Page(slug);
     }
 
+    public static bool IsWithin(string path, string slug)
+    {
+        var page = Page(slug);
+        var trimmed = path.TrimEnd('/');
+
+        return string.Equals(trimmed, page, StringComparison.OrdinalIgnoreCase) || trimmed.StartsWith(page + "/", StringComparison.OrdinalIgnoreCase);
+    }
+
     public static string Series(string slug, int seriesId)
     {
         return ChampionshipLinks.Series(slug, seriesId);

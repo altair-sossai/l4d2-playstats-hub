@@ -6,7 +6,7 @@
     var podium = ChampionshipPodiums.Final(championship);
     var tabs = new List<(string Tab, string Title, string Url)> { (AppConsts.ChampionshipOverviewTab, L["Overview"].Value, url) };
 
-    if (!string.IsNullOrWhiteSpace(Model.Rules(CultureInfo.CurrentUICulture.Name)))
+    if (!string.IsNullOrWhiteSpace(Model.Rules(CultureInfo.CurrentUICulture.Name)) || Model.Stages.Count > 0)
         tabs.Add((AppConsts.ChampionshipRulesTab, L["Rules"].Value, $"{url}/{AppConsts.ChampionshipRulesTab}"));
 
     tabs.Add((AppConsts.ChampionshipTeamsTab, L["Teams"].Value, $"{url}/{AppConsts.ChampionshipTeamsTab}"));
@@ -27,7 +27,7 @@
     }
 }
 
-<ol class="breadcrumb championship-breadcrumb">
+<ol class="breadcrumb championship-breadcrumb @(landing ? null : "championship-breadcrumb-inner")">
     <li><a href="@AppConsts.ChampionshipsUrl">@L["Championships"]</a></li>
     <li class="active">@championship.Name</li>
 </ol>
@@ -115,3 +115,4 @@
         }
     </ul>
 </nav>
+<script src="~/js/pages/championship-tabs.js" asp-append-version="true"></script>

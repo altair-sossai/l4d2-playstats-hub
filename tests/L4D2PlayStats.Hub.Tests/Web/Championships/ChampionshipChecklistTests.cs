@@ -144,6 +144,16 @@ public partial class ChampionshipChecklistTests
         Assert.Contains("Team 1 chooses", overview.Replace(nearest.A, "Team 1"));
         Assert.IsLessThan(overview.IndexOf("id=\"bracket\"", StringComparison.Ordinal), overview.IndexOf("id=\"next-game\"", StringComparison.Ordinal));
 
+        foreach (var tab in new[] { "rules", "teams", "bracket", "games", "statistics" })
+            Assert.DoesNotContain("next-game-banner", await visitor.GetStringAsync($"/championships/{slug}/{tab}"));
+
+        var list = await visitor.GetStringAsync("/championships");
+
+        Assert.Contains("class=\"championship-card-next\"", list);
+        Assert.Contains(nearest.A, list[list.IndexOf("class=\"championship-card-next\"", StringComparison.Ordinal)..]);
+        Assert.Contains("class=\"championship-card-progress\"", list);
+        Assert.Contains("0 of 3 series", list);
+
         await ScheduleAsync(factory, series[1], DateTime.UtcNow.AddDays(5));
         await ScheduleAsync(factory, series[0], DateTime.UtcNow.AddDays(4));
         await factory.RunAsync(services =>

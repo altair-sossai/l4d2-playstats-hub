@@ -1,0 +1,60 @@
+@model ChampionshipPageModel
+@{
+    var championship = Model.Championship;
+}
+
+<div class="panel panel-info championship-rules-summary">
+    <div class="panel-heading"><h3 class="panel-title">@L["How it works"]</h3></div>
+    <div class="panel-body">
+        <ul class="championship-rules-summary-list">
+            <li>@L["{0} vs {0}", championship.PlayersPerGame] · @ChampionshipTexts.DraftMethod(L, championship.DraftMethod)</li>
+            @if (championship.AntiCheatRequired)
+            {
+                <li>@L["Anti-Cheat"]: @L["Mandatory"]</li>
+            }
+            <li>@L["The matches played on the server are linked to the games by themselves."]</li>
+        </ul>
+        @foreach (var stage in Model.Stages)
+        {
+            var tiebreakers = ChampionshipTiebreakers.Parse(stage.Tiebreakers);
+
+            <h4 class="championship-rules-summary-stage">@stage.Order. @stage.Name</h4>
+            <ul class="championship-rules-summary-list">
+                <li>
+                    @ChampionshipTexts.StageType(L, stage.Type) · @L["Best of {0}", stage.BestOf]
+                    @if (stage.IsKnockout && stage.FinalBestOf != stage.BestOf)
+                    {
+                        <text> · @L["final best of {0}", stage.FinalBestOf]</text>
+                    }
+                    @if (!stage.IsKnockout && stage.GroupCount > 1)
+                    {
+                        <text> · @L["{0} groups", stage.GroupCount]</text>
+                    }
+                    @if (Model.Qualifiers(stage) > 0)
+                    {
+                        <text> · @L["{0} per group move on", stage.Qualifiers]</text>
+                    }
+                </li>
+                @if (stage.Veto)
+                {
+                    <li>@L["Each team vetoes one campaign first."]</li>
+                }
+                <li>@ChampionshipTexts.CampaignRule(L, stage.CampaignRule)</li>
+                @if (stage.IsKnockout && stage.ThirdPlace)
+                {
+                    <li>@L["There is a series for the third place."]</li>
+                }
+                @if (!stage.IsKnockout)
+                {
+                    <li>
+                        @L["Win {0}, draw {1}, loss {2} points.", stage.PointsForWin, stage.PointsForDraw, stage.PointsForLoss]
+                        @if (tiebreakers.Count > 0)
+                        {
+                            <text>@L["Ties are broken by"]: @string.Join(", ", tiebreakers.Select(tiebreaker => ChampionshipTexts.Tiebreaker(L, tiebreaker))).</text>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>

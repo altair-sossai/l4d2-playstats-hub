@@ -20,31 +20,43 @@
         <p class="series-details-note">@L["{0} has a bye in this round and goes straight to the next one.", owner.TeamName(series.TeamAId ?? series.TeamBId)]</p>
     }
 
-    <div class="series-details-teams @(series.Bye ? "series-details-single" : null)">
-        @foreach (var slotA in sides)
-        {
-            var slot = series.Bye ? series.TeamAId != null : slotA;
-            var team = owner.Team(slot ? series.TeamAId : series.TeamBId);
-            var winner = team != null && series.Finished && series.WinnerTeamId == team.Id && !series.Bye;
-            var wins = slotA ? progress.WinsA : progress.WinsB;
+    @if (!series.Bye)
+    {
+        var started = series.Games.Any(game => game.IsPlayed || game.IsInProgress);
 
-            if (!slotA)
+        <div class="series-details-board">
+            @foreach (var slotA in sides)
             {
-                <div class="series-details-vs" aria-hidden="true">×</div>
-            }
-            <div class="series-details-team @(winner ? "winner" : null)">
-                <div class="series-details-team-head">
+                var team = owner.Team(slotA ? series.TeamAId : series.TeamBId);
+                var winner = team != null && series.Finished && series.WinnerTeamId == team.Id;
+
+                if (!slotA)
+                {
+                    <div class="series-details-score">@(started ? $"{progress.WinsA} × {progress.WinsB}" : L["vs"].Value)</div>
+                }
+                <div class="series-details-side @(winner ? "winner" : null)">
                     @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, team?.Id, true))
-                    <strong>@await Html.PartialAsync("_BracketSlot", (owner, series, slot))</strong>
-                    @if (!series.Bye && series.Games.Any(game => game.IsPlayed || game.IsInProgress))
-                    {
-                        <span class="series-details-wins">@wins</span>
-                    }
+                    <strong>@await Html.PartialAsync("_BracketSlot", (owner, series, slotA))</strong>
                     @if (winner)
                     {
                         <span class="label label-success">@L["Winner"]</span>
                     }
                 </div>
+            }
+        </div>
+
+        @await Html.PartialAsync("_SeriesMaps", (owner, series))
+    }
+
+    <h5 class="series-details-title">@L["Players"]</h5>
+    <div class="series-details-teams @(series.Bye ? "series-details-single" : null)">
+        @foreach (var slotA in sides)
+        {
+            var slot = series.Bye ? series.TeamAId != null : slotA;
+            var team = owner.Team(slot ? series.TeamAId : series.TeamBId);
+
+            <div class="series-details-team">
+                <div class="series-details-team-head">@await Html.PartialAsync("_BracketSlot", (owner, series, slot))</div>
                 @if (team == null)
                 {
                     <p class="text-muted small series-details-empty">@L["The players appear once the team is known."]</p>
@@ -64,11 +76,6 @@
             </div>
         }
     </div>
-
-    @if (!series.Bye)
-    {
-        @await Html.PartialAsync("_SeriesMaps", (owner, series))
-    }
 
     @if (!series.Bye)
     {

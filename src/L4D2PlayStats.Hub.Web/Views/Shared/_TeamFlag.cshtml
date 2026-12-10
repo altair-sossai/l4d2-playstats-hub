@@ -1,0 +1,9 @@
+@model (int TeamId, string Name, string? Flag)
+@if (Model.Flag != null)
+{
+    <img src="@ChampionshipUrls.Flag(Model.TeamId, Model.Flag)" alt="" class="championship-team-badge" loading="lazy"/>
+}
+else
+{
+    <span class="championship-team-badge" style="--championship-hue: @ChampionshipBadges.Hue(Model.TeamId)">@ChampionshipBadges.Initials(Model.Name, null)</span>
+}
