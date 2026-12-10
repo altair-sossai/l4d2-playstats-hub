@@ -300,7 +300,7 @@ async function landing(browser, context, slug, expected, suffix = '') {
                 logo: loaded(document.querySelector('img.championship-hero-logo')),
                 watch: document.querySelectorAll('#watch .championship-watch-link').length,
                 teams: document.querySelectorAll('#teams .championship-team-card').length,
-                captains: document.querySelectorAll('#teams .championship-team-card .label-warning').length,
+                captains: document.querySelectorAll('#teams .championship-team-card .championship-role-captain').length,
                 players: document.querySelectorAll('#teams .championship-team-card .player-chip-avatar').length,
                 bracket: document.querySelectorAll('#bracket .bracket-match').length,
                 participants: document.querySelectorAll('#participants .championship-person').length,

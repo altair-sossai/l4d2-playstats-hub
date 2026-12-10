@@ -191,38 +191,34 @@
             {
                 var roster = ChampionshipTeams.Roster(team);
 
-
                 <div class="panel panel-default championship-team-card">
-                    <div class="championship-team-card-head">
-                        @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id, true))
+                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id, true))
+                    <div class="championship-team-card-body">
                         <div class="championship-team-card-name">
                             <a href="@url/@AppConsts.ChampionshipTeamsTab">@team.Name</a>
                             <small class="text-muted">@L["{0} players", team.Members.Count]</small>
                         </div>
+                        <ul class="championship-team-card-players">
+                            @if (roster.Count == 0)
+                            {
+                                <li class="text-muted">@L["No players yet."]</li>
+                            }
+                            @foreach (var member in roster)
+                            {
+                                <li>
+                                    @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(member.CommunityId, DisplayNames.Apply(member.CommunityId, Model.PlayerName(member.CommunityId))))
+                                    @await Html.PartialAsync("_ChampionshipRole", (team, member.CommunityId))
+                                </li>
+                            }
+                        </ul>
                     </div>
-                    <ul class="championship-team-card-leaders">
-                        @if (roster.Count == 0)
-                        {
-                            <li class="text-muted">@L["No players yet."]</li>
-                        }
-                        @foreach (var member in roster)
-                        {
-                            <li>
-                                @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(member.CommunityId, DisplayNames.Apply(member.CommunityId, Model.PlayerName(member.CommunityId))))
-                                @if (member.CommunityId == team.CaptainCommunityId)
-                                {
-                                    <span class="label label-warning">@L["Captain"]</span>
-                                }
-                                else if (member.CommunityId == team.ViceCaptainCommunityId)
-                                {
-                                    <span class="label label-info">@L["Vice"]</span>
-                                }
-                            </li>
-                        }
-                    </ul>
                 </div>
             }
         </div>
+        @if (teams.Any(team => team.CaptainCommunityId != null || team.ViceCaptainCommunityId != null))
+        {
+            @await Html.PartialAsync("_ChampionshipRoleLegend")
+        }
     </section>
 
     @if (bracketFirst)

@@ -71,7 +71,7 @@ public class ChampionshipBracketLandingTests
         details = details[..details.IndexOf("</template>", StringComparison.Ordinal)];
 
         Assert.AreEqual(4, Regex.Matches(details, "class=\"player-chip-avatar\"").Count);
-        Assert.AreEqual(2, Regex.Matches(details, ">Captain</span>").Count);
+        Assert.AreEqual(2, Regex.Matches(details, "championship-role-captain\" title=\"Captain\"").Count);
         Assert.Contains($"href=\"/championships/{slug}/series/{played.Id}\"", details);
 
         foreach (var tab in new[] { "bracket", "games" })

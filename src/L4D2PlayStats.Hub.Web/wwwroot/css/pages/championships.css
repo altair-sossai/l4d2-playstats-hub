@@ -662,71 +662,101 @@ h2.championship-section-title {
 
 .championship-team-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
     gap: 12px;
 }
 
 .championship-team-card {
-    margin: 0;
-    padding: 14px;
-}
-
-.championship-team-card-head {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0;
+    padding: 12px;
 }
 
-.championship-team-card-head .championship-team-badge {
-    width: 132px;
-    height: 132px;
-    border-radius: 20px;
-    font-size: 36px;
+    .championship-team-card > .championship-team-badge,
+    .championship-team-card > .championship-team-badge-zoom {
+        flex: none;
+    }
+
+    .championship-team-card .championship-team-badge {
+        width: 112px;
+        height: 112px;
+        border-radius: 14px;
+        font-size: 30px;
+    }
+
+.championship-team-card-body {
+    flex: 1;
+    min-width: 0;
 }
 
 .championship-team-card-name {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 100%;
-    min-width: 0;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    margin-bottom: 6px;
 }
 
-.championship-team-card-name a {
-    max-width: 100%;
-    overflow: hidden;
-    font-size: 19px;
-    font-weight: bold;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
+    .championship-team-card-name a {
+        min-width: 0;
+        font-size: 17px;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }
 
-.championship-team-card-leaders {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+.championship-team-card-players {
     margin: 0;
     padding: 0;
     list-style: none;
+    border: 1px solid rgba(127, 127, 127, .25);
+    border-radius: 6px;
 }
 
-.championship-team-card-leaders li {
+    .championship-team-card-players li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        padding: 5px 8px;
+    }
+
+        .championship-team-card-players li + li {
+            border-top: 1px solid rgba(127, 127, 127, .2);
+        }
+
+        .championship-team-card-players li a {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+.championship-role {
+    flex: none;
+    font-size: 13px;
+    cursor: help;
+}
+
+.championship-role-captain {
+    color: #f0ad4e;
+}
+
+.championship-role-vice {
+    color: #5bc0de;
+}
+
+.championship-role-legend {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 10px 0 0;
 }
 
-.championship-team-card-leaders li a {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
+    .championship-role-legend .championship-role {
+        cursor: default;
+    }
 
 .championship-people {
     display: grid;
@@ -929,6 +959,23 @@ h2.championship-section-title {
     background: #5cb85c;
     margin-left: 8px;
 }
+
+.championship-teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+    .championship-teams .championship-team {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+
+        .championship-teams .championship-team .panel-heading {
+            flex: 1;
+        }
 
 .championship-team .panel-heading {
     display: flex;
@@ -1204,9 +1251,11 @@ h2.championship-section-title {
         font-size: 28px;
     }
 
-    .championship-team-card-head .championship-team-badge {
-        width: 120px;
-        height: 120px;
+    .championship-team-card .championship-team-badge {
+        width: 76px;
+        height: 76px;
+        border-radius: 12px;
+        font-size: 22px;
     }
 
     .championship-series-big .score {

@@ -72,21 +72,24 @@
     var days = (SiteTime.FromUtc(next.ScheduledAtUtc, zone).Date - SiteTime.FromUtc(now, zone).Date).Days;
     var when = next.ScheduledAtUtc <= now ? L["Now"].Value : days <= 0 ? L["Today"].Value : days == 1 ? L["Tomorrow"].Value : L["In {0} days", days].Value;
 
-    <div class="draft-banner next-game-banner hidden" data-draft-banner="next-@next.SeriesId-@next.ScheduledAtUtc.Ticks">
+    var local = SiteTime.FromUtc(next.ScheduledAtUtc, zone);
+    var time = local.ToString(AppConsts.ShortTimeFormat, CultureInfo.InvariantCulture);
+    var day = $"{local.ToString(AppConsts.WeekdayFormat, CultureInfo.CurrentUICulture)} {Display.Date(next.ScheduledAtUtc, zone)}";
+
+    <div class="next-game-banner hidden" data-draft-banner="next-@next.SeriesId-@next.ScheduledAtUtc.Ticks">
         <a class="next-game-banner-link" href="@href" aria-label="@L["See the game {0} against {1}", next.TeamA, next.TeamB]"></a>
-        <span class="next-game-banner-when">
+        <div class="next-game-banner-when">
             <small>@L["Next game"]</small>
             <strong>@when</strong>
-        </span>
-        <div class="draft-banner-text">
-            <div class="next-game-banner-teams">
-                <span class="next-game-banner-team">@NextFlag(next.TeamAId, next.TeamA, next.FlagA)<span>@next.TeamA</span></span>
-                <span class="next-game-banner-vs">@L["vs"]</span>
-                <span class="next-game-banner-team">@NextFlag(next.TeamBId, next.TeamB, next.FlagB)<span>@next.TeamB</span></span>
-            </div>
-            <span><span class="glyphicon glyphicon-calendar"></span> @Display.WeekdayDateTime(next.ScheduledAtUtc, zone) · @next.Championship</span>
+            <span>@time</span>
         </div>
-        <span class="btn btn-primary draft-banner-button next-game-banner-button">
+        <div class="next-game-banner-match">
+            <span class="next-game-banner-team team-a">@NextFlag(next.TeamAId, next.TeamA, next.FlagA)<span class="next-game-banner-name">@next.TeamA</span></span>
+            <span class="next-game-banner-vs">@L["vs"]</span>
+            <span class="next-game-banner-team team-b">@NextFlag(next.TeamBId, next.TeamB, next.FlagB)<span class="next-game-banner-name">@next.TeamB</span></span>
+        </div>
+        <div class="next-game-banner-info"><span class="glyphicon glyphicon-calendar"></span> @day · @next.Championship</div>
+        <span class="btn btn-primary next-game-banner-button">
             <span class="glyphicon glyphicon-eye-open"></span> @L["See the game"]
         </span>
         <button type="button" class="draft-banner-close" aria-label="@L["Close"]" title="@L["Close"]">&times;</button>

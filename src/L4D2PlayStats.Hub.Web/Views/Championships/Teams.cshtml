@@ -15,51 +15,47 @@
     <p class="text-muted">@L["The teams were not formed yet."]</p>
 }
 
-<div class="row championship-teams">
+<div class="championship-teams">
     @foreach (var team in Model.Teams)
     {
-        <div class="col-sm-6 col-lg-3">
-            <div class="panel panel-default championship-team">
-                <div class="panel-heading">
-                    @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id, true))
-                    <h3 class="panel-title">
-                        @team.Name
-                        @if (!string.IsNullOrWhiteSpace(team.Tag))
-                        {
-                            <small class="text-muted">[@team.Tag]</small>
-                        }
-                    </h3>
-                </div>
-                <ul class="list-group">
-                    @if (team.Members.Count == 0)
+        <div class="panel panel-default championship-team">
+            <div class="panel-heading">
+                @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id, true))
+                <h3 class="panel-title">
+                    @team.Name
+                    @if (!string.IsNullOrWhiteSpace(team.Tag))
                     {
-                        <li class="list-group-item text-muted">@L["No players yet."]</li>
+                        <small class="text-muted">[@team.Tag]</small>
                     }
-                    @foreach (var member in ChampionshipTeams.Roster(team))
-                    {
-                        var hours = Model.Hours(member.CommunityId);
-
-                        <li class="list-group-item championship-player">
-                            @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(member.CommunityId, DisplayNames.Apply(member.CommunityId, Model.PlayerName(member.CommunityId))))
-                            @if (member.CommunityId == team.CaptainCommunityId)
-                            {
-                                <span class="label label-warning" title="@L["Captain"]">@L["Captain"]</span>
-                            }
-                            else if (member.CommunityId == team.ViceCaptainCommunityId)
-                            {
-                                <span class="label label-info" title="@L["Vice-captain"]">@L["Vice"]</span>
-                            }
-                            @if (hours != null)
-                            {
-                                <small class="text-muted pull-right">@L["{0} h", hours.Value.ToString("N0", CultureInfo.CurrentCulture)]</small>
-                            }
-                        </li>
-                    }
-                </ul>
+                </h3>
             </div>
+            <ul class="list-group">
+                @if (team.Members.Count == 0)
+                {
+                    <li class="list-group-item text-muted">@L["No players yet."]</li>
+                }
+                @foreach (var member in ChampionshipTeams.Roster(team))
+                {
+                    var hours = Model.Hours(member.CommunityId);
+
+                    <li class="list-group-item championship-player">
+                        @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(member.CommunityId, DisplayNames.Apply(member.CommunityId, Model.PlayerName(member.CommunityId))))
+                        @await Html.PartialAsync("_ChampionshipRole", (team, member.CommunityId))
+                        @if (hours != null)
+                        {
+                            <small class="text-muted pull-right">@L["{0} h", hours.Value.ToString("N0", CultureInfo.CurrentCulture)]</small>
+                        }
+                    </li>
+                }
+            </ul>
         </div>
     }
 </div>
+
+@if (Model.Teams.Any(team => team.CaptainCommunityId != null || team.ViceCaptainCommunityId != null))
+{
+    @await Html.PartialAsync("_ChampionshipRoleLegend")
+}
 
 @if (free.Count > 0 && Model.Championship.Status is ChampionshipStatus.Participants or ChampionshipStatus.TeamFormation)
 {

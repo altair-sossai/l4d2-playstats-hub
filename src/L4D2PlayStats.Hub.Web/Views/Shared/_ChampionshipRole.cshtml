@@ -1,0 +1,9 @@
+@model (ChampionshipTeam Team, long CommunityId)
+@if (Model.CommunityId == Model.Team.CaptainCommunityId)
+{
+    <span class="glyphicon glyphicon-star championship-role championship-role-captain" title="@L["Captain"]" aria-label="@L["Captain"]" role="img" data-toggle="tooltip" data-placement="top"></span>
+}
+else if (Model.CommunityId == Model.Team.ViceCaptainCommunityId)
+{
+    <span class="glyphicon glyphicon-star-empty championship-role championship-role-vice" title="@L["Vice-captain"]" aria-label="@L["Vice-captain"]" role="img" data-toggle="tooltip" data-placement="top"></span>
+}

@@ -124,7 +124,7 @@ public partial class ChampionshipChecklistTests
         var nearest = await TeamsAsync(factory, series[1]);
         var later = await TeamsAsync(factory, series[0]);
 
-        Assert.AreEqual(1, Regex.Matches(home, "class=\"draft-banner next-game-banner").Count);
+        Assert.AreEqual(1, Regex.Matches(home, "class=\"next-game-banner hidden\"").Count);
         Assert.Contains($"href=\"/championships/{slug}?series={series[1]}\"", home);
         Assert.Contains(nearest.A, home);
         Assert.Contains(nearest.B, home);
