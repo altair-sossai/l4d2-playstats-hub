@@ -1,17 +1,43 @@
+// Also runs in the game's browser (Chromium 18, see docs/in-game-browser.md): ES5 only, no
+// String.prototype.normalize and no second argument to classList.toggle.
 (function () {
     var input = document.getElementById('cmd-search');
     var count = document.getElementById('cmd-count');
     var empty = document.getElementById('cmd-empty');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('#cmd-page .cmd-card'));
+    var cells = Array.prototype.slice.call(document.querySelectorAll('#cmd-page .cmd-cell'));
     var sections = Array.prototype.slice.call(document.querySelectorAll('#cmd-page .cmd-section'));
     var chips = Array.prototype.slice.call(document.querySelectorAll('#cmd-chips a'));
 
+    var accents = [
+        [/[à-å]/g, 'a'],
+        [/ç/g, 'c'],
+        [/[è-ë]/g, 'e'],
+        [/[ì-ï]/g, 'i'],
+        [/ñ/g, 'n'],
+        [/[ò-ö]/g, 'o'],
+        [/[ù-ü]/g, 'u'],
+        [/[ýÿ]/g, 'y']
+    ];
+
     function normalize(text) {
-        return (text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+        var result = (text || '').toLowerCase();
+
+        accents.forEach(function (accent) {
+            result = result.replace(accent[0], accent[1]);
+        });
+
+        return result.replace(/\s+/g, ' ').trim();
     }
 
-    cards.forEach(function (card) {
-        card.setAttribute('data-search', normalize(card.textContent));
+    function setHidden(element, hidden) {
+        if (hidden)
+            element.classList.add('cmd-hidden');
+        else
+            element.classList.remove('cmd-hidden');
+    }
+
+    cells.forEach(function (cell) {
+        cell.setAttribute('data-search', normalize(cell.textContent));
     });
 
     function openAdmin(section) {
@@ -25,30 +51,30 @@
         var terms = normalize(input.value).split(' ').filter(function (term) { return term.length > 0; });
         var total = 0;
 
-        cards.forEach(function (card) {
-            var text = card.getAttribute('data-search');
+        cells.forEach(function (cell) {
+            var text = cell.getAttribute('data-search');
             var match = terms.every(function (term) { return text.indexOf(term) >= 0; });
 
-            card.classList.toggle('cmd-hidden', !match);
+            setHidden(cell, !match);
 
             if (match)
                 total++;
         });
 
         sections.forEach(function (section) {
-            var visible = section.querySelector('.cmd-card:not(.cmd-hidden)') !== null;
+            var visible = section.querySelector('.cmd-cell:not(.cmd-hidden)') !== null;
             var chip = document.querySelector('#cmd-chips a[data-section="' + section.id + '"]');
 
-            section.classList.toggle('cmd-hidden', !visible);
+            setHidden(section, !visible);
 
             if (chip)
-                chip.classList.toggle('cmd-hidden', !visible);
+                setHidden(chip, !visible);
 
             if (visible && terms.length > 0 && section.classList.contains('cmd-admin'))
                 openAdmin(section);
         });
 
-        empty.classList.toggle('cmd-hidden', terms.length === 0 || total > 0);
+        setHidden(empty, terms.length === 0 || total > 0);
         count.textContent = terms.length === 0 ? '' : count.getAttribute('data-found').replace('{0}', total);
     }
 

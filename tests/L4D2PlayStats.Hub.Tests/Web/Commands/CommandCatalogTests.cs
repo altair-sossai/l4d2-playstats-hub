@@ -87,6 +87,22 @@ public class CommandCatalogTests
     }
 
     [TestMethod]
+    public void TheCommandsPageAvoidsWhatTheGameBrowserLacks()
+    {
+        var web = WebProjectDirectory();
+        var css = File.ReadAllText(Path.Combine(web, "wwwroot", "css", "pages", "commands-index.css"));
+        var script = File.ReadAllText(Path.Combine(web, "wwwroot", "js", "pages", "commands-index.js"));
+        var view = File.ReadAllText(Path.Combine(web, "Views", "Commands", "Index.cshtml"));
+
+        foreach (var feature in new[] { "var(--", "display: flex", "display: inline-flex", "display: grid", "gap:", "calc(", "min(" })
+            Assert.DoesNotContain(feature, css, feature);
+
+        Assert.DoesNotContain("--cmd-", view);
+        Assert.DoesNotContain(".normalize(", script);
+        Assert.DoesNotMatchRegex(@"classList\.toggle\([^)]*,", script);
+    }
+
+    [TestMethod]
     public void TheAdministratorCommandsComeLast()
     {
         var sections = Load("en");
