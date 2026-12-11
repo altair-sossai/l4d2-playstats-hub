@@ -669,7 +669,7 @@ h2.championship-section-title {
 }
 
 .championship-team-badge-zoom::after {
-    content: "e003";
+    content: "\e003";
     position: absolute;
     right: 6px;
     bottom: 6px;
