@@ -921,5 +921,6 @@
   "As survivors": "Como sobrevivente",
   "As infected": "Como infectado",
   "Totals of the games linked to the matches of the server. Click a column to sort.": "Totais dos jogos ligados às partidas do servidor. Clique em uma coluna para ordenar.",
-  "Average per game of the games linked to the matches of the server. Click a column to sort.": "Média por jogo dos jogos ligados às partidas do servidor. Clique em uma coluna para ordenar."
+  "Average per game of the games linked to the matches of the server. Click a column to sort.": "Média por jogo dos jogos ligados às partidas do servidor. Clique em uma coluna para ordenar.",
+  "Totals of the games linked to the matches of the server, and the average per game. Click the column to reverse the order.": "Totais dos jogos ligados às partidas do servidor e a média por jogo. Clique na coluna para inverter a ordem."
 }

@@ -5,6 +5,7 @@
     var teamRows = Model.TeamRecords;
     var draws = teamRows.Any(row => row.Draws > 0);
     var view = Model.StatisticsView;
+    var statistic = view.Statistic;
     var columns = ChampionshipStatisticColumns.Side(view.Infected).ToList();
     var sortKey = view.Sort ?? (view.Infected ? columns[0].Key : null);
     var rows = ChampionshipStatisticColumns.Sort(stats, sortKey, view.Asc, view.PerGame);
@@ -84,6 +85,22 @@
         @if (stats.Count > 0)
         {
             <div class="championship-statistics-switches">
+                <div class="dropdown">
+                    <button class="btn btn-default btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        @L["Statistic"]: <b>@(statistic == null ? L["Overview"] : L[PlayerProperties.Title(statistic.Value)])</b>
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right championship-statistics-menu">
+                        <li class="@(statistic == null ? "active" : null)"><a href="@StatisticsUrl(new ChampionshipStatisticsView())">@L["Overview"]</a></li>
+                        <li role="separator" class="divider"></li>
+                        @foreach (var property in ChampionshipStatisticColumns.Statistics)
+                        {
+                            <li class="@(statistic == property ? "active" : null)"><a href="@StatisticsUrl(new ChampionshipStatisticsView(Statistic: property))">@L[PlayerProperties.Title(property)]</a></li>
+                        }
+                    </ul>
+                </div>
+            @if (statistic == null)
+            {
                 <ul class="nav nav-pills">
                     <li class="@(view.Infected ? null : "active")"><a href="@StatisticsUrl(view with { Infected = false, Sort = null, Asc = false })">@L["As survivors"]</a></li>
                     <li class="@(view.Infected ? "active" : null)"><a href="@StatisticsUrl(view with { Infected = true, Sort = null, Asc = false })">@L["As infected"]</a></li>
@@ -92,12 +109,61 @@
                     <li class="@(view.PerGame ? null : "active")"><a href="@StatisticsUrl(view with { PerGame = false })">@L["Total"]</a></li>
                     <li class="@(view.PerGame ? "active" : null)"><a href="@StatisticsUrl(view with { PerGame = true })">@L["Per game"]</a></li>
                 </ul>
+            }
             </div>
         }
     </div>
     @if (stats.Count == 0)
     {
         <div class="panel-body text-muted">@L["The statistics appear when the games are linked to the matches of the server."]</div>
+    }
+    else if (statistic != null)
+    {
+        var property = statistic.Value;
+        var help = PlayerProperties.Help(property);
+        var perGame = PlayerProperties.HasPerGame(property);
+        var ranked = ChampionshipStatisticColumns.Sort(stats, property, view.Asc);
+
+        <div class="championship-table">
+            <table class="table table-condensed table-hover table-striped championship-statistics championship-statistic-single">
+                <thead>
+                <tr>
+                    <th class="text-center">#</th>
+                    <th>@L["Player"]</th>
+                    <th class="hide-mobile">@L["Team"]</th>
+                    <th class="text-center championship-statistics-sorted">
+                        <a href="@StatisticsUrl(view with { Asc = !view.Asc })">@L[PlayerProperties.Title(property)] @(view.Asc ? "↑" : "↓")</a>
+                        @if (help != null)
+                        {
+                            <span class="glyphicon glyphicon-info-sign text-muted" tabindex="0" role="button" data-toggle="tooltip" data-trigger="hover focus" data-placement="top" title="@L[help]" aria-label="@L["More information"]"></span>
+                        }
+                    </th>
+                    @if (perGame)
+                    {
+                        <th class="text-center">@L["Per game"]</th>
+                    }
+                </tr>
+                </thead>
+                <tbody>
+                @for (var index = 0; index < ranked.Count; index++)
+                {
+                    var row = ranked[index];
+
+                    <tr>
+                        <td class="text-center">@(view.Asc ? ranked.Count - index : index + 1)</td>
+                        <td>@await Html.PartialAsync("_PlayerChip", new PlayerChipModel(row.CommunityId, DisplayNames.Apply(row.CommunityId, Model.PlayerName(row.CommunityId))))</td>
+                        <td class="hide-mobile">@await Html.PartialAsync("_ChampionshipTeamName", (Model, (int?)row.TeamId))</td>
+                        <td class="text-center championship-statistics-sorted">@PlayerProperties.Format(property, ChampionshipStatisticColumns.Value(row, property))</td>
+                        @if (perGame)
+                        {
+                            <td class="text-center" title="@L["Games"]: @row.Games">@(ChampionshipStatisticColumns.PerGame(row, property)?.ToString("N2", CultureInfo.CurrentCulture) ?? "-")</td>
+                        }
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="panel-footer small text-muted">@L["Totals of the games linked to the matches of the server, and the average per game. Click the column to reverse the order."]</div>
     }
     else
     {

@@ -25,6 +25,7 @@ public static partial class AppConsts
     public const string ChampionshipStatisticsAscQuery = "asc";
     public const string ChampionshipStatisticsPerGameQuery = "perGame";
     public const string ChampionshipStatisticsSideQuery = "side";
+    public const string ChampionshipStatisticsStatisticQuery = "statistic";
     public const string ChampionshipStatisticsInfectedSide = "infected";
     public const int ChampionshipHighlightLeaders = 3;
     public const string ChampionshipAdminSettingsTab = "settings";

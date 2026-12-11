@@ -331,6 +331,14 @@ public partial class ChampionshipPagesTests
         Assert.Contains("Damage as infected", infected);
         Assert.DoesNotContain("sort=mvp-si", infected);
         Assert.Contains("sort=infected-damage&amp;asc=true", infected);
+
+        var chosen = await visitor.GetStringAsync($"/championships/{slug}/statistics?statistic=SiKilled");
+
+        Assert.Contains("championship-statistic-single", chosen);
+        Assert.Contains("statistic=SiKilled&amp;asc=true", chosen);
+        Assert.Contains("statistic=RockEats", chosen);
+        Assert.DoesNotContain("statistic=Experience", chosen);
+        Assert.DoesNotContain("championship-statistic-single", await visitor.GetStringAsync($"/championships/{slug}/statistics?statistic=Experience"));
     }
 
     [TestMethod]

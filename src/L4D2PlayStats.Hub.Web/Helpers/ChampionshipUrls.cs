@@ -38,6 +38,7 @@ public static class ChampionshipUrls
     public static string Statistics(string slug, ChampionshipStatisticsView view)
     {
         return QueryUrl.Build($"{Page(slug)}/{AppConsts.ChampionshipStatisticsTab}",
+            (AppConsts.ChampionshipStatisticsStatisticQuery, view.Statistic?.ToString()),
             (AppConsts.ChampionshipStatisticsSideQuery, view.Infected ? AppConsts.ChampionshipStatisticsInfectedSide : null),
             (AppConsts.ChampionshipStatisticsPerGameQuery, view.PerGame ? "true" : null),
             (AppConsts.ChampionshipStatisticsSortQuery, view.Sort),

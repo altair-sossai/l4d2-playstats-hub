@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 using L4D2PlayStats.Hub.Web.Helpers;
 
 namespace L4D2PlayStats.Hub.Tests.Web.Championships;
@@ -33,6 +34,26 @@ public class ChampionshipStatisticColumnsTests
         CollectionAssert.AreEqual(new long[] { 1, 2, 3 }, ChampionshipStatisticColumns.Sort(rows, "bogus", false, false).Select(row => row.CommunityId).ToArray());
         Assert.AreEqual(450m, column.Of(rows[0], true));
         Assert.AreEqual(400m, column.Of(rows[2], true));
+    }
+
+    [TestMethod]
+    public void AnyStatisticOfThePlayersPageCanBeChosenExceptTheExperience()
+    {
+        var rows = new List<ChampionshipPlayerStatistics> { Row(1, "Ana", 2, 900, 3), Row(2, "Bia", 4, 600, 0) };
+
+        rows[0].Wins = 1;
+        rows[0].Losses = 1;
+        rows[1].Wins = 3;
+        rows[1].Losses = 1;
+
+        Assert.DoesNotContain(PlayerResultProperty.Experience, ChampionshipStatisticColumns.Statistics);
+        Assert.Contains(PlayerResultProperty.RockEats, ChampionshipStatisticColumns.Statistics);
+        Assert.AreEqual(0.75m, ChampionshipStatisticColumns.Value(rows[1], PlayerResultProperty.WinRate));
+        Assert.AreEqual(900m, ChampionshipStatisticColumns.Value(rows[0], PlayerResultProperty.SiDamage));
+        Assert.AreEqual(450m, ChampionshipStatisticColumns.PerGame(rows[0], PlayerResultProperty.SiDamage));
+        Assert.IsNull(ChampionshipStatisticColumns.PerGame(rows[0], PlayerResultProperty.WinRate));
+        CollectionAssert.AreEqual(new long[] { 2, 1 }, ChampionshipStatisticColumns.Sort(rows, PlayerResultProperty.Wins, false).Select(row => row.CommunityId).ToArray());
+        CollectionAssert.AreEqual(new long[] { 1, 2 }, ChampionshipStatisticColumns.Sort(rows, PlayerResultProperty.Wins, true).Select(row => row.CommunityId).ToArray());
     }
 
     private static ChampionshipPlayerStatistics Row(long communityId, string name, int games, int siDamage, int skeets)

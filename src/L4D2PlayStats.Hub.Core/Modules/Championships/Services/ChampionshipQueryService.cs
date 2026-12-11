@@ -50,6 +50,11 @@ public class ChampionshipQueryService(HubDbContext dbContext, IPlayerNameService
             if (row.Win)
                 statistics.Wins++;
 
+            if (row.Loss)
+                statistics.Losses++;
+
+            statistics.RageQuits += row.RageQuits;
+
             statistics.Totals.Add(row);
         }
 

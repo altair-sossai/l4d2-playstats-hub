@@ -9,5 +9,7 @@ public class ChampionshipPlayerStatistics
     public string? Name { get; set; }
     public int Games { get; set; }
     public int Wins { get; set; }
+    public int Losses { get; set; }
+    public int RageQuits { get; set; }
     public MatchPlayerStatistics Totals { get; } = new();
 }

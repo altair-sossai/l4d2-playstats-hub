@@ -1,6 +1,8 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Helpers;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
 
@@ -24,6 +26,33 @@ public sealed record ChampionshipHighlight(ChampionshipStatisticColumn Column, I
 public static class ChampionshipStatisticColumns
 {
     public const string GamesKey = "games";
+
+    public static readonly IReadOnlyList<PlayerResultProperty> Statistics = [.. Enum.GetValues<PlayerResultProperty>().Where(property => property != PlayerResultProperty.Experience)];
+
+    public static decimal Value(ChampionshipPlayerStatistics row, PlayerResultProperty property)
+    {
+        return property switch
+        {
+            PlayerResultProperty.Games => row.Games,
+            PlayerResultProperty.Wins => row.Wins,
+            PlayerResultProperty.Loss => row.Losses,
+            PlayerResultProperty.WinRate => row.Games == 0 ? 0 : row.Wins / (decimal)row.Games,
+            PlayerResultProperty.RageQuit => row.RageQuits,
+            _ => PlayerSorting.Value(row.Totals, property)
+        };
+    }
+
+    public static decimal? PerGame(ChampionshipPlayerStatistics row, PlayerResultProperty property)
+    {
+        return PlayerProperties.HasPerGame(property) && row.Games > 0 ? Value(row, property) / row.Games : null;
+    }
+
+    public static List<ChampionshipPlayerStatistics> Sort(IEnumerable<ChampionshipPlayerStatistics> rows, PlayerResultProperty property, bool asc)
+    {
+        var sorted = asc ? rows.OrderBy(row => Value(row, property)) : rows.OrderByDescending(row => Value(row, property));
+
+        return sorted.ThenBy(row => row.Games).ThenBy(row => row.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+    }
 
     public static readonly IReadOnlyList<ChampionshipStatisticColumn> All =
     [

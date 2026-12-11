@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Matches;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 
@@ -27,27 +28,35 @@ public static class PlayerSorting
             PlayerResultProperty.Loss => player.Loss,
             PlayerResultProperty.WinRate => player.WinRate,
             PlayerResultProperty.RageQuit => player.RageQuit,
-            PlayerResultProperty.MvpSiDamage => player.MvpSiDamage,
-            PlayerResultProperty.MvpCommon => player.MvpCommon,
-            PlayerResultProperty.LvpFfGiven => player.LvpFfGiven,
-            PlayerResultProperty.TankWipes => player.TankWipes,
-            PlayerResultProperty.Died => player.Died,
-            PlayerResultProperty.Incaps => player.Incaps,
-            PlayerResultProperty.DmgTaken => player.DmgTaken,
-            PlayerResultProperty.Common => player.Common,
-            PlayerResultProperty.SiKilled => player.SiKilled,
-            PlayerResultProperty.SiDamage => player.SiDamage,
-            PlayerResultProperty.TankDamage => player.TankDamage,
-            PlayerResultProperty.RockEats => player.RockEats,
-            PlayerResultProperty.Skeets => player.Skeets,
-            PlayerResultProperty.SkeetsMelee => player.SkeetsMelee,
-            PlayerResultProperty.Levels => player.Levels,
-            PlayerResultProperty.Crowns => player.Crowns,
-            PlayerResultProperty.FfGiven => player.FfGiven,
-            PlayerResultProperty.DmgTotal => player.DmgTotal,
-            PlayerResultProperty.DmgTank => player.DmgTank,
-            PlayerResultProperty.DmgSpit => player.DmgSpit,
-            PlayerResultProperty.HunterDpDmg => player.HunterDpDmg,
+            _ => Value((MatchPlayerStatistics)player, property)
+        };
+    }
+
+    public static decimal Value(MatchPlayerStatistics statistics, PlayerResultProperty property)
+    {
+        return property switch
+        {
+            PlayerResultProperty.MvpSiDamage => statistics.MvpSiDamage,
+            PlayerResultProperty.MvpCommon => statistics.MvpCommon,
+            PlayerResultProperty.LvpFfGiven => statistics.LvpFfGiven,
+            PlayerResultProperty.TankWipes => statistics.TankWipes,
+            PlayerResultProperty.Died => statistics.Died,
+            PlayerResultProperty.Incaps => statistics.Incaps,
+            PlayerResultProperty.DmgTaken => statistics.DmgTaken,
+            PlayerResultProperty.Common => statistics.Common,
+            PlayerResultProperty.SiKilled => statistics.SiKilled,
+            PlayerResultProperty.SiDamage => statistics.SiDamage,
+            PlayerResultProperty.TankDamage => statistics.TankDamage,
+            PlayerResultProperty.RockEats => statistics.RockEats,
+            PlayerResultProperty.Skeets => statistics.Skeets,
+            PlayerResultProperty.SkeetsMelee => statistics.SkeetsMelee,
+            PlayerResultProperty.Levels => statistics.Levels,
+            PlayerResultProperty.Crowns => statistics.Crowns,
+            PlayerResultProperty.FfGiven => statistics.FfGiven,
+            PlayerResultProperty.DmgTotal => statistics.DmgTotal,
+            PlayerResultProperty.DmgTank => statistics.DmgTank,
+            PlayerResultProperty.DmgSpit => statistics.DmgSpit,
+            PlayerResultProperty.HunterDpDmg => statistics.HunterDpDmg,
             _ => 0
         };
     }

@@ -4,6 +4,7 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
@@ -122,7 +123,7 @@ public class ChampionshipsController(
     }
 
     [HttpGet(AppConsts.ChampionshipsUrl + "/{slug}/" + AppConsts.ChampionshipStatisticsTab)]
-    public async Task<IActionResult> Statistics(string slug, string? sort, bool asc = false, bool perGame = false, string? side = null, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Statistics(string slug, string? sort, bool asc = false, bool perGame = false, string? side = null, PlayerResultProperty? statistic = null, CancellationToken cancellationToken = default)
     {
         var championship = await FindAsync(slug, cancellationToken);
 
@@ -132,7 +133,11 @@ public class ChampionshipsController(
         var page = await viewService.PageAsync(championship, AppConsts.ChampionshipStatisticsTab, null, cancellationToken);
         var known = sort == ChampionshipStatisticColumns.GamesKey || ChampionshipStatisticColumns.Find(sort) != null;
 
-        page.StatisticsView = new ChampionshipStatisticsView(known ? sort : null, known && asc, perGame, side == AppConsts.ChampionshipStatisticsInfectedSide);
+        var chosen = statistic != null && ChampionshipStatisticColumns.Statistics.Contains(statistic.Value) ? statistic : null;
+
+        page.StatisticsView = chosen != null
+            ? new ChampionshipStatisticsView(Asc: asc, Statistic: chosen)
+            : new ChampionshipStatisticsView(known ? sort : null, known && asc, perGame, side == AppConsts.ChampionshipStatisticsInfectedSide);
 
         return View(page);
     }
