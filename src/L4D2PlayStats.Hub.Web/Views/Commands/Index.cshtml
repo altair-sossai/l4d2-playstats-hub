@@ -14,27 +14,9 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/pages/commands-index.css" asp-append-version="true"/>
-    <style>
-        .cmd-page {
-            --cmd-accent: @(light ? "#008cba" : "#5bc0de");
-            --cmd-name: @(light ? "#0b5f80" : "#9fdcf0");
-            --cmd-name-bg: @(light ? "rgba(0, 140, 186, .08)" : "rgba(91, 192, 222, .12)");
-            --cmd-name-border: @(light ? "rgba(0, 140, 186, .35)" : "rgba(91, 192, 222, .4)");
-            --cmd-who: @(light ? "#2b6f45" : "#8fd88f");
-            --cmd-who-bg: @(light ? "rgba(67, 172, 106, .12)" : "rgba(98, 196, 98, .14)");
-            --cmd-when: @(light ? "#8a5300" : "#f5c27a");
-            --cmd-when-bg: @(light ? "rgba(233, 144, 2, .13)" : "rgba(240, 173, 78, .14)");
-            --cmd-admin: @(light ? "#b3260f" : "#f28b88");
-            --cmd-admin-bg: @(light ? "rgba(240, 65, 36, .1)" : "rgba(238, 95, 91, .15)");
-            --cmd-card-bg: @(light ? "#ffffff" : "rgba(255, 255, 255, .03)");
-            --cmd-border: @(light ? "#dddddd" : "rgba(0, 0, 0, .45)");
-            --cmd-code-bg: @(light ? "#f3f5f7" : "rgba(0, 0, 0, .28)");
-            --cmd-muted: @(light ? "#6f6f6f" : "#9aa0a8");
-        }
-    </style>
 }
 
-<div class="cmd-page" id="cmd-page">
+<div class="cmd-page@(light ? " cmd-light" : null)" id="cmd-page">
     <div class="cmd-hero">
         <h1><span class="glyphicon glyphicon-console" aria-hidden="true"></span>@L["Commands"]</h1>
         <p class="lead">@L["Every command you can use on the game server, explained with examples."]</p>

@@ -160,6 +160,6 @@ public class CommandsPageTests
         var body = await (await client.SendAsync(request)).Content.ReadAsStringAsync();
 
         Assert.Contains("/css/bootstrap.light.min.css", body);
-        Assert.Contains("--cmd-name: #0b5f80", body);
+        Assert.Contains("class=\"cmd-page cmd-light\"", body);
     }
 }

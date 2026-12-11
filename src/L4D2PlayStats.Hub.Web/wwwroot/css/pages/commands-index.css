@@ -1,19 +1,28 @@
+/*
+ * This page also opens in the game's browser (Chromium 18, see docs/in-game-browser.md):
+ * no custom properties, flexbox, grid, gaps or calculated lengths, and -webkit- prefixes for gradients,
+ * transforms and transitions. The dark theme is the default and .cmd-light overrides it.
+ */
+
 .cmd-page code {
     padding: 2px 6px;
-    border: 1px solid var(--cmd-border);
+    border: 1px solid rgba(0, 0, 0, .45);
     border-radius: 4px;
-    background: var(--cmd-code-bg);
+    background: rgba(0, 0, 0, .28);
     color: inherit;
     font-size: 90%;
     white-space: normal;
+    word-wrap: break-word;
     overflow-wrap: anywhere;
 }
 
 .cmd-hero {
     margin: 10px 0 18px;
     padding: 24px 24px 20px;
-    border: 1px solid var(--cmd-border);
+    border: 1px solid rgba(0, 0, 0, .45);
     border-radius: 6px;
+    background: rgba(91, 192, 222, .07);
+    background: -webkit-linear-gradient(-45deg, rgba(91, 192, 222, .12), rgba(98, 196, 98, .05) 60%, rgba(128, 128, 128, .03));
     background: linear-gradient(135deg, rgba(91, 192, 222, .12), rgba(98, 196, 98, .05) 60%, rgba(128, 128, 128, .03));
 }
 
@@ -25,7 +34,7 @@
 
 .cmd-hero h1 .glyphicon {
     margin-right: 8px;
-    color: var(--cmd-accent);
+    color: #5bc0de;
     font-size: 26px;
 }
 
@@ -41,7 +50,7 @@
 
 .cmd-search .glyphicon {
     position: absolute;
-    top: 12px;
+    top: 13px;
     left: 12px;
     color: #8a8f98;
     pointer-events: none;
@@ -56,87 +65,115 @@
 .cmd-count {
     min-height: 20px;
     margin-top: 8px;
-    color: var(--cmd-muted);
+    color: #9aa0a8;
     font-size: 13px;
+}
+
+/* Rows of chips, names and badges: inline blocks in a container with no font size, so the
+   spaces between the tags take no room and the margins are the only gap. */
+
+.cmd-chips,
+.cmd-names,
+.cmd-badges,
+.cmd-grid {
+    font-size: 0;
+    line-height: 0;
 }
 
 .cmd-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 22px;
+    margin: 0 0 14px;
 }
 
 .cmd-chips a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: inline-block;
+    margin: 0 8px 8px 0;
     padding: 5px 12px;
-    border: 1px solid var(--cmd-border);
+    border: 1px solid rgba(0, 0, 0, .45);
     border-radius: 16px;
-    background: var(--cmd-card-bg);
+    background: rgba(255, 255, 255, .03);
     font-size: 13px;
     line-height: 20px;
     text-decoration: none;
+    vertical-align: top;
+    -webkit-transition: border-color .15s, background-color .15s;
     transition: border-color .15s, background-color .15s;
 }
 
 .cmd-chips a:hover,
 .cmd-chips a:focus {
-    border-color: var(--cmd-accent);
-    background: var(--cmd-name-bg);
+    border-color: #5bc0de;
+    background: rgba(91, 192, 222, .12);
     text-decoration: none;
 }
 
 .cmd-chips a .glyphicon {
-    color: var(--cmd-accent);
+    margin-right: 6px;
+    color: #5bc0de;
     font-size: 12px;
 }
 
 .cmd-chips a.cmd-chip-admin .glyphicon {
-    color: var(--cmd-admin);
-}
-
-.cmd-chips a.cmd-hidden {
-    display: none;
+    color: #f28b88;
 }
 
 .cmd-section {
-    margin-bottom: 26px;
-    scroll-margin-top: 10px;
+    margin-bottom: 12px;
 }
 
 .cmd-section-title {
     margin: 0 0 4px;
     padding-bottom: 6px;
-    border-bottom: 1px solid var(--cmd-border);
+    border-bottom: 1px solid rgba(0, 0, 0, .45);
     font-size: 22px;
     font-weight: bold;
 }
 
 .cmd-section-title .glyphicon {
     margin-right: 8px;
-    color: var(--cmd-accent);
+    color: #5bc0de;
     font-size: 18px;
 }
 
 .cmd-section-intro {
     margin: 8px 0 14px;
-    color: var(--cmd-muted);
+    color: #9aa0a8;
 }
 
+/* Cards: one column on a phone, two from 768 px (the game panel is 900 px wide), three
+   from 1200 px. Each cell carries half of the 14 px gutter on each side. */
+
 .cmd-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 14px;
+    margin: 0 -7px;
+}
+
+.cmd-cell {
+    display: inline-block;
+    width: 100%;
+    padding: 0 7px 14px;
+    font-size: 14px;
+    line-height: 1.42857143;
+    vertical-align: top;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+@media screen and (min-width: 768px) {
+    .cmd-cell {
+        width: 50%;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .cmd-cell {
+        width: 33.3333%;
+    }
 }
 
 .cmd-card {
-    min-width: 0;
     padding: 14px 16px;
-    border: 1px solid var(--cmd-border);
+    border: 1px solid rgba(0, 0, 0, .45);
     border-radius: 6px;
-    background: var(--cmd-card-bg);
+    background: rgba(255, 255, 255, .03);
 }
 
 .cmd-card-title {
@@ -146,33 +183,29 @@
 }
 
 .cmd-names {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 2px;
 }
 
 .cmd-page .cmd-names code {
+    display: inline-block;
+    margin: 0 6px 6px 0;
     padding: 3px 9px;
-    border-color: var(--cmd-name-border);
+    border-color: rgba(91, 192, 222, .4);
     border-radius: 14px;
-    background: var(--cmd-name-bg);
-    color: var(--cmd-name);
+    background: rgba(91, 192, 222, .12);
+    color: #9fdcf0;
     font-size: 14px;
     font-weight: bold;
+    line-height: 20px;
 }
 
 .cmd-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 4px;
 }
 
 .cmd-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    display: inline-block;
+    margin: 0 6px 6px 0;
     padding: 2px 8px;
     border-radius: 10px;
     font-size: 12px;
@@ -181,43 +214,45 @@
 }
 
 .cmd-badge .glyphicon {
+    margin-right: 4px;
     font-size: 10px;
 }
 
 .cmd-badge-who {
-    background: var(--cmd-who-bg);
-    color: var(--cmd-who);
+    background: rgba(98, 196, 98, .14);
+    color: #8fd88f;
 }
 
 .cmd-badge-when {
-    background: var(--cmd-when-bg);
-    color: var(--cmd-when);
+    background: rgba(240, 173, 78, .14);
+    color: #f5c27a;
 }
 
 .cmd-badge-admin {
-    background: var(--cmd-admin-bg);
-    color: var(--cmd-admin);
+    background: rgba(238, 95, 91, .15);
+    color: #f28b88;
 }
 
 .cmd-badge-flag {
-    border: 1px solid var(--cmd-admin-bg);
-    color: var(--cmd-admin);
+    border: 1px solid rgba(238, 95, 91, .15);
+    color: #f28b88;
 }
 
 .cmd-badge-flag-names {
     font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
-.cmd-badge-flag code {
+.cmd-page .cmd-badge-flag code {
     padding: 0 4px;
+    border: 0;
+    background: rgba(238, 95, 91, .15);
     color: inherit;
-    background: var(--cmd-admin-bg);
 }
 
 .cmd-label {
     display: block;
     margin-bottom: 4px;
-    color: var(--cmd-muted);
+    color: #9aa0a8;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: .06em;
@@ -258,7 +293,7 @@
 }
 
 .cmd-examples li span {
-    color: var(--cmd-muted);
+    color: #9aa0a8;
 }
 
 .cmd-notes li {
@@ -272,7 +307,7 @@
     position: absolute;
     top: 3px;
     left: 0;
-    color: var(--cmd-accent);
+    color: #5bc0de;
     font-size: 11px;
 }
 
@@ -282,15 +317,18 @@
     margin-bottom: 0;
 }
 
+.cmd-admin {
+    margin-bottom: 26px;
+}
+
 .cmd-admin .panel {
     margin-bottom: 0;
 }
 
 .cmd-admin .panel-heading a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    display: block;
+    position: relative;
+    padding-right: 26px;
     text-decoration: none;
 }
 
@@ -301,19 +339,29 @@
 
 .cmd-admin .panel-title .glyphicon {
     margin-right: 8px;
-    color: var(--cmd-admin);
+    color: #f28b88;
 }
 
 .cmd-admin .cmd-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    margin-top: -7px;
+    -webkit-transition: -webkit-transform .2s;
     transition: transform .2s;
 }
 
 .cmd-admin .collapsed .cmd-toggle {
+    -webkit-transform: rotate(-90deg);
     transform: rotate(-90deg);
 }
 
 .cmd-admin .cmd-section-intro {
     margin-top: 0;
+}
+
+.cmd-admin .cmd-grid {
+    margin-bottom: -14px;
 }
 
 .cmd-hidden {
@@ -340,4 +388,83 @@
     .cmd-card {
         padding: 12px 13px;
     }
+}
+
+/* Light theme */
+
+.cmd-light code,
+.cmd-light .cmd-hero,
+.cmd-light .cmd-chips a,
+.cmd-light .cmd-section-title,
+.cmd-light .cmd-card {
+    border-color: #dddddd;
+}
+
+.cmd-light code {
+    background: #f3f5f7;
+}
+
+.cmd-light .cmd-chips a,
+.cmd-light .cmd-card {
+    background: #ffffff;
+}
+
+.cmd-light .cmd-chips a:hover,
+.cmd-light .cmd-chips a:focus {
+    border-color: #008cba;
+    background: rgba(0, 140, 186, .08);
+}
+
+.cmd-light .cmd-hero h1 .glyphicon,
+.cmd-light .cmd-chips a .glyphicon,
+.cmd-light .cmd-section-title .glyphicon,
+.cmd-light .cmd-notes li .glyphicon {
+    color: #008cba;
+}
+
+.cmd-light .cmd-chips a.cmd-chip-admin .glyphicon,
+.cmd-light.cmd-page .cmd-admin .panel-title .glyphicon {
+    color: #b3260f;
+}
+
+.cmd-light .cmd-count,
+.cmd-light .cmd-section-intro,
+.cmd-light .cmd-label,
+.cmd-light .cmd-examples li span {
+    color: #6f6f6f;
+}
+
+.cmd-light .cmd-cell {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.cmd-light.cmd-page .cmd-names code {
+    border-color: rgba(0, 140, 186, .35);
+    background: rgba(0, 140, 186, .08);
+    color: #0b5f80;
+}
+
+.cmd-light .cmd-badge-who {
+    background: rgba(67, 172, 106, .12);
+    color: #2b6f45;
+}
+
+.cmd-light .cmd-badge-when {
+    background: rgba(233, 144, 2, .13);
+    color: #8a5300;
+}
+
+.cmd-light .cmd-badge-admin {
+    background: rgba(240, 65, 36, .1);
+    color: #b3260f;
+}
+
+.cmd-light .cmd-badge-flag {
+    border-color: rgba(240, 65, 36, .1);
+    color: #b3260f;
+}
+
+.cmd-light.cmd-page .cmd-badge-flag code {
+    background: rgba(240, 65, 36, .1);
 }

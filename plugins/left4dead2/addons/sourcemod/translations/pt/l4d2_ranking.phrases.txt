@@ -6,7 +6,7 @@
     }
     "RankingCommandHint"
     {
-        "pt"    "Digite {green}!ranking {default}para consultar sua posição e {green}!comandos {default}para ver os comandos do servidor."
+        "pt"    "Visualize seu ranking digitando {green}!ranking{default}."
     }
     "RankingPanelTitle"
     {
