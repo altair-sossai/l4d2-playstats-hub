@@ -911,5 +911,6 @@
   "This team is out of the championship.": "Esta equipe está fora do campeonato.",
   "The team is shown as eliminated on the page of the championship, with its flag in gray. In a knockout, the loser of a series that does not lead to another one is marked by itself when the series ends.": "A equipe aparece como eliminada na página do campeonato, com a bandeira em cinza. No mata-mata, quem perde um confronto que não leva a outro é marcado sozinho quando o confronto termina.",
   "Marked the team {0} as eliminated": "Marcou a equipe {0} como eliminada",
-  "Marked the team {0} as still in the championship": "Marcou a equipe {0} como ainda no campeonato"
+  "Marked the team {0} as still in the championship": "Marcou a equipe {0} como ainda no campeonato",
+  "All championships": "Todos os campeonatos"
 }

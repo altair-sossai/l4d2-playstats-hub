@@ -30,6 +30,7 @@
 <ol class="breadcrumb championship-breadcrumb @(landing ? null : "championship-breadcrumb-inner")">
     <li><a href="@AppConsts.ChampionshipsUrl">@L["Championships"]</a></li>
     <li class="active">@championship.Name</li>
+    <li class="championship-breadcrumb-all"><a href="@AppConsts.ChampionshipsUrl">@L["All championships"] <span class="glyphicon glyphicon-chevron-right"></span></a></li>
 </ol>
 
 <header class="championship-hero @(landing ? "championship-hero-full" : "championship-hero-compact") @(Model.BannerUrl != null ? "has-banner" : null)" style="--championship-hue: @ChampionshipBadges.Hue(championship.Id)">

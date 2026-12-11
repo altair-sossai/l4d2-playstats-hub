@@ -36,6 +36,8 @@ O módulo Campeonatos organiza campeonatos disputados nos servidores de jogo da 
 
 **Campeonatos** no menu mostra cada campeonato em um cartão com o banner, o logo, o status, as equipes, os jogadores e a data de início: os em andamento no topo, em cartões maiores, e abaixo o histórico dos finalizados e cancelados, com o campeão de cada um. Um campeonato em andamento também mostra a fase atual com quantas séries foram jogadas e o próximo jogo com as bandeiras e a data. Um campeonato sem banner ganha uma faixa colorida baixa em vez de uma imagem alta. Um campeonato sem banner ganha um fundo colorido, e um sem logo mostra as iniciais. Um campeonato em rascunho não aparece: só os administradores o veem.
 
+Quando só um campeonato está em andamento (com inscrições abertas, formando as equipes ou em jogo), **Campeonatos** no menu abre direto esse campeonato, e **Todos os campeonatos**, no topo das páginas dele, à direita, volta para esta lista. Com dois ou mais em andamento, abre uma lista com eles e **Todos os campeonatos** embaixo; sem nenhum, abre esta página.
+
 ### A página de um campeonato
 
 ![A página de um campeonato](../images/pt/championship.webp)

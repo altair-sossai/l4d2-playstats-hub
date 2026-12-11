@@ -2,6 +2,7 @@
 @inject ICurrentUser CurrentUser
 @inject BrandingStore Branding
 @inject ILiveViewService LiveView
+@inject L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts.IChampionshipService ChampionshipService
 @{
     var site = await Settings.GetAsync<SiteSettings>();
     var modules = await Settings.GetAsync<ModuleSettings>();
@@ -18,6 +19,7 @@
     var communityRanking = modules.IsEnabled(HubModule.CommunityRanking);
     var antiCheat = modules.IsEnabled(HubModule.AntiCheat);
     var championships = modules.IsEnabled(HubModule.Championships);
+    var currentChampionships = championships ? await ChampionshipService.ActiveLinksAsync(Context.RequestAborted) : [];
     var bans = modules.IsEnabled(HubModule.Bans);
     var metadata = ViewData["PageMetadata"] as PageMetadata;
     var pageTitle = metadata?.Title ?? ViewData["Title"] as string;
@@ -157,10 +159,30 @@
                         <a href="/matches">@L["Last matches"]</a>
                     </li>
                 }
-                @if (championships)
+                @if (championships && currentChampionships.Count > 1)
+                {
+                    <li class="dropdown @ViewBag.Championships" id="nav-championships">
+                        <a href="@AppConsts.ChampionshipsUrl" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                            @L["Championships"] <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            @foreach (var current in currentChampionships)
+                            {
+                                <li>
+                                    <a href="@ChampionshipUrls.Page(current.Slug)">@current.Name</a>
+                                </li>
+                            }
+                            <li role="separator" class="divider"></li>
+                            <li>
+                                <a href="@AppConsts.ChampionshipsUrl">@L["All championships"]</a>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                else if (championships)
                 {
                     <li class="nav-fit @ViewBag.Championships">
-                        <a href="@AppConsts.ChampionshipsUrl">@L["Championships"]</a>
+                        <a href="@(currentChampionships.Count == 1 ? ChampionshipUrls.Page(currentChampionships[0].Slug) : AppConsts.ChampionshipsUrl)">@L["Championships"]</a>
                     </li>
                 }
                 @if (liveServer)

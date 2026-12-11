@@ -31,12 +31,22 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
 
     public async Task<List<ChampionshipSummary>> ActiveAsync(CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Championships.AsNoTracking().Where(championship => championship.Status != ChampionshipStatus.Draft && championship.Status != ChampionshipStatus.Finished && championship.Status != ChampionshipStatus.Cancelled);
-
-        return (await Summaries(query, clock.UtcNow, cancellationToken))
+        return (await Summaries(Active(), clock.UtcNow, cancellationToken))
             .OrderByDescending(summary => summary.StartsOn ?? summary.CreatedAtUtc)
             .ThenByDescending(summary => summary.Id)
             .ToList();
+    }
+
+    public async Task<List<ChampionshipMenuLink>> ActiveLinksAsync(CancellationToken cancellationToken = default)
+    {
+        var links = await Active().Select(championship => new { championship.Id, championship.Slug, championship.Name, Order = championship.StartsOn ?? championship.CreatedAtUtc }).ToListAsync(cancellationToken);
+
+        return links.OrderByDescending(link => link.Order).ThenByDescending(link => link.Id).Select(link => new ChampionshipMenuLink(link.Slug, link.Name)).ToList();
+    }
+
+    private IQueryable<Championship> Active()
+    {
+        return dbContext.Championships.AsNoTracking().Where(championship => championship.Status != ChampionshipStatus.Draft && championship.Status != ChampionshipStatus.Finished && championship.Status != ChampionshipStatus.Cancelled);
     }
 
     private async Task<Page<ChampionshipSummary>> PageOfAsync(IQueryable<Championship> ordered, int page, int size, CancellationToken cancellationToken)

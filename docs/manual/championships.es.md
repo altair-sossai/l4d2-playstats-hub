@@ -36,6 +36,8 @@ El módulo Campeonatos organiza campeonatos jugados en los servidores de juego d
 
 **Campeonatos** en el menú muestra cada campeonato en una tarjeta con su banner, su logotipo, su estado, sus equipos, sus jugadores y su fecha de inicio: los en curso arriba, en tarjetas más grandes, y debajo el historial de los finalizados y cancelados, con el campeón de cada uno. Un campeonato en curso también muestra su fase actual con cuántas series se jugaron y su próximo juego con las banderas y la fecha. Un campeonato sin banner recibe una franja de color baja en lugar de una imagen alta. Un campeonato sin banner recibe un fondo de color, y uno sin logotipo muestra sus iniciales. Un campeonato en borrador no aparece: solo los administradores lo ven.
 
+Cuando solo un campeonato está en curso (con inscripciones abiertas, formando sus equipos o en juego), **Campeonatos** en el menú abre ese campeonato directamente, y **Todos los campeonatos**, arriba a la derecha de sus páginas, vuelve a esta lista. Con dos o más en curso abre una lista de ellos con **Todos los campeonatos** debajo, y sin ninguno abre esta página.
+
 ### La página de un campeonato
 
 ![La página de un campeonato](../images/es/championship.webp)

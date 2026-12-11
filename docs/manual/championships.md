@@ -36,6 +36,8 @@ The Championships module organizes championships played on the game servers of t
 
 **Championships** in the menu shows each championship as a card with its banner, its logo, its status, its teams, its players and its start date: the ones in progress at the top, in larger cards, and the history of the finished and cancelled ones below, with the champion of each. A championship in progress also shows its current stage with how many series were played and its next game with the flags and the date. A championship without a banner gets a short colored strip instead of a tall picture. A championship without a banner gets a colored background, and one without a logo shows its initials. A championship in draft is not listed: only the administrators see it.
 
+When only one championship is in progress (open for participants, forming its teams or being played), **Championships** in the menu opens that championship at once, and **All championships** at the top of its pages, on the right, comes back to this list. With two or more in progress it opens a list of them with **All championships** below, and with none it opens this page.
+
 ### The page of a championship
 
 ![The page of a championship](../images/en/championship.webp)

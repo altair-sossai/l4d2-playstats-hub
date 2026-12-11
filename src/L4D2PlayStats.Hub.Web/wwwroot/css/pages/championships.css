@@ -204,8 +204,24 @@ h2.championship-section-title {
 }
 
 .championship-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     margin-bottom: 10px;
 }
+
+    .championship-breadcrumb > .championship-breadcrumb-all {
+        margin-left: auto;
+        padding-left: 10px;
+    }
+
+        .championship-breadcrumb > .championship-breadcrumb-all::before {
+            content: none;
+        }
+
+        .championship-breadcrumb > .championship-breadcrumb-all .glyphicon {
+            font-size: 10px;
+        }
 
 .championship-hero {
     position: relative;
