@@ -2,6 +2,6 @@
 {
     "ReservedServer"
     {
-        "pt"    "Este servidor está reservado para o jogo do campeonato."
+        "pt"    "Este servidor está reservado para o jogo do campeonato"
     }
 }
