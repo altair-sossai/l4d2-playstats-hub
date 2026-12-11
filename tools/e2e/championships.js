@@ -330,7 +330,7 @@ async function landing(browser, context, slug, expected, suffix = '') {
         for (const [name, value] of Object.entries(expected))
             expect(page[name] === value, `The landing of ${slug} at ${width}px has ${name} ${JSON.stringify(page[name])}, expected ${JSON.stringify(value)}`);
 
-        const known = page.order.includes('bracket') ? ['next-game', 'games', 'bracket', 'join', 'watch', 'teams', 'participants', 'about', 'format', 'podium', 'gallery'] : ['next-game', 'games', 'about', 'join', 'watch', 'teams', 'participants', 'format', 'podium', 'gallery'];
+        const known = page.order.includes('bracket') ? ['next-game', 'games', 'bracket', 'join', 'watch', 'teams', 'highlights', 'participants', 'about', 'format', 'podium', 'gallery'] : ['next-game', 'games', 'about', 'join', 'watch', 'teams', 'highlights', 'participants', 'format', 'podium', 'gallery'];
         const positions = page.order.map(id => known.indexOf(id));
 
         expect(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])), `The sections of ${slug} are out of order: ${page.order.join(', ')}`);
