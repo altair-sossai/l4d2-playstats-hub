@@ -41,7 +41,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Remote commands](#remote-commands) | Sending commands from the site to a game server. | Off | Live server | `l4d2_gameinfo_sync` |
 | [Weapon skin shop](#weapon-skin-shop) | Spending the stars of the MVPs on weapon skins. | Off | Ranking and statistics | `l4d2_weapon_skins` |
 | [Community ranking](#community-ranking) | A second ranking, voted by the players. | Off | | None |
-| [Championships](#championships) | Championships with teams, draft, stages and results. | Off | | None besides the statistics |
+| [Championships](#championships) | Championships with teams, draft, stages and results. | Off | | None besides the statistics; `l4d2_championship_access` to keep the server of a game for its players |
 | [Bans](#bans) | The players banned from the game servers. | Off | | `l4d2_bans` |
 | [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
 | [Game server administrators](#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off | | `l4d2_admins` |
@@ -49,7 +49,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Shared queue](#shared-queue) | One queue of players for every game server. | Off | | `l4d2_shared_queue`, instead of `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The nine plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The ten plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 
@@ -182,7 +182,7 @@ Only **administrators** use it:
 |---|---|
 | What it is for | Organizes championships on your game servers, from the registration to the final. |
 | Default | Off |
-| Needs | Nothing else. The results come from the statistics files, so the game servers need only `l4d2_playstats_sync`. The [Anti-Cheat](#anti-cheat) and the [Ranking](#ranking-and-statistics) are optional. |
+| Needs | Nothing else. The results come from the statistics files, so the game servers need only `l4d2_playstats_sync`. The [Anti-Cheat](#anti-cheat) and the [Ranking](#ranking-and-statistics) are optional. `l4d2_championship_access` is needed only to keep the server of a game for the players of both teams and the staff. |
 | Manual | [Championships](manual/championships.md) |
 
 **Championships** in the menu lists every championship: the ones in progress at the top, and the finished ones with their champion.
@@ -197,6 +197,7 @@ Each championship has its own pages, with its banner and logo: an overview with 
 - **Players** ask to join, when the administration allows it, with a message. The administration approves or refuses each request.
 - **Captains and vice-captains** have the **captain area**: they pick players in the draft, propose a name, tag and flag for the team, propose and accept dates, veto campaigns and choose the campaigns of their games.
 - **Administrators** create the championship from a format, choose the participants and how the teams are formed, build the stages and decide everything the captains can do too. They also choose which campaigns can be played, whether the Anti-Cheat is mandatory, and a suggested day and time for the games.
+- **The server of each game** follows the rules the administration chooses around the date of the series: everyone must use the Anti-Cheat except the players the administration exempts, the site chat of that server is closed, and only the players of both teams and the staff of the championship may join it. The series can be played with or without the finale.
 
 | Part | Options |
 |---|---|

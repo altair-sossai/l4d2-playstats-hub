@@ -93,6 +93,13 @@
                         @await Html.PartialAsync("_BanReason", chatBan)
                     </p>
                 }
+                else if (!Model.Administrator && Model.ChampionshipChat != null)
+                {
+                    <p class="text-warning live-chat-championship" style="margin: 0">
+                        <span class="glyphicon glyphicon-tower"></span> <strong>@L["Championship game in progress: the site chat is closed on this server."]</strong>
+                        <a href="@ChampionshipUrls.Page(Model.ChampionshipChat.ChampionshipSlug)">@Model.ChampionshipChat.ChampionshipName</a>
+                    </p>
+                }
                 else if (!Model.Administrator && await Pauses.IsPausedAsync(SiteAction.SiteChat))
                 {
                     <p class="text-warning" style="margin: 0">

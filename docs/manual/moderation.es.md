@@ -56,6 +56,8 @@ Con el módulo del chat del sitio activado, los jugadores que iniciaron sesión 
 
 Los jugadores baneados del chat están en la [página de baneos](bans.es.md#para-administradores), con los demás baneos. El jugador baneado ve el motivo y el final en lugar del cuadro de chat. Un baneo se aplica al chat del sitio de todos los servidores de juego y no silencia al jugador dentro del juego; eso se hace con las herramientas del servidor de juego.
 
+Un campeonato también puede cerrar el chat del sitio en el servidor de su partido cerca de la fecha de cada serie, para todos menos los administradores, con **Cerrar el chat del sitio en el servidor** en su pestaña [Servidor](championships.es.md#servidor). Eso cierra solo ese servidor, mientras que la [pausa](pauses.es.md) de los mensajes los cierra todos.
+
 ## Comandos remotos
 
 Con el módulo de comandos remotos activado, los administradores pueden enviar comandos de SourceMod desde el sitio a un servidor de juego, sin RCON.

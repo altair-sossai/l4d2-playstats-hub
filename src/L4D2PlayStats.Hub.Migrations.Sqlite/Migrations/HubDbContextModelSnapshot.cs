@@ -474,6 +474,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<bool>("CaptainsPaused")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("CloseSiteChat")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");
 
@@ -513,7 +516,13 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<int>("NextGameBannerDays")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("PlayFinale")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("PlayersPerGame")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("RestrictServerAccess")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("RosterSize")
@@ -530,6 +539,15 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<string>("RulesSpanish")
                         .HasMaxLength(50000)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("ServerHoursAfter")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ServerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ServerMinutesBefore")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Slug")
                         .IsRequired()
@@ -569,10 +587,35 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ServerId");
+
                     b.HasIndex("Slug")
                         .IsUnique();
 
                     b.ToTable("Championships");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipAntiCheatExemption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("AddedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ChampionshipId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChampionshipId", "CommunityId")
+                        .IsUnique();
+
+                    b.ToTable("ChampionshipAntiCheatExemptions");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
@@ -982,6 +1025,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool?>("PlayFinale")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Position")
                         .HasColumnType("INTEGER");
 
@@ -990,6 +1036,12 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
 
                     b.Property<DateTime?>("ScheduledAtUtc")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("ServerDetected")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ServerId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("StageId")
                         .HasColumnType("INTEGER");
@@ -1017,6 +1069,8 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ServerId");
+
                     b.HasIndex("TeamAId");
 
                     b.HasIndex("TeamBId");
@@ -1024,6 +1078,34 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.HasIndex("StageId", "Round", "Position");
 
                     b.ToTable("ChampionshipSeries");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStaffMember", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("AddedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ChampionshipId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommunityId");
+
+                    b.HasIndex("ChampionshipId", "CommunityId")
+                        .IsUnique();
+
+                    b.ToTable("ChampionshipStaff");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", b =>
@@ -2353,6 +2435,15 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipAntiCheatExemption", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
+                        .WithMany("AntiCheatExemptions")
+                        .HasForeignKey("ChampionshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
@@ -2483,6 +2574,11 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipSeries", b =>
                 {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Servers.GameServer", null)
+                        .WithMany()
+                        .HasForeignKey("ServerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", "Stage")
                         .WithMany("Series")
                         .HasForeignKey("StageId")
@@ -2490,6 +2586,15 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .IsRequired();
 
                     b.Navigation("Stage");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStaffMember", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
+                        .WithMany("Staff")
+                        .HasForeignKey("ChampionshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", b =>
@@ -2667,6 +2772,8 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", b =>
                 {
+                    b.Navigation("AntiCheatExemptions");
+
                     b.Navigation("Broadcasts");
 
                     b.Navigation("Campaigns");
@@ -2674,6 +2781,8 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Navigation("DraftPicks");
 
                     b.Navigation("Participants");
+
+                    b.Navigation("Staff");
 
                     b.Navigation("Stages");
 

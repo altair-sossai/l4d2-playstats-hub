@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
@@ -16,4 +17,5 @@ public interface IChampionshipSeriesService
     Task WalkoverAsync(int seriesId, int? winnerTeamId, long? by, CancellationToken cancellationToken = default);
     Task<int> DrawDecidersAsync(CancellationToken cancellationToken = default);
     Task SetScheduleAsync(int seriesId, DateTime? scheduledAtUtc, DateTime? deadlineUtc, string? notes, long? by, CancellationToken cancellationToken = default);
+    Task<bool> SetServerAsync(int seriesId, int? serverId, ChampionshipFinale finale, long? by, CancellationToken cancellationToken = default);
 }

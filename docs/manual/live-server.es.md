@@ -71,11 +71,14 @@ Con el módulo de chat del sitio activado, un jugador con la sesión iniciada pu
 - Después de un mensaje, el mismo jugador espera 30 segundos antes de enviar otro. Después de cualquier mensaje, todos esperan 15 segundos.
 - Esos son los valores predeterminados; un administrador cambia los tres límites en la [página de baneos del chat](moderation.es.md#chat-del-sitio).
 - Un jugador [baneado del chat](moderation.es.md#chat-del-sitio) ve el motivo y no puede escribir.
+- Cerca de la fecha de una serie de campeonato, el campeonato puede cerrar el chat del sitio en el servidor donde se juega la serie: la caja da lugar a **Partido del campeonato en curso: el chat del sitio está cerrado en este servidor.**, con un enlace al campeonato. Los administradores siguen escribiendo. Ver [Cómo funcionan las reglas](championships.es.md#cómo-funcionan-las-reglas).
 - Los administradores no tienen tiempo de espera. Con el módulo de comandos remotos activado, un administrador que escribe un comando de SourceMod como `!forcestart` o `sm_kick name` lo envía al servidor de juego como un [comando remoto](moderation.es.md#comandos-remotos), y el botón **Terminal** junto al cuadro ayuda a armar uno.
 
 ## Conectarse al servidor
 
 Cuando el administrador completó la dirección a la que se conectan los jugadores, la página la muestra con un botón para copiar, y el botón `connect` copia `connect <address>`. Pégalo en la consola del juego para entrar. El ícono ⓘ explica cuándo conviene la dirección IP y cuándo la dirección alternativa.
+
+Durante un partido de campeonato, el servidor del partido puede dejar entrar solo a los jugadores de los dos equipos y al equipo del campeonato; cualquier otra persona es expulsada con "Este servidor está reservado para el partido del campeonato." Ver [Cómo funcionan las reglas](championships.es.md#cómo-funcionan-las-reglas).
 
 ## En el teléfono
 

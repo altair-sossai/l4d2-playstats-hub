@@ -148,7 +148,7 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.TeamTagNames = form.TeamTagNames;
         championship.TeamTagMinutesBefore = Math.Clamp(form.TeamTagMinutesBefore, 0, AppConsts.ChampionshipMaxTeamTagMinutesBefore);
         championship.TeamTagHoursAfter = Math.Clamp(form.TeamTagHoursAfter, 0, AppConsts.ChampionshipMaxTeamTagHoursAfter);
-        championship.AntiCheatRequired = form.AntiCheatRequired;
+        championship.PlayFinale = form.PlayFinale;
         championship.SuggestedMinute = form.SuggestedMinute is >= 0 and < AppConsts.MinutesPerDay ? form.SuggestedMinute : null;
         championship.SuggestedWeekday = championship.SuggestedMinute != null && form.SuggestedWeekday is { } weekday && Enum.IsDefined(weekday) ? weekday : null;
         championship.NextGameBannerDays = Math.Clamp(form.NextGameBannerDays, 0, AppConsts.ChampionshipMaxNextGameBannerDays);
@@ -159,6 +159,22 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.UpdatedAtUtc = clock.UtcNow;
 
         log.Add(id, updatedBy, "Saved the settings");
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task UpdateServerAsync(int id, ChampionshipServerForm form, long? updatedBy, CancellationToken cancellationToken = default)
+    {
+        var championship = await dbContext.Championships.FirstOrDefaultAsync(item => item.Id == id, cancellationToken) ?? throw NotFound();
+
+        championship.ServerId = form.ServerId is > 0 ? await dbContext.GameServers.AsNoTracking().Where(server => server.Id == form.ServerId).Select(server => (int?)server.Id).FirstOrDefaultAsync(cancellationToken) ?? throw new ChampionshipException("The game server was not found.") : null;
+        championship.ServerMinutesBefore = Math.Clamp(form.MinutesBefore, 0, AppConsts.ChampionshipMaxServerMinutesBefore);
+        championship.ServerHoursAfter = Math.Clamp(form.HoursAfter, 0, AppConsts.ChampionshipMaxServerHoursAfter);
+        championship.AntiCheatRequired = form.AntiCheatRequired;
+        championship.CloseSiteChat = form.CloseSiteChat;
+        championship.RestrictServerAccess = form.RestrictAccess;
+        championship.UpdatedAtUtc = clock.UtcNow;
+
+        log.Add(id, updatedBy, "Saved the settings of the server");
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 

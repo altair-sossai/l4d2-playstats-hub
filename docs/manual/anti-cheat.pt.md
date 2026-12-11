@@ -68,6 +68,7 @@ O painel **Chave de serviço do Anti-Cheat**, na mesma aba, cria a chave que o s
 - O modo e as listas são os mesmos para todos os servidores de jogo do site.
 - Depois de cada alteração no site, o site enfileira `sm_aac sync` para cada servidor de jogo habilitado, e o plugin relê as listas em segundos. Um comando que ainda espera por um servidor não é enfileirado duas vezes. Quem busca o comando é o `l4d2_gameinfo_sync`, então isso precisa do módulo do servidor ao vivo, mas não do módulo de comandos remotos. Cada um aparece no registro de auditoria de [Comandos remotos](moderation.pt.md#comandos-remotos). Sem o módulo do servidor ao vivo, o plugin continua relendo as listas sozinho a cada minuto.
 - As configurações só decidem quem precisa usar o programa. Quem decide se um servidor de jogo exige o programa é a configuração `anti_cheat_enabled` do plugin, ou uma votação dos jogadores (veja abaixo).
+- Durante um jogo de campeonato, o servidor do jogo pode seguir o campeonato: com **O Anti-Cheat é obrigatório para todos** na aba Servidor do campeonato, todos nesse servidor precisam usar o Anti-Cheat, exceto os jogadores que ele dispensa, e a fiscalização fica ligada sem votação. Os outros servidores seguem estas configurações. Veja [Campeonatos > Servidor](championships.pt.md#servidor).
 
 ## Ligado pelos jogadores
 

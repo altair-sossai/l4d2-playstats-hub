@@ -52,6 +52,7 @@ The text of each notification is shown in the language the player chose, and the
 | A date is proposed or refused, a campaign is vetoed or chosen | The captain and the vice-captain of the other team. |
 | A series is scheduled, a game ends, a series is won or decided by walkover | The players of both teams. |
 | The championship starts, finishes or is cancelled | The participants and the players of the teams. |
+| The site finds by itself the game server where a championship series is played | The administrators. |
 | A player becomes an administrator of the site | That player. |
 | A player becomes, or stops being, an administrator of the game servers | That player. |
 | A punishment is given, changed, revoked, hidden or deleted | That player. |

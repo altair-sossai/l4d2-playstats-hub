@@ -71,13 +71,13 @@ Ambos tienen una carpeta llamada `left4dead2` con la misma estructura que la car
 | Archivo | Qué es |
 |---|---|
 | `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` y `l4d2_admins`. |
-| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect` y `l4d2_shared_queue`, que cargan los modos de partida. |
+| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue` y `l4d2_championship_access`, que cargan los modos de partida. |
 | `addons/sourcemod/scripting/` | Sus fuentes, solo para compilar. |
 | `addons/sourcemod/translations/` | Los textos del chat. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | Las armas y skins del plugin de skins. |
 | `cfg/playstats.cfg` | Tus ajustes. Lo editas en el siguiente paso. |
 
-Los cinco plugins de `optional/` solo se cargan con un modo de partida (paso 5), que es donde los servidores con Competitive Rework ya los guardan. Para que el sitio vea el servidor mientras no se juega ninguna partida, el paso 4 también carga `l4d2_playstats_sync` desde `cfg/server.cfg`.
+Los seis plugins de `optional/` solo se cargan con un modo de partida (paso 5), que es donde los servidores con Competitive Rework ya los guardan. Para que el sitio vea el servidor mientras no se juega ninguna partida, el paso 4 también carga `l4d2_playstats_sync` desde `cfg/server.cfg`.
 
 `l4d2_playstats_sync.smx` es el único que todo servidor necesita. Borra el `.smx` de los plugins que no quieras:
 
@@ -92,6 +92,7 @@ Los cinco plugins de `optional/` solo se cargan con un modo de partida (paso 5),
 | `l4d2_server_redirect` | Cuando los dos equipos están llenos y hay jugadores esperando como espectadores, avisa a los espectadores en el chat de otro servidor del sitio con plazas libres. Los jugadores de los otros servidores vienen de su `l4d2_gameinfo_sync`. | Servidor en vivo |
 | `l4d2_shared_queue` | Mantiene una sola cola de jugadores para todos los servidores de juego del sitio, con las reglas de `l4d2_queue`: los ganadores se quedan al principio y los perdedores van al final, también cuando cambian de servidor. Cárgalo en lugar de `l4d2_queue`, nunca los dos. | Cola compartida |
 | `l4d2_admins` | Da a los administradores elegidos en el sitio sus flags de SourceMod en el servidor, en lugar de `admins_simple.ini`. | Administradores de los servidores |
+| `l4d2_championship_access` | Durante un partido de campeonato, expulsa del servidor del partido a quien no es jugador de los dos equipos ni del equipo del campeonato. | Campeonatos |
 
 ## Paso 4: define la dirección y el token
 
@@ -104,7 +105,7 @@ Los cinco plugins de `optional/` solo se cargan con un modo de partida (paso 5),
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los nueve plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
+Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los diez plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
 
 `cfg/playstats.cfg` también activa `sm_stats_writestats 1`, que hace que `l4d2_playstats` escriba los archivos de estadísticas. Su valor por defecto es `0`, y los modos de partida ZoneMod de Competitive Rework no lo cambian. Si tus modos de partida ya lo definen con `confogl_addcvar`, borra esa línea de `cfg/playstats.cfg`.
 
@@ -126,6 +127,8 @@ sm plugins load l4d2_admins.smx
 ```
 
 Con el módulo Cola compartida, cambia también `sm plugins load optional/l4d2_queue.smx` en el `shared_plugins.cfg` de tus modos de partida por `sm plugins load optional/l4d2_shared_queue.smx`, y los ajustes `l4d2_queue_*` por los `l4d2_shared_queue_*` con el mismo valor. Los dos plugins de cola nunca deben cargarse juntos, y todos los servidores deben usar el mismo `l4d2_shared_queue_disconnect_timeout`.
+
+Con el módulo Campeonatos, cuando un campeonato debe reservar el servidor de sus partidos a los jugadores de los dos equipos y a su equipo (**Solo los participantes pueden entrar al servidor** en su pestaña Servidor), añade también `sm plugins load optional/l4d2_championship_access.smx` a `cfg/sharedplugins.cfg`. No tiene ajustes propios. Consulta [Cómo funcionan las reglas](manual/championships.es.md#cómo-funcionan-las-reglas).
 
 Luego reinicia el servidor de juego.
 
@@ -224,6 +227,8 @@ El plugin de anti-cheat (`l4d2-anti-cheat.smx`, versión 1.7.0 o posterior) no f
 
 Con `anti_cheat_enabled 0` en los modos de partida, la versión 1.6.0 del plugin permite que los jugadores activen el Anti-Cheat en la partida con `!aac vote`; consulta [Activado por los jugadores](manual/anti-cheat.es.md#activado-por-los-jugadores).
 
+Durante un partido de un campeonato cuya configuración hace el Anti-Cheat obligatorio para todos, el servidor del partido recibe las reglas del campeonato en lugar de las del sitio, con `"enforce": true`: la versión 1.8.0 o más nueva del plugin activa entonces la fiscalización incluso con `anti_cheat_enabled 0` y sin votación, hasta que terminan las reglas o un administrador escribe `!aac off`. Consulta [Cómo funcionan las reglas](manual/championships.es.md#cómo-funcionan-las-reglas).
+
 Las versiones anteriores a la 1.7.0 leían el token de `l4d2_web_secret`. Ese ajuste ya no existe: bórralo de tus archivos.
 
 Después de un cambio en el sitio, `l4d2_gameinfo_sync` ejecuta `sm_aac sync` en el servidor de juego en segundos. Sin el módulo de servidor en vivo, el plugin lee el sitio por sí mismo cada minuto. Para verificar la conexión, escribe `sm_aac sync` y luego `sm_aac list` en la consola del servidor de juego, o pregunta al sitio desde esa máquina:
@@ -232,7 +237,7 @@ Después de un cambio en el sitio, `l4d2_gameinfo_sync` ejecuta `sm_aac sync` en
 curl -H "Authorization: my-server:3f9c…" https://stats.example.com/api/anti-cheat-access/server
 ```
 
-La respuesta trae el modo (`null` hasta que se guarde uno) y las dos listas. `401` significa que el token está mal, y `404` que el módulo Anti-Cheat está desactivado.
+La respuesta trae el modo (`null` hasta que se guarde uno) y las dos listas. Mientras las reglas de un campeonato valen para ese servidor, trae `"mode": "everyone"`, los jugadores eximidos por el campeonato en `whitelist` y `"enforce": true`; los demás servidores no reciben `enforce`. `401` significa que el token está mal, y `404` que el módulo Anti-Cheat está desactivado.
 
 ### La clave de servicio del Anti-Cheat
 

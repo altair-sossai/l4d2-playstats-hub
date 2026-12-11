@@ -2,8 +2,11 @@ using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Enums;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Models;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models.AntiCheat;
 using Microsoft.AspNetCore.Mvc;
@@ -13,7 +16,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers.Api;
 [Route(AppConsts.AntiCheatAccessServerRoute)]
 [RequireModule(HubModule.AntiCheat)]
 [GameServerAuthorize]
-public class AntiCheatAccessServerApiController(IAntiCheatAccessService accessService) : ApiControllerBase
+public class AntiCheatAccessServerApiController(IAntiCheatAccessService accessService, IChampionshipServerService championshipServers) : ApiControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> GetAsync(CancellationToken cancellationToken)
@@ -69,7 +72,12 @@ public class AntiCheatAccessServerApiController(IAntiCheatAccessService accessSe
 
     private async Task<IActionResult> SnapshotAsync(CancellationToken cancellationToken)
     {
-        return Ok(new AntiCheatAccessServerResult(await accessService.GetAsync(cancellationToken)));
+        var access = await accessService.GetAsync(cancellationToken);
+        var session = await championshipServers.ActiveAsync(HttpContext.GameServer().Id, cancellationToken);
+
+        return ChampionshipAntiCheat.Applies(session)
+            ? Ok(new AntiCheatAccessServerResult(ChampionshipAntiCheat.Snapshot(access, session!), true))
+            : Ok(new AntiCheatAccessServerResult(access));
     }
 
     private static AntiCheatAccessActor Actor(string? communityId, string? name)

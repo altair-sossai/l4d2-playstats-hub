@@ -493,6 +493,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<bool>("CaptainsPaused")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("CloseSiteChat")
+                        .HasColumnType("boolean");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp without time zone");
 
@@ -532,8 +535,14 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<int>("NextGameBannerDays")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("PlayFinale")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("PlayersPerGame")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("RestrictServerAccess")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("RosterSize")
                         .HasColumnType("integer");
@@ -549,6 +558,15 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<string>("RulesSpanish")
                         .HasMaxLength(50000)
                         .HasColumnType("character varying(50000)");
+
+                    b.Property<int>("ServerHoursAfter")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ServerId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ServerMinutesBefore")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Slug")
                         .IsRequired()
@@ -588,10 +606,37 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ServerId");
+
                     b.HasIndex("Slug")
                         .IsUnique();
 
                     b.ToTable("Championships");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipAntiCheatExemption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AddedAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("ChampionshipId")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChampionshipId", "CommunityId")
+                        .IsUnique();
+
+                    b.ToTable("ChampionshipAntiCheatExemptions");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
@@ -1025,6 +1070,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
 
+                    b.Property<bool?>("PlayFinale")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("Position")
                         .HasColumnType("integer");
 
@@ -1033,6 +1081,12 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
                     b.Property<DateTime?>("ScheduledAtUtc")
                         .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("ServerDetected")
+                        .HasColumnType("boolean");
+
+                    b.Property<int?>("ServerId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("StageId")
                         .HasColumnType("integer");
@@ -1060,6 +1114,8 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ServerId");
+
                     b.HasIndex("TeamAId");
 
                     b.HasIndex("TeamBId");
@@ -1067,6 +1123,36 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.HasIndex("StageId", "Round", "Position");
 
                     b.ToTable("ChampionshipSeries");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStaffMember", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AddedAtUtc")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("ChampionshipId")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommunityId");
+
+                    b.HasIndex("ChampionshipId", "CommunityId")
+                        .IsUnique();
+
+                    b.ToTable("ChampionshipStaff");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", b =>
@@ -2440,6 +2526,15 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipAntiCheatExemption", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
+                        .WithMany("AntiCheatExemptions")
+                        .HasForeignKey("ChampionshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
@@ -2570,6 +2665,11 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipSeries", b =>
                 {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Servers.GameServer", null)
+                        .WithMany()
+                        .HasForeignKey("ServerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", "Stage")
                         .WithMany("Series")
                         .HasForeignKey("StageId")
@@ -2577,6 +2677,15 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                         .IsRequired();
 
                     b.Navigation("Stage");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStaffMember", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
+                        .WithMany("Staff")
+                        .HasForeignKey("ChampionshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", b =>
@@ -2754,6 +2863,8 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", b =>
                 {
+                    b.Navigation("AntiCheatExemptions");
+
                     b.Navigation("Broadcasts");
 
                     b.Navigation("Campaigns");
@@ -2761,6 +2872,8 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Navigation("DraftPicks");
 
                     b.Navigation("Participants");
+
+                    b.Navigation("Staff");
 
                     b.Navigation("Stages");
 

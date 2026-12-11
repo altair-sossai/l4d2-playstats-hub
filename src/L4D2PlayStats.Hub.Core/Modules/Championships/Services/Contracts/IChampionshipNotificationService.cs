@@ -23,5 +23,6 @@ public interface IChampionshipNotificationService
     void Vetoed(Championship championship, ChampionshipSeries series, int teamId);
     void CampaignPicked(Championship championship, ChampionshipSeries series, ChampionshipGame game, int teamId);
     void GameFinished(Championship championship, ChampionshipSeries series, ChampionshipGame game, bool seriesWasFinished);
+    void ServerDetected(Championship championship, string series, string server);
     void Walkover(Championship championship, ChampionshipSeries series);
 }

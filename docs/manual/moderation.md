@@ -56,6 +56,8 @@ With the site chat module on, signed-in players can write in the chat of a game 
 
 The players banned from the chat are on the [bans page](bans.md#for-administrators), with the other bans. The banned player sees the reason and the end in place of the chat box. A ban applies to the site chat of every game server and does not mute the player inside the game; that is done with the tools of the game server.
 
+A championship can also close the site chat of the server of its game around the date of each series, for everyone but the administrators, with **Close the site chat of the server** on its [Server](championships.md#server) tab. That closes only that server, while the [pause](pauses.md) of the messages closes all of them.
+
 ## Remote commands
 
 With the remote commands module on, administrators can send SourceMod commands from the site to a game server, without RCON.

@@ -41,7 +41,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Comandos remotos](#comandos-remotos) | Enviar comandos del sitio a un servidor de juego. | Desactivado | Servidor en vivo | `l4d2_gameinfo_sync` |
 | [Tienda de skins de armas](#tienda-de-skins-de-armas) | Gastar las estrellas de los MVP en skins de armas. | Desactivado | Ranking y estadísticas | `l4d2_weapon_skins` |
 | [Ranking de la comunidad](#ranking-de-la-comunidad) | Un segundo ranking, votado por los jugadores. | Desactivado | | Ninguno |
-| [Campeonatos](#campeonatos) | Campeonatos con equipos, draft, fases y resultados. | Desactivado | | Ninguno además de las estadísticas |
+| [Campeonatos](#campeonatos) | Campeonatos con equipos, draft, fases y resultados. | Desactivado | | Ninguno además de las estadísticas; `l4d2_championship_access` para reservar el servidor de un partido a sus jugadores |
 | [Baneos](#baneos) | Los jugadores baneados de los servidores de juego. | Desactivado | | `l4d2_bans` |
 | [Solicitudes de baneo](#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado | Baneos | |
 | [Administradores de los servidores](#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado | | `l4d2_admins` |
@@ -49,7 +49,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Cola compartida](#cola-compartida) | Una sola cola de jugadores para todos los servidores de juego. | Desactivado | | `l4d2_shared_queue`, en lugar de `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
-Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los nueve plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
+Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los diez plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
 
 ## Activar o desactivar un módulo
 
@@ -182,7 +182,7 @@ Solo lo usan los **administradores**:
 |---|---|
 | Para qué sirve | Organiza campeonatos en tus servidores de juego, desde la inscripción hasta la final. |
 | Por defecto | Desactivado |
-| Necesita | Nada más. Los resultados salen de los archivos de estadísticas, así que los servidores de juego solo necesitan `l4d2_playstats_sync`. El [Anti-Cheat](#anti-cheat) y el [Ranking](#ranking-y-estadísticas) son opcionales. |
+| Necesita | Nada más. Los resultados salen de los archivos de estadísticas, así que los servidores de juego solo necesitan `l4d2_playstats_sync`. El [Anti-Cheat](#anti-cheat) y el [Ranking](#ranking-y-estadísticas) son opcionales. `l4d2_championship_access` solo hace falta para reservar el servidor de un partido a los jugadores de los dos equipos y al equipo del campeonato. |
 | Manual | [Campeonatos](manual/championships.es.md) |
 
 **Campeonatos**, en el menú, lista todos los campeonatos: los que están en curso arriba y los terminados con su campeón.
@@ -197,6 +197,7 @@ Cada campeonato tiene sus propias páginas, con su banner y su logo: una vista g
 - **Jugadores** piden participar, cuando la administración lo permite, con un mensaje. La administración aprueba o rechaza cada pedido.
 - **Capitanes y vicecapitanes** tienen el **área del capitán**: eligen jugadores en el draft, proponen nombre, tag y bandera del equipo, proponen y aceptan fechas, vetan campañas y eligen las campañas de sus juegos.
 - **Administradores** crean el campeonato a partir de un formato, eligen a los participantes y cómo se forman los equipos, arman las fases y pueden decidir todo lo que deciden los capitanes. También eligen qué campañas se pueden jugar, si el Anti-Cheat es obligatorio, y un día y una hora sugeridos para los juegos.
+- **El servidor de cada partido** sigue las reglas que elige la administración cerca de la fecha de la serie: todos deben usar el Anti-Cheat, excepto los jugadores que la administración exime, el chat del sitio de ese servidor queda cerrado, y solo los jugadores de los dos equipos y el equipo del campeonato pueden entrar en él. Las series se pueden jugar con o sin el finale.
 
 | Parte | Opciones |
 |---|---|

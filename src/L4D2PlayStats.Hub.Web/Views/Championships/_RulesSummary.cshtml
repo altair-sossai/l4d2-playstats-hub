@@ -12,6 +12,7 @@
             {
                 <li>@L["Anti-Cheat"]: @L["Mandatory"]</li>
             }
+            <li>@(championship.PlayFinale ? L["Every map of the campaign is played, the finale included."] : L["The games are played without the finale: a game ends on the map before it."])</li>
             <li>@L["The matches played on the server are linked to the games by themselves."]</li>
         </ul>
         @foreach (var stage in Model.Stages)

@@ -1,0 +1,69 @@
+@model ChampionshipAdminModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var championship = Model.Championship;
+}
+
+<form method="post" asp-antiforgery="true" action="@Model.Url/server" data-confirm="@L["Save the settings of the server? The server of the game picks them up within a minute."]">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <span class="glyphicon glyphicon-hdd"></span> @L["Server of the games"]
+                @FieldHelp.More(L["Around the date of each series, the server of the game follows the rules of the championship."], L["Server of the games"], L["Each series is played on the server chosen here, unless another server is chosen in the window of the series, on the Games tab. With no server, the site finds it by itself: the first server where at least half of the players of each team are connected during the period below.\nThe rules start the minutes set below before the date of the series and end when the series ends, or the hours set below after its date. A game still in progress keeps them.\nThe other servers keep their usual rules."])
+            </h3>
+        </div>
+        <div class="panel-body">
+            <div class="form-group">
+                <label for="ServerId">@L["Server"]</label>
+                <select class="form-control" id="ServerId" name="ServerId">
+                    <option value="">@L["Find it by itself"]</option>
+                    @foreach (var server in Model.Servers)
+                    {
+                        <option value="@server.Id" selected="@(server.Id == championship.ServerId)">@server.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 form-group">
+                    <label for="ServerMinutesBefore">@L["Starts (minutes before)"] @FieldHelp.Tip(L["How many minutes before the date of the series the server follows the rules of the championship."])</label>
+                    <input type="number" class="form-control" id="ServerMinutesBefore" name="MinutesBefore" min="0" max="@CoreConsts.ChampionshipMaxServerMinutesBefore" value="@championship.ServerMinutesBefore">
+                </div>
+                <div class="col-sm-6 form-group">
+                    <label for="ServerHoursAfter">@L["Ends (hours after)"] @FieldHelp.Tip(L["How many hours after the date of the series the server goes back to its usual rules, when the series has not ended yet. A game still in progress keeps the rules until it ends."])</label>
+                    <input type="number" class="form-control" id="ServerHoursAfter" name="HoursAfter" min="0" max="@CoreConsts.ChampionshipMaxServerHoursAfter" value="@championship.ServerHoursAfter">
+                </div>
+            </div>
+            <div class="checkbox" style="margin-top: 0">
+                <label for="AntiCheatRequired">
+                    <input type="checkbox" id="AntiCheatRequired" name="AntiCheatRequired" value="true" checked="@championship.AntiCheatRequired">
+                    <input type="hidden" name="AntiCheatRequired" value="false">
+                    @L["The Anti-Cheat is mandatory for everyone"]
+                    @FieldHelp.More(L["On the server of the game, everyone must use the Anti-Cheat, except the players exempt below."], L["Anti-Cheat in the championship"], L["During the rules of the championship, the server of the game asks everyone to use the Anti-Cheat and turns on its enforcement, whatever the Anti-Cheat settings of the site say. Only the players exempt below may play without it.\nThe server picks up the change within a minute. It is also shown on the page of the championship, on the page of each series and to the captains."])
+                </label>
+            </div>
+            <div class="checkbox">
+                <label for="CloseSiteChat">
+                    <input type="checkbox" id="CloseSiteChat" name="CloseSiteChat" value="true" checked="@championship.CloseSiteChat">
+                    <input type="hidden" name="CloseSiteChat" value="false">
+                    @L["Close the site chat of the server"]
+                    @FieldHelp.Tip(L["The visitors of the page of the server cannot send messages to the game. The administrators still can."])
+                </label>
+            </div>
+            <div class="checkbox" style="margin-bottom: 0">
+                <label for="RestrictServerAccess">
+                    <input type="checkbox" id="RestrictServerAccess" name="RestrictAccess" value="true" checked="@championship.RestrictServerAccess">
+                    <input type="hidden" name="RestrictAccess" value="false">
+                    @L["Only the participants can join the server"]
+                    @FieldHelp.More(L["Whoever is not a player of the two teams nor in the staff of the championship is kicked from the server."], L["Access to the server"], L["The players of both teams of the series and the people of the staff below can join the server. Anyone else is kicked with a short message saying that the server is reserved for the championship game, including whoever was already on it when the rules started.\nIt needs the l4d2_championship_access plugin on the game server. When the site does not answer, nobody is kicked."])
+                </label>
+            </div>
+        </div>
+    </div>
+    @await Html.PartialAsync("_FormSaveButton")
+</form>
+
+<h4 class="admin-section"><span class="glyphicon glyphicon-headphones"></span> @L["Staff"] <span class="badge">@championship.Staff.Count</span></h4>
+@await Html.PartialAsync("_Staff", Model)
+
+<h4 class="admin-section"><span class="glyphicon glyphicon-lock"></span> @L["Players exempt from the Anti-Cheat"] <span class="badge">@championship.AntiCheatExemptions.Count</span></h4>
+@await Html.PartialAsync("_AntiCheat", Model)

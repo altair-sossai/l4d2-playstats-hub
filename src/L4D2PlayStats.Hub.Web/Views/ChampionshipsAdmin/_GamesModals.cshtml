@@ -1,10 +1,12 @@
 @model ChampionshipAdminModel
 @using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@using L4D2PlayStats.Hub.Core.Modules.Championships.Enums
 @{
     var view = Model.Page;
     var built = view.Stages.Where(stage => stage.Generated).ToList();
     var campaigns = view.AdminCampaigns;
     var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Page));
+    var championshipServer = Model.ServerName(Model.Championship.ServerId);
 }
 
 <div class="modal fade" id="games-deadline-modal" tabindex="-1" role="dialog" aria-labelledby="games-deadline-title">
@@ -117,6 +119,30 @@
                         <div class="form-group">
                             <label for="series-notes-@series.Id">@L["Notes"]</label>
                             <input class="form-control" id="series-notes-@series.Id" name="notes" value="@series.Notes" maxlength="@CoreConsts.ChampionshipNotesMaxLength">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 form-group">
+                                <label for="series-server-@series.Id">@L["Server"] @FieldHelp.Tip(L["The server reserved for the games of this series. Follow the championship uses the server chosen in the settings, or finds it by itself when there is none."])</label>
+                                <select class="form-control" id="series-server-@series.Id" name="serverId">
+                                    <option value="">@(championshipServer == null ? L["Follow the championship (find it by itself)"].Value : L["Follow the championship ({0})", championshipServer].Value)</option>
+                                    @foreach (var server in Model.Servers)
+                                    {
+                                        <option value="@server.Id" selected="@(!series.ServerDetected && server.Id == series.ServerId)">@server.Name</option>
+                                    }
+                                </select>
+                                @if (series is { ServerDetected: true, ServerId: not null })
+                                {
+                                    <span class="help-block" style="margin-bottom: 0">@L["Found by itself: {0}.", Model.ServerName(series.ServerId) ?? "—"]</span>
+                                }
+                            </div>
+                            <div class="col-sm-6 form-group">
+                                <label for="series-finale-@series.Id">@L["Finale"] @FieldHelp.Tip(L["Without the finale, a game ends after the map before the finale, such as four maps in a campaign of five."])</label>
+                                <select class="form-control" id="series-finale-@series.Id" name="finale">
+                                    <option value="@ChampionshipFinale.Championship" selected="@(series.PlayFinale == null)">@L["Follow the championship ({0})", ChampionshipTexts.Finale(L, Model.Championship.PlayFinale).ToLower(CultureInfo.CurrentCulture)]</option>
+                                    <option value="@ChampionshipFinale.With" selected="@(series.PlayFinale == true)">@L["With the finale"]</option>
+                                    <option value="@ChampionshipFinale.Without" selected="@(series.PlayFinale == false)">@L["Without the finale"]</option>
+                                </select>
+                            </div>
                         </div>
                         @if (stage.Veto && series.HasTeams)
                         {

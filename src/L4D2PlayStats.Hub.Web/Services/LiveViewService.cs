@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Helpers;
@@ -28,7 +29,8 @@ public class LiveViewService(
     IBanService banService,
     ICurrentUser currentUser,
     ICampaignImageService campaignImageService,
-    IStreamChannelService streamChannelService) : ILiveViewService
+    IStreamChannelService streamChannelService,
+    IChampionshipServerService championshipServers) : ILiveViewService
 {
     public Task<GameServer?> FindServerAsync(string publicId, CancellationToken cancellationToken = default)
     {
@@ -100,6 +102,7 @@ public class LiveViewService(
             ChatEnabled = chatEnabled,
             RemoteCommandsEnabled = modules.IsEnabled(HubModule.RemoteCommands),
             ChatBan = chatEnabled && communityId != null ? await banService.ActiveAsync(communityId.Value, BanScopes.SiteChat, cancellationToken) : null,
+            ChampionshipChat = chatEnabled && await championshipServers.ActiveAsync(server.Id, cancellationToken) is { CloseSiteChat: true } session ? session : null,
             Administrator = await currentUser.IsAdministratorAsync(),
             SiteName = site.Name
         };

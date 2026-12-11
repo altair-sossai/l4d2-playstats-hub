@@ -56,6 +56,8 @@ Com o módulo de chat do site ligado, os jogadores logados podem escrever no cha
 
 Os jogadores banidos do chat ficam na [página de banimentos](bans.pt.md#para-administradores), com os outros banimentos. O jogador banido vê o motivo e o fim no lugar da caixa de chat. Um banimento vale para o chat do site de todos os servidores de jogo e não silencia o jogador dentro do jogo; isso é feito com as ferramentas do servidor de jogo.
 
+Um campeonato também pode fechar o chat do site no servidor do seu jogo perto da data de cada série, para todos menos os administradores, com **Fechar o chat do site no servidor** na aba [Servidor](championships.pt.md#servidor) dele. Isso fecha só aquele servidor, enquanto a [pausa](pauses.pt.md) das mensagens fecha todos.
+
 ## Comandos remotos
 
 Com o módulo de comandos remotos ligado, os administradores podem enviar comandos do SourceMod pelo site a um servidor de jogo, sem RCON.

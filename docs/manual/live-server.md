@@ -71,11 +71,14 @@ With the site chat module on, a signed-in player can write in the box under the 
 - After a message, the same player waits 30 seconds before sending another. After any message, everybody waits 15 seconds.
 - These are the defaults; an administrator changes the three limits on [the site chat page](moderation.md#site-chat).
 - A player [banned from the chat](moderation.md#site-chat) sees the reason and cannot write.
+- Around the date of a championship series, the championship can close the site chat of the server where the series is played: the box gives way to **Championship game in progress: the site chat is closed on this server.**, with a link to the championship. Administrators still write. See [How the rules work](championships.md#how-the-rules-work).
 - Administrators have no waiting time. With the remote commands module on, an administrator who writes a SourceMod command such as `!forcestart` or `sm_kick name` sends it to the game server as a [remote command](moderation.md#remote-commands), and the **Terminal** button next to the box helps to build one.
 
 ## Connecting to the server
 
 When the administrator filled the address players connect to, the page shows it with a copy button, and the `connect` button copies `connect <address>`. Paste it in the game console to join. The ⓘ icon explains when to prefer the IP address and when the alternative address.
+
+During a championship game, the server of the game may let in only the players of both teams and the staff of the championship; anyone else is kicked with "This server is reserved for the championship game." See [How the rules work](championships.md#how-the-rules-work).
 
 ## On a phone
 

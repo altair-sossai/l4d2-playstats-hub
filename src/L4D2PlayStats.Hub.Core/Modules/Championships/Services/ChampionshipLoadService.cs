@@ -90,6 +90,8 @@ public class ChampionshipLoadService(HubDbContext dbContext) : IChampionshipLoad
             .Include(championship => championship.Participants)
             .Include(championship => championship.Campaigns)
             .Include(championship => championship.Broadcasts)
+            .Include(championship => championship.Staff)
+            .Include(championship => championship.AntiCheatExemptions)
             .Include(championship => championship.Teams).ThenInclude(team => team.Members)
             .Include(championship => championship.DraftPicks)
             .Include(championship => championship.Stages).ThenInclude(stage => stage.Groups).ThenInclude(group => group.Teams)

@@ -59,6 +59,12 @@ Ele conta as notificações que você ainda não abriu. Abra-as ou use **Marcar 
 **Fui expulso do servidor com uma mensagem dizendo que estou banido.**
 A mensagem diz o motivo e quando o banimento termina, e **Mais > Banimentos** lista todos os banimentos. Banimentos não podem ser contestados pelo site; fale com os administradores da comunidade. Veja [Banimentos](bans.pt.md#para-jogadores).
 
+**Fui expulso com "Este servidor está reservado para o jogo do campeonato".**
+Um jogo do campeonato está sendo disputado nesse servidor, e só os jogadores das duas equipes e a equipe do campeonato podem entrar até o jogo terminar. Tente outro servidor do site. Veja [Como as regras funcionam](championships.pt.md#como-as-regras-funcionam).
+
+**Não consigo enviar mensagem do site para o servidor durante um jogo do campeonato.**
+O campeonato fecha o chat do site no servidor do jogo perto do horário de cada série, e a página ao vivo avisa. O chat do jogo continua aparecendo na página, e o chat do site abre de novo quando a série acaba, ou algumas horas depois da data dela. Veja [A página de uma série](championships.pt.md#a-página-de-uma-série).
+
 **Como peço o banimento de um jogador?**
 Na página do jogador, **Pedir banimento**. Você precisa estar logado e ter jogado com ou contra ele. Veja [Pedidos de banimento](ban-requests.pt.md#pedindo-um-banimento).
 
@@ -96,6 +102,12 @@ Na área do capitão do campeonato: entre com a Steam e clique no ícone de torr
 
 **Um jogo do campeonato foi disputado fora do nosso servidor.**
 Na aba Jogos do campeonato, em **Administração > Campeonatos**, clique no botão do jogo e escolha **Digitar o resultado**. O jogo conta na classificação e na chave, mas não tem estatísticas.
+
+**Como termina um jogo sem o finale?**
+Quando chegam as estatísticas do mapa anterior ao finale, como o quarto mapa de uma campanha de cinco. Desmarque **Os jogos são disputados com o finale** no painel Jogos da aba Configurações para o campeonato inteiro, ou escolha **Com o finale** ou **Sem o finale** para uma série na janela dela, na aba Jogos. Veja [Jogos e resultados](championships.pt.md#jogos-e-resultados).
+
+**Um administrador foi expulso do servidor de um jogo do campeonato.**
+Com **Só os participantes podem entrar no servidor** ligado, só os jogadores das duas equipes e a equipe da aba Servidor do campeonato podem entrar; ser administrador do site não basta. Adicione a pessoa à equipe na aba [Servidor](championships.pt.md#servidor).
 
 **Como eu adiciono um segundo servidor de jogo?**
 Em [Administração > Servidores de jogo](administration.pt.md#servidores-de-jogo). Cada servidor recebe o próprio token. Os resultados dos jogadores se somam entre todos os servidores.

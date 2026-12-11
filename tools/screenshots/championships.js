@@ -258,12 +258,13 @@ async function runningCup(runner, words, players, shot) {
         DraftMethod: 'Snake',
         status: 'TeamFormation',
         SuggestedWeekday: 'Saturday',
-        suggestedTime: '20:00',
-        AntiCheatRequired: 'true'
+        suggestedTime: '20:00'
     }, [
         { name: 'Banner', draw: [1600, 500, 15, 1, '', 'image/jpeg'] },
         { name: 'Logo', draw: [512, 512, 25, 2, 'AC', 'image/png'] }
     ]);
+    await championship.tab('server');
+    await championship.post(`form[action="${championship.url}/server"]`, { AntiCheatRequired: 'true' });
     await championship.tab('rules');
     await championship.post(`form[action="${championship.url}/rules"]`, { Rules: words.rules, RulesPortuguese: words.rules, RulesSpanish: words.rules });
     await championship.participants(players.map(([id]) => id));

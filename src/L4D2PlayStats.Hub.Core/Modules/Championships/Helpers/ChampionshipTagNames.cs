@@ -15,8 +15,4 @@ public static class ChampionshipTagNames
         return prefix + clipped;
     }
 
-    public static bool IsActive(DateTime scheduledAtUtc, int minutesBefore, int hoursAfter, DateTime nowUtc)
-    {
-        return nowUtc >= scheduledAtUtc.AddMinutes(-minutesBefore) && nowUtc <= scheduledAtUtc.AddHours(hoursAfter);
-    }
 }

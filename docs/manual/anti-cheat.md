@@ -68,6 +68,7 @@ The **Anti-Cheat service key** panel, on the same tab, creates the key the Anti-
 - The mode and the lists are the same for every game server of the site.
 - After each change on the site, the site queues `sm_aac sync` for every enabled game server, so the plugin reads the lists again within seconds. A command already waiting for a server is not queued twice. `l4d2_gameinfo_sync` fetches the command, so this needs the live server module, but not the remote commands module. Each one shows in the audit log of [Remote commands](moderation.md#remote-commands). Without the live server module, the plugin still reads the lists by itself every minute.
 - The settings only decide who must use the program. Whether a game server enforces it at all is the `anti_cheat_enabled` setting of the plugin, or a vote of the players (see below).
+- During a championship game, the server of the game can follow the championship instead: with **The Anti-Cheat is mandatory for everyone** on the Server tab of the championship, everyone on that server must use the Anti-Cheat, except the players it exempts, and the enforcement is on without a vote. The other servers keep these settings. See [Championships > Server](championships.md#server).
 
 ## Turned on by the players
 

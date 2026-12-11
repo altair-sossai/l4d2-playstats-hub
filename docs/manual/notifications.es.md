@@ -52,6 +52,7 @@ El texto de cada notificación se muestra en el idioma que eligió el jugador, y
 | Se propone o se rechaza una fecha, se veta o se elige una campaña | El capitán y el vicecapitán del otro equipo. |
 | Se programa una serie, termina un juego, se gana una serie o se decide por incomparecencia | Los jugadores de los dos equipos. |
 | El campeonato empieza, termina o se cancela | Los participantes y los jugadores de los equipos. |
+| El sitio identifica solo el servidor de juego donde se juega una serie del campeonato | Los administradores. |
 | Un jugador pasa a ser administrador del sitio | Ese jugador. |
 | Un jugador pasa a ser, o deja de ser, administrador de los servidores de juego | Ese jugador. |
 | Se da, se cambia, se revoca, se oculta o se elimina un castigo | Ese jugador. |

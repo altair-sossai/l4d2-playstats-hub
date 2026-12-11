@@ -110,7 +110,9 @@ public class ChampionshipOptionsTests
 
         var championship = await CreateAsync(hub, "Cup", Knockout());
 
-        await SaveAsync(hub, championship.Id, new ChampionshipSettingsForm { AntiCheatRequired = true, SuggestedWeekday = DayOfWeek.Sunday, SuggestedMinute = 20 * 60 });
+        await SaveAsync(hub, championship.Id, new ChampionshipSettingsForm { SuggestedWeekday = DayOfWeek.Sunday, SuggestedMinute = 20 * 60 });
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateServerAsync(championship.Id, new ChampionshipServerForm { AntiCheatRequired = true }, Admin));
 
         var loaded = await LoadAsync(hub, championship.Id);
 
@@ -122,7 +124,7 @@ public class ChampionshipOptionsTests
 
         loaded = await LoadAsync(hub, championship.Id);
 
-        Assert.IsFalse(loaded.AntiCheatRequired);
+        Assert.IsTrue(loaded.AntiCheatRequired);
         Assert.IsNull(loaded.SuggestedWeekday);
         Assert.IsNull(loaded.SuggestedMinute);
     }

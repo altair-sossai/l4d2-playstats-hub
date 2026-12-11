@@ -162,10 +162,11 @@
                 </label>
             </div>
             <div class="checkbox" style="margin: 0">
-                <label for="AntiCheatRequired">
-                    <input type="checkbox" id="AntiCheatRequired" name="AntiCheatRequired" value="true" checked="@championship.AntiCheatRequired">
-                    <input type="hidden" name="AntiCheatRequired" value="false">
-                    @L["The Anti-Cheat is mandatory for everyone"] @FieldHelp.Tip(L["Shown on the page of the championship, on the page of each series and to the captains. The game servers ask for the Anti-Cheat according to the Anti-Cheat settings."])
+                <label for="PlayFinale">
+                    <input type="checkbox" id="PlayFinale" name="PlayFinale" value="true" checked="@championship.PlayFinale">
+                    <input type="hidden" name="PlayFinale" value="false">
+                    @L["The games are played with the finale"]
+                    @FieldHelp.More(L["Turn it off when the teams play every map except the last one of the campaign, the finale."], L["Finale"], L["Without the finale, a game ends when the statistics of the map before the finale arrive: four maps in a campaign of five. With it, every map of the campaign is played.\nEach series follows this setting unless another choice is made for it in the window of the series, on the Games tab, such as a final played with the finale."])
                 </label>
             </div>
         </div>

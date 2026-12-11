@@ -19,6 +19,7 @@ O módulo Campeonatos organiza campeonatos disputados nos servidores de jogo da 
   - [Configurações](#configurações)
   - [Regras](#regras)
   - [Transmissões](#transmissões)
+  - [Servidor](#servidor)
   - [Participantes](#participantes)
   - [Equipes](#equipes)
   - [Draft](#draft)
@@ -64,7 +65,7 @@ Uma seção sem nada para mostrar fica de fora. As outras abas vão mais a fundo
 
 | Aba | O que mostra |
 |---|---|
-| Regras | **Como funciona**, escrito pelo site a partir das configurações: o tamanho de cada jogo, a formação das equipes, o Anti-Cheat e, para cada fase, o tipo, a melhor de, os grupos, os vetos, a regra das campanhas, a disputa de terceiro lugar e os pontos. Abaixo vêm as regras escritas pela administração, no idioma da página quando há tradução. |
+| Regras | **Como funciona**, escrito pelo site a partir das configurações: o tamanho de cada jogo, a formação das equipes, o Anti-Cheat, se os jogos são disputados com o finale (**Todos os mapas da campanha são jogados, incluindo o finale.** ou **Os jogos são disputados sem o finale: cada jogo termina no mapa anterior a ele.**) e, para cada fase, o tipo, a melhor de, os grupos, os vetos, a regra das campanhas, a disputa de terceiro lugar e os pontos. Abaixo vêm as regras escritas pela administração, no idioma da página quando há tradução. |
 | Equipes | Cada equipe com bandeira, capitão e vice (as estrelas) e jogadores, com as horas de Left 4 Dead 2 de cada um; **—** quer dizer que as horas são privadas na Steam. Os cartões de uma linha ficam com a mesma altura, mesmo com um nome de equipe longo. |
 | Draft | A ordem dos capitães e cada escolha, quando as equipes foram formadas por draft, roleta ou potes. Durante um draft em serpentina ou em linha ela é ao vivo: uma marca vermelha **Acontecendo em tempo real**, a equipe escolhendo agora e a próxima com seus capitães, as próximas escolhas, cada equipe com seus jogadores e vagas abertas, os jogadores ainda livres e as escolhas feitas, tudo atualizado sozinho a cada escolha de um capitão, sem precisar recarregar. |
 | Classificação | A tabela de cada fase de pontos corridos e de cada grupo, com as equipes que avançam para a próxima fase marcadas em verde. |
@@ -94,7 +95,9 @@ A administração aprova ou recusa cada pedido. Depois de aprovado você é part
 
 Uma série é o confronto de duas equipes: um jogo (melhor de 1) ou mais (melhor de 3, melhor de 5). A página mostra o placar em jogos, o status, a data com os botões **Adicionar ao Google Agenda** e **Baixar .ics**, o prazo, os vetos e cada jogo com a campanha, quem a escolheu, o placar e o link para a partida do servidor. De alguns minutos antes do jogo até ele terminar, uma faixa no topo mostra **Começa em breve** ou **Ao vivo agora** com um botão para cada [transmissão](#transmissões) do campeonato, e o evento adicionado à agenda lista as transmissões.
 
-Um jogo decidido por penalidade mostra os pontos descontados. No mata-mata, um jogo que não é mais necessário, como o terceiro depois de um 2 a 0, aparece como **Não necessário**. Um jogo sendo disputado no servidor aparece como **Em andamento**, com o placar dos mapas jogados até agora.
+Um jogo decidido por penalidade mostra os pontos descontados. No mata-mata, um jogo que não é mais necessário, como o terceiro depois de um 2 a 0, aparece como **Não necessário**. Um jogo sendo disputado no servidor aparece como **Em andamento**, com o placar dos mapas jogados até agora. Ao lado da melhor de, a página diz se a série é disputada **Com o finale** ou **Sem o finale**: sem ele, o jogo termina no mapa anterior ao finale, como o quarto mapa de uma campanha de cinco.
+
+Perto da data da série, o servidor de jogo onde ela é disputada segue as regras do campeonato (veja [Como as regras funcionam](#como-as-regras-funcionam)). A página ao vivo desse servidor diz **Jogo do campeonato em andamento: o chat do site está fechado neste servidor.**, com um link para o campeonato, quando o campeonato fecha o chat do site, e só os jogadores das duas equipes e a equipe do campeonato podem entrar no servidor quando o campeonato o reserva para eles.
 
 ### A área do capitão
 
@@ -127,7 +130,7 @@ O vice-capitão pode fazer tudo o que o capitão faz, menos escolher o vice-capi
 
 ![Os campeonatos na área de administração](../images/pt/admin-championships.webp)
 
-A página de um campeonato mostra os números no topo (participantes, equipes, fases montadas e séries terminadas) e as abas Configurações, Regras, Participantes, Equipes, Draft (quando a formação das equipes não é manual), Fases, Jogos e Histórico. Cada aba começa explicando para que serve e com os botões das suas ações; toda alteração é feita numa janela, e o endereço guarda a aba, então a página recarregada depois de salvar abre na mesma aba.
+A página de um campeonato mostra os números no topo (participantes, equipes, fases montadas e séries terminadas) e as abas Configurações, Regras, Transmissões, Servidor, Participantes, Equipes, Draft (quando a formação das equipes não é manual), Fases, Jogos e Histórico. Cada aba começa explicando para que serve e com os botões das suas ações; toda alteração é feita numa janela, e o endereço guarda a aba, então a página recarregada depois de salvar abre na mesma aba.
 
 ### Criando um campeonato
 
@@ -151,7 +154,7 @@ Um único formulário, salvo com o botão **Salvar** no rodapé:
 - **Campeonato**: nome, endereço, descrição curta, datas de início e fim, modo de jogo (como ZoneMod v2.9.1b) e o link dos vídeos. Os canais ao vivo ficam na aba [Transmissões](#transmissões).
 - **Status**: Rascunho, Participantes, Formação das equipes, Em andamento, Finalizado ou Cancelado, com o motivo do cancelamento. Montar a primeira fase coloca o campeonato em andamento. Marque como finalizado depois da final: o histórico passa a mostrar o campeão.
 - **Equipes e jogadores**: jogadores por jogo, jogadores por equipe (o máximo de jogadores de uma equipe, contando os reservas), vagas (o máximo de participantes), a formação das equipes (manual, roleta, potes, draft em serpentina ou draft em linha) se as equipes podem ter reservas e se os **jogadores podem pedir para participar** (veja [Pedidos para participar](#participantes)).
-- **Jogos**: o **dia sugerido** e o **horário sugerido**, só uma sugestão, mostrada na página do campeonato e preenchida quando um capitão propõe uma data (os capitães podem escolher outro dia e outra hora), e se **o Anti-Cheat é obrigatório para todos**, mostrado na página do campeonato, na página de cada série e aos capitães. Os servidores de jogo exigem o Anti-Cheat conforme as [configurações do Anti-Cheat](anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat).
+- **Jogos**: o **dia sugerido** e o **horário sugerido**, só uma sugestão, mostrada na página do campeonato e preenchida quando um capitão propõe uma data (os capitães podem escolher outro dia e outra hora), e **Os jogos são disputados com o finale**, ligado por padrão. Sem o finale, o jogo termina quando chegam as estatísticas do mapa anterior ao finale: quatro mapas numa campanha de cinco. Cada série segue esta configuração, a menos que outra escolha seja feita na janela dela, na aba Jogos, como uma final disputada com o finale.
 - **Campanhas**: as campanhas que podem ser escolhidas, vetadas ou sorteadas neste campeonato, pelos capitães ou pela administração. **Só as originais** marca as campanhas que vêm com o jogo. Não marque nenhuma para permitir todas. O mínimo de mapas de cada fase continua valendo, e uma campanha já escolhida para um jogo continua nele.
 - **Imagens**: o **banner**, uma imagem larga como 1920 × 600 mostrada no topo de toda página do campeonato e no cartão dele; o **logo**, uma imagem quadrada como 512 × 512; e a **galeria**, até 12 fotos e artes mostradas no fim da página. Cada uma é um arquivo PNG, JPG, WEBP ou GIF de até 2 MB. Escolha um arquivo só para trocar: salvar sem arquivo mantém a imagem atual. **Remover o banner**, **Remover o logo** e **Remover** embaixo de cada imagem da galeria apagam a imagem ao salvar. Um arquivo que não é uma dessas imagens, um arquivo acima do limite ou mais de 12 imagens na galeria é recusado, e aí nada do formulário é salvo. Os arquivos ficam na pasta de dados do hub, em `branding/championships`, então vão junto com os backups, e cada mudança é registrada no histórico.
 - **Banner do próximo jogo (dias antes)**: quantos dias antes de uma série marcada o [banner do próximo jogo](#o-banner-do-próximo-jogo) aparece no topo de toda página, 3 por padrão, no máximo 30. Só aparece o jogo mais próximo de todos os campeonatos. 0 desliga o banner para este campeonato.
@@ -168,6 +171,24 @@ As regras em inglês, português e espanhol, uma abaixo da outra, salvas com o b
 Os canais onde os jogos são transmitidos ao vivo, como o canal oficial na Twitch e uma narração em português no YouTube, até 10. **Adicionar** abre uma janela com o **Título**, o nome mostrado no botão, e o **Link**, o endereço do canal (precisa começar com http:// ou https://). Links do YouTube, Twitch, Kick e TikTok mostram o ícone da plataforma; qualquer outro site mostra uma câmera. Em cada linha, as setas mudam a ordem, **Editar** muda o título ou o link e **Excluir** remove a transmissão, cada um depois de uma confirmação; toda mudança aparece nas páginas na hora e fica no histórico.
 
 As transmissões aparecem em **Onde assistir** na página do campeonato e embaixo do próximo jogo, nesta ordem. Um campeonato com uma só transmissão também a mostra no cabeçalho das abas internas; com mais, o cabeçalho mostra quantas são e leva a Onde assistir. Dos minutos definidos em **Destacar as transmissões** na aba Configurações antes de cada jogo até ele terminar, elas ganham destaque no [banner do próximo jogo](#o-banner-do-próximo-jogo), no próximo jogo da página e na página da série. A API pública as entrega em `broadcasts`, e `streamUrl` mantém a primeira para clientes antigos.
+
+### Servidor
+
+Perto da data de cada série, o servidor de jogo dessa série segue as regras do campeonato (veja [Como as regras funcionam](#como-as-regras-funcionam)); os outros servidores seguem suas regras de sempre. A aba tem três partes, uma abaixo da outra.
+
+**Servidor dos jogos**, um formulário salvo com o seu próprio botão **Salvar**:
+
+- **Servidor**: o servidor de jogo onde as séries são disputadas. Cada série pode ter outro, escolhido na janela dela, na aba Jogos. Com **Identificar sozinho**, o site o encontra: o primeiro servidor onde pelo menos metade dos jogadores de cada equipe estiver conectada durante o período (veja [Jogos e resultados](#jogos-e-resultados)).
+- **Começa (minutos antes)** da data da série (30 por padrão, no máximo 720) e **Termina (horas depois)** dela (3 por padrão, no máximo 24), ou quando a série acaba. Um jogo ainda em andamento mantém as regras até terminar.
+- **O Anti-Cheat é obrigatório para todos**: no servidor do jogo, todos precisam usar o Anti-Cheat, exceto os jogadores dispensados do Anti-Cheat abaixo, seja qual for a [configuração do Anti-Cheat](anti-cheat.pt.md#quem-precisa-usar-o-anti-cheat) do site. Isso também aparece na página do campeonato, na página de cada série e para os capitães.
+- **Fechar o chat do site no servidor**, ligado por padrão: os visitantes da página ao vivo do servidor do jogo não conseguem enviar mensagens para o jogo. Os administradores do site continuam podendo.
+- **Só os participantes podem entrar no servidor**, desligado por padrão: quem não é jogador das duas equipes da série nem está na equipe abaixo é expulso do servidor. Precisa do plugin `l4d2_championship_access` no servidor de jogo (veja [o guia dos plugins](../../plugins/README.pt.md#os-plugins)).
+
+**Equipe**: as pessoas que não são jogadores e podem ficar no servidor do jogo durante os jogos: a administração, quem transmite o jogo, a arbitragem. Com **Só os participantes podem entrar no servidor** ligado, só os jogadores das duas equipes e estas pessoas podem entrar nele. Os administradores do site não entram por serem administradores: adicione-os aqui também. **Adicionar** abre uma janela com a **Pessoa** (um Steam ID, um link de perfil ou a janela de busca de jogadores) e a **Função**: Administração, Transmissão, Arbitragem ou Outro. A lista, 20 por página, mostra cada pessoa com a função; **Editar** muda a função e **Remover** tira a pessoa, cada um depois de uma confirmação. A equipe tem no máximo 50 pessoas.
+
+**Dispensados do Anti-Cheat**: os jogadores que podem jogar os jogos do campeonato sem o Anti-Cheat enquanto **O Anti-Cheat é obrigatório para todos** está ligado; enquanto está desligado, a lista não é usada. **Adicionar** abre uma janela com o **Jogador** (um Steam ID, um link de perfil ou a janela de busca de jogadores). A lista, 20 por página, mostra cada jogador com a data em que foi adicionado, e **Remover** tira o jogador depois de uma confirmação: o jogador passa a precisar do Anti-Cheat nos próximos jogos. A lista tem no máximo 100 jogadores.
+
+Toda mudança da aba fica no histórico.
 
 ### Participantes
 
@@ -247,7 +268,14 @@ Cada série mostra a rodada, as equipes, o resultado, a data e um botão numerad
 - **Resultado**: ainda não disputado; **Partida do servidor**, entre as partidas dos últimos 60 dias com jogadores das duas equipes, das mais novas para as mais antigas, que dá o placar e descobre de que lado jogou cada equipe (uma partida só pode ser ligada a um jogo, e as estatísticas do campeonato vêm das partidas ligadas); ou **Digitar o resultado**, para um jogo que não tem partida no servidor.
 - **Penalidade** de cada equipe e observações: pontos descontados do placar de uma equipe no jogo. Podem mudar o vencedor.
 
-**Editar** numa série abre a janela dela: a data, o prazo, as observações, os vetos de cada equipe (quando a fase tem vetos), o W.O. (a equipe que vence sem jogar; os jogos não disputados são cancelados) e as propostas de data das equipes, que podem ser excluídas. **Ver** abre a página pública da série.
+**Editar** numa série abre a janela dela: a data, o prazo, as observações, os vetos de cada equipe (quando a fase tem vetos), o W.O. (a equipe que vence sem jogar; os jogos não disputados são cancelados) e as propostas de data das equipes, que podem ser excluídas. A mesma janela tem:
+
+- **Servidor**: **Seguir o campeonato**, que usa o servidor escolhido na aba [Servidor](#servidor), mostrado entre parênteses (ou identifica sozinho quando não há nenhum), ou um servidor de jogo só para esta série.
+- **Finale**: **Seguir o campeonato**, **Com o finale** ou **Sem o finale**, como uma final disputada com o finale enquanto as outras séries são disputadas sem ele. A mudança encerra na hora um jogo em andamento que já tem mapas suficientes.
+
+**Ver** abre a página pública da série.
+
+**O servidor identificado sozinho.** Quando nem o campeonato nem a série têm servidor, o site procura, enquanto valem as regras de uma série, o primeiro servidor onde pelo menos metade dos jogadores de cada equipe num jogo estiver conectada, como 2 de cada equipe num 4 contra 4. Ele sabe quem está conectado pelos dados ao vivo do `l4d2_gameinfo_sync`. O site então salva esse servidor na série, cuja janela mostra **Identificado sozinho:** com o nome dele, registra no histórico e avisa os administradores que a série está sendo jogada nesse servidor, que agora está reservado para ela. Escolher um servidor na janela o substitui.
 
 **Partidas ligadas sozinhas.** Os jogos são disputados nos servidores da comunidade, então os arquivos de estatísticas chegam sozinhos. Quando a opção está ligada nas configurações, cada partida que chega é ligada ao jogo que tem:
 
@@ -257,7 +285,7 @@ Cada série mostra a rodada, as equipes, o resultado, a data e um botão numerad
 
 Enquanto a partida é jogada, o jogo fica **Em andamento**: o botão dele fica amarelo, as páginas públicas mostram o placar dos mapas jogados, e a classificação e a chave não mudam, então nenhuma equipe avança antes de o jogo terminar. O jogo termina, e o vencedor avança, quando:
 
-- todos os mapas da campanha são jogados;
+- todos os mapas da campanha são jogados, ou todos os mapas antes do finale quando a série é disputada sem ele;
 - nenhuma estatística da partida chega pelos minutos definidos nas configurações, para um jogo que acaba antes, como no terceiro mapa;
 - ou um administrador clica em **Encerrar o jogo** na janela do jogo.
 
@@ -277,3 +305,8 @@ Todas as alterações do campeonato, com quem as fez e quando, 20 por página.
 - **Os sorteios de campanhas** evitam as campanhas já escolhidas na série e os vetos, e só usam as campanhas do campeonato com o mínimo de mapas.
 - **Os jogos de um campeonato** são partidas normais do servidor: contam para o ranking como qualquer outra. A página da partida mostra o campeonato e leva à série.
 - **Um jogo em andamento** não conta para ninguém até terminar: a classificação, a chave e as próximas séries esperam por ele.
+- **Um jogo sem o finale** termina quando chegam as estatísticas do mapa anterior ao finale, como o quarto mapa de uma campanha de cinco.
+- **O servidor do jogo** segue as regras do campeonato dos minutos definidos na aba [Servidor](#servidor) antes da data de cada série até a série acabar, ou até as horas definidas ali depois da data; um jogo ainda em andamento as mantém até terminar. Só conta um campeonato em andamento, e os outros servidores seguem suas regras de sempre. Enquanto as regras valem:
+  - com **O Anti-Cheat é obrigatório para todos**, o servidor exige o Anti-Cheat de todos, exceto dos jogadores dispensados dele na aba [Servidor](#servidor), e liga a fiscalização mesmo com `anti_cheat_enabled 0` e sem votação; o `!aac off` de um administrador do servidor ainda a desliga. O servidor recebe a mudança em até um minuto. Isso precisa do módulo Anti-Cheat e da versão 1.8.0 ou mais nova do plugin do Anti-Cheat (veja [Conectando um servidor de jogo](../game-server.pt.md#opcional-o-plugin-do-anti-cheat));
+  - com **Fechar o chat do site no servidor**, só os administradores do site conseguem enviar mensagens pela página ao vivo desse servidor. As mensagens já enviadas e o chat do jogo continuam na página. Não é a [pausa](pauses.pt.md) do chat do site, que vale para todos os servidores;
+  - com **Só os participantes podem entrar no servidor**, o plugin `l4d2_championship_access` expulsa quem não é jogador das duas equipes nem está na equipe da aba [Servidor](#servidor), inclusive quem já estava no servidor quando as regras começaram, com a mensagem "Este servidor está reservado para o jogo do campeonato." Bots e o SourceTV ficam de fora. Quando o site não responde, ninguém é expulso.

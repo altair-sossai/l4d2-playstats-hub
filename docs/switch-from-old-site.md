@@ -156,6 +156,7 @@ Copy everything inside the `left4dead2` folder of the plugins (in the release zi
 | `addons/sourcemod/plugins/l4d2_bans.smx` and `l4d2_admins.smx` | Nothing: they are new. They serve the [Bans](modules.md#bans) and [Game server administrators](modules.md#game-server-administrators) modules. |
 | `addons/sourcemod/plugins/optional/l4d2_server_redirect.smx` | Nothing: it is new. It serves the [Live server](modules.md#live-server) module. |
 | `addons/sourcemod/plugins/optional/l4d2_shared_queue.smx` | Nothing: it is new. It serves the [Shared queue](modules.md#shared-queue) module, and replaces `l4d2_queue` only when the match modes load it instead (see [Connecting a game server](game-server.md#step-5-load-the-plugins-in-your-match-modes)). |
+| `addons/sourcemod/plugins/optional/l4d2_championship_access.smx` | Nothing: it is new. It serves the [Championships](modules.md#championships) module, only when a championship keeps the server of its games for its players (see [Connecting a game server](game-server.md#step-5-load-the-plugins-in-your-match-modes)). |
 | `addons/sourcemod/translations/**` | The texts of the old versions. Copy them together with the `.smx` files: the ranking texts changed. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | The same weapons and skins. |
 | `addons/sourcemod/scripting/**` | The sources, only used to compile. |

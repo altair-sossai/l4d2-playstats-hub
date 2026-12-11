@@ -1,0 +1,7 @@
+"Phrases"
+{
+    "ReservedServer"
+    {
+        "pt"    "Este servidor está reservado para o jogo do campeonato."
+    }
+}

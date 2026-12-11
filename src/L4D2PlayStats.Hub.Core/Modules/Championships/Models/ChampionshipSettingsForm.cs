@@ -22,7 +22,7 @@ public class ChampionshipSettingsForm
     public bool TeamTagNames { get; set; }
     public int TeamTagMinutesBefore { get; set; } = AppConsts.ChampionshipDefaultTeamTagMinutesBefore;
     public int TeamTagHoursAfter { get; set; } = AppConsts.ChampionshipDefaultTeamTagHoursAfter;
-    public bool AntiCheatRequired { get; set; }
+    public bool PlayFinale { get; set; } = true;
     public DayOfWeek? SuggestedWeekday { get; set; }
     public int? SuggestedMinute { get; set; }
     public int NextGameBannerDays { get; set; } = AppConsts.ChampionshipDefaultNextGameBannerDays;

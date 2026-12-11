@@ -325,6 +325,43 @@ public class ChampionshipSeriesService(
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<bool> SetServerAsync(int seriesId, int? serverId, ChampionshipFinale finale, long? by, CancellationToken cancellationToken = default)
+    {
+        var (championship, stage, series) = await loader.SeriesAsync(seriesId, cancellationToken);
+        var title = Title(championship, stage, series);
+        var playFinale = ChampionshipFinales.Value(Enum.IsDefined(finale) ? finale : ChampionshipFinale.Championship);
+        var finaleChanged = playFinale != series.PlayFinale;
+
+        if (serverId != series.ServerId && !(serverId == null && series.ServerDetected))
+        {
+            var server = serverId == null ? null : await dbContext.GameServers.AsNoTracking().FirstOrDefaultAsync(item => item.Id == serverId, cancellationToken) ?? throw new ChampionshipException("The game server was not found.");
+
+            series.ServerId = server?.Id;
+            series.ServerDetected = false;
+
+            if (server == null)
+                log.Add(championship.Id, by, "{0} follows the championship on the server", title);
+            else
+                log.Add(championship.Id, by, "Set the server of {0} to {1}", title, server.Name);
+        }
+
+        if (finaleChanged)
+        {
+            series.PlayFinale = playFinale;
+
+            log.Add(championship.Id, by, playFinale switch
+            {
+                true => "{0} is played with the finale",
+                false => "{0} is played without the finale",
+                _ => "{0} follows the championship on the finale"
+            }, title);
+        }
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return finaleChanged;
+    }
+
     public static string Title(Championship championship, ChampionshipStage stage, ChampionshipSeries series)
     {
         var teamA = championship.Teams.FirstOrDefault(team => team.Id == series.TeamAId)?.Name ?? AppConsts.ChampionshipUnknownTeamName;

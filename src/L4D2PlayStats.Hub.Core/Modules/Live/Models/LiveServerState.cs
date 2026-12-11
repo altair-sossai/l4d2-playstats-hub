@@ -25,6 +25,7 @@ public class LiveServerState(IClock clock, Func<LiveServerSettings> settings)
     private readonly List<SiteChatMessage> _siteMessages = [];
     private readonly TimedValue<IReadOnlyList<LivePlayer>> _spectators = new(clock, () => TimeSpan.FromSeconds(settings().DelayInSeconds), PlayersExpiration, []);
     private readonly TimedValue<IReadOnlyList<LiveSurvivor>> _survivors = new(clock, () => TimeSpan.FromSeconds(settings().DelayInSeconds), PlayersExpiration, []);
+    private readonly TimedValue<IReadOnlyList<long>> _present = new(clock, TimeSpan.Zero, PlayersExpiration, []);
 
     public LiveServerState(IClock clock) : this(clock, () => new LiveServerSettings())
     {
@@ -48,6 +49,8 @@ public class LiveServerState(IClock clock, Func<LiveServerSettings> settings)
     }
 
     public int PendingCommands => _commands.Count;
+
+    public IReadOnlyList<long> PresentPlayers => _present.Value;
 
     public LiveSnapshot Snapshot()
     {
@@ -96,6 +99,7 @@ public class LiveServerState(IClock clock, Func<LiveServerSettings> settings)
         _survivors.Set([.. (command.Survivors ?? []).Where(survivor => survivor != null).OrderBy(survivor => survivor.Character)]);
         _infecteds.Set([.. (command.Infecteds ?? []).Where(infected => infected != null).OrderBy(infected => infected.Damage)]);
         _spectators.Set([.. (command.Spectators ?? []).Where(spectator => spectator != null).OrderBy(spectator => spectator.Name, StringComparer.CurrentCulture)]);
+        _present.Set([.. (command.Survivors ?? []).Cast<LivePlayer?>().Concat(command.Infecteds ?? []).Concat(command.Spectators ?? []).Where(player => player is { IsBot: false, Id: not null }).Select(player => player!.Id!.Value).Distinct()]);
     }
 
     public bool AddMessage(ChatMessageCommand command)

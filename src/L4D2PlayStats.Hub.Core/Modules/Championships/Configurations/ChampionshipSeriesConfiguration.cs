@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Servers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,6 +12,7 @@ public class ChampionshipSeriesConfiguration : IEntityTypeConfiguration<Champion
         builder.HasIndex(e => new { e.StageId, e.Round, e.Position });
         builder.HasIndex(e => e.TeamAId);
         builder.HasIndex(e => e.TeamBId);
+        builder.HasOne<GameServer>().WithMany().HasForeignKey(e => e.ServerId).OnDelete(DeleteBehavior.SetNull);
         builder.HasMany(e => e.Games).WithOne().HasForeignKey(e => e.SeriesId).OnDelete(DeleteBehavior.Cascade);
         builder.HasMany(e => e.Proposals).WithOne().HasForeignKey(e => e.SeriesId).OnDelete(DeleteBehavior.Cascade);
         builder.Ignore(e => e.HasTeams);

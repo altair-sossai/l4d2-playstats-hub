@@ -30,6 +30,12 @@ public static partial class AppConsts
     public const string ChampionshipAdminStagesTab = "stages";
     public const string ChampionshipAdminGamesTab = "games";
     public const string ChampionshipAdminHistoryTab = "history";
+    public const string ChampionshipAdminServerTab = "server";
+    public const string ChampionshipStaffPageQuery = "staffPage";
+    public const string ChampionshipAntiCheatPageQuery = "antiCheatPage";
+    public const int ChampionshipStaffPageSize = 20;
+    public const int ChampionshipAntiCheatPageSize = 20;
+    public const string ChampionshipAccessApiRoute = "api/championship-access";
     public const string ChampionshipParticipantsPageQuery = "participantsPage";
     public const string ChampionshipGamesPageQuery = "gamesPage";
     public const string ChampionshipHistoryPageQuery = "historyPage";

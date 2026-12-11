@@ -1,0 +1,53 @@
+using L4D2PlayStats.Hub.Core.Modules.Championships;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
+
+namespace L4D2PlayStats.Hub.Tests.Core.Championships;
+
+[TestClass]
+public class ChampionshipServerRuleHelpersTests
+{
+    [TestMethod]
+    public void WithoutTheFinaleAGameHasOneMapLess()
+    {
+        Assert.AreEqual(5, ChampionshipFinales.Maps(5, true));
+        Assert.AreEqual(4, ChampionshipFinales.Maps(5, false));
+        Assert.AreEqual(1, ChampionshipFinales.Maps(1, false));
+    }
+
+    [TestMethod]
+    public void TheSeriesFollowsTheChampionshipUnlessItHasItsOwnChoice()
+    {
+        var championship = new Championship { PlayFinale = false };
+
+        Assert.IsFalse(ChampionshipFinales.Plays(championship, new ChampionshipSeries()));
+        Assert.IsTrue(ChampionshipFinales.Plays(championship, new ChampionshipSeries { PlayFinale = true }));
+        Assert.IsFalse(ChampionshipFinales.Plays(new Championship(), new ChampionshipSeries { PlayFinale = false }));
+
+        foreach (var finale in Enum.GetValues<ChampionshipFinale>())
+            Assert.AreEqual(finale, ChampionshipFinales.Of(ChampionshipFinales.Value(finale)));
+    }
+
+    [TestMethod]
+    public void TheWindowOpensMinutesBeforeAndClosesHoursAfterTheDate()
+    {
+        var date = new DateTime(2026, 12, 20, 20, 0, 0, DateTimeKind.Utc);
+
+        Assert.IsFalse(ChampionshipWindows.IsOpen(date, 30, 3, date.AddMinutes(-31)));
+        Assert.IsTrue(ChampionshipWindows.IsOpen(date, 30, 3, date.AddMinutes(-30)));
+        Assert.IsTrue(ChampionshipWindows.IsOpen(date, 30, 3, date.AddHours(3)));
+        Assert.IsFalse(ChampionshipWindows.IsOpen(date, 30, 3, date.AddHours(3).AddMinutes(1)));
+    }
+
+    [TestMethod]
+    public void NewChampionshipsPlayTheFinaleAndCloseTheSiteChat()
+    {
+        var championship = new Championship();
+
+        Assert.IsTrue(championship.PlayFinale);
+        Assert.IsTrue(championship.CloseSiteChat);
+        Assert.IsFalse(championship.RestrictServerAccess);
+        Assert.AreEqual(30, championship.ServerMinutesBefore);
+        Assert.AreEqual(3, championship.ServerHoursAfter);
+    }
+}

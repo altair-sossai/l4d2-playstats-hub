@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Modules.Administrators.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
@@ -20,7 +21,8 @@ public class SiteChatService(
     IAdministratorService administratorService,
     ISettingsService settingsService,
     IActionPauseService pauseService,
-    IRemoteCommandService remoteCommandService) : ISiteChatService
+    IRemoteCommandService remoteCommandService,
+    IChampionshipServerService championshipServers) : ISiteChatService
 {
     public async Task<SiteChatResult> SendAsync(GameServer server, SiteChatUser user, string? message, CancellationToken cancellationToken = default)
     {
@@ -35,6 +37,9 @@ public class SiteChatService(
         var administrator = await administratorService.IsAdministratorAsync(user.CommunityId, cancellationToken);
         if (!administrator && await pauseService.IsPausedAsync(SiteAction.SiteChat, cancellationToken))
             return SiteChatResult.Failed(SiteChatError.Paused);
+
+        if (!administrator && await championshipServers.ActiveAsync(server.Id, cancellationToken) is { CloseSiteChat: true })
+            return SiteChatResult.Failed(SiteChatError.ChampionshipGame);
 
         var state = store.For(server.Id);
         var limits = await settingsService.GetAsync<SiteChatSettings>(cancellationToken);

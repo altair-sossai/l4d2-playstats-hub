@@ -22,6 +22,22 @@ public static class ChampionshipTexts
         };
     }
 
+    public static string StaffRole(IStringLocalizer L, ChampionshipStaffRole role)
+    {
+        return role switch
+        {
+            ChampionshipStaffRole.Administration => L["Administration"],
+            ChampionshipStaffRole.Broadcast => L["Broadcast"],
+            ChampionshipStaffRole.Referee => L["Referee"],
+            _ => L["Other"]
+        };
+    }
+
+    public static string Finale(IStringLocalizer L, bool playFinale)
+    {
+        return playFinale ? L["With the finale"] : L["Without the finale"];
+    }
+
     public static string StatusLabel(ChampionshipStatus status)
     {
         return status switch

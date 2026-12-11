@@ -65,5 +65,11 @@ public static partial class AppConsts
     public const int ChampionshipMaxBroadcasts = 10;
     public const int ChampionshipDefaultBroadcastMinutesBefore = 30;
     public const int ChampionshipMaxBroadcastMinutesBefore = 720;
+    public const int ChampionshipDefaultServerMinutesBefore = 30;
+    public const int ChampionshipMaxServerMinutesBefore = 720;
+    public const int ChampionshipDefaultServerHoursAfter = 3;
+    public const int ChampionshipMaxServerHoursAfter = 24;
+    public const int ChampionshipMaxStaff = 50;
+    public const int ChampionshipMaxAntiCheatExemptions = 100;
     public const int MinutesPerDay = 24 * 60;
 }

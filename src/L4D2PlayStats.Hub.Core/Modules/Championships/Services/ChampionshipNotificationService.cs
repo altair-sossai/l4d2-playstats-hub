@@ -182,6 +182,11 @@ public class ChampionshipNotificationService(INotificationService notifications)
             notifications.Send(Leaders(team), Message("It is the turn of {0} in the draft of {1}: choose a player in the captain area.", $"{Captain(championship)}?tab=draft", team.Name, championship.Name));
     }
 
+    public void ServerDetected(Championship championship, string series, string server)
+    {
+        notifications.SendAdministrators(Message("{0} of {1} is being played on the server {2}, which is now reserved for it.", AdminUrl(championship, "games"), series, championship.Name, server));
+    }
+
     private static NotificationMessage Message(string text, string url, params object?[] values)
     {
         return new NotificationMessage(NotificationTopic.Championships, text, url, values);

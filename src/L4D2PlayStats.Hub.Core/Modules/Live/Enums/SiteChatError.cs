@@ -7,5 +7,6 @@ public enum SiteChatError
     MessageTooLong,
     RateLimited,
     Banned,
-    Paused
+    Paused,
+    ChampionshipGame
 }

@@ -35,6 +35,12 @@ public class Championship
     public DateTime? StartsOn { get; set; }
     public DateTime? EndsOn { get; set; }
     public bool AntiCheatRequired { get; set; }
+    public bool PlayFinale { get; set; } = true;
+    public int? ServerId { get; set; }
+    public bool CloseSiteChat { get; set; } = true;
+    public bool RestrictServerAccess { get; set; }
+    public int ServerMinutesBefore { get; set; } = AppConsts.ChampionshipDefaultServerMinutesBefore;
+    public int ServerHoursAfter { get; set; } = AppConsts.ChampionshipDefaultServerHoursAfter;
     public DayOfWeek? SuggestedWeekday { get; set; }
     public int? SuggestedMinute { get; set; }
     public int NextGameBannerDays { get; set; } = AppConsts.ChampionshipDefaultNextGameBannerDays;
@@ -48,6 +54,8 @@ public class Championship
     public List<ChampionshipDraftPick> DraftPicks { get; set; } = [];
     public List<ChampionshipCampaign> Campaigns { get; set; } = [];
     public List<ChampionshipBroadcast> Broadcasts { get; set; } = [];
+    public List<ChampionshipStaffMember> Staff { get; set; } = [];
+    public List<ChampionshipAntiCheatExemption> AntiCheatExemptions { get; set; } = [];
 
     public bool IsPublic => Status != ChampionshipStatus.Draft;
 

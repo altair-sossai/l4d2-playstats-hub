@@ -59,6 +59,12 @@ Cuenta las notificaciones que aún no abriste. Ábrelas o usa **Marcar todas com
 **Me expulsaron del servidor con un mensaje de que estoy baneado.**
 El mensaje dice el motivo y cuándo termina el baneo, y **Más > Baneos** lista todos los baneos. Los baneos no se pueden disputar en el sitio; habla con los administradores de la comunidad. Ver [Baneos](bans.es.md#para-jugadores).
 
+**Me expulsaron con "Este servidor está reservado para el partido del campeonato".**
+Se está jugando un partido del campeonato en ese servidor, y solo los jugadores de los dos equipos y el equipo del campeonato pueden entrar hasta que termine. Prueba otro servidor del sitio. Ver [Cómo funcionan las reglas](championships.es.md#cómo-funcionan-las-reglas).
+
+**No puedo enviar un mensaje del sitio al servidor durante un partido del campeonato.**
+El campeonato cierra el chat del sitio en el servidor del partido cerca de la hora de cada serie, y la página en vivo lo avisa. El chat del juego sigue apareciendo en la página, y el chat del sitio se abre de nuevo cuando termina la serie, o unas horas después de su fecha. Ver [La página de una serie](championships.es.md#la-página-de-una-serie).
+
 **¿Cómo pido el baneo de un jugador?**
 En la página del jugador, **Pedir un baneo**. Necesitas tener la sesión iniciada y haber jugado con o contra él. Mira [Solicitudes de baneo](ban-requests.es.md#pedir-un-baneo).
 
@@ -96,6 +102,12 @@ En el área del capitán del campeonato: inicia sesión con Steam y haz clic en 
 
 **Un juego del campeonato se jugó fuera de nuestro servidor.**
 En la pestaña Juegos del campeonato, en **Administración > Campeonatos**, haz clic en el botón del juego y elige **Escribir el resultado**. El juego cuenta en la clasificación y en el cuadro, pero no tiene estadísticas.
+
+**¿Cómo termina un juego sin el finale?**
+Cuando llegan las estadísticas del mapa anterior al finale, como el cuarto mapa de una campaña de cinco. Desmarca **Los partidos se juegan con el finale** en el panel Juegos de la pestaña Configuración para todo el campeonato, o elige **Con el finale** o **Sin el finale** para una serie en su ventana, en la pestaña Juegos. Ver [Juegos y resultados](championships.es.md#juegos-y-resultados).
+
+**Expulsaron a un administrador del servidor de un partido del campeonato.**
+Con **Solo los participantes pueden entrar al servidor** activado, solo los jugadores de los dos equipos y el equipo de la pestaña Servidor del campeonato pueden entrar; ser administrador del sitio no basta. Añade a la persona al equipo en la pestaña [Servidor](championships.es.md#servidor).
 
 **¿Cómo agrego un segundo servidor de juego?**
 En [Administración > Servidores de juego](administration.es.md#servidores-de-juego). Cada servidor recibe su propio token. Los resultados de los jugadores se suman entre todos los servidores.

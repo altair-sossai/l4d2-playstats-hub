@@ -88,6 +88,28 @@ public class ChampionshipMatchService(
         await FinishAsync(championship, stage, series, game, by, ChampionshipGameEnd.Administrator, 0, cancellationToken);
     }
 
+    public async Task RecheckAsync(int championshipId, CancellationToken cancellationToken = default)
+    {
+        var games = await dbContext.ChampionshipGames.AsNoTracking()
+            .Where(game => game.Status == ChampionshipGameStatus.InProgress && game.MatchId != null)
+            .Join(dbContext.ChampionshipSeries, game => game.SeriesId, series => series.Id, (game, series) => new { game.Id, MatchId = game.MatchId!.Value, series.Stage!.ChampionshipId })
+            .Where(item => item.ChampionshipId == championshipId)
+            .ToListAsync(cancellationToken);
+
+        foreach (var item in games)
+        {
+            var match = await dbContext.Matches.AsNoTracking().FirstOrDefaultAsync(match => match.Id == item.MatchId, cancellationToken);
+
+            if (match == null)
+                continue;
+
+            var (championship, stage, series, game) = await loader.GameAsync(item.Id, cancellationToken);
+
+            if (game.IsInProgress && Complete(championship, series, game, match, await loader.CampaignsAsync(cancellationToken)))
+                await FinishAsync(championship, stage, series, game, null, ChampionshipGameEnd.Maps, 0, cancellationToken);
+        }
+    }
+
     private async Task SyncAsync(int matchId, CancellationToken cancellationToken)
     {
         var match = await dbContext.Matches.AsNoTracking().Include(item => item.Players).FirstOrDefaultAsync(item => item.Id == matchId, cancellationToken);
@@ -180,7 +202,7 @@ public class ChampionshipMatchService(
 
         log.Add(championship.Id, null, "Linked the match #{0} to game {1} of {2} by itself", match.Id, game.Number, ChampionshipSeriesService.Title(championship, stage, series));
 
-        if (Complete(game, match, campaigns))
+        if (Complete(championship, series, game, match, campaigns))
         {
             await FinishAsync(championship, stage, series, game, null, ChampionshipGameEnd.Maps, 0, cancellationToken);
 
@@ -201,7 +223,7 @@ public class ChampionshipMatchService(
 
         if (game.IsInProgress)
         {
-            if (Complete(game, match, campaigns))
+            if (Complete(championship, series, game, match, campaigns))
             {
                 await FinishAsync(championship, stage, series, game, null, ChampionshipGameEnd.Maps, 0, cancellationToken);
 
@@ -284,9 +306,9 @@ public class ChampionshipMatchService(
         game.LastStatisticsAtUtc = clock.UtcNow;
     }
 
-    private static bool Complete(ChampionshipGame game, Match match, IReadOnlyList<ChampionshipCampaignOption> campaigns)
+    private static bool Complete(Championship championship, ChampionshipSeries series, ChampionshipGame game, Match match, IReadOnlyList<ChampionshipCampaignOption> campaigns)
     {
-        var maps = campaigns.FirstOrDefault(campaign => campaign.Id == game.CampaignId)?.Maps ?? 0;
+        var maps = ChampionshipFinales.Maps(campaigns.FirstOrDefault(campaign => campaign.Id == game.CampaignId)?.Maps ?? 0, ChampionshipFinales.Plays(championship, series));
 
         return maps > 0 && match.MapCount >= maps;
     }

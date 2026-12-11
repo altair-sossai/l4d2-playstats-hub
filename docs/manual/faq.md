@@ -59,6 +59,12 @@ It counts the notifications you did not open yet. Open them, or use **Mark all a
 **I was kicked from the server with a message that I am banned.**
 The message tells the reason and when the ban ends, and **More > Bans** lists every ban. Bans cannot be contested on the site; talk to the administrators of the community. See [Bans](bans.md#for-players).
 
+**I was kicked with "This server is reserved for the championship game".**
+A championship game is being played on that server, and only the players of both teams and the staff of the championship may join it until the game ends. Try another server of the site. See [How the rules work](championships.md#how-the-rules-work).
+
+**I cannot send a message from the site to the server during a championship game.**
+The championship closes the site chat of the server of the game around the time of each series, and the live page says so. The chat of the game still shows on the page, and the site chat opens again when the series ends, or a few hours after its date. See [The page of a series](championships.md#the-page-of-a-series).
+
 **How do I ask for the ban of a player?**
 On the page of the player, **Ask for a ban**. You need to be signed in and to have played with or against them. See [Ban requests](ban-requests.md#asking-for-a-ban).
 
@@ -96,6 +102,12 @@ In the captain area of the championship: sign in with Steam and click the tower 
 
 **A championship game was played outside our server.**
 On the Games tab of the championship, in **Administration > Championships**, click the button of the game and choose **Type the result**. The game counts in the standings and the bracket, but it has no statistics.
+
+**How does a game without the finale end?**
+When the statistics of the map before the finale arrive, such as the fourth map of a campaign of five. Turn off **The games are played with the finale** in the Games panel of the Settings tab for the whole championship, or choose **With the finale** or **Without the finale** for one series in its window on the Games tab. See [Games and results](championships.md#games-and-results).
+
+**An administrator was kicked from the server of a championship game.**
+With **Only the participants can join the server** on, only the players of both teams and the staff on the Server tab of the championship can join; being an administrator of the site is not enough. Add the person to the staff on the [Server](championships.md#server) tab.
 
 **How do I add a second game server?**
 In [Administration > Game servers](administration.md#game-servers). Each server gets its own token. Players' results add up across all servers.

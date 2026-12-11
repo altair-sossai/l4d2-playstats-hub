@@ -71,13 +71,13 @@ Both have a folder named `left4dead2` laid out like the game folder of the serve
 | File | What it is |
 |---|---|
 | `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` and `l4d2_admins`. |
-| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect` and `l4d2_shared_queue`, which the match modes load. |
+| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue` and `l4d2_championship_access`, which the match modes load. |
 | `addons/sourcemod/scripting/` | Their sources, only for compiling. |
 | `addons/sourcemod/translations/` | The chat texts. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | The weapons and skins of the skins plugin. |
 | `cfg/playstats.cfg` | Your settings. You edit it in the next step. |
 
-The five plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
+The six plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
 
 `l4d2_playstats_sync.smx` is the only one every server needs. Delete the `.smx` of the plugins you do not want:
 
@@ -92,6 +92,7 @@ The five plugins in `optional/` load only with a match mode (step 5), where Comp
 | `l4d2_server_redirect` | When both teams are full and players wait as spectators, tells the spectators in chat about another server of the site with free slots. The players of the other servers come from their `l4d2_gameinfo_sync`. | Live server |
 | `l4d2_shared_queue` | Keeps one queue of players for every game server of the site, with the rules of `l4d2_queue`: the winners stay at the front and the losers go to the end, also when they change server. Load it instead of `l4d2_queue`, never both. | Shared queue |
 | `l4d2_admins` | Gives the administrators chosen on the site their SourceMod flags on the server, instead of `admins_simple.ini`. | Game server administrators |
+| `l4d2_championship_access` | During a championship game, kicks from the server of the game whoever is not a player of the two teams nor in the staff of the championship. | Championships |
 
 ## Step 4: set the address and the token
 
@@ -104,7 +105,7 @@ The five plugins in `optional/` load only with a match mode (step 5), where Comp
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-That is all you must change. The rest of `cfg/playstats.cfg` lists every other setting of the nine plugins, turned off with `//` and with its default value; each one has an explanation above it.
+That is all you must change. The rest of `cfg/playstats.cfg` lists every other setting of the ten plugins, turned off with `//` and with its default value; each one has an explanation above it.
 
 `cfg/playstats.cfg` also turns on `sm_stats_writestats 1`, which makes `l4d2_playstats` write the statistics files. Its default is `0`, and the ZoneMod match modes of Competitive Rework do not change it. If your match modes already set it with `confogl_addcvar`, delete that line from `cfg/playstats.cfg`.
 
@@ -126,6 +127,8 @@ sm plugins load l4d2_admins.smx
 ```
 
 With the Shared queue module, also replace `sm plugins load optional/l4d2_queue.smx` in the `shared_plugins.cfg` of your match modes with `sm plugins load optional/l4d2_shared_queue.smx`, and its `l4d2_queue_*` settings with the `l4d2_shared_queue_*` ones of the same value. The two queue plugins must never be loaded together, and every server must use the same `l4d2_shared_queue_disconnect_timeout`.
+
+With the Championships module, when a championship should keep the server of its games for the players of both teams and its staff (**Only the participants can join the server** on its Server tab), also add `sm plugins load optional/l4d2_championship_access.smx` to `cfg/sharedplugins.cfg`. It has no setting of its own. See [How the rules work](manual/championships.md#how-the-rules-work).
 
 Then restart the game server.
 
@@ -224,6 +227,8 @@ The anti-cheat plugin (`l4d2-anti-cheat.smx`, version 1.7.0 or newer) is not par
 
 With `anti_cheat_enabled 0` in the match modes, version 1.6.0 of the plugin lets the players turn the Anti-Cheat on for the match with `!aac vote`; see [Turned on by the players](manual/anti-cheat.md#turned-on-by-the-players).
 
+During a championship game whose settings make the Anti-Cheat mandatory for everyone, the server of the game gets the rules of the championship instead of the ones of the site, with `"enforce": true`: version 1.8.0 or newer of the plugin then turns its enforcement on even with `anti_cheat_enabled 0` and no vote, until the rules end or an administrator types `!aac off`. See [How the rules work](manual/championships.md#how-the-rules-work).
+
 Versions before 1.7.0 read the token from `l4d2_web_secret`. That setting no longer exists: delete it from your files.
 
 After a change on the site, `l4d2_gameinfo_sync` runs `sm_aac sync` on the game server within seconds. Without the live server module, the plugin reads the site by itself every minute. To check the connection, type `sm_aac sync` and then `sm_aac list` in the console of the game server, or ask the site from that machine:
@@ -232,7 +237,7 @@ After a change on the site, `l4d2_gameinfo_sync` runs `sm_aac sync` on the game 
 curl -H "Authorization: my-server:3f9c…" https://stats.example.com/api/anti-cheat-access/server
 ```
 
-The answer has the mode (`null` until one is saved) and the two lists. `401` means the token is wrong, and `404` that the Anti-Cheat module is off.
+The answer has the mode (`null` until one is saved) and the two lists. While the rules of a championship apply to that server, it has `"mode": "everyone"`, the players exempt by the championship in `whitelist` and `"enforce": true`; the other servers get no `enforce`. `401` means the token is wrong, and `404` that the Anti-Cheat module is off.
 
 ### The Anti-Cheat service key
 

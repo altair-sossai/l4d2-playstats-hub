@@ -51,6 +51,7 @@
                 <span>· @L["Group {0}", group]</span>
             }
             <span>· @L["Best of {0}", series.BestOf]</span>
+            <span class="championship-series-finale">· @ChampionshipTexts.Finale(L, ChampionshipFinales.Plays(championship, series))</span>
             <span>· @ChampionshipTexts.SeriesStatus(L, status)</span>
             @if (series.Walkover && series.Finished)
             {

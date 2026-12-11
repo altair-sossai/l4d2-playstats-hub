@@ -5,6 +5,7 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
@@ -39,6 +40,8 @@ public class ChampionshipsAdminController(
     IChampionshipImageService imageService,
     IChampionshipJoinService joinService,
     IChampionshipBroadcastService broadcastService,
+    IChampionshipStaffService staffService,
+    IGameServerService gameServerService,
     ISiteClock siteClock,
     ICurrentUser currentUser,
     IStringLocalizer<SharedResource> L) : AdminControllerBase
@@ -82,7 +85,7 @@ public class ChampionshipsAdminController(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<IActionResult> Championship(int id, int? stage, int participantsPage = 1, int requestsPage = 1, int teamsPage = 1, int freePage = 1, int gamesPage = 1, int historyPage = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Championship(int id, int? stage, int participantsPage = 1, int requestsPage = 1, int teamsPage = 1, int freePage = 1, int gamesPage = 1, int historyPage = 1, int staffPage = 1, int antiCheatPage = 1, CancellationToken cancellationToken = default)
     {
         var championship = await loadService.LoadAsync(id, false, cancellationToken);
 
@@ -111,6 +114,8 @@ public class ChampionshipsAdminController(
         var named = history.Items.Where(log => log.CommunityId != null).Select(log => log.CommunityId!.Value)
             .Concat(history.Items.SelectMany(log => (log.Values ?? string.Empty).Split(CoreConsts.ChampionshipLogValueSeparator)).Select(value => long.TryParse(value, out var number) ? number : 0).Where(number => number >= CoreConsts.SteamCommunityIdBase))
             .Concat(requests.Select(request => request.CommunityId))
+            .Concat(championship.Staff.Select(member => member.CommunityId))
+            .Concat(championship.AntiCheatExemptions.Select(exemption => exemption.CommunityId))
             .Distinct()
             .ToList();
 
@@ -126,6 +131,9 @@ public class ChampionshipsAdminController(
             Free = new PagedListModel<long>(ChampionshipDraftService.Free(championship), freePage, AppConsts.ChampionshipFreePageSize),
             Series = new PagedListModel<ChampionshipSeries>(series, gamesPage, AppConsts.ChampionshipGamesPageSize),
             History = new PagedListModel<ChampionshipLog>(history),
+            Staff = new PagedListModel<ChampionshipStaffMember>(championship.Staff.OrderBy(member => member.Role).ThenBy(member => member.AddedAtUtc).ThenBy(member => member.Id).ToList(), staffPage, AppConsts.ChampionshipStaffPageSize),
+            AntiCheatExemptions = new PagedListModel<ChampionshipAntiCheatExemption>(championship.AntiCheatExemptions.OrderBy(exemption => exemption.AddedAtUtc).ThenBy(exemption => exemption.Id).ToList(), antiCheatPage, AppConsts.ChampionshipAntiCheatPageSize),
+            Servers = await gameServerService.ListAsync(cancellationToken),
             Entrants = entrants,
             StageFilter = stage
         });
@@ -144,12 +152,19 @@ public class ChampionshipsAdminController(
             await imageService.ValidateAsync(id, images, cancellationToken);
             await championshipService.UpdateAsync(id, form, Me, cancellationToken);
             await imageService.SaveAsync(id, images, Me, cancellationToken);
+            await matchService.RecheckAsync(id, cancellationToken);
 
             var championship = await loadService.LoadAsync(id, false, cancellationToken);
 
             if (championship != null && (championship.Status != status || championship.CancelReason != reason?.Trim()))
                 await championshipService.SetStatusAsync(id, status, reason, Me, cancellationToken);
         }, null, Address(id, AppConsts.ChampionshipAdminSettingsTab));
+    }
+
+    [HttpPost("{id:int}/server")]
+    public Task<IActionResult> SaveServer(int id, ChampionshipServerForm form, CancellationToken cancellationToken)
+    {
+        return Run(() => championshipService.UpdateServerAsync(id, form, Me, cancellationToken), null, Address(id, AppConsts.ChampionshipAdminServerTab));
     }
 
     [HttpPost("{id:int}/rules")]
@@ -182,6 +197,40 @@ public class ChampionshipsAdminController(
             "delete" => Run(() => broadcastService.DeleteAsync(id, broadcastId, Me, cancellationToken), null, back),
             _ => Task.FromResult<IActionResult>(NotFound())
         };
+    }
+
+    [HttpPost("{id:int}/staff")]
+    public async Task<IActionResult> AddStaff(int id, string? player, ChampionshipStaffRole role, string? returnUrl, CancellationToken cancellationToken)
+    {
+        var back = Address(id, AppConsts.ChampionshipAdminServerTab);
+
+        return TryParseSteamId(player, out var communityId) ? await Run(() => staffService.AddAsync(id, communityId, role, Me, cancellationToken), returnUrl, back) : Back(returnUrl, back);
+    }
+
+    [HttpPost("{id:int}/staff/{staffId:int}")]
+    public Task<IActionResult> UpdateStaff(int id, int staffId, ChampionshipStaffRole role, string? returnUrl, CancellationToken cancellationToken)
+    {
+        return Run(() => staffService.UpdateAsync(id, staffId, role, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminServerTab));
+    }
+
+    [HttpPost("{id:int}/staff/{staffId:int}/delete")]
+    public Task<IActionResult> RemoveStaff(int id, int staffId, string? returnUrl, CancellationToken cancellationToken)
+    {
+        return Run(() => staffService.RemoveAsync(id, staffId, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminServerTab));
+    }
+
+    [HttpPost("{id:int}/anti-cheat")]
+    public async Task<IActionResult> AddExemption(int id, string? player, string? returnUrl, CancellationToken cancellationToken)
+    {
+        var back = Address(id, AppConsts.ChampionshipAdminServerTab);
+
+        return TryParseSteamId(player, out var communityId) ? await Run(() => staffService.AddExemptionAsync(id, communityId, Me, cancellationToken), returnUrl, back) : Back(returnUrl, back);
+    }
+
+    [HttpPost("{id:int}/anti-cheat/{exemptionId:int}/delete")]
+    public Task<IActionResult> RemoveExemption(int id, int exemptionId, string? returnUrl, CancellationToken cancellationToken)
+    {
+        return Run(() => staffService.RemoveExemptionAsync(id, exemptionId, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminServerTab));
     }
 
     [HttpPost("{id:int}/participants")]
@@ -350,13 +399,16 @@ public class ChampionshipsAdminController(
     }
 
     [HttpPost("{id:int}/series/{seriesId:int}")]
-    public async Task<IActionResult> SaveSeries(int id, int seriesId, string? scheduledAt, string? deadline, string? notes, int? winnerTeamId, int? teamAVeto, int? teamBVeto, bool veto, string? returnUrl, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveSeries(int id, int seriesId, string? scheduledAt, string? deadline, string? notes, int? winnerTeamId, int? teamAVeto, int? teamBVeto, bool veto, int? serverId, ChampionshipFinale finale, string? returnUrl, CancellationToken cancellationToken)
     {
         var zone = await siteClock.ZoneAsync(cancellationToken);
 
         return await Run(async () =>
         {
             await seriesService.SetScheduleAsync(seriesId, ChampionshipDates.ToUtc(scheduledAt, zone), ChampionshipDates.ToUtc(deadline, zone), notes, Me, cancellationToken);
+
+            if (await seriesService.SetServerAsync(seriesId, serverId is > 0 ? serverId : null, finale, Me, cancellationToken))
+                await matchService.RecheckAsync(id, cancellationToken);
 
             if (veto)
             {

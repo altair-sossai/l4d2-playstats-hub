@@ -46,7 +46,7 @@ public class ChampionshipTagNameService(HubDbContext dbContext, IClock clock, IS
             .ToListAsync(cancellationToken);
 
         var active = candidates
-            .Where(series => series.InProgress || ChampionshipTagNames.IsActive(series.ScheduledAtUtc!.Value, series.TeamTagMinutesBefore, series.TeamTagHoursAfter, nowUtc))
+            .Where(series => series.InProgress || ChampionshipWindows.IsOpen(series.ScheduledAtUtc!.Value, series.TeamTagMinutesBefore, series.TeamTagHoursAfter, nowUtc))
             .OrderByDescending(series => series.InProgress)
             .ThenBy(series => series.ScheduledAtUtc == null ? TimeSpan.MaxValue : (series.ScheduledAtUtc.Value - nowUtc).Duration())
             .ThenBy(series => series.Id)

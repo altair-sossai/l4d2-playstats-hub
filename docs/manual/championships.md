@@ -19,6 +19,7 @@ The Championships module organizes championships played on the game servers of t
   - [Settings](#settings)
   - [Rules](#rules)
   - [Broadcasts](#broadcasts)
+  - [Server](#server)
   - [Participants](#participants)
   - [Teams](#teams)
   - [Draft](#draft)
@@ -64,7 +65,7 @@ A section without anything to show is left out. The other tabs go deeper:
 
 | Tab | What it shows |
 |---|---|
-| Rules | **How it works**, written by the site from the settings: the size of each game, the team formation, the Anti-Cheat and, for each stage, its type, best of, groups, vetoes, campaign rule, third place series and points. Below come the rules written by the administration, in the language of the page when there is a translation. |
+| Rules | **How it works**, written by the site from the settings: the size of each game, the team formation, the Anti-Cheat, whether the games are played with the finale (**Every map of the campaign is played, the finale included.** or **The games are played without the finale: a game ends on the map before it.**) and, for each stage, its type, best of, groups, vetoes, campaign rule, third place series and points. Below come the rules written by the administration, in the language of the page when there is a translation. |
 | Teams | Each team with its flag, captain and vice-captain (the stars) and players, with the hours of Left 4 Dead 2 of each one; **—** means the hours are private on Steam. The cards of a row keep the same height, even with a long team name. |
 | Draft | The order of the captains and every pick, when the teams were formed by a draft, a roulette or pots. During a snake or linear draft it is live: a red **Happening live** mark, the team choosing now and the next one with their captains, the next picks, each team with its players and open places, the players still free and the picks so far, all updated by themselves as each captain chooses, with no need to reload. |
 | Standings | The table of each round robin stage and group, with the teams that move on to the next stage marked in green. |
@@ -94,7 +95,9 @@ The administration approves or refuses each request. Once it is approved you are
 
 A series is the meeting of two teams: one game (best of 1) or more (best of 3, best of 5). Its page shows the score in games, the status, the date with the buttons **Add to Google Calendar** and **Download .ics**, the deadline, the vetoes and each game with its campaign, who chose it, the score and the link to the match of the server. From a few minutes before the game until it ends, a strip at the top shows **Starts soon** or **Live now** with a button for each [broadcast](#broadcasts) of the championship, and the event added to a calendar lists the broadcasts.
 
-A game decided by a penalty shows the points taken off. In a knockout, a game that is not needed any more, such as the third game after a 2–0, appears as **Not needed**. A game being played on the server appears as **In progress**, with the score of the maps played so far.
+A game decided by a penalty shows the points taken off. In a knockout, a game that is not needed any more, such as the third game after a 2–0, appears as **Not needed**. A game being played on the server appears as **In progress**, with the score of the maps played so far. Next to the best of, the page says whether the series is played **With the finale** or **Without the finale**: without it, a game ends on the map before the finale, such as the fourth map of a campaign of five.
+
+Around the date of the series, the game server where it is played follows the rules of the championship (see [How the rules work](#how-the-rules-work)). The live page of that server says **Championship game in progress: the site chat is closed on this server.**, with a link to the championship, when the championship closes the site chat, and only the players of both teams and the staff of the championship may join the server when the championship keeps it for them.
 
 ### The captain area
 
@@ -127,7 +130,7 @@ The vice-captain can do everything the captain does, except choosing the vice-ca
 
 ![The championships in the administration area](../images/en/admin-championships.webp)
 
-The page of a championship shows its numbers at the top (participants, teams, stages built and series finished) and the tabs Settings, Rules, Participants, Teams, Draft (when the team formation is not manual), Stages, Games and History. Each tab starts with what it is for and the buttons of its actions; every change is made in a window, and the address keeps the tab, so a page reloaded after saving opens on the same tab.
+The page of a championship shows its numbers at the top (participants, teams, stages built and series finished) and the tabs Settings, Rules, Broadcasts, Server, Participants, Teams, Draft (when the team formation is not manual), Stages, Games and History. Each tab starts with what it is for and the buttons of its actions; every change is made in a window, and the address keeps the tab, so a page reloaded after saving opens on the same tab.
 
 ### Creating a championship
 
@@ -151,7 +154,7 @@ One form, saved with the **Save** button at the bottom:
 - **Championship**: name, address, short description, start and end dates, game mode (such as ZoneMod v2.9.1b) and the link of the videos. The live channels are on the [Broadcasts](#broadcasts) tab.
 - **Status**: Draft, Participants, Team formation, In progress, Finished or Cancelled, with the reason of the cancellation. Building the first stage puts the championship in progress. Mark it as finished after the final: the history then shows the champion.
 - **Teams and players**: players per game, players per team (the most players a team can have, counting the substitutes), places (the most participants), the team formation (manual, roulette, pots, snake draft or linear draft) whether the teams can have substitutes and whether **players can ask to join** (see [Requests to join](#participants)).
-- **Games**: the **suggested day** and the **suggested time**, only a suggestion, shown on the page of the championship and filled in when a captain proposes a date (the captains can choose another day and time), and whether **the Anti-Cheat is mandatory for everyone**, shown on the page of the championship, on the page of each series and to the captains. The game servers ask for the Anti-Cheat according to the [Anti-Cheat settings](anti-cheat.md#who-must-use-the-anti-cheat).
+- **Games**: the **suggested day** and the **suggested time**, only a suggestion, shown on the page of the championship and filled in when a captain proposes a date (the captains can choose another day and time), and **The games are played with the finale**, on by default. Without the finale, a game ends when the statistics of the map before the finale arrive: four maps in a campaign of five. Each series follows this setting unless another choice is made in its window on the Games tab, such as a final played with the finale.
 - **Campaigns**: the campaigns that can be chosen, vetoed or drawn in this championship, by the captains or by the administration. **Only the original ones** selects the campaigns that come with the game. Select none to allow all of them. The minimum of maps of each stage still applies, and a campaign already chosen for a game stays.
 - **Images**: the **banner**, a wide image such as 1920 × 600 shown at the top of every page of the championship and on its card; the **logo**, a square image such as 512 × 512; and the **gallery**, up to 12 photos and art shown at the end of the page. Each one is a PNG, JPG, WEBP or GIF file of up to 2 MB. Choose a file only to change it: saving without a file keeps the current image. **Remove the banner**, **Remove the logo** and **Remove** under each image of the gallery delete it when you save. A file that is not one of these images, a file over the limit or more than 12 images in the gallery is refused, and then nothing of the form is saved. The files are kept in the data folder of the hub, in `branding/championships`, so they go with the backups, and each change is written in the history.
 - **Banner of the next game (days before)**: how many days before a scheduled series the [banner of the next game](#the-banner-of-the-next-game) appears at the top of every page, 3 by default, at most 30. Only the nearest game of all the championships appears. 0 turns it off for this championship.
@@ -168,6 +171,24 @@ The rules in English, Portuguese and Spanish, one under the other, saved with th
 The channels where the games are streamed live, such as the official channel on Twitch and a commentary in Portuguese on YouTube, up to 10. **Add** opens a window with the **Title**, the name shown on the button, and the **Link**, the address of the channel (it must start with http:// or https://). Links of YouTube, Twitch, Kick and TikTok show the icon of the platform; any other site shows a camera. On each row, the arrows change the order, **Edit** changes the title or the link and **Delete** removes the broadcast, each after a confirmation; every change shows on the pages at once and is written in the history.
 
 The broadcasts are listed under **Where to watch** on the page of the championship and under the next game, in this order. A championship with only one broadcast also shows it in the header of the inner tabs; with more, the header shows how many there are and leads to Where to watch. From the minutes set in **Highlight the broadcasts** on the Settings tab before each game until it ends, they stand out on the [banner of the next game](#the-banner-of-the-next-game), on the next game of the page and on the page of the series. The public API gives them in `broadcasts`, and `streamUrl` keeps the first one for older clients.
+
+### Server
+
+Around the date of each series, the game server of that series follows the rules of the championship (see [How the rules work](#how-the-rules-work)); the other servers keep their usual rules. The tab has three parts, one under the other.
+
+**Server of the games**, a form saved with its own **Save** button:
+
+- **Server**: the game server where the series are played. Each series can have another one, chosen in its window on the Games tab. With **Find it by itself**, the site finds it: the first server where at least half of the players of each team are connected during the period (see [Games and results](#games-and-results)).
+- **Starts (minutes before)** the date of the series (30 by default, at most 720) and **Ends (hours after)** it (3 by default, at most 24), or when the series ends. A game still in progress keeps the rules until it ends.
+- **The Anti-Cheat is mandatory for everyone**: on the server of the game, everyone must use the Anti-Cheat, except the players exempt from the Anti-Cheat below, whatever the [Anti-Cheat settings](anti-cheat.md#who-must-use-the-anti-cheat) of the site say. It is also shown on the page of the championship, on the page of each series and to the captains.
+- **Close the site chat of the server**, on by default: the visitors of the live page of the server of the game cannot send messages to the game. The administrators of the site still can.
+- **Only the participants can join the server**, off by default: whoever is not a player of the two teams of the series nor in the staff below is kicked from the server. It needs the `l4d2_championship_access` plugin on the game server (see [the plugins guide](../../plugins/README.md#the-plugins)).
+
+**Staff**: the people who are not players and may stay on the server of the game during the games: the administration, whoever streams the game, the referees. With **Only the participants can join the server** on, only the players of both teams and these people can join it. The administrators of the site are not let in by themselves: add them here too. **Add** opens a window with the **Person** (a Steam ID, a profile link or the player search window) and the **Role**: Administration, Broadcast, Referee or Other. The list, 20 per page, shows each person with the role; **Edit** changes the role and **Remove** takes the person out, each after a confirmation. The staff has at most 50 people.
+
+**Players exempt from the Anti-Cheat**: the players who may play the games of the championship without the Anti-Cheat while **The Anti-Cheat is mandatory for everyone** is on; while it is off, the list is not used. **Add** opens a window with the **Player** (a Steam ID, a profile link or the player search window). The list, 20 per page, shows each player with the date they were added, and **Remove** takes the player out after a confirmation: the player must use the Anti-Cheat in the next games. The list has at most 100 players.
+
+Every change of the tab is written in the history.
 
 ### Participants
 
@@ -247,7 +268,14 @@ Each series shows its round, the teams, the result, the date and one numbered bu
 - **Result**: not played yet; **Match of the server**, among the matches of the last 60 days with players of both teams, the newest first, which gives the score and finds which side each team played on (a match can only be linked to one game, and the statistics of the championship come from the linked matches); or **Type the result**, for a game that has no match on the server.
 - **Penalties** of each team and notes: points taken off the score of a team in the game. They can change the winner.
 
-**Edit** on a series opens its window: the date, the deadline, the notes, the vetoes of each team (when the stage has vetoes), the walkover (the team that wins without playing; the games not played are cancelled) and the date proposals of the teams, which can be deleted. **See** opens the public page of the series.
+**Edit** on a series opens its window: the date, the deadline, the notes, the vetoes of each team (when the stage has vetoes), the walkover (the team that wins without playing; the games not played are cancelled) and the date proposals of the teams, which can be deleted. The same window has:
+
+- **Server**: **Follow the championship**, which uses the server chosen on the [Server](#server) tab, shown in parentheses (or finds it by itself when there is none), or a game server for this series only.
+- **Finale**: **Follow the championship**, **With the finale** or **Without the finale**, such as a final played with the finale while the other series are played without it. A change ends at once a game in progress that already has enough maps.
+
+**See** opens the public page of the series.
+
+**The server found by itself.** When neither the championship nor the series has a server, the site looks, while the rules of a series apply, for the first server where at least half of the players of each team in a game are connected, such as 2 of each team in a 4 vs 4. It knows who is connected from the live data of `l4d2_gameinfo_sync`. The site then saves that server on the series, where the window shows **Found by itself:** with its name, writes it in the history and tells the administrators that the series is being played on that server, which is now reserved for it. Choosing a server in the window replaces it.
 
 **Matches linked by themselves.** The games are played on the servers of the community, so the statistics files arrive by themselves. When the option is on in the settings, each match that arrives is linked to the game that has:
 
@@ -257,7 +285,7 @@ Each series shows its round, the teams, the result, the date and one numbered bu
 
 While the match is played the game is **In progress**: its button is yellow, the public pages show the score of the maps played, and the standings and the bracket do not change, so no team moves on before the game ends. The game ends, and the winner moves on, when:
 
-- every map of the campaign is played;
+- every map of the campaign is played, or every map before the finale when the series is played without it;
 - no statistics of the match arrive for the minutes set in the settings, for a game that ends early, such as on the third map;
 - or an administrator clicks **End the game** in the window of the game.
 
@@ -277,3 +305,8 @@ Every change of the championship, with who made it and when, 20 per page.
 - **The draws of campaigns** avoid the campaigns already chosen in the series and the vetoes, and only use the campaigns of the championship with the minimum number of maps.
 - **The games of a championship** are normal matches of the server: they count for the ranking like any other. The page of the match shows the championship and links to its series.
 - **A game in progress** counts for nobody until it ends: the standings, the bracket and the next series wait for it.
+- **A game without the finale** ends when the statistics of the map before the finale arrive, such as the fourth map of a campaign of five.
+- **The server of the game** follows the rules of the championship from the minutes set on the [Server](#server) tab before the date of each series until the series ends, or until the hours set there after its date; a game still in progress keeps them until it ends. Only a championship in progress counts, and the other servers keep their usual rules. While the rules apply:
+  - with **The Anti-Cheat is mandatory for everyone**, the server asks everyone to use the Anti-Cheat, except the players exempt from it on the [Server](#server) tab, and turns its enforcement on even with `anti_cheat_enabled 0` and no vote; `!aac off` by an administrator of the server still turns it off. The server picks up the change within a minute. This needs the Anti-Cheat module and version 1.8.0 or newer of the anti-cheat plugin (see [Connecting a game server](../game-server.md#optional-the-anti-cheat-plugin));
+  - with **Close the site chat of the server**, only the administrators of the site can send messages from the live page of that server. The messages already sent and the chat of the game stay on the page. It is not the [pause](pauses.md) of the site chat, which stops every server;
+  - with **Only the participants can join the server**, the `l4d2_championship_access` plugin kicks whoever is not a player of the two teams nor in the staff on the [Server](#server) tab, including whoever was already on the server when the rules started, with the message "This server is reserved for the championship game." Bots and SourceTV are left alone. When the site does not answer, nobody is kicked.

@@ -112,6 +112,14 @@ else
                         {
                             <br/><small class="text-muted">@L["Until {0}", Display.DateTime(series.DeadlineUtc.Value, view.TimeZone)]</small>
                         }
+                        @{
+                            var seriesServer = Model.ServerName(series.ServerId ?? championship.ServerId);
+                            var finale = ChampionshipFinales.Plays(championship, series);
+                        }
+                        @if (seriesServer != null || !finale)
+                        {
+                            <br/><small class="text-muted championship-series-server">@string.Join(" · ", new[] { seriesServer, finale ? null : L["Without the finale"].Value }.Where(text => text != null))</small>
+                        }
                     </td>
                     <td class="text-center vertical-align-middle championship-game-buttons" data-label="@L["Games"]">
                         @foreach (var game in series.Games.OrderBy(game => game.Number))

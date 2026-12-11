@@ -476,6 +476,9 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Property<bool>("CaptainsPaused")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("CloseSiteChat")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime(6)");
 
@@ -515,8 +518,14 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Property<int>("NextGameBannerDays")
                         .HasColumnType("int");
 
+                    b.Property<bool>("PlayFinale")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int>("PlayersPerGame")
                         .HasColumnType("int");
+
+                    b.Property<bool>("RestrictServerAccess")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<int>("RosterSize")
                         .HasColumnType("int");
@@ -532,6 +541,15 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Property<string>("RulesSpanish")
                         .HasMaxLength(50000)
                         .HasColumnType("longtext");
+
+                    b.Property<int>("ServerHoursAfter")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ServerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ServerMinutesBefore")
+                        .HasColumnType("int");
 
                     b.Property<string>("Slug")
                         .IsRequired()
@@ -571,10 +589,35 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ServerId");
+
                     b.HasIndex("Slug")
                         .IsUnique();
 
                     b.ToTable("Championships");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipAntiCheatExemption", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("AddedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("ChampionshipId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChampionshipId", "CommunityId")
+                        .IsUnique();
+
+                    b.ToTable("ChampionshipAntiCheatExemptions");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
@@ -984,6 +1027,9 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("varchar(300)");
 
+                    b.Property<bool?>("PlayFinale")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int>("Position")
                         .HasColumnType("int");
 
@@ -992,6 +1038,12 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
 
                     b.Property<DateTime?>("ScheduledAtUtc")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("ServerDetected")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int?>("ServerId")
+                        .HasColumnType("int");
 
                     b.Property<int>("StageId")
                         .HasColumnType("int");
@@ -1019,6 +1071,8 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ServerId");
+
                     b.HasIndex("TeamAId");
 
                     b.HasIndex("TeamBId");
@@ -1026,6 +1080,34 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.HasIndex("StageId", "Round", "Position");
 
                     b.ToTable("ChampionshipSeries");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStaffMember", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("AddedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("ChampionshipId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommunityId");
+
+                    b.HasIndex("ChampionshipId", "CommunityId")
+                        .IsUnique();
+
+                    b.ToTable("ChampionshipStaff");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", b =>
@@ -2355,6 +2437,15 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipAntiCheatExemption", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
+                        .WithMany("AntiCheatExemptions")
+                        .HasForeignKey("ChampionshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipBroadcast", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
@@ -2485,6 +2576,11 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipSeries", b =>
                 {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Servers.GameServer", null)
+                        .WithMany()
+                        .HasForeignKey("ServerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", "Stage")
                         .WithMany("Series")
                         .HasForeignKey("StageId")
@@ -2492,6 +2588,15 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                         .IsRequired();
 
                     b.Navigation("Stage");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStaffMember", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", null)
+                        .WithMany("Staff")
+                        .HasForeignKey("ChampionshipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", b =>
@@ -2669,6 +2774,8 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.Championship", b =>
                 {
+                    b.Navigation("AntiCheatExemptions");
+
                     b.Navigation("Broadcasts");
 
                     b.Navigation("Campaigns");
@@ -2676,6 +2783,8 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Navigation("DraftPicks");
 
                     b.Navigation("Participants");
+
+                    b.Navigation("Staff");
 
                     b.Navigation("Stages");
 

@@ -41,7 +41,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Comandos remotos](#comandos-remotos) | Enviar comandos do site para um servidor de jogo. | Desligado | Servidor ao vivo | `l4d2_gameinfo_sync` |
 | [Loja de skins de armas](#loja-de-skins-de-armas) | Gastar as estrelas dos MVPs em skins de armas. | Desligado | Ranking e estatísticas | `l4d2_weapon_skins` |
 | [Ranking da comunidade](#ranking-da-comunidade) | Um segundo ranking, votado pelos jogadores. | Desligado | | Nenhum |
-| [Campeonatos](#campeonatos) | Campeonatos com equipes, draft, fases e resultados. | Desligado | | Nenhum além das estatísticas |
+| [Campeonatos](#campeonatos) | Campeonatos com equipes, draft, fases e resultados. | Desligado | | Nenhum além das estatísticas; `l4d2_championship_access` para reservar o servidor de um jogo aos seus jogadores |
 | [Banimentos](#banimentos) | Os jogadores banidos dos servidores de jogo. | Desligado | | `l4d2_bans` |
 | [Pedidos de banimento](#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado | Banimentos | |
 | [Administradores dos servidores](#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado | | `l4d2_admins` |
@@ -49,7 +49,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Fila compartilhada](#fila-compartilhada) | Uma só fila de jogadores para todos os servidores de jogo. | Desligado | | `l4d2_shared_queue`, no lugar do `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado | | O plugin do Anti-Cheat, um projeto separado |
 
-Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os nove plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
+Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os dez plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
 
 ## Ligando e desligando um módulo
 
@@ -182,7 +182,7 @@ Só os **administradores** usam:
 |---|---|
 | Para que serve | Organiza campeonatos nos seus servidores de jogo, da inscrição à final. |
 | Padrão | Desligado |
-| Precisa de | Mais nada. Os resultados vêm dos arquivos de estatísticas, então os servidores de jogo só precisam do `l4d2_playstats_sync`. O [Anti-Cheat](#anti-cheat) e o [Ranking](#ranking-e-estatísticas) são opcionais. |
+| Precisa de | Mais nada. Os resultados vêm dos arquivos de estatísticas, então os servidores de jogo só precisam do `l4d2_playstats_sync`. O [Anti-Cheat](#anti-cheat) e o [Ranking](#ranking-e-estatísticas) são opcionais. O `l4d2_championship_access` só é necessário para reservar o servidor de um jogo aos jogadores das duas equipes e à equipe do campeonato. |
 | Manual | [Campeonatos](manual/championships.pt.md) |
 
 **Campeonatos**, no menu, lista todos os campeonatos: os em andamento no topo e os encerrados com o campeão.
@@ -197,6 +197,7 @@ Cada campeonato tem as próprias páginas, com banner e logo: uma visão geral c
 - **Jogadores** pedem para participar, quando a administração permite, com uma mensagem. A administração aprova ou recusa cada pedido.
 - **Capitães e vice-capitães** têm a **área do capitão**: escolhem jogadores no draft, propõem nome, tag e bandeira da equipe, propõem e aceitam datas, vetam campanhas e escolhem as campanhas dos seus jogos.
 - **Administradores** criam o campeonato a partir de um formato, escolhem os participantes e como as equipes são formadas, montam as fases e podem decidir tudo o que os capitães decidem. Também escolhem quais campanhas podem ser jogadas, se o Anti-Cheat é obrigatório, e um dia e horário sugeridos para os jogos.
+- **O servidor de cada jogo** segue as regras que a administração escolhe perto da data da série: todos precisam usar o Anti-Cheat, exceto os jogadores que a administração dispensa, o chat do site desse servidor fica fechado, e só os jogadores das duas equipes e a equipe do campeonato podem entrar nele. As séries podem ser disputadas com ou sem o finale.
 
 | Parte | Opções |
 |---|---|

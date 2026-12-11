@@ -1,0 +1,35 @@
+@model ChampionshipAdminModel
+@{
+    var returnUrl = AdminListUrls.TabPage(Model.Url, AppConsts.ChampionshipAdminServerTab, AppConsts.ChampionshipAntiCheatPageQuery, Model.AntiCheatExemptions.Page);
+}
+
+<div class="modal fade" id="anti-cheat-add-modal" tabindex="-1" role="dialog" aria-labelledby="anti-cheat-add-title">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/anti-cheat" data-confirm="@L["Let this player play the games of the championship without the Anti-Cheat?"]">
+            <input type="hidden" name="returnUrl" value="@returnUrl">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="anti-cheat-add-title">@L["Exempt from the Anti-Cheat"]</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" style="margin-bottom: 0">
+                    <label for="anti-cheat-player">@L["Player"] @FieldHelp.Tip(L["A SteamID64, a Steam ID such as STEAM_1:0:123 or [U:1:123], or a profile link such as https://steamcommunity.com/profiles/76561198000000000."])</label>
+                    <div class="input-group">
+                        <input class="form-control" id="anti-cheat-player" name="player" placeholder="76561198000000000" required autocomplete="off">
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-default" data-player-picker="#anti-cheat-player" title="@L["Search for a player"]" aria-label="@L["Search for a player"]"><span class="glyphicon glyphicon-user"></span></button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                <button type="submit" class="btn btn-primary">
+                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

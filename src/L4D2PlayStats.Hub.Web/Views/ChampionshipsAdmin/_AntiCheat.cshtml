@@ -1,0 +1,75 @@
+@model ChampionshipAdminModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var championship = Model.Championship;
+    var view = Model.Page;
+    var tab = AppConsts.ChampionshipAdminServerTab;
+    var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipAntiCheatPageQuery, Model.AntiCheatExemptions.Page);
+    var pagination = PaginationModel.Of(Model.AntiCheatExemptions, number => AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipAntiCheatPageQuery, number));
+    var full = championship.AntiCheatExemptions.Count >= CoreConsts.ChampionshipMaxAntiCheatExemptions;
+}
+
+<p class="admin-lead">@L["During the games of the championship, everyone on the server of the game must use the Anti-Cheat, except the players on this list. The other servers keep the Anti-Cheat settings of the site."]</p>
+
+@if (!championship.AntiCheatRequired)
+{
+    <div class="alert alert-warning">
+        <span class="glyphicon glyphicon-warning-sign"></span>
+        @L["The Anti-Cheat is not mandatory in this championship, so this list is not used. Turn it on above."]
+    </div>
+}
+
+<div class="admin-toolbar">
+    <div class="admin-toolbar-actions">
+        <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#anti-cheat-add-modal" disabled="@full">
+            <span class="glyphicon glyphicon-plus"></span> @L["Add"]
+        </button>
+    </div>
+    <span class="text-muted">@L["{0} of {1}", championship.AntiCheatExemptions.Count, CoreConsts.ChampionshipMaxAntiCheatExemptions]</span>
+</div>
+
+@if (Model.AntiCheatExemptions.TotalItems == 0)
+{
+    <div class="admin-list">
+        <div class="admin-empty">@L["No player is exempt: everyone must use the Anti-Cheat."]</div>
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover table-bordered table-condensed table-responsive admin-table" style="margin-bottom: 0">
+        <thead>
+        <tr>
+            <th colspan="2">@L["Player"]</th>
+            <th>@L["Added on"]</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var exemption in Model.AntiCheatExemptions.Items)
+        {
+            var name = DisplayNames.Apply(exemption.CommunityId, view.PlayerName(exemption.CommunityId));
+
+            <tr>
+                <td class="text-center vertical-align-middle slim hide-mobile" style="margin: 0; padding: 0">
+                    <img src="@AppConsts.AvatarUrl@exemption.CommunityId" alt="@name" style="width: 32px; border-radius: 4px" onerror="imgOnError(this)"/>
+                </td>
+                <td class="vertical-align-middle" data-label="@L["Player"]">
+                    <a href="@PlayerUrls.Details(exemption.CommunityId)" target="_blank">@name</a>
+                    <br/><small class="text-muted admin-mono">@exemption.CommunityId</small>
+                </td>
+                <td class="vertical-align-middle text-nowrap" data-label="@L["Added on"]">@Display.DateTime(exemption.AddedAtUtc, view.TimeZone)</td>
+                <td class="text-center vertical-align-middle slim admin-actions admin-row-actions">
+                    <form method="post" asp-antiforgery="true" action="@Model.Url/anti-cheat/@exemption.Id/delete" data-confirm="@L["Remove {0} from the list? The player must use the Anti-Cheat in the next games of the championship.", name]">
+                        <input type="hidden" name="returnUrl" value="@returnUrl">
+                        <button class="btn btn-xs btn-danger" type="submit">
+                            <span class="glyphicon glyphicon-trash"></span> @L["Remove"]
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    @await Html.PartialAsync("_Pagination", pagination)
+}

@@ -142,6 +142,7 @@ public class ServersController(
             SiteChatError.Banned when !string.IsNullOrWhiteSpace(result.Reason) => $"{localizer["You have been banned from the chat."].Value} {localizer["Reason"].Value}: {result.Reason}",
             SiteChatError.Banned => localizer["You have been banned from the chat."].Value,
             SiteChatError.Paused => localizer[PauseTexts.Paused(SiteAction.SiteChat)].Value,
+            SiteChatError.ChampionshipGame => localizer["Championship game in progress: the site chat is closed on this server."].Value,
             _ => localizer["The chat is turned off."].Value
         };
     }
