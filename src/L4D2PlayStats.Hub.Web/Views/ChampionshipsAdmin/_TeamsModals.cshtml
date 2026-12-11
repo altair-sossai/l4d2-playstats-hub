@@ -135,6 +135,14 @@
                             }
                         </div>
                     </div>
+                    <div class="checkbox" style="margin: 15px 0 0">
+                        <label for="team-eliminated-@team.Id">
+                            <input type="checkbox" id="team-eliminated-@team.Id" name="eliminated" value="true" checked="@team.Eliminated">
+                            <input type="hidden" name="eliminated" value="false">
+                            @L["Eliminated"]
+                            @FieldHelp.Tip(L["The team is shown as eliminated on the page of the championship, with its flag in gray. In a knockout, the loser of a series that does not lead to another one is marked by itself when the series ends."])
+                        </label>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>

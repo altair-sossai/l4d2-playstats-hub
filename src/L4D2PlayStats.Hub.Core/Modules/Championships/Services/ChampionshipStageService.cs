@@ -153,6 +153,9 @@ public class ChampionshipStageService(
         foreach (var series in stage.Series)
             series.NextSeriesId = series.LoserNextSeriesId = null;
 
+        foreach (var team in championship.Teams.Where(team => stage.Series.Any(series => series.Has(team.Id))))
+            team.Eliminated = false;
+
         await dbContext.SaveChangesAsync(cancellationToken);
 
         stage.Series.Clear();

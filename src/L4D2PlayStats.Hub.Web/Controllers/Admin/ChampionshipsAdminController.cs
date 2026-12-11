@@ -284,12 +284,13 @@ public class ChampionshipsAdminController(
     }
 
     [HttpPost("{id:int}/teams/{teamId:int}")]
-    public Task<IActionResult> UpdateTeam(int id, int teamId, string? name, string? tag, int seed, long? captain, long? viceCaptain, IFormFile? flag, bool removeFlag, CancellationToken cancellationToken)
+    public Task<IActionResult> UpdateTeam(int id, int teamId, string? name, string? tag, int seed, long? captain, long? viceCaptain, IFormFile? flag, bool removeFlag, bool eliminated, CancellationToken cancellationToken)
     {
         return Run(async () =>
         {
             await teamService.UpdateTeamAsync(teamId, name ?? string.Empty, tag, seed, Me, cancellationToken);
             await teamService.SetLeadersAsync(teamId, captain is > 0 ? captain : null, viceCaptain is > 0 ? viceCaptain : null, Me, cancellationToken);
+            await teamService.SetEliminatedAsync(teamId, eliminated, Me, cancellationToken);
 
             if (flag is { Length: > 0 })
                 await flagService.ApplyAsync(id, flag, saved => identityService.SetFlagAsync(teamId, saved!, Me, cancellationToken), cancellationToken);

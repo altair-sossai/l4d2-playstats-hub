@@ -1252,6 +1252,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.Property<int?>("DraftPosition")
                         .HasColumnType("int");
 
+                    b.Property<bool>("Eliminated")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Flag")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");

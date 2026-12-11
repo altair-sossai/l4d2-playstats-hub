@@ -63,6 +63,10 @@ else
                     {
                         <span class="label label-warning">@L["Waiting for approval"]</span>
                     }
+                    @if (team.Eliminated)
+                    {
+                        <span class="label label-default">@L["Eliminated"]</span>
+                    }
                 </td>
                 <td class="vertical-align-middle" data-label="@L["Captain"]">@(team.CaptainCommunityId == null ? "—" : DisplayNames.Apply(team.CaptainCommunityId.Value, view.PlayerName(team.CaptainCommunityId.Value)))</td>
                 <td class="vertical-align-middle" data-label="@L["Vice-captain"]">@(team.ViceCaptainCommunityId == null ? "—" : DisplayNames.Apply(team.ViceCaptainCommunityId.Value, view.PlayerName(team.ViceCaptainCommunityId.Value)))</td>

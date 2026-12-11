@@ -760,6 +760,23 @@ h2.championship-section-title {
         font-size: 30px;
     }
 
+.championship-team-eliminated .championship-team-badge {
+    filter: grayscale(1);
+    opacity: .55;
+}
+
+.championship-eliminated-label {
+    align-self: center;
+    font-size: 11px;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.championship-team .panel-title .championship-eliminated-label {
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
 .championship-team-card-body {
     flex: 1;
     min-width: 0;

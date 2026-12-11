@@ -9,6 +9,7 @@ public class ChampionshipTeam
     public string? Flag { get; set; }
     public int Seed { get; set; }
     public int? DraftPosition { get; set; }
+    public bool Eliminated { get; set; }
     public long? CaptainCommunityId { get; set; }
     public long? ViceCaptainCommunityId { get; set; }
     public string? PendingName { get; set; }

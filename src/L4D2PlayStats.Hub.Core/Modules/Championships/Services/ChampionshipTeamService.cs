@@ -111,6 +111,18 @@ public class ChampionshipTeamService(HubDbContext dbContext, IClock clock, ICham
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task SetEliminatedAsync(int teamId, bool eliminated, long? updatedBy, CancellationToken cancellationToken = default)
+    {
+        var (championship, team) = await loader.TeamAsync(teamId, cancellationToken);
+
+        if (team.Eliminated == eliminated)
+            return;
+
+        team.Eliminated = eliminated;
+        log.Add(championship.Id, updatedBy, eliminated ? "Marked the team {0} as eliminated" : "Marked the team {0} as still in the championship", team.Name);
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
     public async Task DeleteTeamAsync(int teamId, long? deletedBy, CancellationToken cancellationToken = default)
     {
         var (championship, team) = await loader.TeamAsync(teamId, cancellationToken);

@@ -1202,6 +1202,9 @@ namespace L4D2PlayStats.Hub.Migrations.MySql.Migrations
                     b.Property<int?>("DraftPosition")
                         .HasColumnType("int");
 
+                    b.Property<bool>("Eliminated")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Flag")
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");

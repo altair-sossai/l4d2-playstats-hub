@@ -1251,6 +1251,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<int?>("DraftPosition")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("Eliminated")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Flag")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");

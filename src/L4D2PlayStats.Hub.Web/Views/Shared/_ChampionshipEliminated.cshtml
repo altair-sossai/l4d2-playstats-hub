@@ -1,0 +1,5 @@
+@model ChampionshipTeam
+@if (Model.Eliminated)
+{
+    <span class="label label-danger championship-eliminated-label" title="@L["This team is out of the championship."]">@L["Eliminated"]</span>
+}

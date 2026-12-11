@@ -198,15 +198,16 @@
             <p class="text-muted">@L["The teams were not formed yet."]</p>
         }
         <div class="championship-team-grid">
-            @foreach (var team in teams)
+            @foreach (var team in teams.OrderBy(team => team.Eliminated))
             {
                 var roster = ChampionshipTeams.Roster(team);
 
-                <div class="panel panel-default championship-team-card">
+                <div class="panel panel-default championship-team-card@(team.Eliminated ? " championship-team-eliminated" : "")">
                     @await Html.PartialAsync("_ChampionshipTeamBadge", (Model, (int?)team.Id, true))
                     <div class="championship-team-card-body">
                         <div class="championship-team-card-name">
                             <a href="@url/@AppConsts.ChampionshipTeamsTab">@team.Name</a>
+                            @await Html.PartialAsync("_ChampionshipEliminated", team)
                             <small class="text-muted">@L["{0} players", team.Members.Count]</small>
                         </div>
                         <ul class="championship-team-card-players">

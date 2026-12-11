@@ -116,6 +116,16 @@ public class ChampionshipProgressService(IChampionshipRandomService random) : IC
 
         Place(championship, stage, series.NextSeriesId, series.NextSlotA, winner, campaigns);
         Place(championship, stage, series.LoserNextSeriesId, series.LoserNextSlotA, loser, campaigns);
+        Eliminate(championship, series);
+    }
+
+    private static void Eliminate(Championship championship, ChampionshipSeries series)
+    {
+        if (series.NextSeriesId == null || series.LoserNextSeriesId != null || series.ThirdPlace)
+            return;
+
+        foreach (var team in championship.Teams.Where(team => series.Has(team.Id)))
+            team.Eliminated = team.Id == series.LoserTeamId;
     }
 
     private void Place(Championship championship, ChampionshipStage stage, int? nextSeriesId, bool slotA, int? teamId, IReadOnlyList<ChampionshipCampaignOption> campaigns)

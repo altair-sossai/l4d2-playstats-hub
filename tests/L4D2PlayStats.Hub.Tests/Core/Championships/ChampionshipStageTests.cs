@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
@@ -335,6 +336,64 @@ public class ChampionshipStageTests
         var podium = ChampionshipPodiums.Of(await LoadAsync(hub, championship.Id));
 
         Assert.AreEqual(teams[1], podium.Champion);
+    }
+
+    [TestMethod]
+    public async Task TheLoserOfAKnockoutSeriesIsMarkedEliminatedButNotTheFinalist()
+    {
+        using var hub = new TestHub();
+
+        var championship = await CreateAsync(hub, "Cup", Knockout(bestOf: 1, rule: ChampionshipCampaignRule.Manual));
+        await TeamsAsync(hub, championship.Id, 4);
+        var stageId = (await LoadAsync(hub, championship.Id)).Stages.Single().Id;
+
+        await GenerateAsync(hub, stageId);
+
+        var stage = (await LoadAsync(hub, championship.Id)).Stages.Single();
+        var first = stage.Series.Single(series => series.Round == 1 && series.Position == 1);
+        var second = stage.Series.Single(series => series.Round == 1 && series.Position == 2);
+
+        await ResultAsync(hub, first.Games[0].Id, 500, 100);
+
+        CollectionAssert.AreEquivalent(new[] { first.TeamBId!.Value }, Eliminated(await LoadAsync(hub, championship.Id)));
+
+        await ResultAsync(hub, first.Games[0].Id, 100, 500);
+
+        CollectionAssert.AreEquivalent(new[] { first.TeamAId!.Value }, Eliminated(await LoadAsync(hub, championship.Id)));
+
+        await ResultAsync(hub, second.Games[0].Id, 500, 100);
+
+        var final = Series(await LoadAsync(hub, championship.Id), stage.Series.Single(series => series.Round == 2).Id);
+
+        await ResultAsync(hub, final.Games[0].Id, 400, 300);
+
+        CollectionAssert.AreEquivalent(new[] { first.TeamAId!.Value, second.TeamBId!.Value }, Eliminated(await LoadAsync(hub, championship.Id)));
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipStageService>().ResetAsync(stageId, Admin));
+
+        Assert.IsEmpty(Eliminated(await LoadAsync(hub, championship.Id)));
+    }
+
+    [TestMethod]
+    public async Task AnAdministratorMarksAndClearsAnEliminatedTeam()
+    {
+        using var hub = new TestHub();
+
+        var championship = await CreateAsync(hub, "Cup", Knockout());
+        var teams = await TeamsAsync(hub, championship.Id, 2);
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipTeamService>().SetEliminatedAsync(teams[1], true, Admin));
+
+        CollectionAssert.AreEquivalent(new[] { teams[1] }, Eliminated(await LoadAsync(hub, championship.Id)));
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipTeamService>().SetEliminatedAsync(teams[1], false, Admin));
+
+        Assert.IsEmpty(Eliminated(await LoadAsync(hub, championship.Id)));
+    }
+
+    private static List<int> Eliminated(Championship championship)
+    {
+        return championship.Teams.Where(team => team.Eliminated).Select(team => team.Id).ToList();
     }
 
     [TestMethod]
