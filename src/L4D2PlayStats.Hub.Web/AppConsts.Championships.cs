@@ -21,6 +21,12 @@ public static partial class AppConsts
     public const string ChampionshipBracketTab = "bracket";
     public const string ChampionshipGamesTab = "games";
     public const string ChampionshipStatisticsTab = "statistics";
+    public const string ChampionshipStatisticsSortQuery = "sort";
+    public const string ChampionshipStatisticsAscQuery = "asc";
+    public const string ChampionshipStatisticsPerGameQuery = "perGame";
+    public const string ChampionshipStatisticsSideQuery = "side";
+    public const string ChampionshipStatisticsInfectedSide = "infected";
+    public const int ChampionshipHighlightLeaders = 3;
     public const string ChampionshipAdminSettingsTab = "settings";
     public const string ChampionshipAdminRulesTab = "rules";
     public const string ChampionshipAdminBroadcastsTab = "broadcasts";

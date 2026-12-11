@@ -1,6 +1,7 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
+using L4D2PlayStats.Hub.Web.Models.Championships;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
 
@@ -32,6 +33,15 @@ public static class ChampionshipUrls
     public static string Draft(string slug)
     {
         return $"{Page(slug)}/{AppConsts.ChampionshipDraftTab}";
+    }
+
+    public static string Statistics(string slug, ChampionshipStatisticsView view)
+    {
+        return QueryUrl.Build($"{Page(slug)}/{AppConsts.ChampionshipStatisticsTab}",
+            (AppConsts.ChampionshipStatisticsSideQuery, view.Infected ? AppConsts.ChampionshipStatisticsInfectedSide : null),
+            (AppConsts.ChampionshipStatisticsPerGameQuery, view.PerGame ? "true" : null),
+            (AppConsts.ChampionshipStatisticsSortQuery, view.Sort),
+            (AppConsts.ChampionshipStatisticsAscQuery, view.Asc ? "true" : null));
     }
 
     public static string DraftBoard(string slug)

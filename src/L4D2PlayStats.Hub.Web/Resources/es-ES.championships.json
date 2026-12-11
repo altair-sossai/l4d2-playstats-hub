@@ -912,5 +912,14 @@
   "The team is shown as eliminated on the page of the championship, with its flag in gray. In a knockout, the loser of a series that does not lead to another one is marked by itself when the series ends.": "El equipo aparece como eliminado en la página del campeonato, con su bandera en gris. En la eliminatoria, quien pierde una serie que no lleva a otra se marca solo cuando la serie termina.",
   "Marked the team {0} as eliminated": "Marcó el equipo {0} como eliminado",
   "Marked the team {0} as still in the championship": "Marcó el equipo {0} como todavía en el campeonato",
-  "All championships": "Todos los campeonatos"
+  "All championships": "Todos los campeonatos",
+  "Highlights": "Destacados",
+  "See all the statistics": "Ver todas las estadísticas",
+  "Damage as infected": "Daño como infectado",
+  "Damage as Tank": "Daño como Tank",
+  "Hunter pounce damage": "Daño de salto del Hunter",
+  "As survivors": "Como superviviente",
+  "As infected": "Como infectado",
+  "Totals of the games linked to the matches of the server. Click a column to sort.": "Totales de los juegos vinculados a las partidas del servidor. Haz clic en una columna para ordenar.",
+  "Average per game of the games linked to the matches of the server. Click a column to sort.": "Promedio por juego de los juegos vinculados a las partidas del servidor. Haz clic en una columna para ordenar."
 }

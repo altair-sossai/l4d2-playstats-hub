@@ -32,7 +32,7 @@ public class ChampionshipViewService(IChampionshipQuery championshipQuery, ICham
             JoinOpen = joinService.IsOpen(championship),
             AntiCheatPage = (await settingsService.GetAsync<ModuleSettings>(cancellationToken)).IsEnabled(HubModule.AntiCheat),
             JoinRequest = tab == AppConsts.ChampionshipOverviewTab && me != null && championship.JoinRequests ? await joinService.FindAsync(championship.Id, me.Value, cancellationToken) : null,
-            Statistics = tab == AppConsts.ChampionshipStatisticsTab ? await championshipQuery.PlayerStatisticsAsync(championship, cancellationToken) : []
+            Statistics = tab is AppConsts.ChampionshipStatisticsTab or AppConsts.ChampionshipOverviewTab ? await championshipQuery.PlayerStatisticsAsync(championship, cancellationToken) : []
         };
     }
 }

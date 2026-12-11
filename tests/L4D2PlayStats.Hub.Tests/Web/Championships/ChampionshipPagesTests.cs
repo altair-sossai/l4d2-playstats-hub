@@ -318,6 +318,19 @@ public partial class ChampionshipPagesTests
         var statistics = await visitor.GetStringAsync($"/championships/{slug}/statistics");
 
         Assert.Contains("championship-statistics", statistics);
+        Assert.Contains("id=\"highlights\"", await visitor.GetStringAsync($"/championships/{slug}"));
+
+        var sorted = await visitor.GetStringAsync($"/championships/{slug}/statistics?sort=commons&perGame=true");
+
+        Assert.Contains("championship-statistics-sorted", sorted);
+        Assert.Contains("Average per game", sorted);
+        Assert.Contains("sort=commons&amp;asc=true", sorted);
+
+        var infected = await visitor.GetStringAsync($"/championships/{slug}/statistics?side=infected&sort=bogus");
+
+        Assert.Contains("Damage as infected", infected);
+        Assert.DoesNotContain("sort=mvp-si", infected);
+        Assert.Contains("sort=infected-damage&amp;asc=true", infected);
     }
 
     [TestMethod]

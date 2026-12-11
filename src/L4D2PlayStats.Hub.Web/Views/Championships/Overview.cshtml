@@ -233,6 +233,8 @@
         }
     </section>
 
+    @await Html.PartialAsync("_Highlights", Model)
+
     @if (bracketFirst)
     {
         @await Html.PartialAsync("_OverviewAbout", Model)

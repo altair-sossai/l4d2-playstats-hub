@@ -4,6 +4,30 @@
     var stats = Model.Statistics;
     var teamRows = Model.TeamRecords;
     var draws = teamRows.Any(row => row.Draws > 0);
+    var view = Model.StatisticsView;
+    var columns = ChampionshipStatisticColumns.Side(view.Infected).ToList();
+    var sortKey = view.Sort ?? (view.Infected ? columns[0].Key : null);
+    var rows = ChampionshipStatisticColumns.Sort(stats, sortKey, view.Asc, view.PerGame);
+
+    string StatisticsUrl(ChampionshipStatisticsView target)
+    {
+        return ChampionshipUrls.Statistics(Model.Championship.Slug, target) + "#players";
+    }
+
+    string SortUrl(string key)
+    {
+        return StatisticsUrl(view with { Sort = key, Asc = key == sortKey && !view.Asc });
+    }
+
+    string SortArrow(string key)
+    {
+        return key == sortKey ? (view.Asc ? " ↑" : " ↓") : string.Empty;
+    }
+
+    string SortedClass(string key)
+    {
+        return key == sortKey ? " championship-statistics-sorted" : string.Empty;
+    }
 }
 
 @section Styles {
@@ -54,8 +78,23 @@
     <div class="panel-footer small text-muted">@L["Series won (W), drawn (D) and lost (L), games won and lost, and the balance of points scored minus points conceded."]</div>
 </div>
 
-<div class="panel panel-default">
-    <div class="panel-heading"><h3 class="panel-title">@L["Players"]</h3></div>
+<div class="panel panel-default" id="players">
+    <div class="panel-heading championship-statistics-head">
+        <h3 class="panel-title">@L["Players"]</h3>
+        @if (stats.Count > 0)
+        {
+            <div class="championship-statistics-switches">
+                <ul class="nav nav-pills">
+                    <li class="@(view.Infected ? null : "active")"><a href="@StatisticsUrl(view with { Infected = false, Sort = null, Asc = false })">@L["As survivors"]</a></li>
+                    <li class="@(view.Infected ? "active" : null)"><a href="@StatisticsUrl(view with { Infected = true, Sort = null, Asc = false })">@L["As infected"]</a></li>
+                </ul>
+                <ul class="nav nav-pills">
+                    <li class="@(view.PerGame ? null : "active")"><a href="@StatisticsUrl(view with { PerGame = false })">@L["Total"]</a></li>
+                    <li class="@(view.PerGame ? "active" : null)"><a href="@StatisticsUrl(view with { PerGame = true })">@L["Per game"]</a></li>
+                </ul>
+            </div>
+        }
+    </div>
     @if (stats.Count == 0)
     {
         <div class="panel-body text-muted">@L["The statistics appear when the games are linked to the matches of the server."]</div>
@@ -68,59 +107,43 @@
                 <tr>
                     <th>@L["Player"]</th>
                     <th class="hide-mobile">@L["Team"]</th>
-                    <th class="text-center">@L["Games"]</th>
-                    <th class="text-center hide-mobile">@L["MVP SI"]</th>
-                    <th class="text-center hide-mobile">@L["MVP CI"]</th>
-                    <th class="text-center hide-mobile">@L["SI damage"]</th>
-                    <th class="text-center hide-mobile">@L["Commons"]</th>
-                    <th class="text-center hide-mobile">@L["Skeets"]</th>
-                    <th class="text-center hide-mobile">@L["Levels"]</th>
-                    <th class="text-center hide-mobile">@L["Crowns"]</th>
-                    <th class="text-center hide-mobile">@L["Tank damage"]</th>
-                    <th class="text-center hide-mobile">@L["Deaths"]</th>
+                    <th class="text-center@(SortedClass(ChampionshipStatisticColumns.GamesKey))"><a href="@SortUrl(ChampionshipStatisticColumns.GamesKey)">@L["Games"]@SortArrow(ChampionshipStatisticColumns.GamesKey)</a></th>
+                    @foreach (var column in columns)
+                    {
+                        <th class="text-center@(SortedClass(column.Key))@(column.Key == sortKey ? null : " hide-mobile")"><a href="@SortUrl(column.Key)">@L[column.Title]@SortArrow(column.Key)</a></th>
+                    }
                     <th class="details-cell"></th>
                 </tr>
                 </thead>
                 <tbody>
-                @foreach (var row in stats)
+                @foreach (var row in rows)
                 {
+                    var name = DisplayNames.Apply(row.CommunityId, Model.PlayerName(row.CommunityId));
+
                     <tr>
                         <td>
-                            @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(row.CommunityId, DisplayNames.Apply(row.CommunityId, Model.PlayerName(row.CommunityId))))
+                            @await Html.PartialAsync("_PlayerChip", new PlayerChipModel(row.CommunityId, name))
                         </td>
                         <td class="hide-mobile">@await Html.PartialAsync("_ChampionshipTeamName", (Model, (int?)row.TeamId))</td>
-                        <td class="text-center">@row.Games</td>
-                        <td class="text-center hide-mobile">@row.Totals.MvpSiDamage</td>
-                        <td class="text-center hide-mobile">@row.Totals.MvpCommon</td>
-                        <td class="text-center hide-mobile">@row.Totals.SiDamage.ToString("N0", CultureInfo.CurrentCulture)</td>
-                        <td class="text-center hide-mobile">@row.Totals.Common.ToString("N0", CultureInfo.CurrentCulture)</td>
-                        <td class="text-center hide-mobile">@row.Totals.Skeets</td>
-                        <td class="text-center hide-mobile">@row.Totals.Levels</td>
-                        <td class="text-center hide-mobile">@row.Totals.Crowns</td>
-                        <td class="text-center hide-mobile">@row.Totals.TankDamage.ToString("N0", CultureInfo.CurrentCulture)</td>
-                        <td class="text-center hide-mobile">@row.Totals.Died</td>
+                        <td class="text-center@(SortedClass(ChampionshipStatisticColumns.GamesKey))">@row.Games</td>
+                        @foreach (var column in columns)
+                        {
+                            <td class="text-center@(SortedClass(column.Key))@(column.Key == sortKey ? null : " hide-mobile")">@column.Format(row, view.PerGame)</td>
+                        }
                         <td class="details-cell">
-                            @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"player-statistics-{row.CommunityId}", DisplayNames.Apply(row.CommunityId, Model.PlayerName(row.CommunityId))))
+                            @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"player-statistics-{row.CommunityId}", name))
                             <template id="player-statistics-@row.CommunityId">@await Html.PartialAsync("_DetailsList", new[]
                             {
                                 new DetailsRow(L["Team"].Value, Model.Teams.FirstOrDefault(team => team.Id == row.TeamId)?.Name ?? "-"),
-                                new DetailsRow(L["Games"].Value, row.Games.ToString()),
-                                new DetailsRow(L["MVP SI"].Value, row.Totals.MvpSiDamage.ToString()),
-                                new DetailsRow(L["MVP CI"].Value, row.Totals.MvpCommon.ToString()),
-                                new DetailsRow(L["SI damage"].Value, row.Totals.SiDamage.ToString("N0", CultureInfo.CurrentCulture)),
-                                new DetailsRow(L["Commons"].Value, row.Totals.Common.ToString("N0", CultureInfo.CurrentCulture)),
-                                new DetailsRow(L["Skeets"].Value, row.Totals.Skeets.ToString()),
-                                new DetailsRow(L["Levels"].Value, row.Totals.Levels.ToString()),
-                                new DetailsRow(L["Crowns"].Value, row.Totals.Crowns.ToString()),
-                                new DetailsRow(L["Tank damage"].Value, row.Totals.TankDamage.ToString("N0", CultureInfo.CurrentCulture)),
-                                new DetailsRow(L["Deaths"].Value, row.Totals.Died.ToString())
-                            })</template>
+                                new DetailsRow(L["Games"].Value, row.Games.ToString())
+                            }.Concat(ChampionshipStatisticColumns.All.Select(column => new DetailsRow(L[column.Title].Value, column.Format(row, view.PerGame)))).ToArray())</template>
                         </td>
                     </tr>
                 }
                 </tbody>
             </table>
         </div>
+        <div class="panel-footer small text-muted">@(view.PerGame ? L["Average per game of the games linked to the matches of the server. Click a column to sort."] : L["Totals of the games linked to the matches of the server. Click a column to sort."])</div>
     }
 </div>
 

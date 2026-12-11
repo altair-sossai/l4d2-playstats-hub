@@ -1,0 +1,45 @@
+@model ChampionshipPageModel
+@{
+    var highlights = ChampionshipStatisticColumns.Highlights(Model.Statistics, AppConsts.ChampionshipHighlightLeaders);
+}
+@if (highlights.Count > 0)
+{
+    <section class="championship-section" id="highlights">
+        <div class="championship-section-head">
+            <h2>@L["Highlights"]</h2>
+            <a href="@Model.Url/@AppConsts.ChampionshipStatisticsTab">@L["See all the statistics"] <span class="glyphicon glyphicon-chevron-right"></span></a>
+        </div>
+        <div class="championship-highlight-grid">
+            @foreach (var highlight in highlights)
+            {
+                var leader = highlight.Leaders[0];
+
+                <div class="panel panel-default championship-highlight">
+                    <div class="championship-highlight-title">@L[highlight.Column.Title]</div>
+                    <div class="championship-highlight-leader">
+                        <a href="@PlayerUrls.Details(leader.CommunityId)" class="championship-highlight-photo">
+                            <img src="@AppConsts.AvatarUrl@leader.CommunityId" alt="" loading="lazy" onerror="imgOnError(this)"/>
+                        </a>
+                        <div class="championship-highlight-who">
+                            <a href="@PlayerUrls.Details(leader.CommunityId)">@DisplayNames.Apply(leader.CommunityId, Model.PlayerName(leader.CommunityId))</a>
+                            <small>@await Html.PartialAsync("_ChampionshipTeamName", (Model, (int?)leader.TeamId))</small>
+                        </div>
+                        <strong class="championship-highlight-value">@highlight.Column.Format(leader, false)</strong>
+                    </div>
+                    @if (highlight.Leaders.Count > 1)
+                    {
+                        <ol class="championship-highlight-rest" start="2">
+                            @foreach (var row in highlight.Leaders.Skip(1))
+                            {
+                                <li>
+                                    <span class="championship-highlight-rest-name">@await Html.PartialAsync("_PlayerChip", new PlayerChipModel(row.CommunityId, DisplayNames.Apply(row.CommunityId, Model.PlayerName(row.CommunityId))))</span>
+                                    <span>@highlight.Column.Format(row, false)</span>
+                                </li>
+                            }
+                        </ol>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+}

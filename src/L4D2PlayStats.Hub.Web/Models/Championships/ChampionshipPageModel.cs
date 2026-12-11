@@ -18,6 +18,7 @@ public class ChampionshipPageModel
     public bool Administrator { get; init; }
     public ChampionshipSeries? Series { get; init; }
     public List<ChampionshipPlayerStatistics> Statistics { get; init; } = [];
+    public ChampionshipStatisticsView StatisticsView { get; set; } = new();
     public Dictionary<long, string> Names { get; set; } = [];
     public DateTime NowUtc { get; init; } = DateTime.UtcNow;
     public bool JoinOpen { get; init; }

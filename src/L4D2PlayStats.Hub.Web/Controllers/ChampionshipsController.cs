@@ -58,7 +58,7 @@ public class ChampionshipsController(
     private static readonly string[] Tabs =
     [
         AppConsts.ChampionshipRulesTab, AppConsts.ChampionshipTeamsTab, AppConsts.ChampionshipDraftTab, AppConsts.ChampionshipStandingsTab,
-        AppConsts.ChampionshipBracketTab, AppConsts.ChampionshipGamesTab, AppConsts.ChampionshipStatisticsTab
+        AppConsts.ChampionshipBracketTab, AppConsts.ChampionshipGamesTab
     ];
 
     public override void OnActionExecuting(ActionExecutingContext context)
@@ -119,6 +119,22 @@ public class ChampionshipsController(
         var page = await viewService.PageAsync(championship, AppConsts.ChampionshipDraftTab, null, cancellationToken);
 
         return ChampionshipDraftBoardModel.Create(page, null, freePage, number => QueryUrl.Build(ChampionshipUrls.Draft(championship.Slug), (AppConsts.ChampionshipFreePageQuery, number)), null);
+    }
+
+    [HttpGet(AppConsts.ChampionshipsUrl + "/{slug}/" + AppConsts.ChampionshipStatisticsTab)]
+    public async Task<IActionResult> Statistics(string slug, string? sort, bool asc = false, bool perGame = false, string? side = null, CancellationToken cancellationToken = default)
+    {
+        var championship = await FindAsync(slug, cancellationToken);
+
+        if (championship == null)
+            return NotFound();
+
+        var page = await viewService.PageAsync(championship, AppConsts.ChampionshipStatisticsTab, null, cancellationToken);
+        var known = sort == ChampionshipStatisticColumns.GamesKey || ChampionshipStatisticColumns.Find(sort) != null;
+
+        page.StatisticsView = new ChampionshipStatisticsView(known ? sort : null, known && asc, perGame, side == AppConsts.ChampionshipStatisticsInfectedSide);
+
+        return View(page);
     }
 
     [HttpGet(AppConsts.ChampionshipsUrl + "/{slug}/{tab}")]
