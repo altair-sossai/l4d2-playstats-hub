@@ -286,7 +286,7 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 | Manual | Ninguno: la cola no tiene página en el sitio. Sus ajustes están en la [guía de los plugins](../plugins/README.es.md). |
 
 - **Los jugadores** usan los mismos comandos de antes: `!fila` muestra la cola del servidor donde están, numerada desde 1, y `!vaga` pide una plaza.
-- **Las reglas** son las de `l4d2_queue`: los jugadores entran al final de la cola a medida que llegan, al comienzo de una nueva partida los ganadores van al principio y los perdedores, mezclados, al final, y quien sale mantiene su lugar durante `l4d2_shared_queue_disconnect_timeout` segundos (300 por defecto). La cola es una sola para todos los servidores: cada servidor ve solo a sus propios jugadores, en el orden de la cola compartida, y quien cambia de servidor mantiene su lugar.
+- **Las reglas** son las de `l4d2_queue`: los jugadores entran al final de la cola a medida que llegan, al comienzo de una nueva partida los ganadores van al principio y los perdedores, mezclados, al final, y quien sale mantiene su lugar durante `l4d2_shared_queue_disconnect_timeout` segundos (300 por defecto). La cola es una sola para todos los servidores: cada servidor ve solo a sus propios jugadores, en el orden de la cola compartida, y quien cambia de servidor mantiene su lugar. Durante un partido de campeonato en un servidor reservado a sus participantes, la cola queda apagada en ese servidor: nadie es movido y el resultado no cuenta para la cola.
 - **Los administradores** solo encienden el módulo. Con él apagado, el sitio no responde al plugin, y cada servidor mantiene una cola propia, como hace `l4d2_queue`.
 
 ## Anti-Cheat

@@ -286,7 +286,7 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 | Manual | Nenhum: a fila não tem página no site. As configurações estão no [guia dos plugins](../plugins/README.pt.md). |
 
 - **Jogadores** usam os mesmos comandos de antes: `!fila` mostra a fila do servidor onde estão, numerada a partir de 1, e `!vaga` pede uma vaga.
-- **As regras** são as do `l4d2_queue`: os jogadores entram no fim da fila conforme chegam, no início de um novo jogo os vencedores vão para o começo e os perdedores, embaralhados, para o fim, e quem sai mantém o lugar por `l4d2_shared_queue_disconnect_timeout` segundos (300 por padrão). A fila é uma só para todos os servidores: cada servidor vê só os próprios jogadores, na ordem da fila compartilhada, e quem muda de servidor mantém o lugar.
+- **As regras** são as do `l4d2_queue`: os jogadores entram no fim da fila conforme chegam, no início de um novo jogo os vencedores vão para o começo e os perdedores, embaralhados, para o fim, e quem sai mantém o lugar por `l4d2_shared_queue_disconnect_timeout` segundos (300 por padrão). A fila é uma só para todos os servidores: cada servidor vê só os próprios jogadores, na ordem da fila compartilhada, e quem muda de servidor mantém o lugar. Durante um jogo de campeonato em um servidor reservado aos participantes, a fila fica desligada nesse servidor: ninguém é movido e o resultado não conta para a fila.
 - **Administradores** só ligam o módulo. Com ele desligado, o site não responde ao plugin, e cada servidor mantém uma fila própria, como o `l4d2_queue` faz.
 
 ## Anti-Cheat

@@ -286,7 +286,7 @@ The games are normal matches of the server: they count for the ranking like any 
 | Manual | None: the queue has no page on the site. Its settings are in the [plugins guide](../plugins/README.md). |
 
 - **Players** use the same commands as before: `!fila` shows the queue of the server they are on, numbered from 1, and `!vaga` asks for a slot.
-- **The rules** are those of `l4d2_queue`: players join the end of the queue as they arrive, at the start of a new game the winners go to the front and the losers, shuffled, to the end, and a player who leaves keeps the place for `l4d2_shared_queue_disconnect_timeout` seconds (300 by default). The queue is one for every server: each server sees only its own players, in the order of the shared queue, and a player who changes server keeps the place.
+- **The rules** are those of `l4d2_queue`: players join the end of the queue as they arrive, at the start of a new game the winners go to the front and the losers, shuffled, to the end, and a player who leaves keeps the place for `l4d2_shared_queue_disconnect_timeout` seconds (300 by default). The queue is one for every server: each server sees only its own players, in the order of the shared queue, and a player who changes server keeps the place. During a championship game on a server kept for its participants, the queue is off on that server: nobody is moved and the result does not count for the queue.
 - **Administrators** only turn the module on. With it off, the site does not answer the plugin, and each server keeps a queue of its own, as `l4d2_queue` does.
 
 ## Anti-Cheat

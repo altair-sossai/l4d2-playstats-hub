@@ -151,6 +151,64 @@ public class ChampionshipServerRulesTests
     }
 
     [TestMethod]
+    public async Task TheReservedServerLearnsTheFirstMapOfTheFirstGameUntilTheSeriesStarts()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+        var (reserved, other) = await ServersAsync(factory);
+        var setup = await SetupAsync(factory, DateTime.UtcNow.AddMinutes(10));
+
+        await ServerAsync(factory, setup.Championship, form =>
+        {
+            form.ServerId = reserved.Server.Id;
+            form.RestrictAccess = true;
+        });
+
+        using var reservedServer = factory.ServerClient(reserved);
+        using var otherServer = factory.ServerClient(other);
+
+        var access = await JsonAsync(reservedServer, AccessApi);
+
+        Assert.AreEqual(setup.Series, access.GetProperty("series").GetInt32());
+        Assert.AreEqual("c1m1_hotel", access.GetProperty("firstMap").GetString());
+        Assert.IsFalse((await JsonAsync(otherServer, AccessApi)).TryGetProperty("firstMap", out _));
+
+        await CampaignAsync(factory, setup.Game, null);
+
+        access = await JsonAsync(reservedServer, AccessApi);
+
+        Assert.IsTrue(access.GetProperty("active").GetBoolean());
+        Assert.IsFalse(access.TryGetProperty("firstMap", out _));
+
+        await CampaignAsync(factory, setup.Game, "Dark Carnival");
+
+        Assert.AreEqual("c2m1_highway", (await JsonAsync(reservedServer, AccessApi)).GetProperty("firstMap").GetString());
+
+        foreach (var status in new[] { ChampionshipGameStatus.InProgress, ChampionshipGameStatus.Played })
+        {
+            await StatusAsync(factory, setup.Game, status);
+
+            access = await JsonAsync(reservedServer, AccessApi);
+
+            Assert.IsTrue(access.GetProperty("active").GetBoolean());
+            Assert.IsFalse(access.TryGetProperty("firstMap", out _));
+        }
+    }
+
+    [TestMethod]
+    public async Task AServerOpenToEveryoneIsNotToldToChangeTheMap()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+        var (reserved, _) = await ServersAsync(factory);
+        var setup = await SetupAsync(factory, DateTime.UtcNow.AddMinutes(10));
+
+        await ServerAsync(factory, setup.Championship, form => form.ServerId = reserved.Server.Id);
+
+        using var server = factory.ServerClient(reserved);
+
+        Assert.AreEqual("""{"active":false,"championship":null,"players":[]}""", await server.GetStringAsync(AccessApi));
+    }
+
+    [TestMethod]
     public async Task TheChampionshipAccessNeedsTheTokenOfAServer()
     {
         using var factory = await ChampionshipWeb.FactoryAsync();
@@ -459,6 +517,21 @@ public class ChampionshipServerRulesTests
         change(form);
 
         return factory.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateServerAsync(championshipId, form, HubWebFactory.Administrator));
+    }
+
+    private static Task CampaignAsync(HubWebFactory factory, int gameId, string? name)
+    {
+        return factory.RunAsync(async services =>
+        {
+            var campaigns = await services.GetRequiredService<IChampionshipLoadService>().CampaignsAsync();
+
+            await services.GetRequiredService<IChampionshipSeriesService>().SetCampaignAsync(gameId, campaigns.SingleOrDefault(campaign => campaign.Name == name)?.Id, null);
+        });
+    }
+
+    private static Task StatusAsync(HubWebFactory factory, int gameId, ChampionshipGameStatus status)
+    {
+        return factory.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipGames.Where(game => game.Id == gameId).ExecuteUpdateAsync(setters => setters.SetProperty(game => game.Status, status)));
     }
 
     private static Task ScheduleAsync(HubWebFactory factory, int seriesId, DateTime utc)

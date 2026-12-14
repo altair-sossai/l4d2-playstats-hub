@@ -7,6 +7,7 @@ public class ChampionshipServerSession
     public required string ChampionshipSlug { get; init; }
     public required int SeriesId { get; init; }
     public required int ServerId { get; init; }
+    public string? FirstMap { get; init; }
     public required bool AntiCheatRequired { get; init; }
     public required bool CloseSiteChat { get; init; }
     public required bool RestrictAccess { get; init; }

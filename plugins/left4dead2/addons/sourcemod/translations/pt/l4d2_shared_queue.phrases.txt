@@ -57,4 +57,8 @@
         "#format"    "{1:.1f},{2:.1f},{3:.1f}"
         "pt"         "Sua lerp ({olive}{1}ms{default}) está inválida. Ajuste-a entre {olive}{2}ms{default} e {olive}{3}ms{default} antes de solicitar uma vaga."
     }
+    "ChampionshipGame"
+    {
+        "pt"    "Este é um jogo do campeonato: a fila está desligada e cada equipe escolhe quem joga. Entre na sua equipe pelo {olive}menu de times{default}."
+    }
 }

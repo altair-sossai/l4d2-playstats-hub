@@ -57,4 +57,8 @@
         "#format"    "{1:.1f},{2:.1f},{3:.1f}"
         "es"         "Tu lerp ({olive}{1}ms{default}) no es válida. Ajústala entre {olive}{2}ms{default} y {olive}{3}ms{default} antes de solicitar una plaza."
     }
+    "ChampionshipGame"
+    {
+        "es"    "Este es un partido del campeonato: la cola está apagada y cada equipo elige quién juega. Entra en tu equipo desde el {olive}menú de equipos{default}."
+    }
 }

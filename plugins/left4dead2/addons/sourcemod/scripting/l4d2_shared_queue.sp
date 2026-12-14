@@ -19,6 +19,7 @@
 #define QUEUE_REORGANIZE_PATH "/api/queue/reorganize"
 #define STATUS_COMMAND "sm_shared_queue_status"
 #define LERPMONITOR_LIBRARY "lerpmonitor"
+#define CHAMPIONSHIP_GAME_CVAR "l4d2_championship_game"
 #define MAX_QUEUE_MESSAGE_LENGTH 120
 #define STEAM_ID_LENGTH 64
 #define PATH_LENGTH 64
@@ -71,6 +72,7 @@ bool g_bLerpMonitorIsAvailable = false,
      g_bFixingTeams = false,
      g_bQueueShown = false,
      g_bMixInProgress = false,
+     g_bChampionshipGame = false,
      g_bRoundOver = false,
      g_bLoaded = false,
      g_bSending = false,
@@ -89,7 +91,7 @@ public Plugin myinfo =
     name        = "L4D2 - Shared Queue",
     author      = "Altair Sossai",
     description = "Arranges players in one queue shared by the game servers of L4D2 PlayStats Hub, showing who are the next players who should play",
-    version     = "1.0.0",
+    version     = "1.1.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -192,6 +194,9 @@ public void L4D2_OnEndVersusModeRound_Post()
 {
     g_bRoundOver = true;
 
+    if (IsChampionshipGame())
+        return;
+
     if (!GameRules_GetProp("m_bInSecondHalfOfRound"))
         return;
 
@@ -227,7 +232,10 @@ void PlayerTeam_Event(Event event, const char[] name, bool dontBroadcast)
 
 Action WinningTeam_Timer(Handle timer)
 {
-    if (IsNewGame() || !L4D_HasMapStarted())
+    if (IsServerKeptForChampionship())
+        g_bChampionshipGame = true;
+
+    if (g_bChampionshipGame || IsNewGame() || !L4D_HasMapStarted())
         return Plugin_Continue;
 
     g_iWinningTeam = GetWinningTeam();
@@ -237,10 +245,21 @@ Action WinningTeam_Timer(Handle timer)
 
 Action EnableFixTeam_Timer(Handle timer)
 {
-    if (!IsNewGame() || g_iWinningTeam == NO_WINNER)
+    if (!IsNewGame())
+        return Plugin_Stop;
+
+    g_bChampionshipGame = IsServerKeptForChampionship();
+
+    if (g_iWinningTeam == NO_WINNER)
         return Plugin_Stop;
 
     ReorganizeQueue();
+
+    if (g_bChampionshipGame)
+    {
+        ForgetGame();
+        return Plugin_Stop;
+    }
 
     g_bFixingTeams = true;
     FixTeams();
@@ -268,6 +287,12 @@ Action PrintQueueCmd(int client, int args)
     if (!IsHumanClient(client))
         return Plugin_Handled;
 
+    if (IsChampionshipGame())
+    {
+        PrintQueueIsOff(client);
+        return Plugin_Handled;
+    }
+
     PrintQueue(client);
 
     return Plugin_Handled;
@@ -275,7 +300,16 @@ Action PrintQueueCmd(int client, int args)
 
 Action RequestSlotCmd(int client, int args)
 {
-    if (!IsHumanClient(client) || g_bRoundOver)
+    if (!IsHumanClient(client))
+        return Plugin_Handled;
+
+    if (IsChampionshipGame())
+    {
+        PrintQueueIsOff(client);
+        return Plugin_Handled;
+    }
+
+    if (g_bRoundOver)
         return Plugin_Handled;
 
     if (g_bFixingTeams)
@@ -440,6 +474,12 @@ public void OnRoundIsLive()
     if (!IsNewGame())
         return;
 
+    if (IsChampionshipGame())
+    {
+        ForgetGame();
+        return;
+    }
+
     SnapshotTeams();
     SendTeams();
 }
@@ -451,7 +491,7 @@ public void OnClientPostAdminCheck(int client)
 
 Action SuggestSlotCommand_Timer(Handle timer)
 {
-    if (!IsInReady() || !IsNewGame() || PlayersInGame() <= Slots())
+    if (IsChampionshipGame() || !IsInReady() || !IsNewGame() || PlayersInGame() <= Slots())
         return Plugin_Stop;
 
     for (int client = 1; client <= MaxClients; client++)
@@ -764,6 +804,11 @@ void PrintQueue(int target)
     SendQueueLine(target, output, firstMessage);
 }
 
+void PrintQueueIsOff(int client)
+{
+    CPrintToChat(client, "{orange}%t {default}%t", "Queue", "ChampionshipGame");
+}
+
 void SendQueueLine(int target, const char[] line, bool withHeader)
 {
     if (withHeader)
@@ -781,6 +826,12 @@ void SendQueueLine(int target, const char[] line, bool withHeader)
 
 void FixTeams()
 {
+    if (IsChampionshipGame())
+    {
+        g_bFixingTeams = false;
+        return;
+    }
+
     RemoveExpiredPlayers();
 
     if (TeamsAreExactlyQueueFront())
@@ -1008,6 +1059,18 @@ bool IsControllingTank(int client)
         return false;
 
     return GetEntProp(client, Prop_Send, "m_zombieClass") == view_as<int>(L4D2ZombieClass_Tank);
+}
+
+bool IsChampionshipGame()
+{
+    return g_bChampionshipGame || IsServerKeptForChampionship();
+}
+
+bool IsServerKeptForChampionship()
+{
+    ConVar championshipGame = FindConVar(CHAMPIONSHIP_GAME_CVAR);
+
+    return championshipGame != null && championshipGame.BoolValue;
 }
 
 bool IsNewGame()
@@ -1494,6 +1557,9 @@ Action StatusCmd(int args)
         else
             PrintToServer("%2d. %s not connected, leaves in %d s%s", i + 1, player.steamId, player.expiresAt - now, IsStarter(player.steamId) ? " (starter)" : "");
     }
+
+    if (IsChampionshipGame())
+        PrintToServer("This is a championship game: the queue does not touch the teams.");
 
     PrintToServer("Team A: %d, team B: %d, winning team: %d", g_aTeamA.Length, g_aTeamB.Length, g_iWinningTeam);
 

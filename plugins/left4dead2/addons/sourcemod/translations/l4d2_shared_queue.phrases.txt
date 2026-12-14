@@ -57,4 +57,8 @@
         "#format"    "{1:.1f},{2:.1f},{3:.1f}"
         "en"         "Your lerp ({olive}{1}ms{default}) is invalid. Adjust it between {olive}{2}ms{default} and {olive}{3}ms{default} before requesting a slot."
     }
+    "ChampionshipGame"
+    {
+        "en"    "This is a championship game: the queue is off and each team chooses who plays. Join your team from the {olive}team menu{default}."
+    }
 }

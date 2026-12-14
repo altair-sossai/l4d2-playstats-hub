@@ -4,4 +4,14 @@
     {
         "es"    "Este servidor está reservado para el partido del campeonato"
     }
+
+    "Tag"
+    {
+        "es"    "[{green}Campeonato{default}]"
+    }
+
+    "FirstMap"
+    {
+        "es"    "El mapa cambia a {olive}{1}{default} en {2} segundos para el partido del campeonato."
+    }
 }

@@ -129,6 +129,7 @@ public class ChampionshipServerService(
             ChampionshipSlug = championship.Slug,
             SeriesId = candidate.SeriesId,
             ServerId = serverId,
+            FirstMap = await FirstMapAsync(candidate.SeriesId, cancellationToken),
             AntiCheatRequired = championship.AntiCheatRequired,
             CloseSiteChat = championship.CloseSiteChat,
             RestrictAccess = championship.RestrictServerAccess,
@@ -136,6 +137,17 @@ public class ChampionshipServerService(
             Staff = staff,
             AntiCheatExemptions = exempt.ToDictionary(id => id, id => names.GetValueOrDefault(id) ?? id.ToString(System.Globalization.CultureInfo.InvariantCulture))
         };
+    }
+
+    private async Task<string?> FirstMapAsync(int seriesId, CancellationToken cancellationToken)
+    {
+        var games = await dbContext.ChampionshipGames.AsNoTracking()
+            .Where(game => game.SeriesId == seriesId)
+            .OrderBy(game => game.Number)
+            .Select(game => new { game.Status, Map = dbContext.CampaignMaps.Where(map => map.CampaignId == game.CampaignId).OrderBy(map => map.Order).Select(map => map.MapName).FirstOrDefault() })
+            .ToListAsync(cancellationToken);
+
+        return games.All(game => game.Status == ChampionshipGameStatus.Pending) ? games.FirstOrDefault()?.Map : null;
     }
 
     private async Task<(List<long> TeamA, List<long> TeamB)> MembersAsync(int teamAId, int teamBId, CancellationToken cancellationToken)

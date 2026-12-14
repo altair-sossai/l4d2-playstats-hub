@@ -4,4 +4,15 @@
     {
         "en"         "This server is reserved for the championship game"
     }
+
+    "Tag"
+    {
+        "en"    "[{green}Championship{default}]"
+    }
+
+    "FirstMap"
+    {
+        "#format"    "{1:s},{2:d}"
+        "en"    "The map changes to {olive}{1}{default} in {2} seconds for the championship game."
+    }
 }
