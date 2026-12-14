@@ -14,6 +14,7 @@
 #define COMMUNITY_ID_LENGTH 32
 #define NAME_LENGTH 128
 #define KICK_LENGTH 256
+#define KEEP_WITHOUT_ANSWER 600.0 // how long the last answer of the site still counts after it stops answering
 #define MAP_LENGTH 64
 #define MAP_CHANGE_DELAY 10
 #define MAP_SETTLE_TIME 15.0 // counted with the engine clock: the game clock stands still while the server is empty
@@ -23,14 +24,15 @@ public Plugin myinfo =
     name        = "L4D2 - Championship access",
     author      = "Altair Sossai",
     description = "Keeps the server of a championship game for the players of both teams and the staff of the championship, as L4D2 PlayStats Hub says",
-    version     = "1.1.0",
+    version     = "1.1.1",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
 ConVar g_cvGame;
 
 bool g_bActive,
-     g_bInterrupted;
+     g_bInterrupted,
+     g_bUnanswered;
 
 char g_sChampionship[NAME_LENGTH],
      g_sFirstMap[MAP_LENGTH];
@@ -38,7 +40,8 @@ char g_sChampionship[NAME_LENGTH],
 int g_iSeries,
     g_iPreparedSeries;
 
-float g_fMapStart;
+float g_fMapStart,
+      g_fAnsweredAt;
 
 StringMap g_hAllowed;
 
@@ -123,7 +126,7 @@ void Sync()
     HTTPRequest request = PlayStatsHub_CreateRequest(ACCESS_PATH);
     if (request == null)
     {
-        Open();
+        KeepLastAnswer(0);
         return;
     }
 
@@ -132,18 +135,24 @@ void Sync()
 
 void Access_Response(HTTPResponse response, any value)
 {
-    if (response.Status != HTTPStatus_OK || !PlayStatsHub_HasJson(response))
+    JSONObject result = response.Status == HTTPStatus_OK && PlayStatsHub_HasJson(response) ? view_as<JSONObject>(response.Data) : null;
+    if (result == null || !result.HasKey("active"))
+    {
+        KeepLastAnswer(view_as<int>(response.Status));
+        return;
+    }
+
+    if (!result.GetBool("active"))
     {
         Open();
         return;
     }
 
-    JSONObject result = view_as<JSONObject>(response.Data);
-    if (result == null || !result.GetBool("active"))
-    {
-        Open();
-        return;
-    }
+    if (g_bUnanswered)
+        LogMessage("The site answers again");
+
+    g_bUnanswered = false;
+    g_fAnsweredAt = GetEngineTime();
 
     g_hAllowed.Clear();
 
@@ -170,6 +179,23 @@ void Access_Response(HTTPResponse response, any value)
     ReadFirstMap(result);
     KickOutsiders();
     PrepareFirstMap();
+}
+
+// A short failure of the site must not open the server in the middle of the game.
+void KeepLastAnswer(int status)
+{
+    if (!g_bActive || GetEngineTime() - g_fAnsweredAt >= KEEP_WITHOUT_ANSWER)
+    {
+        Open();
+        return;
+    }
+
+    if (!g_bUnanswered)
+        LogMessage("The site did not answer (HTTP status %d): the server stays kept for a game of %s for up to %d minutes", status, g_sChampionship, RoundToFloor(KEEP_WITHOUT_ANSWER / 60.0));
+
+    g_bUnanswered = true;
+
+    KickOutsiders();
 }
 
 void ReadFirstMap(JSONObject result)
@@ -259,6 +285,7 @@ void Open()
         LogMessage("The server is open to everyone again");
 
     g_bActive = false;
+    g_bUnanswered = false;
     g_cvGame.SetBool(false);
     g_iSeries = 0;
     g_sFirstMap[0] = '\0';
