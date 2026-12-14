@@ -60,7 +60,7 @@
                 <td class="slim text-center">
                     @if (playerStats == PlayerStats.AvgClearTime)
                     {
-                        @((player[playerStats] / AppConsts.AvgClearTimeDivisor).ToString("N2"))
+                        @player.AvgClearSeconds.ToString("N2")
                     }
                     else
                     {
@@ -159,13 +159,12 @@
     var survivorWinning = round == 1 ? scoring?.TeamAWon : scoring?.TeamBWon;
     var infectedWinning = round == 1 ? scoring?.TeamBWon : scoring?.TeamAWon;
 
-    var awards = MatchAwards.Of(half);
-    var mvpSiDamage = awards.MvpSiDamage;
-    var mvpCommon = awards.MvpCommon;
-    var lvpFfGiven = awards.LvpFfGiven;
-    var tankWipe = TankWipes.Player(half);
+    var mvpSiDamage = half.MvpSiDamage;
+    var mvpCommon = half.MvpCommon;
+    var lvpFfGiven = half.LvpFfGiven;
+    var tankWipe = half.TankWipe?.CommunityId;
 
-    var players = MatchAwards.Survivors(half, awards);
+    var players = MatchAwards.Survivors(half);
 
     var infectedPlayers = half.InfectedPlayers
         .OrderByDescending(p => p.DmgTotal)
@@ -401,29 +400,15 @@
                         ]);
                     }
 
-                    @{
-                        var weapons = Enum
-                            .GetValues<PlayerStats>()
-                            .Where(ps => ps.ToString().StartsWith(AppConsts.WeaponShotsPrefix))
-                            .Select(ps => ps.ToString()[AppConsts.WeaponShotsPrefix.Length..]);
-                    }
-
-                    @foreach (var weapon in weapons)
+                    @foreach (var weapon in Enum.GetValues<WeaponClass>())
                     {
-                        if (!Enum.TryParse($"Shots{weapon}", out PlayerStats shots)
-                            || !Enum.TryParse($"Hits{weapon}", out PlayerStats hits)
-                            || !Enum.TryParse($"HitsSi{weapon}", out PlayerStats hitsSi)
-                            || !Enum.TryParse($"HitsTank{weapon}", out PlayerStats hitsTank))
-                            continue;
-
-                        var supportsHeadshots = Enum.TryParse($"Headshots{weapon}", out PlayerStats headshots)
-                                                & Enum.TryParse($"HeadshotsSi{weapon}", out PlayerStats headshotsSi);
+                        var (shots, hits, hitsSi, hitsTank, headshots, headshotsSi) = weapon.Stats();
                         var hasShots = HasPlayerStats(players, shots);
                         var hasHits = HasPlayerStats(players, hits);
                         var hasHitsSi = HasPlayerStats(players, hitsSi);
                         var hasHitsTank = HasPlayerStats(players, hitsTank);
-                        var hasHeadshots = supportsHeadshots && HasPlayerStats(players, headshots);
-                        var hasHeadshotsSi = supportsHeadshots && HasPlayerStats(players, headshotsSi);
+                        var hasHeadshots = headshots != null && HasPlayerStats(players, headshots.Value);
+                        var hasHeadshotsSi = headshotsSi != null && HasPlayerStats(players, headshotsSi.Value);
 
                         if (!hasShots && !hasHits && !hasHitsSi && !hasHitsTank && !hasHeadshots && !hasHeadshotsSi)
                             continue;
@@ -437,9 +422,8 @@
                                 <th>@TextHitsPercent(weapon):</th>
                                 @foreach (var player in players)
                                 {
-                                    var percent = player[shots] != 0 ? player[hits] / (decimal)player[shots] : 0;
                                     <td class="slim text-center">
-                                        @percent.ToString("P0")
+                                        @player.Accuracy(weapon).HitsRate.ToString("P0")
                                     </td>
                                 }
                             </tr>
@@ -453,9 +437,8 @@
                                 <th>@TextHitsSiPercent(weapon):</th>
                                 @foreach (var player in players)
                                 {
-                                    var percent = player[hits] != 0 ? player[hitsSi] / (decimal)player[hits] : 0;
                                     <td class="slim text-center">
-                                        @percent.ToString("P0")
+                                        @player.Accuracy(weapon).HitsSiRate.ToString("P0")
                                     </td>
                                 }
                             </tr>
@@ -469,17 +452,16 @@
                                 <th>@TextHitsTankPercent(weapon):</th>
                                 @foreach (var player in players)
                                 {
-                                    var percent = player[hits] != 0 ? player[hitsTank] / (decimal)player[hits] : 0;
                                     <td class="slim text-center">
-                                        @percent.ToString("P0")
+                                        @player.Accuracy(weapon).HitsTankRate.ToString("P0")
                                     </td>
                                 }
                             </tr>
                         }
 
-                        @if (supportsHeadshots)
+                        @if (headshots != null && headshotsSi != null)
                         {
-                            RenderPlayerStats(players, headshots);
+                            RenderPlayerStats(players, headshots.Value);
 
                             @if (hasHeadshots)
                             {
@@ -487,16 +469,14 @@
                                     <th>@TextHeadshotsPercent(weapon):</th>
                                     @foreach (var player in players)
                                     {
-                                        var eligibleHits = player[hits] - player[hitsTank];
-                                        var percent = eligibleHits > 0 ? player[headshots] / (decimal)eligibleHits : 0;
                                         <td class="slim text-center">
-                                            @percent.ToString("P0")
+                                            @player.Accuracy(weapon).HeadshotsRate.ToString("P0")
                                         </td>
                                     }
                                 </tr>
                             }
 
-                            RenderPlayerStats(players, headshotsSi);
+                            RenderPlayerStats(players, headshotsSi.Value);
 
                             @if (hasHeadshotsSi)
                             {
@@ -504,9 +484,8 @@
                                     <th>@TextHeadshotsSiPercent(weapon):</th>
                                     @foreach (var player in players)
                                     {
-                                        var percent = player[hitsSi] > 0 ? player[headshotsSi] / (decimal)player[hitsSi] : 0;
                                         <td class="slim text-center">
-                                            @percent.ToString("P0")
+                                            @player.Accuracy(weapon).HeadshotsSiRate.ToString("P0")
                                         </td>
                                     }
                                 </tr>

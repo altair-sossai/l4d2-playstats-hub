@@ -1,5 +1,4 @@
 using L4D2PlayStats.Hub.Core.Modules.Matches;
-using L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using ParsedStatistics = L4D2PlayStats.Statistics;
 
@@ -51,8 +50,6 @@ public class StatisticsFile
 
     private static long? TankWipeBy(ParsedStatistics statistics, char survivors)
     {
-        var half = statistics.Halves.FirstOrDefault(h => h.RoundHalf?.Team == survivors);
-
-        return half != null && long.TryParse(TankWipes.Player(half), out var communityId) ? communityId : null;
+        return long.TryParse(statistics.HalfOf(survivors)?.TankWipe?.CommunityId, out var communityId) ? communityId : null;
     }
 }

@@ -17,8 +17,6 @@ public static partial class AppConsts
     public const string CampaignImageExtension = ".jpg";
     public const string NoCampaignImage = "no-image";
     public const int MinScore = 0;
-    public const decimal AvgClearTimeDivisor = 1000m;
-    public const string WeaponShotsPrefix = "Shots";
 
     public const string StatisticsApiRoute = "api/statistics";
     public const string ReplacedPlayerRequiredMessage = "Choose the player to replace.";

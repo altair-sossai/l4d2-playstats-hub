@@ -53,13 +53,10 @@ public static class MatchRosters
 
     private static bool AddFilePlayers(MatchTeamResult team, ParsedStatistics? newest, Dictionary<long, MatchPlayer> rows, IDisplayNameStore displayNames)
     {
-        var half = newest?.Halves.FirstOrDefault(h => h.RoundHalf?.Team == team.Code);
-        if (newest == null || half == null)
+        if (newest?.HalfOf(team.Code) == null)
             return false;
 
-        var survivors = half.Players.Select(player => player.CommunityId).ToHashSet();
-
-        foreach (var playerName in newest.PlayerNames.Where(playerName => survivors.Contains(playerName.CommunityId)))
+        foreach (var playerName in newest.SurvivorsOf(team.Code))
         {
             if (!long.TryParse(playerName.CommunityId, out var communityId))
                 continue;

@@ -12,8 +12,7 @@ public static class MatchHalfResults
     public static MatchHalfResult Half(ParsedHalf half, int number, IDisplayNameStore displayNames)
     {
         var round = half.RoundHalf;
-        var awards = MatchAwards.Of(half);
-        var survivors = MatchAwards.Survivors(half, awards);
+        var survivors = MatchAwards.Survivors(half);
 
         return new MatchHalfResult
         {
@@ -38,10 +37,10 @@ public static class MatchHalfResults
             Incaps = round?.Incaps ?? 0,
             Deaths = round?.Deaths ?? 0,
             FfDamageTotal = round?.FfDamageTotal ?? 0,
-            MvpSiDamage = awards.MvpSiDamage?.CommunityId,
-            MvpCommon = awards.MvpCommon?.CommunityId,
-            LvpFfGiven = awards.LvpFfGiven?.CommunityId,
-            TankWipe = TankWipes.Player(half),
+            MvpSiDamage = half.MvpSiDamage?.CommunityId,
+            MvpCommon = half.MvpCommon?.CommunityId,
+            LvpFfGiven = half.LvpFfGiven?.CommunityId,
+            TankWipe = half.TankWipe?.CommunityId,
             Survivors = [.. survivors.Select(player => Survivor(player, displayNames)).OfType<MatchHalfSurvivorResult>()],
             Infected = [.. half.InfectedPlayers.OrderByDescending(player => player.DmgTotal).Select(player => Infected(player, displayNames)).OfType<MatchHalfInfectedResult>()]
         };

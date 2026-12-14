@@ -83,19 +83,16 @@ public static class MatchFactory
 
     private static void AddTeams(MatchRows rows, MatchDraft draft, ParsedStatistics newest)
     {
-        var halfA = newest.Halves.FirstOrDefault(half => half.RoundHalf?.Team == 'A');
-        var halfB = newest.Halves.FirstOrDefault(half => half.RoundHalf?.Team == 'B');
-
-        if (halfA == null || halfB == null)
+        if (newest.HalfOf(AppConsts.TeamACode) == null || newest.HalfOf(AppConsts.TeamBCode) == null)
             return;
 
-        foreach (var playerName in newest.PlayerNames.Where(pn => halfA.Players.Any(p => p.CommunityId == pn.CommunityId)))
+        foreach (var playerName in newest.SurvivorsOf(AppConsts.TeamACode))
         {
             var row = rows.GetOrAdd(playerName.CommunityId, playerName.Name);
             row?.TeamA = true;
         }
 
-        foreach (var playerName in newest.PlayerNames.Where(pn => halfB.Players.Any(p => p.CommunityId == pn.CommunityId)))
+        foreach (var playerName in newest.SurvivorsOf(AppConsts.TeamBCode))
         {
             var row = rows.GetOrAdd(playerName.CommunityId, playerName.Name);
             row?.TeamB = true;
@@ -116,7 +113,7 @@ public static class MatchFactory
             var mvpCommon = half.MvpCommon;
             var lvpFfGiven = half.LvpFfGiven;
 
-            if (TankWipes.Player(half) == communityId)
+            if (half.TankWipe?.CommunityId == communityId)
                 row.TankWipes++;
 
             foreach (var player in half.Players.Where(p => p.CommunityId == communityId))
@@ -130,10 +127,10 @@ public static class MatchFactory
                 row.TankDamage += player.TankDamage;
                 row.RockEats += player.RockEats;
                 row.WitchDamage += player.WitchDamage;
-                row.Skeets += player.Skeets + player.SkeetsHurt + player.SkeetsMelee;
+                row.Skeets += player.SkeetsTotal;
                 row.SkeetsMelee += player.SkeetsMelee;
-                row.Levels += player.Levels + player.LevelsHurt;
-                row.Crowns += player.Crowns + player.CrownsHurt;
+                row.Levels += player.LevelsTotal;
+                row.Crowns += player.CrownsTotal;
                 row.FfGiven += player.FfGiven;
 
                 if (mvpSiDamage != null && player.CommunityId == mvpSiDamage.CommunityId)

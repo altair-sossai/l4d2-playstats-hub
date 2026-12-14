@@ -40,8 +40,8 @@ public static class MatchAssembler
 
             var teamA = statistics.Scoring?.TeamA;
             var teamB = statistics.Scoring?.TeamB;
-            var halfA = statistics.Halves.FirstOrDefault(half => half.RoundHalf?.Team == 'A');
-            var halfB = statistics.Halves.FirstOrDefault(half => half.RoundHalf?.Team == 'B');
+            var halfA = statistics.HalfOf(AppConsts.TeamACode);
+            var halfB = statistics.HalfOf(AppConsts.TeamBCode);
 
             if (gameRound == null || mapName == null || teamA == null || teamB == null || halfA == null || halfB == null)
                 continue;

@@ -126,6 +126,20 @@ public class PlayerReplacementTests
     }
 
     [TestMethod]
+    public async Task ANewPlayerWithoutANameIsListedByTheirSteamId()
+    {
+        using var hub = await SubstitutionAsync();
+
+        var files = await FilesAsync(hub);
+
+        await ReplaceAsync(hub, files[0].Id, FirstHalf, true, Left, Stranger, " \r\n ");
+
+        var changed = Parse((await FilesAsync(hub))[0].Content);
+
+        Assert.AreEqual(Stranger.ToString(), changed.PlayerNames.Single(p => p.CommunityId == Stranger.ToString()).Name);
+    }
+
+    [TestMethod]
     public async Task APlayerAlreadySeenKeepsTheNameOfTheSite()
     {
         using var hub = await SubstitutionAsync();

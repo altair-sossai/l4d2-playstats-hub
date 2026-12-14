@@ -65,7 +65,7 @@ public class GameModeTests
     {
         var expected = new DateTime(year, month, day, hour, minute, 0).AddMilliseconds(sequence);
 
-        Assert.AreEqual(expected, StatisticsFileName.ToDate(fileName));
+        Assert.AreEqual(expected, StatisticsFileDates.ToDate(fileName));
     }
 
     [TestMethod]
@@ -77,6 +77,6 @@ public class GameModeTests
     [DataRow("2026-11-15_21-30_0001_c2m1_highway.log")]
     public void OtherFileNamesHaveNoDate(string? fileName)
     {
-        Assert.IsNull(StatisticsFileName.ToDate(fileName));
+        Assert.IsNull(StatisticsFileDates.ToDate(fileName));
     }
 }

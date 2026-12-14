@@ -1,4 +1,3 @@
-using System.Globalization;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
@@ -8,6 +7,7 @@ using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Exceptions;
+using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Models;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Services.Contracts;
@@ -33,9 +33,9 @@ public class StatisticsService(
         if (string.IsNullOrEmpty(content) || !ParsedStatistics.TryParse(content, out var statistics) || statistics == null)
             throw new StatisticsRejectedException("Invalid content");
 
-        var fileDate = StatisticsFileName.ToDate(fileName);
+        var fileDate = StatisticsFileDates.ToDate(fileName);
 
-        if (fileDate == null || !StatisticsContent.IsComplete(statistics))
+        if (fileDate == null || !statistics.IsComplete)
         {
             if (fileDate == null || fileDate < clock.UtcNow.AddHours(-AppConsts.UploadRetryWindowInHours))
                 return new UploadResult(fileName, true);
@@ -115,11 +115,11 @@ public class StatisticsService(
 
             var name = await ReplacementNameAsync(replacement, replacementName, cancellationToken);
 
-            if (PlayerReplacement.Apply(statistics, half, survivor, replaced, replacement, name) is { } error)
-                return PlayerReplacementResult.Failed(error);
+            if (statistics.ReplacePlayer(half, survivor, replaced, replacement, name) is { } error)
+                return PlayerReplacementResult.Failed(error.ToReplacementError());
 
             file.Content = statistics.ToString();
-            file.Apply(new ParsedStatistics(file.Content));
+            file.Apply(statistics);
 
             await dbContext.SaveChangesAsync(cancellationToken);
             await matchBuildService.RebuildAroundAsync(file.GameServerId, file.SeasonId, file.FileDate, cancellationToken);
@@ -129,14 +129,11 @@ public class StatisticsService(
     }
 
     // The files keep the in-game name, so the one the player last used on the servers comes first.
-    private async Task<string> ReplacementNameAsync(long replacement, string? replacementName, CancellationToken cancellationToken)
+    private async Task<string?> ReplacementNameAsync(long replacement, string? replacementName, CancellationToken cancellationToken)
     {
         var profile = await dbContext.PlayerProfiles.AsNoTracking().FirstOrDefaultAsync(p => p.CommunityId == replacement, cancellationToken);
 
-        return PlayerReplacement.CleanName(profile?.Name)
-               ?? PlayerReplacement.CleanName(profile?.SteamName)
-               ?? PlayerReplacement.CleanName(replacementName)
-               ?? replacement.ToString(CultureInfo.InvariantCulture);
+        return PlayerName.Clean(profile?.Name) ?? PlayerName.Clean(profile?.SteamName) ?? replacementName;
     }
 
     public Task<StatisticsFile?> FindAsync(int fileId, CancellationToken cancellationToken = default)

@@ -1,26 +1,46 @@
+using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Matches;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
 using L4D2PlayStats.Hub.Tests.Support;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace L4D2PlayStats.Hub.Tests.Core;
 
 [TestClass]
 public class MatchAwardsTests
 {
-    [TestMethod]
-    public void APlayerWithNothingIsNeverTheMvpOrTheLvp()
-    {
-        var half = StatisticsBuilder.Sample().Statistics.Halves[0];
+    private static readonly DateTime Night = new(2026, 11, 14, 21, 0, 0);
 
-        foreach (var player in half.Players)
+    [TestMethod]
+    public async Task ARoundWithNothingGivesNoAwardInTheTotalsOfTheMatch()
+    {
+        var rows = await UploadAsync(player =>
         {
             player.FfGiven = 0;
             player.Common = 0;
-        }
+            player.SiDamage = 0;
+        });
 
-        var awards = MatchAwards.Of(half);
+        Assert.IsNotEmpty(rows);
+        Assert.AreEqual(0, rows.Sum(row => row.LvpFfGiven));
+        Assert.AreEqual(0, rows.Sum(row => row.MvpCommon));
+        Assert.AreEqual(0, rows.Sum(row => row.MvpSiDamage));
+    }
 
-        Assert.IsNull(awards.LvpFfGiven);
-        Assert.IsNull(awards.MvpCommon);
+    [TestMethod]
+    public async Task EachRoundGivesOneAwardOfEachKindInTheTotalsOfTheMatch()
+    {
+        var rows = await UploadAsync(player =>
+        {
+            player.FfGiven = player.Index;
+            player.Common = player.Index;
+            player.SiDamage = player.Index;
+        });
+
+        Assert.AreEqual(4, rows.Sum(row => row.LvpFfGiven));
+        Assert.AreEqual(4, rows.Sum(row => row.MvpCommon));
+        Assert.AreEqual(4, rows.Sum(row => row.MvpSiDamage));
     }
 
     [TestMethod]
@@ -34,14 +54,30 @@ public class MatchAwardsTests
 
         lvp.FfGiven = 25;
 
-        var awards = MatchAwards.Of(half);
-        var survivors = MatchAwards.Survivors(half, awards);
+        var survivors = MatchAwards.Survivors(half);
 
-        Assert.AreSame(lvp, awards.LvpFfGiven);
-        Assert.AreSame(half.Players.Where(player => player.SiDamage > 0).MaxBy(player => player.SiDamage), awards.MvpSiDamage);
-        Assert.AreSame(awards.MvpSiDamage, survivors[0]);
+        Assert.AreSame(half.MvpSiDamage, survivors[0]);
+        Assert.HasCount(half.Players.Count, survivors);
 
-        if (awards.MvpSiDamage != lvp && awards.MvpCommon != lvp)
+        if (half.MvpSiDamage != lvp && half.MvpCommon != lvp)
             Assert.AreSame(lvp, survivors[^1]);
+    }
+
+    private static async Task<List<MatchPlayer>> UploadAsync(Action<L4D2PlayStats.Player> change)
+    {
+        using var hub = new TestHub();
+
+        var server = (await hub.CreateServerAsync()).Server;
+        var maps = new[] { StatisticsBuilder.Map("c2m1_highway", Night, 1, 300, 200), StatisticsBuilder.Map("c2m2_fairgrounds", Night.AddMinutes(15), 2, 600, 500) };
+
+        foreach (var map in maps)
+        {
+            foreach (var player in map.Statistics.Halves.SelectMany(half => half.Players))
+                change(player);
+
+            await hub.UploadAsync(server, map);
+        }
+
+        return await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().MatchPlayers.AsNoTracking().ToListAsync());
     }
 }

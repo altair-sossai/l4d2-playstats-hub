@@ -135,7 +135,7 @@ public class ProductionParityTests
             {
                 var fileName = Path.GetFileName(path);
                 var content = await File.ReadAllTextAsync(path);
-                var fileDate = StatisticsFileName.ToDate(fileName);
+                var fileDate = StatisticsFileDates.ToDate(fileName);
 
                 if (fileDate == null || !ParsedStatistics.TryParse(content, out var statistics) || statistics == null)
                     continue;
