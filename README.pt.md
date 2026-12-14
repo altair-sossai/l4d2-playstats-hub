@@ -155,7 +155,7 @@ A migração aconteceu passo a passo. O l4d2-playstats-api e o l4d2-playstats-we
 | [docs/site-parity](docs/site-parity/README.pt.md) | Cada tela do site que está sendo substituído, item por item, e a situação dela aqui. |
 | [CONTRIBUTING.pt.md](CONTRIBUTING.pt.md) | Como o código está organizado e as regras para mudanças. |
 | [tools/screenshots](tools/screenshots/README.pt.md) | A ferramenta que tira as capturas de tela da documentação. |
-| [tools/e2e](tools/e2e/README.pt.md) | Os testes no navegador das principais páginas, rodados nos pushes para a `main` e nos pull requests que mudam a aplicação. |
+| [tools/e2e](tools/e2e/README.pt.md) | Os testes no navegador das principais páginas, rodados à mão pela aba Actions ou na sua máquina. |
 
 O inglês é o idioma padrão deste repositório. Todo documento também tem uma versão em português (`.pt.md`) e uma em espanhol (`.es.md`), exceto as propostas em [docs/proposals](docs/proposals), que são rascunhos em português.
 

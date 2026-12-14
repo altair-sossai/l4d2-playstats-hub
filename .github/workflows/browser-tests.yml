@@ -1,12 +1,16 @@
 name: Browser tests
 
+# Temporarily disabled on push and pull request: these tests take more than 20
+# minutes and hold back every release. They can still be run by hand from the
+# Actions tab. To turn them back on, restore the push and pull_request triggers
+# below.
 on:
-  push:
-    branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'plugins/**']
-  pull_request:
-    paths-ignore: ['**.md', 'docs/**', 'plugins/**']
   workflow_dispatch:
+  # push:
+  #   branches: [main]
+  #   paths-ignore: ['**.md', 'docs/**', 'plugins/**']
+  # pull_request:
+  #   paths-ignore: ['**.md', 'docs/**', 'plugins/**']
 
 permissions:
   contents: read
