@@ -1,0 +1,19 @@
+@model (int GameId, ChampionshipGameLinkType? Type, string? Url)
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+<tr class="gl-row">
+    <td class="gl-type">
+        <input type="hidden" name="gameId" value="@Model.GameId">
+        <select class="form-control input-sm" name="type" aria-label="@L["Type"]">
+            @foreach (var type in ChampionshipGameLinkDisplay.Types)
+            {
+                <option value="@type" selected="@(type == Model.Type)" data-example="@ChampionshipGameLinkDisplay.Example(type)" data-pattern="@ChampionshipGameLinkDisplay.Pattern(type)" data-invalid="@L[ChampionshipGameLinkDisplay.Invalid(type)]">@L[ChampionshipGameLinkDisplay.Name(type)]</option>
+            }
+        </select>
+    </td>
+    <td>
+        <input class="form-control input-sm" type="url" name="url" value="@Model.Url" maxlength="@CoreConsts.ChampionshipUrlMaxLength" placeholder="@ChampionshipGameLinkDisplay.Example(Model.Type ?? ChampionshipGameLinkDisplay.Types[0])" aria-label="@L["Address"]">
+    </td>
+    <td class="gl-actions">
+        <button type="button" class="btn btn-danger btn-xs gl-remove" title="@L["Remove"]" aria-label="@L["Remove"]"><span class="glyphicon glyphicon-trash"></span></button>
+    </td>
+</tr>

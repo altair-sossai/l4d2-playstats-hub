@@ -15,7 +15,7 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Administrators.Administrator", b =>
                 {
@@ -806,6 +806,33 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .IsUnique();
 
                     b.ToTable("ChampionshipGames");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipGameLink", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId", "Order");
+
+                    b.ToTable("ChampionshipGameLinks");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipGroup", b =>
@@ -2509,6 +2536,15 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipGameLink", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipGame", null)
+                        .WithMany("Links")
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipGroup", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipStage", null)
@@ -2790,6 +2826,11 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Navigation("Stages");
 
                     b.Navigation("Teams");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipGame", b =>
+                {
+                    b.Navigation("Links");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipGroup", b =>

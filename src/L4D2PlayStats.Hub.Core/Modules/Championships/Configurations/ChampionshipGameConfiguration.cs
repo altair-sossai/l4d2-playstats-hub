@@ -17,5 +17,6 @@ public class ChampionshipGameConfiguration : IEntityTypeConfiguration<Championsh
         builder.Ignore(e => e.TeamATotal);
         builder.Ignore(e => e.TeamBTotal);
         builder.Ignore(e => e.IsTie);
+        builder.HasMany(e => e.Links).WithOne().HasForeignKey(e => e.GameId).OnDelete(DeleteBehavior.Cascade);
     }
 }

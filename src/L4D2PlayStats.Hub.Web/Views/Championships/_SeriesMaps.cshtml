@@ -53,6 +53,31 @@
                             <small class="series-map-winner"><span class="glyphicon glyphicon-star"></span> @L["{0} won", owner.TeamName(game.TeamATotal > game.TeamBTotal ? series.TeamAId : series.TeamBId)]</small>
                         }
                     }
+                    @{
+                        var links = ChampionshipGameLinks.Ordered(game);
+                    }
+                    @if (links.Count > 0)
+                    {
+                        <div class="series-map-links">
+                            @foreach (var link in links)
+                            {
+                                var linkName = L[ChampionshipGameLinkDisplay.Name(link.Type)].Value;
+                                var icon = ChampionshipGameLinkDisplay.Icon(link.Type);
+
+                                <a class="btn btn-default btn-xs series-map-link" href="@link.Url" target="_blank" rel="noopener noreferrer nofollow" title="@L[ChampionshipGameLinkDisplay.Hint(link.Type)]">
+                                    @if (icon != null)
+                                    {
+                                        <img src="@icon" alt="" class="stream-icon"/>
+                                    }
+                                    else
+                                    {
+                                        <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+                                    }
+                                    <span>@linkName</span>
+                                </a>
+                            }
+                        </div>
+                    }
                 </div>
             </li>
         }

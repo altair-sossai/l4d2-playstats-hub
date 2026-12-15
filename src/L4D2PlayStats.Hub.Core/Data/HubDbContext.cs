@@ -42,6 +42,7 @@ public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubS
     public DbSet<Championship> Championships => Set<Championship>();
     public DbSet<ChampionshipCampaign> ChampionshipCampaigns => Set<ChampionshipCampaign>();
     public DbSet<ChampionshipBroadcast> ChampionshipBroadcasts => Set<ChampionshipBroadcast>();
+    public DbSet<ChampionshipGameLink> ChampionshipGameLinks => Set<ChampionshipGameLink>();
     public DbSet<ChampionshipStaffMember> ChampionshipStaff => Set<ChampionshipStaffMember>();
     public DbSet<ChampionshipAntiCheatExemption> ChampionshipAntiCheatExemptions => Set<ChampionshipAntiCheatExemption>();
     public DbSet<ChampionshipParticipant> ChampionshipParticipants => Set<ChampionshipParticipant>();

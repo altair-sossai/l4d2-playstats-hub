@@ -95,7 +95,7 @@ public class PublicApiChampionshipsTests
         Assert.AreEqual("Finished", series.GetProperty("status").GetString());
         Assert.AreEqual($"/championships/winter-league/series/{seriesId}", series.GetProperty("url").GetString());
         Assert.AreEqual(series.GetProperty("teamA").GetProperty("id").GetInt32(), series.GetProperty("winnerTeamId").GetInt32());
-        CollectionAssert.AreEqual(Sorted("number", "status", "campaign", "campaignSource", "teamAScore", "teamBScore", "teamAPenalty", "teamBPenalty", "teamATotal", "teamBTotal", "replay", "playedAt", "resultSource"), Keys(game));
+        CollectionAssert.AreEqual(Sorted("number", "status", "campaign", "campaignSource", "teamAScore", "teamBScore", "teamAPenalty", "teamBPenalty", "teamATotal", "teamBTotal", "replay", "playedAt", "resultSource", "links"), Keys(game));
         Assert.AreEqual("Played", game.GetProperty("status").GetString());
         Assert.EndsWith("Z", game.GetProperty("playedAt").GetString()!);
         CollectionAssert.AreEqual(Sorted("teams", "players"), Keys(statistics));

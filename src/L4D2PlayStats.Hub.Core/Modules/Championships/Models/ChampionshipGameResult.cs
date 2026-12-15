@@ -71,4 +71,7 @@ public class ChampionshipGameResult
 
     /// <summary>Notes of the administrators about the game. Absent when there are none.</summary>
     public string? Notes { get; init; }
+
+    /// <summary>Recordings of the game, in the order chosen by the administration. Empty when there are none.</summary>
+    public required IReadOnlyList<ChampionshipGameLinkResult> Links { get; init; }
 }

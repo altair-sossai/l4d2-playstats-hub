@@ -95,7 +95,7 @@ public class ChampionshipLoadService(HubDbContext dbContext) : IChampionshipLoad
             .Include(championship => championship.Teams).ThenInclude(team => team.Members)
             .Include(championship => championship.DraftPicks)
             .Include(championship => championship.Stages).ThenInclude(stage => stage.Groups).ThenInclude(group => group.Teams)
-            .Include(championship => championship.Stages).ThenInclude(stage => stage.Series).ThenInclude(series => series.Games)
+            .Include(championship => championship.Stages).ThenInclude(stage => stage.Series).ThenInclude(series => series.Games).ThenInclude(game => game.Links)
             .Include(championship => championship.Stages).ThenInclude(stage => stage.Series).ThenInclude(series => series.Proposals)
             .Include(championship => championship.Stages).ThenInclude(stage => stage.Penalties)
             .AsSplitQuery();

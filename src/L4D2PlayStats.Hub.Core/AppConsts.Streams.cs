@@ -21,6 +21,7 @@ public static partial class AppConsts
     public static readonly string[] KickHosts = ["kick.com", "www.kick.com"];
     public static readonly string[] TikTokHosts = ["tiktok.com", "www.tiktok.com", "m.tiktok.com"];
     public const string YouTubeShortHost = "youtu.be";
+    public const string TwitchClipsHost = "clips.twitch.tv";
     public const string YouTubeHandlePattern = "^[A-Za-z0-9_.-]{3,30}$";
     public const string YouTubeChannelIdPattern = "^UC[A-Za-z0-9_-]{22}$";
     public const string YouTubeLegacyNamePattern = "^[A-Za-z0-9_.-]{1,100}$";

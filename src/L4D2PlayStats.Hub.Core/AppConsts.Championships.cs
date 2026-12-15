@@ -63,6 +63,7 @@ public static partial class AppConsts
     public const int ChampionshipJoinMessageMaxLength = 300;
     public const int ChampionshipBroadcastTitleMaxLength = 60;
     public const int ChampionshipMaxBroadcasts = 10;
+    public const int ChampionshipMaxGameLinks = 5;
     public const int ChampionshipDefaultBroadcastMinutesBefore = 30;
     public const int ChampionshipMaxBroadcastMinutesBefore = 720;
     public const int ChampionshipDefaultServerMinutesBefore = 30;

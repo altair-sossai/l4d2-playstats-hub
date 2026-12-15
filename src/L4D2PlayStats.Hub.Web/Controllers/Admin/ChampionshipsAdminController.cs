@@ -40,6 +40,7 @@ public class ChampionshipsAdminController(
     IChampionshipImageService imageService,
     IChampionshipJoinService joinService,
     IChampionshipBroadcastService broadcastService,
+    IChampionshipGameLinkService gameLinkService,
     IChampionshipStaffService staffService,
     IGameServerService gameServerService,
     ISiteClock siteClock,
@@ -469,6 +470,17 @@ public class ChampionshipsAdminController(
     public Task<IActionResult> EndGame(int id, int seriesId, int gameId, string? returnUrl, CancellationToken cancellationToken)
     {
         return Run(() => matchService.CloseAsync(gameId, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminGamesTab));
+    }
+
+    [HttpPost("{id:int}/series/{seriesId:int}/links")]
+    public Task<IActionResult> SaveLinks(int id, int seriesId, int[]? gameId, ChampionshipGameLinkType[]? type, string?[]? url, string? returnUrl, CancellationToken cancellationToken)
+    {
+        var games = gameId ?? [];
+        var types = type ?? [];
+        var urls = url ?? [];
+        var links = games.Select((game, index) => new ChampionshipGameLinkForm(game, index < types.Length ? types[index] : (ChampionshipGameLinkType)(-1), index < urls.Length ? urls[index] : null)).ToList();
+
+        return Run(() => gameLinkService.SaveAsync(seriesId, links, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminGamesTab));
     }
 
     [HttpPost("{id:int}/series/{seriesId:int}/proposals/{proposalId:int}/delete")]

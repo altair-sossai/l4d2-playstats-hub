@@ -285,7 +285,8 @@ public class ChampionshipResultBuilder(
             MatchId = game.MatchId,
             MatchUrl = game.MatchId == null ? null : MatchLinks.Page(game.MatchId.Value),
             ResultSource = game.ResultSource,
-            Notes = ResultTexts.OrNull(game.Notes)
+            Notes = ResultTexts.OrNull(game.Notes),
+            Links = [.. ChampionshipGameLinks.Ordered(game).Select(link => new ChampionshipGameLinkResult { Type = link.Type, Url = link.Url })]
         };
     }
 

@@ -1,0 +1,55 @@
+@model ChampionshipAdminModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var view = Model.Page;
+    var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Page));
+}
+
+@foreach (var series in Model.Series.Items.Where(series => series.HasTeams))
+{
+    <div class="modal fade" id="series-links-modal-@series.Id" tabindex="-1" role="dialog" aria-labelledby="series-links-title-@series.Id">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content gl-editor" data-max-links="@CoreConsts.ChampionshipMaxGameLinks" method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/links" data-confirm="@L["Save the links of the games of this series? They show on the page of the series."]">
+                <input type="hidden" name="returnUrl" value="@returnUrl">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="series-links-title-@series.Id">@L["Links of the games"] · @view.TeamName(series.TeamAId) × @view.TeamName(series.TeamBId)</h4>
+                </div>
+                <div class="modal-body">
+                    <p class="help-block">@L["Videos of the games on YouTube, Twitch or Kick, or a demo to download. Up to {0} links for each game. A line without an address is left out.", CoreConsts.ChampionshipMaxGameLinks]</p>
+                    @foreach (var game in series.Games.OrderBy(game => game.Number))
+                    {
+                        var links = ChampionshipGameLinks.Ordered(game);
+
+                        <div class="gl-game @(links.Count == 0 ? "gl-none" : null)" data-game-id="@game.Id">
+                            <p class="admin-section">@L["Game {0}", game.Number] · @(view.CampaignName(game.CampaignId) ?? "—")</p>
+                            <table class="table table-condensed gl-table">
+                                <tbody class="gl-rows">
+                                @foreach (var link in links)
+                                {
+                                    @await Html.PartialAsync("_GameLinkRow", (game.Id, (ChampionshipGameLinkType?)link.Type, link.Url))
+                                }
+                                </tbody>
+                            </table>
+                            <p class="help-block gl-empty">@L["No links for this game yet."]</p>
+                            <button type="button" class="btn btn-default btn-xs gl-add" disabled="@(links.Count >= CoreConsts.ChampionshipMaxGameLinks)">
+                                <span class="glyphicon glyphicon-plus"></span> @L["Add a link"]
+                            </button>
+                        </div>
+                    }
+                    <template class="gl-template">
+                        @await Html.PartialAsync("_GameLinkRow", (0, (ChampionshipGameLinkType?)null, (string?)null))
+                    </template>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

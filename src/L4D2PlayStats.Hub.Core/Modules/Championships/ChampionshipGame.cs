@@ -24,6 +24,7 @@ public class ChampionshipGame
     public DateTime? LastStatisticsAtUtc { get; set; }
     public int? UnlinkedMatchId { get; set; }
     public string? Notes { get; set; }
+    public List<ChampionshipGameLink> Links { get; set; } = [];
 
     public bool IsPlayed => Status == ChampionshipGameStatus.Played;
 

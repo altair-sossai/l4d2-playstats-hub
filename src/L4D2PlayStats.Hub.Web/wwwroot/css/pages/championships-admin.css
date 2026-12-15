@@ -185,3 +185,46 @@
 .championship-request.status-refused {
     opacity: .7;
 }
+
+.gl-game + .gl-game {
+    margin-top: 12px;
+}
+
+.gl-table {
+    margin-bottom: 6px;
+}
+
+    .gl-table > tbody > tr > td {
+        vertical-align: middle;
+        border-top: 0;
+        padding-left: 0;
+    }
+
+    .gl-table .gl-type {
+        width: 120px;
+    }
+
+    .gl-table .gl-actions {
+        width: 1%;
+        white-space: nowrap;
+        padding-right: 0;
+    }
+
+.gl-game .gl-empty {
+    display: none;
+    margin-bottom: 6px;
+}
+
+.gl-game.gl-none .gl-empty {
+    display: block;
+}
+
+.gl-game.gl-none .gl-table {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .gl-table .gl-type {
+        width: 96px;
+    }
+}

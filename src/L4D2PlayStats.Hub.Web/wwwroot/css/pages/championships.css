@@ -2446,6 +2446,24 @@ h2.championship-section-title {
     font-variant-numeric: tabular-nums;
 }
 
+.series-map-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.series-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+    .series-map-link .stream-icon {
+        width: 14px;
+        height: 14px;
+    }
+
 .series-maps-vetoes {
     display: flex;
     flex-wrap: wrap;
