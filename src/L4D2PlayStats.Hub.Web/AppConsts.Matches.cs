@@ -28,4 +28,12 @@ public static partial class AppConsts
     public const string ReplacementNotInHalfMessage = "The player is no longer in this round half. Reload the page and try again.";
     public const string ReplacementAlreadyInHalfMessage = "The chosen player is already in this round half, on the same side.";
     public const string ReplacementOtherTeamMessage = "The chosen player played this map for the other team.";
+
+    public const string MatchesAdminUrl = "/admin/matches";
+    public const string MatchDeletedTempData = "MatchDeleted";
+    public const string MatchDeletedMessage = "The match was deleted. The ranking is calculated again.";
+    public const string MapDeletedMessage = "The map was deleted. The match and the ranking are calculated again.";
+    public const string MatchDeletionNotFoundMessage = "The match was not found. Reload the page and try again.";
+    public const string MapDeletionNotFoundMessage = "The map was not found. Reload the page and try again.";
+    public const string MatchDeletionChampionshipMessage = "This match is the result of a championship game. In the administration of the championship, set that game to Not played yet or type its result, then delete the match.";
 }

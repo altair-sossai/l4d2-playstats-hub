@@ -1,6 +1,8 @@
 @using Microsoft.AspNetCore.Antiforgery
 @model StatisticsDetailsModel
 @inject IAntiforgery Antiforgery
+@inject ISettingsService Settings
+@inject L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts.IChampionshipQueryService ChampionshipQueries
 
 @{
     var campaign = Model.Match.Campaign ?? L["Campaign"].Value;
@@ -58,6 +60,13 @@
         @gameRound?.MapName
     </li>
 </ol>
+
+@if (Model.Administrator)
+{
+    var championshipLink = (await Settings.GetAsync<ModuleSettings>()).IsEnabled(HubModule.Championships) ? await ChampionshipQueries.MatchLinkAsync(match.Id, Context.RequestAborted) : null;
+
+    @await Html.PartialAsync("_MatchDelete", new MatchDeleteModel(match, match.Campaign ?? L["Custom campaign"].Value, Model.Card.MatchStart, Model.Statistics.Count, Model.Statistic, championshipLink))
+}
 
 <div class="maps">
     <div class="panel panel-default">

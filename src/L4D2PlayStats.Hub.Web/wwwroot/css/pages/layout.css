@@ -380,6 +380,41 @@ a, a:visited, a:hover, a:active {
     white-space: pre-line;
 }
 
+.match-admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.match-admin-toolbar form {
+    margin: 0;
+}
+
+.match-admin-toolbar .text-muted {
+    flex: 1 1 240px;
+    text-align: right;
+}
+
+.match-admin-toolbar .dropdown-menu > li > button {
+    display: block;
+    width: 100%;
+    padding: 3px 20px;
+    border: 0;
+    background: none;
+    color: inherit;
+    line-height: 1.42857143;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.match-admin-toolbar .dropdown-menu > li > button:hover,
+.match-admin-toolbar .dropdown-menu > li > button:focus {
+    background-color: rgba(128, 128, 128, 0.15);
+}
+
 .ban-scope {
     display: inline-block;
     margin: 1px 0;

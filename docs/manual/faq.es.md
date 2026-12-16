@@ -125,7 +125,7 @@ Es lo esperado: los rankings se calculan a partir de las partidas con los puntos
 Sí. La temporada actual conserva sus fechas; la nueva duración se aplica a partir de la siguiente.
 
 **¿Hay forma de eliminar una partida?**
-No. Una partida sale de los archivos de estadísticas. Para corregir un resultado equivocado, [edita el marcador del mapa](matches.es.md#editar-el-marcador-de-un-mapa).
+Sí. En la página de la partida, **Eliminar la partida** elimina todos sus mapas; en la página de un mapa, el menú **Eliminar** elimina solo ese mapa o la partida completa. La clasificación y los jugadores se recalculan, y no se puede deshacer. Una partida que es el resultado de un juego de campeonato debe salir del juego antes. Consulta [Eliminar un mapa o una partida](matches.es.md#eliminar-un-mapa-o-una-partida). Para corregir un resultado equivocado, [edita el marcador del mapa](matches.es.md#editar-el-marcador-de-un-mapa).
 
 **Entró un sustituto y el jugador que salió recibió un rage quit. ¿Se puede corregir?**
 Sí. En la página de cada mapa que jugó el jugador que salió, usa el lápiz junto a su nombre para poner al sustituto en su lugar. La partida y la clasificación se recalculan. Consulta [Cambiar un jugador](matches.es.md#cambiar-un-jugador).

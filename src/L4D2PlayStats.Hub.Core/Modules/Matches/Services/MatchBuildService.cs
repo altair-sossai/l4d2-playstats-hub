@@ -61,6 +61,77 @@ public class MatchBuildService(
         await championshipMatchService.SyncAsync(_built.Select(match => match.Id).Where(id => id > 0).ToList(), cancellationToken);
     }
 
+    // Deletes maps and rebuilds every match of the groups they were in: the rest of a match keeps its numbers, a match
+    // left without maps goes away, and the ranking, the players and the championships follow.
+    public async Task DeleteFilesAsync(IReadOnlyCollection<int> fileIds, CancellationToken cancellationToken = default)
+    {
+        var deleted = await dbContext.StatisticsFiles.Where(f => fileIds.Contains(f.Id)).ToListAsync(cancellationToken);
+        if (deleted.Count == 0)
+            return;
+
+        var gap = (await settingsService.GetAsync<RankingSettings>(cancellationToken)).MatchGap;
+        var matchIds = deleted.Where(f => f.MatchId != null).Select(f => f.MatchId!.Value).Distinct().ToList();
+
+        _touched.Clear();
+        _built.Clear();
+
+        var remaining = new List<(int GameServerId, int SeasonId, List<StatisticsFile> Files)>();
+
+        foreach (var scope in deleted.GroupBy(f => (f.GameServerId, f.SeasonId)))
+        {
+            var dates = await dbContext.StatisticsFiles
+                .Where(f => f.GameServerId == scope.Key.GameServerId && f.SeasonId == scope.Key.SeasonId)
+                .OrderBy(f => f.FileDate)
+                .Select(f => f.FileDate)
+                .ToListAsync(cancellationToken);
+
+            var clusters = scope.Select(file => FileClusters.Around(dates, file.FileDate, gap)!.Value).ToList();
+            var (start, end) = (clusters.Min(cluster => cluster.Start), clusters.Max(cluster => cluster.End));
+
+            var files = await dbContext.StatisticsFiles
+                .Where(f => f.GameServerId == scope.Key.GameServerId && f.SeasonId == scope.Key.SeasonId && f.FileDate >= start && f.FileDate <= end)
+                .OrderBy(f => f.FileDate)
+                .ToListAsync(cancellationToken);
+
+            remaining.Add((scope.Key.GameServerId, scope.Key.SeasonId, files.Except(deleted).ToList()));
+        }
+
+        var stillUsed = remaining.SelectMany(scope => scope.Files).Where(f => f.MatchId != null).Select(f => f.MatchId!.Value).ToHashSet();
+        var emptied = await dbContext.Matches.Include(m => m.Players).Where(m => matchIds.Contains(m.Id)).ToListAsync(cancellationToken);
+
+        foreach (var match in emptied.Where(match => !stillUsed.Contains(match.Id)))
+        {
+            _touched.UnionWith(match.Players.Select(p => p.CommunityId));
+            dbContext.Matches.Remove(match);
+        }
+
+        dbContext.StatisticsFiles.RemoveRange(deleted);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        foreach (var scope in remaining)
+        foreach (var cluster in FileClusters.Split(scope.Files, gap))
+        {
+            // A match split by the gap the deleted maps left belongs to the group rebuilt first; the later groups
+            // start their own matches instead of replacing it.
+            var claimed = _built.Select(match => match.Id).ToHashSet();
+
+            foreach (var file in cluster.Where(file => file.MatchId != null && claimed.Contains(file.MatchId.Value)))
+            {
+                file.MatchId = null;
+                file.Match = null;
+            }
+
+            await RebuildAsync(scope.GameServerId, scope.SeasonId, cluster, cancellationToken);
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        await playerRegistryService.RefreshAsync([.. _touched], cancellationToken);
+
+        hubState.DataChanged();
+
+        await championshipMatchService.SyncAsync(_built.Select(match => match.Id).Where(id => id > 0).ToList(), cancellationToken);
+    }
+
     public async Task<int> RebuildAllAsync(CancellationToken cancellationToken = default)
     {
         var scopes = await dbContext.StatisticsFiles

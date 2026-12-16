@@ -21,6 +21,8 @@
 
 <h4 class="text-center">@L["Last matches"]</h4>
 
+@await Html.PartialAsync("_MatchDeleted")
+
 @if (Model.HasPeriodChoices || Model.Servers.Count > 1)
 {
     <div class="match-filter text-right">

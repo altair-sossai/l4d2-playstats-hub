@@ -128,6 +128,59 @@ public class StatisticsService(
         }
     }
 
+    // Deletes one map of a match: the other maps are rebuilt into what is left of the match, and the ranking follows.
+    public async Task<MatchDeletionResult> DeleteFileAsync(int fileId, CancellationToken cancellationToken = default)
+    {
+        await using (await hubState.LockAsync(cancellationToken))
+        {
+            var file = await dbContext.StatisticsFiles.AsNoTracking().Select(f => new { f.Id, f.MatchId }).FirstOrDefaultAsync(f => f.Id == fileId, cancellationToken);
+            if (file == null)
+                return MatchDeletionResult.Failed(MatchDeletionError.NotFound);
+
+            if (file.MatchId != null && await InChampionshipAsync(file.MatchId.Value, cancellationToken))
+                return MatchDeletionResult.Failed(MatchDeletionError.ChampionshipGame);
+
+            await matchBuildService.DeleteFilesAsync([file.Id], cancellationToken);
+
+            var left = file.MatchId != null && await dbContext.Matches.AnyAsync(m => m.Id == file.MatchId, cancellationToken);
+
+            return new MatchDeletionResult(null, left ? file.MatchId : null);
+        }
+    }
+
+    // Deletes every map of a match, so it leaves the ranking, the players and the list of matches.
+    public async Task<MatchDeletionResult> DeleteMatchAsync(int matchId, CancellationToken cancellationToken = default)
+    {
+        await using (await hubState.LockAsync(cancellationToken))
+        {
+            if (!await dbContext.Matches.AnyAsync(m => m.Id == matchId, cancellationToken))
+                return MatchDeletionResult.Failed(MatchDeletionError.NotFound);
+
+            if (await InChampionshipAsync(matchId, cancellationToken))
+                return MatchDeletionResult.Failed(MatchDeletionError.ChampionshipGame);
+
+            var fileIds = await dbContext.StatisticsFiles.Where(f => f.MatchId == matchId).Select(f => f.Id).ToListAsync(cancellationToken);
+
+            await matchBuildService.DeleteFilesAsync(fileIds, cancellationToken);
+
+            // A match always has its maps; this only covers one that lost them some other way.
+            if (await dbContext.Matches.FirstOrDefaultAsync(m => m.Id == matchId, cancellationToken) is { } orphan)
+            {
+                dbContext.Matches.Remove(orphan);
+                await dbContext.SaveChangesAsync(cancellationToken);
+                hubState.DataChanged();
+            }
+
+            return new MatchDeletionResult(null);
+        }
+    }
+
+    // The result of a championship game comes from its match: the administration clears it in the championship first.
+    private Task<bool> InChampionshipAsync(int matchId, CancellationToken cancellationToken)
+    {
+        return dbContext.ChampionshipGames.AnyAsync(game => game.MatchId == matchId, cancellationToken);
+    }
+
     // The files keep the in-game name, so the one the player last used on the servers comes first.
     private async Task<string?> ReplacementNameAsync(long replacement, string? replacementName, CancellationToken cancellationToken)
     {

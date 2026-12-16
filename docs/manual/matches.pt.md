@@ -13,6 +13,7 @@ Toda partida jogada nos seus servidores de jogo tem uma página com as equipes, 
 - [Estatísticas do mapa](#estatísticas-do-mapa)
 - [Editando o placar de um mapa](#editando-o-placar-de-um-mapa)
 - [Trocando um jogador](#trocando-um-jogador)
+- [Excluindo um mapa ou uma partida](#excluindo-um-mapa-ou-uma-partida)
 - [Como os arquivos viram partidas](#como-os-arquivos-viram-partidas)
 - [Partidas competitivas e casuais](#partidas-competitivas-e-casuais)
 - [Reconstruindo as partidas](#reconstruindo-as-partidas)
@@ -72,6 +73,19 @@ Um administrador corrige isso na página do mapa. Cada sobrevivente e cada infec
 A troca é recusada quando o novo jogador já está naquela metade, no mesmo lado, ou jogou o mapa pela outra equipe.
 
 Por exemplo, se A foi sobrevivente na primeira metade do primeiro mapa e B jogou o resto da partida, o lápis ao lado de A na primeira metade daquele mapa, escolhendo B, dá a B o resultado da partida e tira o rage quit de A. B também fica com os números que A fez naquela metade.
+
+## Excluindo um mapa ou uma partida
+
+Um administrador pode excluir o que não deve contar, como uma partida de teste ou um mapa jogado com bots. O botão vermelho no topo da página faz isso:
+
+- na página de uma partida, **Excluir a partida** exclui todos os mapas da partida;
+- na página de um mapa, o menu **Excluir** tem **Este mapa**, que exclui só aquele mapa, e **A partida inteira**.
+
+Uma janela diz o que é excluído e pede confirmação. Os arquivos de estatísticas daqueles mapas são excluídos e o site reconstrói as partidas em volta deles, então o ranking, as páginas dos jogadores, a experiência e as estrelas deixam de contá-los. Quando não sobra nenhum mapa de uma partida, ela sai da lista. Excluir um mapa no meio de uma campanha divide a partida em duas, porque os mapas que sobram não estão mais em sequência (veja [Como os arquivos viram partidas](#como-os-arquivos-viram-partidas)).
+
+Uma partida que é o resultado de um jogo de [campeonato](championships.pt.md) não pode ser excluída: o botão fica desativado e diz qual é o jogo. Na administração do campeonato, mude esse jogo para **Ainda não disputado** ou digite o resultado dele e depois exclua a partida.
+
+Não dá para desfazer uma exclusão; só um [backup](backups-and-updates.pt.md#restaurando) feito antes dela traz os arquivos de volta. Uma punição dada por uma partida excluída continua valendo, sem o link para a partida. As skins já compradas ficam com o jogador; as estrelas dele diminuem e nunca ficam abaixo de zero.
 
 ## Como os arquivos viram partidas
 

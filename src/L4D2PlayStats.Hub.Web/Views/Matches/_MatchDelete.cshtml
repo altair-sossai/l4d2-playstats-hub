@@ -1,0 +1,45 @@
+@model MatchDeleteModel
+@{
+    var match = Model.Match;
+    var when = Model.Start.ToString("g");
+    var matchText = L["Delete the match on {0}, played on {1}, with its {2} maps? Its statistics leave the ranking, the pages of the players and the stars of the skins.\nThis cannot be undone.", Model.Campaign, when, Model.MapCount].Value;
+}
+<div class="match-admin-toolbar">
+    @if (Model.Championship != null)
+    {
+        <span class="text-muted small">@L["This match is the result of game {0} of a series of {1}. In the administration of the championship, set that game to Not played yet or type its result, then delete the match.", Model.Championship.GameNumber, Model.Championship.Championship]</span>
+        <button type="button" class="btn btn-danger btn-sm" disabled>
+            <span class="glyphicon glyphicon-trash"></span> @L["Delete"]
+        </button>
+    }
+    else if (Model.Map == null)
+    {
+        <form method="post" asp-antiforgery="true" action="@AppConsts.MatchesAdminUrl/@match.Id/delete" data-confirm="@matchText" data-confirm-title="@L["Delete the whole match"]" data-confirm-ok="@L["Delete the match"]" data-confirm-danger>
+            <button type="submit" class="btn btn-danger btn-sm">
+                <span class="glyphicon glyphicon-trash"></span> @L["Delete the match"]
+            </button>
+        </form>
+    }
+    else
+    {
+        <form id="match-delete-map-form" method="post" asp-antiforgery="true" action="@AppConsts.MatchesAdminUrl/@match.Id/maps/@Model.Map.FileId/delete"></form>
+        <form id="match-delete-form" method="post" asp-antiforgery="true" action="@AppConsts.MatchesAdminUrl/@match.Id/delete"></form>
+        <div class="dropdown">
+            <button class="btn btn-danger btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span class="glyphicon glyphicon-trash"></span> @L["Delete"] <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right">
+                <li>
+                    <button type="submit" form="match-delete-map-form" data-confirm="@L["Delete the map {0} of the match on {1}, played on {2}? Its statistics leave the ranking, the pages of the players and the stars of the skins, and the match is calculated again with the other maps.\nA map in the middle of the campaign splits the match in two: the maps before it and the maps after it become separate matches.\nThis cannot be undone.", Model.MapName ?? L["Map"].Value, Model.Campaign, when]" data-confirm-title="@L["Delete this map"]" data-confirm-ok="@L["Delete the map"]" data-confirm-danger>
+                        @L["This map"]
+                    </button>
+                </li>
+                <li>
+                    <button type="submit" form="match-delete-form" data-confirm="@matchText" data-confirm-title="@L["Delete the whole match"]" data-confirm-ok="@L["Delete the match"]" data-confirm-danger>
+                        @L["The whole match"]
+                    </button>
+                </li>
+            </ul>
+        </div>
+    }
+</div>

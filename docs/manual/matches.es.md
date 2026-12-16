@@ -13,6 +13,7 @@ Cada partida jugada en tus servidores de juego tiene una página con los equipos
 - [Estadísticas de un mapa](#estadísticas-de-un-mapa)
 - [Editar el marcador de un mapa](#editar-el-marcador-de-un-mapa)
 - [Cambiar un jugador](#cambiar-un-jugador)
+- [Eliminar un mapa o una partida](#eliminar-un-mapa-o-una-partida)
 - [Cómo los archivos se convierten en partidas](#cómo-los-archivos-se-convierten-en-partidas)
 - [Partidas competitivas y casuales](#partidas-competitivas-y-casuales)
 - [Reconstruir las partidas](#reconstruir-las-partidas)
@@ -72,6 +73,19 @@ Un administrador lo corrige en la página del mapa. Cada superviviente y cada in
 El cambio se rechaza cuando el nuevo jugador ya está en esa mitad, en el mismo lado, o jugó el mapa por el otro equipo.
 
 Por ejemplo, si A fue superviviente en la primera mitad del primer mapa y B jugó el resto de la partida, el lápiz junto a A en la primera mitad de ese mapa, eligiendo a B, le da a B el resultado de la partida y le quita el rage quit a A. B también se queda con los números que A hizo en esa mitad.
+
+## Eliminar un mapa o una partida
+
+Un administrador puede eliminar lo que no debe contar, como una partida de prueba o un mapa jugado con bots. El botón rojo en la parte superior de la página lo hace:
+
+- en la página de una partida, **Eliminar la partida** elimina todos los mapas de la partida;
+- en la página de un mapa, el menú **Eliminar** tiene **Este mapa**, que elimina solo ese mapa, y **La partida completa**.
+
+Una ventana dice lo que se elimina y pide confirmación. Los archivos de estadísticas de esos mapas se eliminan y el sitio reconstruye las partidas alrededor de ellos, así que la clasificación, las páginas de los jugadores, la experiencia y las estrellas dejan de contarlos. Cuando no queda ningún mapa de una partida, la partida sale de la lista. Eliminar un mapa en medio de una campaña divide la partida en dos, porque los mapas que quedan ya no están en orden (consulta [Cómo los archivos se convierten en partidas](#cómo-los-archivos-se-convierten-en-partidas)).
+
+Una partida que es el resultado de un juego de [campeonato](championships.es.md) no se puede eliminar: el botón queda desactivado y dice qué juego es. En la administración del campeonato, cambia ese juego a **Aún no jugado** o escribe su resultado y luego elimina la partida.
+
+Una eliminación no se puede deshacer; solo un [backup](backups-and-updates.es.md#restaurar) hecho antes de ella trae los archivos de vuelta. Una sanción dada por una partida eliminada sigue vigente, sin el enlace a la partida. Las skins ya compradas se quedan con el jugador; sus estrellas bajan y nunca quedan por debajo de cero.
 
 ## Cómo los archivos se convierten en partidas
 

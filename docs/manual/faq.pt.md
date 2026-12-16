@@ -125,7 +125,7 @@ As regras valem para os arquivos novos. Use **Reprocessar todas as partidas** na
 Sim. A temporada atual mantém as datas dela; a nova duração vale a partir da próxima.
 
 **Tem como remover uma partida?**
-Não. Uma partida vem dos arquivos de estatísticas. Para corrigir um resultado errado, [edite o placar do mapa](matches.pt.md#editando-o-placar-de-um-mapa).
+Sim. Na página da partida, **Excluir a partida** exclui todos os mapas dela; na página de um mapa, o menu **Excluir** exclui só aquele mapa ou a partida inteira. O ranking e os jogadores são recalculados, e não dá para desfazer. Uma partida que é o resultado de um jogo de campeonato precisa sair do jogo antes. Veja [Excluindo um mapa ou uma partida](matches.pt.md#excluindo-um-mapa-ou-uma-partida). Para corrigir um resultado errado, [edite o placar do mapa](matches.pt.md#editando-o-placar-de-um-mapa).
 
 **Um substituto entrou e o jogador que saiu levou rage quit. Dá para corrigir?**
 Sim. Na página de cada mapa que o jogador que saiu jogou, use o lápis ao lado do nome dele para colocar o substituto no lugar. A partida e o ranking são recalculados. Veja [Trocando um jogador](matches.pt.md#trocando-um-jogador).

@@ -62,6 +62,13 @@
     </div>
 }
 
+@await Html.PartialAsync("_MatchDeleted")
+
+@if (Model.Administrator)
+{
+    @await Html.PartialAsync("_MatchDelete", new MatchDeleteModel(match, campaignName, Model.Card.MatchStart, Model.Statistics.Count, null, championshipLink))
+}
+
 <div class="match">
     @await Html.PartialAsync("_Match", Model.Card)
 </div>

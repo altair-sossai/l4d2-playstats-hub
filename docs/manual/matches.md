@@ -13,6 +13,7 @@ Every match played on your game servers has a page with the teams, the score of 
 - [Map statistics](#map-statistics)
 - [Editing the score of a map](#editing-the-score-of-a-map)
 - [Replacing a player](#replacing-a-player)
+- [Deleting a map or a match](#deleting-a-map-or-a-match)
 - [How files become matches](#how-files-become-matches)
 - [Competitive and casual matches](#competitive-and-casual-matches)
 - [Rebuilding the matches](#rebuilding-the-matches)
@@ -72,6 +73,19 @@ An administrator fixes this on the page of the map. Each survivor and each infec
 A replacement is refused when the new player is already in that round half on the same side, or played the map for the other team.
 
 For example, if A was a survivor in the first half of the first map and B played the rest of the match, the pencil next to A in the first half of that map, choosing B, gives B the result of the match and takes the rage quit away from A. B also takes the numbers A made in that half.
+
+## Deleting a map or a match
+
+An administrator can delete what should not count, such as a test match or a map played with bots. The red button at the top of the page does it:
+
+- on the page of a match, **Delete the match** deletes every map of the match;
+- on the page of a map, the **Delete** menu has **This map**, which deletes only that map, and **The whole match**.
+
+A window says what is deleted and asks for confirmation. The statistics files of those maps are deleted and the site rebuilds the matches around them, so the ranking, the pages of the players, the experience and the stars no longer count them. When no map of a match is left, the match leaves the list. Deleting a map in the middle of a campaign splits the match in two, because the maps left are no longer in order (see [How files become matches](#how-files-become-matches)).
+
+A match that is the result of a [championship](championships.md) game cannot be deleted: the button is disabled and says which game it is. In the administration of the championship, set that game to **Not played yet** or type its result, then delete the match.
+
+A deletion cannot be undone; only a [backup](backups-and-updates.md#restoring) taken before it brings the files back. A punishment given for a deleted match stays, without the link to the match. Skins already bought stay with the player; their stars go down and never below zero.
 
 ## How files become matches
 

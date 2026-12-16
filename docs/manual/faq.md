@@ -125,7 +125,7 @@ That is expected: rankings are calculated from the matches with the current poin
 Yes. The current season keeps its dates; the new length applies from the next one.
 
 **Is there a way to remove a match?**
-No. A match comes from the statistics files. To fix a wrong result, [edit the score of the map](matches.md#editing-the-score-of-a-map).
+Yes. On the page of the match, **Delete the match** deletes every map of it; on the page of a map, the **Delete** menu deletes only that map or the whole match. The ranking and the players are recalculated, and it cannot be undone. A match that is the result of a championship game must be taken out of the game first. See [Deleting a map or a match](matches.md#deleting-a-map-or-a-match). To fix a wrong result instead, [edit the score of the map](matches.md#editing-the-score-of-a-map).
 
 **A substitute came in and the player who left got a rage quit. Can I fix it?**
 Yes. On the page of each map the player who left played, use the pencil next to their name to put the substitute in their place. The match and the ranking are recalculated. See [Replacing a player](matches.md#replacing-a-player).

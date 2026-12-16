@@ -83,7 +83,7 @@ O ranking da temporada atual abre o site: posição, patente, experiência, vit�
   - **Dentro do jogo**: o `!ranking` abre o ranking no navegador do próprio jogo.
 - **Administradores**
   - Decidem quais modos de jogo contam, quais mapas formam uma campanha, quantos pontos cada resultado dá e quanto dura uma temporada.
-  - Punem um jogador com uma data que vale na temporada, no ano e em todo o período, editam o placar de um mapa, trocam um jogador em uma partida e reconstroem todas as partidas a partir dos arquivos guardados.
+  - Punem um jogador com uma data que vale na temporada, no ano e em todo o período, editam o placar de um mapa, trocam um jogador em uma partida, excluem um mapa ou uma partida inteira e reconstroem todas as partidas a partir dos arquivos guardados.
 
 ![Uma partida, com as equipes e o resultado de cada mapa](images/pt/match.webp)
 
