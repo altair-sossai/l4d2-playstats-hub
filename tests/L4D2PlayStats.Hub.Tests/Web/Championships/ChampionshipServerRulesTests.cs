@@ -38,19 +38,17 @@ public class ChampionshipServerRulesTests
         var (reserved, other) = await ServersAsync(factory);
         var setup = await SetupAsync(factory, DateTime.UtcNow.AddMinutes(10));
 
-        await ServerAsync(factory, setup.Championship, form =>
-        {
-            form.ServerId = reserved.Server.Id;
-            form.AntiCheatRequired = true;
-        });
+        await ServerAsync(factory, setup.Championship, form => form.ServerId = reserved.Server.Id);
+        await AntiCheatAsync(factory, setup.Championship, true);
 
         using var admin = factory.Client(HubWebFactory.Administrator);
         var url = $"/admin/championships/{setup.Championship}";
 
-        var added = await HubWebFactory.PostFormAsync(admin, $"{url}?tab=server", $"{url}/anti-cheat", new Dictionary<string, string> { ["player"] = Exempt.ToString() });
+        var added = await HubWebFactory.PostFormAsync(admin, $"{url}?tab=anti-cheat", $"{url}/anti-cheat", new Dictionary<string, string> { ["player"] = Exempt.ToString() });
 
         Assert.AreEqual(HttpStatusCode.Redirect, added.StatusCode);
-        Assert.Contains(Exempt.ToString(), await admin.GetStringAsync($"{url}?tab=server"));
+        Assert.EndsWith("tab=anti-cheat", added.Headers.Location!.ToString());
+        Assert.Contains(Exempt.ToString(), await admin.GetStringAsync($"{url}?tab=anti-cheat"));
 
         using var reservedServer = factory.ServerClient(reserved);
         using var otherServer = factory.ServerClient(other);
@@ -64,7 +62,7 @@ public class ChampionshipServerRulesTests
 
         var exemption = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipAntiCheatExemptions.SingleAsync());
 
-        await HubWebFactory.PostFormAsync(admin, $"{url}?tab=server", $"{url}/anti-cheat/{exemption.Id}/delete", []);
+        await HubWebFactory.PostFormAsync(admin, $"{url}?tab=anti-cheat", $"{url}/anti-cheat/{exemption.Id}/delete", []);
 
         snapshot = await JsonAsync(reservedServer, AntiCheatApi);
 
@@ -76,7 +74,7 @@ public class ChampionshipServerRulesTests
         Assert.AreEqual("""{"mode":null,"whitelist":[],"required":[]}""", await reservedServer.GetStringAsync(AntiCheatApi));
 
         await ScheduleAsync(factory, setup.Series, DateTime.UtcNow);
-        await ServerAsync(factory, setup.Championship, form => form.ServerId = reserved.Server.Id);
+        await AntiCheatAsync(factory, setup.Championship, false);
 
         Assert.AreEqual("""{"mode":null,"whitelist":[],"required":[]}""", await reservedServer.GetStringAsync(AntiCheatApi));
 
@@ -420,11 +418,16 @@ public class ChampionshipServerRulesTests
 
         response = await HubWebFactory.PostFormAsync(admin, $"{url}?tab=server", $"{url}/server", new Dictionary<string, string>
         {
-            ["ServerId"] = reserved.Server.Id.ToString(), ["MinutesBefore"] = "45", ["HoursAfter"] = "99", ["AntiCheatRequired"] = "true", ["CloseSiteChat"] = "false", ["RestrictAccess"] = "true"
+            ["ServerId"] = reserved.Server.Id.ToString(), ["MinutesBefore"] = "45", ["HoursAfter"] = "99", ["CloseSiteChat"] = "false", ["RestrictAccess"] = "true", ["TeamTagNames"] = "true", ["TeamTagMinutesBefore"] = "20"
         });
 
         Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
         Assert.EndsWith("tab=server", response.Headers.Location!.ToString());
+
+        response = await HubWebFactory.PostFormAsync(admin, $"{url}?tab=anti-cheat", $"{url}/anti-cheat/required", new Dictionary<string, string> { ["required"] = "true" });
+
+        Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.EndsWith("tab=anti-cheat", response.Headers.Location!.ToString());
 
         var championship = await ChampionshipWeb.LoadAsync(factory, setup.Championship);
 
@@ -435,6 +438,8 @@ public class ChampionshipServerRulesTests
         Assert.IsTrue(championship.AntiCheatRequired);
         Assert.IsFalse(championship.CloseSiteChat);
         Assert.IsTrue(championship.RestrictServerAccess);
+        Assert.IsTrue(championship.TeamTagNames);
+        Assert.AreEqual(20, championship.TeamTagMinutesBefore);
         Assert.AreEqual(ChampionshipStatus.Running, championship.Status);
 
         await HubWebFactory.PostMultipartAsync(admin, $"{url}?tab=settings", url, [("Name", "Copa do Servidor"), ("PlayersPerGame", "4"), ("RosterSize", "4"), ("status", nameof(ChampionshipStatus.Running))]);
@@ -444,11 +449,15 @@ public class ChampionshipServerRulesTests
         Assert.AreEqual(reserved.Server.Id, championship.ServerId);
         Assert.IsTrue(championship.AntiCheatRequired);
         Assert.IsTrue(championship.RestrictServerAccess);
+        Assert.IsTrue(championship.TeamTagNames);
 
         var missing = await HubWebFactory.PostFormAsync(admin, $"{url}?tab=server", $"{url}/server", new Dictionary<string, string> { ["ServerId"] = "999" });
 
         Assert.Contains("The game server was not found.", await admin.GetStringAsync(missing.Headers.Location!.ToString()));
-        Assert.Contains("Saved the settings of the server", await HistoryAsync(factory, setup.Championship));
+        var history = await HistoryAsync(factory, setup.Championship);
+
+        Assert.Contains("Saved the settings of the server", history);
+        Assert.Contains("Made the Anti-Cheat mandatory", history);
     }
 
     private static async Task<(GameServerCredentials, GameServerCredentials)> ServersAsync(HubWebFactory factory)
@@ -508,6 +517,11 @@ public class ChampionshipServerRulesTests
             await services.GetRequiredService<IChampionshipService>().UpdateAsync(championshipId, form, HubWebFactory.Administrator);
             await services.GetRequiredService<IChampionshipMatchService>().RecheckAsync(championshipId);
         });
+    }
+
+    private static Task AntiCheatAsync(HubWebFactory factory, int championshipId, bool required)
+    {
+        return factory.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateAntiCheatAsync(championshipId, required, HubWebFactory.Administrator));
     }
 
     private static Task ServerAsync(HubWebFactory factory, int championshipId, Action<ChampionshipServerForm> change)

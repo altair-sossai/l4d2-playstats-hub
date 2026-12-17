@@ -146,13 +146,30 @@ public class ChampionshipTagNameTests
 
         var setup = await SetupAsync(hub);
 
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateAsync(setup.ChampionshipId, new ChampionshipSettingsForm { Name = "Cup", TeamTagNames = true, TeamTagMinutesBefore = 100000, TeamTagHoursAfter = -5 }, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateServerAsync(setup.ChampionshipId, new ChampionshipServerForm { TeamTagNames = true, TeamTagMinutesBefore = 100000, TeamTagHoursAfter = -5 }, Admin));
 
         var championship = await LoadAsync(hub, setup.ChampionshipId);
 
         Assert.IsTrue(championship.TeamTagNames);
         Assert.AreEqual(AppConsts.ChampionshipMaxTeamTagMinutesBefore, championship.TeamTagMinutesBefore);
         Assert.AreEqual(0, championship.TeamTagHoursAfter);
+    }
+
+    [TestMethod]
+    public async Task SavingTheSettingsKeepsTheTagOfTheTeamInTheNames()
+    {
+        using var hub = new TestHub();
+
+        var setup = await SetupAsync(hub);
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateAsync(setup.ChampionshipId, new ChampionshipSettingsForm { Name = "Renamed cup" }, Admin));
+
+        var championship = await LoadAsync(hub, setup.ChampionshipId);
+
+        Assert.AreEqual("Renamed cup", championship.Name);
+        Assert.IsTrue(championship.TeamTagNames);
+        Assert.AreEqual(30, championship.TeamTagMinutesBefore);
+        Assert.AreEqual(3, championship.TeamTagHoursAfter);
     }
 
     private static async Task<(int ChampionshipId, int SeriesId, int TeamAId)> SetupAsync(TestHub hub, bool enabled = true)
@@ -182,7 +199,7 @@ public class ChampionshipTagNameTests
 
     private static Task UpdateChampionshipAsync(TestHub hub, int championshipId, bool enabled)
     {
-        return hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateAsync(championshipId, new ChampionshipSettingsForm { Name = "Cup", TeamTagNames = enabled, TeamTagMinutesBefore = 30, TeamTagHoursAfter = 3 }, Admin));
+        return hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateServerAsync(championshipId, new ChampionshipServerForm { TeamTagNames = enabled, TeamTagMinutesBefore = 30, TeamTagHoursAfter = 3 }, Admin));
     }
 
     private static Task ScheduleAsync(TestHub hub, int seriesId, DateTime utc)

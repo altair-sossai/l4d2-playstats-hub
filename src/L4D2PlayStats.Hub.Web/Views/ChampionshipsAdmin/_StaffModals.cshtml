@@ -2,7 +2,7 @@
 @using L4D2PlayStats.Hub.Core.Modules.Championships.Enums
 @{
     var view = Model.Page;
-    var returnUrl = AdminListUrls.TabPage(Model.Url, AppConsts.ChampionshipAdminServerTab, AppConsts.ChampionshipStaffPageQuery, Model.Staff.Page);
+    var returnUrl = AdminListUrls.TabPage(Model.Url, AppConsts.ChampionshipAdminStaffTab, AppConsts.ChampionshipStaffPageQuery, Model.Staff.Page);
     var roles = Enum.GetValues<ChampionshipStaffRole>();
 }
 

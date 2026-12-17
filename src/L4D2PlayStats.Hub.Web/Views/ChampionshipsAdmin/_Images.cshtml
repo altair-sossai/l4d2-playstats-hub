@@ -1,0 +1,89 @@
+@model ChampionshipAdminModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var championship = Model.Championship;
+    var imageTypes = string.Join(",", AppConsts.LogoContentTypes.Keys);
+    var imageMegabytes = AppConsts.ChampionshipImageMaxBytes / AppConsts.BytesPerMegabyte;
+    var bannerUrl = ChampionshipUrls.Image(championship.Id, championship.BannerImage);
+    var logoUrl = ChampionshipUrls.Image(championship.Id, championship.LogoImage);
+    var gallery = championship.Gallery;
+}
+
+<div class="panel panel-default championship-images-panel">
+    <div class="panel-heading">
+        <h3 class="panel-title"><span class="glyphicon glyphicon-picture"></span> @L["Images"] @FieldHelp.Tip(L["Shown on the public page of the championship. Choose a file only to change it: saving without a file keeps the current image."])</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-5 form-group">
+                <label for="Banner">@L["Banner"]</label>
+                <div class="championship-image-preview championship-image-banner">
+                    @if (bannerUrl != null)
+                    {
+                        <img src="@bannerUrl" alt="@L["Banner"]">
+                    }
+                    else
+                    {
+                        <span class="text-muted">@L["No banner yet: the page shows a colored background."]</span>
+                    }
+                </div>
+                <input type="file" id="Banner" name="Banner" accept="@imageTypes">
+                <span class="help-block">@L["A wide image, such as 1920 × 600, shown at the top of the page and on the card of the championship. PNG, JPG, WEBP or GIF, up to {0} MB.", imageMegabytes]</span>
+                @if (bannerUrl != null)
+                {
+                    <div class="checkbox">
+                        <label for="RemoveBanner">
+                            <input type="checkbox" id="RemoveBanner" name="RemoveBanner" value="true">
+                            @L["Remove the banner"]
+                        </label>
+                    </div>
+                }
+            </div>
+            <div class="col-md-3 form-group">
+                <label for="Logo">@L["Logo"]</label>
+                <div class="championship-image-preview championship-image-logo">
+                    @if (logoUrl != null)
+                    {
+                        <img src="@logoUrl" alt="@L["Logo"]">
+                    }
+                    else
+                    {
+                        <span class="text-muted">@L["No logo yet: the page shows the initials."]</span>
+                    }
+                </div>
+                <input type="file" id="Logo" name="Logo" accept="@imageTypes">
+                <span class="help-block">@L["A square image, such as 512 × 512. PNG, JPG, WEBP or GIF, up to {0} MB.", imageMegabytes]</span>
+                @if (logoUrl != null)
+                {
+                    <div class="checkbox">
+                        <label for="RemoveLogo">
+                            <input type="checkbox" id="RemoveLogo" name="RemoveLogo" value="true">
+                            @L["Remove the logo"]
+                        </label>
+                    </div>
+                }
+            </div>
+            <div class="col-md-4 form-group">
+                <label for="Gallery">@L["Gallery"] <small class="text-muted">@L["{0} of {1}", gallery.Count, CoreConsts.ChampionshipGalleryMaxImages]</small></label>
+                @if (gallery.Count > 0)
+                {
+                    <div class="championship-image-gallery">
+                        @foreach (var image in gallery)
+                        {
+                            <label class="championship-image-thumb" title="@L["Remove this image"]">
+                                <img src="@ChampionshipUrls.Image(championship.Id, image)" alt="">
+                                <span class="checkbox-inline"><input type="checkbox" name="RemoveGallery" value="@image"> @L["Remove"]</span>
+                            </label>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">@L["No images yet."]</p>
+                }
+                <input type="file" id="Gallery" name="Gallery" accept="@imageTypes" multiple disabled="@(gallery.Count >= CoreConsts.ChampionshipGalleryMaxImages)">
+                <span class="help-block">@L["Photos and art of the championship, shown at the end of the page. Choose one or more files, up to {0} images of {1} MB each.", CoreConsts.ChampionshipGalleryMaxImages, imageMegabytes]</span>
+            </div>
+        </div>
+    </div>
+</div>

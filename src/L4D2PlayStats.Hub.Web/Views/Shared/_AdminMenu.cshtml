@@ -23,18 +23,24 @@
     if (modules.IsEnabled(HubModule.LiveServer))
         servers.Add((AppConsts.PlayerConnectionsUrl, L["Player connections"].Value, L["Player connections"].Value, "transfer"));
 
-    servers.Add((AppConsts.ForcedNamesUrl, L["Forced names"].Value, L["Forced names"].Value, "tag"));
-
-    if (modules.IsEnabled(HubModule.StreamChannels))
-        servers.Add((AppConsts.StreamChannelsAdminUrl, L["Streaming channels"].Value, L["Streaming channels"].Value, "facetime-video"));
-
-    servers.Add((AppConsts.BansAdminUrl, L["Bans"].Value, L["Bans"].Value, "~/imgs/menu/bans.svg"));
+    var moderation = new List<(string Url, string Title, string Page, string Icon)>
+    {
+        (AppConsts.BansAdminUrl, L["Bans"].Value, L["Bans"].Value, "~/imgs/menu/bans.svg")
+    };
 
     if (modules.IsEnabled(HubModule.BanRequests))
-        servers.Add((AppConsts.BanReportsAdminUrl, L["Ban requests"].Value, L["Ban requests"].Value, "inbox"));
+        moderation.Add((AppConsts.BanReportsAdminUrl, L["Ban requests"].Value, L["Ban requests"].Value, "inbox"));
+
+    if (modules.IsEnabled(HubModule.Ranking))
+        moderation.Add((AppConsts.PunishmentsAdminUrl, L["Punishments"].Value, L["Punishments"].Value, "minus-sign"));
 
     if (modules.IsEnabled(HubModule.SiteChat))
-        servers.Add((AppConsts.SiteChatAdminUrl, L["Site chat"].Value, L["Site chat"].Value, "~/imgs/menu/chat-bans.svg"));
+        moderation.Add((AppConsts.SiteChatAdminUrl, L["Site chat"].Value, L["Site chat"].Value, "~/imgs/menu/chat-bans.svg"));
+
+    moderation.Add((AppConsts.ForcedNamesUrl, L["Forced names"].Value, L["Forced names"].Value, "tag"));
+
+    if (modules.IsEnabled(HubModule.StreamChannels))
+        moderation.Add((AppConsts.StreamChannelsAdminUrl, L["Streaming channels"].Value, L["Streaming channels"].Value, "facetime-video"));
 
     var ranking = new List<(string Url, string Title, string Page, string Icon)>
     {
@@ -42,9 +48,6 @@
         (AppConsts.AdminCampaignsUrl, L["Campaigns"].Value, L["Campaigns"].Value, "map-marker"),
         (AppConsts.AdminPatentsUrl, L["Patents"].Value, L["Patents"].Value, "star")
     };
-
-    if (modules.IsEnabled(HubModule.Ranking))
-        ranking.Add((AppConsts.PunishmentsAdminUrl, L["Punishments"].Value, L["Punishments"].Value, "minus-sign"));
 
     if (modules.IsEnabled(HubModule.CommunityRanking))
         ranking.Add((AppConsts.AdminCommunityUrl, L["Community ranking"].Value, L["Community ranking"].Value, "thumbs-up"));
@@ -73,6 +76,7 @@
     {
         (Title: L["Site"].Value, Items: site),
         (Title: L["Game servers"].Value, Items: servers),
+        (Title: L["Moderation"].Value, Items: moderation),
         (Title: L["Ranking"].Value, Items: ranking),
         (Title: L["Championships"].Value, Items: championships),
         (Title: L["Skin shop"].Value, Items: skins),

@@ -876,7 +876,7 @@
   "Only the participants can join the server": "Solo los participantes pueden entrar al servidor",
   "Whoever is not a player of the two teams nor in the staff of the championship is kicked from the server.": "Quien no es jugador de los dos equipos ni del equipo del campeonato es expulsado del servidor.",
   "Access to the server": "Acceso al servidor",
-  "The players of both teams of the series and the people of the staff below can join the server. Anyone else is kicked with a short message saying that the server is reserved for the championship game, including whoever was already on it when the rules started.\nIt needs the l4d2_championship_access plugin on the game server. When the site does not answer, nobody is kicked.": "Los jugadores de los dos equipos de la serie y las personas del equipo de abajo pueden entrar al servidor. Cualquier otra persona es expulsada con un mensaje corto que dice que el servidor está reservado para el partido del campeonato, incluso quien ya estaba en él cuando empezaron las reglas.\nNecesita el plugin l4d2_championship_access en el servidor de juego. Cuando el sitio no responde, nadie es expulsado.",
+  "The players of both teams of the series and the people on the Staff tab can join the server. Anyone else is kicked with a short message saying that the server is reserved for the championship game, including whoever was already on it when the rules started.\nIt needs the l4d2_championship_access plugin on the game server. When the site does not answer, nobody is kicked.": "Los jugadores de los dos equipos de la serie y las personas de la pestaña Equipo pueden entrar al servidor. Cualquier otra persona es expulsada con un mensaje corto que dice que el servidor está reservado para el partido del campeonato, incluso quien ya estaba en él cuando empezaron las reglas.\nNecesita el plugin l4d2_championship_access en el servidor de juego. Cuando el sitio no responde, nadie es expulsado.",
   "The people who are not players and may stay on the server during the games: the administration, whoever streams the game, the referees. When the access to the server is restricted to the participants, only the players of both teams and these people can join it.": "Las personas que no son jugadores y pueden quedarse en el servidor durante los partidos: la administración, quien transmite el partido, el arbitraje. Cuando el acceso al servidor está restringido a los participantes, solo los jugadores de los dos equipos y estas personas pueden entrar.",
   "No one in the staff yet.": "Nadie en el equipo todavía.",
   "Person": "Persona",
@@ -938,5 +938,11 @@
   "This is not a link to Kick.": "Este no es un enlace de Kick.",
   "Choose the type of the link.": "Elige el tipo del enlace.",
   "A game has at most five links. Remove one before adding another.": "Un juego tiene como máximo cinco enlaces. Quita uno antes de añadir otro.",
-  "Changed the links of the games of {0}": "Cambió los enlaces de los juegos de {0}"
+  "Changed the links of the games of {0}": "Cambió los enlaces de los juegos de {0}",
+  "Competition": "Competición",
+  "Game day": "Día de juego",
+  "During the games": "Durante los juegos",
+  "Save the Anti-Cheat of the championship? The server of the game picks it up within a minute.": "¿Guardar el Anti-Cheat del campeonato? El servidor del juego recibe el cambio en menos de un minuto.",
+  "Made the Anti-Cheat mandatory": "Hizo obligatorio el Anti-Cheat",
+  "Made the Anti-Cheat optional": "Hizo opcional el Anti-Cheat"
 }

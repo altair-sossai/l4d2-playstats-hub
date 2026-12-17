@@ -31,21 +31,15 @@ public class ChampionshipTagNamesTests
         var (championship, series) = await SetupAsync(factory);
         var address = $"/admin/championships/{championship}";
 
-        await HubWebFactory.PostFormAsync(admin, address, address, new Dictionary<string, string>
+        await HubWebFactory.PostFormAsync(admin, $"{address}?tab=server", $"{address}/server", new Dictionary<string, string>
         {
-            ["Name"] = "Cup",
-            ["Slug"] = "cup",
-            ["PlayersPerGame"] = "2",
-            ["RosterSize"] = "2",
-            ["DraftMethod"] = "Manual",
-            ["status"] = "Running",
             ["TeamTagNames"] = "true",
             ["TeamTagMinutesBefore"] = "45",
             ["TeamTagHoursAfter"] = "2"
         });
 
         var saved = await ChampionshipWeb.LoadAsync(factory, championship);
-        var settings = await admin.GetStringAsync(address);
+        var settings = await admin.GetStringAsync($"{address}?tab=server");
 
         Assert.IsTrue(saved.TeamTagNames);
         Assert.AreEqual(45, saved.TeamTagMinutesBefore);

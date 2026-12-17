@@ -142,7 +142,7 @@ public class ChampionshipsAdminController(
 
     [HttpPost("{id:int}")]
     [RequestSizeLimit(AppConsts.ChampionshipSettingsFormMaxBytes)]
-    public async Task<IActionResult> SaveSettings(int id, ChampionshipSettingsForm form, ChampionshipImagesUpload images, string? startsOn, string? endsOn, string? suggestedTime, ChampionshipStatus status, string? reason, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveSettings(int id, ChampionshipSettingsForm form, ChampionshipImagesUpload images, string? startsOn, string? endsOn, string? suggestedTime, ChampionshipStatus status, string? reason, string? tab, CancellationToken cancellationToken)
     {
         form.StartsOn = ChampionshipDates.FromDateInput(startsOn);
         form.EndsOn = ChampionshipDates.FromDateInput(endsOn);
@@ -159,13 +159,19 @@ public class ChampionshipsAdminController(
 
             if (championship != null && (championship.Status != status || championship.CancelReason != reason?.Trim()))
                 await championshipService.SetStatusAsync(id, status, reason, Me, cancellationToken);
-        }, null, Address(id, AppConsts.ChampionshipAdminSettingsTab));
+        }, null, Address(id, AdminTabs.Active(tab, AppConsts.ChampionshipAdminSettingsTab, AppConsts.ChampionshipAdminFormatTab, AppConsts.ChampionshipAdminImagesTab)));
     }
 
     [HttpPost("{id:int}/server")]
     public Task<IActionResult> SaveServer(int id, ChampionshipServerForm form, CancellationToken cancellationToken)
     {
         return Run(() => championshipService.UpdateServerAsync(id, form, Me, cancellationToken), null, Address(id, AppConsts.ChampionshipAdminServerTab));
+    }
+
+    [HttpPost("{id:int}/anti-cheat/required")]
+    public Task<IActionResult> SaveAntiCheat(int id, bool required, CancellationToken cancellationToken)
+    {
+        return Run(() => championshipService.UpdateAntiCheatAsync(id, required, Me, cancellationToken), null, Address(id, AppConsts.ChampionshipAdminAntiCheatTab));
     }
 
     [HttpPost("{id:int}/rules")]
@@ -203,7 +209,7 @@ public class ChampionshipsAdminController(
     [HttpPost("{id:int}/staff")]
     public async Task<IActionResult> AddStaff(int id, string? player, ChampionshipStaffRole role, string? returnUrl, CancellationToken cancellationToken)
     {
-        var back = Address(id, AppConsts.ChampionshipAdminServerTab);
+        var back = Address(id, AppConsts.ChampionshipAdminStaffTab);
 
         return TryParseSteamId(player, out var communityId) ? await Run(() => staffService.AddAsync(id, communityId, role, Me, cancellationToken), returnUrl, back) : Back(returnUrl, back);
     }
@@ -211,19 +217,19 @@ public class ChampionshipsAdminController(
     [HttpPost("{id:int}/staff/{staffId:int}")]
     public Task<IActionResult> UpdateStaff(int id, int staffId, ChampionshipStaffRole role, string? returnUrl, CancellationToken cancellationToken)
     {
-        return Run(() => staffService.UpdateAsync(id, staffId, role, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminServerTab));
+        return Run(() => staffService.UpdateAsync(id, staffId, role, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminStaffTab));
     }
 
     [HttpPost("{id:int}/staff/{staffId:int}/delete")]
     public Task<IActionResult> RemoveStaff(int id, int staffId, string? returnUrl, CancellationToken cancellationToken)
     {
-        return Run(() => staffService.RemoveAsync(id, staffId, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminServerTab));
+        return Run(() => staffService.RemoveAsync(id, staffId, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminStaffTab));
     }
 
     [HttpPost("{id:int}/anti-cheat")]
     public async Task<IActionResult> AddExemption(int id, string? player, string? returnUrl, CancellationToken cancellationToken)
     {
-        var back = Address(id, AppConsts.ChampionshipAdminServerTab);
+        var back = Address(id, AppConsts.ChampionshipAdminAntiCheatTab);
 
         return TryParseSteamId(player, out var communityId) ? await Run(() => staffService.AddExemptionAsync(id, communityId, Me, cancellationToken), returnUrl, back) : Back(returnUrl, back);
     }
@@ -231,7 +237,7 @@ public class ChampionshipsAdminController(
     [HttpPost("{id:int}/anti-cheat/{exemptionId:int}/delete")]
     public Task<IActionResult> RemoveExemption(int id, int exemptionId, string? returnUrl, CancellationToken cancellationToken)
     {
-        return Run(() => staffService.RemoveExemptionAsync(id, exemptionId, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminServerTab));
+        return Run(() => staffService.RemoveExemptionAsync(id, exemptionId, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminAntiCheatTab));
     }
 
     [HttpPost("{id:int}/participants")]

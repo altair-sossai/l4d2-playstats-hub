@@ -19,9 +19,6 @@ public class ChampionshipSettingsForm
     public bool AutoLinkMatches { get; set; } = true;
     public int AutoLinkHours { get; set; } = AppConsts.ChampionshipDefaultAutoLinkHours;
     public int AutoCloseMinutes { get; set; } = AppConsts.ChampionshipDefaultAutoCloseMinutes;
-    public bool TeamTagNames { get; set; }
-    public int TeamTagMinutesBefore { get; set; } = AppConsts.ChampionshipDefaultTeamTagMinutesBefore;
-    public int TeamTagHoursAfter { get; set; } = AppConsts.ChampionshipDefaultTeamTagHoursAfter;
     public bool PlayFinale { get; set; } = true;
     public DayOfWeek? SuggestedWeekday { get; set; }
     public int? SuggestedMinute { get; set; }

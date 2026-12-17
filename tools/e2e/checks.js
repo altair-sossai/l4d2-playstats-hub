@@ -458,6 +458,29 @@ function checks(context) {
             }
         },
         {
+            name: 'admin-tabs',
+            run: async browser => {
+                const problems = [];
+
+                for (const width of [desktop, phone]) {
+                    await at(browser, fixtures.admin, width);
+
+                    for (const page of [...adminPages.map(item => item.path), '/admin/modules', '/admin/forced-names', '/admin/bans/requests']) {
+                        await browser.open(page);
+
+                        const rows = await browser.eval(`Array.from(document.querySelectorAll('[data-admin-tabs-row]')).filter(row => row.offsetParent !== null).map(row => ({ fits: row.scrollWidth <= row.clientWidth + 1, lines: new Set(Array.from(row.children).filter(item => item.offsetParent !== null).map(item => item.offsetTop)).size, more: !row.querySelector(':scope > .admin-tabs-more').classList.contains('hidden') }))`);
+
+                        rows.forEach((row, index) => {
+                            if (!row.fits || row.lines > 1)
+                                problems.push(`The row ${index + 1} of tabs of ${page} breaks or overflows at ${width}px`);
+                        });
+                    }
+                }
+
+                expect(problems.length === 0, problems.join('\n'));
+            }
+        },
+        {
             name: 'admin-player-search',
             run: async browser => {
                 await at(browser, fixtures.admin, desktop, '/admin/administrators');

@@ -133,7 +133,17 @@ El vicecapitán puede hacer todo lo que hace el capitán, menos elegir al viceca
 
 ![Los campeonatos en el área de administración](../images/es/admin-championships.webp)
 
-La página de un campeonato muestra sus números arriba (participantes, equipos, fases armadas y series terminadas) y las pestañas Configuración, Reglas, Transmisiones, Servidor, Participantes, Equipos, Draft (cuando la formación de equipos no es manual), Fases, Juegos e Historial. Cada pestaña empieza explicando para qué sirve y con los botones de sus acciones; todo cambio se hace en una ventana, y la dirección guarda la pestaña, así que la página recargada después de guardar abre en la misma pestaña.
+La página de un campeonato muestra sus números arriba (participantes, equipos, fases armadas y series terminadas) y sus pestañas en cinco grupos. Un grupo con más de una pestaña las muestra en una segunda fila, debajo de los grupos:
+
+| Grupo | Pestañas |
+|---|---|
+| **General** | Campeonato, Formato e Imágenes (la [configuración](#configuración)), y [Reglas](#reglas) |
+| **Inscripciones** | [Participantes](#participantes), [Equipos](#equipos) y [Draft](#draft) (cuando la formación de equipos no es manual) |
+| **Competición** | [Fases](#fases) y [Juegos](#juegos-y-resultados) |
+| **Día de juego** | [Servidor, Anti-Cheat y Equipo](#servidor), y [Transmisiones](#transmisiones) |
+| **Historial** | El [historial](#historial) de los cambios |
+
+Cada pestaña empieza explicando para qué sirve y con los botones de sus acciones; todo cambio se hace en una ventana, y la dirección guarda la pestaña, así que la página recargada después de guardar abre en la misma pestaña. Las pestañas nunca se parten en una segunda línea: cuando una fila no cabe, como en el móvil, las últimas pasan a un menú **Más** al final de ella, que muestra el nombre de la pestaña abierta cuando es una de ellas. Las demás páginas de la administración con pestañas hacen lo mismo.
 
 ### Crear un campeonato
 
@@ -146,24 +156,31 @@ En la ventana **Añadir**, escribe el nombre y elige el formato. El formato solo
 | Eliminatoria | Solo una eliminatoria al mejor de 3, con el cuadro sorteado. |
 | Grupos + eliminatoria | Dos grupos, y los dos mejores de cada grupo juegan una eliminatoria al mejor de 3. |
 
-Un campeonato nuevo es un borrador, que solo ven los administradores, y su página abre en la pestaña Configuración.
+Un campeonato nuevo es un borrador, que solo ven los administradores, y su página abre en la pestaña Campeonato del grupo General.
 
 ### Configuración
 
 ![La configuración de un campeonato](../images/es/admin-championship-settings.webp)
 
-Un único formulario, guardado con el botón **Guardar** al pie:
+La configuración está en tres pestañas del grupo General, todas en un único formulario: el botón **Guardar** al pie de cualquiera de ellas guarda las tres y vuelve a la misma pestaña.
+
+En la pestaña **Campeonato**:
 
 - **Campeonato**: nombre, dirección, descripción corta, fechas de inicio y fin, modo de juego (como ZoneMod v2.9.1b) y el enlace de los vídeos. Los canales en vivo están en la pestaña [Transmisiones](#transmisiones).
 - **Estado**: Borrador, Participantes, Formación de equipos, En curso, Finalizado o Cancelado, con el motivo de la cancelación. Armar la primera fase pone el campeonato en curso. Márcalo como finalizado después de la final: el historial pasa a mostrar el campeón.
+
+En la pestaña **Formato**:
+
 - **Equipos y jugadores**: jugadores por juego, jugadores por equipo (el máximo de jugadores de un equipo, contando los suplentes), plazas (el máximo de participantes), la formación de equipos (manual, ruleta, bombos, draft en serpiente o draft en línea) si los equipos pueden tener suplentes y si los **jugadores pueden pedir participar** (ver [Solicitudes para participar](#participantes)).
 - **Juegos**: el **día sugerido** y el **horario sugerido**, solo una sugerencia, mostrada en la página del campeonato y rellenada cuando un capitán propone una fecha (los capitanes pueden elegir otro día y otra hora), y **Los partidos se juegan con el finale**, activado por defecto. Sin el finale, el juego termina cuando llegan las estadísticas del mapa anterior al finale: cuatro mapas en una campaña de cinco. Cada serie sigue esta configuración, salvo que se elija otra cosa en su ventana, en la pestaña Juegos, como una final jugada con el finale.
-- **Campañas**: las campañas que pueden elegirse, vetarse o sortearse en este campeonato, por los capitanes o por la administración. **Solo las originales** marca las campañas que vienen con el juego. No marques ninguna para permitirlas todas. El mínimo de mapas de cada fase sigue valiendo, y una campaña ya elegida para un juego se queda en él.
-- **Imágenes**: el **banner**, una imagen ancha como 1920 × 600 que se muestra arriba de cada página del campeonato y en su tarjeta; el **logotipo**, una imagen cuadrada como 512 × 512; y la **galería**, hasta 12 fotos y artes que se muestran al final de la página. Cada una es un archivo PNG, JPG, WEBP o GIF de hasta 2 MB. Elige un archivo solo para cambiarla: guardar sin archivo mantiene la imagen actual. **Quitar el banner**, **Quitar el logotipo** y **Quitar** debajo de cada imagen de la galería la borran al guardar. Un archivo que no es una de estas imágenes, un archivo por encima del límite o más de 12 imágenes en la galería se rechaza, y entonces no se guarda nada del formulario. Los archivos quedan en la carpeta de datos del hub, en `branding/championships`, así que van con las copias de seguridad, y cada cambio queda en el historial.
 - **Banner del próximo juego (días antes)**: cuántos días antes de una serie programada aparece el [banner del próximo juego](#el-banner-del-próximo-juego) arriba de cada página, 3 por defecto, como máximo 30. Solo aparece el juego más cercano de todos los campeonatos. 0 lo apaga para este campeonato.
 - **Destacar las transmisiones (minutos antes)**: cuántos minutos antes de la fecha de una serie sus [transmisiones](#transmisiones) se destacan en el banner del sitio, el próximo juego y la página de la serie, 30 por defecto, como máximo 720. Siguen destacadas mientras un juego de la serie está en curso, o hasta 3 horas después de la fecha. 0 las destaca solo desde la hora del juego.
+- **Campañas**: las campañas que pueden elegirse, vetarse o sortearse en este campeonato, por los capitanes o por la administración. **Solo las originales** marca las campañas que vienen con el juego. No marques ninguna para permitirlas todas. El mínimo de mapas de cada fase sigue valiendo, y una campaña ya elegida para un juego se queda en él.
 - **Resultados**: si las partidas del servidor se vinculan solas a los juegos, las **Horas de tolerancia** (cuántas horas antes o después de la fecha de la serie puede empezar la partida, 6 por defecto) y **Terminar después de (minutos)** (cuánto espera un juego en curso por nuevas estadísticas antes de terminar, 60 por defecto). Consulta [Juegos y resultados](#juegos-y-resultados).
-- **Nombres en los servidores**: con **Poner la sigla del equipo delante de los nombres forzados**, los jugadores de los dos equipos de una serie que están en la lista de [nombres forzados](moderation.es.md#nombres-forzados) juegan en los servidores como `SIGLA | Nombre`, con la sigla aprobada del equipo. Empieza **Empieza (minutos antes)** de la fecha de la serie (30 por defecto, como máximo 720) y termina **Termina (horas después)** de ella (3 por defecto, como máximo 24); un juego que sigue en curso mantiene la sigla hasta que termina. Los servidores leen los nombres al comienzo de cada ronda, así que el nombre cambia en la ronda siguiente. El sitio sigue mostrando el nombre forzado sin la sigla, y un jugador sin nombre forzado mantiene su propio nombre: añade un nombre forzado al jugador que deba mostrar la sigla.
+
+En la pestaña **Imágenes**:
+
+- **Imágenes**: el **banner**, una imagen ancha como 1920 × 600 que se muestra arriba de cada página del campeonato y en su tarjeta; el **logotipo**, una imagen cuadrada como 512 × 512; y la **galería**, hasta 12 fotos y artes que se muestran al final de la página. Cada una es un archivo PNG, JPG, WEBP o GIF de hasta 2 MB. Elige un archivo solo para cambiarla: guardar sin archivo mantiene la imagen actual. **Quitar el banner**, **Quitar el logotipo** y **Quitar** debajo de cada imagen de la galería la borran al guardar. Un archivo que no es una de estas imágenes, un archivo por encima del límite o más de 12 imágenes en la galería se rechaza, y entonces no se guarda nada del formulario. Los archivos quedan en la carpeta de datos del hub, en `branding/championships`, así que van con las copias de seguridad, y cada cambio queda en el historial.
 
 ### Reglas
 
@@ -173,31 +190,33 @@ Las reglas en inglés, portugués y español, una debajo de la otra, guardadas c
 
 Los canales donde los juegos se transmiten en vivo, como el canal oficial en Twitch y una narración en portugués en YouTube, hasta 10. **Añadir** abre una ventana con el **Título**, el nombre que se muestra en el botón, y el **Enlace**, la dirección del canal (debe empezar con http:// o https://). Los enlaces de YouTube, Twitch, Kick y TikTok muestran el icono de la plataforma; cualquier otro sitio muestra una cámara. En cada fila, las flechas cambian el orden, **Editar** cambia el título o el enlace y **Eliminar** quita la transmisión, cada uno después de una confirmación; cada cambio aparece en las páginas al instante y queda en el historial.
 
-Las transmisiones aparecen en **Dónde ver** en la página del campeonato y debajo del próximo juego, en este orden. Un campeonato con una sola transmisión también la muestra en el encabezado de las pestañas internas; con más, el encabezado muestra cuántas hay y lleva a Dónde ver. Desde los minutos definidos en **Destacar las transmisiones** en la pestaña Configuración antes de cada juego hasta que termina, se destacan en el [banner del próximo juego](#el-banner-del-próximo-juego), en el próximo juego de la página y en la página de la serie. La API pública las entrega en `broadcasts`, y `streamUrl` mantiene la primera para clientes antiguos.
+Las transmisiones aparecen en **Dónde ver** en la página del campeonato y debajo del próximo juego, en este orden. Un campeonato con una sola transmisión también la muestra en el encabezado de las pestañas internas; con más, el encabezado muestra cuántas hay y lleva a Dónde ver. Desde los minutos definidos en **Destacar las transmisiones** en la pestaña Formato antes de cada juego hasta que termina, se destacan en el [banner del próximo juego](#el-banner-del-próximo-juego), en el próximo juego de la página y en la página de la serie. La API pública las entrega en `broadcasts`, y `streamUrl` mantiene la primera para clientes antiguos.
 
 ### Servidor
 
-Cerca de la fecha de cada serie, el servidor de juego de esa serie sigue las reglas del campeonato (ver [Cómo funcionan las reglas](#cómo-funcionan-las-reglas)); los demás servidores siguen sus reglas habituales. La pestaña tiene tres partes, una debajo de la otra.
+Cerca de la fecha de cada serie, el servidor de juego de esa serie sigue las reglas del campeonato (ver [Cómo funcionan las reglas](#cómo-funcionan-las-reglas)); los demás servidores siguen sus reglas habituales. El grupo Día de juego tiene una pestaña para cada parte: Servidor, Anti-Cheat, Equipo y [Transmisiones](#transmisiones).
 
-**Servidor de los partidos**, un formulario guardado con su propio botón **Guardar**:
+La pestaña **Servidor** es un único formulario, guardado con el botón **Guardar** al pie:
 
-- **Servidor**: el servidor de juego donde se juegan las series. Cada serie puede tener otro, elegido en su ventana, en la pestaña Juegos. Con **Identificar solo**, el sitio lo encuentra: el primer servidor donde al menos la mitad de los jugadores de cada equipo está conectada durante el período (ver [Juegos y resultados](#juegos-y-resultados)).
-- **Empieza (minutos antes)** de la fecha de la serie (30 por defecto, como máximo 720) y **Termina (horas después)** de ella (3 por defecto, como máximo 24), o cuando la serie termina. Un juego que sigue en curso mantiene las reglas hasta que termina.
-- **El Anti-Cheat es obligatorio para todos**: en el servidor del partido, todos deben usar el Anti-Cheat, excepto los jugadores exentos del Anti-Cheat de abajo, diga lo que diga la [configuración del Anti-Cheat](anti-cheat.es.md#quién-debe-usar-el-anti-cheat) del sitio. También se muestra en la página del campeonato, en la página de cada serie y a los capitanes.
-- **Cerrar el chat del sitio en el servidor**, activado por defecto: los visitantes de la página en vivo del servidor del partido no pueden enviar mensajes al juego. Los administradores del sitio sí pueden.
-- **Solo los participantes pueden entrar al servidor**, desactivado por defecto: quien no es jugador de los dos equipos de la serie ni está en el equipo de abajo es expulsado del servidor. Necesita el plugin `l4d2_championship_access` en el servidor de juego (ver [la guía de los plugins](../../plugins/README.es.md#los-plugins)).
+- **Servidor de los partidos**:
+  - **Servidor**: el servidor de juego donde se juegan las series. Cada serie puede tener otro, elegido en su ventana, en la pestaña Juegos. Con **Identificar solo**, el sitio lo encuentra: el primer servidor donde al menos la mitad de los jugadores de cada equipo está conectada durante el período (ver [Juegos y resultados](#juegos-y-resultados)).
+  - **Empieza (minutos antes)** de la fecha de la serie (30 por defecto, como máximo 720) y **Termina (horas después)** de ella (3 por defecto, como máximo 24), o cuando la serie termina. Un juego que sigue en curso mantiene las reglas hasta que termina.
+- **Durante los juegos**:
+  - **Cerrar el chat del sitio en el servidor**, activado por defecto: los visitantes de la página en vivo del servidor del partido no pueden enviar mensajes al juego. Los administradores del sitio sí pueden.
+  - **Solo los participantes pueden entrar al servidor**, desactivado por defecto: quien no es jugador de los dos equipos de la serie ni está en el equipo, de la pestaña Equipo, es expulsado del servidor. Necesita el plugin `l4d2_championship_access` en el servidor de juego (ver [la guía de los plugins](../../plugins/README.es.md#los-plugins)).
+- **Nombres en los servidores**: con **Poner la sigla del equipo delante de los nombres forzados**, los jugadores de los dos equipos de una serie que están en la lista de [nombres forzados](moderation.es.md#nombres-forzados) juegan en los servidores como `SIGLA | Nombre`, con la sigla aprobada del equipo. Empieza **Empieza (minutos antes)** de la fecha de la serie (30 por defecto, como máximo 720) y termina **Termina (horas después)** de ella (3 por defecto, como máximo 24); un juego que sigue en curso mantiene la sigla hasta que termina. Los servidores leen los nombres al comienzo de cada ronda, así que el nombre cambia en la ronda siguiente. El sitio sigue mostrando el nombre forzado sin la sigla, y un jugador sin nombre forzado mantiene su propio nombre: añade un nombre forzado al jugador que deba mostrar la sigla.
 
-**Equipo**: las personas que no son jugadores y pueden quedarse en el servidor del partido durante los juegos: la administración, quien transmite el partido, el arbitraje. Con **Solo los participantes pueden entrar al servidor** activado, solo los jugadores de los dos equipos y estas personas pueden entrar en él. Los administradores del sitio no entran por ser administradores: añádelos aquí también. **Añadir** abre una ventana con la **Persona** (un Steam ID, un enlace de perfil o la ventana de búsqueda de jugadores) y la **Función**: Administración, Transmisión, Arbitraje u Otro. La lista, 20 por página, muestra cada persona con su función; **Editar** cambia la función y **Quitar** saca a la persona, cada uno después de una confirmación. El equipo tiene como máximo 50 personas.
+La pestaña **Anti-Cheat** tiene **El Anti-Cheat es obligatorio para todos**, guardado con su propio botón **Guardar**: en el servidor del partido, todos deben usar el Anti-Cheat, excepto los jugadores exentos de abajo, diga lo que diga la [configuración del Anti-Cheat](anti-cheat.es.md#quién-debe-usar-el-anti-cheat) del sitio. También se muestra en la página del campeonato, en la página de cada serie y a los capitanes. Debajo, los **Exentos del Anti-Cheat**: los jugadores que pueden jugar los juegos del campeonato sin el Anti-Cheat mientras es obligatorio; mientras está desactivado, la lista no se usa. **Añadir** abre una ventana con el **Jugador** (un Steam ID, un enlace de perfil o la ventana de búsqueda de jugadores). La lista, 20 por página, muestra cada jugador con la fecha en que se añadió, y **Quitar** saca al jugador después de una confirmación: el jugador deberá usar el Anti-Cheat en los próximos juegos. La lista tiene como máximo 100 jugadores.
 
-**Exentos del Anti-Cheat**: los jugadores que pueden jugar los juegos del campeonato sin el Anti-Cheat mientras **El Anti-Cheat es obligatorio para todos** está activado; mientras está desactivado, la lista no se usa. **Añadir** abre una ventana con el **Jugador** (un Steam ID, un enlace de perfil o la ventana de búsqueda de jugadores). La lista, 20 por página, muestra cada jugador con la fecha en que se añadió, y **Quitar** saca al jugador después de una confirmación: el jugador deberá usar el Anti-Cheat en los próximos juegos. La lista tiene como máximo 100 jugadores.
+La pestaña **Equipo** lista las personas que no son jugadores y pueden quedarse en el servidor del partido durante los juegos: la administración, quien transmite el partido, el arbitraje. Con **Solo los participantes pueden entrar al servidor** activado, solo los jugadores de los dos equipos y estas personas pueden entrar en él. Los administradores del sitio no entran por ser administradores: añádelos aquí también. **Añadir** abre una ventana con la **Persona** (un Steam ID, un enlace de perfil o la ventana de búsqueda de jugadores) y la **Función**: Administración, Transmisión, Arbitraje u Otro. La lista, 20 por página, muestra cada persona con su función; **Editar** cambia la función y **Quitar** saca a la persona, cada uno después de una confirmación. El equipo tiene como máximo 50 personas.
 
-Cada cambio de la pestaña queda en el historial.
+Cada cambio de estas pestañas queda en el historial.
 
 ### Participantes
 
 ![Los participantes, con los pedidos para participar](../images/es/admin-championship-requests.webp)
 
-La administración añade los participantes, o aprueba las solicitudes de los jugadores. Con **Los jugadores pueden pedir participar** activado en la pestaña Configuración, el panel **Solicitudes para participar** arriba de la pestaña Participantes lista cada solicitud que espera respuesta, con el jugador, el mensaje, la fecha y un contador de cuántas esperan. **Aprobar** hace al jugador participante, salvo que el campeonato esté lleno, y **Rechazar** responde que no; una solicitud rechazada sigue en la lista, así que todavía puede aprobarse después. Cada solicitud, aprobación y rechazo queda en el historial.
+La administración añade los participantes, o aprueba las solicitudes de los jugadores. Con **Los jugadores pueden pedir participar** activado en la pestaña Formato, el panel **Solicitudes para participar** arriba de la pestaña Participantes lista cada solicitud que espera respuesta, con el jugador, el mensaje, la fecha y un contador de cuántas esperan. **Aprobar** hace al jugador participante, salvo que el campeonato esté lleno, y **Rechazar** responde que no; una solicitud rechazada sigue en la lista, así que todavía puede aprobarse después. Cada solicitud, aprobación y rechazo queda en el historial.
 
 **Añadir** abre una ventana donde pegas IDs de Steam, uno por línea, o usas **Elegir de la lista** en la ventana de búsqueda de jugadores. La tabla, con 20 jugadores por página, muestra las horas de Left 4 Dead 2 de cada jugador, su equipo y su bombo; **Editar** cambia el bombo, usado en el sorteo por bombos, y **Quitar** saca al jugador del campeonato y de su equipo.
 

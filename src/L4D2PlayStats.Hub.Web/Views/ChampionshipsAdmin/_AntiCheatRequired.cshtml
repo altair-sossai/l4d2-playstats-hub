@@ -1,0 +1,23 @@
+@model ChampionshipAdminModel
+@{
+    var championship = Model.Championship;
+}
+
+<form method="post" asp-antiforgery="true" action="@Model.Url/anti-cheat/required" data-confirm="@L["Save the Anti-Cheat of the championship? The server of the game picks it up within a minute."]">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title"><span class="glyphicon glyphicon-lock"></span> @L["Anti-Cheat in the championship"]</h3>
+        </div>
+        <div class="panel-body">
+            <div class="checkbox" style="margin: 0">
+                <label for="AntiCheatRequired">
+                    <input type="checkbox" id="AntiCheatRequired" name="required" value="true" checked="@championship.AntiCheatRequired">
+                    <input type="hidden" name="required" value="false">
+                    @L["The Anti-Cheat is mandatory for everyone"]
+                    @FieldHelp.More(L["On the server of the game, everyone must use the Anti-Cheat, except the players exempt below."], L["Anti-Cheat in the championship"], L["During the rules of the championship, the server of the game asks everyone to use the Anti-Cheat and turns on its enforcement, whatever the Anti-Cheat settings of the site say. Only the players exempt below may play without it.\nThe server picks up the change within a minute. It is also shown on the page of the championship, on the page of each series and to the captains."])
+                </label>
+            </div>
+        </div>
+    </div>
+    @await Html.PartialAsync("_FormSaveButton")
+</form>

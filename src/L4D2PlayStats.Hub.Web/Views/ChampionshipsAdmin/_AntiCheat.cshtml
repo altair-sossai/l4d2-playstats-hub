@@ -3,7 +3,7 @@
 @{
     var championship = Model.Championship;
     var view = Model.Page;
-    var tab = AppConsts.ChampionshipAdminServerTab;
+    var tab = AppConsts.ChampionshipAdminAntiCheatTab;
     var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipAntiCheatPageQuery, Model.AntiCheatExemptions.Page);
     var pagination = PaginationModel.Of(Model.AntiCheatExemptions, number => AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipAntiCheatPageQuery, number));
     var full = championship.AntiCheatExemptions.Count >= CoreConsts.ChampionshipMaxAntiCheatExemptions;

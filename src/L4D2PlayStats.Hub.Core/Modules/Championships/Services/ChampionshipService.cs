@@ -155,9 +155,6 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.AutoLinkMatches = form.AutoLinkMatches;
         championship.AutoLinkHours = Math.Clamp(form.AutoLinkHours, 1, AppConsts.ChampionshipMaxAutoLinkHours);
         championship.AutoCloseMinutes = Math.Clamp(form.AutoCloseMinutes, AppConsts.ChampionshipMinAutoCloseMinutes, AppConsts.ChampionshipMaxAutoCloseMinutes);
-        championship.TeamTagNames = form.TeamTagNames;
-        championship.TeamTagMinutesBefore = Math.Clamp(form.TeamTagMinutesBefore, 0, AppConsts.ChampionshipMaxTeamTagMinutesBefore);
-        championship.TeamTagHoursAfter = Math.Clamp(form.TeamTagHoursAfter, 0, AppConsts.ChampionshipMaxTeamTagHoursAfter);
         championship.PlayFinale = form.PlayFinale;
         championship.SuggestedMinute = form.SuggestedMinute is >= 0 and < AppConsts.MinutesPerDay ? form.SuggestedMinute : null;
         championship.SuggestedWeekday = championship.SuggestedMinute != null && form.SuggestedWeekday is { } weekday && Enum.IsDefined(weekday) ? weekday : null;
@@ -179,12 +176,25 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.ServerId = form.ServerId is > 0 ? await dbContext.GameServers.AsNoTracking().Where(server => server.Id == form.ServerId).Select(server => (int?)server.Id).FirstOrDefaultAsync(cancellationToken) ?? throw new ChampionshipException("The game server was not found.") : null;
         championship.ServerMinutesBefore = Math.Clamp(form.MinutesBefore, 0, AppConsts.ChampionshipMaxServerMinutesBefore);
         championship.ServerHoursAfter = Math.Clamp(form.HoursAfter, 0, AppConsts.ChampionshipMaxServerHoursAfter);
-        championship.AntiCheatRequired = form.AntiCheatRequired;
         championship.CloseSiteChat = form.CloseSiteChat;
         championship.RestrictServerAccess = form.RestrictAccess;
+        championship.TeamTagNames = form.TeamTagNames;
+        championship.TeamTagMinutesBefore = Math.Clamp(form.TeamTagMinutesBefore, 0, AppConsts.ChampionshipMaxTeamTagMinutesBefore);
+        championship.TeamTagHoursAfter = Math.Clamp(form.TeamTagHoursAfter, 0, AppConsts.ChampionshipMaxTeamTagHoursAfter);
         championship.UpdatedAtUtc = clock.UtcNow;
 
         log.Add(id, updatedBy, "Saved the settings of the server");
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task UpdateAntiCheatAsync(int id, bool required, long? updatedBy, CancellationToken cancellationToken = default)
+    {
+        var championship = await dbContext.Championships.FirstOrDefaultAsync(item => item.Id == id, cancellationToken) ?? throw NotFound();
+
+        championship.AntiCheatRequired = required;
+        championship.UpdatedAtUtc = clock.UtcNow;
+
+        log.Add(id, updatedBy, required ? "Made the Anti-Cheat mandatory" : "Made the Anti-Cheat optional");
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 

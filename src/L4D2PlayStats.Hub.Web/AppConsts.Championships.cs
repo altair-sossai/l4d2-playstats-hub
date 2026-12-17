@@ -38,6 +38,15 @@ public static partial class AppConsts
     public const string ChampionshipAdminGamesTab = "games";
     public const string ChampionshipAdminHistoryTab = "history";
     public const string ChampionshipAdminServerTab = "server";
+    public const string ChampionshipAdminFormatTab = "format";
+    public const string ChampionshipAdminImagesTab = "images";
+    public const string ChampionshipAdminAntiCheatTab = "anti-cheat";
+    public const string ChampionshipAdminStaffTab = "staff";
+    public const string ChampionshipAdminGeneralGroup = "general";
+    public const string ChampionshipAdminRegistrationGroup = "registration";
+    public const string ChampionshipAdminCompetitionGroup = "competition";
+    public const string ChampionshipAdminGameDayGroup = "game-day";
+    public const string ChampionshipAdminHistoryGroup = "record";
     public const string ChampionshipStaffPageQuery = "staffPage";
     public const string ChampionshipAntiCheatPageQuery = "antiCheatPage";
     public const int ChampionshipStaffPageSize = 20;

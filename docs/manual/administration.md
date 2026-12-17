@@ -40,8 +40,9 @@ Every administration page has the same menu on the left, with the page you are o
 | Group | Pages |
 |---|---|
 | Site | Overview, Settings, Modules, Administrators, Backup |
-| Game servers | Game servers, Remote commands, Player connections, Forced names, Bans, Ban requests, Site chat |
-| Ranking | Game modes, Campaigns, Patents, Punishments, Community ranking |
+| Game servers | Game servers, Remote commands, Player connections |
+| Moderation | Bans, Ban requests, Punishments, Site chat, Forced names, Streaming channels |
+| Ranking | Game modes, Campaigns, Patents, Community ranking |
 | Championships | Championships |
 | Skin shop | Purchases, Prices, Catalog, Shop settings |
 | Anti-Cheat | Anti-Cheat settings |

@@ -3,7 +3,7 @@
 @{
     var championship = Model.Championship;
     var view = Model.Page;
-    var tab = AppConsts.ChampionshipAdminServerTab;
+    var tab = AppConsts.ChampionshipAdminStaffTab;
     var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipStaffPageQuery, Model.Staff.Page);
     var pagination = PaginationModel.Of(Model.Staff, number => AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipStaffPageQuery, number));
     var full = championship.Staff.Count >= CoreConsts.ChampionshipMaxStaff;

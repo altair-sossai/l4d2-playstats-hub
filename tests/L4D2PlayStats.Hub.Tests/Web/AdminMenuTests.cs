@@ -99,6 +99,38 @@ public partial class AdminMenuTests
     }
 
     [TestMethod]
+    public async Task TheModerationPagesHaveTheirOwnSectionAfterTheGameServers()
+    {
+        using var factory = new HubWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(AllModules());
+
+        using var client = factory.Client(HubWebFactory.Administrator);
+
+        var menu = Menu(await client.GetStringAsync("/admin"));
+        var servers = menu.IndexOf(">Game servers</div>", StringComparison.Ordinal);
+        var moderation = menu.IndexOf(">Moderation</div>", StringComparison.Ordinal);
+        var ranking = menu.IndexOf(">Ranking</div>", StringComparison.Ordinal);
+
+        Assert.IsTrue(servers >= 0 && servers < moderation && moderation < ranking, "The Moderation section is not between Game servers and Ranking.");
+
+        foreach (var item in new[] { "/admin/bans", "/admin/punishments", "/admin/site-chat", "/admin/forced-names" })
+        {
+            var position = menu.IndexOf($"<a href=\"{item}\"", StringComparison.Ordinal);
+
+            Assert.IsTrue(position > moderation && position < ranking, item);
+        }
+
+        foreach (var item in new[] { "/admin/servers", "/admin/remote-commands", "/admin/player-connections" })
+        {
+            var position = menu.IndexOf($"<a href=\"{item}\"", StringComparison.Ordinal);
+
+            Assert.IsTrue(position > servers && position < moderation, item);
+        }
+    }
+
+    [TestMethod]
     public async Task OnPhonesTheMenuOpensFromAControlThatNamesTheCurrentPage()
     {
         using var factory = new HubWebFactory();

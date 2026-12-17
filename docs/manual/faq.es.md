@@ -95,7 +95,7 @@ En [Administración > Administradores](administration.es.md#administradores-de-l
 Activa **Campeonatos** en [Administración > Módulos](administration.es.md#módulos) y crea el campeonato en **Administración > Campeonatos**: elige el formato, añade los participantes y los equipos y arma la primera fase. Consulta [Campeonatos > Para administradores](championships.es.md#para-administradores).
 
 **¿Los jugadores pueden inscribirse solos en un campeonato?**
-Sí, cuando activas **Los jugadores pueden pedir participar** en la pestaña Configuración del campeonato. Mientras su estado es Participantes y quedan plazas, su página tiene un botón para que los jugadores conectados pidan una plaza; cada solicitud espera en la pestaña Participantes hasta que la apruebas o la rechazas. Ver [Pedir participar](championships.es.md#pedir-participar).
+Sí, cuando activas **Los jugadores pueden pedir participar** en la pestaña Formato del campeonato. Mientras su estado es Participantes y quedan plazas, su página tiene un botón para que los jugadores conectados pidan una plaza; cada solicitud espera en la pestaña Participantes hasta que la apruebas o la rechazas. Ver [Pedir participar](championships.es.md#pedir-participar).
 
 **¿Dónde gestiona un capitán su equipo?**
 En el área del capitán del campeonato: inicia sesión con Steam y haz clic en el icono de torre junto a tu foto arriba, o en **Abrir el área del capitán** en la página del campeonato. Allí el capitán y el vicecapitán eligen los jugadores de un draft cuando es su turno, envían un nuevo nombre, sigla o bandera para la aprobación de la administración, eligen al vicecapitán, proponen y aceptan fechas, vetan y eligen campañas. Consulta [El área del capitán](championships.es.md#el-área-del-capitán).
@@ -104,10 +104,10 @@ En el área del capitán del campeonato: inicia sesión con Steam y haz clic en 
 En la pestaña Juegos del campeonato, en **Administración > Campeonatos**, haz clic en el botón del juego y elige **Escribir el resultado**. El juego cuenta en la clasificación y en el cuadro, pero no tiene estadísticas.
 
 **¿Cómo termina un juego sin el finale?**
-Cuando llegan las estadísticas del mapa anterior al finale, como el cuarto mapa de una campaña de cinco. Desmarca **Los partidos se juegan con el finale** en el panel Juegos de la pestaña Configuración para todo el campeonato, o elige **Con el finale** o **Sin el finale** para una serie en su ventana, en la pestaña Juegos. Ver [Juegos y resultados](championships.es.md#juegos-y-resultados).
+Cuando llegan las estadísticas del mapa anterior al finale, como el cuarto mapa de una campaña de cinco. Desmarca **Los partidos se juegan con el finale** en el panel Juegos de la pestaña Formato para todo el campeonato, o elige **Con el finale** o **Sin el finale** para una serie en su ventana, en la pestaña Juegos. Ver [Juegos y resultados](championships.es.md#juegos-y-resultados).
 
 **Expulsaron a un administrador del servidor de un partido del campeonato.**
-Con **Solo los participantes pueden entrar al servidor** activado, solo los jugadores de los dos equipos y el equipo de la pestaña Servidor del campeonato pueden entrar; ser administrador del sitio no basta. Añade a la persona al equipo en la pestaña [Servidor](championships.es.md#servidor).
+Con **Solo los participantes pueden entrar al servidor** activado, solo los jugadores de los dos equipos y el equipo de la pestaña Equipo del campeonato pueden entrar; ser administrador del sitio no basta. Añade a la persona al equipo en la pestaña [Servidor](championships.es.md#servidor).
 
 **¿Cómo agrego un segundo servidor de juego?**
 En [Administración > Servidores de juego](administration.es.md#servidores-de-juego). Cada servidor recibe su propio token. Los resultados de los jugadores se suman entre todos los servidores.

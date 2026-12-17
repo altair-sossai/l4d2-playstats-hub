@@ -104,6 +104,29 @@ public class ChampionshipOptionsTests
     }
 
     [TestMethod]
+    public async Task TheAntiCheatIsSavedByItselfAndSavingTheServerKeepsIt()
+    {
+        using var hub = new TestHub();
+
+        var championship = await CreateAsync(hub, "Cup", Knockout());
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateAntiCheatAsync(championship.Id, true, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateServerAsync(championship.Id, new ChampionshipServerForm { RestrictAccess = true }, Admin));
+
+        var loaded = await LoadAsync(hub, championship.Id);
+
+        Assert.IsTrue(loaded.AntiCheatRequired);
+        Assert.IsTrue(loaded.RestrictServerAccess);
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateAntiCheatAsync(championship.Id, false, Admin));
+
+        loaded = await LoadAsync(hub, championship.Id);
+
+        Assert.IsFalse(loaded.AntiCheatRequired);
+        Assert.IsTrue(loaded.RestrictServerAccess);
+    }
+
+    [TestMethod]
     public async Task TheAntiCheatAndTheSuggestedTimeAreSavedAndAWeekdayNeedsATime()
     {
         using var hub = new TestHub();
@@ -112,7 +135,7 @@ public class ChampionshipOptionsTests
 
         await SaveAsync(hub, championship.Id, new ChampionshipSettingsForm { SuggestedWeekday = DayOfWeek.Sunday, SuggestedMinute = 20 * 60 });
 
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateServerAsync(championship.Id, new ChampionshipServerForm { AntiCheatRequired = true }, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipService>().UpdateAntiCheatAsync(championship.Id, true, Admin));
 
         var loaded = await LoadAsync(hub, championship.Id);
 

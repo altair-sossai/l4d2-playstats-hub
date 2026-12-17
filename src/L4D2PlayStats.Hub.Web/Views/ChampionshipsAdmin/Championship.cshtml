@@ -4,24 +4,43 @@
     var view = Model.Page;
     ViewData["Title"] = championship.Name;
     var series = view.AllSeries.Where(item => !item.Bye).ToList();
+    var general = AppConsts.ChampionshipAdminGeneralGroup;
+    var registration = AppConsts.ChampionshipAdminRegistrationGroup;
+    var competition = AppConsts.ChampionshipAdminCompetitionGroup;
+    var gameDay = AppConsts.ChampionshipAdminGameDayGroup;
+    var history = AppConsts.ChampionshipAdminHistoryGroup;
+    var groups = new List<AdminTabGroup>
+    {
+        new(general, L["General"].Value, "cog"),
+        new(registration, L["Registration"].Value, "user"),
+        new(competition, L["Competition"].Value, "tasks"),
+        new(gameDay, L["Game day"].Value, "play"),
+        new(history, L["History"].Value, "time")
+    };
     var tabList = new List<AdminTab>
     {
-        new(AppConsts.ChampionshipAdminSettingsTab, L["Settings"].Value, "cog"),
-        new(AppConsts.ChampionshipAdminRulesTab, L["Rules"].Value, "book"),
-        new(AppConsts.ChampionshipAdminBroadcastsTab, L["Broadcasts"].Value, "facetime-video", championship.Broadcasts.Count),
-        new(AppConsts.ChampionshipAdminServerTab, L["Server"].Value, "hdd"),
-        new(AppConsts.ChampionshipAdminParticipantsTab, L["Participants"].Value, "user", championship.Participants.Count),
-        new(AppConsts.ChampionshipAdminTeamsTab, L["Teams"].Value, "flag", championship.Teams.Count)
+        new(AppConsts.ChampionshipAdminSettingsTab, L["Championship"].Value, "info-sign", Group: general),
+        new(AppConsts.ChampionshipAdminFormatTab, L["Format"].Value, "th-list", Group: general),
+        new(AppConsts.ChampionshipAdminImagesTab, L["Images"].Value, "picture", Group: general),
+        new(AppConsts.ChampionshipAdminRulesTab, L["Rules"].Value, "book", Group: general),
+        new(AppConsts.ChampionshipAdminParticipantsTab, L["Participants"].Value, "user", championship.Participants.Count, registration),
+        new(AppConsts.ChampionshipAdminTeamsTab, L["Teams"].Value, "flag", championship.Teams.Count, registration)
     };
 
     if (championship.DraftMethod != ChampionshipDraftMethod.Manual)
-        tabList.Add(new AdminTab(AppConsts.ChampionshipAdminDraftTab, L["Draft"].Value, "random", championship.DraftPicks.Count));
+        tabList.Add(new AdminTab(AppConsts.ChampionshipAdminDraftTab, L["Draft"].Value, "random", championship.DraftPicks.Count, registration));
 
-    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminStagesTab, L["Stages"].Value, "tasks", championship.Stages.Count));
-    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminGamesTab, L["Games"].Value, "list", series.Count));
-    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminHistoryTab, L["History"].Value, "time"));
+    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminStagesTab, L["Stages"].Value, "tasks", championship.Stages.Count, competition));
+    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminGamesTab, L["Games"].Value, "list", series.Count, competition));
+    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminServerTab, L["Server"].Value, "hdd", Group: gameDay));
+    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminAntiCheatTab, L["Anti-Cheat"].Value, "lock", championship.AntiCheatExemptions.Count, gameDay));
+    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminStaffTab, L["Staff"].Value, "headphones", championship.Staff.Count, gameDay));
+    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminBroadcastsTab, L["Broadcasts"].Value, "facetime-video", championship.Broadcasts.Count, gameDay));
+    tabList.Add(new AdminTab(AppConsts.ChampionshipAdminHistoryTab, L["History"].Value, "time", Group: history));
 
-    var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], tabList.Select(tab => tab.Key).ToArray()));
+    var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], tabList.Select(tab => tab.Key).ToArray()), groups);
+
+    string Pane(string key) => AdminTabs.Pane(tabs, key);
 }
 
 @section Styles {
@@ -62,37 +81,57 @@
 @await Html.PartialAsync("_AdminTabs", tabs)
 
 <div class="tab-content">
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminSettingsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminSettingsTab)">
-        @await Html.PartialAsync("_Settings", Model)
-    </div>
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminRulesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminRulesTab)">
+    <form class="tab-content" method="post" asp-antiforgery="true" action="@Model.Url" enctype="multipart/form-data" data-confirm="@L["Save the settings of the championship? The public pages change at once."]">
+        <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tabs.Active" data-admin-tab-field>
+        <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminSettingsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminSettingsTab)">
+            @await Html.PartialAsync("_Settings", Model)
+            @await Html.PartialAsync("_FormSaveButton")
+        </div>
+        <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminFormatTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminFormatTab)">
+            @await Html.PartialAsync("_Format", Model)
+            @await Html.PartialAsync("_FormSaveButton")
+        </div>
+        <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminImagesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminImagesTab)">
+            @await Html.PartialAsync("_Images", Model)
+            @await Html.PartialAsync("_FormSaveButton")
+        </div>
+    </form>
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminRulesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminRulesTab)">
         @await Html.PartialAsync("_Rules", Model)
     </div>
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminBroadcastsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminBroadcastsTab)">
-        @await Html.PartialAsync("_Broadcasts", Model)
-    </div>
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminServerTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminServerTab)">
-        @await Html.PartialAsync("_Server", Model)
-    </div>
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminParticipantsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminParticipantsTab)">
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminParticipantsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminParticipantsTab)">
         @await Html.PartialAsync("_Participants", Model)
     </div>
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminTeamsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminTeamsTab)">
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminTeamsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminTeamsTab)">
         @await Html.PartialAsync("_Teams", Model)
     </div>
     @if (championship.DraftMethod != ChampionshipDraftMethod.Manual)
     {
-        <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminDraftTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminDraftTab)">
+        <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminDraftTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminDraftTab)">
             @await Html.PartialAsync("_Draft", Model)
         </div>
     }
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminStagesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminStagesTab)">
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminStagesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminStagesTab)">
         @await Html.PartialAsync("_Stages", Model)
     </div>
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminGamesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminGamesTab)">
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminGamesTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminGamesTab)">
         @await Html.PartialAsync("_Games", Model)
     </div>
-    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ChampionshipAdminHistoryTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminHistoryTab)">
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminServerTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminServerTab)">
+        @await Html.PartialAsync("_Server", Model)
+    </div>
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminAntiCheatTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminAntiCheatTab)">
+        @await Html.PartialAsync("_AntiCheatRequired", Model)
+        <h4 class="admin-section"><span class="glyphicon glyphicon-user"></span> @L["Players exempt from the Anti-Cheat"] <span class="badge">@championship.AntiCheatExemptions.Count</span></h4>
+        @await Html.PartialAsync("_AntiCheat", Model)
+    </div>
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminStaffTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminStaffTab)">
+        @await Html.PartialAsync("_Staff", Model)
+    </div>
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminBroadcastsTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminBroadcastsTab)">
+        @await Html.PartialAsync("_Broadcasts", Model)
+    </div>
+    <div role="tabpanel" class="@Pane(AppConsts.ChampionshipAdminHistoryTab)" id="@AdminTabs.PaneId(AppConsts.ChampionshipAdminHistoryTab)">
         @await Html.PartialAsync("_History", Model)
     </div>
 </div>

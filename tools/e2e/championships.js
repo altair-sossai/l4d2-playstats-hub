@@ -1082,12 +1082,46 @@ function championshipChecks(context) {
                 expect(await browser.eval(`document.querySelectorAll('.admin-table tbody tr .admin-row-actions a, .admin-table tbody tr .admin-row-actions button').length`) >= 12, 'The rows have no Edit and Delete buttons');
                 await shot(browser, context, 'championships-admin-list');
 
-                for (const name of ['settings', 'rules', 'participants', 'teams', 'draft', 'stages', 'games', 'history'])
+                for (const name of ['settings', 'format', 'images', 'rules', 'participants', 'teams', 'draft', 'stages', 'games', 'server', 'anti-cheat', 'staff', 'broadcasts', 'history']) {
                     await tab(browser, '/admin/championships/2', name);
 
+                    const shown = await browser.eval(`Array.from(document.querySelectorAll('.tab-pane')).filter(pane => pane.offsetParent !== null).map(pane => pane.id)`);
+
+                    expect(shown.length === 1 && shown[0] === `tab-${name}`, `The ${name} tab shows the panes ${shown.join(', ')}`);
+                }
+
+                await as(browser, admin, phone);
+
+                for (const name of ['staff', 'history']) {
+                    await browser.open(`/admin/championships/1?tab=${name}`);
+
+                    const rows = await browser.eval(`Array.from(document.querySelectorAll('[data-admin-tabs-row]')).filter(row => row.offsetParent !== null).map(row => row.scrollWidth <= row.clientWidth + 1 && new Set(Array.from(row.children).filter(item => item.offsetParent !== null).map(item => item.offsetTop)).size === 1)`);
+
+                    expect(rows.length > 0 && rows.every(Boolean), `The tabs of a championship break or overflow on a phone on the ${name} tab`);
+                    await shot(browser, context, `championship-admin-tabs-${name}-phone`);
+                }
+
+                await browser.open('/admin/championships/1?tab=staff');
+
+                const folded = await browser.eval(`Array.from(document.querySelectorAll('[data-admin-tabs-row]')).filter(row => row.offsetParent !== null).map(row => row.querySelectorAll('.admin-tabs-more .dropdown-menu a').length).reduce((total, count) => total + count, 0)`);
+
+                expect(folded > 0, 'On a phone the tabs of a championship put nothing in the More menu');
+
+                const target = await browser.eval(`(() => { const link = Array.from(document.querySelectorAll('[data-admin-tabs-row]')).filter(row => row.offsetParent !== null).map(row => row.querySelector('.admin-tabs-more .dropdown-menu a[data-admin-tab]')).find(Boolean); return link ? link.getAttribute('data-admin-tab') : null; })()`);
+
+                if (target) {
+                    await browser.click(`.admin-tabs-more .dropdown-menu a[data-admin-tab="${target}"]`, { settle: 300 });
+                    expect(await browser.eval(`location.search.includes('tab=${target}') && document.getElementById('tab-${target}').offsetParent !== null`), `The More menu does not open the tab ${target}`);
+                    expect(await browser.eval(`Array.from(document.querySelectorAll('.admin-tabs-more.active [data-admin-tabs-more-label]')).some(label => label.textContent.trim() === document.querySelector('a[data-admin-tab="${target}"]').getAttribute('data-admin-tab-label'))`), `The More menu does not show the name of the open tab ${target}`);
+                }
+
+                await as(browser, admin);
                 await browser.open('/admin/championships/1?tab=teams');
-                await browser.click('.admin-tabs a[data-admin-tab="stages"]', { settle: 300 });
-                expect(await browser.eval(`location.search.includes('tab=stages')`), 'Switching tabs does not keep the tab in the address');
+                await browser.click('.admin-tabs a[data-admin-tab-group="competition"]', { settle: 300 });
+                expect(await browser.eval(`location.search.includes('tab=stages') && document.getElementById('tab-stages').offsetParent !== null`), 'The Competition group does not open the Stages tab');
+                expect(await browser.eval(`!document.querySelector('[data-admin-tabs-of="competition"]').classList.contains('hidden') && document.querySelector('[data-admin-tabs-of="registration"]').classList.contains('hidden')`), 'Opening a group does not show only its own row of tabs');
+                await browser.click('.admin-tabs a[data-admin-tab="games"]', { settle: 300 });
+                expect(await browser.eval(`location.search.includes('tab=games') && document.getElementById('tab-games').offsetParent !== null && document.getElementById('tab-stages').offsetParent === null`), 'The Games tab does not replace the Stages tab');
 
                 await as(browser, null);
                 await browser.open('/championships');

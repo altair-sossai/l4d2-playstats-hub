@@ -95,7 +95,7 @@ In [Administration > Administrators](administration.md#game-server-administrator
 Turn on **Championships** in [Administration > Modules](administration.md#modules), then create it in **Administration > Championships**: choose the format, add the participants and the teams, and build the first stage. See [Championships > For administrators](championships.md#for-administrators).
 
 **Can players sign up for a championship themselves?**
-Yes, when you turn on **Players can ask to join** in the Settings tab of the championship. While its status is Participants and there are places left, its page has a button for signed in players to ask for a place; each request waits on the Participants tab until you approve or refuse it. See [Asking to join](championships.md#asking-to-join).
+Yes, when you turn on **Players can ask to join** in the Format tab of the championship. While its status is Participants and there are places left, its page has a button for signed in players to ask for a place; each request waits on the Participants tab until you approve or refuse it. See [Asking to join](championships.md#asking-to-join).
 
 **Where does a captain manage the team?**
 In the captain area of the championship: sign in with Steam and click the tower icon next to your photo at the top, or **Open the captain area** on the page of the championship. There the captain and the vice-captain choose the players of a draft when it is their turn, send a new name, tag or flag for the approval of the administration, choose the vice-captain, propose and accept dates, veto and choose campaigns. See [The captain area](championships.md#the-captain-area).
@@ -104,10 +104,10 @@ In the captain area of the championship: sign in with Steam and click the tower 
 On the Games tab of the championship, in **Administration > Championships**, click the button of the game and choose **Type the result**. The game counts in the standings and the bracket, but it has no statistics.
 
 **How does a game without the finale end?**
-When the statistics of the map before the finale arrive, such as the fourth map of a campaign of five. Turn off **The games are played with the finale** in the Games panel of the Settings tab for the whole championship, or choose **With the finale** or **Without the finale** for one series in its window on the Games tab. See [Games and results](championships.md#games-and-results).
+When the statistics of the map before the finale arrive, such as the fourth map of a campaign of five. Turn off **The games are played with the finale** in the Games panel of the Format tab for the whole championship, or choose **With the finale** or **Without the finale** for one series in its window on the Games tab. See [Games and results](championships.md#games-and-results).
 
 **An administrator was kicked from the server of a championship game.**
-With **Only the participants can join the server** on, only the players of both teams and the staff on the Server tab of the championship can join; being an administrator of the site is not enough. Add the person to the staff on the [Server](championships.md#server) tab.
+With **Only the participants can join the server** on, only the players of both teams and the staff on the Staff tab of the championship can join; being an administrator of the site is not enough. Add the person to the staff on the [Server](championships.md#server) tab.
 
 **How do I add a second game server?**
 In [Administration > Game servers](administration.md#game-servers). Each server gets its own token. Players' results add up across all servers.

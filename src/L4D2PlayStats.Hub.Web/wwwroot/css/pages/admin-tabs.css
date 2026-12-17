@@ -1,18 +1,53 @@
-.admin-tabs {
+.admin-tabs-bar {
     margin-bottom: 15px;
 }
+
+.admin-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+    .admin-tabs:before,
+    .admin-tabs:after {
+        display: none;
+    }
+
+    .admin-tabs > li {
+        float: none;
+        flex: none;
+    }
+
+        .admin-tabs > li > a,
+        .admin-tabs .dropdown-menu > li > a {
+            white-space: nowrap;
+        }
 
     .admin-tabs .badge {
         margin-left: 4px;
     }
 
-@media screen and (max-width: 700px) {
-    .admin-tabs {
-        display: flex;
-        flex-wrap: wrap;
+    .admin-tabs > .admin-tabs-more {
+        margin-left: auto;
     }
 
-        .admin-tabs > li > a {
-            padding: 8px 10px;
-        }
+.admin-subtabs {
+    margin-top: 10px;
+}
+
+    .admin-subtabs > li + li {
+        margin-left: 4px;
+    }
+
+    .admin-subtabs > li > a {
+        padding: 6px 12px;
+    }
+
+@media screen and (max-width: 700px) {
+    .admin-tabs > li > a {
+        padding: 8px 10px;
+    }
+
+    .admin-subtabs > li > a {
+        padding: 5px 9px;
+    }
 }

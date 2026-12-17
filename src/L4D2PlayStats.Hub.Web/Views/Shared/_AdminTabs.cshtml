@@ -1,10 +1,14 @@
 @model L4D2PlayStats.Hub.Web.Models.Admin.AdminTabsModel
+@{
+    var groups = Model.Groups ?? [];
+    var activeGroup = Model.ActiveGroup;
 
-<ul class="nav nav-tabs admin-tabs" role="tablist">
-    @foreach (var tab in Model.Tabs)
+    void Link(AdminTab tab, string? group)
     {
-        <li role="presentation" class="@(Model.Active == tab.Key ? "active" : "")">
-            <a href="#@AdminTabs.PaneId(tab.Key)" role="tab" data-toggle="tab" data-admin-tab="@tab.Key">
+        var selected = Model.Active == tab.Key;
+
+        <li role="presentation" class="@(selected ? "active" : null)">
+            <a href="#@AdminTabs.PaneId(tab.Key)" role="tab" aria-selected="@(selected ? "true" : "false")" data-admin-tab="@tab.Key" data-admin-tab-in="@group" data-admin-tab-group="@(group != null && Model.Tabs.Count(item => item.Group == group) == 1 ? group : null)" data-admin-tab-label="@tab.Label">
                 <span class="glyphicon glyphicon-@tab.Icon"></span> @tab.Label
                 @if (tab.Badge != null)
                 {
@@ -13,7 +17,76 @@
             </a>
         </li>
     }
-</ul>
+
+    void More()
+    {
+        <li role="presentation" class="dropdown admin-tabs-more hidden">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" title="@L["More"]">
+                <span data-admin-tabs-more-label>@L["More"]</span> <span class="caret"></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-right"></ul>
+        </li>
+    }
+}
+
+<div class="admin-tabs-bar" data-admin-tabs>
+    @if (groups.Count == 0)
+    {
+        <ul class="nav nav-tabs admin-tabs" role="tablist" data-admin-tabs-row>
+            @foreach (var tab in Model.Tabs)
+            {
+                Link(tab, null);
+            }
+            @{ More(); }
+        </ul>
+    }
+    else
+    {
+        <ul class="nav nav-tabs admin-tabs admin-tab-groups" role="tablist" data-admin-tabs-row>
+            @foreach (var group in groups)
+            {
+                var tabs = Model.In(group);
+
+                if (tabs.Count == 0)
+                {
+                    continue;
+                }
+
+                if (tabs.Count == 1)
+                {
+                    Link(tabs[0] with { Label = group.Label, Icon = group.Icon }, group.Key);
+                    continue;
+                }
+
+                var selected = activeGroup == group.Key;
+
+                <li role="presentation" class="@(selected ? "active" : null)">
+                    <a href="#@AdminTabs.PaneId(tabs[0].Key)" role="tab" aria-selected="@(selected ? "true" : "false")" data-admin-tab-group="@group.Key" data-admin-tab-first="@tabs[0].Key" data-admin-tab-label="@group.Label">
+                        <span class="glyphicon glyphicon-@group.Icon"></span> @group.Label
+                    </a>
+                </li>
+            }
+            @{ More(); }
+        </ul>
+        @foreach (var group in groups)
+        {
+            var tabs = Model.In(group);
+
+            if (tabs.Count < 2)
+            {
+                continue;
+            }
+
+            <ul class="nav nav-pills admin-tabs admin-subtabs @(activeGroup == group.Key ? null : "hidden")" role="tablist" aria-label="@group.Label" data-admin-tabs-row data-admin-tabs-of="@group.Key">
+                @foreach (var tab in tabs)
+                {
+                    Link(tab, group.Key);
+                }
+                @{ More(); }
+            </ul>
+        }
+    }
+</div>
 
 @if (!Context.Items.ContainsKey(AppConsts.AdminTabsScriptItem))
 {
@@ -21,6 +94,6 @@
 
     <link rel="stylesheet" href="~/css/pages/admin-tabs.css" asp-append-version="true"/>
 
-    <script type="application/json" id="admin-tabs-config">{ "values": { "adminTabQuery": @Json.Serialize(AppConsts.AdminTabQuery), "adminTabPanePrefix": @Json.Serialize(AppConsts.AdminTabPanePrefix) } }</script>
+    <script type="application/json" id="admin-tabs-config">{ "values": { "adminTabQuery": @Json.Serialize(AppConsts.AdminTabQuery), "adminTabPanePrefix": @Json.Serialize(AppConsts.AdminTabPanePrefix) }, "texts": { "more": @Json.Serialize(L["More"].Value) } }</script>
     <script src="~/js/pages/admin-tabs.js" asp-append-version="true"></script>
 }

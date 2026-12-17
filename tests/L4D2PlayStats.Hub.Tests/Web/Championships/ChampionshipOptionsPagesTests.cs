@@ -37,7 +37,7 @@ public class ChampionshipOptionsPagesTests
             ["CampaignIds[0]"] = campaigns[0].Id.ToString(),
             ["CampaignIds[1]"] = campaigns[1].Id.ToString()
         });
-        await HubWebFactory.PostFormAsync(admin, $"{address}?tab=server", $"{address}/server", new Dictionary<string, string> { ["AntiCheatRequired"] = "true" });
+        await HubWebFactory.PostFormAsync(admin, $"{address}?tab=anti-cheat", $"{address}/anti-cheat/required", new Dictionary<string, string> { ["required"] = "true" });
 
         var saved = await ChampionshipWeb.LoadAsync(factory, championship);
 

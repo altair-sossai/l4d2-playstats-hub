@@ -133,7 +133,17 @@ The vice-captain can do everything the captain does, except choosing the vice-ca
 
 ![The championships in the administration area](../images/en/admin-championships.webp)
 
-The page of a championship shows its numbers at the top (participants, teams, stages built and series finished) and the tabs Settings, Rules, Broadcasts, Server, Participants, Teams, Draft (when the team formation is not manual), Stages, Games and History. Each tab starts with what it is for and the buttons of its actions; every change is made in a window, and the address keeps the tab, so a page reloaded after saving opens on the same tab.
+The page of a championship shows its numbers at the top (participants, teams, stages built and series finished) and its tabs in five groups. A group with more than one tab shows them in a second row, under the groups:
+
+| Group | Tabs |
+|---|---|
+| **General** | Championship, Format and Images (the [settings](#settings)), and [Rules](#rules) |
+| **Registration** | [Participants](#participants), [Teams](#teams) and [Draft](#draft) (when the team formation is not manual) |
+| **Competition** | [Stages](#stages) and [Games](#games-and-results) |
+| **Game day** | [Server, Anti-Cheat and Staff](#server), and [Broadcasts](#broadcasts) |
+| **History** | The [history](#history) of the changes |
+
+Each tab starts with what it is for and the buttons of its actions; every change is made in a window, and the address keeps the tab, so a page reloaded after saving opens on the same tab. The tabs never break into a second line: when a row does not fit, such as on a phone, the last ones go to a **More** menu at its end, which shows the name of the open tab when it is one of them. The other pages of the administration with tabs do the same.
 
 ### Creating a championship
 
@@ -146,24 +156,31 @@ In the **Add** window, type the name and choose the format. The format only crea
 | Knockout | Only a knockout in best of 3, with the bracket drawn. |
 | Groups + knockout | Two groups, and the two best of each group play a knockout in best of 3. |
 
-A new championship is a draft, seen only by the administrators, and its page opens on the Settings tab.
+A new championship is a draft, seen only by the administrators, and its page opens on the Championship tab of the General group.
 
 ### Settings
 
 ![The settings of a championship](../images/en/admin-championship-settings.webp)
 
-One form, saved with the **Save** button at the bottom:
+The settings are split in three tabs of the General group, all in one form: the **Save** button at the bottom of any of them saves the three and comes back to the same tab.
+
+On the **Championship** tab:
 
 - **Championship**: name, address, short description, start and end dates, game mode (such as ZoneMod v2.9.1b) and the link of the videos. The live channels are on the [Broadcasts](#broadcasts) tab.
 - **Status**: Draft, Participants, Team formation, In progress, Finished or Cancelled, with the reason of the cancellation. Building the first stage puts the championship in progress. Mark it as finished after the final: the history then shows the champion.
+
+On the **Format** tab:
+
 - **Teams and players**: players per game, players per team (the most players a team can have, counting the substitutes), places (the most participants), the team formation (manual, roulette, pots, snake draft or linear draft) whether the teams can have substitutes and whether **players can ask to join** (see [Requests to join](#participants)).
 - **Games**: the **suggested day** and the **suggested time**, only a suggestion, shown on the page of the championship and filled in when a captain proposes a date (the captains can choose another day and time), and **The games are played with the finale**, on by default. Without the finale, a game ends when the statistics of the map before the finale arrive: four maps in a campaign of five. Each series follows this setting unless another choice is made in its window on the Games tab, such as a final played with the finale.
-- **Campaigns**: the campaigns that can be chosen, vetoed or drawn in this championship, by the captains or by the administration. **Only the original ones** selects the campaigns that come with the game. Select none to allow all of them. The minimum of maps of each stage still applies, and a campaign already chosen for a game stays.
-- **Images**: the **banner**, a wide image such as 1920 × 600 shown at the top of every page of the championship and on its card; the **logo**, a square image such as 512 × 512; and the **gallery**, up to 12 photos and art shown at the end of the page. Each one is a PNG, JPG, WEBP or GIF file of up to 2 MB. Choose a file only to change it: saving without a file keeps the current image. **Remove the banner**, **Remove the logo** and **Remove** under each image of the gallery delete it when you save. A file that is not one of these images, a file over the limit or more than 12 images in the gallery is refused, and then nothing of the form is saved. The files are kept in the data folder of the hub, in `branding/championships`, so they go with the backups, and each change is written in the history.
 - **Banner of the next game (days before)**: how many days before a scheduled series the [banner of the next game](#the-banner-of-the-next-game) appears at the top of every page, 3 by default, at most 30. Only the nearest game of all the championships appears. 0 turns it off for this championship.
 - **Highlight the broadcasts (minutes before)**: how many minutes before the date of a series its [broadcasts](#broadcasts) stand out on the banner of the site, the next game and the page of the series, 30 by default, at most 720. They stay highlighted while a game of the series is in progress, or until 3 hours after the date. 0 highlights them only from the time of the game.
+- **Campaigns**: the campaigns that can be chosen, vetoed or drawn in this championship, by the captains or by the administration. **Only the original ones** selects the campaigns that come with the game. Select none to allow all of them. The minimum of maps of each stage still applies, and a campaign already chosen for a game stays.
 - **Results**: whether the matches of the server are linked to the games by themselves, the **hours of tolerance** (how many hours before or after the date of the series the match can start, 6 by default) and **End after (minutes)** (how long a game in progress waits for new statistics before it ends, 60 by default). See [Games and results](#games-and-results).
-- **Names on the servers**: with **Put the tag of the team in front of the forced names**, the players of both teams of a series who are on the list of [forced names](moderation.md#forced-names) play on the game servers as `TAG | Name`, with the approved tag of the team. It starts **Starts (minutes before)** the date of the series (30 by default, at most 720) and ends **Ends (hours after)** it (3 by default, at most 24); a game still in progress keeps the tag until it ends. The servers read the names at the start of each round, so the name changes on the next round. The site keeps showing the forced name without the tag, and a player without a forced name keeps their own name: add a forced name for a player who should show the tag.
+
+On the **Images** tab:
+
+- **Images**: the **banner**, a wide image such as 1920 × 600 shown at the top of every page of the championship and on its card; the **logo**, a square image such as 512 × 512; and the **gallery**, up to 12 photos and art shown at the end of the page. Each one is a PNG, JPG, WEBP or GIF file of up to 2 MB. Choose a file only to change it: saving without a file keeps the current image. **Remove the banner**, **Remove the logo** and **Remove** under each image of the gallery delete it when you save. A file that is not one of these images, a file over the limit or more than 12 images in the gallery is refused, and then nothing of the form is saved. The files are kept in the data folder of the hub, in `branding/championships`, so they go with the backups, and each change is written in the history.
 
 ### Rules
 
@@ -173,31 +190,33 @@ The rules in English, Portuguese and Spanish, one under the other, saved with th
 
 The channels where the games are streamed live, such as the official channel on Twitch and a commentary in Portuguese on YouTube, up to 10. **Add** opens a window with the **Title**, the name shown on the button, and the **Link**, the address of the channel (it must start with http:// or https://). Links of YouTube, Twitch, Kick and TikTok show the icon of the platform; any other site shows a camera. On each row, the arrows change the order, **Edit** changes the title or the link and **Delete** removes the broadcast, each after a confirmation; every change shows on the pages at once and is written in the history.
 
-The broadcasts are listed under **Where to watch** on the page of the championship and under the next game, in this order. A championship with only one broadcast also shows it in the header of the inner tabs; with more, the header shows how many there are and leads to Where to watch. From the minutes set in **Highlight the broadcasts** on the Settings tab before each game until it ends, they stand out on the [banner of the next game](#the-banner-of-the-next-game), on the next game of the page and on the page of the series. The public API gives them in `broadcasts`, and `streamUrl` keeps the first one for older clients.
+The broadcasts are listed under **Where to watch** on the page of the championship and under the next game, in this order. A championship with only one broadcast also shows it in the header of the inner tabs; with more, the header shows how many there are and leads to Where to watch. From the minutes set in **Highlight the broadcasts** on the Format tab before each game until it ends, they stand out on the [banner of the next game](#the-banner-of-the-next-game), on the next game of the page and on the page of the series. The public API gives them in `broadcasts`, and `streamUrl` keeps the first one for older clients.
 
 ### Server
 
-Around the date of each series, the game server of that series follows the rules of the championship (see [How the rules work](#how-the-rules-work)); the other servers keep their usual rules. The tab has three parts, one under the other.
+Around the date of each series, the game server of that series follows the rules of the championship (see [How the rules work](#how-the-rules-work)); the other servers keep their usual rules. The Game day group has a tab for each part: Server, Anti-Cheat, Staff and [Broadcasts](#broadcasts).
 
-**Server of the games**, a form saved with its own **Save** button:
+The **Server** tab is one form, saved with the **Save** button at the bottom:
 
-- **Server**: the game server where the series are played. Each series can have another one, chosen in its window on the Games tab. With **Find it by itself**, the site finds it: the first server where at least half of the players of each team are connected during the period (see [Games and results](#games-and-results)).
-- **Starts (minutes before)** the date of the series (30 by default, at most 720) and **Ends (hours after)** it (3 by default, at most 24), or when the series ends. A game still in progress keeps the rules until it ends.
-- **The Anti-Cheat is mandatory for everyone**: on the server of the game, everyone must use the Anti-Cheat, except the players exempt from the Anti-Cheat below, whatever the [Anti-Cheat settings](anti-cheat.md#who-must-use-the-anti-cheat) of the site say. It is also shown on the page of the championship, on the page of each series and to the captains.
-- **Close the site chat of the server**, on by default: the visitors of the live page of the server of the game cannot send messages to the game. The administrators of the site still can.
-- **Only the participants can join the server**, off by default: whoever is not a player of the two teams of the series nor in the staff below is kicked from the server. It needs the `l4d2_championship_access` plugin on the game server (see [the plugins guide](../../plugins/README.md#the-plugins)).
+- **Server of the games**:
+  - **Server**: the game server where the series are played. Each series can have another one, chosen in its window on the Games tab. With **Find it by itself**, the site finds it: the first server where at least half of the players of each team are connected during the period (see [Games and results](#games-and-results)).
+  - **Starts (minutes before)** the date of the series (30 by default, at most 720) and **Ends (hours after)** it (3 by default, at most 24), or when the series ends. A game still in progress keeps the rules until it ends.
+- **During the games**:
+  - **Close the site chat of the server**, on by default: the visitors of the live page of the server of the game cannot send messages to the game. The administrators of the site still can.
+  - **Only the participants can join the server**, off by default: whoever is not a player of the two teams of the series nor in the staff, on the Staff tab, is kicked from the server. It needs the `l4d2_championship_access` plugin on the game server (see [the plugins guide](../../plugins/README.md#the-plugins)).
+- **Names on the servers**: with **Put the tag of the team in front of the forced names**, the players of both teams of a series who are on the list of [forced names](moderation.md#forced-names) play on the game servers as `TAG | Name`, with the approved tag of the team. It starts **Starts (minutes before)** the date of the series (30 by default, at most 720) and ends **Ends (hours after)** it (3 by default, at most 24); a game still in progress keeps the tag until it ends. The servers read the names at the start of each round, so the name changes on the next round. The site keeps showing the forced name without the tag, and a player without a forced name keeps their own name: add a forced name for a player who should show the tag.
 
-**Staff**: the people who are not players and may stay on the server of the game during the games: the administration, whoever streams the game, the referees. With **Only the participants can join the server** on, only the players of both teams and these people can join it. The administrators of the site are not let in by themselves: add them here too. **Add** opens a window with the **Person** (a Steam ID, a profile link or the player search window) and the **Role**: Administration, Broadcast, Referee or Other. The list, 20 per page, shows each person with the role; **Edit** changes the role and **Remove** takes the person out, each after a confirmation. The staff has at most 50 people.
+The **Anti-Cheat** tab has **The Anti-Cheat is mandatory for everyone**, saved with its own **Save** button: on the server of the game, everyone must use the Anti-Cheat, except the players exempt below, whatever the [Anti-Cheat settings](anti-cheat.md#who-must-use-the-anti-cheat) of the site say. It is also shown on the page of the championship, on the page of each series and to the captains. Under it, the **Players exempt from the Anti-Cheat**: the players who may play the games of the championship without the Anti-Cheat while it is mandatory; while it is off, the list is not used. **Add** opens a window with the **Player** (a Steam ID, a profile link or the player search window). The list, 20 per page, shows each player with the date they were added, and **Remove** takes the player out after a confirmation: the player must use the Anti-Cheat in the next games. The list has at most 100 players.
 
-**Players exempt from the Anti-Cheat**: the players who may play the games of the championship without the Anti-Cheat while **The Anti-Cheat is mandatory for everyone** is on; while it is off, the list is not used. **Add** opens a window with the **Player** (a Steam ID, a profile link or the player search window). The list, 20 per page, shows each player with the date they were added, and **Remove** takes the player out after a confirmation: the player must use the Anti-Cheat in the next games. The list has at most 100 players.
+The **Staff** tab lists who are not players and may stay on the server of the game during the games: the administration, whoever streams the game, the referees. With **Only the participants can join the server** on, only the players of both teams and these people can join it. The administrators of the site are not let in by themselves: add them here too. **Add** opens a window with the **Person** (a Steam ID, a profile link or the player search window) and the **Role**: Administration, Broadcast, Referee or Other. The list, 20 per page, shows each person with the role; **Edit** changes the role and **Remove** takes the person out, each after a confirmation. The staff has at most 50 people.
 
-Every change of the tab is written in the history.
+Every change of these tabs is written in the history.
 
 ### Participants
 
 ![The participants, with the requests to join](../images/en/admin-championship-requests.webp)
 
-The administration adds the participants, or approves the requests of the players. With **Players can ask to join** on in the Settings tab, the panel **Requests to join** at the top of the Participants tab lists each request waiting for an answer, with the player, the message, the date and a badge with how many are waiting. **Approve** makes the player a participant, unless the championship is full, and **Refuse** answers no; a refused request stays in the list, so it can still be approved later. Each request, approval and refusal is written in the history.
+The administration adds the participants, or approves the requests of the players. With **Players can ask to join** on in the Format tab, the panel **Requests to join** at the top of the Participants tab lists each request waiting for an answer, with the player, the message, the date and a badge with how many are waiting. **Approve** makes the player a participant, unless the championship is full, and **Refuse** answers no; a refused request stays in the list, so it can still be approved later. Each request, approval and refusal is written in the history.
 
 **Add** opens a window where you paste Steam IDs, one per line, or **Choose from the list** in the player search window. The table, 20 players per page, shows the hours of Left 4 Dead 2 of each player, the team and the pot; **Edit** changes the pot, used by the pots draw, and **Remove** takes the player out of the championship and of the team.
 

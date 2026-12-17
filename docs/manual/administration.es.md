@@ -40,8 +40,9 @@ Todas las páginas de administración tienen el mismo menú a la izquierda, con 
 | Grupo | Páginas |
 |---|---|
 | Sitio | Vista general, Configuración, Módulos, Administradores, Copia de seguridad |
-| Servidores de juego | Servidores de juego, Comandos remotos, Conexiones de jugadores, Nombres forzados, Baneos, Solicitudes de baneo, Chat del sitio |
-| Ranking | Modos de juego, Campañas, Patentes, Castigos, Ranking de la comunidad |
+| Servidores de juego | Servidores de juego, Comandos remotos, Conexiones de jugadores |
+| Moderación | Baneos, Solicitudes de baneo, Castigos, Chat del sitio, Nombres forzados, Canales de streaming |
+| Ranking | Modos de juego, Campañas, Patentes, Ranking de la comunidad |
 | Campeonatos | Campeonatos |
 | Tienda de skins | Compras, Precios, Catálogo, Ajustes de la tienda |
 | Anti-Cheat | Ajustes del Anti-Cheat |
