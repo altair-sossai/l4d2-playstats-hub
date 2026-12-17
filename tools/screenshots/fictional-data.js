@@ -31,6 +31,8 @@ const extraNameColumns = {
     AntiCheatWhitelist: [['AddedByCommunityId', 'AddedByName']],
     AntiCheatRequired: [['AddedByCommunityId', 'AddedByName']]
 };
+const clearedTables = ['ChampionshipAntiCheatExemptions', 'ChampionshipBroadcasts', 'ChampionshipCampaigns', 'ChampionshipDateProposals', 'ChampionshipDraftPicks', 'ChampionshipGameLinks', 'ChampionshipGames', 'ChampionshipJoinRequests', 'ChampionshipLogs', 'ChampionshipParticipants', 'ChampionshipSeries', 'ChampionshipStaff', 'ChampionshipStages', 'ChampionshipTeamMembers', 'ChampionshipTeams', 'Championships', 'Bans', 'BanAlerts', 'BanReports', 'BanReportVotes', 'Punishments', 'Notifications', 'NotificationReads', 'StreamChannels', 'NameRequests', 'QueueEntries', 'QueueGames', 'QueueStarters'];
+const secretSettings = { SiteSettings: ['SteamApiKey', 'GoogleAnalyticsId'], AntiCheatSettings: ['ServiceKeyHash'], BackupSettings: ['ContainerUrl', 'ConnectionString'] };
 const freeTextColumns = { ChatBans: ['Reason'], Punishments: ['Reason', 'RemovalReason'], RemoteCommandLogs: ['Command'] };
 
 const words = {
@@ -323,7 +325,7 @@ class Mapping {
         if (!this.addresses.has(value)) {
             const index = this.addresses.size;
             const networks = ['198.51.100', '192.0.2'];
-            const network = networks[Math.floor(index / 250) % networks.length];
+            const network = index < 500 ? networks[Math.floor(index / 250)] : `198.${18 + Math.floor((index - 500) / 64000)}.${Math.floor((index - 500) / 250) % 256}`;
 
             this.addresses.set(value, value.includes(':') && !value.includes('.') ? `2001:db8::${(index + 1).toString(16)}` : `${network}.${(index % 250) + 2}`);
         }
@@ -374,6 +376,14 @@ function columns(db, table) {
     return db.prepare(`pragma table_info("${table}")`).all();
 }
 
+function namePairs(db, table) {
+    const listed = [...(nameColumns[table] ? [nameColumns[table]] : []), ...(extraNameColumns[table] || [])];
+    const names = new Set(columns(db, table).map(column => column.name));
+    const found = [...names].filter(name => name.endsWith('CommunityId')).map(name => [name, name.replace(/CommunityId$/, 'Name')]).filter(([, name]) => names.has(name));
+
+    return [...listed, ...found.filter(([id]) => !listed.some(([listedId]) => listedId === id))];
+}
+
 function rows(db, table) {
     const statement = db.prepare(`select rowid as __rowid, * from "${table}"`);
 
@@ -407,7 +417,7 @@ function collect(db, mapping) {
             if (table === 'Administrators')
                 administrators.push(row.CommunityId);
 
-            const pairs = [...(nameColumns[table] ? [nameColumns[table]] : []), ...(extraNameColumns[table] || [])];
+            const pairs = namePairs(db, table);
 
             for (const [idColumn, nameColumn] of pairs)
                 if (row[idColumn] !== null && row[idColumn] !== undefined && !/^Player \d{17}$/.test(row[nameColumn] || ''))
@@ -447,7 +457,7 @@ function convertTable(db, table, mapping, statements) {
     const info = columns(db, table);
     const integerColumns = info.filter(column => /INT/i.test(column.type)).map(column => column.name);
     const textColumns = info.filter(column => /TEXT|CHAR|CLOB/i.test(column.type) || column.type === '').map(column => column.name);
-    const pairs = [...(nameColumns[table] ? [nameColumns[table]] : []), ...(extraNameColumns[table] || [])];
+    const pairs = namePairs(db, table);
     const nameFields = new Set(pairs.map(pair => pair[1]));
     const freeText = new Set(freeTextColumns[table] || []);
     let changed = 0;
@@ -476,6 +486,11 @@ function convertTable(db, table, mapping, statements) {
             else if (typeof row[column] === 'string')
                 update[column] = mapping.text(row[column]);
         }
+
+        if (table === 'PlayerProfiles')
+            for (const column of ['DisplayName', 'MostUsedName', 'SteamName', 'ForcedName'])
+                if (row[column] !== null && row[column] !== undefined && column in row)
+                    update[column] = update.Name || row.Name;
 
         if (table === 'PlayerProfiles')
             update.AvatarUpdatedAtUtc = new Date().toISOString().replace('T', ' ').replace('Z', '');
@@ -530,6 +545,41 @@ function convertSettings(db, mapping, administrator) {
     }
 
     return changed;
+}
+
+function clearTables(db) {
+    const existing = new Set(tables(db));
+    const cleared = clearedTables.filter(table => existing.has(table));
+
+    for (const table of cleared)
+        db.exec(`delete from "${table}"`);
+
+    return cleared.length;
+}
+
+function clearSecrets(db) {
+    let cleared = 0;
+
+    for (const [key, fields] of Object.entries(secretSettings)) {
+        const row = db.prepare('select Value from Settings where Key = ?').get(key);
+
+        if (!row)
+            continue;
+
+        const value = JSON.parse(row.Value);
+
+        for (const field of fields.filter(field => value[field] !== null && value[field] !== undefined)) {
+            value[field] = null;
+            cleared++;
+        }
+
+        if (key === 'BackupSettings')
+            value.Enabled = false;
+
+        db.prepare('update Settings set Value = ? where Key = ?').run(JSON.stringify(value), key);
+    }
+
+    return cleared;
 }
 
 function initials(name) {
@@ -735,6 +785,10 @@ async function main() {
     const servers = convertServers(db, mapping);
 
     report.Settings = convertSettings(db, mapping, administrator);
+
+    const emptied = clearTables(db);
+    const secrets = clearSecrets(db);
+
     db.exec('COMMIT');
     db.exec('VACUUM');
     db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
@@ -753,7 +807,7 @@ async function main() {
     db.close();
 
     if (fs.existsSync(path.join(from, 'branding')))
-        fs.cpSync(path.join(from, 'branding'), path.join(to, 'branding'), { recursive: true });
+        fs.cpSync(path.join(from, 'branding'), path.join(to, 'branding'), { recursive: true, filter: source => path.basename(source) !== 'championships' });
 
     const avatars = await drawAvatars(path.join(to, 'avatars'), players, next, options.browser);
 
@@ -761,6 +815,7 @@ async function main() {
     console.log(`Seed: ${seed}`);
     console.log(`Players: ${ids.size} SteamIDs, ${playerProfiles} profiles, ${avatars} avatars drawn`);
     console.log(`Rows changed: ${Object.entries(report).filter(([, count]) => count > 0).map(([table, count]) => `${table} ${count}`).join(', ')}`);
+    console.log(`Emptied ${emptied} tables with free text written by people (championships, bans, ban requests, punishments, notifications, streaming channels, name requests, queue) and cleared ${secrets} secret settings (Steam Web API key, analytics, Anti-Cheat service key, backup destination).`);
     console.log(`Administrators: ${administrators.map(id => String(mapping.id(id))).join(', ')}`);
 
     for (const server of servers)
