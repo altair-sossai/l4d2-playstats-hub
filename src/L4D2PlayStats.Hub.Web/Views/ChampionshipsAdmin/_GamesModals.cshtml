@@ -136,7 +136,7 @@
                                 }
                             </div>
                             <div class="col-sm-6 form-group">
-                                <label for="series-finale-@series.Id">@L["Finale"] @FieldHelp.Tip(L["Without the finale, a game ends after the map before the finale, such as four maps in a campaign of five."])</label>
+                                <label for="series-finale-@series.Id">@L["Finale"] @FieldHelp.Tip(L["Without the finale, a campaign of five maps or more ends on the map before the finale, such as four maps of Dark Carnival, and a campaign of four maps or fewer, such as Dead Center, is played whole."])</label>
                                 <select class="form-control" id="series-finale-@series.Id" name="finale">
                                     <option value="@ChampionshipFinale.Championship" selected="@(series.PlayFinale == null)">@L["Follow the championship ({0})", ChampionshipTexts.Finale(L, Model.Championship.PlayFinale).ToLower(CultureInfo.CurrentCulture)]</option>
                                     <option value="@ChampionshipFinale.With" selected="@(series.PlayFinale == true)">@L["With the finale"]</option>

@@ -104,7 +104,7 @@ En el área del capitán del campeonato: inicia sesión con Steam y haz clic en 
 En la pestaña Juegos del campeonato, en **Administración > Campeonatos**, haz clic en el botón del juego y elige **Escribir el resultado**. El juego cuenta en la clasificación y en el cuadro, pero no tiene estadísticas.
 
 **¿Cómo termina un juego sin el finale?**
-Cuando llegan las estadísticas del mapa anterior al finale, como el cuarto mapa de una campaña de cinco. Desmarca **Los partidos se juegan con el finale** en el panel Juegos de la pestaña Formato para todo el campeonato, o elige **Con el finale** o **Sin el finale** para una serie en su ventana, en la pestaña Juegos. Ver [Juegos y resultados](championships.es.md#juegos-y-resultados).
+Cuando llegan las estadísticas del mapa anterior al finale, como el cuarto mapa de Dark Carnival. Solo una campaña de cinco mapas o más pierde el finale: una campaña de cuatro mapas o menos, como Dead Center o The Passing, se juega entera. Desmarca **Los partidos se juegan con el finale** en el panel Juegos de la pestaña Formato para todo el campeonato, o elige **Con el finale** o **Sin el finale** para una serie en su ventana, en la pestaña Juegos. Ver [Juegos y resultados](championships.es.md#juegos-y-resultados).
 
 **Expulsaron a un administrador del servidor de un partido del campeonato.**
 Con **Solo los participantes pueden entrar al servidor** activado, solo los jugadores de los dos equipos y el equipo de la pestaña Equipo del campeonato pueden entrar; ser administrador del sitio no basta. Añade a la persona al equipo en la pestaña [Servidor](championships.es.md#servidor).

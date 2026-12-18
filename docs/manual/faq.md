@@ -104,7 +104,7 @@ In the captain area of the championship: sign in with Steam and click the tower 
 On the Games tab of the championship, in **Administration > Championships**, click the button of the game and choose **Type the result**. The game counts in the standings and the bracket, but it has no statistics.
 
 **How does a game without the finale end?**
-When the statistics of the map before the finale arrive, such as the fourth map of a campaign of five. Turn off **The games are played with the finale** in the Games panel of the Format tab for the whole championship, or choose **With the finale** or **Without the finale** for one series in its window on the Games tab. See [Games and results](championships.md#games-and-results).
+When the statistics of the map before the finale arrive, such as the fourth map of Dark Carnival. Only a campaign of five maps or more loses its finale: a campaign of four maps or fewer, such as Dead Center or The Passing, is played whole. Turn off **The games are played with the finale** in the Games panel of the Format tab for the whole championship, or choose **With the finale** or **Without the finale** for one series in its window on the Games tab. See [Games and results](championships.md#games-and-results).
 
 **An administrator was kicked from the server of a championship game.**
 With **Only the participants can join the server** on, only the players of both teams and the staff on the Staff tab of the championship can join; being an administrator of the site is not enough. Add the person to the staff on the [Server](championships.md#server) tab.

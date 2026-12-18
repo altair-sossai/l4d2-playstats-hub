@@ -8,11 +8,16 @@ namespace L4D2PlayStats.Hub.Tests.Core.Championships;
 public class ChampionshipServerRuleHelpersTests
 {
     [TestMethod]
-    public void WithoutTheFinaleAGameHasOneMapLess()
+    public void WithoutTheFinaleOnlyACampaignOfMoreThanFourMapsLosesItsLastMap()
     {
         Assert.AreEqual(5, ChampionshipFinales.Maps(5, true));
         Assert.AreEqual(4, ChampionshipFinales.Maps(5, false));
-        Assert.AreEqual(1, ChampionshipFinales.Maps(1, false));
+        Assert.AreEqual(5, ChampionshipFinales.Maps(6, false));
+        Assert.AreEqual(4, ChampionshipFinales.Maps(4, true));
+        Assert.AreEqual(4, ChampionshipFinales.Maps(4, false));
+        Assert.AreEqual(3, ChampionshipFinales.Maps(3, false));
+        Assert.AreEqual(2, ChampionshipFinales.Maps(2, false));
+        Assert.AreEqual(0, ChampionshipFinales.Maps(0, false));
     }
 
     [TestMethod]

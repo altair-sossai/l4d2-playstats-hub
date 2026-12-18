@@ -12,7 +12,7 @@
             {
                 <li>@L["Anti-Cheat"]: @L["Mandatory"]</li>
             }
-            <li>@(championship.PlayFinale ? L["Every map of the campaign is played, the finale included."] : L["The games are played without the finale: a game ends on the map before it."])</li>
+            <li>@(championship.PlayFinale ? L["Every map of the campaign is played, the finale included."] : L["The games are played without the finale: a campaign of five maps or more ends on the map before the finale, such as the fourth map of Dark Carnival, and a campaign of four maps or fewer, such as Dead Center, is played whole."])</li>
             <li>@L["The matches played on the server are linked to the games by themselves."]</li>
         </ul>
         @foreach (var stage in Model.Stages)

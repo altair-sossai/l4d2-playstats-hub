@@ -310,7 +310,37 @@ public class ChampionshipServerRulesTests
     }
 
     [TestMethod]
-    public async Task WithoutTheFinaleAGameEndsOnTheMapBeforeIt()
+    public async Task WithoutTheFinaleACampaignOfFiveMapsEndsOnTheFourthMap()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+        var night = DateTime.UtcNow.AddHours(-3);
+        var setup = await SetupAsync(factory, night.AddMinutes(30), "Dark Carnival");
+
+        await SettingsAsync(factory, setup.Championship, form => form.PlayFinale = false);
+
+        var credentials = await factory.CreateServerAsync();
+        using var server = factory.ServerClient(credentials);
+
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", night, 1, 300, 200));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", night.AddMinutes(20), 2, 600, 450));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m3_coaster", night.AddMinutes(40), 3, 900, 700));
+
+        Assert.AreEqual(ChampionshipGameStatus.InProgress, (await GameAsync(factory, setup.Game)).Status);
+
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m4_barns", night.AddMinutes(60), 4, 1200, 1000));
+
+        Assert.AreEqual(ChampionshipGameStatus.Played, (await GameAsync(factory, setup.Game)).Status);
+        Assert.IsTrue((await SeriesAsync(factory, setup.Series)).Finished);
+
+        using var visitor = factory.Client();
+        var slug = (await ChampionshipWeb.LoadAsync(factory, setup.Championship)).Slug;
+
+        Assert.Contains("Without the finale", await visitor.GetStringAsync($"/championships/{slug}/series/{setup.Series}"));
+        Assert.Contains("The games are played without the finale: a campaign of five maps or more ends on the map before the finale, such as the fourth map of Dark Carnival, and a campaign of four maps or fewer, such as Dead Center, is played whole.", await visitor.GetStringAsync($"/championships/{slug}/rules"));
+    }
+
+    [TestMethod]
+    public async Task WithoutTheFinaleACampaignOfFourMapsIsPlayedWhole()
     {
         using var factory = await ChampionshipWeb.FactoryAsync();
         var night = DateTime.UtcNow.AddHours(-3);
@@ -323,19 +353,15 @@ public class ChampionshipServerRulesTests
 
         await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m1_hotel", night, 1, 300, 200));
         await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m2_streets", night.AddMinutes(20), 2, 600, 450));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m3_mall", night.AddMinutes(40), 3, 900, 700));
 
         Assert.AreEqual(ChampionshipGameStatus.InProgress, (await GameAsync(factory, setup.Game)).Status);
+        Assert.IsFalse((await SeriesAsync(factory, setup.Series)).Finished);
 
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m3_mall", night.AddMinutes(40), 3, 900, 700));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m4_atrium", night.AddMinutes(60), 4, 1200, 1000));
 
         Assert.AreEqual(ChampionshipGameStatus.Played, (await GameAsync(factory, setup.Game)).Status);
         Assert.IsTrue((await SeriesAsync(factory, setup.Series)).Finished);
-
-        using var visitor = factory.Client();
-        var slug = (await ChampionshipWeb.LoadAsync(factory, setup.Championship)).Slug;
-
-        Assert.Contains("Without the finale", await visitor.GetStringAsync($"/championships/{slug}/series/{setup.Series}"));
-        Assert.Contains("The games are played without the finale: a game ends on the map before it.", await visitor.GetStringAsync($"/championships/{slug}/rules"));
     }
 
     [TestMethod]
@@ -343,13 +369,14 @@ public class ChampionshipServerRulesTests
     {
         using var factory = await ChampionshipWeb.FactoryAsync();
         var night = DateTime.UtcNow.AddHours(-3);
-        var setup = await SetupAsync(factory, night.AddMinutes(30));
+        var setup = await SetupAsync(factory, night.AddMinutes(30), "Dark Carnival");
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
 
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m1_hotel", night, 1, 300, 200));
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m2_streets", night.AddMinutes(20), 2, 600, 450));
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m3_mall", night.AddMinutes(40), 3, 900, 700));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", night, 1, 300, 200));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", night.AddMinutes(20), 2, 600, 450));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m3_coaster", night.AddMinutes(40), 3, 900, 700));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m4_barns", night.AddMinutes(60), 4, 1200, 1000));
 
         Assert.AreEqual(ChampionshipGameStatus.InProgress, (await GameAsync(factory, setup.Game)).Status);
 
@@ -371,7 +398,7 @@ public class ChampionshipServerRulesTests
     {
         using var factory = await ChampionshipWeb.FactoryAsync();
         var night = DateTime.UtcNow.AddHours(-3);
-        var setup = await SetupAsync(factory, night.AddMinutes(30));
+        var setup = await SetupAsync(factory, night.AddMinutes(30), "Dark Carnival");
 
         await SettingsAsync(factory, setup.Championship, form => form.PlayFinale = false);
         await factory.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetServerAsync(setup.Series, null, ChampionshipFinale.With, HubWebFactory.Administrator));
@@ -379,13 +406,14 @@ public class ChampionshipServerRulesTests
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
 
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m1_hotel", night, 1, 300, 200));
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m2_streets", night.AddMinutes(20), 2, 600, 450));
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m3_mall", night.AddMinutes(40), 3, 900, 700));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", night, 1, 300, 200));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", night.AddMinutes(20), 2, 600, 450));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m3_coaster", night.AddMinutes(40), 3, 900, 700));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m4_barns", night.AddMinutes(60), 4, 1200, 1000));
 
         Assert.AreEqual(ChampionshipGameStatus.InProgress, (await GameAsync(factory, setup.Game)).Status);
 
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c1m4_atrium", night.AddMinutes(60), 4, 1200, 1000));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m5_concert", night.AddMinutes(80), 5, 1500, 1300));
 
         Assert.AreEqual(ChampionshipGameStatus.Played, (await GameAsync(factory, setup.Game)).Status);
     }
@@ -465,7 +493,7 @@ public class ChampionshipServerRulesTests
         return (await factory.CreateServerAsync("Servidor 1"), await factory.CreateServerAsync("Servidor 2"));
     }
 
-    private static Task<Setup> SetupAsync(HubWebFactory factory, DateTime scheduled)
+    private static Task<Setup> SetupAsync(HubWebFactory factory, DateTime scheduled, string campaign = "Dead Center")
     {
         var sample = StatisticsBuilder.Map("c1m1_hotel", scheduled, 1, 300, 200);
 
@@ -500,7 +528,7 @@ public class ChampionshipServerRulesTests
             var campaigns = await loader.CampaignsAsync();
 
             await seriesService.SetScheduleAsync(series.Id, scheduled, null, null, null);
-            await seriesService.SetCampaignAsync(game.Id, campaigns.Single(item => item.Name == "Dead Center").Id, null);
+            await seriesService.SetCampaignAsync(game.Id, campaigns.Single(item => item.Name == campaign).Id, null);
 
             return new Setup(championship.Id, series.Id, game.Id, teamA, teamB);
         });

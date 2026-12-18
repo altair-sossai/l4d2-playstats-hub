@@ -104,7 +104,7 @@ Na área do capitão do campeonato: entre com a Steam e clique no ícone de torr
 Na aba Jogos do campeonato, em **Administração > Campeonatos**, clique no botão do jogo e escolha **Digitar o resultado**. O jogo conta na classificação e na chave, mas não tem estatísticas.
 
 **Como termina um jogo sem o finale?**
-Quando chegam as estatísticas do mapa anterior ao finale, como o quarto mapa de uma campanha de cinco. Desmarque **Os jogos são disputados com o finale** no painel Jogos da aba Formato para o campeonato inteiro, ou escolha **Com o finale** ou **Sem o finale** para uma série na janela dela, na aba Jogos. Veja [Jogos e resultados](championships.pt.md#jogos-e-resultados).
+Quando chegam as estatísticas do mapa anterior ao finale, como o quarto mapa de Dark Carnival. Só uma campanha de cinco mapas ou mais perde o finale: uma campanha de quatro mapas ou menos, como Dead Center ou The Passing, é jogada inteira. Desmarque **Os jogos são disputados com o finale** no painel Jogos da aba Formato para o campeonato inteiro, ou escolha **Com o finale** ou **Sem o finale** para uma série na janela dela, na aba Jogos. Veja [Jogos e resultados](championships.pt.md#jogos-e-resultados).
 
 **Um administrador foi expulso do servidor de um jogo do campeonato.**
 Com **Só os participantes podem entrar no servidor** ligado, só os jogadores das duas equipes e a equipe da aba Equipe do campeonato podem entrar; ser administrador do site não basta. Adicione a pessoa à equipe na aba [Servidor](championships.pt.md#servidor).
