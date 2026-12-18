@@ -6,6 +6,7 @@
     var progress = owner.Progress(series);
     var started = series.Games.Any(game => game.IsPlayed || game.IsInProgress);
     var single = series.Games.Count == 1 && series.BestOf == 1 ? series.Games[0] : null;
+    var knockedOut = owner.StageOf(series).IsKnockout && series.LoserNextSeriesId == null;
     var sides = series.Bye ? new[] { series.TeamAId != null } : new[] { true, false };
     var title = series.Bye
         ? $"{owner.TeamName(series.TeamAId ?? series.TeamBId)} · {L["Bye"].Value}"
@@ -18,9 +19,10 @@
         var teamId = slotA ? series.TeamAId : series.TeamBId;
         var winner = series.Finished && !series.Bye && teamId != null && series.WinnerTeamId == teamId;
         var loser = series.Finished && !series.Bye && teamId != null && series.WinnerTeamId != teamId;
+        var eliminated = loser && knockedOut;
         var score = single != null ? (slotA ? single.TeamATotal : single.TeamBTotal) : slotA ? progress.WinsA : progress.WinsB;
 
-        <span class="bracket-match-team @(winner ? "winner" : null) @(loser ? "loser" : null) @(teamId == null ? "empty" : null)">
+        <span class="bracket-match-team @(winner ? "winner" : null) @(loser ? "loser" : null) @(eliminated ? "eliminated" : null) @(teamId == null ? "empty" : null)">
             @await Html.PartialAsync("_ChampionshipTeamBadge", (owner, teamId, false))
             <span class="bracket-match-name">@await Html.PartialAsync("_BracketSlot", (owner, series, slotA))</span>
             @if (started && !series.Bye)
