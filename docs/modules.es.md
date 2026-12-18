@@ -203,7 +203,7 @@ Cada campeonato tiene sus propias páginas, con su banner y su logo: una vista g
 |---|---|
 | Formatos | Liga, eliminatoria, liga seguida de eliminatoria, grupos seguidos de eliminatoria. Cada fase se puede cambiar hasta que se arma. |
 | Formación de los equipos | Manual, ruleta, bombos, draft en serpiente o draft en línea. |
-| Campañas | Sorteadas para cada ronda, elegidas por los equipos o elegidas por la administración, con vetos y una lista de campañas permitidas. |
+| Campañas | Sorteadas para cada ronda, elegidas por los equipos o elegidas por la administración, con vetos y una lista de campañas permitidas; un veto o una campaña que el equipo no elige a tiempo lo sortea el sitio (por defecto 72 h y 24 h antes de la serie). |
 | Resultados | Enlazados solos a la partida del servidor, enlazados a mano, escritos o por walkover, con penalizaciones. |
 
 ![El cuadro de la fase eliminatoria](images/es/championship-bracket.webp)

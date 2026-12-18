@@ -22,5 +22,5 @@ Cada módulo tiene una pestaña **Pausa** en su página de administración, con 
 | **Votos de baneos permitidos** | Solicitudes de baneo → Pausa | Votar en baneos, y el tiempo de cada votación | Leer las solicitudes |
 | **Mensajes permitidos** | Chat del sitio → Pausa | Escribir en el chat del juego desde el sitio, salvo los administradores | El chat del juego en la página en vivo |
 | **Envío de comandos permitido** | Comandos remotos → Pausa | Comandos escritos en el sitio | El registro, y lo que el sitio avisa a los servidores sobre baneos |
-| **Pausar las acciones de los capitanes** | Configuración de cada campeonato | Draft, vetos, campañas, fechas e identidad del equipo | Todo lo que hace la administración |
+| **Pausar las acciones de los capitanes** | Configuración de cada campeonato | Draft, vetos, campañas, fechas e identidad del equipo, y el sorteo de un veto o campaña cuyo plazo se acabó | Todo lo que hace la administración |
 | **Acciones de los jugadores permitidas** | Módulos → Modo de solo lectura | Todo lo anterior, salvo los comandos de la administración, y las solicitudes para participar en un campeonato | Leer el sitio y la administración |

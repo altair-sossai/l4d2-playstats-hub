@@ -16,6 +16,7 @@ public interface IChampionshipSeriesService
     Task SetVetoAsync(int seriesId, bool teamA, int? campaignId, long? by, CancellationToken cancellationToken = default);
     Task WalkoverAsync(int seriesId, int? winnerTeamId, long? by, CancellationToken cancellationToken = default);
     Task<int> DrawDecidersAsync(CancellationToken cancellationToken = default);
+    Task<int> DrawLateChoicesAsync(CancellationToken cancellationToken = default);
     Task SetScheduleAsync(int seriesId, DateTime? scheduledAtUtc, DateTime? deadlineUtc, string? notes, long? by, CancellationToken cancellationToken = default);
     Task<bool> SetServerAsync(int seriesId, int? serverId, ChampionshipFinale finale, long? by, CancellationToken cancellationToken = default);
 }

@@ -50,6 +50,7 @@ El texto de cada notificación se muestra en el idioma que eligió el jugador, y
 | El nuevo nombre, sigla o bandera se aprueba o se rechaza | El capitán y el vicecapitán del equipo. |
 | Se crean los juegos de una fase | Los jugadores de los equipos de la fase. |
 | Se propone o se rechaza una fecha, se veta o se elige una campaña | El capitán y el vicecapitán del otro equipo. |
+| Se acaba el plazo para vetar o elegir una campaña y el sitio la sortea | Los capitanes y los vicecapitanes de los dos equipos. |
 | Se programa una serie, termina un juego, se gana una serie o se decide por incomparecencia | Los jugadores de los dos equipos. |
 | El campeonato empieza, termina o se cancela | Los participantes y los jugadores de los equipos. |
 | El sitio identifica solo el servidor de juego donde se juega una serie del campeonato | Los administradores. |

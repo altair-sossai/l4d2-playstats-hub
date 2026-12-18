@@ -156,6 +156,16 @@ public class ChampionshipNotificationService(INotificationService notifications)
             notifications.Send(Leaders(other), Message("{0} chose the campaign of game {1} against your team in {2}.", Series(championship, series), TeamName(championship, teamId), game.Number, championship.Name));
     }
 
+    public void VetoDrawn(Championship championship, ChampionshipSeries series, int teamId)
+    {
+        notifications.Send(SeriesLeaders(championship, series), Message("The time to veto ran out: the site drew the veto of {0} in {1} × {2} of {3}.", Captain(championship), TeamName(championship, teamId), TeamName(championship, series.TeamAId), TeamName(championship, series.TeamBId), championship.Name));
+    }
+
+    public void PickDrawn(Championship championship, ChampionshipSeries series, ChampionshipGame game)
+    {
+        notifications.Send(SeriesLeaders(championship, series), Message("The time to choose ran out: the site drew the campaign of game {0} for {1} in {2} × {3} of {4}.", Series(championship, series), game.Number, TeamName(championship, game.PickedByTeamId), TeamName(championship, series.TeamAId), TeamName(championship, series.TeamBId), championship.Name));
+    }
+
     public void GameFinished(Championship championship, ChampionshipSeries series, ChampionshipGame game, bool seriesWasFinished)
     {
         var players = SeriesPlayers(championship, series);
@@ -200,6 +210,11 @@ public class ChampionshipNotificationService(INotificationService notifications)
     private static IEnumerable<long> Leaders(ChampionshipTeam team)
     {
         return new[] { team.CaptainCommunityId, team.ViceCaptainCommunityId }.OfType<long>();
+    }
+
+    private static IEnumerable<long> SeriesLeaders(Championship championship, ChampionshipSeries series)
+    {
+        return new[] { Team(championship, series.TeamAId), Team(championship, series.TeamBId) }.OfType<ChampionshipTeam>().SelectMany(Leaders).Distinct();
     }
 
     private static IEnumerable<long> SeriesPlayers(Championship championship, ChampionshipSeries series)

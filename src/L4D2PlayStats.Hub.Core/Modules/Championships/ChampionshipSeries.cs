@@ -24,6 +24,8 @@ public class ChampionshipSeries
     public DateTime? ScheduledAtUtc { get; set; }
     public int? TeamAVetoCampaignId { get; set; }
     public int? TeamBVetoCampaignId { get; set; }
+    public bool TeamAVetoDrawn { get; set; }
+    public bool TeamBVetoDrawn { get; set; }
     public int? ServerId { get; set; }
     public bool ServerDetected { get; set; }
     public bool? PlayFinale { get; set; }

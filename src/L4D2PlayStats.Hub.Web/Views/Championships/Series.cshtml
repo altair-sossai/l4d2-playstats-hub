@@ -97,8 +97,17 @@
 {
     <p class="text-muted">
         <span class="glyphicon glyphicon-ban-circle"></span> @L["Vetoes"]:
-        @await Html.PartialAsync("_ChampionshipTeamName", (Model, series.TeamAId)): <strong>@(Model.CampaignName(series.TeamAVetoCampaignId) ?? "—")</strong> ·
+        @await Html.PartialAsync("_ChampionshipTeamName", (Model, series.TeamAId)): <strong>@(Model.CampaignName(series.TeamAVetoCampaignId) ?? "—")</strong>
+        @if (series.TeamAVetoDrawn)
+        {
+            <small>(@L["drawn by the site"])</small>
+        }
+        ·
         @await Html.PartialAsync("_ChampionshipTeamName", (Model, series.TeamBId)): <strong>@(Model.CampaignName(series.TeamBVetoCampaignId) ?? "—")</strong>
+        @if (series.TeamBVetoDrawn)
+        {
+            <small>(@L["drawn by the site"])</small>
+        }
     </p>
 }
 

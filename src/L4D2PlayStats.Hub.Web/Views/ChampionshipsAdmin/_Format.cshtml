@@ -133,6 +133,31 @@
 </div>
 <div class="panel panel-default">
     <div class="panel-heading">
+        <h3 class="panel-title"><span class="glyphicon glyphicon-time"></span> @L["Deadlines of the captains"]</h3>
+    </div>
+    <div class="panel-body">
+        <div class="checkbox" style="margin-top: 0">
+            <label for="PickDeadlines">
+                <input type="checkbox" id="PickDeadlines" name="PickDeadlines" value="true" checked="@championship.PickDeadlines">
+                <input type="hidden" name="PickDeadlines" value="false">
+                @L["Draw the vetoes and campaigns the captains did not choose in time"]
+                @FieldHelp.More(L["The captains have until the hours set below before the date of each series to veto and to choose their campaigns. After that, the site draws what is still missing."], L["Deadlines of the captains"], L["The time limits are counted back from the date of the series, so they only start once the date is set. The captain area shows each team until when it can veto and choose.\nWhen the time to veto ends, the site draws the veto of each team that did not veto, among the campaigns it could still veto. When the time to choose ends, the site draws the campaign of each game whose team did not choose, among the campaigns that team could still choose, and the teams can no longer change their campaigns. The deciding game is still drawn as soon as both campaigns are set.\nThe captains of both teams get a notification and the history of the championship keeps each draw. The administration can still change any veto or campaign on the Games tab. Nothing is drawn while the actions of the captains are paused."])
+            </label>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 form-group" style="margin-bottom: 0">
+                <label for="VetoHoursBefore">@L["Vetoes until (hours before)"] @FieldHelp.Tip(L["How many hours before the date of the series the vetoes close. It cannot be less than the time of the campaigns, so the teams still have time to choose after the vetoes."])</label>
+                <input type="number" class="form-control" id="VetoHoursBefore" name="VetoHoursBefore" min="0" max="@CoreConsts.ChampionshipMaxPickHoursBefore" value="@championship.VetoHoursBefore">
+            </div>
+            <div class="col-sm-6 form-group" style="margin-bottom: 0">
+                <label for="PickHoursBefore">@L["Campaigns until (hours before)"] @FieldHelp.Tip(L["How many hours before the date of the series the teams can still choose and change their campaigns."])</label>
+                <input type="number" class="form-control" id="PickHoursBefore" name="PickHoursBefore" min="0" max="@CoreConsts.ChampionshipMaxPickHoursBefore" value="@championship.PickHoursBefore">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading">
         <h3 class="panel-title"><span class="glyphicon glyphicon-map-marker"></span> @L["Campaigns"] @FieldHelp.Tip(L["Only the selected campaigns can be chosen, vetoed or drawn in this championship. Select none to allow all of them. The minimum of maps of each stage still applies."])</h3>
     </div>
     <div class="panel-body">

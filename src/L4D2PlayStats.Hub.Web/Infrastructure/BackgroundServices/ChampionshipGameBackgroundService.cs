@@ -22,6 +22,11 @@ public class ChampionshipGameBackgroundService(IServiceProvider serviceProvider,
                     if (closed > 0)
                         logger.LogInformation("Ended {Games} championship games with no new statistics", closed);
 
+                    var late = await scope.ServiceProvider.GetRequiredService<IChampionshipSeriesService>().DrawLateChoicesAsync(stoppingToken);
+
+                    if (late > 0)
+                        logger.LogInformation("Drew the vetoes or campaigns of {Series} championship series whose captains did not choose before the deadline", late);
+
                     var drawn = await scope.ServiceProvider.GetRequiredService<IChampionshipSeriesService>().DrawDecidersAsync(stoppingToken);
 
                     if (drawn > 0)

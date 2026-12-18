@@ -109,6 +109,13 @@ else
                             <div class="captain-step-todo">@ChampionshipTexts.CaptainTask(L, item.Task, opponent == null ? null : view.TeamName(opponent))</div>
                         }
                         <div class="captain-step-text">@Html.Raw(Description(item, series, stage, opponent))</div>
+                        @{
+                            var deadline = DeadlineNote(item, series, stage, opponent);
+                        }
+                        @if (deadline != null)
+                        {
+                            <div class="captain-step-deadline"><span class="glyphicon glyphicon-time" aria-hidden="true"></span> @Html.Raw(deadline)</div>
+                        }
                         @if (item.State == ChampionshipChecklistState.Theirs && item.TeamId != null)
                         {
                             var leaders = Model.Leaders(item.TeamId);
@@ -242,16 +249,22 @@ else
             },
             ChampionshipChecklistStep.Veto => item.State == ChampionshipChecklistState.Ours
                 ? Encode(L["Choose one campaign that will not be played in this series. The veto cannot be changed."])
-                : item.CampaignId == null ? Encode(L["The series started without a veto of your team."]) : L["Your team vetoed {0}.", Strong(view.CampaignName(item.CampaignId))],
+                : item.CampaignId == null ? Encode(L["The series started without a veto of your team."])
+                : VetoDrawn(series, team.Id) ? L["The time to veto ran out and the site drew {0} as the veto of your team.", Strong(view.CampaignName(item.CampaignId))]
+                : L["Your team vetoed {0}.", Strong(view.CampaignName(item.CampaignId))],
             ChampionshipChecklistStep.OpponentVeto => item.State == ChampionshipChecklistState.Theirs
                 ? Encode(L["{0} still has to veto a campaign. The campaigns of the games are chosen only after both vetoes.", them])
-                : item.CampaignId == null ? Encode(L["The series started without a veto of {0}.", them]) : L["{0} vetoed {1}.", Encode(them), Strong(view.CampaignName(item.CampaignId))],
+                : item.CampaignId == null ? Encode(L["The series started without a veto of {0}.", them])
+                : VetoDrawn(series, opponent) ? L["The time to veto ran out and the site drew {0} as the veto of {1}.", Strong(view.CampaignName(item.CampaignId)), Encode(them)]
+                : L["{0} vetoed {1}.", Encode(them), Strong(view.CampaignName(item.CampaignId))],
             ChampionshipChecklistStep.Pick => item.State switch
             {
                 ChampionshipChecklistState.Ours => Encode(L["Your team chooses the campaign of game {0} among the ones not vetoed.", item.GameNumber ?? 1]),
                 ChampionshipChecklistState.Theirs => Encode(L["{0} chooses the campaign of game {1}.", them, item.GameNumber ?? 1]),
                 ChampionshipChecklistState.Locked => Encode(item.TeamId == team.Id ? L["Your team chooses it after both teams veto a campaign."] : L["{0} chooses it after both teams veto a campaign.", them]),
-                _ => item.CampaignId == null ? Encode(L["Game {0} has already been played.", item.GameNumber ?? 1]) : L["{0}, chosen by {1}.", Strong(view.CampaignName(item.CampaignId)), Encode(view.TeamName(item.TeamId))]
+                _ => item.CampaignId == null ? Encode(L["Game {0} has already been played.", item.GameNumber ?? 1])
+                    : series!.Games.Any(game => game.Number == item.GameNumber && game.CampaignSource == ChampionshipCampaignSource.Draw) ? L["{0}, drawn by the site because the time of {1} to choose ran out.", Strong(view.CampaignName(item.CampaignId)), Encode(view.TeamName(item.TeamId))]
+                    : L["{0}, chosen by {1}.", Strong(view.CampaignName(item.CampaignId)), Encode(view.TeamName(item.TeamId))]
             },
             ChampionshipChecklistStep.Decider => item.CampaignId == null
                 ? Encode(L["Drawn by the site as soon as both teams choose their campaigns, and played only if the series needs it. Nobody needs to do anything."])
@@ -261,6 +274,51 @@ else
                 : Encode(stage!.CampaignRule == ChampionshipCampaignRule.RoundDraw ? L["The site draws the campaign of the round. Nobody in the team needs to do anything."] : L["The administration of the site chooses the campaigns. Nobody in the team needs to do anything."]),
             _ => PlayText(series!)
         };
+    }
+
+    private static bool VetoDrawn(ChampionshipSeries? series, int? teamId)
+    {
+        return series != null && (teamId == series.TeamAId ? series.TeamAVetoDrawn : teamId == series.TeamBId && series.TeamBVetoDrawn);
+    }
+
+    private string? DeadlineNote(ChampionshipChecklistItem item, ChampionshipSeries? series, ChampionshipStage? stage, int? opponent)
+    {
+        var championship = Model.Championship;
+
+        if (series == null || stage == null || !championship.PickDeadlines)
+            return null;
+
+        var ours = item.TeamId == Model.Team.Id;
+        var them = Encode(Model.Page.TeamName(opponent));
+
+        switch (item.Step)
+        {
+            case ChampionshipChecklistStep.Veto when item.State == ChampionshipChecklistState.Ours:
+            case ChampionshipChecklistStep.OpponentVeto when item.State == ChampionshipChecklistState.Theirs:
+            {
+                var at = ChampionshipPickDeadlines.Veto(championship, stage, series);
+
+                if (at == null)
+                    return Encode(L["Once the date of the series is set, the vetoes close {0} hours before it. After that, the site draws the vetoes still missing.", Math.Max(championship.VetoHoursBefore, championship.PickHoursBefore)]);
+
+                return item.Step == ChampionshipChecklistStep.Veto
+                    ? L["Your team has until {0} to veto. After that, the site draws the veto of your team.", Strong(Date(at))]
+                    : L["{0} has until {1} to veto. After that, the site draws its veto.", them, Strong(Date(at))];
+            }
+            case ChampionshipChecklistStep.Pick when item.State is ChampionshipChecklistState.Ours or ChampionshipChecklistState.Theirs or ChampionshipChecklistState.Locked:
+            {
+                var at = ChampionshipPickDeadlines.Pick(championship, stage, series);
+
+                if (at == null)
+                    return Encode(L["Once the date of the series is set, the choice of the campaigns closes {0} hours before it. After that, the site draws the campaigns still missing.", championship.PickHoursBefore]);
+
+                return ours
+                    ? L["Your team has until {0} to choose the campaign of game {1}. After that, the site draws it for your team.", Strong(Date(at)), item.GameNumber ?? 1]
+                    : L["{0} has until {1} to choose the campaign of game {2}. After that, the site draws it.", them, Strong(Date(at)), item.GameNumber ?? 1];
+            }
+            default:
+                return null;
+        }
     }
 
     private string Deadline(ChampionshipSeries? series)

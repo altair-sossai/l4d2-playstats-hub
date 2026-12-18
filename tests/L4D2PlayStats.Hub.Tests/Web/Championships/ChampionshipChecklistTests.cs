@@ -87,6 +87,50 @@ public partial class ChampionshipChecklistTests
     }
 
     [TestMethod]
+    public async Task TheCaptainsSeeUntilWhenTheyCanVetoAndChooseAndWhatTheSiteDrew()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+
+        var (slug, series) = await KnockoutAsync(factory, 2);
+        var seriesId = series[0];
+        var area = $"/championships/{slug}/captain";
+
+        using var captainA = factory.Client(FirstPlayer);
+
+        var undated = await captainA.GetStringAsync(area);
+
+        Assert.Contains("captain-step-deadline", undated);
+        Assert.Contains("Once the date of the series is set, the vetoes close 72 hours before it.", undated);
+        Assert.Contains("Once the date of the series is set, the choice of the campaigns closes 24 hours before it.", undated);
+
+        await ScheduleAsync(factory, seriesId, DateTime.UtcNow.AddDays(5));
+
+        var dated = await captainA.GetStringAsync(area);
+
+        Assert.Contains("Your team has until", dated);
+        Assert.Contains("After that, the site draws the veto of your team.", dated);
+        Assert.Contains("Veto until", dated);
+        Assert.Contains("captain-deadline-alert", dated);
+
+        await ScheduleAsync(factory, seriesId, DateTime.UtcNow.AddHours(2));
+        await factory.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().DrawLateChoicesAsync());
+
+        var drawn = await captainA.GetStringAsync(area);
+
+        Assert.Contains("The time to veto ran out and the site drew", drawn);
+        Assert.Contains("drawn by the site because the time of Team A to choose ran out", drawn);
+        Assert.DoesNotContain($"data-target=\"#captain-veto-modal-{seriesId}\"", drawn);
+        Assert.Contains("The time to choose the campaigns of this series is over.", drawn);
+
+        using var visitor = factory.Client(Stranger);
+
+        var page = await visitor.GetStringAsync($"/championships/{slug}/series/{seriesId}");
+
+        Assert.Contains("drawn by the site", page);
+        Assert.Contains("Drawn by the site: Team A did not choose in time", page);
+    }
+
+    [TestMethod]
     public async Task TheCaptainChoosesTheViceCaptainFromTheTaskList()
     {
         using var factory = await ChampionshipWeb.FactoryAsync();

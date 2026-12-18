@@ -52,6 +52,54 @@ public class ChampionshipProgressService(IChampionshipRandomService random) : IC
         game.PickedByTeamId = null;
     }
 
+    public int? DrawVeto(Championship championship, ChampionshipStage stage, ChampionshipSeries series, bool teamA, IReadOnlyList<ChampionshipCampaignOption> campaigns)
+    {
+        var pool = CampaignRules.ForVeto(stage, series, teamA, CampaignRules.Allowed(championship, campaigns));
+
+        if (pool.Count == 0)
+            return null;
+
+        var campaignId = pool[random.Next(pool.Count)].Id;
+
+        if (teamA)
+        {
+            series.TeamAVetoCampaignId = campaignId;
+            series.TeamAVetoDrawn = true;
+        }
+        else
+        {
+            series.TeamBVetoCampaignId = campaignId;
+            series.TeamBVetoDrawn = true;
+        }
+
+        return campaignId;
+    }
+
+    public int? DrawPick(Championship championship, ChampionshipStage stage, ChampionshipSeries series, ChampionshipGame game, IReadOnlyList<ChampionshipCampaignOption> campaigns)
+    {
+        var pickedByTeamA = GamePlan.PickedByTeamA(game, series.BestOf);
+        var teamId = pickedByTeamA == true ? series.TeamAId : series.TeamBId;
+
+        if (pickedByTeamA == null || teamId == null)
+            return null;
+
+        var allowed = CampaignRules.Allowed(championship, campaigns);
+        var games = championship.Stages.SelectMany(item => item.Series).SelectMany(item => item.Games);
+        var pool = CampaignRules.ForPick(stage, series, game, teamId.Value, allowed, games);
+
+        if (pool.Count == 0)
+            pool = CampaignRules.ForDraw(stage, series, game, allowed);
+
+        if (pool.Count == 0)
+            return null;
+
+        game.CampaignId = pool[random.Next(pool.Count)].Id;
+        game.CampaignSource = ChampionshipCampaignSource.Draw;
+        game.PickedByTeamId = teamId;
+
+        return game.CampaignId;
+    }
+
     private void FitGames(Championship championship, ChampionshipStage stage, ChampionshipSeries series, IReadOnlyList<ChampionshipCampaignOption> campaigns)
     {
         while (true)
@@ -153,6 +201,8 @@ public class ChampionshipProgressService(IChampionshipRandomService random) : IC
 
         next.TeamAVetoCampaignId = null;
         next.TeamBVetoCampaignId = null;
+        next.TeamAVetoDrawn = false;
+        next.TeamBVetoDrawn = false;
         next.ScheduledAtUtc = null;
         next.Proposals.Clear();
 

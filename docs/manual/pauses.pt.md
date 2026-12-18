@@ -22,5 +22,5 @@ Cada módulo tem uma aba **Pausa** na página de administração dele, com um ú
 | **Votos em banimentos liberados** | Pedidos de banimento → Pausa | Votar em banimentos, e o tempo de cada votação | Ler os pedidos |
 | **Mensagens liberadas** | Chat do site → Pausa | Escrever no chat do jogo pelo site, exceto para administradores | O chat do jogo na página ao vivo |
 | **Envio de comandos liberado** | Comandos remotos → Pausa | Comandos digitados no site | O registro, e o que o site avisa aos servidores sobre banimentos |
-| **Pausar as ações dos capitães** | Configurações de cada campeonato | Draft, vetos, campanhas, datas e identidade da equipe | Tudo o que a administração faz |
+| **Pausar as ações dos capitães** | Configurações de cada campeonato | Draft, vetos, campanhas, datas e identidade da equipe, e o sorteio de um veto ou campanha cujo prazo acabou | Tudo o que a administração faz |
 | **Ações dos jogadores liberadas** | Módulos → Modo somente leitura | Tudo acima, exceto os comandos da administração, e os pedidos para participar de um campeonato | Ler o site e a administração |

@@ -516,6 +516,12 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<int>("NextGameBannerDays")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("PickDeadlines")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PickHoursBefore")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("PlayFinale")
                         .HasColumnType("INTEGER");
 
@@ -580,6 +586,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
 
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("VetoHoursBefore")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("VideosUrl")
                         .HasMaxLength(300)
@@ -1079,10 +1088,16 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<int?>("TeamAVetoCampaignId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("TeamAVetoDrawn")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int?>("TeamBId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("TeamBVetoCampaignId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("TeamBVetoDrawn")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ThirdPlace")

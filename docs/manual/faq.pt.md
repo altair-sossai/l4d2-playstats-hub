@@ -100,6 +100,9 @@ Sim, quando você liga **Jogadores podem pedir para participar** na aba Formato 
 **Onde um capitão administra a equipe?**
 Na área do capitão do campeonato: entre com a Steam e clique no ícone de torre ao lado da sua foto no topo, ou em **Abrir a área do capitão** na página do campeonato. Lá o capitão e o vice-capitão escolhem os jogadores de um draft quando é a vez deles, enviam um novo nome, sigla ou bandeira para a aprovação da administração, escolhem o vice-capitão, propõem e aceitam datas, vetam e escolhem campanhas. Veja [A área do capitão](championships.pt.md#a-área-do-capitão).
 
+**O que acontece quando um capitão não veta ou não escolhe a campanha?**
+Com **Sortear os vetos e as campanhas que os capitães não escolherem a tempo** ligado, no painel Prazos dos capitães da aba Formato (ligado por padrão), o site sorteia os vetos que faltarem 72 horas antes da data da série e as campanhas que faltarem 24 horas antes dela; os dois prazos podem ser mudados. A área do capitão mostra a cada equipe até quando ela pode escolher. Veja [Como as regras funcionam](championships.pt.md#como-as-regras-funcionam).
+
 **Um jogo do campeonato foi disputado fora do nosso servidor.**
 Na aba Jogos do campeonato, em **Administração > Campeonatos**, clique no botão do jogo e escolha **Digitar o resultado**. O jogo conta na classificação e na chave, mas não tem estatísticas.
 

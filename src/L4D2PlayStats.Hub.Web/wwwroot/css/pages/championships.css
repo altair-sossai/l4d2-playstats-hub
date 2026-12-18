@@ -2108,6 +2108,19 @@ h2.championship-section-title {
     margin-top: 3px;
 }
 
+.captain-step-deadline {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgba(240, 173, 78, .5);
+    border-radius: 6px;
+    background: rgba(240, 173, 78, .1);
+    line-height: 1.5;
+}
+
+.captain-deadline-alert {
+    margin-bottom: 12px;
+}
+
 .captain-step-waiting {
     margin-top: 8px;
     padding: 10px 12px;

@@ -203,7 +203,7 @@ Each championship has its own pages, with its banner and logo: an overview with 
 |---|---|
 | Formats | Round robin, knockout, round robin followed by knockout, groups followed by knockout. Every stage can be changed until it is built. |
 | Team formation | By hand, roulette, pots, snake draft or linear draft. |
-| Campaigns | Drawn for each round, chosen by the teams, or chosen by the administration, with vetoes and a list of allowed campaigns. |
+| Campaigns | Drawn for each round, chosen by the teams, or chosen by the administration, with vetoes and a list of allowed campaigns; a veto or a campaign a team does not choose in time is drawn by the site (by default 72 h and 24 h before the series). |
 | Results | Linked by themselves to the match of the server, linked by hand, typed, or walkover, with penalties. |
 
 ![The bracket of the knockout stage](images/en/championship-bracket.webp)

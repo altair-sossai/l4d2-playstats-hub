@@ -203,7 +203,7 @@ Cada campeonato tem as próprias páginas, com banner e logo: uma visão geral c
 |---|---|
 | Formatos | Pontos corridos, mata-mata, pontos corridos seguidos de mata-mata, grupos seguidos de mata-mata. Cada fase pode ser mudada até ser montada. |
 | Formação das equipes | Manual, roleta, potes, draft em serpentina ou draft em linha. |
-| Campanhas | Sorteadas para cada rodada, escolhidas pelas equipes ou escolhidas pela administração, com vetos e uma lista de campanhas permitidas. |
+| Campanhas | Sorteadas para cada rodada, escolhidas pelas equipes ou escolhidas pela administração, com vetos e uma lista de campanhas permitidas; um veto ou uma campanha que a equipe não escolhe a tempo é sorteado pelo site (por padrão 72 h e 24 h antes da série). |
 | Resultados | Ligados sozinhos à partida do servidor, ligados à mão, digitados ou por W.O., com penalidades. |
 
 ![A chave da fase de mata-mata](images/pt/championship-bracket.webp)

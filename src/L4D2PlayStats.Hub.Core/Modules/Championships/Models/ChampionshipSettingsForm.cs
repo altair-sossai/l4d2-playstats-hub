@@ -24,6 +24,9 @@ public class ChampionshipSettingsForm
     public int? SuggestedMinute { get; set; }
     public int NextGameBannerDays { get; set; } = AppConsts.ChampionshipDefaultNextGameBannerDays;
     public int BroadcastMinutesBefore { get; set; } = AppConsts.ChampionshipDefaultBroadcastMinutesBefore;
+    public bool PickDeadlines { get; set; } = true;
+    public int VetoHoursBefore { get; set; } = AppConsts.ChampionshipDefaultVetoHoursBefore;
+    public int PickHoursBefore { get; set; } = AppConsts.ChampionshipDefaultPickHoursBefore;
     public List<int> CampaignIds { get; set; } = [];
     public DateTime? StartsOn { get; set; }
     public DateTime? EndsOn { get; set; }

@@ -50,6 +50,7 @@ O texto de cada notificação aparece no idioma escolhido pelo jogador, e os jog
 | O novo nome, sigla ou bandeira é aprovado ou recusado | O capitão e o vice da equipe. |
 | Os jogos de uma fase são criados | Os jogadores das equipes da fase. |
 | Uma data é proposta ou recusada, uma campanha é vetada ou escolhida | O capitão e o vice da outra equipe. |
+| O prazo para vetar ou escolher uma campanha acaba e o site sorteia | Os capitães e os vices das duas equipes. |
 | Uma série é marcada, um jogo termina, uma série é vencida ou decidida por W.O. | Os jogadores das duas equipes. |
 | O campeonato começa, termina ou é cancelado | Os participantes e os jogadores das equipes. |
 | O site identifica sozinho o servidor de jogo onde uma série do campeonato é disputada | Os administradores. |

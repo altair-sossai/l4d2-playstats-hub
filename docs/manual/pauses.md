@@ -22,5 +22,5 @@ Each module has a **Pause** tab on its administration page, with one **Save** bu
 | **Votes on bans allowed** | Ban requests → Pause | Voting on bans, and the time of each vote | Reading the requests |
 | **Messages allowed** | Site chat → Pause | Writing in the game chat from the site, except for administrators | The game chat on the live page |
 | **Sending commands allowed** | Remote commands → Pause | Commands typed on the site | The log, and what the site tells the servers about bans |
-| **Pause the actions of the captains** | Settings of each championship | Draft, vetoes, campaigns, dates and identity of the team | Everything the administration does |
+| **Pause the actions of the captains** | Settings of each championship | Draft, vetoes, campaigns, dates and identity of the team, and the draw of a veto or campaign whose time ran out | Everything the administration does |
 | **Actions of the players allowed** | Modules → Read-only mode | All of the above, except the commands of the administration, and the requests to join a championship | Reading the site and the administration |

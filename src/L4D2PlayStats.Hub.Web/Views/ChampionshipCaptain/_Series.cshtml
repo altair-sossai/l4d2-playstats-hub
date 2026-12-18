@@ -29,8 +29,10 @@
         var open = championship.Status == ChampionshipStatus.Running && !series.Finished;
         var teamA = series.TeamAId == team.Id;
         var started = series.Games.Any(game => game.IsPlayed || game.IsInProgress);
-        var canVeto = open && stage.Veto && !started && (teamA ? series.TeamAVetoCampaignId : series.TeamBVetoCampaignId) == null;
-        var canPick = open && stage.CampaignRule == ChampionshipCampaignRule.Picks && series.Games.Any(game => game.Status == ChampionshipGameStatus.Pending && GamePlan.PickedByTeamA(game, series.BestOf) == teamA);
+        var canVeto = open && stage.Veto && !started && (teamA ? series.TeamAVetoCampaignId : series.TeamBVetoCampaignId) == null && !ChampionshipPickDeadlines.VetoClosed(championship, stage, series, view.NowUtc);
+        var canPick = open && stage.CampaignRule == ChampionshipCampaignRule.Picks && series.Games.Any(game => game.Status == ChampionshipGameStatus.Pending && GamePlan.PickedByTeamA(game, series.BestOf) == teamA) && !ChampionshipPickDeadlines.PickClosed(championship, stage, series, view.NowUtc);
+        var vetoDeadline = open && canVeto ? ChampionshipPickDeadlines.Veto(championship, stage, series) : null;
+        var pickDeadline = open && canPick && series.Games.Any(game => game is { Status: ChampionshipGameStatus.Pending, CampaignId: null } && GamePlan.PickedByTeamA(game, series.BestOf) == teamA) ? ChampionshipPickDeadlines.Pick(championship, stage, series) : null;
         var tasks = Model.TasksOf(series);
 
         <tr>
@@ -62,6 +64,14 @@
                 @foreach (var task in tasks)
                 {
                     <div><span class="label label-warning">@ChampionshipTexts.CaptainTask(L, task, null)</span></div>
+                }
+                @if (vetoDeadline != null)
+                {
+                    <div class="small text-warning"><span class="glyphicon glyphicon-time" aria-hidden="true"></span> @L["Veto until {0}", Display.DateTime(vetoDeadline.Value, view.TimeZone)]</div>
+                }
+                @if (pickDeadline != null)
+                {
+                    <div class="small text-warning"><span class="glyphicon glyphicon-time" aria-hidden="true"></span> @L["Campaigns until {0}", Display.DateTime(pickDeadline.Value, view.TimeZone)]</div>
                 }
             </td>
             <td class="text-center vertical-align-middle slim admin-actions admin-row-actions">

@@ -15,6 +15,7 @@ public class MigrationTests
     private const string BeforePunishmentHistory = "AddGameServerDescription";
     private const string BeforeServerAdministrators = "PunishmentHistory";
     private const string BeforeChampionshipBroadcasts = "ChampionshipTeamTagNames";
+    private const string BeforeChampionshipPickDeadlines = "ChampionshipGameLinks";
 
     [TestMethod]
     public async Task TheMigrationsCreateTheWholeDatabase()
@@ -150,6 +151,29 @@ public class MigrationTests
         CollectionAssert.AreEqual(new[] { "https://www.Twitch.tv/cup", "https://example.com/live" }, broadcasts.Select(broadcast => broadcast.Url).ToArray());
         Assert.IsTrue(broadcasts.All(broadcast => broadcast.Order == 1));
         Assert.IsTrue(await dbContext.Championships.AllAsync(championship => championship.BroadcastMinutesBefore == 30));
+    }
+
+    [TestMethod]
+    public async Task AChampionshipCreatedBeforeTheDeadlinesGetsThemTurnedOnWithSeventyTwoAndTwentyFourHours()
+    {
+        using var database = new TestDatabase();
+        await using var dbContext = database.CreateContext();
+        var now = new DateTime(2026, 12, 1);
+
+        await dbContext.Database.MigrateAsync();
+
+        dbContext.Championships.Add(new Championship { Name = "Cup", Slug = "cup", CreatedAtUtc = now, UpdatedAtUtc = now, PickDeadlines = false, VetoHoursBefore = 5, PickHoursBefore = 1 });
+
+        await dbContext.SaveChangesAsync();
+        dbContext.ChangeTracker.Clear();
+        await dbContext.GetService<IMigrator>().MigrateAsync(BeforeChampionshipPickDeadlines);
+        await dbContext.Database.MigrateAsync();
+
+        var championship = await dbContext.Championships.AsNoTracking().SingleAsync();
+
+        Assert.IsTrue(championship.PickDeadlines);
+        Assert.AreEqual(72, championship.VetoHoursBefore);
+        Assert.AreEqual(24, championship.PickHoursBefore);
     }
 
     [TestMethod]

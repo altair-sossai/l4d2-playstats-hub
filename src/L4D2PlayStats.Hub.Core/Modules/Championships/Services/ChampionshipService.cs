@@ -160,6 +160,9 @@ public class ChampionshipService(HubDbContext dbContext, IClock clock, IChampion
         championship.SuggestedWeekday = championship.SuggestedMinute != null && form.SuggestedWeekday is { } weekday && Enum.IsDefined(weekday) ? weekday : null;
         championship.NextGameBannerDays = Math.Clamp(form.NextGameBannerDays, 0, AppConsts.ChampionshipMaxNextGameBannerDays);
         championship.BroadcastMinutesBefore = Math.Clamp(form.BroadcastMinutesBefore, 0, AppConsts.ChampionshipMaxBroadcastMinutesBefore);
+        championship.PickDeadlines = form.PickDeadlines;
+        championship.PickHoursBefore = Math.Clamp(form.PickHoursBefore, 0, AppConsts.ChampionshipMaxPickHoursBefore);
+        championship.VetoHoursBefore = Math.Clamp(form.VetoHoursBefore, championship.PickHoursBefore, AppConsts.ChampionshipMaxPickHoursBefore);
         await SetCampaignsAsync(championship, form.CampaignIds, cancellationToken);
         championship.StartsOn = form.StartsOn?.Date;
         championship.EndsOn = form.EndsOn?.Date;

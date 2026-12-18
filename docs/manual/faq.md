@@ -100,6 +100,9 @@ Yes, when you turn on **Players can ask to join** in the Format tab of the champ
 **Where does a captain manage the team?**
 In the captain area of the championship: sign in with Steam and click the tower icon next to your photo at the top, or **Open the captain area** on the page of the championship. There the captain and the vice-captain choose the players of a draft when it is their turn, send a new name, tag or flag for the approval of the administration, choose the vice-captain, propose and accept dates, veto and choose campaigns. See [The captain area](championships.md#the-captain-area).
 
+**What happens when a captain does not veto or choose the campaign?**
+With **Draw the vetoes and campaigns the captains did not choose in time** on, in the Deadlines of the captains panel of the Format tab (on by default), the site draws the missing vetoes 72 hours before the date of the series and the missing campaigns 24 hours before it; both times can be changed. The captain area shows each team until when it can choose. See [How the rules work](championships.md#how-the-rules-work).
+
 **A championship game was played outside our server.**
 On the Games tab of the championship, in **Administration > Championships**, click the button of the game and choose **Type the result**. The game counts in the standings and the bracket, but it has no statistics.
 

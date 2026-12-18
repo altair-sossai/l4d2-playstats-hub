@@ -535,6 +535,12 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<int>("NextGameBannerDays")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("PickDeadlines")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("PickHoursBefore")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("PlayFinale")
                         .HasColumnType("boolean");
 
@@ -599,6 +605,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
 
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("VetoHoursBefore")
+                        .HasColumnType("integer");
 
                     b.Property<string>("VideosUrl")
                         .HasMaxLength(300)
@@ -1126,11 +1135,17 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<int?>("TeamAVetoCampaignId")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("TeamAVetoDrawn")
+                        .HasColumnType("boolean");
+
                     b.Property<int?>("TeamBId")
                         .HasColumnType("integer");
 
                     b.Property<int?>("TeamBVetoCampaignId")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("TeamBVetoDrawn")
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("ThirdPlace")
                         .HasColumnType("boolean");

@@ -41,6 +41,14 @@
                     <li>@L["Each team vetoes one campaign first."]</li>
                 }
                 <li>@ChampionshipTexts.CampaignRule(L, stage.CampaignRule)</li>
+                @if (championship.PickDeadlines && stage.Veto)
+                {
+                    <li>@L["The vetoes close {0} hours before the date of the series; the site draws the vetoes still missing.", Math.Max(championship.VetoHoursBefore, championship.PickHoursBefore)]</li>
+                }
+                @if (championship.PickDeadlines && stage.CampaignRule == ChampionshipCampaignRule.Picks)
+                {
+                    <li>@L["The choice of the campaigns closes {0} hours before the date of the series; the site draws the campaigns still missing.", championship.PickHoursBefore]</li>
+                }
                 @if (stage.IsKnockout && stage.ThirdPlace)
                 {
                     <li>@L["There is a series for the third place."]</li>

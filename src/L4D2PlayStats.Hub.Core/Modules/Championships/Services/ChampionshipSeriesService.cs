@@ -226,6 +226,9 @@ public class ChampionshipSeriesService(
         if (stage.Veto && (series.TeamAVetoCampaignId == null || series.TeamBVetoCampaignId == null))
             throw new ChampionshipException("Both teams must veto a campaign first.");
 
+        if (ChampionshipPickDeadlines.PickClosed(championship, stage, series, clock.UtcNow))
+            throw new ChampionshipException("The time to choose the campaigns of this series is over.");
+
         var allowed = CampaignRules.ForPick(stage, series, game, team.Id, CampaignRules.Allowed(championship, await loader.CampaignsAsync(cancellationToken)), Games(championship));
 
         if (allowed.All(campaign => campaign.Id != campaignId))
@@ -258,6 +261,9 @@ public class ChampionshipSeriesService(
         if ((teamA ? series.TeamAVetoCampaignId : series.TeamBVetoCampaignId) != null)
             throw new ChampionshipException("Your team has already vetoed a campaign.");
 
+        if (ChampionshipPickDeadlines.VetoClosed(championship, stage, series, clock.UtcNow))
+            throw new ChampionshipException("The time to veto in this series is over.");
+
         if (CampaignRules.ForVeto(stage, series, teamA, CampaignRules.Allowed(championship, await loader.CampaignsAsync(cancellationToken))).All(campaign => campaign.Id != campaignId))
             throw new ChampionshipException("Your team cannot veto this campaign.");
 
@@ -280,9 +286,15 @@ public class ChampionshipSeriesService(
             throw new ChampionshipException("This campaign is already chosen for a game of the series.");
 
         if (teamA)
+        {
             series.TeamAVetoCampaignId = campaignId;
+            series.TeamAVetoDrawn = false;
+        }
         else
+        {
             series.TeamBVetoCampaignId = campaignId;
+            series.TeamBVetoDrawn = false;
+        }
 
         await ApplyAsync(championship, series, cancellationToken);
         log.Add(championship.Id, by, "Set a veto in {0}", Title(championship, stage, series));
@@ -415,6 +427,77 @@ public class ChampionshipSeriesService(
         }
 
         return drawn;
+    }
+
+    public async Task<int> DrawLateChoicesAsync(CancellationToken cancellationToken = default)
+    {
+        var now = clock.UtcNow;
+        var until = now.AddHours(AppConsts.ChampionshipMaxPickHoursBefore);
+        var candidates = await dbContext.ChampionshipSeries.AsNoTracking()
+            .Where(series => !series.Finished && !series.Walkover && !series.Bye && series.TeamAId != null && series.TeamBId != null && series.ScheduledAtUtc != null && series.ScheduledAtUtc <= until)
+            .Join(dbContext.ChampionshipStages, series => series.StageId, stage => stage.Id, (series, stage) => new { Series = series, stage.ChampionshipId, stage.Veto, stage.CampaignRule })
+            .Where(item => item.Veto && (item.Series.TeamAVetoCampaignId == null || item.Series.TeamBVetoCampaignId == null)
+                           || item.CampaignRule == ChampionshipCampaignRule.Picks && dbContext.ChampionshipGames.Any(game => game.SeriesId == item.Series.Id && game.CampaignId == null && game.Status == ChampionshipGameStatus.Pending))
+            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Series.Id, item.Series.ScheduledAtUtc, championship.Status, championship.PickDeadlines, championship.CaptainsPaused, championship.VetoHoursBefore, championship.PickHoursBefore })
+            .Where(item => item.Status == ChampionshipStatus.Running && item.PickDeadlines && !item.CaptainsPaused)
+            .ToListAsync(cancellationToken);
+
+        var seriesIds = candidates
+            .Where(item => item.ScheduledAtUtc!.Value.AddHours(-Math.Max(item.VetoHoursBefore, item.PickHoursBefore)) <= now)
+            .Select(item => item.Id)
+            .ToList();
+
+        var changed = 0;
+
+        foreach (var seriesId in seriesIds)
+        {
+            var (championship, stage, series) = await loader.SeriesAsync(seriesId, cancellationToken);
+
+            if (!ChampionshipPickDeadlines.Due(championship, stage, series, now))
+            {
+                dbContext.ChangeTracker.Clear();
+                continue;
+            }
+
+            var campaigns = await loader.CampaignsAsync(cancellationToken);
+            var title = Title(championship, stage, series);
+
+            if (ChampionshipPickDeadlines.VetoDue(championship, stage, series, now))
+                foreach (var teamA in new[] { true, false }.Where(teamA => ChampionshipPickDeadlines.VetoMissing(series, teamA)))
+                {
+                    var teamId = teamA ? series.TeamAId!.Value : series.TeamBId!.Value;
+
+                    if (progress.DrawVeto(championship, stage, series, teamA, campaigns) == null)
+                        continue;
+
+                    log.Add(championship.Id, null, "The time to veto ran out and the site drew the veto of {0} in {1}", TeamName(championship, teamId), title);
+                    notify.VetoDrawn(championship, series, teamId);
+                }
+
+            var vetoesDone = !stage.Veto || series.TeamAVetoCampaignId != null && series.TeamBVetoCampaignId != null;
+
+            if (vetoesDone && ChampionshipPickDeadlines.Pick(championship, stage, series) is { } pickDeadline && pickDeadline <= now)
+                foreach (var game in ChampionshipPickDeadlines.PicksMissing(series))
+                {
+                    if (progress.DrawPick(championship, stage, series, game, campaigns) == null)
+                        continue;
+
+                    log.Add(championship.Id, null, "The time to choose ran out and the site drew the campaign of game {0} for {1} in {2}", game.Number, TeamName(championship, game.PickedByTeamId), title);
+                    notify.PickDrawn(championship, series, game);
+                }
+
+            await ApplyAsync(championship, series, cancellationToken);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            dbContext.ChangeTracker.Clear();
+            changed++;
+        }
+
+        return changed;
+    }
+
+    private static string TeamName(Championship championship, int? teamId)
+    {
+        return championship.Teams.FirstOrDefault(team => team.Id == teamId)?.Name ?? AppConsts.ChampionshipUnknownTeamName;
     }
 
     private static IEnumerable<ChampionshipGame> Games(Championship championship)

@@ -21,6 +21,7 @@
                 ? game.CampaignSource switch
                 {
                     ChampionshipCampaignSource.Pick when game.PickedByTeamId != null => L["Pick of {0}", owner.TeamName(game.PickedByTeamId)].Value,
+                    ChampionshipCampaignSource.Draw when game.PickedByTeamId != null => L["Drawn by the site: {0} did not choose in time", owner.TeamName(game.PickedByTeamId)].Value,
                     ChampionshipCampaignSource.Draw when decider && !game.IsPlayed && !game.IsInProgress => L["Drawn by the site, played only if needed"].Value,
                     ChampionshipCampaignSource.Draw => L["Drawn by the site"].Value,
                     _ => L["Chosen by the administration"].Value
@@ -88,7 +89,15 @@
 {
     <div class="series-maps-vetoes">
         <span class="glyphicon glyphicon-ban-circle"></span> @L["Vetoes"]:
-        <span>@owner.TeamName(series.TeamAId): <strong>@(owner.CampaignName(series.TeamAVetoCampaignId) ?? "—")</strong></span>
-        <span>@owner.TeamName(series.TeamBId): <strong>@(owner.CampaignName(series.TeamBVetoCampaignId) ?? "—")</strong></span>
+        @foreach (var (teamId, vetoId, drawn) in new[] { (series.TeamAId, series.TeamAVetoCampaignId, series.TeamAVetoDrawn), (series.TeamBId, series.TeamBVetoCampaignId, series.TeamBVetoDrawn) })
+        {
+            <span>
+                @owner.TeamName(teamId): <strong>@(owner.CampaignName(vetoId) ?? "—")</strong>
+                @if (drawn)
+                {
+                    <small class="text-muted">(@L["drawn by the site"])</small>
+                }
+            </span>
+        }
     </div>
 }

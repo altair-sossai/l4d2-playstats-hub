@@ -82,6 +82,9 @@
     var opponent = view.TeamName(opponentId);
     var vetoesDone = !stage.Veto || series.TeamAVetoCampaignId != null && series.TeamBVetoCampaignId != null;
     var proposals = series.Proposals.OrderBy(proposal => proposal.DateUtc).ToList();
+    var vetoDeadline = ChampionshipPickDeadlines.Veto(championship, stage, series);
+    var pickDeadline = ChampionshipPickDeadlines.Pick(championship, stage, series);
+    var picksClosed = ChampionshipPickDeadlines.PickClosed(championship, stage, series, view.NowUtc);
 
     <div class="modal fade" id="captain-dates-modal-@series.Id" tabindex="-1" role="dialog" aria-labelledby="captain-dates-title-@series.Id">
         <div class="modal-dialog" role="document">
@@ -179,6 +182,10 @@
                     </div>
                     <div class="modal-body">
                         <p class="text-muted">@L["A vetoed campaign is not chosen nor drawn in the series against {0}.", opponent]</p>
+                        @if (vetoDeadline != null)
+                        {
+                            <div class="alert alert-warning captain-deadline-alert"><span class="glyphicon glyphicon-time" aria-hidden="true"></span> @L["Your team has until {0} to veto. After that, the site draws the veto of your team.", Display.DateTime(vetoDeadline.Value, view.TimeZone)]</div>
+                        }
                         <select class="form-control" name="campaignId" id="captain-veto-@series.Id">
                             @foreach (var option in view.VetoOptions(series, teamA))
                             {
@@ -207,13 +214,21 @@
                         <h4 class="modal-title" id="captain-campaigns-title-@series.Id">@L["Campaigns against {0}", opponent]</h4>
                     </div>
                     <div class="modal-body">
-                        @if (!vetoesDone)
+                        @if (picksClosed)
+                        {
+                            <p class="text-muted">@L["The time to choose the campaigns of this series is over. The campaigns still missing are drawn by the site."]</p>
+                        }
+                        else if (!vetoesDone)
                         {
                             <p class="text-muted">@L["The campaigns are chosen after both teams veto one."]</p>
                         }
                         else
                         {
                             <p class="text-muted">@L["Your team chooses the campaign of the games of its turn. The decider is drawn by the site as soon as both teams choose theirs."]</p>
+                            @if (pickDeadline != null)
+                            {
+                                <div class="alert alert-warning captain-deadline-alert"><span class="glyphicon glyphicon-time" aria-hidden="true"></span> @L["Your team has until {0} to choose and change its campaigns. After that, the site draws the ones still missing.", Display.DateTime(pickDeadline.Value, view.TimeZone)]</div>
+                            }
                             @foreach (var game in series.Games.Where(game => game.Status == ChampionshipGameStatus.Pending && GamePlan.PickedByTeamA(game, series.BestOf) == teamA).OrderBy(game => game.Number))
                             {
                                 <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/games/@game.Id/pick" class="form-group" data-confirm="@L["Choose this campaign for the game? Both teams see it on the page of the series."]">
