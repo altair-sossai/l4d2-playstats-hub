@@ -67,6 +67,8 @@ public static partial class AppConsts
     public const int DefaultTankWipeExperience = 50;
 
     public const int DefaultMinimumMaps = 2;
+    public const int DefaultMinimumMapMinutes = 3;
+    public const int MaxMinimumMapMinutes = 60;
     public const int DefaultTeamSize = 4;
     public const string AnyConfigurationPattern = "*";
 

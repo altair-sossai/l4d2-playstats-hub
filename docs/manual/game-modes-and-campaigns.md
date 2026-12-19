@@ -31,6 +31,7 @@ The **Rules** tab lists the rules, 20 per page, in order of priority. The **Add*
 | Configuration pattern | The configuration names the rule covers. `*` stands for any text and `?` for one character. Upper and lower case do not matter. `*` alone covers every configuration. |
 | Team size | The number of players per team the rule covers, or **Any**. |
 | Minimum maps | How many maps a match needs to count. At least 1. |
+| Minimum minutes per map | How long a map must last to count toward the minimum maps, from the start of its first round half to the end of the second, pauses included. From 0 to 60; 0 counts every map. |
 | Priority | The order in which rules are checked, lowest first. |
 | Counts for the ranking | Whether matches covered by the rule are ranked. |
 
@@ -38,11 +39,13 @@ The **Rules** tab lists the rules, 20 per page, in order of priority. The **Add*
 
 For each match, the site takes the **first rule that fits** its configuration and team size, in order of priority:
 
-- if that rule counts for the ranking and the match has at least its minimum maps, the match is **Competitive** and counts;
+- if that rule counts for the ranking and the match has at least its minimum maps, each with the minimum minutes or more, the match is **Competitive** and counts;
 - if that rule does not count, or the match is too short, the match is **Casual**;
 - if no rule fits, the match is **Casual**, and the overview of the administration area warns you about that configuration.
 
-A new site has one rule: **4v4**, pattern `*`, team size 4, minimum 2 maps, counts for the ranking, priority 100. It ranks every 4v4 match of two maps or more, whatever the configuration.
+The minimum minutes keep a team from making a match count by giving up the second map as soon as it starts. The short map stays in the match, with its score and statistics: it only does not count toward the minimum maps. A match with enough other maps is still competitive. A map whose file did not record its times counts.
+
+A new site has one rule: **4v4**, pattern `*`, team size 4, minimum 2 maps of 3 minutes or more, counts for the ranking, priority 100. It ranks every 4v4 match with two of those maps or more, whatever the configuration.
 
 ## Writing rules
 

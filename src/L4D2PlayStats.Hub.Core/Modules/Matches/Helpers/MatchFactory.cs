@@ -10,6 +10,7 @@ public static class MatchFactory
     {
         var newest = draft.Newest.Statistics!;
         var oldest = draft.Oldest.Statistics!;
+        var mapDurations = draft.Files.Select(file => file.Statistics!.MapElapsed).ToList();
         var rows = new MatchRows();
 
         AddResults(rows, newest, oldest);
@@ -30,7 +31,7 @@ public static class MatchFactory
             TeamAScore = newest.Scoring?.TeamA?.Score ?? 0,
             TeamBScore = newest.Scoring?.TeamB?.Score ?? 0,
             MapCount = draft.Files.Count,
-            CountsForRanking = ruleSet.CountsForRanking(draft.ConfigurationName, draft.TeamSize, draft.Files.Count),
+            CountsForRanking = ruleSet.CountsForRanking(draft.ConfigurationName, draft.TeamSize, mapDurations),
             Players = rows.ToList()
         };
     }

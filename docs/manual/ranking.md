@@ -72,7 +72,7 @@ For example, a player who wins a match and was SI MVP in two round halves and CI
 
 - The matches are applied in the order they were played.
 - Experience never goes below zero. A player with 30 XP who loses a match ends with 0, not −50.
-- Only ranked matches count. A match is ranked when its game mode counts for the ranking and it has enough maps. See [Game modes and campaigns](game-modes-and-campaigns.md).
+- Only ranked matches count. A match is ranked when its game mode counts for the ranking and it has enough maps that are not too short. See [Game modes and campaigns](game-modes-and-campaigns.md).
 - The ranking of a season uses only the matches of that season. It starts from zero at each new season.
 - The values above are the defaults. The administrator can change them in [Settings > Ranking points](administration.md#ranking-points). A change applies to every season right away, past ones included.
 
@@ -132,7 +132,7 @@ Players are ordered by experience. When two players have the same experience, th
 | Points for each SI MVP and each CI MVP | [Settings > Ranking points](administration.md#ranking-points) | 8, 6 |
 | Points for each tank wipe | [Settings > Ranking points](administration.md#ranking-points) | 50 |
 | Minimum matches to appear in the ranking | [Settings > Ranking points](administration.md#ranking-points) | 0 |
-| Which game modes count, and how many maps a match needs | [Game modes](game-modes-and-campaigns.md#game-modes) | 4v4 with at least 2 maps |
+| Which game modes count, how many maps a match needs and how long each one must last | [Game modes](game-modes-and-campaigns.md#game-modes) | 4v4 with at least 2 maps of 3 minutes or more |
 | Season length | [Settings > Seasons](administration.md#seasons) | 2 months |
 
 The whole ranking module can be turned off in [Modules](administration.md#modules). The first page then shows a short welcome text instead.

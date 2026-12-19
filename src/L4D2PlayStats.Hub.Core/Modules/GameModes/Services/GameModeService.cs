@@ -57,6 +57,7 @@ public class GameModeService(HubDbContext dbContext, IMemoryCache memoryCache, H
             ConfigurationPattern = AppConsts.AnyConfigurationPattern,
             TeamSize = AppConsts.DefaultTeamSize,
             MinimumMaps = AppConsts.DefaultMinimumMaps,
+            MinimumMapMinutes = AppConsts.DefaultMinimumMapMinutes,
             CountsForRanking = true,
             Priority = 100
         });
@@ -79,6 +80,7 @@ public class GameModeService(HubDbContext dbContext, IMemoryCache memoryCache, H
         existing.ConfigurationPattern = string.IsNullOrWhiteSpace(rule.ConfigurationPattern) ? AppConsts.AnyConfigurationPattern : rule.ConfigurationPattern.Trim();
         existing.TeamSize = rule.TeamSize;
         existing.MinimumMaps = Math.Max(1, rule.MinimumMaps);
+        existing.MinimumMapMinutes = Math.Clamp(rule.MinimumMapMinutes, 0, AppConsts.MaxMinimumMapMinutes);
         existing.CountsForRanking = rule.CountsForRanking;
         existing.Priority = rule.Priority;
 

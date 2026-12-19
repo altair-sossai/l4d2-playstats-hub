@@ -72,7 +72,7 @@ Por ejemplo, un jugador que gana una partida y fue MVP de SI en dos mitades de r
 
 - Las partidas se aplican en el orden en que se jugaron.
 - La experiencia nunca baja de cero. Un jugador con 30 XP que pierde una partida termina con 0, no con −50.
-- Solo cuentan las partidas de ranking. Una partida es de ranking cuando su modo de juego cuenta para el ranking y tiene suficientes mapas. Consulta [Modos de juego y campañas](game-modes-and-campaigns.es.md).
+- Solo cuentan las partidas de ranking. Una partida es de ranking cuando su modo de juego cuenta para el ranking y tiene suficientes mapas que no sean demasiado cortos. Consulta [Modos de juego y campañas](game-modes-and-campaigns.es.md).
 - El ranking de una temporada usa solo las partidas de esa temporada. Empieza desde cero en cada temporada nueva.
 - Los valores de arriba son los predeterminados. El administrador puede cambiarlos en [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking). Un cambio se aplica de inmediato a todas las temporadas, incluidas las pasadas.
 
@@ -132,7 +132,7 @@ Los jugadores se ordenan por experiencia. Cuando dos jugadores tienen la misma e
 | Puntos por cada MVP de SI y cada MVP de CI | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 8, 6 |
 | Puntos por cada tank wipe | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 50 |
 | Mínimo de partidas para aparecer en el ranking | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 0 |
-| Qué modos de juego cuentan y cuántos mapas necesita una partida | [Modos de juego](game-modes-and-campaigns.es.md#modos-de-juego) | 4v4 con al menos 2 mapas |
+| Qué modos de juego cuentan, cuántos mapas necesita una partida y cuánto debe durar cada uno | [Modos de juego](game-modes-and-campaigns.es.md#modos-de-juego) | 4v4 con al menos 2 mapas de 3 minutos o más |
 | Duración de la temporada | [Configuración > Temporadas](administration.es.md#temporadas) | 2 meses |
 
 El módulo de ranking completo se puede desactivar en [Módulos](administration.es.md#módulos). La primera página muestra entonces un breve texto de bienvenida.

@@ -9,10 +9,16 @@ public class GameModeRuleSet(IReadOnlyList<GameModeRule> rules)
         return _rules.FirstOrDefault(rule => rule.Matches(configurationName, teamSize));
     }
 
-    public bool CountsForRanking(string? configurationName, int teamSize, int maps)
+    public bool CountsForRanking(string? configurationName, int teamSize, IReadOnlyCollection<TimeSpan?> mapDurations)
     {
         var rule = Find(configurationName, teamSize);
+        if (rule is not { CountsForRanking: true })
+            return false;
 
-        return rule is { CountsForRanking: true } && maps >= rule.MinimumMaps;
+        // A map without its times, from a file that did not record them, counts: nothing says it was too short.
+        var minimumDuration = TimeSpan.FromMinutes(rule.MinimumMapMinutes);
+        var maps = mapDurations.Count(duration => duration == null || duration >= minimumDuration);
+
+        return maps >= rule.MinimumMaps;
     }
 }

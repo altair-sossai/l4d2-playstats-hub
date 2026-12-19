@@ -1502,6 +1502,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.Property<bool>("CountsForRanking")
                         .HasColumnType("bit");
 
+                    b.Property<int>("MinimumMapMinutes")
+                        .HasColumnType("int");
+
                     b.Property<int>("MinimumMaps")
                         .HasColumnType("int");
 

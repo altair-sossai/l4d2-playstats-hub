@@ -31,6 +31,7 @@ La pestaña **Reglas** lista las reglas, 20 por página, en orden de prioridad. 
 | Patrón de configuración | Los nombres de configuración que cubre la regla. `*` representa cualquier texto y `?` un carácter. Las mayúsculas y minúsculas no importan. `*` por sí solo cubre todas las configuraciones. |
 | Tamaño del equipo | La cantidad de jugadores por equipo que cubre la regla, o **Cualquiera**. |
 | Mínimo de mapas | Cuántos mapas necesita una partida para contar. Como mínimo 1. |
+| Mínimo de minutos por mapa | Cuánto debe durar un mapa para contar en el mínimo de mapas, desde el inicio de la primera mitad de la ronda hasta el final de la segunda, con las pausas. De 0 a 60; con 0, cuentan todos los mapas. |
 | Prioridad | El orden en que se revisan las reglas, de menor a mayor. |
 | Cuenta para el ranking | Si las partidas que cubre la regla entran en el ranking. |
 
@@ -38,11 +39,13 @@ La pestaña **Reglas** lista las reglas, 20 por página, en orden de prioridad. 
 
 Para cada partida, el sitio toma la **primera regla que encaja** con su configuración y su tamaño de equipo, en orden de prioridad:
 
-- si esa regla cuenta para el ranking y la partida tiene al menos su mínimo de mapas, la partida es **Competitiva** y cuenta;
+- si esa regla cuenta para el ranking y la partida tiene al menos su mínimo de mapas, cada uno con el mínimo de minutos o más, la partida es **Competitiva** y cuenta;
 - si esa regla no cuenta, o la partida es demasiado corta, la partida es **Casual**;
 - si ninguna regla encaja, la partida es **Casual**, y la vista general del área de administración te avisa sobre esa configuración.
 
-Un sitio nuevo tiene una regla: **4v4**, patrón `*`, tamaño de equipo 4, mínimo 2 mapas, cuenta para el ranking, prioridad 100. Pone en el ranking todas las partidas 4v4 de dos mapas o más, sea cual sea la configuración.
+El mínimo de minutos impide que un equipo haga contar la partida rindiéndose en el segundo mapa en cuanto empieza. El mapa corto sigue en la partida, con su marcador y sus estadísticas: solo no cuenta en el mínimo de mapas. Una partida con otros mapas suficientes sigue siendo competitiva. Un mapa cuyo archivo no registró sus horas cuenta.
+
+Un sitio nuevo tiene una regla: **4v4**, patrón `*`, tamaño de equipo 4, mínimo 2 mapas de 3 minutos o más, cuenta para el ranking, prioridad 100. Pone en el ranking todas las partidas 4v4 con dos de esos mapas o más, sea cual sea la configuración.
 
 ## Cómo escribir las reglas
 

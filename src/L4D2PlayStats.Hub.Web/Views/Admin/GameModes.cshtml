@@ -64,7 +64,13 @@
                         <td class="vertical-align-middle" data-label="@L["Name"]"><strong>@rule.Name</strong></td>
                         <td class="vertical-align-middle" data-label="@L["Configuration pattern"]"><code>@rule.ConfigurationPattern</code></td>
                         <td class="text-center vertical-align-middle" data-label="@L["Team size"]">@(rule.TeamSize?.ToString() ?? L["Any"].Value)</td>
-                        <td class="text-center vertical-align-middle" data-label="@L["Minimum maps"]">@rule.MinimumMaps</td>
+                        <td class="text-center vertical-align-middle" data-label="@L["Minimum maps"]">
+                            @rule.MinimumMaps
+                            @if (rule.MinimumMapMinutes > 0)
+                            {
+                                <small class="text-muted">(@L["{0} min or more each", rule.MinimumMapMinutes])</small>
+                            }
+                        </td>
                         <td class="text-center vertical-align-middle" data-label="@L["Priority"]">@rule.Priority</td>
                         <td class="text-center vertical-align-middle" data-label="@L["Counts for the ranking"]">
                             @if (rule.CountsForRanking)
@@ -78,7 +84,7 @@
                         </td>
                         <td class="text-center vertical-align-middle slim admin-actions admin-row-actions">
                             <button class="btn btn-xs btn-default" type="button" data-rule-edit="@rule.Id" data-rule-name="@rule.Name" data-rule-pattern="@rule.ConfigurationPattern"
-                                    data-rule-team-size="@rule.TeamSize" data-rule-minimum-maps="@rule.MinimumMaps" data-rule-priority="@rule.Priority" data-rule-counts="@(rule.CountsForRanking ? "true" : "false")">
+                                    data-rule-team-size="@rule.TeamSize" data-rule-minimum-maps="@rule.MinimumMaps" data-rule-minimum-map-minutes="@rule.MinimumMapMinutes" data-rule-priority="@rule.Priority" data-rule-counts="@(rule.CountsForRanking ? "true" : "false")">
                                 <span class="glyphicon glyphicon-pencil"></span> @L["Edit"]
                             </button>
                             <form method="post" asp-antiforgery="true" action="/admin/game-modes/@rule.Id/delete" data-confirm="@L["Delete this rule?"]">
@@ -168,19 +174,25 @@
                     <input class="form-control admin-mono" id="rule-pattern" name="ConfigurationPattern" required maxlength="@L4D2PlayStats.Hub.Core.AppConsts.ConfigurationNameMaxLength" autocomplete="off">
                 </div>
                 <div class="row">
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                         <div class="form-group">
                             <label for="rule-team-size">@L["Team size"] @FieldHelp.Tip(L["Players per team the rule covers, from 1 to 8. Empty means any team size."])</label>
                             <input class="form-control" id="rule-team-size" name="TeamSize" type="number" min="1" max="8" placeholder="@L["Any"]">
                         </div>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                         <div class="form-group">
                             <label for="rule-minimum-maps">@L["Minimum maps"] @FieldHelp.Tip(L["How many maps a match needs to be ranked under this rule. A shorter match is casual. At least 1."])</label>
                             <input class="form-control" id="rule-minimum-maps" name="MinimumMaps" type="number" min="1" required>
                         </div>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label for="rule-minimum-map-minutes">@L["Minimum minutes per map"] @FieldHelp.Tip(L["How long a map must last to count toward the minimum maps, from the start of its first round half to the end of the second. A shorter map stays in the match and its statistics. 0 counts every map."])</label>
+                            <input class="form-control" id="rule-minimum-map-minutes" name="MinimumMapMinutes" type="number" min="0" max="@L4D2PlayStats.Hub.Core.AppConsts.MaxMinimumMapMinutes" required>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
                         <div class="form-group">
                             <label for="rule-priority">@L["Priority"] @FieldHelp.More(L["The order in which the rules are checked, lowest number first. The first rule that fits is the one used."], L["Priority"], L["For each match, the site checks the rules from the lowest priority number to the highest and uses only the first one that fits its configuration and team size. The other rules are ignored for that match.\nGive specific rules a low number and general ones a high number. For example: a rule Practice, pattern *Practice*, priority 10, that does not count, and then the rule 4v4, pattern *, priority 100, that counts. Practice matches stay casual and every other 4v4 match is ranked.\nThe default rule 4v4 has priority 100."])</label>
                             <input class="form-control" id="rule-priority" name="Priority" type="number" required>
@@ -206,6 +218,6 @@
 </div>
 
 @section Scripts {
-    <script type="application/json" id="admin-game-modes-config">{ "values": { "anyConfigurationPattern": @Json.Serialize(L4D2PlayStats.Hub.Core.AppConsts.AnyConfigurationPattern), "defaultMinimumMaps": @Json.Serialize(L4D2PlayStats.Hub.Core.AppConsts.DefaultMinimumMaps), "gameModeNewRulePriority": @Json.Serialize(AppConsts.GameModeNewRulePriority) } }</script>
+    <script type="application/json" id="admin-game-modes-config">{ "values": { "anyConfigurationPattern": @Json.Serialize(L4D2PlayStats.Hub.Core.AppConsts.AnyConfigurationPattern), "defaultMinimumMaps": @Json.Serialize(L4D2PlayStats.Hub.Core.AppConsts.DefaultMinimumMaps), "defaultMinimumMapMinutes": @Json.Serialize(L4D2PlayStats.Hub.Core.AppConsts.DefaultMinimumMapMinutes), "gameModeNewRulePriority": @Json.Serialize(AppConsts.GameModeNewRulePriority) } }</script>
     <script src="~/js/pages/admin-game-modes.js" asp-append-version="true"></script>
 }

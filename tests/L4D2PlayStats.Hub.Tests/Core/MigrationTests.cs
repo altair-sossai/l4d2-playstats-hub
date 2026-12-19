@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.Championships;
+using L4D2PlayStats.Hub.Core.Modules.GameModes;
 using L4D2PlayStats.Hub.Core.Modules.Punishments;
 using L4D2PlayStats.Hub.Core.Modules.Punishments.Enums;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -16,6 +17,7 @@ public class MigrationTests
     private const string BeforeServerAdministrators = "PunishmentHistory";
     private const string BeforeChampionshipBroadcasts = "ChampionshipTeamTagNames";
     private const string BeforeChampionshipPickDeadlines = "ChampionshipGameLinks";
+    private const string BeforeMinimumMapMinutes = "ChampionshipPickDeadlines";
 
     [TestMethod]
     public async Task TheMigrationsCreateTheWholeDatabase()
@@ -174,6 +176,26 @@ public class MigrationTests
         Assert.IsTrue(championship.PickDeadlines);
         Assert.AreEqual(72, championship.VetoHoursBefore);
         Assert.AreEqual(24, championship.PickHoursBefore);
+    }
+
+    [TestMethod]
+    public async Task AGameModeRuleCreatedBeforeTheMinimumMinutesPerMapGetsThreeMinutes()
+    {
+        using var database = new TestDatabase();
+        await using var dbContext = database.CreateContext();
+
+        await dbContext.Database.MigrateAsync();
+
+        dbContext.GameModeRules.Add(new GameModeRule { Name = "4v4", MinimumMapMinutes = 10 });
+
+        await dbContext.SaveChangesAsync();
+        dbContext.ChangeTracker.Clear();
+        await dbContext.GetService<IMigrator>().MigrateAsync(BeforeMinimumMapMinutes);
+        await dbContext.Database.MigrateAsync();
+
+        var rule = await dbContext.GameModeRules.AsNoTracking().SingleAsync();
+
+        Assert.AreEqual(3, rule.MinimumMapMinutes);
     }
 
     [TestMethod]

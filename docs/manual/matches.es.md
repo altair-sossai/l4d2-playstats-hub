@@ -101,9 +101,9 @@ Cada archivo se guarda tal como llegó, así que las partidas se pueden reconstr
 
 ## Partidas competitivas y casuales
 
-Una partida es **Competitiva** (de ranking) cuando la primera [regla de modo de juego](game-modes-and-campaigns.es.md#modos-de-juego) que corresponde a su configuración y tamaño de equipo dice que cuenta para el ranking, y la partida tiene al menos el mínimo de mapas de esa regla. Si no, es **Casual**.
+Una partida es **Competitiva** (de ranking) cuando la primera [regla de modo de juego](game-modes-and-campaigns.es.md#modos-de-juego) que corresponde a su configuración y tamaño de equipo dice que cuenta para el ranking, y la partida tiene al menos el mínimo de mapas de esa regla, sin contar los mapas más cortos que su mínimo de minutos. Si no, es **Casual**.
 
-La regla predeterminada cuenta las partidas 4v4 de cualquier configuración con al menos 2 mapas. Un solo mapa nunca es de ranking con la regla predeterminada.
+La regla predeterminada cuenta las partidas 4v4 de cualquier configuración con al menos 2 mapas de 3 minutos o más. Un solo mapa nunca es de ranking con la regla predeterminada.
 
 Las partidas casuales aparecen en la lista y tienen sus estadísticas, pero no dan experiencia, ni victorias o derrotas, ni estrellas.
 

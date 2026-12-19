@@ -15,7 +15,7 @@ Dúvidas comuns de jogadores e administradores, e o que fazer quando algo não f
 ## Para jogadores
 
 **Joguei uma partida e ela não está no ranking.**
-Só as partidas ranqueadas contam. Uma partida é ranqueada quando a configuração e o tamanho do time dela se encaixam em uma regra de modo de jogo que conta, e ela tem mapas suficientes: com a regra padrão, 4v4 e pelo menos 2 mapas da mesma campanha em sequência. Mapas avulsos, 1v1 e outros modos aparecem como **Casual**. A partida também só aparece depois que o último mapa dela é enviado, alguns segundos depois de o mapa terminar.
+Só as partidas ranqueadas contam. Uma partida é ranqueada quando a configuração e o tamanho do time dela se encaixam em uma regra de modo de jogo que conta, e ela tem mapas suficientes: com a regra padrão, 4v4 e pelo menos 2 mapas da mesma campanha em sequência, cada um de 3 minutos ou mais. Mapas avulsos, 1v1 e outros modos aparecem como **Casual**. A partida também só aparece depois que o último mapa dela é enviado, alguns segundos depois de o mapa terminar.
 
 **Minha vitória contou como rage quit.**
 Um jogador que estava no primeiro mapa da partida e não está no último mapa é contado como rage quit, mesmo que tenha voltado depois ou perdido a conexão. Veja [Ranking > Vitórias, derrotas, empates e rage quits](ranking.pt.md#vitórias-derrotas-empates-e-rage-quits). Quando um substituto entrou no lugar, um administrador pode [trocar o jogador](matches.pt.md#trocando-um-jogador).

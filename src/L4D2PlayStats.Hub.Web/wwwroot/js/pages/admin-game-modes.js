@@ -12,6 +12,7 @@ $(document).on('click', '[data-rule-edit]', function () {
     $('#rule-pattern').val(editing ? $button.attr('data-rule-pattern') : adminGameModesConfig.values.anyConfigurationPattern);
     $('#rule-team-size').val(editing ? $button.attr('data-rule-team-size') : '');
     $('#rule-minimum-maps').val(editing ? $button.attr('data-rule-minimum-maps') : adminGameModesConfig.values.defaultMinimumMaps);
+    $('#rule-minimum-map-minutes').val(editing ? $button.attr('data-rule-minimum-map-minutes') : adminGameModesConfig.values.defaultMinimumMapMinutes);
     $('#rule-priority').val(editing ? $button.attr('data-rule-priority') : adminGameModesConfig.values.gameModeNewRulePriority);
     $('#rule-counts').val(editing ? $button.attr('data-rule-counts') : 'true');
     $('#rule-edit-modal').modal('show');

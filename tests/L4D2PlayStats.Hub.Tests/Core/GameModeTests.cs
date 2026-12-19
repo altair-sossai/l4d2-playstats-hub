@@ -32,10 +32,10 @@ public class GameModeTests
             new GameModeRule { Id = 2, Name = "ZoneMod 4v4", ConfigurationPattern = "ZoneMod*", TeamSize = 4, MinimumMaps = 2, Priority = 2 }
         ]);
 
-        Assert.IsTrue(rules.CountsForRanking("ZoneMod v2.9.2b", 4, 2));
-        Assert.IsFalse(rules.CountsForRanking("ZoneMod Retro v1", 4, 5));
-        Assert.IsFalse(rules.CountsForRanking("ZoneMod v2.9.2b", 3, 5));
-        Assert.IsFalse(rules.CountsForRanking("NeoMod Tourney 0.4a", 4, 5));
+        Assert.IsTrue(rules.CountsForRanking("ZoneMod v2.9.2b", 4, Maps(2)));
+        Assert.IsFalse(rules.CountsForRanking("ZoneMod Retro v1", 4, Maps(5)));
+        Assert.IsFalse(rules.CountsForRanking("ZoneMod v2.9.2b", 3, Maps(5)));
+        Assert.IsFalse(rules.CountsForRanking("NeoMod Tourney 0.4a", 4, Maps(5)));
     }
 
     [TestMethod]
@@ -46,7 +46,29 @@ public class GameModeTests
     {
         var rules = new GameModeRuleSet([new GameModeRule { Name = "4v4", TeamSize = 4, MinimumMaps = 2 }]);
 
-        Assert.AreEqual(expected, rules.CountsForRanking("ZoneMod v2.9.2b", 4, maps));
+        Assert.AreEqual(expected, rules.CountsForRanking("ZoneMod v2.9.2b", 4, Maps(maps)));
+    }
+
+    [TestMethod]
+    [DataRow(new[] { 458, 59 }, 3, false)]
+    [DataRow(new[] { 458, 179 }, 3, false)]
+    [DataRow(new[] { 458, 180 }, 3, true)]
+    [DataRow(new[] { 672, 1032, 59 }, 3, true)]
+    [DataRow(new[] { 458, 59 }, 0, true)]
+    public void AMapShorterThanTheMinimumDoesNotCountAsAMapOfTheMatch(int[] seconds, int minimumMinutes, bool expected)
+    {
+        var rules = new GameModeRuleSet([new GameModeRule { Name = "4v4", TeamSize = 4, MinimumMaps = 2, MinimumMapMinutes = minimumMinutes }]);
+        var durations = seconds.Select(second => (TimeSpan?)TimeSpan.FromSeconds(second)).ToList();
+
+        Assert.AreEqual(expected, rules.CountsForRanking("ZoneMod v2.9.2b", 4, durations));
+    }
+
+    [TestMethod]
+    public void AMapWithoutItsTimesCounts()
+    {
+        var rules = new GameModeRuleSet([new GameModeRule { Name = "4v4", TeamSize = 4, MinimumMaps = 2, MinimumMapMinutes = 3 }]);
+
+        Assert.IsTrue(rules.CountsForRanking("ZoneMod v2.9.2b", 4, [null, TimeSpan.FromMinutes(8)]));
     }
 
     [TestMethod]
@@ -54,7 +76,7 @@ public class GameModeTests
     {
         var rules = new GameModeRuleSet([]);
 
-        Assert.IsFalse(rules.CountsForRanking("ZoneMod v2.9.2b", 4, 5));
+        Assert.IsFalse(rules.CountsForRanking("ZoneMod v2.9.2b", 4, Maps(5)));
     }
 
     [TestMethod]
@@ -78,5 +100,10 @@ public class GameModeTests
     public void OtherFileNamesHaveNoDate(string? fileName)
     {
         Assert.IsNull(StatisticsFileDates.ToDate(fileName));
+    }
+
+    private static List<TimeSpan?> Maps(int maps)
+    {
+        return [.. Enumerable.Repeat<TimeSpan?>(TimeSpan.FromMinutes(10), maps)];
     }
 }

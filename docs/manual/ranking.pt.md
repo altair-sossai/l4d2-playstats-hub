@@ -72,7 +72,7 @@ Por exemplo, um jogador que ganha uma partida e foi MVP de SI em duas metades de
 
 - As partidas são aplicadas na ordem em que foram jogadas.
 - A experiência nunca fica abaixo de zero. Um jogador com 30 XP que perde uma partida termina com 0, não com −50.
-- Só as partidas ranqueadas contam. Uma partida é ranqueada quando o modo de jogo dela conta para o ranking e ela tem mapas suficientes. Veja [Modos de jogo e campanhas](game-modes-and-campaigns.pt.md).
+- Só as partidas ranqueadas contam. Uma partida é ranqueada quando o modo de jogo dela conta para o ranking e ela tem mapas suficientes que não sejam curtos demais. Veja [Modos de jogo e campanhas](game-modes-and-campaigns.pt.md).
 - O ranking de uma temporada usa só as partidas daquela temporada. Ele começa do zero a cada nova temporada.
 - Os valores acima são os padrões. O administrador pode alterá-los em [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking). Uma alteração vale na hora para todas as temporadas, inclusive as passadas.
 
@@ -132,7 +132,7 @@ Os jogadores são ordenados por experiência. Quando dois jogadores têm a mesma
 | Pontos para cada MVP de SI e cada MVP de CI | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 8, 6 |
 | Pontos para cada tank wipe | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 50 |
 | Mínimo de partidas para aparecer no ranking | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 0 |
-| Quais modos de jogo contam, e de quantos mapas uma partida precisa | [Modos de jogo](game-modes-and-campaigns.pt.md#modos-de-jogo) | 4v4 com pelo menos 2 mapas |
+| Quais modos de jogo contam, de quantos mapas uma partida precisa e quanto cada um precisa durar | [Modos de jogo](game-modes-and-campaigns.pt.md#modos-de-jogo) | 4v4 com pelo menos 2 mapas de 3 minutos ou mais |
 | Duração da temporada | [Configurações > Temporadas](administration.pt.md#temporadas) | 2 meses |
 
 O módulo inteiro do ranking pode ser desligado em [Módulos](administration.pt.md#módulos). A primeira página passa a mostrar um texto curto de boas-vindas no lugar.

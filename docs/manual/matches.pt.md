@@ -101,9 +101,9 @@ Cada arquivo é guardado como chegou, então as partidas podem ser reconstruída
 
 ## Partidas competitivas e casuais
 
-Uma partida é **Competitiva** (ranqueada) quando a primeira [regra de modo de jogo](game-modes-and-campaigns.pt.md#modos-de-jogo) que se encaixa na configuração e no tamanho de equipe dela diz que ela conta para o ranking, e a partida tem pelo menos o número mínimo de mapas dessa regra. Caso contrário, ela é **Casual**.
+Uma partida é **Competitiva** (ranqueada) quando a primeira [regra de modo de jogo](game-modes-and-campaigns.pt.md#modos-de-jogo) que se encaixa na configuração e no tamanho de equipe dela diz que ela conta para o ranking, e a partida tem pelo menos o número mínimo de mapas dessa regra, sem contar os mapas mais curtos que o mínimo de minutos dela. Caso contrário, ela é **Casual**.
 
-A regra padrão conta partidas 4v4 de qualquer configuração com pelo menos 2 mapas. Um mapa sozinho nunca é ranqueado com a regra padrão.
+A regra padrão conta partidas 4v4 de qualquer configuração com pelo menos 2 mapas de 3 minutos ou mais. Um mapa sozinho nunca é ranqueado com a regra padrão.
 
 As partidas casuais aparecem na lista e têm as suas estatísticas, mas não dão experiência, vitórias, derrotas nem estrelas.
 

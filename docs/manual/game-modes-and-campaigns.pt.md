@@ -31,6 +31,7 @@ A aba **Regras** lista as regras, 20 por página, por ordem de prioridade. O bot
 | Padrão de configuração | Os nomes de configuração que a regra cobre. `*` representa qualquer texto e `?` um caractere. Maiúsculas e minúsculas não importam. `*` sozinho cobre todas as configurações. |
 | Tamanho do time | O número de jogadores por time que a regra cobre, ou **Qualquer**. |
 | Mínimo de mapas | Quantos mapas uma partida precisa ter para contar. No mínimo 1. |
+| Mínimo de minutos por mapa | Quanto tempo um mapa precisa durar para contar no mínimo de mapas, do início da primeira metade da rodada ao fim da segunda, com as pausas. De 0 a 60; com 0, todo mapa conta. |
 | Prioridade | A ordem em que as regras são verificadas, da menor para a maior. |
 | Conta para o ranking | Se as partidas cobertas pela regra são ranqueadas. |
 
@@ -38,11 +39,13 @@ A aba **Regras** lista as regras, 20 por página, por ordem de prioridade. O bot
 
 Para cada partida, o site pega a **primeira regra que se encaixa** na configuração e no tamanho do time dela, por ordem de prioridade:
 
-- se essa regra conta para o ranking e a partida tem pelo menos o mínimo de mapas dela, a partida é **Competitiva** e conta;
+- se essa regra conta para o ranking e a partida tem pelo menos o mínimo de mapas dela, cada um com o mínimo de minutos ou mais, a partida é **Competitiva** e conta;
 - se essa regra não conta, ou a partida é curta demais, a partida é **Casual**;
 - se nenhuma regra se encaixa, a partida é **Casual**, e a visão geral da área de administração avisa sobre essa configuração.
 
-Um site novo tem uma regra: **4v4**, padrão `*`, tamanho do time 4, mínimo de 2 mapas, conta para o ranking, prioridade 100. Ela ranqueia toda partida 4v4 de dois mapas ou mais, seja qual for a configuração.
+O mínimo de minutos impede que um time faça a partida contar desistindo do segundo mapa assim que ele começa. O mapa curto continua na partida, com o placar e as estatísticas: ele só não conta no mínimo de mapas. Uma partida com outros mapas suficientes continua competitiva. Um mapa cujo arquivo não registrou os horários conta.
+
+Um site novo tem uma regra: **4v4**, padrão `*`, tamanho do time 4, mínimo de 2 mapas de 3 minutos ou mais, conta para o ranking, prioridade 100. Ela ranqueia toda partida 4v4 com dois desses mapas ou mais, seja qual for a configuração.
 
 ## Escrevendo regras
 

@@ -15,7 +15,7 @@ Common questions from players and administrators, and what to do when something 
 ## For players
 
 **I played a match and it is not in the ranking.**
-Only ranked matches count. A match is ranked when its configuration and team size fit a game mode rule that counts, and it has enough maps: with the default rule, 4v4 and at least 2 maps of the same campaign in a row. Single maps, 1v1 and other modes are listed as **Casual**. The match also appears only after its last map is uploaded, a few seconds after the map ends.
+Only ranked matches count. A match is ranked when its configuration and team size fit a game mode rule that counts, and it has enough maps: with the default rule, 4v4 and at least 2 maps of the same campaign in a row, each of 3 minutes or more. Single maps, 1v1 and other modes are listed as **Casual**. The match also appears only after its last map is uploaded, a few seconds after the map ends.
 
 **My win counted as a rage quit.**
 A player who was in the first map of the match and is not in the last map is counted as a rage quit, even if they came back later or lost connection. See [Ranking > Wins, losses, draws and rage quits](ranking.md#wins-losses-draws-and-rage-quits). When a substitute took the place, an administrator can [replace the player](matches.md#replacing-a-player).

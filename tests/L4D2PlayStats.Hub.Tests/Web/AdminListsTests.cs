@@ -146,6 +146,7 @@ public partial class AdminListsTests
             ["ConfigurationPattern"] = "*Practice*",
             ["TeamSize"] = "",
             ["MinimumMaps"] = "1",
+            ["MinimumMapMinutes"] = "-1",
             ["Priority"] = "-5",
             ["CountsForRanking"] = "false",
             ["returnUrl"] = "/admin/game-modes?tab=rules&page=2"
@@ -167,9 +168,12 @@ public partial class AdminListsTests
         Assert.Contains(CancelButton, first);
         Assert.Contains(SaveButton, first);
         Assert.Contains("data-confirm=\"Delete this rule?\"", first);
+        Assert.Contains("data-rule-minimum-map-minutes=\"3\"", first);
+        Assert.Contains("(3 min or more each)", first);
         Assert.AreEqual("/admin/game-modes?tab=rules&page=2", saved.Headers.Location?.OriginalString);
         Assert.IsNull(practice.TeamSize);
         Assert.IsFalse(practice.CountsForRanking);
+        Assert.AreEqual(0, practice.MinimumMapMinutes);
         Assert.AreEqual(-5, practice.Priority);
     }
 

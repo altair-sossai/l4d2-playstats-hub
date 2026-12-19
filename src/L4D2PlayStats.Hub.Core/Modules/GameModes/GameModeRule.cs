@@ -9,6 +9,7 @@ public class GameModeRule
     public string ConfigurationPattern { get; set; } = AppConsts.AnyConfigurationPattern;
     public int? TeamSize { get; set; }
     public int MinimumMaps { get; set; } = AppConsts.DefaultMinimumMaps;
+    public int MinimumMapMinutes { get; set; } = AppConsts.DefaultMinimumMapMinutes;
     public bool CountsForRanking { get; set; } = true;
     public int Priority { get; set; }
 

@@ -15,7 +15,7 @@ Preguntas frecuentes de jugadores y administradores, y qué hacer cuando algo no
 ## Para jugadores
 
 **Jugué una partida y no aparece en el ranking.**
-Solo cuentan las partidas del ranking. Una partida entra en el ranking cuando su configuración y su tamaño de equipo encajan con una regla de modo de juego que cuenta, y tiene suficientes mapas: con la regla predeterminada, 4v4 y al menos 2 mapas seguidos de la misma campaña. Los mapas sueltos, el 1v1 y otros modos aparecen como **Casual**. Además, la partida solo aparece después de que se sube su último mapa, unos segundos después de que termina el mapa.
+Solo cuentan las partidas del ranking. Una partida entra en el ranking cuando su configuración y su tamaño de equipo encajan con una regla de modo de juego que cuenta, y tiene suficientes mapas: con la regla predeterminada, 4v4 y al menos 2 mapas seguidos de la misma campaña, cada uno de 3 minutos o más. Los mapas sueltos, el 1v1 y otros modos aparecen como **Casual**. Además, la partida solo aparece después de que se sube su último mapa, unos segundos después de que termina el mapa.
 
 **Mi victoria contó como rage quit.**
 Un jugador que estaba en el primer mapa de la partida y no está en el último mapa cuenta como rage quit, aunque haya vuelto después o haya perdido la conexión. Consulta [Ranking > Victorias, derrotas, empates y rage quits](ranking.es.md#victorias-derrotas-empates-y-rage-quits). Cuando un sustituto ocupó el lugar, un administrador puede [cambiar al jugador](matches.es.md#cambiar-un-jugador).

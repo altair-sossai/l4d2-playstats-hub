@@ -83,6 +83,62 @@ public class MatchTests
     }
 
     [TestMethod]
+    public async Task AMatchWhoseSecondMapWasGivenUpAtOnceIsCasualButKeepsTheMap()
+    {
+        using var hub = new TestHub();
+
+        var server = (await hub.CreateServerAsync()).Server;
+
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c4m1_milltown_a", Night, 1, 68, 832));
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c4m2_sugarmill_a", Night.AddMinutes(10), 2, 68, 1099).Lasting(TimeSpan.FromSeconds(59)));
+
+        var match = (await MatchesAsync(hub)).Single();
+
+        Assert.AreEqual(2, match.MapCount);
+        Assert.AreEqual(1099, match.TeamBScore);
+        Assert.IsFalse(match.CountsForRanking);
+    }
+
+    [TestMethod]
+    public async Task AMatchGivenUpOnTheThirdMapStillCounts()
+    {
+        using var hub = new TestHub();
+
+        var server = (await hub.CreateServerAsync()).Server;
+
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", Night, 1, 300, 200));
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", Night.AddMinutes(15), 2, 600, 500));
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c2m3_coaster", Night.AddMinutes(30), 3, 600, 800).Lasting(TimeSpan.FromSeconds(56)));
+
+        var match = (await MatchesAsync(hub)).Single();
+
+        Assert.AreEqual(3, match.MapCount);
+        Assert.IsTrue(match.CountsForRanking);
+    }
+
+    [TestMethod]
+    public async Task ReprocessingAppliesTheMinimumMinutesPerMapToOldMatches()
+    {
+        using var hub = new TestHub();
+
+        var server = (await hub.CreateServerAsync()).Server;
+
+        await SaveMinimumMapMinutesAsync(hub, 0);
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c4m1_milltown_a", Night, 1, 68, 832));
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c4m2_sugarmill_a", Night.AddMinutes(10), 2, 68, 1099).Lasting(TimeSpan.FromSeconds(59)));
+        await SaveMinimumMapMinutesAsync(hub, 3);
+
+        var untouched = (await MatchesAsync(hub)).Single();
+
+        await hub.RunAsync(services => services.GetRequiredService<IMatchBuildService>().RebuildAllAsync());
+
+        var reprocessed = (await MatchesAsync(hub)).Single();
+
+        Assert.IsTrue(untouched.CountsForRanking);
+        Assert.IsFalse(reprocessed.CountsForRanking);
+    }
+
+    [TestMethod]
     public async Task ARepeatedMapIsIgnored()
     {
         using var hub = new TestHub();
@@ -265,6 +321,19 @@ public class MatchTests
         var profile = await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().PlayerProfiles.SingleAsync(p => p.CommunityId == StatisticsBuilder.PlayerA1));
 
         Assert.IsFalse(string.IsNullOrEmpty(profile.Name));
+    }
+
+    private static Task SaveMinimumMapMinutesAsync(TestHub hub, int minutes)
+    {
+        return hub.RunAsync(async services =>
+        {
+            var gameModes = services.GetRequiredService<IGameModeService>();
+            var rules = await gameModes.ListRulesAsync();
+            var rule = rules.Single();
+
+            rule.MinimumMapMinutes = minutes;
+            await gameModes.SaveRuleAsync(rule);
+        });
     }
 
     private static string Describe(Match match)

@@ -77,6 +77,20 @@ public class StatisticsBuilder
         return this;
     }
 
+    public StatisticsBuilder Lasting(TimeSpan duration)
+    {
+        var first = Statistics.Halves[0].RoundHalf!;
+        var last = Statistics.Halves[^1].RoundHalf!;
+        var end = first.StartTime!.Value + duration;
+
+        first.EndTime = first.StartTime.Value + duration / 2;
+        last.StartTime = first.EndTime;
+        last.EndTime = end;
+        Statistics.MapEnd = end;
+
+        return this;
+    }
+
     public StatisticsBuilder WithName(long communityId, string name)
     {
         var id = communityId.ToString();

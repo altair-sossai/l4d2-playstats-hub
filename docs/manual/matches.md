@@ -101,9 +101,9 @@ Every file is stored as it arrived, so the matches can be rebuilt at any time wi
 
 ## Competitive and casual matches
 
-A match is **Competitive** (ranked) when the first [game mode rule](game-modes-and-campaigns.md#game-modes) that fits its configuration and team size says it counts for the ranking, and the match has at least the minimum number of maps of that rule. Otherwise it is **Casual**.
+A match is **Competitive** (ranked) when the first [game mode rule](game-modes-and-campaigns.md#game-modes) that fits its configuration and team size says it counts for the ranking, and the match has at least the minimum number of maps of that rule, not counting the maps shorter than its minimum minutes. Otherwise it is **Casual**.
 
-The default rule counts 4v4 matches of any configuration with at least 2 maps. A single map is never ranked with the default rule.
+The default rule counts 4v4 matches of any configuration with at least 2 maps of 3 minutes or more. A single map is never ranked with the default rule.
 
 Casual matches are listed and have their statistics, but they give no experience, no wins or losses and no stars.
 

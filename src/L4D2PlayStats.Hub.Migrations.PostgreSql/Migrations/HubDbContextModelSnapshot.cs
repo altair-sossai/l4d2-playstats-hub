@@ -1501,6 +1501,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<bool>("CountsForRanking")
                         .HasColumnType("boolean");
 
+                    b.Property<int>("MinimumMapMinutes")
+                        .HasColumnType("integer");
+
                     b.Property<int>("MinimumMaps")
                         .HasColumnType("integer");
 
