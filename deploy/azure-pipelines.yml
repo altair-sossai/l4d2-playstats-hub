@@ -50,4 +50,5 @@ stages:
                   sleep 30
                 done
                 curl -fsSL "https://raw.githubusercontent.com/$(hubRepository)/${tag}/deploy/install.sh" | HUB_VERSION="${tag}" bash
+                curl -fsSL "https://raw.githubusercontent.com/$(hubRepository)/${tag}/deploy/nginx/install.sh" | HUB_VERSION="${tag}" bash
                 playstats-hub status | head -n 5

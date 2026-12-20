@@ -1,0 +1,61 @@
+server {
+    server_name l4d2.com.br www.l4d2.com.br;
+
+    location ~ "^/player/(\d+/)?[^/]*[^0-9/]" {
+        access_log off;
+        return 404;
+    }
+
+    location ~ "^/matches/\d+/statistics/[^/]*[^0-9/]" {
+        access_log off;
+        return 404;
+    }
+
+    location ~* "^/player/\d+/\d+/?$" {
+        limit_req zone=player_comparison burst=20 nodelay;
+        limit_req_log_level info;
+
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+    }
+
+    location / {
+        limit_req zone=general burst=200 nodelay;
+        limit_req_dry_run on;
+
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+    }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/l4d2.com.br/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/l4d2.com.br/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+
+server {
+    if ($host = www.l4d2.com.br) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+    if ($host = l4d2.com.br) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+    listen 80;
+    server_name l4d2.com.br www.l4d2.com.br;
+    return 404; # managed by Certbot
+}

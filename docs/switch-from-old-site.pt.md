@@ -256,6 +256,7 @@ No l4d2.com.br uma release deste repositório atualiza o site e os plugins do se
 |---|---|
 | A release | Todo push na `main` que passa nas verificações (Build and test e Plugins, as que rodarem para ele; o Browser tests e o Databases só rodam à mão) vira release pelo workflow [Auto release](../.github/workflows/auto-release.yml) do GitHub: ele marca o commit com a próxima versão de correção (`v0.10.1` vira `v0.10.2`) e roda o workflow [Release](../.github/workflows/release.yml) para ele. Um push que só muda documentação não roda verificações e não vira release. Só o commit mais recente da `main` vira release, e uma tag criada à mão continua funcionando como antes, por exemplo para começar uma nova versão menor. |
 | O site | O pipeline `l4d2-playstats-hub` do Azure Pipelines, do [deploy/azure-pipelines.yml](../deploy/azure-pipelines.yml), roda a cada tag `v*`. Pela conexão SSH da VPS, ele espera o pacote Linux da release e roda o instalador com essa versão. Os dados e o `/etc/l4d2-playstats-hub/hub.env` são mantidos, então o site continua na porta `5000`. |
+| O nginx | O mesmo pipeline, logo depois do instalador, roda o [deploy/nginx/install.sh](../deploy/nginx/install.sh), que coloca em `/etc/nginx` os arquivos de [deploy/nginx](../deploy/nginx) dessa release. Veja [A configuração do nginx](#a-configuração-do-nginx). |
 | Os plugins | O pipeline do `l4d2-zone-server` roda depois dele, e a cada push no `master` dele. Ele baixa o `l4d2-playstats-hub-plugins.zip` da mesma release (a mais recente, num push), copia as pastas `plugins`, `translations` e `configs` por cima do `addons` do repositório, grava o `cfg/playstats_token.cfg` a partir da variável secreta `PLAYSTATS_TOKEN` do pipeline e publica. Os plugins deste repositório não ficam mais no `l4d2-zone-server`. |
 
 O servidor de jogo lê o token no `cfg/playstats_token.cfg`, que o `cfg/server.cfg` roda logo depois do `server_secrets.cfg`, e os endereços no `cfg/server.cfg`:
@@ -265,6 +266,37 @@ playstats_url "http://124.198.128.43:5000"
 playstats_public_url "https://l4d2.com.br"
 sm_cvar l4d2_web_url "https://l4d2.com.br"
 ```
+
+### A configuração do nginx
+
+A pasta [deploy/nginx](../deploy/nginx) espelha o `/etc/nginx` da VPS do l4d2.com.br, e cada release a grava lá. **Altere esses arquivos no repositório, não na VPS**: a próxima release substitui o que foi editado à mão.
+
+| Arquivo | O que faz |
+|---|---|
+| `conf.d/websocket-upgrade.conf` | O `map` do `$connection_upgrade`, para o WebSocket da página ao vivo. |
+| `conf.d/rate-limit.conf` | Os limites de pedidos por endereço IP. |
+| `sites-available/l4d2.com.br` | O site: o certificado do Certbot, o proxy para a porta `5000`, os endereços inválidos respondidos com 404 e onde cada limite se aplica. |
+
+O script baixa os arquivos da release e os compara com os que estão em uso. Se nada mudou, não faz nada. Senão, guarda os arquivos substituídos em `/var/backups/l4d2-playstats-hub-nginx`, testa os novos com `nginx -t` e recarrega o nginx sem derrubar conexões. Se o nginx os recusar, os arquivos anteriores voltam, o site continua no ar e o pipeline falha. Nesse momento o site já está na versão nova.
+
+São dois limites. Quem passa de um limite recebe o erro 429 até diminuir o ritmo:
+
+| Limite | Vale para | Ritmo por endereço | Situação |
+|---|---|---|---|
+| `player_comparison` | `/player/{id}/{id}` | 1 por segundo, com folga de 20 | Ligado |
+| `general` | As demais páginas. A API, a página ao vivo, os avatares e os arquivos estáticos não contam | 5 por segundo, com folga de 200 | Só em teste: registra quem seria recusado e não recusa ninguém |
+
+As comparações têm um limite próprio porque existem milhões de combinações de dois jogadores e um período. Em 19 de dezembro de 2026, um único endereço começou a pedir cerca de 25 delas por segundo, contra o `robots.txt`, e levou a CPU da VPS de 6% para 25%. Um limite por endereço não segura robôs que trocam de endereço a cada poucos pedidos.
+
+Para ver quem o limite geral recusaria, procure `dry run` no log de erros:
+
+```bash
+sudo grep 'dry run' /var/log/nginx/error.log
+```
+
+Para ligá-lo, remova a linha `limit_req_dry_run on;` de `deploy/nginx/sites-available/l4d2.com.br` e publique uma release.
+
+Numa máquina nova, instale antes o nginx e obtenha o certificado com `certbot certonly`: o arquivo do site aponta para o certificado, o `options-ssl-nginx.conf` e o `ssl-dhparams.pem` em `/etc/letsencrypt`, e o nginx recusa a configuração enquanto faltar algum deles. Os outros sites da VPS (`aac.l4d2.com.br` e `unsafe.l4d2.com.br`) não estão neste repositório e o script não mexe neles.
 
 ## Parte 4: voltando atrás
 
