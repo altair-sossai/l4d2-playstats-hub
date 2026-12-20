@@ -1,6 +1,8 @@
 server {
     server_name l4d2.com.br www.l4d2.com.br;
 
+    client_max_body_size 32m;
+
     location ~ "^/player/(\d+/)?[^/]*[^0-9/]" {
         access_log off;
         return 404;

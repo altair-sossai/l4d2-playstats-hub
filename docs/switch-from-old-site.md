@@ -275,7 +275,7 @@ The folder [deploy/nginx](../deploy/nginx) mirrors `/etc/nginx` on the VPS of l4
 |---|---|
 | `conf.d/websocket-upgrade.conf` | The `map` of `$connection_upgrade`, for the WebSocket of the live page. |
 | `conf.d/rate-limit.conf` | The limits of requests for each IP address. |
-| `sites-available/l4d2.com.br` | The site: the certificate of Certbot, the proxy to port `5000`, the junk addresses answered with 404 and where each limit applies. |
+| `sites-available/l4d2.com.br` | The site: the certificate of Certbot, the proxy to port `5000`, the 32 MB limit for uploads, the same as the largest form of the site, the junk addresses answered with 404 and where each limit applies. |
 
 The script downloads the files of the release and compares them with the ones in use. If nothing changed, it does nothing. Otherwise it keeps the replaced files in `/var/backups/l4d2-playstats-hub-nginx`, tests the new ones with `nginx -t` and reloads nginx without dropping connections. If nginx refuses them, the previous files are put back, the site keeps running and the pipeline fails. The site is already on the new version by then.
 
