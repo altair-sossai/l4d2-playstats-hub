@@ -185,7 +185,7 @@
 
             <th class="vertical-align-middle">XP:</th>
             <td class="text-center vertical-align-middle fact-wide" data-label="XP:" colspan="3">
-                <div class="progress" data-toggle="tooltip" data-placement="top" data-html="true" title="@firstPlayer.MainName - @firstPlayerPatentProgress.Tooltip">
+                <div class="progress" data-toggle="tooltip" data-placement="top" data-html="true" title="@Html.Encode(firstPlayer.MainName) - @firstPlayerPatentProgress.Tooltip">
                     <div class="progress-bar progress-bar-@firstPlayerPatentProgress.ProgressBarType" role="progressbar" style="width: @firstPlayerPatentProgress.ProgressBarWidth;">
                     </div>
                     <div class="progress-bar progress-bar-@firstPlayerPatentProgress.PreviousExperienceProgressBarType" role="progressbar" style="width: @firstPlayerPatentProgress.PreviousExperienceProgressBarWidth;">
@@ -194,7 +194,7 @@
                 @if (secondPlayer != null && secondPlayerPatentProgress != null)
                 {
                     <p></p>
-                    <div class="progress" data-toggle="tooltip" data-placement="top" data-html="true" title="@secondPlayer.MainName - @secondPlayerPatentProgress.Tooltip">
+                    <div class="progress" data-toggle="tooltip" data-placement="top" data-html="true" title="@Html.Encode(secondPlayer.MainName) - @secondPlayerPatentProgress.Tooltip">
                         <div class="progress-bar progress-bar-@secondPlayerPatentProgress.ProgressBarType" role="progressbar" style="width: @secondPlayerPatentProgress.ProgressBarWidth;">
                         </div>
                         <div class="progress-bar progress-bar-@secondPlayerPatentProgress.PreviousExperienceProgressBarType" role="progressbar" style="width: @secondPlayerPatentProgress.PreviousExperienceProgressBarWidth;">

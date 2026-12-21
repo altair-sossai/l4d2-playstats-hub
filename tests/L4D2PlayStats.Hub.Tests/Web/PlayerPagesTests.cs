@@ -99,6 +99,31 @@ public partial class PlayerPagesTests
     }
 
     [TestMethod]
+    public async Task ANameWithHtmlStaysTextInTheExperienceTooltip()
+    {
+        const string name = "<img src=x>";
+
+        using var factory = new HubWebFactory();
+        using var client = factory.Client();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var now = RecentNight();
+
+        using (var server = factory.ServerClient(credentials))
+        {
+            await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", now, 1, 300, 200).WithName(StatisticsBuilder.PlayerA1, name));
+            await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", now.AddMinutes(15), 2, 600, 500).WithName(StatisticsBuilder.PlayerA1, name));
+        }
+
+        var html = await client.GetStringAsync($"/player/{StatisticsBuilder.PlayerA1}");
+
+        Assert.Contains("data-html=\"true\" title=\"&amp;lt;img src=x&amp;gt; - ", html);
+        Assert.DoesNotContain("data-html=\"true\" title=\"&lt;img", html);
+    }
+
+    [TestMethod]
     public async Task TheMatchCardsOfThePlayerPageKeepThePeriodOnThePlayerLinks()
     {
         using var factory = new HubWebFactory();
