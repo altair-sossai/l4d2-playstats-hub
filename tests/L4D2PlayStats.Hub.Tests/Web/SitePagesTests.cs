@@ -1,11 +1,14 @@
 using System.Net;
+using System.Text;
 using L4D2PlayStats.Hub.Core.Modules.Seasons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Models.AntiCheat;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace L4D2PlayStats.Hub.Tests.Web;
 
@@ -241,6 +244,26 @@ public class SitePagesTests
         Assert.Contains("https://example.com/anti-cheat.exe", body);
         Assert.Contains("aac-hero", body);
         Assert.Contains("href=\"/anti-cheat\"", home);
+    }
+
+    [TestMethod]
+    public async Task TheHashOfTheAntiCheatIsCopiedFromAnAttributeAndNeverRunsAsScript()
+    {
+        using var factory = new HubWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(new ModuleSettings { AntiCheat = true });
+        await factory.SaveAsync(new AntiCheatSettings { ServiceUrl = "https://anti-cheat.example.com", DownloadUrl = "https://example.com/anti-cheat.exe" });
+
+        var handler = new RoutingHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("{\"version\":\"1.2.3\",\"sha256\":\"ab');alert(1);//\"}", Encoding.UTF8, "application/json") });
+        using var application = factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+            services.AddHttpClient(Options.DefaultName).ConfigurePrimaryHttpMessageHandler(() => handler)));
+        using var client = application.CreateClient();
+
+        var body = await client.GetStringAsync("/anti-cheat");
+
+        Assert.Contains("data-copy-text=\"AB&#x27;);ALERT(1);//\" onclick=\"copyTextToClipboard(this.getAttribute('data-copy-text'), this)\"", body);
+        Assert.DoesNotContain("copyTextToClipboard(&#x27;AB", body);
     }
 
     [TestMethod]
