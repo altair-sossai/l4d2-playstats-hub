@@ -394,6 +394,9 @@ public class ChampionshipSeriesService(
         if (championship.Status != ChampionshipStatus.Running)
             throw new ChampionshipException("The championship is not running.");
 
+        if (championship.CaptainsPaused)
+            throw new ChampionshipException(AppConsts.CaptainsPausedMessage);
+
         if (series.Finished || !series.HasTeams)
             throw new ChampionshipException("The series is not open.");
     }

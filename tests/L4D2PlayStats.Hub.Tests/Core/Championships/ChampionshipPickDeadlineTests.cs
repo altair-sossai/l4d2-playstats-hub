@@ -149,6 +149,28 @@ public class ChampionshipPickDeadlineTests
     }
 
     [TestMethod]
+    public async Task APausedChampionshipRefusesTheSeriesActionsOfTheCaptainsAndNotOfTheAdministration()
+    {
+        using var hub = new TestHub();
+
+        var (championship, seriesId) = await SeriesAsync(hub);
+        var campaigns = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().CampaignsAsync());
+        var date = hub.Clock.UtcNow.AddDays(5);
+        var games = Series(await LoadAsync(hub, championship.Id), seriesId).Games.OrderBy(game => game.Number).ToList();
+
+        await ScheduleAsync(hub, seriesId, date);
+        await SettingsAsync(hub, championship.Id, true, 72, 24, true);
+
+        await Assert.ThrowsExactlyAsync<ChampionshipException>(() => hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().VetoAsync(seriesId, campaigns[0].Id, CaptainA)));
+        await Assert.ThrowsExactlyAsync<ChampionshipException>(() => hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[0].Id, campaigns[1].Id, CaptainA)));
+        await Assert.ThrowsExactlyAsync<ChampionshipException>(() => hub.RunAsync(services => services.GetRequiredService<IChampionshipScheduleService>().ProposeAsync(seriesId, date.AddDays(1), CaptainA)));
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, campaigns[0].Id, Admin));
+
+        Assert.AreEqual(campaigns[0].Id, Series(await LoadAsync(hub, championship.Id), seriesId).TeamAVetoCampaignId);
+    }
+
+    [TestMethod]
     public async Task NothingIsDrawnWithoutADateWhenTurnedOffOrWhileTheCaptainsArePaused()
     {
         using var hub = new TestHub();
