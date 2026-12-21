@@ -4,15 +4,18 @@ set -euo pipefail
 REPOSITORY="${HUB_REPOSITORY:-altair-sossai/l4d2-playstats-hub}"
 VERSION="${HUB_VERSION:-main}"
 
-SITE="l4d2.com.br"
+SITES=(
+  "l4d2.com.br"
+  "unsafe.l4d2.com.br"
+)
 NGINX_DIR="/etc/nginx"
-SITE_LINK="${NGINX_DIR}/sites-enabled/${SITE}"
 BACKUP_DIR="/var/backups/l4d2-playstats-hub-nginx/$(date +%Y%m%d-%H%M%S)"
 SOURCE_URL="https://raw.githubusercontent.com/${REPOSITORY}/${VERSION}/deploy/nginx"
 FILES=(
   "conf.d/websocket-upgrade.conf"
   "conf.d/rate-limit.conf"
-  "sites-available/${SITE}"
+  "sites-available/${SITES[0]}"
+  "sites-available/${SITES[1]}"
 )
 
 step() {
@@ -63,10 +66,14 @@ find_changes() {
     fi
   done
 
-  LINK_MISSING=false
-  if [ ! -e "${SITE_LINK}" ]; then
-    LINK_MISSING=true
-  fi
+  MISSING_LINKS=()
+
+  local site
+  for site in "${SITES[@]}"; do
+    if [ ! -e "${NGINX_DIR}/sites-enabled/${site}" ]; then
+      MISSING_LINKS+=("${site}")
+    fi
+  done
 }
 
 backup_files() {
@@ -87,9 +94,10 @@ apply_files() {
     install -m 644 "${WORK_DIR}/${file}" "${NGINX_DIR}/${file}" || return 1
   done
 
-  if [ "${LINK_MISSING}" = true ]; then
-    ln -sfn "${NGINX_DIR}/sites-available/${SITE}" "${SITE_LINK}" || return 1
-  fi
+  local site
+  for site in "${MISSING_LINKS[@]}"; do
+    ln -sfn "${NGINX_DIR}/sites-available/${site}" "${NGINX_DIR}/sites-enabled/${site}" || return 1
+  done
 
   nginx -t && systemctl reload nginx
 }
@@ -104,21 +112,22 @@ restore_files() {
     fi
   done
 
-  if [ "${LINK_MISSING}" = true ]; then
-    rm -f "${SITE_LINK}"
-  fi
+  local site
+  for site in "${MISSING_LINKS[@]}"; do
+    rm -f "${NGINX_DIR}/sites-enabled/${site}"
+  done
 }
 
 require_nginx
 download_files
 find_changes
 
-if [ "${#CHANGED[@]}" -eq 0 ] && [ "${LINK_MISSING}" = false ]; then
+if [ "${#CHANGED[@]}" -eq 0 ] && [ "${#MISSING_LINKS[@]}" -eq 0 ]; then
   step "The nginx configuration is already up to date"
   exit 0
 fi
 
-step "Updating the nginx configuration: ${CHANGED[*]:-the link of the site}"
+step "Updating the nginx configuration: ${CHANGED[*]:-the links of the sites}"
 backup_files
 
 if ! apply_files; then

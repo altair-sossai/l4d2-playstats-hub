@@ -262,10 +262,12 @@ On l4d2.com.br one release of this repository updates the site and the plugins o
 The game server reads the token in `cfg/playstats_token.cfg`, which `cfg/server.cfg` runs right after `server_secrets.cfg`, and the addresses in `cfg/server.cfg`:
 
 ```text
-playstats_url "http://124.198.128.43:5000"
+playstats_url "https://l4d2.com.br"
 playstats_public_url "https://l4d2.com.br"
 sm_cvar l4d2_web_url "https://l4d2.com.br"
 ```
+
+The browser of the game does not open current HTTPS sites, so ZoneMod and NeoMod set `playstats_ingame_url "http://unsafe.l4d2.com.br"` in their `shared_cvars.cfg`: a name that serves the same site over plain HTTP, through nginx. The site listens only on `127.0.0.1:5000`, so from outside it is reached only through nginx and its limits.
 
 ### The nginx configuration
 
@@ -276,6 +278,7 @@ The folder [deploy/nginx](../deploy/nginx) mirrors `/etc/nginx` on the VPS of l4
 | `conf.d/websocket-upgrade.conf` | The `map` of `$connection_upgrade`, for the WebSocket of the live page. |
 | `conf.d/rate-limit.conf` | The limits of requests for each IP address. |
 | `sites-available/l4d2.com.br` | The site: the certificate of Certbot, the proxy to port `5000`, the 32 MB limit for uploads, the same as the largest form of the site, the junk addresses answered with 404, where each limit applies, the host of the site passed in `X-Forwarded-Host` in place of the one the visitor sends, and the version of nginx hidden from the answers. |
+| `sites-available/unsafe.l4d2.com.br` | The same site over plain HTTP, for the browser of the game, with the same limits, junk addresses and headers as `l4d2.com.br` and no certificate. |
 
 The script downloads the files of the release and compares them with the ones in use. If nothing changed, it does nothing. Otherwise it keeps the replaced files in `/var/backups/l4d2-playstats-hub-nginx`, tests the new ones with `nginx -t` and reloads nginx without dropping connections. If nginx refuses them, the previous files are put back, the site keeps running and the pipeline fails. The site is already on the new version by then.
 
@@ -294,9 +297,9 @@ To see whom the general limit would refuse, look for `dry run` in the error log:
 sudo grep 'dry run' /var/log/nginx/error.log
 ```
 
-To turn it on, remove the line `limit_req_dry_run on;` from `deploy/nginx/sites-available/l4d2.com.br` and release.
+To turn it on, remove the line `limit_req_dry_run on;` from `deploy/nginx/sites-available/l4d2.com.br` and `unsafe.l4d2.com.br` and release.
 
-On a new machine, install nginx and get the certificate with `certbot certonly` first: the site file points to the certificate, `options-ssl-nginx.conf` and `ssl-dhparams.pem` in `/etc/letsencrypt`, and nginx refuses the configuration while any of them is missing. The other sites of the VPS (`aac.l4d2.com.br` and `unsafe.l4d2.com.br`) are not in this repository and the script does not touch them.
+On a new machine, install nginx and get the certificate with `certbot certonly` first: the site file points to the certificate, `options-ssl-nginx.conf` and `ssl-dhparams.pem` in `/etc/letsencrypt`, and nginx refuses the configuration while any of them is missing. The other site of the VPS, `aac.l4d2.com.br`, is not in this repository and the script does not touch it.
 
 ## Part 4: going back
 
