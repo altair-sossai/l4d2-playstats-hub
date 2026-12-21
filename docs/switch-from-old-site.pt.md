@@ -275,7 +275,7 @@ A pasta [deploy/nginx](../deploy/nginx) espelha o `/etc/nginx` da VPS do l4d2.co
 |---|---|
 | `conf.d/websocket-upgrade.conf` | O `map` do `$connection_upgrade`, para o WebSocket da página ao vivo. |
 | `conf.d/rate-limit.conf` | Os limites de pedidos por endereço IP. |
-| `sites-available/l4d2.com.br` | O site: o certificado do Certbot, o proxy para a porta `5000`, o limite de 32 MB para envios, igual ao do maior formulário do site, os endereços inválidos respondidos com 404 e onde cada limite se aplica. |
+| `sites-available/l4d2.com.br` | O site: o certificado do Certbot, o proxy para a porta `5000`, o limite de 32 MB para envios, igual ao do maior formulário do site, os endereços inválidos respondidos com 404, onde cada limite se aplica, o host do site enviado em `X-Forwarded-Host` no lugar do que o visitante manda e a versão do nginx escondida das respostas. |
 
 O script baixa os arquivos da release e os compara com os que estão em uso. Se nada mudou, não faz nada. Senão, guarda os arquivos substituídos em `/var/backups/l4d2-playstats-hub-nginx`, testa os novos com `nginx -t` e recarrega o nginx sem derrubar conexões. Se o nginx os recusar, os arquivos anteriores voltam, o site continua no ar e o pipeline falha. Nesse momento o site já está na versão nova.
 
