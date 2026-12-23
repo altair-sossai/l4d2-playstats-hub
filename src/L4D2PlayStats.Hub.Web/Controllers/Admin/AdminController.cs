@@ -138,7 +138,7 @@ public class AdminController(
             await gameServerService.SetDescriptionAsync(id, form.Description, cancellationToken);
         }
 
-        return RedirectToAction(nameof(Server), new { id });
+        return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerDetailsTab));
     }
 
     [HttpPost("servers/{id:int}/key")]

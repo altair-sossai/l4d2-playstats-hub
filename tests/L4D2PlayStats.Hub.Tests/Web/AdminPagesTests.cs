@@ -8,6 +8,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Community.Support;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
+using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Web;
 
@@ -194,6 +195,32 @@ public partial class AdminPagesTests
             Assert.IsTrue(CommunityMenuActive().IsMatch(html), page);
             Assert.IsFalse(AdminMenuActive().IsMatch(html), page);
         }
+    }
+
+    [TestMethod]
+    public async Task TheServerPageKeepsEachSubjectInItsOwnTabWithOneSaveButtonEach()
+    {
+        using var factory = new HubWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        var page = await administrator.GetStringAsync($"/admin/servers/{credentials.Server.Id}");
+        var panes = page.Split("role=\"tabpanel\"").Skip(1).ToList();
+        var tabs = new[] { WebConsts.ServerConnectionTab, WebConsts.ServerDetailsTab, WebConsts.ServerKeyTab, WebConsts.ServerDeleteTab };
+
+        Assert.HasCount(tabs.Length, panes);
+
+        foreach (var (tab, pane) in tabs.Zip(panes))
+        {
+            Assert.Contains($"id=\"{WebConsts.AdminTabPanePrefix}{tab}\"", pane, tab);
+            Assert.IsTrue(pane.Split("<form").Length <= 2, tab);
+        }
+
+        Assert.Contains($"tab-pane active\" id=\"{WebConsts.AdminTabPanePrefix}{WebConsts.ServerConnectionTab}\"", panes[0]);
     }
 
     [TestMethod]

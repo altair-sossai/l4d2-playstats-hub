@@ -87,12 +87,12 @@ After **Save**, the page of the new server shows the token once, with the instru
 
 ![The page of one game server](../images/en/admin-server.webp)
 
-| Block | What it has |
+| Tab | What it has |
 |---|---|
-| How to connect this server | The download of the plugins, the two lines for `cfg/playstats.cfg` (with `exec playstats.cfg` in `cfg/server.cfg`), the `sm plugins load` lines for `cfg/sharedplugins.cfg`, and what to do next. After the first time, the key part of the token is shown as `YOUR-KEY`, because the site does not keep it. |
-| Status | The [connection status](first-run.md#the-connection-status) and the checklist, updated every 3 seconds, and the last hostname, map, configuration and SourceMod version the server reported. |
+| Connection | **How to connect this server**: the download of the plugins, the two lines for `cfg/playstats.cfg` (with `exec playstats.cfg` in `cfg/server.cfg`), the `sm plugins load` lines for `cfg/sharedplugins.cfg`, and what to do next. After the first time, the key part of the token is shown as `YOUR-KEY`, because the site does not keep it. Under it, **Status**: the [connection status](first-run.md#the-connection-status) and the checklist, updated every 3 seconds, and the last hostname, map, configuration and SourceMod version the server reported. |
 | Details | The name, the two addresses, the description, **Enabled**, and the identifier, with **Save** under the panel. A disabled server is not shown on the live server page, and the site refuses what it sends. |
-| Key | **Generate a new key** creates a new token and shows it once. The game server is disconnected until its configuration has the new token. **Delete** removes a server that never sent a statistics file; a server with files can only be disabled. |
+| Key | **Generate a new key** creates a new token and shows it once, on the Connection tab. The game server is disconnected until its configuration has the new token. |
+| Delete | **Delete** removes a server that never sent a statistics file; a server with files can only be disabled. |
 
 The identifier is made from the name when the server is created and never changes. Renaming a server does not change its token.
 
