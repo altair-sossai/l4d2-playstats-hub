@@ -1,3 +1,4 @@
+using System.Net;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,6 +10,7 @@ namespace L4D2PlayStats.Hub.Tests.Web.Live;
 public class BroadcastAccountTests
 {
     private const long Broadcast = 76561198000000009;
+    private const string AccountsApi = "/api/broadcast-accounts";
 
     [TestMethod]
     public async Task TheAdministratorSavesAndClearsTheBroadcastAccountOnItsTabOfTheServerPage()
@@ -76,6 +78,29 @@ public class BroadcastAccountTests
 
         Assert.AreEqual($"{serverPage}?tab={WebConsts.ServerDetailsTab}", saved.Headers.Location!.OriginalString);
         Assert.AreEqual(Broadcast, await FindAsync(factory, credentials.Server.Id));
+    }
+
+    [TestMethod]
+    public async Task EachGameServerReadsItsOwnBroadcastAccount()
+    {
+        using var factory = new LiveWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var first = await factory.CreateServerAsync();
+        var second = await factory.CreateServerAsync("Second");
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(first.Server.Id, Broadcast));
+
+        using var firstServer = factory.ServerClient(first);
+        using var secondServer = factory.ServerClient(second);
+        using var anonymous = factory.Client();
+
+        var withoutToken = await anonymous.GetAsync(AccountsApi);
+
+        Assert.AreEqual($$"""{"accounts":["{{Broadcast}}"]}""", await firstServer.GetStringAsync(AccountsApi));
+        Assert.AreEqual("""{"accounts":[]}""", await secondServer.GetStringAsync(AccountsApi));
+        Assert.AreEqual(HttpStatusCode.Unauthorized, withoutToken.StatusCode);
     }
 
     private static Dictionary<string, string> Account(string account)
