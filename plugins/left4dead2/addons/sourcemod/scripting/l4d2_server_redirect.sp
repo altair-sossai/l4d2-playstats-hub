@@ -3,9 +3,13 @@
 
 #include <sourcemod>
 #include <colors>
+#undef REQUIRE_PLUGIN
+#include <l4d2_broadcast_accounts>
+#define REQUIRE_PLUGIN
 #include <l4d2_playstats_hub>
 
 #define SERVERS_PATH "/api/servers"
+#define BROADCAST_ACCOUNTS_LIBRARY "l4d2_broadcast_accounts"
 #define ONLINE_STATE "Online"
 #define OFFLINE_STATE "Offline"
 #define TOKEN_SEPARATOR ':'
@@ -27,7 +31,7 @@ public Plugin myinfo =
     name        = "L4D2 - Server Redirect",
     author      = "Altair Sossai",
     description = "Tells the spectators of a full server about another server of L4D2 PlayStats Hub where they can play",
-    version     = "1.2.0",
+    version     = "1.3.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -40,7 +44,26 @@ Handle g_hTimer = null;
 
 StringMap g_hNotified = null;
 
-bool g_bRequestPending = false;
+bool
+    g_bRequestPending = false,
+    g_bBroadcastAccountsIsAvailable = false;
+
+public void OnAllPluginsLoaded()
+{
+    g_bBroadcastAccountsIsAvailable = LibraryExists(BROADCAST_ACCOUNTS_LIBRARY);
+}
+
+public void OnLibraryAdded(const char[] name)
+{
+    if (StrEqual(name, BROADCAST_ACCOUNTS_LIBRARY))
+        g_bBroadcastAccountsIsAvailable = true;
+}
+
+public void OnLibraryRemoved(const char[] name)
+{
+    if (StrEqual(name, BROADCAST_ACCOUNTS_LIBRARY))
+        g_bBroadcastAccountsIsAvailable = false;
+}
 
 public void OnPluginStart()
 {
@@ -183,7 +206,7 @@ bool HasPendingSpectator()
 
 bool IsPendingSpectator(int client)
 {
-    if (!IsHumanInTeam(client, TEAM_SPECTATOR))
+    if (!IsPlayerInTeam(client, TEAM_SPECTATOR))
         return false;
 
     char account[ACCOUNT_LENGTH];
@@ -223,9 +246,9 @@ bool ShouldRedirect()
     if (survivorLimit <= 0 || infectedLimit <= 0)
         return false;
 
-    return CountHumans(TEAM_SURVIVOR) >= survivorLimit
-        && CountHumans(TEAM_INFECTED) >= infectedLimit
-        && CountHumans(TEAM_SPECTATOR) >= g_hMinSpectators.IntValue;
+    return CountPlayers(TEAM_SURVIVOR) >= survivorLimit
+        && CountPlayers(TEAM_INFECTED) >= infectedLimit
+        && CountPlayers(TEAM_SPECTATOR) >= g_hMinSpectators.IntValue;
 }
 
 int GetLimit(const char[] name)
@@ -235,22 +258,25 @@ int GetLimit(const char[] name)
     return limit == null ? 0 : limit.IntValue;
 }
 
-int CountHumans(int team)
+int CountPlayers(int team)
 {
     int count = 0;
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (IsHumanInTeam(client, team))
+        if (IsPlayerInTeam(client, team))
             count++;
     }
 
     return count;
 }
 
-bool IsHumanInTeam(int client, int team)
+bool IsPlayerInTeam(int client, int team)
 {
-    return IsClientInGame(client) && !IsFakeClient(client) && GetClientTeam(client) == team;
+    if (!IsClientInGame(client) || IsFakeClient(client) || GetClientTeam(client) != team)
+        return false;
+
+    return !g_bBroadcastAccountsIsAvailable || !L4D2Broadcast_IsBroadcastAccount(client);
 }
 
 void GetOwnServerId(char[] serverId, int maxlength)
