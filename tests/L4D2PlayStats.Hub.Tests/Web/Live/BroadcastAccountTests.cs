@@ -1,4 +1,6 @@
 using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,6 +12,7 @@ namespace L4D2PlayStats.Hub.Tests.Web.Live;
 public class BroadcastAccountTests
 {
     private const long Broadcast = 76561198000000009;
+    private const long Carol = 76561198000000003;
     private const string AccountsApi = "/api/broadcast-accounts";
 
     [TestMethod]
@@ -101,6 +104,30 @@ public class BroadcastAccountTests
         Assert.AreEqual($$"""{"accounts":["{{Broadcast}}"]}""", await firstServer.GetStringAsync(AccountsApi));
         Assert.AreEqual("""{"accounts":[]}""", await secondServer.GetStringAsync(AccountsApi));
         Assert.AreEqual(HttpStatusCode.Unauthorized, withoutToken.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task TheBroadcastAccountIsLeftOutOfTheSpectatorsOfItsServer()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(credentials.Server.Id, Broadcast));
+
+        using var server = factory.ServerClient(credentials);
+
+        await server.PutAsync("/api/game-info/players", LiveWebFactory.Json($$"""{"survivors":[],"infecteds":[],"spectators":[{"communityId":"{{Broadcast}}","name":"Broadcast"},{"communityId":"{{Carol}}","name":"Carol"}]}"""));
+
+        factory.PassTheDelay();
+
+        var live = await client.GetFromJsonAsync<JsonElement>("/api/v1/servers/test-server");
+        var spectators = live.GetProperty("spectators").EnumerateArray().Select(spectator => spectator.GetProperty("name").GetString()).ToList();
+
+        CollectionAssert.AreEqual(new[] { "Carol" }, spectators);
     }
 
     private static Dictionary<string, string> Account(string account)
