@@ -119,8 +119,12 @@ public class ChampionshipServerService(
             .FirstAsync(cancellationToken);
         var members = await MembersAsync(candidate.TeamAId, candidate.TeamBId, cancellationToken);
         var staff = await dbContext.ChampionshipStaff.AsNoTracking().Where(item => item.ChampionshipId == candidate.ChampionshipId).Select(item => item.CommunityId).ToListAsync(cancellationToken);
+        var broadcastAccount = await dbContext.GameServers.AsNoTracking().Where(item => item.Id == serverId).Select(item => item.BroadcastCommunityId).FirstOrDefaultAsync(cancellationToken);
         var exempt = await dbContext.ChampionshipAntiCheatExemptions.AsNoTracking().Where(item => item.ChampionshipId == candidate.ChampionshipId).Select(item => item.CommunityId).ToListAsync(cancellationToken);
         var names = exempt.Count == 0 ? [] : await playerNameService.NamesAsync(exempt, cancellationToken);
+
+        if (broadcastAccount != null && !staff.Contains(broadcastAccount.Value))
+            staff.Add(broadcastAccount.Value);
 
         return new ChampionshipServerSession
         {

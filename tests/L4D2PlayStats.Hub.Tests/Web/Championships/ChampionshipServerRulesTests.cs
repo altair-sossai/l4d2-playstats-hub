@@ -11,6 +11,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Tests.Support.Championships;
@@ -146,6 +147,29 @@ public class ChampionshipServerRulesTests
         Assert.Contains("Added {0} to the staff", history);
         Assert.Contains("Changed the role of {0} in the staff", history);
         Assert.Contains("Removed {0} from the staff", history);
+    }
+
+    [TestMethod]
+    public async Task TheBroadcastAccountOfTheServerMayJoinTheServerOfTheGame()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+        var (reserved, _) = await ServersAsync(factory);
+        var setup = await SetupAsync(factory, DateTime.UtcNow.AddMinutes(-20));
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(reserved.Server.Id, Streamer));
+
+        await ServerAsync(factory, setup.Championship, form =>
+        {
+            form.ServerId = reserved.Server.Id;
+            form.RestrictAccess = true;
+        });
+
+        using var reservedServer = factory.ServerClient(reserved);
+
+        var access = await JsonAsync(reservedServer, AccessApi);
+        var players = access.GetProperty("players").EnumerateArray().Select(item => long.Parse(item.GetString()!)).ToList();
+
+        CollectionAssert.AreEquivalent(setup.Players.Append(Streamer).ToList(), players);
     }
 
     [TestMethod]
