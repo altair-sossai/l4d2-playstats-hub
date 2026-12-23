@@ -91,10 +91,13 @@ After **Save**, the page of the new server shows the token once, with the instru
 |---|---|
 | Connection | **How to connect this server**: the download of the plugins, the two lines for `cfg/playstats.cfg` (with `exec playstats.cfg` in `cfg/server.cfg`), the `sm plugins load` lines for `cfg/sharedplugins.cfg`, and what to do next. After the first time, the key part of the token is shown as `YOUR-KEY`, because the site does not keep it. Under it, **Status**: the [connection status](first-run.md#the-connection-status) and the checklist, updated every 3 seconds, and the last hostname, map, configuration and SourceMod version the server reported. |
 | Details | The name, the two addresses, the description, **Enabled**, and the identifier, with **Save** under the panel. A disabled server is not shown on the live server page, and the site refuses what it sends. |
+| Broadcast | The broadcast account of the server, with its own **Save**. See below. |
 | Key | **Generate a new key** creates a new token and shows it once, on the Connection tab. The game server is disconnected until its configuration has the new token. |
 | Delete | **Delete** removes a server that never sent a statistics file; a server with files can only be disabled. |
 
 The identifier is made from the name when the server is created and never changes. Renaming a server does not change its token.
+
+On the Broadcast tab, **Broadcast account (optional)** takes the SteamID or the profile link of the Steam account that broadcasts the matches of this server from inside the game: a spectator account used only for that, for example with the separate project L4D2 Match Stream. Empty means the server has no broadcast account. On this server the site and the plugins treat the account as if it were not a player: it stays a spectator, it is left out of the queue, it is not shown among the spectators on the live server page nor in the answer of the [public API](../public-api.md) for the server, it does not count among the spectators that wait for a place, and during a championship game that keeps the server for its participants it may enter, as the staff does. What happens inside the game (the queue and the spectators that wait) needs the `l4d2_broadcast_accounts` plugin on the game server (see [the plugins guide](../../plugins/README.md#the-plugins)).
 
 ## Modules
 

@@ -91,10 +91,13 @@ Después de **Guardar**, la página del servidor nuevo muestra el token una sola
 |---|---|
 | Conexión | **Cómo conectar este servidor**: la descarga de los plugins, las dos líneas para `cfg/playstats.cfg` (con `exec playstats.cfg` en `cfg/server.cfg`), las líneas `sm plugins load` para `cfg/sharedplugins.cfg` y qué hacer después. Después de la primera vez, la parte de la clave del token se muestra como `TU-CLAVE`, porque el sitio no la guarda. Debajo, **Estado**: el [estado de la conexión](first-run.es.md#el-estado-de-la-conexión) y la lista de verificación, actualizados cada 3 segundos, y el último nombre de host, mapa, configuración y versión de SourceMod que informó el servidor. |
 | Detalles | El nombre, las dos direcciones, la descripción, **Activado** y el identificador, con **Guardar** debajo del panel. Un servidor desactivado no se muestra en la página del servidor en vivo, y el sitio rechaza lo que envía. |
+| Transmisión | La cuenta de transmisión del servidor, con su propio **Guardar**. Véase abajo. |
 | Clave | **Generar una nueva clave** crea un token nuevo y lo muestra una sola vez, en la pestaña Conexión. El servidor de juego queda desconectado hasta que su configuración tenga el token nuevo. |
 | Eliminar | **Eliminar** borra un servidor que nunca envió un archivo de estadísticas; un servidor con archivos solo se puede desactivar. |
 
 El identificador se crea a partir del nombre cuando se crea el servidor y nunca cambia. Cambiarle el nombre a un servidor no cambia su token.
+
+En la pestaña Transmisión, **Cuenta de transmisión (opcional)** recibe el SteamID o el enlace del perfil de la cuenta de Steam que transmite las partidas de este servidor desde dentro del juego: una cuenta espectadora usada solo para eso, por ejemplo con el proyecto separado L4D2 Match Stream. Vacío significa que el servidor no tiene cuenta de transmisión. En este servidor, el sitio y los plugins tratan la cuenta como si no fuera un jugador: se queda como espectadora, queda fuera de la cola, no aparece entre los espectadores de la página del servidor en vivo ni en la respuesta de la [API pública](../public-api.es.md) para el servidor, no cuenta entre los espectadores que esperan una plaza y, durante un partido de campeonato que reserva el servidor a los participantes, puede entrar, como el equipo del campeonato. Lo que ocurre dentro del juego (la cola y los espectadores que esperan) necesita el plugin `l4d2_broadcast_accounts` en el servidor de juego (consulta [la guía de los plugins](../../plugins/README.es.md#los-plugins)).
 
 ## Módulos
 

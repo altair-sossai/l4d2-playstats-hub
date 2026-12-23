@@ -91,10 +91,13 @@ Depois de **Salvar**, a página do novo servidor mostra o token uma única vez, 
 |---|---|
 | Conexão | **Como conectar este servidor**: o download dos plugins, as duas linhas para o `cfg/playstats.cfg` (com `exec playstats.cfg` no `cfg/server.cfg`), as linhas `sm plugins load` para o `cfg/sharedplugins.cfg` e o que fazer em seguida. Depois da primeira vez, a parte da chave do token aparece como `SUA-CHAVE`, porque o site não a guarda. Abaixo dele, **Status**: o [status da conexão](first-run.pt.md#o-status-da-conexão) e a lista de verificação, atualizados a cada 3 segundos, e o último hostname, mapa, configuração e versão do SourceMod que o servidor informou. |
 | Detalhes | O nome, os dois endereços, a descrição, **Ativado** e o identificador, com **Salvar** abaixo do painel. Um servidor desativado não aparece na página do servidor ao vivo, e o site recusa o que ele envia. |
+| Transmissão | A conta de transmissão do servidor, com o seu próprio **Salvar**. Veja abaixo. |
 | Chave | **Gerar uma nova chave** cria um novo token e o mostra uma única vez, na aba Conexão. O servidor de jogo fica desconectado até que a configuração dele tenha o novo token. |
 | Excluir | **Excluir** remove um servidor que nunca enviou um arquivo de estatísticas; um servidor com arquivos só pode ser desativado. |
 
 O identificador é gerado a partir do nome quando o servidor é criado e nunca muda. Renomear um servidor não muda o token dele.
+
+Na aba Transmissão, **Conta de transmissão (opcional)** recebe o SteamID ou o link do perfil da conta Steam que transmite as partidas deste servidor de dentro do jogo: uma conta espectadora usada só para isso, por exemplo com o projeto separado L4D2 Match Stream. Vazio significa que o servidor não tem conta de transmissão. Neste servidor, o site e os plugins tratam a conta como se ela não fosse um jogador: ela fica como espectadora, fica fora da fila, não aparece entre os espectadores da página do servidor ao vivo nem na resposta da [API pública](../public-api.pt.md) para o servidor, não conta entre os espectadores que esperam uma vaga e, durante um jogo de campeonato que reserva o servidor aos participantes, pode entrar, como a equipe do campeonato. O que acontece dentro do jogo (a fila e os espectadores que esperam) precisa do plugin `l4d2_broadcast_accounts` no servidor de jogo (veja [o guia dos plugins](../../plugins/README.pt.md#os-plugins)).
 
 ## Módulos
 

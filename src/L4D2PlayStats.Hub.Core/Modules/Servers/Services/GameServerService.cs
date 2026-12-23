@@ -119,6 +119,19 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         return server;
     }
 
+    public async Task<GameServer?> SetBroadcastAccountAsync(int id, long? communityId, CancellationToken cancellationToken = default)
+    {
+        var server = await FindAsync(id, cancellationToken);
+        if (server == null)
+            return null;
+
+        server.BroadcastCommunityId = communityId;
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return server;
+    }
+
     public async Task<GameServerCredentials?> RegenerateKeyAsync(int id, CancellationToken cancellationToken = default)
     {
         var server = await FindAsync(id, cancellationToken);

@@ -6,9 +6,10 @@
     [
         new AdminTab(AppConsts.ServerConnectionTab, L["Connection"].Value, "transfer"),
         new AdminTab(AppConsts.ServerDetailsTab, L["Details"].Value, "pencil"),
+        new AdminTab(AppConsts.ServerBroadcastTab, L["Broadcast"].Value, "facetime-video"),
         new AdminTab(AppConsts.ServerKeyTab, L["Key"].Value, "lock"),
         new AdminTab(AppConsts.ServerDeleteTab, L["Delete"].Value, "trash")
-    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ServerConnectionTab, AppConsts.ServerDetailsTab, AppConsts.ServerKeyTab, AppConsts.ServerDeleteTab));
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ServerConnectionTab, AppConsts.ServerDetailsTab, AppConsts.ServerBroadcastTab, AppConsts.ServerKeyTab, AppConsts.ServerDeleteTab));
 }
 
 @section Styles {
@@ -85,6 +86,25 @@
                             <p class="text-muted" style="margin-bottom: 0">
                                 <small>@L["Identifier"]: <code>@server.PublicId</code></small>
                             </p>
+                        </div>
+                    </div>
+                    @await Html.PartialAsync("_FormSaveButton")
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ServerBroadcastTab)" id="@AdminTabs.PaneId(AppConsts.ServerBroadcastTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/broadcast" data-confirm="@L["Save the changes to this game server?"]">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="form-group" style="margin-bottom: 0">
+                                <label for="BroadcastAccount">@L["Broadcast account (optional)"]</label>
+                                <input class="form-control" id="BroadcastAccount" name="account" value="@server.BroadcastCommunityId" maxlength="200">
+                                <p class="help-block" style="margin-bottom: 0">@L["The Steam account that broadcasts the matches of this server from inside the game: its SteamID or the link of its profile. On this server it stays a spectator, out of the queue and off the live server page, and it can enter during championship games."]</p>
+                            </div>
                         </div>
                     </div>
                     @await Html.PartialAsync("_FormSaveButton")

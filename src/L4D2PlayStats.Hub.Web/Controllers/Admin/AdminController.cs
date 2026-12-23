@@ -141,6 +141,24 @@ public class AdminController(
         return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerDetailsTab));
     }
 
+    [HttpPost("servers/{id:int}/broadcast")]
+    public async Task<IActionResult> SetBroadcastAccount(int id, string? account, CancellationToken cancellationToken)
+    {
+        var page = AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastTab);
+
+        if (string.IsNullOrWhiteSpace(account))
+        {
+            await gameServerService.SetBroadcastAccountAsync(id, null, cancellationToken);
+
+            return Redirect(page);
+        }
+
+        if (TryParseSteamId(account, out var communityId))
+            await gameServerService.SetBroadcastAccountAsync(id, communityId, cancellationToken);
+
+        return Redirect(page);
+    }
+
     [HttpPost("servers/{id:int}/key")]
     public async Task<IActionResult> RegenerateKey(int id, CancellationToken cancellationToken)
     {
