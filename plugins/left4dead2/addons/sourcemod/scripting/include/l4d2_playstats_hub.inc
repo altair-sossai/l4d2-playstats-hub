@@ -57,7 +57,8 @@ static const char g_sPlayStatsHubPlugins[][] =
     "l4d2_server_redirect",
     "l4d2_admins",
     "l4d2_shared_queue",
-    "l4d2_championship_access"
+    "l4d2_championship_access",
+    "l4d2_broadcast_accounts"
 };
 
 static ConVar g_hPlayStatsHubUrl;

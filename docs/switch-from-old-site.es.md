@@ -157,6 +157,7 @@ Copia todo lo que hay dentro de la carpeta `left4dead2` de los plugins (en el zi
 | `addons/sourcemod/plugins/optional/l4d2_server_redirect.smx` | Nada: es nuevo. Sirve al módulo [Servidor en vivo](modules.es.md#servidor-en-vivo). |
 | `addons/sourcemod/plugins/optional/l4d2_shared_queue.smx` | Nada: es nuevo. Sirve al módulo [Cola compartida](modules.es.md#cola-compartida), y reemplaza a `l4d2_queue` solo cuando los modos de partida lo cargan en su lugar (consulta [Conectar un servidor de juego](game-server.es.md#paso-5-carga-los-plugins-en-tus-modos-de-partida)). |
 | `addons/sourcemod/plugins/optional/l4d2_championship_access.smx` | Nada: es nuevo. Sirve al módulo [Campeonatos](modules.es.md#campeonatos), solo cuando un campeonato reserva el servidor de sus partidos a sus jugadores (consulta [Conectar un servidor de juego](game-server.es.md#paso-5-carga-los-plugins-en-tus-modos-de-partida)). |
+| `addons/sourcemod/plugins/optional/l4d2_broadcast_accounts.smx` | Nada: es nuevo. Sirve solo a un servidor que tiene una cuenta de transmisión, la cuenta de Steam que transmite sus partidas desde dentro del juego (consulta [Conectar un servidor de juego](game-server.es.md#paso-5-carga-los-plugins-en-tus-modos-de-partida)). |
 | `addons/sourcemod/translations/**` | Los textos de las versiones antiguas. Cópialos junto con los archivos `.smx`: los textos del ranking cambiaron. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | Las mismas armas y skins. |
 | `addons/sourcemod/scripting/**` | Las fuentes, que solo se usan para compilar. |

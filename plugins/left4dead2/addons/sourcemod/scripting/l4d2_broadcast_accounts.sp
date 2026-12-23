@@ -1,0 +1,210 @@
+#pragma semicolon 1
+#pragma newdecls required
+
+#include <sourcemod>
+#include <l4d2_playstats_hub>
+
+#define ACCOUNTS_PATH "/api/broadcast-accounts"
+#define LIBRARY "l4d2_broadcast_accounts"
+#define CACHE_FILE "data/l4d2_broadcast_accounts_%d.txt"
+#define CACHE_ROOT "BroadcastAccounts"
+#define CACHE_VALUE "1"
+#define REFRESH_INTERVAL 300.0
+#define STEAM_ID_LENGTH 32
+
+public Plugin myinfo =
+{
+    name        = "L4D2 - Broadcast accounts",
+    author      = "Altair Sossai",
+    description = "Tells the other plugins which Steam account broadcasts the matches of this server, as chosen on L4D2 PlayStats Hub",
+    version     = "1.0.0",
+    url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
+};
+
+ArrayList g_hAccounts;
+
+bool
+    g_bPending = false,
+    g_bFailing = false;
+
+public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max)
+{
+    CreateNative("L4D2Broadcast_IsBroadcastAccount", Native_IsBroadcastAccount);
+    RegPluginLibrary(LIBRARY);
+
+    return APLRes_Success;
+}
+
+public void OnPluginStart()
+{
+    PlayStatsHub_CreateConVars();
+
+    g_hAccounts = new ArrayList(ByteCountToCells(STEAM_ID_LENGTH));
+
+    CreateTimer(REFRESH_INTERVAL, Timer_Refresh, _, TIMER_REPEAT);
+
+    LoadCache();
+}
+
+public void OnConfigsExecuted()
+{
+    Refresh();
+}
+
+public void OnServerExitHibernation()
+{
+    Refresh();
+}
+
+any Native_IsBroadcastAccount(Handle plugin, int numParams)
+{
+    int client = GetNativeCell(1);
+
+    if (client < 1 || client > MaxClients || !IsClientConnected(client) || IsFakeClient(client))
+        return false;
+
+    char steamId[STEAM_ID_LENGTH];
+    if (!GetClientAuthId(client, AuthId_SteamID64, steamId, sizeof(steamId)))
+        return false;
+
+    return g_hAccounts.FindString(steamId) != -1;
+}
+
+Action Timer_Refresh(Handle timer)
+{
+    Refresh();
+
+    return Plugin_Continue;
+}
+
+void Refresh()
+{
+    if (g_bPending || !PlayStatsHub_IsConfigured())
+        return;
+
+    HTTPRequest request = PlayStatsHub_CreateRequest(ACCOUNTS_PATH);
+    if (request == null)
+        return;
+
+    g_bPending = true;
+    request.Get(Refresh_Response);
+}
+
+void Refresh_Response(HTTPResponse response, any value)
+{
+    g_bPending = false;
+
+    if (response.Status != HTTPStatus_OK || !PlayStatsHub_HasJson(response))
+    {
+        if (!g_bFailing)
+            LogError("The site did not give the broadcast accounts (HTTP %d); the last list read stays in use", response.Status);
+
+        g_bFailing = true;
+        return;
+    }
+
+    g_bFailing = false;
+
+    JSONObject result = view_as<JSONObject>(response.Data);
+
+    JSONArray accounts = view_as<JSONArray>(result.Get("accounts"));
+    if (accounts == null)
+        return;
+
+    ArrayList read = new ArrayList(ByteCountToCells(STEAM_ID_LENGTH));
+    char steamId[STEAM_ID_LENGTH];
+
+    for (int i = 0; i < accounts.Length; i++)
+    {
+        if (accounts.GetString(i, steamId, sizeof(steamId)) && steamId[0] != '\0')
+            read.PushString(steamId);
+    }
+
+    delete accounts;
+
+    if (IsSameList(read))
+    {
+        delete read;
+        return;
+    }
+
+    delete g_hAccounts;
+    g_hAccounts = read;
+
+    SaveCache();
+
+    LogMessage("%d broadcast accounts read from the site", g_hAccounts.Length);
+}
+
+bool IsSameList(ArrayList accounts)
+{
+    if (accounts.Length != g_hAccounts.Length)
+        return false;
+
+    char steamId[STEAM_ID_LENGTH];
+
+    for (int i = 0; i < accounts.Length; i++)
+    {
+        accounts.GetString(i, steamId, sizeof(steamId));
+
+        if (g_hAccounts.FindString(steamId) == -1)
+            return false;
+    }
+
+    return true;
+}
+
+void LoadCache()
+{
+    char path[PLATFORM_MAX_PATH];
+    PlayStatsHub_BuildCachePath(path, sizeof(path), CACHE_FILE);
+
+    if (!FileExists(path))
+        return;
+
+    KeyValues cache = new KeyValues(CACHE_ROOT);
+
+    if (!cache.ImportFromFile(path))
+    {
+        delete cache;
+        return;
+    }
+
+    char steamId[STEAM_ID_LENGTH];
+
+    if (cache.GotoFirstSubKey(false))
+    {
+        do
+        {
+            cache.GetSectionName(steamId, sizeof(steamId));
+
+            if (steamId[0] != '\0')
+                g_hAccounts.PushString(steamId);
+        }
+        while (cache.GotoNextKey(false));
+    }
+
+    delete cache;
+}
+
+void SaveCache()
+{
+    char path[PLATFORM_MAX_PATH];
+    PlayStatsHub_BuildCachePath(path, sizeof(path), CACHE_FILE);
+
+    KeyValues cache = new KeyValues(CACHE_ROOT);
+
+    char steamId[STEAM_ID_LENGTH];
+
+    for (int i = 0; i < g_hAccounts.Length; i++)
+    {
+        g_hAccounts.GetString(i, steamId, sizeof(steamId));
+
+        cache.SetString(steamId, CACHE_VALUE);
+    }
+
+    if (!cache.ExportToFile(path))
+        LogError("Could not save the copy of the broadcast accounts in %s", path);
+
+    delete cache;
+}
