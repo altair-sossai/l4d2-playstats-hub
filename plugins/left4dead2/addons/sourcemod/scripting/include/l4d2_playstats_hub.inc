@@ -21,6 +21,7 @@
 #define PLAYSTATS_HUB_CONFIGURATION_CVAR "l4d_ready_cfg_name"
 #define PLAYSTATS_HUB_SOURCEMOD_VERSION_CVAR "sourcemod_version"
 #define PLAYSTATS_HUB_STATISTICS_WRITING_CVAR "sm_stats_writestats"
+#define PLAYSTATS_HUB_HOSTPORT_CVAR "hostport"
 #define PLAYSTATS_HUB_PLUGIN_EXTENSION ".smx"
 #define PLAYSTATS_HUB_URL_LENGTH 256
 #define PLAYSTATS_HUB_TOKEN_LENGTH 256
@@ -134,6 +135,13 @@ stock bool PlayStatsHub_IsConfigured()
     char url[PLAYSTATS_HUB_URL_LENGTH];
 
     return PlayStatsHub_GetUrl(url, sizeof(url));
+}
+
+stock void PlayStatsHub_BuildCachePath(char[] path, int maxlength, const char[] file)
+{
+    ConVar hostport = FindConVar(PLAYSTATS_HUB_HOSTPORT_CVAR);
+
+    BuildPath(Path_SM, path, maxlength, file, hostport == null ? 0 : hostport.IntValue);
 }
 
 stock HTTPRequest PlayStatsHub_CreateRequest(const char[] path)
