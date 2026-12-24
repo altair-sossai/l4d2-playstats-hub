@@ -307,6 +307,30 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
+    public async Task TheBroadcastKeyDoesNotChangeTheStatusOfTheServer()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+
+        using var program = factory.ProgramClient(token);
+        using var wrongKey = factory.ProgramClient("test-server:not-the-key");
+
+        var read = await program.GetAsync(SettingsApi);
+        var refused = await wrongKey.GetAsync(SettingsApi);
+
+        var presence = factory.Services.GetRequiredService<IGameServerPresence>();
+        var status = presence.GetStatus(credentials.Server);
+
+        Assert.AreEqual(HttpStatusCode.OK, read.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, refused.StatusCode);
+        Assert.AreEqual(GameServerConnectionState.Waiting, status.State);
+    }
+
+    [TestMethod]
     public async Task AServerWithNoBroadcastKeyRefusesEveryKey()
     {
         using var factory = new BroadcastWebFactory();
