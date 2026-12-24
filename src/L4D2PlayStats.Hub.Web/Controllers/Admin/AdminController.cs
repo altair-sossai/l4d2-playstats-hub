@@ -142,21 +142,18 @@ public class AdminController(
     }
 
     [HttpPost("servers/{id:int}/broadcast")]
-    public async Task<IActionResult> SetBroadcastAccount(int id, string? account, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveBroadcast(int id, ServerBroadcastForm form, CancellationToken cancellationToken)
     {
-        var page = AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastTab);
-
-        if (string.IsNullOrWhiteSpace(account))
+        // A delay that is not a whole number does not bind and would arrive empty, which clears the delay.
+        if (!ModelState.IsValid)
+            Error(AppConsts.ServerBroadcastDelayInvalidMessage);
+        else if (await ValidAsync(form, cancellationToken))
         {
-            await gameServerService.SetBroadcastAccountAsync(id, null, cancellationToken);
-
-            return Redirect(page);
+            await gameServerService.SetBroadcastAccountAsync(id, SteamIdParser.Parse(form.Account), cancellationToken);
+            await gameServerService.SetBroadcastDelayAsync(id, form.DelayInSeconds, cancellationToken);
         }
 
-        if (TryParseSteamId(account, out var communityId))
-            await gameServerService.SetBroadcastAccountAsync(id, communityId, cancellationToken);
-
-        return Redirect(page);
+        return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastTab));
     }
 
     [HttpPost("servers/{id:int}/key")]

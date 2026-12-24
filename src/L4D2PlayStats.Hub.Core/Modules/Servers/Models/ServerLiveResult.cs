@@ -24,4 +24,7 @@ public class ServerLiveResult
 
     /// <summary>Spectators, by name. Empty while the server does not answer.</summary>
     public required IReadOnlyList<LivePlayerResult> Spectators { get; init; }
+
+    /// <summary>Settings for the program that broadcasts the matches of this server. Absent when the administration did not set a delay for the broadcast.</summary>
+    public ServerBroadcastResult? Broadcast { get; init; }
 }

@@ -82,6 +82,18 @@ public class ValidatorTests
     }
 
     [TestMethod]
+    [DataRow(null, null, null)]
+    [DataRow(" ", 60, null)]
+    [DataRow("76561197960287930", 900, null)]
+    [DataRow("not an id", 120, WebConsts.InvalidSteamIdMessage)]
+    [DataRow(null, 59, WebConsts.ServerBroadcastDelayInvalidMessage)]
+    [DataRow(null, 901, WebConsts.ServerBroadcastDelayInvalidMessage)]
+    public void TheBroadcastOfAServerTakesASteamAccountAndADelayWithinItsLimits(string? account, int? delayInSeconds, string? expected)
+    {
+        Assert.AreEqual(expected, Error(new ServerBroadcastFormValidator(), new ServerBroadcastForm { Account = account, DelayInSeconds = delayInSeconds }));
+    }
+
+    [TestMethod]
     [DataRow(null, "c1m1_hotel", false)]
     [DataRow("Dead Center", null, false)]
     [DataRow("Dead Center", " , ;\n", false)]
@@ -178,7 +190,7 @@ public class ValidatorTests
             WebConsts.CampaignRequiredMessage, WebConsts.ServerInUseMessage, WebConsts.LastAdministratorMessage, WebConsts.InvalidRemoteCommandMessage,
             WebConsts.AntiCheatModeInvalidMessage, WebConsts.SkinPriceInvalidMessage, WebConsts.SkinRequiredMessage, WebConsts.PunishmentPointsInvalidMessage,
             WebConsts.ForcedNameInvalidNameMessage, WebConsts.SkinSettingsInvalidUrl, WebConsts.PunishmentReasonRequiredMessage, WebConsts.PunishmentDateInvalidMessage,
-            WebConsts.PunishmentMatchInvalidMessage, WebConsts.PunishmentNotFoundMessage
+            WebConsts.PunishmentMatchInvalidMessage, WebConsts.PunishmentNotFoundMessage, WebConsts.ServerBroadcastDelayInvalidMessage
         ];
 
         var missing = messages.Where(message => !translations.ContainsKey(message)).ToList();

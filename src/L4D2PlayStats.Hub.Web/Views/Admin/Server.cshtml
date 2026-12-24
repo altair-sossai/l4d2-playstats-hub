@@ -100,10 +100,15 @@
                 <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/broadcast" data-confirm="@L["Save the changes to this game server?"]">
                     <div class="panel panel-default">
                         <div class="panel-body">
-                            <div class="form-group" style="margin-bottom: 0">
+                            <div class="form-group">
                                 <label for="BroadcastAccount">@L["Broadcast account (optional)"]</label>
                                 <input class="form-control" id="BroadcastAccount" name="account" value="@server.BroadcastCommunityId" maxlength="200">
-                                <p class="help-block" style="margin-bottom: 0">@L["The Steam account that broadcasts the matches of this server from inside the game: its SteamID or the link of its profile. On this server it stays a spectator, out of the queue and off the live server page, and it can enter during championship games."]</p>
+                                <p class="help-block">@L["The Steam account that broadcasts the matches of this server from inside the game: its SteamID or the link of its profile. On this server it stays a spectator, out of the queue and off the live server page, and it can enter during championship games."]</p>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0">
+                                <label for="BroadcastDelayInSeconds">@L["Delay of the broadcast, in seconds (optional)"]</label>
+                                <input class="form-control" id="BroadcastDelayInSeconds" name="delayInSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds" value="@server.BroadcastDelayInSeconds">
+                                <p class="help-block" style="margin-bottom: 0">@L["How far behind the game the program that broadcasts the matches of this server should show them, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty leaves the delay to the setting of that program. It is not the delay of the live page.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds]</p>
                             </div>
                         </div>
                     </div>

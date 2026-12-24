@@ -16,5 +16,8 @@
   "The description can have up to 300 characters.": "La descripción puede tener hasta 300 caracteres.",
   "Broadcast account (optional)": "Cuenta de transmisión (opcional)",
   "The Steam account that broadcasts the matches of this server from inside the game: its SteamID or the link of its profile. On this server it stays a spectator, out of the queue and off the live server page, and it can enter during championship games.": "La cuenta de Steam que transmite las partidas de este servidor desde dentro del juego: su SteamID o el enlace de su perfil. En este servidor queda como espectadora, fuera de la cola y fuera de la página del servidor en vivo, y puede entrar durante los juegos de campeonato.",
+  "Delay of the broadcast, in seconds (optional)": "Retraso de la transmisión, en segundos (opcional)",
+  "How far behind the game the program that broadcasts the matches of this server should show them, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty leaves the delay to the setting of that program. It is not the delay of the live page.": "Cuánto tiempo detrás del juego debe mostrarlas el programa que transmite las partidas de este servidor, de {0} a {1} segundos, para que nadie que mire la transmisión pueda avisar a un equipo dónde está el otro equipo. Vacío deja el retraso a la configuración de ese programa. No es el retraso de la página en vivo.",
+  "The delay of the broadcast must be a whole number from 60 to 900 seconds, or empty.": "El retraso de la transmisión debe ser un número entero de 60 a 900 segundos, o quedar vacío.",
   "Connection": "Conexión"
 }

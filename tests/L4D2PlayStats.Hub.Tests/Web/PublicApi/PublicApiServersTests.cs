@@ -76,6 +76,33 @@ public class PublicApiServersTests
     }
 
     [TestMethod]
+    public async Task TheSnapshotOfAServerHasTheDelayOfItsBroadcastOnlyWhileItIsSet()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client();
+
+        var credentials = await StartAsync(factory);
+
+        var before = await JsonAsync(client, "/api/v1/servers/test-server");
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastDelayAsync(credentials.Server.Id, 120));
+
+        var live = await JsonAsync(client, "/api/v1/servers/test-server");
+        var servers = await JsonAsync(client, "/api/v1/servers");
+        var broadcast = live.GetProperty("broadcast");
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastDelayAsync(credentials.Server.Id, null));
+
+        var cleared = await JsonAsync(client, "/api/v1/servers/test-server");
+
+        Assert.IsFalse(before.TryGetProperty("broadcast", out _));
+        CollectionAssert.AreEqual(Sorted("delayInSeconds"), Keys(broadcast));
+        Assert.AreEqual(120, broadcast.GetProperty("delayInSeconds").GetInt32());
+        Assert.IsFalse(servers[0].TryGetProperty("broadcast", out _));
+        Assert.IsFalse(cleared.TryGetProperty("broadcast", out _));
+    }
+
+    [TestMethod]
     public async Task TheFeedBringsOnlyTheNewItems()
     {
         using var factory = new LiveWebFactory();

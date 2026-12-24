@@ -23,6 +23,8 @@ public static partial class AppConsts
     public const int GameServerDescriptionMaxLength = 300;
     public const string GameServerDescriptionLineBreak = "\n";
     public const int GameServerKeyHashMaxLength = 100;
+    public const int GameServerBroadcastMinDelayInSeconds = 60;
+    public const int GameServerBroadcastMaxDelayInSeconds = 900;
     public const int SettingKeyMaxLength = 100;
     public const int PlayerNameColumnMaxLength = 100;
     public const int ForcedNameMaxLength = 64;

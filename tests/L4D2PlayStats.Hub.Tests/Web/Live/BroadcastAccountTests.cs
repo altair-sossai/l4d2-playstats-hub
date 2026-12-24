@@ -64,6 +64,90 @@ public class BroadcastAccountTests
     }
 
     [TestMethod]
+    public async Task TheAdministratorSavesAndClearsTheDelayOfTheBroadcastOnItsTabOfTheServerPage()
+    {
+        using var factory = new LiveWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var serverPage = $"/admin/servers/{credentials.Server.Id}";
+        var broadcastTab = $"{serverPage}?tab={WebConsts.ServerBroadcastTab}";
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        var saved = await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", Form("", "60"));
+        var afterSave = await FindDelayAsync(factory, credentials.Server.Id);
+        var page = await administrator.GetStringAsync(broadcastTab);
+
+        await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", Form("", ""));
+
+        var afterClear = await FindDelayAsync(factory, credentials.Server.Id);
+
+        Assert.AreEqual(broadcastTab, saved.Headers.Location!.OriginalString);
+        Assert.AreEqual(60, afterSave);
+        Assert.Contains("name=\"delayInSeconds\" type=\"number\" min=\"60\" max=\"900\" value=\"60\"", page);
+        Assert.IsNull(afterClear);
+    }
+
+    [TestMethod]
+    [DataRow("59")]
+    [DataRow("901")]
+    [DataRow("a minute")]
+    public async Task ADelayOfTheBroadcastOutsideItsLimitsIsRefusedAndNothingIsSaved(string delay)
+    {
+        using var factory = new LiveWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var serverPage = $"/admin/servers/{credentials.Server.Id}";
+
+        await factory.RunAsync(async services =>
+        {
+            var servers = services.GetRequiredService<IGameServerService>();
+
+            await servers.SetBroadcastAccountAsync(credentials.Server.Id, Broadcast);
+            await servers.SetBroadcastDelayAsync(credentials.Server.Id, 120);
+        });
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        var refused = await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", Form($"{Carol}", delay));
+        var page = await administrator.GetStringAsync(refused.Headers.Location!.OriginalString);
+
+        Assert.Contains(WebConsts.ServerBroadcastDelayInvalidMessage, page);
+        Assert.AreEqual(120, await FindDelayAsync(factory, credentials.Server.Id));
+        Assert.AreEqual(Broadcast, await FindAsync(factory, credentials.Server.Id));
+    }
+
+    [TestMethod]
+    public async Task TheAccountAndTheDelayOfTheBroadcastAreSavedByTheSameButton()
+    {
+        using var factory = new LiveWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var serverPage = $"/admin/servers/{credentials.Server.Id}";
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", Form($"{Broadcast}", "900"));
+
+        var accountAfterSave = await FindAsync(factory, credentials.Server.Id);
+        var delayAfterSave = await FindDelayAsync(factory, credentials.Server.Id);
+        var refused = await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", Form("the broadcast", "60"));
+        var page = await administrator.GetStringAsync(refused.Headers.Location!.OriginalString);
+
+        Assert.AreEqual(Broadcast, accountAfterSave);
+        Assert.AreEqual(900, delayAfterSave);
+        Assert.Contains(WebConsts.InvalidSteamIdMessage, page);
+        Assert.AreEqual(Broadcast, await FindAsync(factory, credentials.Server.Id));
+        Assert.AreEqual(900, await FindDelayAsync(factory, credentials.Server.Id));
+    }
+
+    [TestMethod]
     public async Task SavingTheDetailsOfTheServerKeepsItsBroadcastAccount()
     {
         using var factory = new LiveWebFactory();
@@ -138,8 +222,24 @@ public class BroadcastAccountTests
         };
     }
 
+    private static Dictionary<string, string> Form(string account, string delayInSeconds)
+    {
+        return new Dictionary<string, string>
+        {
+            ["account"] = account,
+            ["delayInSeconds"] = delayInSeconds
+        };
+    }
+
     private static Task<long?> FindAsync(HubWebFactory factory, int id)
     {
         return factory.RunAsync(async services => (await services.GetRequiredService<IGameServerService>().FindAsync(id))?.BroadcastCommunityId);
+    }
+
+    private static async Task<int?> FindDelayAsync(HubWebFactory factory, int id)
+    {
+        var server = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().FindAsync(id));
+
+        return server?.BroadcastDelayInSeconds;
     }
 }

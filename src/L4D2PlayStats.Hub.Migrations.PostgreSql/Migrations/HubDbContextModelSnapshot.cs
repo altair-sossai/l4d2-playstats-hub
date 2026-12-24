@@ -2132,6 +2132,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<long?>("BroadcastCommunityId")
                         .HasColumnType("bigint");
 
+                    b.Property<int?>("BroadcastDelayInSeconds")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp without time zone");
 

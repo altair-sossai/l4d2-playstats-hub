@@ -38,7 +38,7 @@ public class ServersV1Controller(IServerQuery serverQuery) : V1ControllerBase
     /// Gets what is happening now in a game server.
     /// </summary>
     /// <remarks>
-    /// The same information as the live page of the server: the round, the scoreboard and the survivors, infected and spectators with their health, items and latency. The site shows the game a few seconds late, the delay chosen by the administration, and a server that stops answering shows no players. Cached for about 5 seconds.
+    /// The same information as the live page of the server: the round, the scoreboard and the survivors, infected and spectators with their health, items and latency. The site shows the game a few seconds late, the delay chosen by the administration, and a server that stops answering shows no players. When the administration set a delay for the broadcast of the matches of the server, <c>broadcast</c> has it, for the program that broadcasts them. Cached for about 5 seconds.
     /// </remarks>
     /// <param name="publicId">Identifier of the server (<c>publicId</c> in <c>GET /api/v1/servers</c>).</param>
     /// <param name="cancellationToken">Cancels the request.</param>

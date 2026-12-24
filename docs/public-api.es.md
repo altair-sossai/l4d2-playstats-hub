@@ -158,7 +158,7 @@ Módulo: [Servidor en vivo](modules.es.md#servidor-en-vivo). En caché unos 5 se
 | Endpoint | Qué devuelve |
 |---|---|
 | `GET /servers` | Los servidores de juego con su dirección, estado de conexión, mapa, marcador y número de jugadores. |
-| `GET /servers/{publicId}` | Lo que un servidor está jugando ahora: ronda, marcador, supervivientes, infectados y espectadores. |
+| `GET /servers/{publicId}` | Lo que un servidor está jugando ahora: ronda, marcador, supervivientes, infectados y espectadores. Cuando la administración definió un retraso para la transmisión de las partidas del servidor, `broadcast.delayInSeconds` lo trae, para el programa que las transmite; sin un retraso, no hay `broadcast`. |
 | `GET /servers/{publicId}/feed` | Los mensajes de chat y las jugadas de un servidor, el más antiguo primero. Usa `after` con el mayor `sequence` recibido para obtener solo los nuevos. |
 
 ### Baneos y solicitudes de baneo

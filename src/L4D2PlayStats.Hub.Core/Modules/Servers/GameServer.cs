@@ -9,6 +9,7 @@ public class GameServer
     public string? AlternativeAddress { get; set; }
     public string? Description { get; set; }
     public long? BroadcastCommunityId { get; set; }
+    public int? BroadcastDelayInSeconds { get; set; }
     public string KeyHash { get; set; } = null!;
     public bool Enabled { get; set; } = true;
     public DateTime CreatedAtUtc { get; set; }

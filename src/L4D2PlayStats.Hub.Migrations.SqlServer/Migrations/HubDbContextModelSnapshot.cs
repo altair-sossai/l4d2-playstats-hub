@@ -2133,6 +2133,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.Property<long?>("BroadcastCommunityId")
                         .HasColumnType("bigint");
 
+                    b.Property<int?>("BroadcastDelayInSeconds")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
