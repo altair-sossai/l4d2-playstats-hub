@@ -8,6 +8,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Web.Live;
@@ -345,8 +346,154 @@ public class BroadcastProgramTests
 
         Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
         Assert.AreEqual("""{"accessToken":"access-of-one-hour","expiresInSeconds":3599}""", body);
+        Assert.IsTrue(answer.Headers.CacheControl!.NoStore);
         Assert.AreEqual($"POST https://oauth2.googleapis.com/token client_id={ClientId}&client_secret={ClientSecret}&refresh_token={RefreshToken}&grant_type=refresh_token", factory.Google.Bodies.Single());
         Assert.AreEqual(HttpStatusCode.Unauthorized, withoutKey.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task TheSiteKeepsTheAccessAndAsksGoogleAgainOnlyWhenItIsAboutToExpire()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = GoogleAccess;
+
+        using var program = factory.ServerClient(broadcast);
+
+        var first = await program.PostAsync(TokenApi, null);
+
+        factory.Clock.Advance(TimeSpan.FromMinutes(10));
+
+        var kept = await program.PostAsync(TokenApi, null);
+        var keptBody = await kept.Content.ReadAsStringAsync();
+        var askedWhileKept = factory.Google.Bodies.Count;
+
+        factory.Clock.Advance(TimeSpan.FromSeconds(3599 - 600 - WebConsts.YouTubeTokenRenewInMinutes * 60));
+
+        var renewed = await program.PostAsync(TokenApi, null);
+        var renewedBody = await renewed.Content.ReadAsStringAsync();
+
+        Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
+        Assert.AreEqual("""{"accessToken":"access-of-one-hour","expiresInSeconds":2999}""", keptBody);
+        Assert.AreEqual(1, askedWhileKept);
+        Assert.AreEqual("""{"accessToken":"access-of-one-hour","expiresInSeconds":3599}""", renewedBody);
+        Assert.HasCount(2, factory.Google.Bodies);
+    }
+
+    [TestMethod]
+    public async Task SavingTheSettingsForgetsTheAccessTheSiteKept()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = GoogleAccess;
+
+        using var program = factory.ServerClient(broadcast);
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        await program.PostAsync(TokenApi, null);
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeRefreshToken"] = "another-refresh-token" });
+
+        var answer = await program.PostAsync(TokenApi, null);
+
+        Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
+        Assert.HasCount(2, factory.Google.Bodies);
+        Assert.Contains("refresh_token=another-refresh-token", factory.Google.Bodies[1]);
+    }
+
+    [TestMethod]
+    public async Task ARefusalOfGoogleIsNotKept()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = () => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent("""{"error":"invalid_grant"}""") };
+
+        using var program = factory.ServerClient(broadcast);
+
+        var refused = await program.PostAsync(TokenApi, null);
+
+        factory.Google.Answer = GoogleAccess;
+
+        var answer = await program.PostAsync(TokenApi, null);
+
+        Assert.AreEqual(HttpStatusCode.BadGateway, refused.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
+        Assert.HasCount(2, factory.Google.Bodies);
+    }
+
+    [TestMethod]
+    public async Task EachAccessGivenIsLoggedWithTheServerAndWithoutTheAccess()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = GoogleAccess;
+
+        using var program = factory.ServerClient(broadcast);
+
+        await program.PostAsync(TokenApi, null);
+        await program.PostAsync(TokenApi, null);
+
+        var given = factory.Logs.Entries.Where(entry => entry.Message.StartsWith("Access to the YouTube channel given", StringComparison.Ordinal)).ToList();
+        var withTheAccess = factory.Logs.Entries.Where(entry => entry.Message.Contains("access-of-one-hour") || entry.Message.Contains(broadcast.Key)).ToList();
+
+        Assert.HasCount(2, given);
+        Assert.AreEqual(LogLevel.Information, given[0].Level);
+        Assert.Contains("test-server", given[0].Message);
+        Assert.IsEmpty(withTheAccess);
+    }
+
+    [TestMethod]
+    public async Task AProgramPastTheLimitOfRequestsWaitsWithTooManyRequests()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var first = await factory.CreateServerAsync();
+        var second = await factory.CreateServerAsync("Second");
+        var firstBroadcast = await BroadcastKeyAsync(factory, first.Server.Id);
+        var secondBroadcast = await BroadcastKeyAsync(factory, second.Server.Id);
+
+        using var program = factory.ServerClient(firstBroadcast);
+        using var otherProgram = factory.ServerClient(secondBroadcast);
+        using var gameServer = factory.ServerClient(first);
+
+        for (var request = 0; request < WebConsts.BroadcastApiRequestsPerMinute; request++)
+            Assert.AreEqual(HttpStatusCode.OK, (await program.GetAsync(SettingsApi)).StatusCode);
+
+        using var limited = await program.GetAsync(SettingsApi);
+        using var limitedToken = await program.PostAsync(TokenApi, null);
+        using var other = await otherProgram.GetAsync(SettingsApi);
+        using var pluginApi = await gameServer.GetAsync("/api/broadcast-accounts");
+
+        Assert.AreEqual(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.IsNotNull(limited.Headers.RetryAfter);
+        Assert.AreEqual(HttpStatusCode.TooManyRequests, limitedToken.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, other.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, pluginApi.StatusCode);
     }
 
     [TestMethod]
@@ -483,6 +630,11 @@ public class BroadcastProgramTests
             YouTubeClientSecret = ClientSecret,
             YouTubeRefreshToken = RefreshToken
         };
+    }
+
+    private static HttpResponseMessage GoogleAccess()
+    {
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"access_token":"access-of-one-hour","expires_in":3599,"token_type":"Bearer"}""") };
     }
 
     private static async Task<GameServerCredentials> BroadcastKeyAsync(HubWebFactory factory, int id)

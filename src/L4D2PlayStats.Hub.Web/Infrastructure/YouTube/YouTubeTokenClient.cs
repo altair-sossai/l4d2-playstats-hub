@@ -4,7 +4,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 
 namespace L4D2PlayStats.Hub.Web.Infrastructure.YouTube;
 
-public class YouTubeTokenClient(IHttpClientFactory httpClientFactory, ISettingsService settingsService, ILogger<YouTubeTokenClient> logger)
+public class YouTubeTokenClient(IHttpClientFactory httpClientFactory, ISettingsService settingsService, YouTubeTokenCache cache, ILogger<YouTubeTokenClient> logger)
 {
     public async Task<YouTubeTokenAnswer> AccessTokenAsync(CancellationToken cancellationToken)
     {
@@ -12,6 +12,11 @@ public class YouTubeTokenClient(IHttpClientFactory httpClientFactory, ISettingsS
 
         if (string.IsNullOrEmpty(settings.YouTubeClientId) || string.IsNullOrEmpty(settings.YouTubeClientSecret) || string.IsNullOrEmpty(settings.YouTubeRefreshToken))
             return new YouTubeTokenAnswer(YouTubeTokenStatus.NotConfigured, null, 0);
+
+        var kept = cache.Find();
+
+        if (kept != null)
+            return kept;
 
         var form = new Dictionary<string, string>
         {
@@ -37,7 +42,11 @@ public class YouTubeTokenClient(IHttpClientFactory httpClientFactory, ISettingsS
             {
                 var expiresIn = root.TryGetProperty("expires_in", out var seconds) && seconds.TryGetInt32(out var value) ? value : 0;
 
-                return new YouTubeTokenAnswer(YouTubeTokenStatus.Success, token.GetString(), expiresIn);
+                var answer = new YouTubeTokenAnswer(YouTubeTokenStatus.Success, token.GetString(), expiresIn);
+
+                cache.Keep(answer);
+
+                return answer;
             }
 
             var error = root.TryGetProperty("error", out var reason) && reason.ValueKind == JsonValueKind.String ? reason.GetString() : null;

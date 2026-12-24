@@ -220,7 +220,7 @@ The keys of the YouTube channel the matches are broadcast to, for the program th
 | Refresh token | The refresh token of the channel. It is never written back to the page: an empty field keeps the saved one. |
 | Remove the saved YouTube keys | Clears the three values. |
 
-The client secret and the refresh token are saved encrypted, with the [secrets key](backups-and-updates.md#the-secrets-key). They never leave the site: when the program has to create, rename or end a broadcast, it asks the site, the site asks Google for an access that lasts about one hour, and only that access goes to the program.
+The client secret and the refresh token are saved encrypted, with the [secrets key](backups-and-updates.md#the-secrets-key). They never leave the site: when the program has to create, rename or end a broadcast, it asks the site, the site asks Google for an access that lasts about one hour, and only that access goes to the program. The site keeps that access in memory and gives the same one until five minutes before it expires, so Google is asked about once an hour; saving the settings makes the site ask Google again. Each access given is written to the log of the site with the server and the address that asked, never with the access itself. The program can make 60 requests a minute for each server; past that the site answers `429` with the seconds to wait in `Retry-After`.
 
 ## Administrators
 
