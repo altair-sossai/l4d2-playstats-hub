@@ -16,21 +16,29 @@
 #define VOTE_COMMAND "callvote"
 #define VOTE_KICK "Kick"
 #define VOTE_ARGUMENT_LENGTH 16
+#define TEAM_EVENT "player_team"
+#define TEAM_SPECTATOR 1
+#define WATCH_INTERVAL 5.0
+#define ALONE_REASON "The server has no players"
 
 public Plugin myinfo =
 {
     name        = "L4D2 - Broadcast accounts",
     author      = "Altair Sossai",
-    description = "Tells the other plugins which Steam account broadcasts the matches of this server, as chosen on L4D2 PlayStats Hub, and protects it from kicks, bans and kick votes",
-    version     = "1.1.0",
+    description = "Tells the other plugins which Steam account broadcasts the matches of this server, as chosen on L4D2 PlayStats Hub, protects it from kicks, bans and kick votes, keeps it among the spectators and disconnects it from a server with no players",
+    version     = "1.2.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
 ArrayList g_hAccounts;
 
+ConVar g_cvAloneTimeout;
+
 bool
     g_bPending = false,
     g_bFailing = false;
+
+float g_fAloneSince = 0.0;
 
 public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max)
 {
@@ -44,11 +52,15 @@ public void OnPluginStart()
 {
     PlayStatsHub_CreateConVars();
 
+    g_cvAloneTimeout = CreateConVar("l4d2_broadcast_alone_timeout", "600", "Seconds the broadcast account stays on the server with no other player before it is disconnected (0 = it is never disconnected)", FCVAR_NOTIFY, true, 0.0);
+
     g_hAccounts = new ArrayList(ByteCountToCells(STEAM_ID_LENGTH));
 
     AddCommandListener(Listener_CallVote, VOTE_COMMAND);
+    HookEvent(TEAM_EVENT, Event_PlayerTeam);
 
     CreateTimer(REFRESH_INTERVAL, Timer_Refresh, _, TIMER_REPEAT);
+    CreateTimer(WATCH_INTERVAL, Timer_Watch, _, TIMER_REPEAT);
 
     LoadCache();
 
@@ -100,6 +112,80 @@ Action Listener_CallVote(int client, const char[] command, int argc)
     int target = GetClientOfUserId(StringToInt(userId));
 
     return IsBroadcastAccount(target) ? Plugin_Handled : Plugin_Continue;
+}
+
+void Event_PlayerTeam(Event event, const char[] name, bool dontBroadcast)
+{
+    if (event.GetBool("disconnect") || event.GetInt("team") <= TEAM_SPECTATOR)
+        return;
+
+    int userId = event.GetInt("userid");
+    int client = GetClientOfUserId(userId);
+
+    if (IsBroadcastAccount(client))
+        RequestFrame(Frame_Spectate, userId);
+}
+
+void Frame_Spectate(int userId)
+{
+    int client = GetClientOfUserId(userId);
+
+    Spectate(client);
+}
+
+void Spectate(int client)
+{
+    if (IsBroadcastAccount(client) && IsClientInGame(client) && GetClientTeam(client) > TEAM_SPECTATOR)
+        ChangeClientTeam(client, TEAM_SPECTATOR);
+}
+
+Action Timer_Watch(Handle timer)
+{
+    int accounts = 0;
+    int players = 0;
+
+    for (int client = 1; client <= MaxClients; client++)
+    {
+        if (!IsClientConnected(client) || IsFakeClient(client))
+            continue;
+
+        if (!IsBroadcastAccount(client))
+        {
+            players++;
+            continue;
+        }
+
+        accounts++;
+        Spectate(client);
+    }
+
+    if (accounts == 0 || players > 0)
+    {
+        g_fAloneSince = 0.0;
+        return Plugin_Continue;
+    }
+
+    float now = GetEngineTime();
+
+    if (g_fAloneSince == 0.0)
+        g_fAloneSince = now;
+
+    int timeout = g_cvAloneTimeout.IntValue;
+
+    if (timeout <= 0 || now - g_fAloneSince < timeout)
+        return Plugin_Continue;
+
+    g_fAloneSince = 0.0;
+
+    LogMessage("The broadcast account was disconnected: no other player on the server for %d seconds", timeout);
+
+    for (int client = 1; client <= MaxClients; client++)
+    {
+        if (IsBroadcastAccount(client))
+            KickClient(client, ALONE_REASON);
+    }
+
+    return Plugin_Continue;
 }
 
 bool IsBroadcastAccount(int client)

@@ -93,7 +93,7 @@ The seven plugins in `optional/` load only with a match mode (step 5), where Com
 | `l4d2_shared_queue` | Keeps one queue of players for every game server of the site, with the rules of `l4d2_queue`: the winners stay at the front and the losers go to the end, also when they change server. Load it instead of `l4d2_queue`, never both. | Shared queue |
 | `l4d2_admins` | Gives the administrators chosen on the site their SourceMod flags on the server, instead of `admins_simple.ini`. | Game server administrators |
 | `l4d2_championship_access` | During a championship game, kicks from the server of the game whoever is not a player of the two teams nor in the staff of the championship. | Championships |
-| `l4d2_broadcast_accounts` | Tells the other plugins which Steam account broadcasts the matches of the server from inside the game, the one chosen on the page of the server on the site, so the queue and the count of the spectators that wait leave it out. Only for a server with a broadcast account. | None |
+| `l4d2_broadcast_accounts` | Tells the other plugins which Steam account broadcasts the matches of the server from inside the game, the one chosen on the page of the server on the site, so the queue and the count of the spectators that wait leave it out. It keeps that account among the spectators and disconnects it when no player is left on the server. Only for a server with a broadcast account. | None |
 
 ## Step 4: set the address and the token
 
@@ -131,7 +131,7 @@ With the Shared queue module, also replace `sm plugins load optional/l4d2_queue.
 
 With the Championships module, when a championship should keep the server of its games for the players of both teams and its staff (**Only the participants can join the server** on its Server tab), also add `sm plugins load optional/l4d2_championship_access.smx` to `cfg/sharedplugins.cfg`. It has no setting of its own. See [How the rules work](manual/championships.md#how-the-rules-work).
 
-When the server has a broadcast account (**Broadcast account (optional)** on the page of the server, see [The page of a server](manual/administration.md#the-page-of-a-server)), also add `sm plugins load optional/l4d2_broadcast_accounts.smx`, before the line of `l4d2_shared_queue`. It reads the account from the site and tells the other plugins which player it is: `l4d2_shared_queue` leaves it out of the queue and of the teams, and `l4d2_server_redirect` does not count it as a spectator that waits. It has no setting of its own.
+When the server has a broadcast account (**Broadcast account (optional)** on the page of the server, see [The page of a server](manual/administration.md#the-page-of-a-server)), also add `sm plugins load optional/l4d2_broadcast_accounts.smx`, before the line of `l4d2_shared_queue`. It reads the account from the site and tells the other plugins which player it is: `l4d2_shared_queue` leaves it out of the queue and of the teams, and `l4d2_server_redirect` does not count it as a spectator that waits. Its only setting is `l4d2_broadcast_alone_timeout`, in `cfg/playstats.cfg`: the seconds the account stays alone on the server before it is disconnected (600 by default, 0 never).
 
 Then restart the game server.
 

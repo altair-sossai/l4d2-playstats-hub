@@ -93,7 +93,7 @@ Los siete plugins de `optional/` solo se cargan con un modo de partida (paso 5),
 | `l4d2_shared_queue` | Mantiene una sola cola de jugadores para todos los servidores de juego del sitio, con las reglas de `l4d2_queue`: los ganadores se quedan al principio y los perdedores van al final, también cuando cambian de servidor. Cárgalo en lugar de `l4d2_queue`, nunca los dos. | Cola compartida |
 | `l4d2_admins` | Da a los administradores elegidos en el sitio sus flags de SourceMod en el servidor, en lugar de `admins_simple.ini`. | Administradores de los servidores |
 | `l4d2_championship_access` | Durante un partido de campeonato, expulsa del servidor del partido a quien no es jugador de los dos equipos ni del equipo del campeonato. | Campeonatos |
-| `l4d2_broadcast_accounts` | Les dice a los otros plugins qué cuenta de Steam transmite las partidas del servidor desde dentro del juego, la elegida en la página del servidor en el sitio, para que la cola y el conteo de los espectadores que esperan la dejen fuera. Solo para un servidor con cuenta de transmisión. | Ninguno |
+| `l4d2_broadcast_accounts` | Les dice a los otros plugins qué cuenta de Steam transmite las partidas del servidor desde dentro del juego, la elegida en la página del servidor en el sitio, para que la cola y el conteo de los espectadores que esperan la dejen fuera. Mantiene esa cuenta entre los espectadores y la desconecta cuando no queda ningún jugador en el servidor. Solo para un servidor con cuenta de transmisión. | Ninguno |
 
 ## Paso 4: define la dirección y el token
 
@@ -131,7 +131,7 @@ Con el módulo Cola compartida, cambia también `sm plugins load optional/l4d2_q
 
 Con el módulo Campeonatos, cuando un campeonato debe reservar el servidor de sus partidos a los jugadores de los dos equipos y a su equipo (**Solo los participantes pueden entrar al servidor** en su pestaña Servidor), añade también `sm plugins load optional/l4d2_championship_access.smx` a `cfg/sharedplugins.cfg`. No tiene ajustes propios. Consulta [Cómo funcionan las reglas](manual/championships.es.md#cómo-funcionan-las-reglas).
 
-Cuando el servidor tiene una cuenta de transmisión (**Cuenta de transmisión (opcional)** en la página del servidor, consulta [La página de un servidor](manual/administration.es.md#la-página-de-un-servidor)), añade también `sm plugins load optional/l4d2_broadcast_accounts.smx`, antes de la línea de `l4d2_shared_queue`. Lee la cuenta del sitio y les dice a los otros plugins qué jugador es: `l4d2_shared_queue` la deja fuera de la cola y de los equipos, y `l4d2_server_redirect` no la cuenta como espectador que espera. No tiene ajustes propios.
+Cuando el servidor tiene una cuenta de transmisión (**Cuenta de transmisión (opcional)** en la página del servidor, consulta [La página de un servidor](manual/administration.es.md#la-página-de-un-servidor)), añade también `sm plugins load optional/l4d2_broadcast_accounts.smx`, antes de la línea de `l4d2_shared_queue`. Lee la cuenta del sitio y les dice a los otros plugins qué jugador es: `l4d2_shared_queue` la deja fuera de la cola y de los equipos, y `l4d2_server_redirect` no la cuenta como espectador que espera. Su único ajuste es `l4d2_broadcast_alone_timeout`, en `cfg/playstats.cfg`: los segundos que la cuenta se queda sola en el servidor antes de ser desconectada (600 por defecto, 0 nunca).
 
 Luego reinicia el servidor de juego.
 
