@@ -12,8 +12,9 @@
         new AdminTab(AppConsts.SettingsAppearanceTab, L["Appearance"].Value, "picture"),
         new AdminTab(AppConsts.SettingsSeasonsTab, L["Seasons"].Value, "calendar"),
         new AdminTab(AppConsts.SettingsRankingTab, L["Ranking points"].Value, "stats"),
-        new AdminTab(AppConsts.SettingsPrivacyTab, L["Privacy"].Value, "lock")
-    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.SettingsSiteTab, AppConsts.SettingsAppearanceTab, AppConsts.SettingsSeasonsTab, AppConsts.SettingsRankingTab, AppConsts.SettingsPrivacyTab));
+        new AdminTab(AppConsts.SettingsPrivacyTab, L["Privacy"].Value, "lock"),
+        new AdminTab(AppConsts.SettingsBroadcastsTab, L["Broadcasts"].Value, "facetime-video")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.SettingsSiteTab, AppConsts.SettingsAppearanceTab, AppConsts.SettingsSeasonsTab, AppConsts.SettingsRankingTab, AppConsts.SettingsPrivacyTab, AppConsts.SettingsBroadcastsTab));
 }
 
 @section Styles {
@@ -311,6 +312,45 @@
                         <div class="form-group" style="margin-bottom: 0">
                             <label for="Privacy_ConnectionRetentionInMonths">@L["Months to keep the player connections"] @FieldHelp.More(L["Connections older than this, with the IP addresses of the players, are deleted every day."], L["Months to keep the player connections"], L["When a player joins a game server, the site records the Steam account, the name and the IP address. These records feed Player connections and the related accounts.\nEvery day the site deletes the connections not seen for longer than this. A shorter period keeps less personal data, as data protection laws ask; a longer one finds more related accounts.\nThe default is 3 months. From 1 to 60."])</label>
                             <input class="form-control" id="Privacy_ConnectionRetentionInMonths" name="Privacy.ConnectionRetentionInMonths" type="number" min="@CoreConsts.PlayerConnectionMinRetentionInMonths" max="@CoreConsts.PlayerConnectionMaxRetentionInMonths" value="@Model.Privacy.ConnectionRetentionInMonths">
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.SettingsBroadcastsTab)" id="@AdminTabs.PaneId(AppConsts.SettingsBroadcastsTab)">
+            <div class="row">
+                <div class="col-lg-8">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">@L["YouTube channel of the broadcasts"]</h3>
+                    </div>
+                    <div class="panel-body">
+                        <p>
+                            @L["The keys of the Google Cloud project that lets the program that broadcasts the matches create the broadcasts on the YouTube channel. The site keeps them encrypted and gives that program only an access that lasts about one hour, so the keys never leave the site. What each game server broadcasts is set on its Broadcast tab."]
+                            <a href="@AppConsts.BroadcastGuideUrl" rel="noopener" target="_blank">
+                                <span class="text-underline">@L["Step-by-step guide"]</span>
+                            </a>
+                        </p>
+                        <div class="form-group">
+                            <label for="Broadcast_YouTubeClientId">@L["Client ID"]</label>
+                            <input class="form-control" id="Broadcast_YouTubeClientId" name="Broadcast.YouTubeClientId" value="@Model.Broadcast.YouTubeClientId" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="Broadcast_YouTubeClientSecret">@L["Client secret"]</label>
+                            <input class="form-control" id="Broadcast_YouTubeClientSecret" name="Broadcast.YouTubeClientSecret" type="password" value="" autocomplete="new-password" placeholder="@(string.IsNullOrWhiteSpace(Model.Broadcast.YouTubeClientSecret) ? "" : L["A key is saved. Leave empty to keep it."].Value)">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label for="Broadcast_YouTubeRefreshToken">@L["Refresh token"]</label>
+                            <input class="form-control" id="Broadcast_YouTubeRefreshToken" name="Broadcast.YouTubeRefreshToken" type="password" value="" autocomplete="new-password" placeholder="@(string.IsNullOrWhiteSpace(Model.Broadcast.YouTubeRefreshToken) ? "" : L["A key is saved. Leave empty to keep it."].Value)">
+                            @if (!string.IsNullOrWhiteSpace(Model.Broadcast.YouTubeClientId) || !string.IsNullOrWhiteSpace(Model.Broadcast.YouTubeClientSecret) || !string.IsNullOrWhiteSpace(Model.Broadcast.YouTubeRefreshToken))
+                            {
+                                <div class="checkbox" style="margin-bottom: 0">
+                                    <label>
+                                        <input type="checkbox" name="RemoveYouTubeKeys" value="true"> @L["Remove the saved YouTube keys"]
+                                    </label>
+                                </div>
+                            }
                         </div>
                     </div>
                 </div>

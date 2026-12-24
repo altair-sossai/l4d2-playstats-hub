@@ -94,6 +94,38 @@ public class ValidatorTests
     }
 
     [TestMethod]
+    [DataRow(null, null, null, null, null)]
+    [DataRow("{campaign} {score} | {server}", 1, 0, 30, null)]
+    [DataRow("{campaign}", 30, 600, 3600, null)]
+    [DataRow(null, 0, null, null, WebConsts.ServerBroadcastPlayersInvalidMessage)]
+    [DataRow(null, 31, null, null, WebConsts.ServerBroadcastPlayersInvalidMessage)]
+    [DataRow(null, null, -1, null, WebConsts.ServerBroadcastStartAfterInvalidMessage)]
+    [DataRow(null, null, 601, null, WebConsts.ServerBroadcastStartAfterInvalidMessage)]
+    [DataRow(null, null, null, 29, WebConsts.ServerBroadcastStopAfterInvalidMessage)]
+    [DataRow(null, null, null, 3601, WebConsts.ServerBroadcastStopAfterInvalidMessage)]
+    public void TheBroadcastOfAServerTakesATitleAndNumbersWithinTheirLimits(string? title, int? minimumPlayers, int? startAfterSeconds, int? stopAfterSeconds, string? expected)
+    {
+        var form = new ServerBroadcastForm
+        {
+            Title = title,
+            MinimumPlayers = minimumPlayers,
+            StartAfterSeconds = startAfterSeconds,
+            StopAfterSeconds = stopAfterSeconds
+        };
+
+        Assert.AreEqual(expected, Error(new ServerBroadcastFormValidator(), form));
+    }
+
+    [TestMethod]
+    public void TheTitleOfTheBroadcastOfAServerHasAtMostAHundredCharacters()
+    {
+        var validator = new ServerBroadcastFormValidator();
+
+        Assert.IsNull(Error(validator, new ServerBroadcastForm { Title = new string('a', 100) }));
+        Assert.AreEqual(WebConsts.ServerBroadcastTitleTooLongMessage, Error(validator, new ServerBroadcastForm { Title = new string('a', 101) }));
+    }
+
+    [TestMethod]
     [DataRow(null, "c1m1_hotel", false)]
     [DataRow("Dead Center", null, false)]
     [DataRow("Dead Center", " , ;\n", false)]

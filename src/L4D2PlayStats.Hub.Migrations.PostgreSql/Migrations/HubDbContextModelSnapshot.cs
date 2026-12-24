@@ -2135,6 +2135,29 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<int?>("BroadcastDelayInSeconds")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("BroadcastEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("BroadcastKeyHash")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("BroadcastMinimumPlayers")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("BroadcastPrivacy")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("BroadcastStartAfterSeconds")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("BroadcastStopAfterSeconds")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("BroadcastTitle")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp without time zone");
 

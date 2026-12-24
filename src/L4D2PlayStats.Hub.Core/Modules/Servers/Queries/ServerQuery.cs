@@ -36,13 +36,7 @@ public class ServerQuery(IGameServerService gameServerService, IGameServerPresen
             Scoreboard = snapshot.Scoreboard == null ? null : LiveResults.Scoreboard(snapshot.Scoreboard),
             Survivors = [.. snapshot.Survivors.Select(LiveResults.Survivor)],
             Infected = [.. snapshot.Infecteds.Select(LiveResults.Infected)],
-            Spectators = [.. snapshot.Spectators.Select(LiveResults.Player)],
-            Broadcast = server.BroadcastDelayInSeconds == null
-                ? null
-                : new ServerBroadcastResult
-                {
-                    DelayInSeconds = server.BroadcastDelayInSeconds.Value
-                }
+            Spectators = [.. snapshot.Spectators.Select(LiveResults.Player)]
         };
     }
 

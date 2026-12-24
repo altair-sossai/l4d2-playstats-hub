@@ -177,7 +177,7 @@ This replaces the current data, `hub.env` and the secrets key with the ones in t
 
 ## The secrets key
 
-The Steam API key, the address or connection string of the backup destination and the setup code are saved in the database encrypted. The key that decrypts them is the file `/etc/l4d2-playstats-hub/secrets.key`, outside the data folder on purpose: the backup zip of the site and a copy of the data folder do not have it, so they do not reveal those secrets.
+The Steam API key, the keys of the YouTube channel of the broadcasts, the address or connection string of the backup destination and the setup code are saved in the database encrypted. The key that decrypts them is the file `/etc/l4d2-playstats-hub/secrets.key`, outside the data folder on purpose: the backup zip of the site and a copy of the data folder do not have it, so they do not reveal those secrets.
 
 - The installer creates it once, with 32 random bytes, readable only by the `playstats` user (permissions `600`). Updates keep it.
 - `playstats-hub backup` includes it and `playstats-hub restore` puts it back.
@@ -193,7 +193,7 @@ To move the site to another machine with a zip of the automatic backup, run the 
 sudo install -o playstats -g playstats -m 600 secrets.key /etc/l4d2-playstats-hub/secrets.key
 ```
 
-Without the original key the site still starts and all the data is there, but the secrets saved in the settings are empty: the log says so, and you type the Steam API key and the backup destination again in the administration area. If the key cannot be read at all, the site starts too, writes the reason in the log and shows it in **Administration > Backup**, and keeps the secrets it cannot decrypt until the key is back.
+Without the original key the site still starts and all the data is there, but the secrets saved in the settings are empty: the log says so, and you type the Steam API key, the keys of the YouTube channel and the backup destination again in the administration area. If the key cannot be read at all, the site starts too, writes the reason in the log and shows it in **Administration > Backup**, and keeps the secrets it cannot decrypt until the key is back.
 
 ## Changing the configuration
 

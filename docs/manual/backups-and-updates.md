@@ -35,7 +35,7 @@ Because every statistics file is kept, the database is enough to rebuild all the
 
 ## The secrets key
 
-The Steam API key, the address or connection string of the backup destination and the setup code are saved in the database encrypted, with AES-256-GCM. The key that decrypts them is a file kept outside the data folder:
+The Steam API key, the keys of the YouTube channel of the broadcasts, the address or connection string of the backup destination and the setup code are saved in the database encrypted, with AES-256-GCM. The key that decrypts them is a file kept outside the data folder:
 
 | Installation | Secrets key |
 |---|---|

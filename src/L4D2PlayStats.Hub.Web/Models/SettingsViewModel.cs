@@ -8,8 +8,10 @@ public class SettingsViewModel
     public SeasonSettings Season { get; set; } = new();
     public RankingSettings Ranking { get; set; } = new();
     public PrivacySettings Privacy { get; set; } = new();
+    public BroadcastSettings Broadcast { get; set; } = new();
     public IReadOnlyList<string> TimeZones { get; set; } = [];
     public IFormFile? Logo { get; set; }
     public bool RemoveLogo { get; set; }
     public bool RemoveSteamApiKey { get; set; }
+    public bool RemoveYouTubeKeys { get; set; }
 }

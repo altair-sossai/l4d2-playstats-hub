@@ -4,6 +4,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models.Events;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -76,30 +77,31 @@ public class PublicApiServersTests
     }
 
     [TestMethod]
-    public async Task TheSnapshotOfAServerHasTheDelayOfItsBroadcastOnlyWhileItIsSet()
+    public async Task TheSnapshotOfAServerDoesNotCarryWhatWasSetForItsBroadcast()
     {
         using var factory = new LiveWebFactory();
         using var client = factory.Client();
 
         var credentials = await StartAsync(factory);
 
-        var before = await JsonAsync(client, "/api/v1/servers/test-server");
+        var options = new ServerBroadcastOptions
+        {
+            Enabled = true,
+            Title = "{campaign}",
+            Privacy = BroadcastPrivacy.Unlisted,
+            MinimumPlayers = 8,
+            StartAfterSeconds = 10,
+            StopAfterSeconds = 60,
+            DelayInSeconds = 120
+        };
 
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastDelayAsync(credentials.Server.Id, 120));
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
 
         var live = await JsonAsync(client, "/api/v1/servers/test-server");
         var servers = await JsonAsync(client, "/api/v1/servers");
-        var broadcast = live.GetProperty("broadcast");
 
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastDelayAsync(credentials.Server.Id, null));
-
-        var cleared = await JsonAsync(client, "/api/v1/servers/test-server");
-
-        Assert.IsFalse(before.TryGetProperty("broadcast", out _));
-        CollectionAssert.AreEqual(Sorted("delayInSeconds"), Keys(broadcast));
-        Assert.AreEqual(120, broadcast.GetProperty("delayInSeconds").GetInt32());
+        Assert.IsFalse(live.TryGetProperty("broadcast", out _));
         Assert.IsFalse(servers[0].TryGetProperty("broadcast", out _));
-        Assert.IsFalse(cleared.TryGetProperty("broadcast", out _));
     }
 
     [TestMethod]

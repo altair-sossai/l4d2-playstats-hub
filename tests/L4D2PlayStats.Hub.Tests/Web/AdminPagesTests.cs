@@ -210,7 +210,7 @@ public partial class AdminPagesTests
 
         var page = await administrator.GetStringAsync($"/admin/servers/{credentials.Server.Id}");
         var panes = page.Split("role=\"tabpanel\"").Skip(1).ToList();
-        var tabs = new[] { WebConsts.ServerConnectionTab, WebConsts.ServerDetailsTab, WebConsts.ServerBroadcastTab, WebConsts.ServerKeyTab, WebConsts.ServerDeleteTab };
+        var tabs = new[] { WebConsts.ServerConnectionTab, WebConsts.ServerDetailsTab, WebConsts.ServerBroadcastTab, WebConsts.ServerBroadcastKeyTab, WebConsts.ServerKeyTab, WebConsts.ServerDeleteTab };
 
         Assert.HasCount(tabs.Length, panes);
 

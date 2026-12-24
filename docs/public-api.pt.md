@@ -158,7 +158,7 @@ Módulo: [Servidor ao vivo](modules.pt.md#servidor-ao-vivo). Em cache por cerca 
 | Endpoint | O que devolve |
 |---|---|
 | `GET /servers` | Os servidores de jogo com endereço, estado da conexão, mapa, placar e número de jogadores. |
-| `GET /servers/{publicId}` | O que um servidor está jogando agora: rodada, placar, sobreviventes, infectados e espectadores. Quando a administração definiu um atraso para a transmissão das partidas do servidor, `broadcast.delayInSeconds` o traz, para o programa que as transmite; sem um atraso, não há `broadcast`. |
+| `GET /servers/{publicId}` | O que um servidor está jogando agora: rodada, placar, sobreviventes, infectados e espectadores. |
 | `GET /servers/{publicId}/feed` | As mensagens de chat e as jogadas de um servidor, a mais antiga primeiro. Use `after` com o maior `sequence` recebido para pegar só as novas. |
 
 ### Banimentos e pedidos de banimento

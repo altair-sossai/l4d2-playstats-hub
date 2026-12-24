@@ -153,7 +153,7 @@ docker compose start hub
 
 ## A chave de segredos
 
-A chave da API da Steam, o endereço ou a string de conexão do destino do backup e o código de configuração são salvos criptografados no banco de dados, com a chave em `/secrets/secrets.key`. O site cria esse arquivo na primeira vez que inicia, com 32 bytes aleatórios, legível só pelo usuário `app`. Ele fica em um volume próprio para que o volume de dados, as cópias dele e o zip de backup do site não revelem esses segredos.
+A chave da API da Steam, as chaves do canal do YouTube das transmissões, o endereço ou a string de conexão do destino do backup e o código de configuração são salvos criptografados no banco de dados, com a chave em `/secrets/secrets.key`. O site cria esse arquivo na primeira vez que inicia, com 32 bytes aleatórios, legível só pelo usuário `app`. Ele fica em um volume próprio para que o volume de dados, as cópias dele e o zip de backup do site não revelem esses segredos.
 
 O backup automático para o Azure Storage não inclui a chave. Guarde uma cópia dela em um lugar seguro:
 
@@ -161,7 +161,7 @@ O backup automático para o Azure Storage não inclui a chave. Guarde uma cópia
 docker compose exec hub cat /secrets/secrets.key
 ```
 
-Para levar o site para outra máquina com um zip do backup automático, coloque a chave no volume `hub-secrets` da nova máquina antes de iniciar o site: restaure o segundo arquivo como mostra [Backup](#backup), ou escreva a chave que você copiou em `/secrets/secrets.key`. Sem a chave original o site inicia e todos os dados estão lá, mas os segredos salvos nas configurações ficam vazios: o log avisa, e você digita de novo a chave da API da Steam e o destino do backup na área de administração.
+Para levar o site para outra máquina com um zip do backup automático, coloque a chave no volume `hub-secrets` da nova máquina antes de iniciar o site: restaure o segundo arquivo como mostra [Backup](#backup), ou escreva a chave que você copiou em `/secrets/secrets.key`. Sem a chave original o site inicia e todos os dados estão lá, mas os segredos salvos nas configurações ficam vazios: o log avisa, e você digita de novo a chave da API da Steam, as chaves do canal do YouTube e o destino do backup na área de administração.
 
 No lugar do volume, você pode passar a chave na variável `Hub__SecretsKey`, 32 bytes aleatórios em base64 (`openssl rand -base64 32`), ou apontar `Hub__SecretsKeyFile` para um secret do Docker, como `/run/secrets/hub_secrets_key`.
 

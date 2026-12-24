@@ -158,7 +158,7 @@ Module: [Live server](modules.md#live-server). Cached for about 5 seconds.
 | Endpoint | What it returns |
 |---|---|
 | `GET /servers` | The game servers with their address, connection state, map, score and number of players. |
-| `GET /servers/{publicId}` | What a server is playing now: round, scoreboard, survivors, infected and spectators. When the administration set a delay for the broadcast of the matches of the server, `broadcast.delayInSeconds` has it, for the program that broadcasts them; without one, there is no `broadcast`. |
+| `GET /servers/{publicId}` | What a server is playing now: round, scoreboard, survivors, infected and spectators. |
 | `GET /servers/{publicId}/feed` | The chat messages and plays of a server, oldest first. Use `after` with the highest `sequence` received to get only the new ones. |
 
 ### Bans and ban requests

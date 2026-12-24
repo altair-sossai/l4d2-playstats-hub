@@ -1,3 +1,5 @@
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
+
 namespace L4D2PlayStats.Hub.Core.Modules.Servers;
 
 public class GameServer
@@ -10,6 +12,13 @@ public class GameServer
     public string? Description { get; set; }
     public long? BroadcastCommunityId { get; set; }
     public int? BroadcastDelayInSeconds { get; set; }
+    public bool BroadcastEnabled { get; set; }
+    public string? BroadcastTitle { get; set; }
+    public BroadcastPrivacy BroadcastPrivacy { get; set; }
+    public int? BroadcastMinimumPlayers { get; set; }
+    public int? BroadcastStartAfterSeconds { get; set; }
+    public int? BroadcastStopAfterSeconds { get; set; }
+    public string? BroadcastKeyHash { get; set; }
     public string KeyHash { get; set; } = null!;
     public bool Enabled { get; set; } = true;
     public DateTime CreatedAtUtc { get; set; }

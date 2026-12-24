@@ -91,7 +91,8 @@ After **Save**, the page of the new server shows the token once, with the instru
 |---|---|
 | Connection | **How to connect this server**: the download of the plugins, the two lines for `cfg/playstats.cfg` (with `exec playstats.cfg` in `cfg/server.cfg`), the `sm plugins load` lines for `cfg/sharedplugins.cfg`, and what to do next. After the first time, the key part of the token is shown as `YOUR-KEY`, because the site does not keep it. Under it, **Status**: the [connection status](first-run.md#the-connection-status) and the checklist, updated every 3 seconds, and the last hostname, map, configuration and SourceMod version the server reported. |
 | Details | The name, the two addresses, the description, **Enabled**, and the identifier, with **Save** under the panel. A disabled server is not shown on the live server page, and the site refuses what it sends. |
-| Broadcast | The broadcast account of the server and the delay of its broadcast, with their own **Save**. See below. |
+| Broadcast | The broadcast account of the server and what the program that broadcasts its matches does, with their own **Save**. See below. |
+| Broadcast key | **Generate a broadcast key** creates the token of the program that broadcasts the matches of this server and shows it once, on this tab. See below. |
 | Key | **Generate a new key** creates a new token and shows it once, on the Connection tab. The game server is disconnected until its configuration has the new token. |
 | Delete | **Delete** removes a server that never sent a statistics file; a server with files can only be disabled. |
 
@@ -99,7 +100,21 @@ The identifier is made from the name when the server is created and never change
 
 On the Broadcast tab, **Broadcast account (optional)** takes the SteamID or the profile link of the Steam account that broadcasts the matches of this server from inside the game: a spectator account used only for that, for example with the separate project L4D2 Match Stream. Empty means the server has no broadcast account. On this server the site and the plugins treat the account as if it were not a player: it stays a spectator, it is left out of the queue, it is not shown among the spectators on the live server page nor in the answer of the [public API](../public-api.md) for the server, it does not count among the spectators that wait for a place, and during a championship game that keeps the server for its participants it may enter, as the staff does. What happens inside the game (the queue and the spectators that wait) needs the `l4d2_broadcast_accounts` plugin on the game server (see [the plugins guide](../../plugins/README.md#the-plugins)).
 
-On the same tab, **Delay of the broadcast, in seconds (optional)** is how far behind the game the program that broadcasts the matches of this server should show them, from 60 to 900 seconds, so that nobody watching the broadcast can tell a team where the other team is. The site only keeps the number and gives it in the answer of the [public API](../public-api.md) for the server, as `broadcast.delayInSeconds`; the program that broadcasts reads it there and applies it. Empty leaves the delay to the setting of that program. It is not the delay of the live page, which the **Live server page** tab of the game servers sets for every server. **Save** saves the account and the delay together: a text that is not a Steam account, or a delay outside the range, is refused and nothing is saved.
+The rest of the tab is for the program that broadcasts the matches of this server, such as L4D2 Match Stream. The site keeps these values and the program reads them every minute, so none of them is set on the machine that broadcasts:
+
+| Field | Empty uses | What it does |
+|---|---|---|
+| Broadcast the matches of this server | Off | While it is on, the program joins the server and goes on air when a match starts. Turning it off during a broadcast ends it, as when the match ends. |
+| Title of the broadcast (optional) | `{campaign} {score} \| {server}` | The title on YouTube: `{campaign}` becomes the name of the campaign, `{score}` the score, `{server}` the name of the server and `{date}` the day and time the broadcast started. Up to 100 characters. |
+| Who can watch the broadcast | Public | **Public** lists the broadcast on the channel, **Unlisted** leaves it to who has the link, and **Private** to the owner of the channel. |
+| Players needed to broadcast (optional) | 6 | How many players, survivors and infected together, the server needs for a broadcast to start. From 1 to 30. |
+| Seconds before the broadcast starts (optional) | 30 | How long the server must have those players before the program joins it. From 0 to 600. |
+| Seconds before the broadcast ends (optional) | 300 | How long the server must be without those players before the broadcast ends, so that a pause or a change of map does not end it. From 30 to 3600. |
+| Delay of the broadcast, in seconds (optional) | 60 | How far behind the game the broadcast shows it, so that nobody watching it can tell a team where the other team is. From 60 to 900. It is not the delay of the live page, which the **Live server page** tab of the game servers sets for every server. |
+
+**Save** saves the account and these values together: a text that is not a Steam account, or a value outside its range, is refused and nothing is saved. None of these values is in the [public API](../public-api.md).
+
+The program signs in to the site with the **broadcast key** of the server, generated on the Broadcast key tab. The token is shown once and goes in the settings of the program (`Stream__Hub__Key` in L4D2 Match Stream). It is not the key of the game server: it only reads the values above (`GET /api/broadcast/settings`) and asks the site for access to the YouTube channel (`POST /api/broadcast/youtube-token`, see [Broadcasts](#broadcasts)), and the key of the game server does neither. A new broadcast key stops the program until its settings have the new token.
 
 ## Modules
 
@@ -191,6 +206,19 @@ The points apply to every season right away, past seasons included, because the 
 
 This setting covers the site only. The `l4d2_gameinfo_sync` plugin still announces related accounts in the game chat while `gameinfo_related_accounts_chat` is `1`; set it to `0` in `cfg/playstats.cfg` to keep them out of the chat too. Administrators always see the connections in [Moderation > Player connections](moderation.md#player-connections).
 
+### Broadcasts
+
+The keys of the YouTube channel the matches are broadcast to, for the program that broadcasts them (see [The page of a server](#the-page-of-a-server)). They come from a Google Cloud project; the [guide of L4D2 Match Stream](https://github.com/altair-sossai/l4d2-match-stream#3-youtube) shows how to create them. One channel serves every game server.
+
+| Setting | What it does |
+|---|---|
+| Client ID | The client ID of the OAuth client of the Google Cloud project. An empty field keeps the saved one. |
+| Client secret | The client secret of that client. It is never written back to the page: an empty field keeps the saved one. |
+| Refresh token | The refresh token of the channel. It is never written back to the page: an empty field keeps the saved one. |
+| Remove the saved YouTube keys | Clears the three values. |
+
+The client secret and the refresh token are saved encrypted, with the [secrets key](backups-and-updates.md#the-secrets-key). They never leave the site: when the program has to create, rename or end a broadcast, it asks the site, the site asks Google for an access that lasts about one hour, and only that access goes to the program.
+
 ## Administrators
 
 ![The administrators](../images/en/admin-administrators.webp)
@@ -259,4 +287,4 @@ The address and the connection string are secrets. After they are saved the page
 - **Back up now** makes a backup at once. **Test connection** uploads a small test file, checks that the container lists it and deletes it, without making a backup. **Verify now** downloads the newest zip of the container and checks that it restores: the zip and its manifest, the SQLite integrity check of `hub.db` and the number of matches, statistics files, players and settings. The same check runs after every backup. It needs SQLite; on other databases the button is off.
 - **Recent backups** lists the last 20 runs, scheduled or manual, with the file, its size, how long it took and, for a backup that failed, the error. A failed backup is tried again 30 minutes later. The **Verified** column shows the check of each zip: **Verified** (hover the help icon for the counts), **Verification failed** with the reason, or **Not available** without SQLite. [Checking that each backup restores](backups-and-updates.md#checking-that-each-backup-restores) explains it.
 - On a site that does not use SQLite, the page warns that the database is not in the zip.
-- The page says where the [secrets key](backups-and-updates.md#the-secrets-key) is, the key that encrypts these secrets and the Steam API key in the database, and warns that it is not in the zip: keep a copy of it apart. When the key cannot be loaded, the page says so in red, and the log says why.
+- The page says where the [secrets key](backups-and-updates.md#the-secrets-key) is, the key that encrypts these secrets, the Steam API key and the keys of the YouTube channel in the database, and warns that it is not in the zip: keep a copy of it apart. When the key cannot be loaded, the page says so in red, and the log says why.

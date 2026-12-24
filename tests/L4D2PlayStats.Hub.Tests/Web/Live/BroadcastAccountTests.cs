@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
@@ -91,10 +93,10 @@ public class BroadcastAccountTests
     }
 
     [TestMethod]
-    [DataRow("59")]
-    [DataRow("901")]
-    [DataRow("a minute")]
-    public async Task ADelayOfTheBroadcastOutsideItsLimitsIsRefusedAndNothingIsSaved(string delay)
+    [DataRow("59", WebConsts.ServerBroadcastDelayInvalidMessage)]
+    [DataRow("901", WebConsts.ServerBroadcastDelayInvalidMessage)]
+    [DataRow("a minute", WebConsts.ServerBroadcastValueInvalidMessage)]
+    public async Task ADelayOfTheBroadcastOutsideItsLimitsIsRefusedAndNothingIsSaved(string delay, string message)
     {
         using var factory = new LiveWebFactory();
 
@@ -108,7 +110,7 @@ public class BroadcastAccountTests
             var servers = services.GetRequiredService<IGameServerService>();
 
             await servers.SetBroadcastAccountAsync(credentials.Server.Id, Broadcast);
-            await servers.SetBroadcastDelayAsync(credentials.Server.Id, 120);
+            await servers.SetBroadcastOptionsAsync(credentials.Server.Id, Delay(120));
         });
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
@@ -116,7 +118,7 @@ public class BroadcastAccountTests
         var refused = await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", Form($"{Carol}", delay));
         var page = await administrator.GetStringAsync(refused.Headers.Location!.OriginalString);
 
-        Assert.Contains(WebConsts.ServerBroadcastDelayInvalidMessage, page);
+        Assert.Contains(message, page);
         Assert.AreEqual(120, await FindDelayAsync(factory, credentials.Server.Id));
         Assert.AreEqual(Broadcast, await FindAsync(factory, credentials.Server.Id));
     }
@@ -228,6 +230,20 @@ public class BroadcastAccountTests
         {
             ["account"] = account,
             ["delayInSeconds"] = delayInSeconds
+        };
+    }
+
+    private static ServerBroadcastOptions Delay(int delayInSeconds)
+    {
+        return new ServerBroadcastOptions
+        {
+            Enabled = false,
+            Title = null,
+            Privacy = BroadcastPrivacy.Public,
+            MinimumPlayers = null,
+            StartAfterSeconds = null,
+            StopAfterSeconds = null,
+            DelayInSeconds = delayInSeconds
         };
     }
 

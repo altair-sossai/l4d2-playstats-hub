@@ -177,7 +177,7 @@ Esto reemplaza los datos actuales, `hub.env` y la clave de secretos por los del 
 
 ## La clave de secretos
 
-La clave de la API de Steam, la dirección o la cadena de conexión del destino de la copia de seguridad y el código de configuración se guardan cifrados en la base de datos. La clave que los descifra es el archivo `/etc/l4d2-playstats-hub/secrets.key`, a propósito fuera de la carpeta de datos: el zip de copia de seguridad del sitio y una copia de la carpeta de datos no la tienen, así que no revelan esos secretos.
+La clave de la API de Steam, las claves del canal de YouTube de las transmisiones, la dirección o la cadena de conexión del destino de la copia de seguridad y el código de configuración se guardan cifrados en la base de datos. La clave que los descifra es el archivo `/etc/l4d2-playstats-hub/secrets.key`, a propósito fuera de la carpeta de datos: el zip de copia de seguridad del sitio y una copia de la carpeta de datos no la tienen, así que no revelan esos secretos.
 
 - El instalador la crea una vez, con 32 bytes aleatorios, legible solo por el usuario `playstats` (permisos `600`). Las actualizaciones la conservan.
 - `playstats-hub backup` la incluye y `playstats-hub restore` la vuelve a poner.
@@ -193,7 +193,7 @@ Para llevar el sitio a otra máquina con un zip de la copia automática, ejecuta
 sudo install -o playstats -g playstats -m 600 secrets.key /etc/l4d2-playstats-hub/secrets.key
 ```
 
-Sin la clave original el sitio arranca igual y todos los datos siguen ahí, pero los secretos guardados en la configuración quedan vacíos: el registro lo avisa, y vuelves a escribir la clave de la API de Steam y el destino de la copia de seguridad en el área de administración. Si la clave no se puede leer en absoluto, el sitio también arranca, escribe el motivo en el registro y lo muestra en **Administración > Copia de seguridad**, y conserva los secretos que no puede descifrar hasta que la clave vuelva.
+Sin la clave original el sitio arranca igual y todos los datos siguen ahí, pero los secretos guardados en la configuración quedan vacíos: el registro lo avisa, y vuelves a escribir la clave de la API de Steam, las claves del canal de YouTube y el destino de la copia de seguridad en el área de administración. Si la clave no se puede leer en absoluto, el sitio también arranca, escribe el motivo en el registro y lo muestra en **Administración > Copia de seguridad**, y conserva los secretos que no puede descifrar hasta que la clave vuelva.
 
 ## Cambiar la configuración
 
