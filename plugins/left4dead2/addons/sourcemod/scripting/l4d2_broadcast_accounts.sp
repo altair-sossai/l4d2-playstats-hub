@@ -11,13 +11,18 @@
 #define CACHE_VALUE "1"
 #define REFRESH_INTERVAL 300.0
 #define STEAM_ID_LENGTH 32
+#define ADMIN_NAME "Broadcast account"
+#define ADMIN_IMMUNITY 101
+#define VOTE_COMMAND "callvote"
+#define VOTE_KICK "Kick"
+#define VOTE_ARGUMENT_LENGTH 16
 
 public Plugin myinfo =
 {
     name        = "L4D2 - Broadcast accounts",
     author      = "Altair Sossai",
-    description = "Tells the other plugins which Steam account broadcasts the matches of this server, as chosen on L4D2 PlayStats Hub",
-    version     = "1.0.0",
+    description = "Tells the other plugins which Steam account broadcasts the matches of this server, as chosen on L4D2 PlayStats Hub, and protects it from kicks, bans and kick votes",
+    version     = "1.1.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -41,9 +46,14 @@ public void OnPluginStart()
 
     g_hAccounts = new ArrayList(ByteCountToCells(STEAM_ID_LENGTH));
 
+    AddCommandListener(Listener_CallVote, VOTE_COMMAND);
+
     CreateTimer(REFRESH_INTERVAL, Timer_Refresh, _, TIMER_REPEAT);
 
     LoadCache();
+
+    if (g_hAccounts.Length > 0)
+        DumpAdminCache(AdminCache_Admins, true);
 }
 
 public void OnConfigsExecuted()
@@ -56,10 +66,44 @@ public void OnServerExitHibernation()
     Refresh();
 }
 
+public void OnRebuildAdminCache(AdminCachePart part)
+{
+    if (part != AdminCache_Admins)
+        return;
+
+    char steamId[STEAM_ID_LENGTH];
+
+    for (int i = 0; i < g_hAccounts.Length; i++)
+    {
+        g_hAccounts.GetString(i, steamId, sizeof(steamId));
+
+        Protect(steamId);
+    }
+}
+
 any Native_IsBroadcastAccount(Handle plugin, int numParams)
 {
-    int client = GetNativeCell(1);
+    return IsBroadcastAccount(GetNativeCell(1));
+}
 
+Action Listener_CallVote(int client, const char[] command, int argc)
+{
+    char issue[VOTE_ARGUMENT_LENGTH];
+    GetCmdArg(1, issue, sizeof(issue));
+
+    if (!StrEqual(issue, VOTE_KICK, false))
+        return Plugin_Continue;
+
+    char userId[VOTE_ARGUMENT_LENGTH];
+    GetCmdArg(2, userId, sizeof(userId));
+
+    int target = GetClientOfUserId(StringToInt(userId));
+
+    return IsBroadcastAccount(target) ? Plugin_Handled : Plugin_Continue;
+}
+
+bool IsBroadcastAccount(int client)
+{
     if (client < 1 || client > MaxClients || !IsClientConnected(client) || IsFakeClient(client))
         return false;
 
@@ -132,8 +176,29 @@ void Refresh_Response(HTTPResponse response, any value)
     g_hAccounts = read;
 
     SaveCache();
+    DumpAdminCache(AdminCache_Admins, true);
 
     LogMessage("%d broadcast accounts read from the site", g_hAccounts.Length);
+}
+
+void Protect(const char[] steamId)
+{
+    AdminId admin = FindAdminByIdentity(AUTHMETHOD_STEAM, steamId);
+
+    if (admin == INVALID_ADMIN_ID)
+    {
+        admin = CreateAdmin(ADMIN_NAME);
+
+        if (!admin.BindIdentity(AUTHMETHOD_STEAM, steamId))
+        {
+            RemoveAdmin(admin);
+            LogError("Could not protect the broadcast account %s from kicks and bans", steamId);
+            return;
+        }
+    }
+
+    if (admin.ImmunityLevel < ADMIN_IMMUNITY)
+        admin.ImmunityLevel = ADMIN_IMMUNITY;
 }
 
 bool IsSameList(ArrayList accounts)
