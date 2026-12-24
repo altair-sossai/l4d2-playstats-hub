@@ -117,7 +117,7 @@ El resto de la pestaña es para el programa que transmite las partidas de este s
 
 **Guardar** guarda la cuenta y estos valores juntos: un texto que no es una cuenta de Steam, o un valor fuera de su rango, se rechaza y no se guarda nada. Ninguno de estos valores está en la [API pública](../public-api.es.md).
 
-El programa entra en el sitio con la **clave de transmisión** del servidor, generada en la pestaña Clave de transmisión. El token se muestra una sola vez y va en los ajustes del programa (`Stream__Hub__Key` en L4D2 Match Stream). No es la clave del servidor de juego: solo lee los valores de arriba (`GET /api/broadcast/settings`) y le pide al sitio el acceso al canal de YouTube (`POST /api/broadcast/youtube-token`, consulta [Transmisiones](#transmisiones)), y la clave del servidor de juego no hace ninguna de las dos cosas. Una nueva clave de transmisión detiene el programa hasta que sus ajustes tengan el token nuevo.
+El programa entra en el sitio con la **clave de transmisión** del servidor, generada en la pestaña Clave de transmisión. El token se muestra una sola vez y va en los ajustes del programa (`Stream__Hub__Key` en L4D2 Match Stream). No es la clave del servidor de juego: solo lee los valores de arriba (`GET /api/broadcast/settings`) y le pide al sitio el acceso al canal de YouTube (`POST /api/broadcast/youtube-token`, consulta [Transmisiones](#transmisiones)), y la clave del servidor de juego no hace ninguna de las dos cosas. Una nueva clave de transmisión detiene el programa hasta que sus ajustes tengan el token nuevo. **Quitar la clave de transmisión**, en la misma pestaña, deja el servidor sin clave de transmisión: el programa es rechazado hasta que se genere una nueva clave.
 
 ## Módulos
 

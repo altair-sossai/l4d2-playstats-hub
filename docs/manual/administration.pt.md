@@ -117,7 +117,7 @@ O resto da aba é para o programa que transmite as partidas deste servidor, como
 
 **Salvar** salva a conta e esses valores juntos: um texto que não é uma conta Steam, ou um valor fora da faixa, é recusado e nada é salvo. Nenhum desses valores está na [API pública](../public-api.pt.md).
 
-O programa entra no site com a **chave de transmissão** do servidor, gerada na aba Chave de transmissão. O token é mostrado uma única vez e vai nas configurações do programa (`Stream__Hub__Key` no L4D2 Match Stream). Não é a chave do servidor de jogo: ela só lê os valores acima (`GET /api/broadcast/settings`) e pede ao site o acesso ao canal do YouTube (`POST /api/broadcast/youtube-token`, veja [Transmissões](#transmissões)), e a chave do servidor de jogo não faz nenhuma das duas coisas. Uma nova chave de transmissão para o programa até que as configurações dele tenham o novo token.
+O programa entra no site com a **chave de transmissão** do servidor, gerada na aba Chave de transmissão. O token é mostrado uma única vez e vai nas configurações do programa (`Stream__Hub__Key` no L4D2 Match Stream). Não é a chave do servidor de jogo: ela só lê os valores acima (`GET /api/broadcast/settings`) e pede ao site o acesso ao canal do YouTube (`POST /api/broadcast/youtube-token`, veja [Transmissões](#transmissões)), e a chave do servidor de jogo não faz nenhuma das duas coisas. Uma nova chave de transmissão para o programa até que as configurações dele tenham o novo token. **Remover a chave de transmissão**, na mesma aba, deixa o servidor sem chave de transmissão: o programa é recusado até que uma nova chave seja gerada.
 
 ## Módulos
 

@@ -161,6 +161,19 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         return new GameServerCredentials(server, secret);
     }
 
+    public async Task<GameServer?> RemoveBroadcastKeyAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var server = await FindAsync(id, cancellationToken);
+        if (server == null)
+            return null;
+
+        server.BroadcastKeyHash = null;
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return server;
+    }
+
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
         var server = await FindAsync(id, cancellationToken);

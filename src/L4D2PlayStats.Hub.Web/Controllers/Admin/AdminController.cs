@@ -185,6 +185,16 @@ public class AdminController(
         return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastKeyTab));
     }
 
+    [HttpPost("servers/{id:int}/broadcast-key/delete")]
+    public async Task<IActionResult> RemoveBroadcastKey(int id, CancellationToken cancellationToken)
+    {
+        var server = await gameServerService.RemoveBroadcastKeyAsync(id, cancellationToken);
+        if (server == null)
+            return NotFound();
+
+        return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastKeyTab));
+    }
+
     [HttpPost("servers/{id:int}/key")]
     public async Task<IActionResult> RegenerateKey(int id, CancellationToken cancellationToken)
     {

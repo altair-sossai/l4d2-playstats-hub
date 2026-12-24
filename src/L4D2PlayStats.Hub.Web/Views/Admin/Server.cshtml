@@ -208,6 +208,14 @@
                                 <span class="glyphicon glyphicon-refresh"></span> @L["Generate a broadcast key"]
                             </button>
                         </form>
+                        @if (server.BroadcastKeyHash != null)
+                        {
+                            <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/broadcast-key/delete" data-confirm="@L["Remove the broadcast key? The program that broadcasts stops until a new key is generated and put in its settings."]" style="margin-top: 10px">
+                                <button class="btn btn-danger" type="submit">
+                                    <span class="glyphicon glyphicon-trash"></span> @L["Remove the broadcast key"]
+                                </button>
+                            </form>
+                        }
                     </div>
                 </div>
             </div>

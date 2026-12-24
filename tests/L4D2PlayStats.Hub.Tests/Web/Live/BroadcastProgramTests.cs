@@ -56,6 +56,44 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
+    public async Task TheAdministratorRemovesTheBroadcastKeyAndTheProgramIsRefused()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var serverPage = $"/admin/servers/{credentials.Server.Id}";
+        var keyTab = $"{serverPage}?tab={WebConsts.ServerBroadcastKeyTab}";
+        var removeForm = $"action=\"{serverPage}/broadcast-key/delete\"";
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var gameServer = factory.ServerClient(credentials);
+
+        var withoutKey = await administrator.GetStringAsync(keyTab);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        using var program = factory.ServerClient(broadcast);
+
+        var withKey = await administrator.GetStringAsync(keyTab);
+        var before = await program.GetAsync(SettingsApi);
+        var removed = await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast-key/delete", []);
+        var afterRemoving = await administrator.GetStringAsync(removed.Headers.Location!.OriginalString);
+        var after = await program.GetAsync(SettingsApi);
+        var ofTheGameServer = await gameServer.GetAsync("/api/broadcast-accounts");
+        var server = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().FindAsync(credentials.Server.Id));
+
+        Assert.DoesNotContain(removeForm, withoutKey);
+        Assert.Contains(removeForm, withKey);
+        Assert.AreEqual(HttpStatusCode.OK, before.StatusCode);
+        Assert.AreEqual(keyTab, removed.Headers.Location!.OriginalString);
+        Assert.DoesNotContain(removeForm, afterRemoving);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, after.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, ofTheGameServer.StatusCode);
+        Assert.IsNull(server!.BroadcastKeyHash);
+    }
+
+    [TestMethod]
     public async Task TheProgramReadsTheDefaultsOfAServerThatSetNothing()
     {
         using var factory = new BroadcastWebFactory();
