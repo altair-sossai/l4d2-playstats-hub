@@ -1,7 +1,17 @@
 @model ServerViewModel
+@using L4D2PlayStats.Hub.Core.Modules.Servers.Enums
 @{
     var server = Model.Status.Server;
     ViewData["Title"] = server.Name;
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.ServerConnectionTab, L["Connection"].Value, "transfer"),
+        new AdminTab(AppConsts.ServerDetailsTab, L["Details"].Value, "pencil"),
+        new AdminTab(AppConsts.ServerBroadcastTab, L["Broadcast"].Value, "facetime-video"),
+        new AdminTab(AppConsts.ServerBroadcastKeyTab, L["Broadcast key"].Value, "certificate"),
+        new AdminTab(AppConsts.ServerKeyTab, L["Key"].Value, "lock"),
+        new AdminTab(AppConsts.ServerDeleteTab, L["Delete"].Value, "trash")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ServerConnectionTab, AppConsts.ServerDetailsTab, AppConsts.ServerBroadcastTab, AppConsts.ServerBroadcastKeyTab, AppConsts.ServerKeyTab, AppConsts.ServerDeleteTab));
 }
 
 @section Styles {
@@ -20,78 +30,194 @@
     </a>
 </div>
 
-<div class="row">
-    <div class="col-md-7">
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h3 class="panel-title">@L["How to connect this server"]</h3>
-            </div>
-            <div class="panel-body">
-                <partial name="_ServerInstructions" model="Model"/>
-            </div>
-        </div>
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h3 class="panel-title">@L["Status"]</h3>
-            </div>
-            <div class="panel-body">
-                <partial name="_ServerStatus" model="Model.Status"/>
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ServerConnectionTab)" id="@AdminTabs.PaneId(AppConsts.ServerConnectionTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">@L["How to connect this server"]</h3>
+                    </div>
+                    <div class="panel-body">
+                        <partial name="_ServerInstructions" model="Model"/>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">@L["Status"]</h3>
+                    </div>
+                    <div class="panel-body">
+                        <partial name="_ServerStatus" model="Model.Status"/>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-    <div class="col-md-5">
-        <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id" data-confirm="@L["Save the changes to this game server?"]">
-            <div class="panel panel-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title">@L["Details"]</h3>
-                </div>
-                <div class="panel-body">
-                    <div class="form-group">
-                        <label for="Name">@L["Server name"] @FieldHelp.Tip(L["The name shown on the site, as players know the server. The identifier is made from the name when the server is created and does not change when you rename it."])</label>
-                        <input class="form-control" id="Name" name="Name" value="@server.Name" required maxlength="100">
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ServerDetailsTab)" id="@AdminTabs.PaneId(AppConsts.ServerDetailsTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id" data-confirm="@L["Save the changes to this game server?"]">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label for="Name">@L["Server name"] @FieldHelp.Tip(L["The name shown on the site, as players know the server. The identifier is made from the name when the server is created and does not change when you rename it."])</label>
+                                <input class="form-control" id="Name" name="Name" value="@server.Name" required maxlength="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="Address">@L["Address players connect to (optional)"] @FieldHelp.Tip(L["Where players connect, such as play.example.com:27015 or an IP and port. The live server page shows it with a copy button and uses it for the connect button."])</label>
+                                <input class="form-control" id="Address" name="Address" value="@server.Address" maxlength="200">
+                            </div>
+                            <div class="form-group">
+                                <label for="AlternativeAddress">@L["Alternative address, such as a DNS name (optional)"] @FieldHelp.Tip(L["A second way to connect, such as a DNS name when the main address is an IP. Shown next to the address on the live server page."])</label>
+                                <input class="form-control" id="AlternativeAddress" name="AlternativeAddress" value="@server.AlternativeAddress" maxlength="200">
+                            </div>
+                            <div class="form-group">
+                                <label for="Description">@L["Description (optional)"] @FieldHelp.Tip(L["A short text that helps players choose this server, such as who it is for. Shown under the name on the servers page and on the live server page. Plain text, up to 300 characters."])</label>
+                                <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.GameServerDescriptionMaxLength">@server.Description</textarea>
+                            </div>
+                            <div class="checkbox">
+                                <label for="Enabled">
+                                    <input type="checkbox" id="Enabled" name="Enabled" value="true" checked="@server.Enabled">
+                                    <input type="hidden" name="Enabled" value="false">
+                                    @L["Enabled"] @FieldHelp.Tip(L["A disabled server is not shown on the live server page, and the site refuses what it sends. Its files and matches are kept."])
+                                </label>
+                            </div>
+                            <p class="text-muted" style="margin-bottom: 0">
+                                <small>@L["Identifier"]: <code>@server.PublicId</code></small>
+                            </p>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="Address">@L["Address players connect to (optional)"] @FieldHelp.Tip(L["Where players connect, such as play.example.com:27015 or an IP and port. The live server page shows it with a copy button and uses it for the connect button."])</label>
-                        <input class="form-control" id="Address" name="Address" value="@server.Address" maxlength="200">
+                    @await Html.PartialAsync("_FormSaveButton")
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ServerBroadcastTab)" id="@AdminTabs.PaneId(AppConsts.ServerBroadcastTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/broadcast" data-confirm="@L["Save the changes to this game server?"]">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <div class="checkbox">
+                                <label for="BroadcastEnabled">
+                                    <input type="checkbox" id="BroadcastEnabled" name="enabled" value="true" checked="@server.BroadcastEnabled">
+                                    <input type="hidden" name="enabled" value="false">
+                                    @L["Broadcast the matches of this server"] @FieldHelp.Tip(L["While it is on, the program that broadcasts joins this server and goes on air when a match starts. Turning it off during a broadcast ends it, as when the match ends."])
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastAccount">@L["Broadcast account (optional)"]</label>
+                                <input class="form-control" id="BroadcastAccount" name="account" value="@server.BroadcastCommunityId" maxlength="200">
+                                <p class="help-block">@L["The Steam account that broadcasts the matches of this server from inside the game: its SteamID or the link of its profile. On this server it stays a spectator, out of the queue and off the live server page, and it can enter during championship games."]</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastTitle">@L["Title of the broadcast (optional)"]</label>
+                                <input class="form-control" id="BroadcastTitle" name="title" value="@server.BroadcastTitle" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastTitleMaxLength" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultTitle">
+                                <p class="help-block">@L["The title on YouTube: {0} becomes the name of the campaign, {1} the score, {2} the name of this server and {3} the day and time the broadcast started. Empty uses {4}.", "{campaign}", "{score}", "{server}", "{date}", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultTitle]</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastPrivacy">@L["Who can watch the broadcast"]</label>
+                                <select class="form-control" id="BroadcastPrivacy" name="privacy">
+                                    <option value="@BroadcastPrivacy.Public" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Public)">@L["Public: listed on the channel"]</option>
+                                    <option value="@BroadcastPrivacy.Unlisted" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Unlisted)">@L["Unlisted: only who has the link"]</option>
+                                    <option value="@BroadcastPrivacy.Private" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Private)">@L["Private: only the owner of the channel"]</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastMinimumPlayers">@L["Players needed to broadcast (optional)"]</label>
+                                <input class="form-control" id="BroadcastMinimumPlayers" name="minimumPlayers" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinPlayers" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxPlayers" value="@server.BroadcastMinimumPlayers" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultPlayers">
+                                <p class="help-block">@L["How many players, survivors and infected together, the server needs for a broadcast to start, from {0} to {1}. Empty uses {2}.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinPlayers, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxPlayers, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultPlayers]</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastStartAfterSeconds">@L["Seconds before the broadcast starts (optional)"]</label>
+                                <input class="form-control" id="BroadcastStartAfterSeconds" name="startAfterSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStartAfterInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStartAfterInSeconds" value="@server.BroadcastStartAfterSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStartAfterInSeconds">
+                                <p class="help-block">@L["How long the server must have those players before the program joins it, from {0} to {1} seconds. Empty uses {2}.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStartAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStartAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStartAfterInSeconds]</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastStopAfterSeconds">@L["Seconds before the broadcast ends (optional)"]</label>
+                                <input class="form-control" id="BroadcastStopAfterSeconds" name="stopAfterSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStopAfterInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStopAfterInSeconds" value="@server.BroadcastStopAfterSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStopAfterInSeconds">
+                                <p class="help-block">@L["How long the server must be without those players before the broadcast ends, from {0} to {1} seconds, so that a pause or a change of map does not end it. Empty uses {2}.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStopAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStopAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStopAfterInSeconds]</p>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0">
+                                <label for="BroadcastDelayInSeconds">@L["Delay of the broadcast, in seconds (optional)"]</label>
+                                <input class="form-control" id="BroadcastDelayInSeconds" name="delayInSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds" value="@server.BroadcastDelayInSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultDelayInSeconds">
+                                <p class="help-block" style="margin-bottom: 0">@L["How far behind the game the broadcast shows it, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty uses {2}. It is not the delay of the live page.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultDelayInSeconds]</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="AlternativeAddress">@L["Alternative address, such as a DNS name (optional)"] @FieldHelp.Tip(L["A second way to connect, such as a DNS name when the main address is an IP. Shown next to the address on the live server page."])</label>
-                        <input class="form-control" id="AlternativeAddress" name="AlternativeAddress" value="@server.AlternativeAddress" maxlength="200">
+                    @await Html.PartialAsync("_FormSaveButton")
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ServerBroadcastKeyTab)" id="@AdminTabs.PaneId(AppConsts.ServerBroadcastKeyTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <p>@L["The program that broadcasts the matches of this server uses this key to read the Broadcast tab and to ask the site for access to the YouTube channel. It is not the key of the game server, and the game server does not use it."]</p>
+                        @if (Model.BroadcastToken != null)
+                        {
+                            <p>
+                                @string.Format(L["Put this token in the settings of the program that broadcasts, as {0}:"].Value, AppConsts.BroadcastKeySetting)
+                                @await Html.PartialAsync("_CopyButton", Model.BroadcastToken)
+                            </p>
+                            <pre class="server-config" id="BroadcastToken">@Model.BroadcastToken</pre>
+                            <div class="alert alert-warning">
+                                <span class="glyphicon glyphicon-warning-sign"></span>
+                                @L["Copy the token now. The key is shown only once; if you lose it, generate a new one."]
+                            </div>
+                        }
+                        else if (server.BroadcastKeyHash != null)
+                        {
+                            <p class="text-muted">@L["A broadcast key was already generated. A new one stops the program that broadcasts until its settings have the new token."]</p>
+                        }
+                        <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/broadcast-key" data-confirm="@L["Generate a new broadcast key?"]">
+                            <button class="btn btn-default" type="submit">
+                                <span class="glyphicon glyphicon-refresh"></span> @L["Generate a broadcast key"]
+                            </button>
+                        </form>
                     </div>
-                    <div class="form-group">
-                        <label for="Description">@L["Description (optional)"] @FieldHelp.Tip(L["A short text that helps players choose this server, such as who it is for. Shown under the name on the servers page and on the live server page. Plain text, up to 300 characters."])</label>
-                        <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.GameServerDescriptionMaxLength">@server.Description</textarea>
-                    </div>
-                    <div class="checkbox">
-                        <label for="Enabled">
-                            <input type="checkbox" id="Enabled" name="Enabled" value="true" checked="@server.Enabled">
-                            <input type="hidden" name="Enabled" value="false">
-                            @L["Enabled"] @FieldHelp.Tip(L["A disabled server is not shown on the live server page, and the site refuses what it sends. Its files and matches are kept."])
-                        </label>
-                    </div>
-                    <p class="text-muted" style="margin-bottom: 0">
-                        <small>@L["Identifier"]: <code>@server.PublicId</code></small>
-                    </p>
                 </div>
             </div>
-            @await Html.PartialAsync("_FormSaveButton")
-        </form>
-        <div class="panel panel-warning">
-            <div class="panel-heading">
-                <h3 class="panel-title">@L["Key"]</h3>
+        </div>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ServerKeyTab)" id="@AdminTabs.PaneId(AppConsts.ServerKeyTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="panel panel-warning">
+                    <div class="panel-body">
+                        <p>@L["Generating a new key disconnects the game server until its configuration has the new token."]</p>
+                        <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/key" data-confirm="@L["Generate a new key?"]">
+                            <button class="btn btn-warning" type="submit">
+                                <span class="glyphicon glyphicon-refresh"></span> @L["Generate a new key"]
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
-            <div class="panel-body">
-                <p>@L["Generating a new key disconnects the game server until its configuration has the new token."]</p>
-                <form style="display: inline-block" method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/key" data-confirm="@L["Generate a new key?"]">
-                    <button class="btn btn-warning btn-sm" type="submit">
-                        <span class="glyphicon glyphicon-refresh"></span> @L["Generate a new key"]
-                    </button>
-                </form>
-                <form style="display: inline-block" method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/delete" data-confirm="@L["Delete this server?"]">
-                    <button class="btn btn-danger btn-sm" type="submit">
-                        <span class="glyphicon glyphicon-trash"></span> @L["Delete"]
-                    </button>
-                </form>
+        </div>
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ServerDeleteTab)" id="@AdminTabs.PaneId(AppConsts.ServerDeleteTab)">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="panel panel-danger">
+                    <div class="panel-body">
+                        <p>@L[AppConsts.ServerInUseMessage]</p>
+                        <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/delete" data-confirm="@L["Delete this server?"]">
+                            <button class="btn btn-danger" type="submit">
+                                <span class="glyphicon glyphicon-trash"></span> @L["Delete"]
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

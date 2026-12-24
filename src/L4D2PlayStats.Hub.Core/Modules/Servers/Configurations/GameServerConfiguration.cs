@@ -12,6 +12,8 @@ public class GameServerConfiguration : IEntityTypeConfiguration<GameServer>
         builder.Property(e => e.Address).HasMaxLength(AppConsts.GameServerAddressMaxLength);
         builder.Property(e => e.AlternativeAddress).HasMaxLength(AppConsts.GameServerAddressMaxLength);
         builder.Property(e => e.Description).HasMaxLength(AppConsts.GameServerDescriptionMaxLength);
+        builder.Property(e => e.BroadcastTitle).HasMaxLength(AppConsts.GameServerBroadcastTitleMaxLength);
+        builder.Property(e => e.BroadcastKeyHash).HasMaxLength(AppConsts.GameServerKeyHashMaxLength);
         builder.Property(e => e.KeyHash).HasMaxLength(AppConsts.GameServerKeyHashMaxLength);
         builder.HasIndex(e => e.PublicId).IsUnique();
     }

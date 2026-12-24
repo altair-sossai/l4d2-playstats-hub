@@ -177,7 +177,7 @@ Isso substitui os dados atuais, o `hub.env` e a chave de segredos pelos que est�
 
 ## A chave de segredos
 
-A chave da API da Steam, o endereço ou a string de conexão do destino do backup e o código de configuração são salvos criptografados no banco de dados. A chave que os descriptografa é o arquivo `/etc/l4d2-playstats-hub/secrets.key`, de propósito fora da pasta de dados: o zip de backup do site e uma cópia da pasta de dados não a têm, então não revelam esses segredos.
+A chave da API da Steam, as chaves do canal do YouTube das transmissões, o endereço ou a string de conexão do destino do backup e o código de configuração são salvos criptografados no banco de dados. A chave que os descriptografa é o arquivo `/etc/l4d2-playstats-hub/secrets.key`, de propósito fora da pasta de dados: o zip de backup do site e uma cópia da pasta de dados não a têm, então não revelam esses segredos.
 
 - O instalador cria a chave uma vez, com 32 bytes aleatórios, legível só pelo usuário `playstats` (permissões `600`). As atualizações a mantêm.
 - `playstats-hub backup` inclui a chave e `playstats-hub restore` a coloca de volta.
@@ -193,7 +193,7 @@ Para levar o site para outra máquina com um zip do backup automático, execute 
 sudo install -o playstats -g playstats -m 600 secrets.key /etc/l4d2-playstats-hub/secrets.key
 ```
 
-Sem a chave original o site inicia e todos os dados estão lá, mas os segredos salvos nas configurações ficam vazios: o log avisa, e você digita de novo a chave da API da Steam e o destino do backup na área de administração. Se a chave não puder ser lida de forma alguma, o site também inicia, escreve o motivo no log e o mostra em **Administração > Backup**, e mantém os segredos que não consegue descriptografar até a chave voltar.
+Sem a chave original o site inicia e todos os dados estão lá, mas os segredos salvos nas configurações ficam vazios: o log avisa, e você digita de novo a chave da API da Steam, as chaves do canal do YouTube e o destino do backup na área de administração. Se a chave não puder ser lida de forma alguma, o site também inicia, escreve o motivo no log e o mostra em **Administração > Backup**, e mantém os segredos que não consegue descriptografar até a chave voltar.
 
 ## Alterando a configuração
 

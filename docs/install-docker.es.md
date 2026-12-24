@@ -153,7 +153,7 @@ docker compose start hub
 
 ## La clave de secretos
 
-La clave de la API de Steam, la dirección o la cadena de conexión del destino de la copia de seguridad y el código de configuración se guardan cifrados en la base de datos, con la clave de `/secrets/secrets.key`. El sitio crea ese archivo la primera vez que arranca, con 32 bytes aleatorios, legible solo por el usuario `app`. Está en un volumen propio para que el volumen de datos, sus copias y el zip de copia de seguridad del sitio no revelen esos secretos.
+La clave de la API de Steam, las claves del canal de YouTube de las transmisiones, la dirección o la cadena de conexión del destino de la copia de seguridad y el código de configuración se guardan cifrados en la base de datos, con la clave de `/secrets/secrets.key`. El sitio crea ese archivo la primera vez que arranca, con 32 bytes aleatorios, legible solo por el usuario `app`. Está en un volumen propio para que el volumen de datos, sus copias y el zip de copia de seguridad del sitio no revelen esos secretos.
 
 La copia de seguridad automática a Azure Storage no incluye la clave. Guarda una copia de ella en un lugar seguro:
 
@@ -161,7 +161,7 @@ La copia de seguridad automática a Azure Storage no incluye la clave. Guarda un
 docker compose exec hub cat /secrets/secrets.key
 ```
 
-Para llevar el sitio a otra máquina con un zip de la copia automática, pon la clave en el volumen `hub-secrets` de la nueva máquina antes de arrancar el sitio: restaura el segundo archivo como se muestra en [Copia de seguridad](#copia-de-seguridad), o escribe la clave que copiaste en `/secrets/secrets.key`. Sin la clave original el sitio arranca igual y todos los datos siguen ahí, pero los secretos guardados en la configuración quedan vacíos: el registro lo avisa, y vuelves a escribir la clave de la API de Steam y el destino de la copia de seguridad en el área de administración.
+Para llevar el sitio a otra máquina con un zip de la copia automática, pon la clave en el volumen `hub-secrets` de la nueva máquina antes de arrancar el sitio: restaura el segundo archivo como se muestra en [Copia de seguridad](#copia-de-seguridad), o escribe la clave que copiaste en `/secrets/secrets.key`. Sin la clave original el sitio arranca igual y todos los datos siguen ahí, pero los secretos guardados en la configuración quedan vacíos: el registro lo avisa, y vuelves a escribir la clave de la API de Steam, las claves del canal de YouTube y el destino de la copia de seguridad en el área de administración.
 
 En lugar del volumen puedes dar la clave en la variable `Hub__SecretsKey`, 32 bytes aleatorios en base64 (`openssl rand -base64 32`), o apuntar `Hub__SecretsKeyFile` a un secret de Docker, como `/run/secrets/hub_secrets_key`.
 

@@ -36,6 +36,8 @@ public class LiveDataService(ILiveServerStore store, IGameServerPresence presenc
         var state = Received(server);
         var players = command ?? new PlayersCommand();
 
+        players.Spectators?.RemoveAll(spectator => spectator.Id != null && spectator.Id == server.BroadcastCommunityId);
+
         foreach (var player in (players.Survivors ?? []).Cast<LivePlayer?>().Concat(players.Infecteds ?? []).Concat(players.Spectators ?? []))
             Rename(player);
 

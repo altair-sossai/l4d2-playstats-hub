@@ -7,6 +7,7 @@
 #include <readyup>
 #undef REQUIRE_PLUGIN
 #include <lerpmonitor>
+#include <l4d2_broadcast_accounts>
 #define REQUIRE_PLUGIN
 #include <colors>
 #include <l4d2_playstats_hub>
@@ -19,6 +20,7 @@
 #define QUEUE_REORGANIZE_PATH "/api/queue/reorganize"
 #define STATUS_COMMAND "sm_shared_queue_status"
 #define LERPMONITOR_LIBRARY "lerpmonitor"
+#define BROADCAST_ACCOUNTS_LIBRARY "l4d2_broadcast_accounts"
 #define CHAMPIONSHIP_GAME_CVAR "l4d2_championship_game"
 #define MAX_QUEUE_MESSAGE_LENGTH 120
 #define STEAM_ID_LENGTH 64
@@ -69,6 +71,7 @@ int g_iClaims[MAXPLAYERS + 1][MAXPLAYERS + 1];
 int g_iWinningTeam = NO_WINNER;
 
 bool g_bLerpMonitorIsAvailable = false,
+     g_bBroadcastAccountsIsAvailable = false,
      g_bFixingTeams = false,
      g_bQueueShown = false,
      g_bMixInProgress = false,
@@ -91,7 +94,7 @@ public Plugin myinfo =
     name        = "L4D2 - Shared Queue",
     author      = "Altair Sossai",
     description = "Arranges players in one queue shared by the game servers of L4D2 PlayStats Hub, showing who are the next players who should play",
-    version     = "1.1.0",
+    version     = "1.2.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -149,10 +152,14 @@ public void OnConfigsExecuted()
 public void OnAllPluginsLoaded()
 {
     g_bLerpMonitorIsAvailable = LibraryExists(LERPMONITOR_LIBRARY);
+    g_bBroadcastAccountsIsAvailable = LibraryExists(BROADCAST_ACCOUNTS_LIBRARY);
 }
 
 public void OnLibraryAdded(const char[] name)
 {
+    if (StrEqual(name, BROADCAST_ACCOUNTS_LIBRARY))
+        g_bBroadcastAccountsIsAvailable = true;
+
     if (!StrEqual(name, LERPMONITOR_LIBRARY))
         return;
 
@@ -165,6 +172,9 @@ public void OnLibraryRemoved(const char[] name)
 {
     if (StrEqual(name, LERPMONITOR_LIBRARY))
         g_bLerpMonitorIsAvailable = false;
+
+    if (StrEqual(name, BROADCAST_ACCOUNTS_LIBRARY))
+        g_bBroadcastAccountsIsAvailable = false;
 }
 
 void SyncInterval_Changed(ConVar convar, const char[] oldValue, const char[] newValue)
@@ -224,7 +234,7 @@ void PlayerTeam_Event(Event event, const char[] name, bool dontBroadcast)
         return;
 
     int client = GetClientOfUserId(event.GetInt("userid"));
-    if (!IsHumanClient(client))
+    if (!IsPlayerClient(client))
         return;
 
     CreateTimer(1.0, FixTeam_Timer);
@@ -284,7 +294,7 @@ Action FixTeam_Timer(Handle timer)
 
 Action PrintQueueCmd(int client, int args)
 {
-    if (!IsHumanClient(client))
+    if (!IsPlayerClient(client))
         return Plugin_Handled;
 
     if (IsChampionshipGame())
@@ -300,7 +310,7 @@ Action PrintQueueCmd(int client, int args)
 
 Action RequestSlotCmd(int client, int args)
 {
-    if (!IsHumanClient(client))
+    if (!IsPlayerClient(client))
         return Plugin_Handled;
 
     if (IsChampionshipGame())
@@ -496,7 +506,7 @@ Action SuggestSlotCommand_Timer(Handle timer)
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (!IsHumanClient(client))
+        if (!IsPlayerClient(client))
             continue;
 
         if (GetClientTeam(client) != L4D_TEAM_SPECTATOR)
@@ -510,7 +520,7 @@ Action SuggestSlotCommand_Timer(Handle timer)
 
 public void OnClientDisconnect(int client)
 {
-    if (!IsHumanClient(client))
+    if (!IsPlayerClient(client))
         return;
 
     char steamId[STEAM_ID_LENGTH];
@@ -532,7 +542,7 @@ public void OnClientDisconnect(int client)
 
 void Enqueue(int client)
 {
-    if (!IsHumanClient(client))
+    if (!IsPlayerClient(client))
         return;
 
     char steamId[STEAM_ID_LENGTH];
@@ -601,7 +611,7 @@ void SnapshotTeams()
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (!IsHumanClient(client))
+        if (!IsPlayerClient(client))
             continue;
 
         if (!GetSteamId(client, steamId, sizeof(steamId)))
@@ -737,7 +747,7 @@ int GetClientUsingSteamId(const char[] steamId)
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (!IsHumanClient(client))
+        if (!IsPlayerClient(client))
             continue;
 
         if (!GetSteamId(client, current, sizeof(current)))
@@ -868,7 +878,7 @@ void FixTeams()
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (!IsHumanClient(client) || GetClientTeam(client) == L4D_TEAM_SPECTATOR)
+        if (!IsPlayerClient(client) || GetClientTeam(client) == L4D_TEAM_SPECTATOR)
             continue;
 
         found = false;
@@ -1026,7 +1036,7 @@ int NumberOfPlayersInTheTeam(int team)
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (!IsHumanClient(client) || GetClientTeam(client) != team)
+        if (!IsPlayerClient(client) || GetClientTeam(client) != team)
             continue;
 
         count++;
@@ -1046,7 +1056,7 @@ int PlayersInGame()
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (IsHumanClient(client))
+        if (IsPlayerClient(client))
             count++;
     }
 
@@ -1135,9 +1145,12 @@ bool IsValidClient(int client)
     return IsClientInGame(client);
 }
 
-bool IsHumanClient(int client)
+bool IsPlayerClient(int client)
 {
-    return IsValidClient(client) && !IsFakeClient(client);
+    if (!IsValidClient(client) || IsFakeClient(client))
+        return false;
+
+    return !g_bBroadcastAccountsIsAvailable || !L4D2Broadcast_IsBroadcastAccount(client);
 }
 
 void LoadQueue()
@@ -1149,7 +1162,7 @@ void LoadQueue()
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (IsHumanClient(client) && GetSteamId(client, steamId, sizeof(steamId)))
+        if (IsPlayerClient(client) && GetSteamId(client, steamId, sizeof(steamId)))
             EnqueueLocal(steamId);
     }
 
@@ -1197,7 +1210,7 @@ JSONObject PlayersBody()
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (IsHumanClient(client) && GetSteamId(client, steamId, sizeof(steamId)) && FindInQueue(steamId) == -1)
+        if (IsPlayerClient(client) && GetSteamId(client, steamId, sizeof(steamId)) && FindInQueue(steamId) == -1)
             players.PushString(steamId);
     }
 
@@ -1496,7 +1509,7 @@ void ApplyQueue(JSONObject state)
 
     for (int client = 1; client <= MaxClients; client++)
     {
-        if (IsHumanClient(client) && GetSteamId(client, steamId, sizeof(steamId)) && FindInQueue(steamId) == -1)
+        if (IsPlayerClient(client) && GetSteamId(client, steamId, sizeof(steamId)) && FindInQueue(steamId) == -1)
             EnqueueLocal(steamId);
     }
 }

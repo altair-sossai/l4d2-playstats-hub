@@ -239,7 +239,7 @@ public partial class AuthorizationSweepTests
                 endpoint.RoutePattern.RawText!.TrimStart('/'),
                 !anonymous && authorize.Any(data => data.Policy == WebConsts.AdministratorPolicy),
                 !anonymous && authorize.Count > 0,
-                endpoint.Metadata.OfType<GameServerAuthorizeAttribute>().Any(),
+                endpoint.Metadata.OfType<GameServerAuthorizeAttribute>().Any() || endpoint.Metadata.OfType<BroadcastProgramAuthorizeAttribute>().Any(),
                 endpoint.Metadata.OfType<AntiCheatServiceAuthorizeAttribute>().Any(),
                 endpoint.Metadata.OfType<IAntiforgeryMetadata>().Any(data => data.RequiresValidation) || endpoint.Metadata.Any(data => data.GetType().Name is "AutoValidateAntiforgeryTokenAttribute" or "ValidateAntiForgeryTokenAttribute"));
 

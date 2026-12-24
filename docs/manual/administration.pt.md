@@ -87,14 +87,34 @@ Depois de **Salvar**, a página do novo servidor mostra o token uma única vez, 
 
 ![A página de um servidor de jogo](../images/pt/admin-server.webp)
 
-| Bloco | O que tem |
+| Aba | O que tem |
 |---|---|
-| Como conectar este servidor | O download dos plugins, as duas linhas para o `cfg/playstats.cfg` (com `exec playstats.cfg` no `cfg/server.cfg`), as linhas `sm plugins load` para o `cfg/sharedplugins.cfg` e o que fazer em seguida. Depois da primeira vez, a parte da chave do token aparece como `SUA-CHAVE`, porque o site não a guarda. |
-| Status | O [status da conexão](first-run.pt.md#o-status-da-conexão) e a lista de verificação, atualizados a cada 3 segundos, e o último hostname, mapa, configuração e versão do SourceMod que o servidor informou. |
+| Conexão | **Como conectar este servidor**: o download dos plugins, as duas linhas para o `cfg/playstats.cfg` (com `exec playstats.cfg` no `cfg/server.cfg`), as linhas `sm plugins load` para o `cfg/sharedplugins.cfg` e o que fazer em seguida. Depois da primeira vez, a parte da chave do token aparece como `SUA-CHAVE`, porque o site não a guarda. Abaixo dele, **Status**: o [status da conexão](first-run.pt.md#o-status-da-conexão) e a lista de verificação, atualizados a cada 3 segundos, e o último hostname, mapa, configuração e versão do SourceMod que o servidor informou. |
 | Detalhes | O nome, os dois endereços, a descrição, **Ativado** e o identificador, com **Salvar** abaixo do painel. Um servidor desativado não aparece na página do servidor ao vivo, e o site recusa o que ele envia. |
-| Chave | **Gerar uma nova chave** cria um novo token e o mostra uma única vez. O servidor de jogo fica desconectado até que a configuração dele tenha o novo token. **Excluir** remove um servidor que nunca enviou um arquivo de estatísticas; um servidor com arquivos só pode ser desativado. |
+| Transmissão | A conta de transmissão do servidor e o que o programa que transmite as partidas dele faz, com o próprio **Salvar**. Veja abaixo. |
+| Chave de transmissão | **Gerar uma chave de transmissão** cria o token do programa que transmite as partidas deste servidor e o mostra uma única vez, nesta aba. Veja abaixo. |
+| Chave | **Gerar uma nova chave** cria um novo token e o mostra uma única vez, na aba Conexão. O servidor de jogo fica desconectado até que a configuração dele tenha o novo token. |
+| Excluir | **Excluir** remove um servidor que nunca enviou um arquivo de estatísticas; um servidor com arquivos só pode ser desativado. |
 
 O identificador é gerado a partir do nome quando o servidor é criado e nunca muda. Renomear um servidor não muda o token dele.
+
+Na aba Transmissão, **Conta de transmissão (opcional)** recebe o SteamID ou o link do perfil da conta Steam que transmite as partidas deste servidor de dentro do jogo: uma conta espectadora usada só para isso, por exemplo com o projeto separado L4D2 Match Stream. Vazio significa que o servidor não tem conta de transmissão. Neste servidor, o site e os plugins tratam a conta como se ela não fosse um jogador: ela fica como espectadora, fica fora da fila, não aparece entre os espectadores da página do servidor ao vivo nem na resposta da [API pública](../public-api.pt.md) para o servidor, não conta entre os espectadores que esperam uma vaga e, durante um jogo de campeonato que reserva o servidor aos participantes, pode entrar, como a equipe do campeonato. O que acontece dentro do jogo (a fila e os espectadores que esperam) precisa do plugin `l4d2_broadcast_accounts` no servidor de jogo (veja [o guia dos plugins](../../plugins/README.pt.md#os-plugins)).
+
+O resto da aba é para o programa que transmite as partidas deste servidor, como o L4D2 Match Stream. O site guarda esses valores e o programa os lê a cada minuto, então nenhum deles é configurado na máquina que transmite:
+
+| Campo | Vazio usa | O que faz |
+|---|---|---|
+| Transmitir as partidas deste servidor | Desligado | Enquanto está ligado, o programa entra no servidor e vai ao ar quando uma partida começa. Desligar durante uma transmissão a encerra, como quando a partida termina. |
+| Título da transmissão (opcional) | `{campaign} {score} \| {server}` | O título no YouTube: `{campaign}` vira o nome da campanha, `{score}` o placar, `{server}` o nome do servidor e `{date}` o dia e a hora em que a transmissão começou. Até 100 caracteres. |
+| Quem pode assistir à transmissão | Pública | **Pública** mostra a transmissão no canal, **Não listada** a deixa para quem tem o link, e **Privada** para o dono do canal. |
+| Jogadores necessários para transmitir (opcional) | 4 | Quantos jogadores, sobreviventes e infectados juntos, o servidor precisa ter para uma transmissão começar. De 1 a 30. |
+| Segundos antes de a transmissão começar (opcional) | 30 | Por quanto tempo o servidor precisa estar com esses jogadores antes de o programa entrar nele. De 0 a 600. |
+| Segundos antes de a transmissão terminar (opcional) | 300 | Por quanto tempo o servidor precisa ficar sem esses jogadores antes de a transmissão terminar, para que uma pausa ou uma troca de mapa não a encerre. De 30 a 3600. |
+| Atraso da transmissão, em segundos (opcional) | 60 | Quanto tempo atrás do jogo a transmissão o mostra, para que ninguém que assiste consiga dizer a um time onde está o outro. De 60 a 900. Não é o atraso da página ao vivo, que a aba **Página do servidor ao vivo** dos servidores de jogo define para todos os servidores. |
+
+**Salvar** salva a conta e esses valores juntos: um texto que não é uma conta Steam, ou um valor fora da faixa, é recusado e nada é salvo. Nenhum desses valores está na [API pública](../public-api.pt.md).
+
+O programa entra no site com a **chave de transmissão** do servidor, gerada na aba Chave de transmissão. O token é mostrado uma única vez e vai nas configurações do programa (`Stream__Hub__Key` no L4D2 Match Stream). Não é a chave do servidor de jogo: ela só lê os valores acima (`GET /api/broadcast/settings`) e pede ao site o acesso ao canal do YouTube (`POST /api/broadcast/youtube-token`, veja [Transmissões](#transmissões)), e a chave do servidor de jogo não faz nenhuma das duas coisas. Uma nova chave de transmissão para o programa até que as configurações dele tenham o novo token.
 
 ## Módulos
 
@@ -186,6 +206,19 @@ O [Ranking](ranking.pt.md#como-a-experiência-é-calculada) explica como esses v
 
 Esta configuração vale só para o site. O plugin `l4d2_gameinfo_sync` continua anunciando as contas relacionadas no chat do jogo enquanto `gameinfo_related_accounts_chat` estiver em `1`; coloque `0` em `cfg/playstats.cfg` para tirá-las do chat também. Os administradores sempre veem as conexões em [Moderação > Conexões de jogadores](moderation.pt.md#conexões-de-jogadores).
 
+### Transmissões
+
+As chaves do canal do YouTube para onde as partidas são transmitidas, para o programa que as transmite (veja [A página de um servidor](#a-página-de-um-servidor)). Elas vêm de um projeto do Google Cloud; o [guia do L4D2 Match Stream](https://github.com/altair-sossai/l4d2-match-stream/blob/main/README.pt.md#3-youtube) mostra como criá-las. Um canal serve a todos os servidores de jogo.
+
+| Configuração | O que faz |
+|---|---|
+| Client ID | O client ID do cliente OAuth do projeto do Google Cloud. Um campo vazio mantém o salvo. |
+| Client secret | O client secret desse cliente. Nunca é escrito de volta na página: um campo vazio mantém o salvo. |
+| Refresh token | O refresh token do canal. Nunca é escrito de volta na página: um campo vazio mantém o salvo. |
+| Remover as chaves do YouTube salvas | Apaga os três valores. |
+
+O client secret e o refresh token são salvos criptografados, com a [chave de segredos](backups-and-updates.pt.md#a-chave-de-segredos). Eles nunca saem do site: quando o programa precisa criar, renomear ou encerrar uma transmissão, ele pede ao site, o site pede ao Google um acesso que dura cerca de uma hora, e só esse acesso vai para o programa.
+
 ## Administradores
 
 ![Os administradores](../images/pt/admin-administrators.webp)
@@ -254,4 +287,4 @@ O endereço e a string de conexão são segredos. Depois de salvos, a página s�
 - **Fazer backup agora** faz um backup na hora. **Testar conexão** envia um arquivo pequeno de teste, confere se o contêiner o lista e o apaga, sem fazer backup. **Verificar agora** baixa o zip mais recente do contêiner e confere se ele restaura: o zip e o manifesto, a verificação de integridade do SQLite no `hub.db` e o número de partidas, arquivos de estatísticas, jogadores e configurações. A mesma conferência roda depois de cada backup. Ela precisa do SQLite; com outros bancos o botão fica desativado.
 - **Backups recentes** lista as últimas 20 execuções, agendadas ou manuais, com o arquivo, o tamanho, quanto tempo levou e, para um backup que falhou, o erro. Um backup que falhou é tentado de novo 30 minutos depois. A coluna **Verificado** mostra a conferência de cada zip: **Verificado** (passe o mouse no ícone de ajuda para ver as contagens), **Verificação falhou** com o motivo, ou **Não disponível** sem SQLite. [Conferindo que cada backup restaura](backups-and-updates.pt.md#conferindo-que-cada-backup-restaura) explica.
 - Num site que não usa SQLite, a página avisa que o banco não está no zip.
-- A página mostra onde está a [chave de segredos](backups-and-updates.pt.md#a-chave-de-segredos), a chave que criptografa esses segredos e a chave da API da Steam no banco de dados, e avisa que ela não está no zip: guarde uma cópia dela à parte. Quando a chave não pode ser carregada, a página avisa em vermelho, e o log diz o motivo.
+- A página mostra onde está a [chave de segredos](backups-and-updates.pt.md#a-chave-de-segredos), a chave que criptografa esses segredos, a chave da API da Steam e as chaves do canal do YouTube no banco de dados, e avisa que ela não está no zip: guarde uma cópia dela à parte. Quando a chave não pode ser carregada, a página avisa em vermelho, e o log diz o motivo.

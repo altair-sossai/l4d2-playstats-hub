@@ -52,7 +52,7 @@ Informe ao App Service em qual porta a aplicação escuta e mantenha os dados no
 az webapp config appsettings set --resource-group playstats --name my-playstats --settings WEBSITES_PORT=8080 WEBSITES_ENABLE_APP_SERVICE_STORAGE=true Hub__DataDirectory=/home/data
 ```
 
-A chave da API da Steam, o destino do backup e o código de configuração são salvos criptografados no banco de dados, com uma chave de segredos guardada fora da pasta de dados, para que o zip de backup do site não os revele. No App Service a imagem guarda essa chave em `/home/secrets/secrets.key`, no disco persistente, e a cria na primeira vez que inicia. Para controlar a chave você mesmo, o que facilita guardar uma cópia, informe-a em vez disso como configuração do aplicativo antes da primeira inicialização, com 32 bytes aleatórios em base64:
+A chave da API da Steam, as chaves do canal do YouTube das transmissões, o destino do backup e o código de configuração são salvos criptografados no banco de dados, com uma chave de segredos guardada fora da pasta de dados, para que o zip de backup do site não os revele. No App Service a imagem guarda essa chave em `/home/secrets/secrets.key`, no disco persistente, e a cria na primeira vez que inicia. Para controlar a chave você mesmo, o que facilita guardar uma cópia, informe-a em vez disso como configuração do aplicativo antes da primeira inicialização, com 32 bytes aleatórios em base64:
 
 ```bash
 az webapp config appsettings set --resource-group playstats --name my-playstats --settings Hub__SecretsKey="$(openssl rand -base64 32)"

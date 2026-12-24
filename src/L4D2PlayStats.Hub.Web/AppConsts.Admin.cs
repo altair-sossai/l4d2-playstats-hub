@@ -25,6 +25,12 @@ public static partial class AppConsts
     public const string AntiCheatPageTab = "page";
     public const string ServersListTab = "servers";
     public const string ServersLiveTab = "live";
+    public const string ServerConnectionTab = "connection";
+    public const string ServerDetailsTab = "details";
+    public const string ServerBroadcastTab = "broadcast";
+    public const string ServerBroadcastKeyTab = "broadcast-key";
+    public const string ServerKeyTab = "key";
+    public const string ServerDeleteTab = "delete";
     public const string GameModesRulesTab = "rules";
     public const string GameModesSeenTab = "seen";
     public const string FooterLinkTextExample = "Discord";

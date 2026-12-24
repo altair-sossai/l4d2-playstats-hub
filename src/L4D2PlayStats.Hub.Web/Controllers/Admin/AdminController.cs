@@ -7,6 +7,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -108,10 +109,11 @@ public class AdminController(
         {
             Status = await adminViewService.StatusAsync(server, cancellationToken),
             Token = TempData[AppConsts.TokenTempData] as string,
+            BroadcastToken = TempData[AppConsts.BroadcastTokenTempData] as string,
             SiteUrl = adminViewService.SiteUrl(Request, site)
         };
 
-        if (model.Token != null)
+        if (model.Token != null || model.BroadcastToken != null)
             Response.Headers.CacheControl = AppConsts.SecretPageCacheControl;
 
         return View(model);
@@ -138,7 +140,45 @@ public class AdminController(
             await gameServerService.SetDescriptionAsync(id, form.Description, cancellationToken);
         }
 
-        return RedirectToAction(nameof(Server), new { id });
+        return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerDetailsTab));
+    }
+
+    [HttpPost("servers/{id:int}/broadcast")]
+    public async Task<IActionResult> SaveBroadcast(int id, ServerBroadcastForm form, CancellationToken cancellationToken)
+    {
+        // A number that is not whole does not bind and would arrive empty, which clears what was saved.
+        if (!ModelState.IsValid)
+            Error(AppConsts.ServerBroadcastValueInvalidMessage);
+        else if (await ValidAsync(form, cancellationToken))
+        {
+            var options = new ServerBroadcastOptions
+            {
+                Enabled = form.Enabled,
+                Title = form.Title,
+                Privacy = form.Privacy,
+                MinimumPlayers = form.MinimumPlayers,
+                StartAfterSeconds = form.StartAfterSeconds,
+                StopAfterSeconds = form.StopAfterSeconds,
+                DelayInSeconds = form.DelayInSeconds
+            };
+
+            await gameServerService.SetBroadcastAccountAsync(id, SteamIdParser.Parse(form.Account), cancellationToken);
+            await gameServerService.SetBroadcastOptionsAsync(id, options, cancellationToken);
+        }
+
+        return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastTab));
+    }
+
+    [HttpPost("servers/{id:int}/broadcast-key")]
+    public async Task<IActionResult> RegenerateBroadcastKey(int id, CancellationToken cancellationToken)
+    {
+        var credentials = await gameServerService.RegenerateBroadcastKeyAsync(id, cancellationToken);
+        if (credentials == null)
+            return NotFound();
+
+        TempData[AppConsts.BroadcastTokenTempData] = credentials.Token;
+
+        return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastKeyTab));
     }
 
     [HttpPost("servers/{id:int}/key")]
@@ -179,7 +219,7 @@ public class AdminController(
         if (problems.Count > 0)
             TempData[AppConsts.SettingsProblemsTempData] = problems.ToArray();
 
-        return Redirect(AdminTabs.Url(AppConsts.AdminSettingsUrl, AdminTabs.Active(tab, AppConsts.SettingsSiteTab, AppConsts.SettingsAppearanceTab, AppConsts.SettingsSeasonsTab, AppConsts.SettingsRankingTab, AppConsts.SettingsPrivacyTab)));
+        return Redirect(AdminTabs.Url(AppConsts.AdminSettingsUrl, AdminTabs.Active(tab, AppConsts.SettingsSiteTab, AppConsts.SettingsAppearanceTab, AppConsts.SettingsSeasonsTab, AppConsts.SettingsRankingTab, AppConsts.SettingsPrivacyTab, AppConsts.SettingsBroadcastsTab)));
     }
 
     [HttpGet("modules")]

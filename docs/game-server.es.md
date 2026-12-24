@@ -71,13 +71,13 @@ Ambos tienen una carpeta llamada `left4dead2` con la misma estructura que la car
 | Archivo | Qué es |
 |---|---|
 | `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` y `l4d2_admins`. |
-| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue` y `l4d2_championship_access`, que cargan los modos de partida. |
+| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue`, `l4d2_championship_access` y `l4d2_broadcast_accounts`, que cargan los modos de partida. |
 | `addons/sourcemod/scripting/` | Sus fuentes, solo para compilar. |
 | `addons/sourcemod/translations/` | Los textos del chat. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | Las armas y skins del plugin de skins. |
 | `cfg/playstats.cfg` | Tus ajustes. Lo editas en el siguiente paso. |
 
-Los seis plugins de `optional/` solo se cargan con un modo de partida (paso 5), que es donde los servidores con Competitive Rework ya los guardan. Para que el sitio vea el servidor mientras no se juega ninguna partida, el paso 4 también carga `l4d2_playstats_sync` desde `cfg/server.cfg`.
+Los siete plugins de `optional/` solo se cargan con un modo de partida (paso 5), que es donde los servidores con Competitive Rework ya los guardan. Para que el sitio vea el servidor mientras no se juega ninguna partida, el paso 4 también carga `l4d2_playstats_sync` desde `cfg/server.cfg`.
 
 `l4d2_playstats_sync.smx` es el único que todo servidor necesita. Borra el `.smx` de los plugins que no quieras:
 
@@ -93,6 +93,7 @@ Los seis plugins de `optional/` solo se cargan con un modo de partida (paso 5), 
 | `l4d2_shared_queue` | Mantiene una sola cola de jugadores para todos los servidores de juego del sitio, con las reglas de `l4d2_queue`: los ganadores se quedan al principio y los perdedores van al final, también cuando cambian de servidor. Cárgalo en lugar de `l4d2_queue`, nunca los dos. | Cola compartida |
 | `l4d2_admins` | Da a los administradores elegidos en el sitio sus flags de SourceMod en el servidor, en lugar de `admins_simple.ini`. | Administradores de los servidores |
 | `l4d2_championship_access` | Durante un partido de campeonato, expulsa del servidor del partido a quien no es jugador de los dos equipos ni del equipo del campeonato. | Campeonatos |
+| `l4d2_broadcast_accounts` | Les dice a los otros plugins qué cuenta de Steam transmite las partidas del servidor desde dentro del juego, la elegida en la página del servidor en el sitio, para que la cola y el conteo de los espectadores que esperan la dejen fuera. Mantiene esa cuenta entre los espectadores y la desconecta cuando no queda ningún jugador en el servidor. Solo para un servidor con cuenta de transmisión. | Ninguno |
 
 ## Paso 4: define la dirección y el token
 
@@ -105,7 +106,7 @@ Los seis plugins de `optional/` solo se cargan con un modo de partida (paso 5), 
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los diez plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
+Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los once plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
 
 `cfg/playstats.cfg` también activa `sm_stats_writestats 1`, que hace que `l4d2_playstats` escriba los archivos de estadísticas. Su valor por defecto es `0`, y los modos de partida ZoneMod de Competitive Rework no lo cambian. Si tus modos de partida ya lo definen con `confogl_addcvar`, borra esa línea de `cfg/playstats.cfg`.
 
@@ -129,6 +130,8 @@ sm plugins load l4d2_admins.smx
 Con el módulo Cola compartida, cambia también `sm plugins load optional/l4d2_queue.smx` en el `shared_plugins.cfg` de tus modos de partida por `sm plugins load optional/l4d2_shared_queue.smx`, y los ajustes `l4d2_queue_*` por los `l4d2_shared_queue_*` con el mismo valor. Los dos plugins de cola nunca deben cargarse juntos, y todos los servidores deben usar el mismo `l4d2_shared_queue_disconnect_timeout`.
 
 Con el módulo Campeonatos, cuando un campeonato debe reservar el servidor de sus partidos a los jugadores de los dos equipos y a su equipo (**Solo los participantes pueden entrar al servidor** en su pestaña Servidor), añade también `sm plugins load optional/l4d2_championship_access.smx` a `cfg/sharedplugins.cfg`. No tiene ajustes propios. Consulta [Cómo funcionan las reglas](manual/championships.es.md#cómo-funcionan-las-reglas).
+
+Cuando el servidor tiene una cuenta de transmisión (**Cuenta de transmisión (opcional)** en la página del servidor, consulta [La página de un servidor](manual/administration.es.md#la-página-de-un-servidor)), añade también `sm plugins load optional/l4d2_broadcast_accounts.smx`, antes de la línea de `l4d2_shared_queue`. Lee la cuenta del sitio y les dice a los otros plugins qué jugador es: `l4d2_shared_queue` la deja fuera de la cola y de los equipos, y `l4d2_server_redirect` no la cuenta como espectador que espera. Su único ajuste es `l4d2_broadcast_alone_timeout`, en `cfg/playstats.cfg`: los segundos que la cuenta se queda sola en el servidor antes de ser desconectada (600 por defecto, 0 nunca).
 
 Luego reinicia el servidor de juego.
 

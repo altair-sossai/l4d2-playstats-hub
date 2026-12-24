@@ -87,14 +87,34 @@ Después de **Guardar**, la página del servidor nuevo muestra el token una sola
 
 ![La página de un servidor de juego](../images/es/admin-server.webp)
 
-| Bloque | Qué tiene |
+| Pestaña | Qué tiene |
 |---|---|
-| Cómo conectar este servidor | La descarga de los plugins, las dos líneas para `cfg/playstats.cfg` (con `exec playstats.cfg` en `cfg/server.cfg`), las líneas `sm plugins load` para `cfg/sharedplugins.cfg` y qué hacer después. Después de la primera vez, la parte de la clave del token se muestra como `TU-CLAVE`, porque el sitio no la guarda. |
-| Estado | El [estado de la conexión](first-run.es.md#el-estado-de-la-conexión) y la lista de verificación, actualizados cada 3 segundos, y el último nombre de host, mapa, configuración y versión de SourceMod que informó el servidor. |
+| Conexión | **Cómo conectar este servidor**: la descarga de los plugins, las dos líneas para `cfg/playstats.cfg` (con `exec playstats.cfg` en `cfg/server.cfg`), las líneas `sm plugins load` para `cfg/sharedplugins.cfg` y qué hacer después. Después de la primera vez, la parte de la clave del token se muestra como `TU-CLAVE`, porque el sitio no la guarda. Debajo, **Estado**: el [estado de la conexión](first-run.es.md#el-estado-de-la-conexión) y la lista de verificación, actualizados cada 3 segundos, y el último nombre de host, mapa, configuración y versión de SourceMod que informó el servidor. |
 | Detalles | El nombre, las dos direcciones, la descripción, **Activado** y el identificador, con **Guardar** debajo del panel. Un servidor desactivado no se muestra en la página del servidor en vivo, y el sitio rechaza lo que envía. |
-| Clave | **Generar una nueva clave** crea un token nuevo y lo muestra una sola vez. El servidor de juego queda desconectado hasta que su configuración tenga el token nuevo. **Eliminar** borra un servidor que nunca envió un archivo de estadísticas; un servidor con archivos solo se puede desactivar. |
+| Transmisión | La cuenta de transmisión del servidor y lo que hace el programa que transmite sus partidas, con su propio **Guardar**. Ver abajo. |
+| Clave de transmisión | **Generar una clave de transmisión** crea el token del programa que transmite las partidas de este servidor y lo muestra una sola vez, en esta pestaña. Ver abajo. |
+| Clave | **Generar una nueva clave** crea un token nuevo y lo muestra una sola vez, en la pestaña Conexión. El servidor de juego queda desconectado hasta que su configuración tenga el token nuevo. |
+| Eliminar | **Eliminar** borra un servidor que nunca envió un archivo de estadísticas; un servidor con archivos solo se puede desactivar. |
 
 El identificador se crea a partir del nombre cuando se crea el servidor y nunca cambia. Cambiarle el nombre a un servidor no cambia su token.
+
+En la pestaña Transmisión, **Cuenta de transmisión (opcional)** recibe el SteamID o el enlace del perfil de la cuenta de Steam que transmite las partidas de este servidor desde dentro del juego: una cuenta espectadora usada solo para eso, por ejemplo con el proyecto separado L4D2 Match Stream. Vacío significa que el servidor no tiene cuenta de transmisión. En este servidor, el sitio y los plugins tratan la cuenta como si no fuera un jugador: se queda como espectadora, queda fuera de la cola, no aparece entre los espectadores de la página del servidor en vivo ni en la respuesta de la [API pública](../public-api.es.md) para el servidor, no cuenta entre los espectadores que esperan una plaza y, durante un partido de campeonato que reserva el servidor a los participantes, puede entrar, como el equipo del campeonato. Lo que ocurre dentro del juego (la cola y los espectadores que esperan) necesita el plugin `l4d2_broadcast_accounts` en el servidor de juego (consulta [la guía de los plugins](../../plugins/README.es.md#los-plugins)).
+
+El resto de la pestaña es para el programa que transmite las partidas de este servidor, como L4D2 Match Stream. El sitio guarda estos valores y el programa los lee cada minuto, así que ninguno se configura en la máquina que transmite:
+
+| Campo | Vacío usa | Qué hace |
+|---|---|---|
+| Transmitir las partidas de este servidor | Desactivado | Mientras está activado, el programa entra en el servidor y sale al aire cuando empieza una partida. Desactivarlo durante una transmisión la termina, como cuando la partida acaba. |
+| Título de la transmisión (opcional) | `{campaign} {score} \| {server}` | El título en YouTube: `{campaign}` se convierte en el nombre de la campaña, `{score}` en el marcador, `{server}` en el nombre del servidor y `{date}` en el día y la hora en que empezó la transmisión. Hasta 100 caracteres. |
+| Quién puede ver la transmisión | Pública | **Pública** muestra la transmisión en el canal, **No listada** la deja para quien tiene el enlace, y **Privada** para el dueño del canal. |
+| Jugadores necesarios para transmitir (opcional) | 4 | Cuántos jugadores, supervivientes e infectados juntos, necesita el servidor para que empiece una transmisión. De 1 a 30. |
+| Segundos antes de que empiece la transmisión (opcional) | 30 | Cuánto tiempo debe tener el servidor esos jugadores antes de que el programa entre en él. De 0 a 600. |
+| Segundos antes de que termine la transmisión (opcional) | 300 | Cuánto tiempo debe estar el servidor sin esos jugadores antes de que termine la transmisión, para que una pausa o un cambio de mapa no la termine. De 30 a 3600. |
+| Retraso de la transmisión, en segundos (opcional) | 60 | Cuánto tiempo detrás del juego lo muestra la transmisión, para que nadie que la vea pueda decirle a un equipo dónde está el otro. De 60 a 900. No es el retraso de la página en vivo, que la pestaña **Página del servidor en vivo** de los servidores de juego define para todos los servidores. |
+
+**Guardar** guarda la cuenta y estos valores juntos: un texto que no es una cuenta de Steam, o un valor fuera de su rango, se rechaza y no se guarda nada. Ninguno de estos valores está en la [API pública](../public-api.es.md).
+
+El programa entra en el sitio con la **clave de transmisión** del servidor, generada en la pestaña Clave de transmisión. El token se muestra una sola vez y va en los ajustes del programa (`Stream__Hub__Key` en L4D2 Match Stream). No es la clave del servidor de juego: solo lee los valores de arriba (`GET /api/broadcast/settings`) y le pide al sitio el acceso al canal de YouTube (`POST /api/broadcast/youtube-token`, consulta [Transmisiones](#transmisiones)), y la clave del servidor de juego no hace ninguna de las dos cosas. Una nueva clave de transmisión detiene el programa hasta que sus ajustes tengan el token nuevo.
 
 ## Módulos
 
@@ -186,6 +206,19 @@ Los puntos se aplican a todas las temporadas de inmediato, incluidas las pasadas
 
 Este ajuste solo afecta al sitio. El plugin `l4d2_gameinfo_sync` sigue anunciando las cuentas relacionadas en el chat del juego mientras `gameinfo_related_accounts_chat` esté en `1`; ponlo en `0` en `cfg/playstats.cfg` para sacarlas también del chat. Los administradores siempre ven las conexiones en [Moderación > Conexiones de jugadores](moderation.es.md#conexiones-de-jugadores).
 
+### Transmisiones
+
+Las claves del canal de YouTube al que se transmiten las partidas, para el programa que las transmite (consulta [La página de un servidor](#la-página-de-un-servidor)). Vienen de un proyecto de Google Cloud; la [guía de L4D2 Match Stream](https://github.com/altair-sossai/l4d2-match-stream/blob/main/README.es.md#3-youtube) muestra cómo crearlas. Un canal sirve a todos los servidores de juego.
+
+| Ajuste | Qué hace |
+|---|---|
+| Client ID | El client ID del cliente de OAuth del proyecto de Google Cloud. Un campo vacío mantiene el guardado. |
+| Client secret | El client secret de ese cliente. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |
+| Refresh token | El refresh token del canal. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |
+| Quitar las claves de YouTube guardadas | Borra los tres valores. |
+
+El client secret y el refresh token se guardan cifrados, con la [clave de secretos](backups-and-updates.es.md#la-clave-de-secretos). Nunca salen del sitio: cuando el programa tiene que crear, renombrar o terminar una transmisión, se lo pide al sitio, el sitio le pide a Google un acceso que dura cerca de una hora, y solo ese acceso va al programa.
+
 ## Administradores
 
 ![Los administradores](../images/es/admin-administrators.webp)
@@ -254,4 +287,4 @@ La dirección y la cadena de conexión son secretos. Una vez guardadas, la pági
 - **Hacer una copia ahora** hace una copia en el momento. **Probar la conexión** sube un archivo pequeño de prueba, comprueba que el contenedor lo lista y lo borra, sin hacer una copia. **Verificar ahora** descarga el zip más reciente del contenedor y comprueba que se restaura: el zip y su manifiesto, la comprobación de integridad de SQLite en `hub.db` y el número de partidas, archivos de estadísticas, jugadores y ajustes. La misma comprobación se ejecuta después de cada copia. Necesita SQLite; con otras bases de datos el botón está desactivado.
 - **Copias recientes** lista las últimas 20 ejecuciones, programadas o manuales, con el archivo, su tamaño, cuánto tardó y, para una copia que falló, el error. Una copia que falló se intenta otra vez 30 minutos después. La columna **Verificada** muestra la comprobación de cada zip: **Verificada** (pasa el ratón sobre el icono de ayuda para ver los recuentos), **Verificación fallida** con el motivo, o **No disponible** sin SQLite. [Comprobar que cada copia se restaura](backups-and-updates.es.md#comprobar-que-cada-copia-se-restaura) lo explica.
 - En un sitio que no usa SQLite, la página avisa que la base de datos no está en el zip.
-- La página muestra dónde está la [clave de secretos](backups-and-updates.es.md#la-clave-de-secretos), la clave que cifra estos secretos y la clave de la API de Steam en la base de datos, y avisa que no está en el zip: guarda una copia de ella aparte. Cuando la clave no se puede cargar, la página lo avisa en rojo, y el registro dice por qué.
+- La página muestra dónde está la [clave de secretos](backups-and-updates.es.md#la-clave-de-secretos), la clave que cifra estos secretos, la clave de la API de Steam y las claves del canal de YouTube en la base de datos, y avisa que no está en el zip: guarda una copia de ella aparte. Cuando la clave no se puede cargar, la página lo avisa en rojo, y el registro dice por qué.

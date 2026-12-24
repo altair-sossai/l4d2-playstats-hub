@@ -305,7 +305,8 @@ public sealed class SecretSettingsTests : IDisposable
         CollectionAssert.AreEquivalent(new[] { "SteamApiKey" }, SecretProperties.Of(typeof(SiteSettings)).ToList());
         CollectionAssert.AreEquivalent(new[] { "ContainerUrl", "ConnectionString" }, SecretProperties.Of(typeof(BackupSettings)).ToList());
         CollectionAssert.AreEquivalent(new[] { "Token" }, SecretProperties.Of(typeof(SetupSettings)).ToList());
-        CollectionAssert.AreEquivalent(new[] { typeof(SiteSettings), typeof(BackupSettings), typeof(SetupSettings) }, SecretProperties.SettingTypes().ToList());
+        CollectionAssert.AreEquivalent(new[] { "YouTubeClientSecret", "YouTubeRefreshToken" }, SecretProperties.Of(typeof(BroadcastSettings)).ToList());
+        CollectionAssert.AreEquivalent(new[] { typeof(SiteSettings), typeof(BackupSettings), typeof(SetupSettings), typeof(BroadcastSettings) }, SecretProperties.SettingTypes().ToList());
     }
 
     private static SecretsKey Key()

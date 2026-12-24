@@ -2046,6 +2046,35 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
+                    b.Property<long?>("BroadcastCommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BroadcastDelayInSeconds")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("BroadcastEnabled")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BroadcastKeyHash")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("BroadcastMinimumPlayers")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BroadcastPrivacy")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BroadcastStartAfterSeconds")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BroadcastStopAfterSeconds")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("BroadcastTitle")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");
 

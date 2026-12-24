@@ -153,7 +153,7 @@ docker compose start hub
 
 ## The secrets key
 
-The Steam API key, the address or connection string of the backup destination and the setup code are saved in the database encrypted, with the key in `/secrets/secrets.key`. The site creates that file the first time it starts, with 32 random bytes, readable only by the `app` user. It is in its own volume so that the data volume, its copies and the backup zip of the site do not reveal those secrets.
+The Steam API key, the keys of the YouTube channel of the broadcasts, the address or connection string of the backup destination and the setup code are saved in the database encrypted, with the key in `/secrets/secrets.key`. The site creates that file the first time it starts, with 32 random bytes, readable only by the `app` user. It is in its own volume so that the data volume, its copies and the backup zip of the site do not reveal those secrets.
 
 The automatic backup to Azure Storage does not include the key. Keep a copy of it in a safe place:
 
@@ -161,7 +161,7 @@ The automatic backup to Azure Storage does not include the key. Keep a copy of i
 docker compose exec hub cat /secrets/secrets.key
 ```
 
-To move the site to another machine with a zip of the automatic backup, put the key in the `hub-secrets` volume of the new machine before you start it: restore the second file as shown in [Backup](#backup), or write the key you copied into `/secrets/secrets.key`. Without the original key the site still starts and all the data is there, but the secrets saved in the settings are empty: the log says so, and you type the Steam API key and the backup destination again in the administration area.
+To move the site to another machine with a zip of the automatic backup, put the key in the `hub-secrets` volume of the new machine before you start it: restore the second file as shown in [Backup](#backup), or write the key you copied into `/secrets/secrets.key`. Without the original key the site still starts and all the data is there, but the secrets saved in the settings are empty: the log says so, and you type the Steam API key, the keys of the YouTube channel and the backup destination again in the administration area.
 
 Instead of the volume you can give the key in the `Hub__SecretsKey` variable, 32 random bytes in base64 (`openssl rand -base64 32`), or point `Hub__SecretsKeyFile` to a Docker secret, such as `/run/secrets/hub_secrets_key`.
 

@@ -35,7 +35,7 @@ Como todo arquivo de estatísticas é guardado, o banco basta para montar de nov
 
 ## A chave de segredos
 
-A chave da API da Steam, o endereço ou a string de conexão do destino do backup e o código de configuração são salvos criptografados no banco de dados, com AES-256-GCM. A chave que os descriptografa é um arquivo guardado fora da pasta de dados:
+A chave da API da Steam, as chaves do canal do YouTube das transmissões, o endereço ou a string de conexão do destino do backup e o código de configuração são salvos criptografados no banco de dados, com AES-256-GCM. A chave que os descriptografa é um arquivo guardado fora da pasta de dados:
 
 | Instalação | Chave de segredos |
 |---|---|

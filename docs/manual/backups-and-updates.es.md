@@ -35,7 +35,7 @@ Como se guarda cada archivo de estadísticas, la base de datos alcanza para reco
 
 ## La clave de secretos
 
-La clave de la API de Steam, la dirección o la cadena de conexión del destino de la copia de seguridad y el código de configuración se guardan cifrados en la base de datos, con AES-256-GCM. La clave que los descifra es un archivo guardado fuera de la carpeta de datos:
+La clave de la API de Steam, las claves del canal de YouTube de las transmisiones, la dirección o la cadena de conexión del destino de la copia de seguridad y el código de configuración se guardan cifrados en la base de datos, con AES-256-GCM. La clave que los descifra es un archivo guardado fuera de la carpeta de datos:
 
 | Instalación | Clave de secretos |
 |---|---|

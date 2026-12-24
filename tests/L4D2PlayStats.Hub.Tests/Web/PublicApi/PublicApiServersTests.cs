@@ -4,6 +4,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models.Events;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -73,6 +74,34 @@ public class PublicApiServersTests
         Assert.AreEqual(0.62m, live.GetProperty("round").GetProperty("tankPercent").GetDecimal());
         Assert.AreEqual(172, live.GetProperty("scoreboard").GetProperty("difference").GetInt32());
         Assert.AreEqual("Competitive #1", live.GetProperty("server").GetProperty("name").GetString());
+    }
+
+    [TestMethod]
+    public async Task TheSnapshotOfAServerDoesNotCarryWhatWasSetForItsBroadcast()
+    {
+        using var factory = new LiveWebFactory();
+        using var client = factory.Client();
+
+        var credentials = await StartAsync(factory);
+
+        var options = new ServerBroadcastOptions
+        {
+            Enabled = true,
+            Title = "{campaign}",
+            Privacy = BroadcastPrivacy.Unlisted,
+            MinimumPlayers = 8,
+            StartAfterSeconds = 10,
+            StopAfterSeconds = 60,
+            DelayInSeconds = 120
+        };
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
+
+        var live = await JsonAsync(client, "/api/v1/servers/test-server");
+        var servers = await JsonAsync(client, "/api/v1/servers");
+
+        Assert.IsFalse(live.TryGetProperty("broadcast", out _));
+        Assert.IsFalse(servers[0].TryGetProperty("broadcast", out _));
     }
 
     [TestMethod]

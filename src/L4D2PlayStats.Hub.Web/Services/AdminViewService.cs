@@ -37,6 +37,7 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
             Season = await settingsService.GetAsync<SeasonSettings>(cancellationToken),
             Ranking = await settingsService.GetAsync<RankingSettings>(cancellationToken),
             Privacy = await settingsService.GetAsync<PrivacySettings>(cancellationToken),
+            Broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken),
             TimeZones = [.. TimeZoneInfo.GetSystemTimeZones().Select(zone => zone.Id).OrderBy(id => id)]
         };
     }
@@ -79,6 +80,7 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
         await settingsService.SaveAsync(season, cancellationToken);
         await settingsService.SaveAsync(model.Ranking, cancellationToken);
         await settingsService.SaveAsync(Privacy(model.Privacy), cancellationToken);
+        await settingsService.SaveAsync(await BroadcastAsync(model, cancellationToken), cancellationToken);
 
         var logoProblem = await SaveLogoAsync(model, cancellationToken);
 
@@ -91,6 +93,25 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
     public string SiteUrl(HttpRequest request, SiteSettings site)
     {
         return string.IsNullOrEmpty(site.PublicUrl) ? $"{request.Scheme}://{request.Host}" : site.PublicUrl;
+    }
+
+    private async Task<BroadcastSettings> BroadcastAsync(SettingsViewModel model, CancellationToken cancellationToken)
+    {
+        if (model.RemoveYouTubeKeys)
+            return new BroadcastSettings();
+
+        var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);
+
+        if (!string.IsNullOrWhiteSpace(model.Broadcast.YouTubeClientId))
+            broadcast.YouTubeClientId = model.Broadcast.YouTubeClientId.Trim();
+
+        if (!string.IsNullOrWhiteSpace(model.Broadcast.YouTubeClientSecret))
+            broadcast.YouTubeClientSecret = model.Broadcast.YouTubeClientSecret.Trim();
+
+        if (!string.IsNullOrWhiteSpace(model.Broadcast.YouTubeRefreshToken))
+            broadcast.YouTubeRefreshToken = model.Broadcast.YouTubeRefreshToken.Trim();
+
+        return broadcast;
     }
 
     private async Task<string?> SaveLogoAsync(SettingsViewModel model, CancellationToken cancellationToken)

@@ -49,7 +49,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Shared queue](#shared-queue) | One queue of players for every game server. | Off | | `l4d2_shared_queue`, instead of `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The ten plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The eleven plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 

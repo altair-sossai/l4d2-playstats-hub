@@ -8,7 +8,6 @@
 #define SYNC_COMMAND "sm_playstats_admins_sync"
 #define CACHE_FILE "data/l4d2_admins_%d.txt"
 #define CACHE_ROOT "Administrators"
-#define HOSTPORT_CVAR "hostport"
 #define REFRESH_INTERVAL 300.0
 #define STEAM_ID_LENGTH 32
 #define NAME_LENGTH 128
@@ -190,17 +189,10 @@ void Grant(Administrator administrator)
         admin.ImmunityLevel = administrator.immunity;
 }
 
-void CachePath(char[] path, int maxlength)
-{
-    ConVar hostport = FindConVar(HOSTPORT_CVAR);
-
-    BuildPath(Path_SM, path, maxlength, CACHE_FILE, hostport == null ? 0 : hostport.IntValue);
-}
-
 bool LoadCache()
 {
     char path[PLATFORM_MAX_PATH];
-    CachePath(path, sizeof(path));
+    PlayStatsHub_BuildCachePath(path, sizeof(path), CACHE_FILE);
 
     if (!FileExists(path))
         return false;
@@ -241,7 +233,7 @@ bool LoadCache()
 void SaveCache()
 {
     char path[PLATFORM_MAX_PATH];
-    CachePath(path, sizeof(path));
+    PlayStatsHub_BuildCachePath(path, sizeof(path), CACHE_FILE);
 
     KeyValues cache = new KeyValues(CACHE_ROOT);
     cache.SetEscapeSequences(true);
