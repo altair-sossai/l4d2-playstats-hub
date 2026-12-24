@@ -19,6 +19,7 @@ public static partial class AppConsts
     public const string SettingsSeasonsTab = "seasons";
     public const string SettingsRankingTab = "ranking";
     public const string SettingsPrivacyTab = "privacy";
+    public const string SettingsBroadcastsTab = "broadcasts";
     public const string BackupStatusTab = "status";
     public const string BackupStorageTab = "storage";
     public const string AntiCheatPlayersTab = "players";

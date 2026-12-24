@@ -18,7 +18,6 @@ public static partial class AppConsts
     public const string ProxyBufferingDisabled = "no";
     public const string ServersUrl = "/servers";
     public const string ServersApiUrl = "/api/servers";
-    public const string BroadcastAccountsApiRoute = "api/broadcast-accounts";
     public const string ChatBansUrl = "/admin/chat-bans";
     public const string SiteChatAdminUrl = "/admin/site-chat";
     public const string SiteChatMessagesTab = "messages";
