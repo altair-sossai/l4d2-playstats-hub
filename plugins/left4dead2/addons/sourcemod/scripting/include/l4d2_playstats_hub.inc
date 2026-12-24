@@ -338,3 +338,20 @@ stock PlayStatsHubResult PlayStatsHub_ReadHeartbeat(HTTPResponse response)
 
     return PlayStatsHubResult_UnexpectedAnswer;
 }
+
+stock AdminId PlayStatsHub_FindOrCreateAdmin(const char[] steamId, const char[] name)
+{
+    AdminId admin = FindAdminByIdentity(AUTHMETHOD_STEAM, steamId);
+
+    if (admin != INVALID_ADMIN_ID)
+        return admin;
+
+    admin = CreateAdmin(name);
+
+    if (admin.BindIdentity(AUTHMETHOD_STEAM, steamId))
+        return admin;
+
+    RemoveAdmin(admin);
+
+    return INVALID_ADMIN_ID;
+}

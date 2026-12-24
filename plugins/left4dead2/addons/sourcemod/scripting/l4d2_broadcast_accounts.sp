@@ -26,7 +26,7 @@ public Plugin myinfo =
     name        = "L4D2 - Broadcast accounts",
     author      = "Altair Sossai",
     description = "Tells the other plugins which Steam account broadcasts the matches of this server, as chosen on L4D2 PlayStats Hub, protects it from kicks, bans and kick votes, keeps it among the spectators and disconnects it from a server with no players",
-    version     = "1.2.0",
+    version     = "1.2.1",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -269,18 +269,12 @@ void Refresh_Response(HTTPResponse response, any value)
 
 void Protect(const char[] steamId)
 {
-    AdminId admin = FindAdminByIdentity(AUTHMETHOD_STEAM, steamId);
+    AdminId admin = PlayStatsHub_FindOrCreateAdmin(steamId, ADMIN_NAME);
 
     if (admin == INVALID_ADMIN_ID)
     {
-        admin = CreateAdmin(ADMIN_NAME);
-
-        if (!admin.BindIdentity(AUTHMETHOD_STEAM, steamId))
-        {
-            RemoveAdmin(admin);
-            LogError("Could not protect the broadcast account %s from kicks and bans", steamId);
-            return;
-        }
+        LogError("Could not protect the broadcast account %s from kicks and bans", steamId);
+        return;
     }
 
     if (admin.ImmunityLevel < ADMIN_IMMUNITY)
