@@ -92,7 +92,10 @@ public class PublicApiServersTests
             MinimumPlayers = 8,
             StartAfterSeconds = 10,
             StopAfterSeconds = 60,
-            DelayInSeconds = 120
+            DelayInSeconds = 120,
+            VideoQuality = BroadcastVideoQuality.Hd720,
+            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
+            VideoBitrateInKbps = 5000
         };
 
         await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));

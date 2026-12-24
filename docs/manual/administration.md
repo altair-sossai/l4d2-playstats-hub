@@ -111,6 +111,9 @@ The rest of the tab is for the program that broadcasts the matches of this serve
 | Seconds before the broadcast starts (optional) | 30 | How long the server must have those players before the program joins it. From 0 to 600. |
 | Seconds before the broadcast ends (optional) | 300 | How long the server must be without those players before the broadcast ends, so that a pause or a change of map does not end it. From 30 to 3600. |
 | Delay of the broadcast, in seconds (optional) | 60 | How far behind the game the broadcast shows it, so that nobody watching it can tell a team where the other team is. From 60 to 900. It is not the delay of the live page, which the **Live server page** tab of the game servers sets for every server. |
+| Video quality of the broadcast | 1080p | The size of the video of the broadcast: **720p** (1280x720) or **1080p** (1920x1080). |
+| Frames per second of the broadcast | 60 | How many frames the video of the broadcast has each second: **30** or **60**. |
+| Video bitrate of the broadcast, in kbps (optional) | Automatic | How much data the video of the broadcast uses each second. From 2000 to 20000. Empty uses the bitrate of the quality and the frames per second chosen: 4000 for 720p at 30, 6000 for 720p at 60, 8000 for 1080p at 30 and 12000 for 1080p at 60. |
 
 **Save** saves the account and these values together: a text that is not a Steam account, or a value outside its range, is refused and nothing is saved. None of these values is in the [public API](../public-api.md).
 

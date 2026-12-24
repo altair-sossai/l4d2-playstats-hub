@@ -1,5 +1,6 @@
 @model ServerViewModel
 @using L4D2PlayStats.Hub.Core.Modules.Servers.Enums
+@using L4D2PlayStats.Hub.Core.Modules.Servers.Helpers
 @{
     var server = Model.Status.Server;
     ViewData["Title"] = server.Name;
@@ -142,10 +143,35 @@
                                 <input class="form-control" id="BroadcastStopAfterSeconds" name="stopAfterSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStopAfterInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStopAfterInSeconds" value="@server.BroadcastStopAfterSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStopAfterInSeconds">
                                 <p class="help-block">@L["How long the server must be without those players before the broadcast ends, from {0} to {1} seconds, so that a pause or a change of map does not end it. Empty uses {2}.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStopAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStopAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStopAfterInSeconds]</p>
                             </div>
-                            <div class="form-group" style="margin-bottom: 0">
+                            <div class="form-group">
                                 <label for="BroadcastDelayInSeconds">@L["Delay of the broadcast, in seconds (optional)"]</label>
                                 <input class="form-control" id="BroadcastDelayInSeconds" name="delayInSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds" value="@server.BroadcastDelayInSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultDelayInSeconds">
-                                <p class="help-block" style="margin-bottom: 0">@L["How far behind the game the broadcast shows it, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty uses {2}. It is not the delay of the live page.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultDelayInSeconds]</p>
+                                <p class="help-block">@L["How far behind the game the broadcast shows it, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty uses {2}. It is not the delay of the live page.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultDelayInSeconds]</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastVideoQuality">@L["Video quality of the broadcast"]</label>
+                                <select class="form-control" id="BroadcastVideoQuality" name="videoQuality">
+                                    <option value="" selected="@(server.BroadcastVideoQuality == null)">@L["Default ({0})", $"{BroadcastVideo.Height(null)}p"]</option>
+                                    @foreach (var quality in Enum.GetValues<BroadcastVideoQuality>())
+                                    {
+                                        <option value="@quality" selected="@(server.BroadcastVideoQuality == quality)">@(BroadcastVideo.Height(quality))p (@(BroadcastVideo.Width(quality))x@(BroadcastVideo.Height(quality)))</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="BroadcastFramesPerSecond">@L["Frames per second of the broadcast"]</label>
+                                <select class="form-control" id="BroadcastFramesPerSecond" name="framesPerSecond">
+                                    <option value="" selected="@(server.BroadcastFramesPerSecond == null)">@L["Default ({0})", BroadcastVideo.FramesPerSecond(null)]</option>
+                                    @foreach (var framesPerSecond in Enum.GetValues<BroadcastFramesPerSecond>())
+                                    {
+                                        <option value="@framesPerSecond" selected="@(server.BroadcastFramesPerSecond == framesPerSecond)">@BroadcastVideo.FramesPerSecond(framesPerSecond)</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0">
+                                <label for="BroadcastVideoBitrateInKbps">@L["Video bitrate of the broadcast, in kbps (optional)"]</label>
+                                <input class="form-control" id="BroadcastVideoBitrateInKbps" name="videoBitrateInKbps" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinVideoBitrateInKbps" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxVideoBitrateInKbps" value="@server.BroadcastVideoBitrateInKbps">
+                                <p class="help-block" style="margin-bottom: 0">@L["How much data the video of the broadcast uses each second, from {0} to {1} kbps. Empty uses the bitrate of the quality and the frames per second chosen: {2} for 720p at 30, {3} for 720p at 60, {4} for 1080p at 30 and {5} for 1080p at 60.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinVideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxVideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastHd720Fps30VideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastHd720Fps60VideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps]</p>
                             </div>
                         </div>
                     </div>

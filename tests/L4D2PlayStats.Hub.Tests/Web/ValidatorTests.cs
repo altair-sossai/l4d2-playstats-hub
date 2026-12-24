@@ -1,6 +1,7 @@
 using System.Text.Json;
 using FluentValidation;
 using L4D2PlayStats.Hub.Core.Modules.GameModes;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Settings;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Admin;
@@ -117,6 +118,26 @@ public class ValidatorTests
     }
 
     [TestMethod]
+    [DataRow(null, null, null, null)]
+    [DataRow(BroadcastVideoQuality.Hd720, BroadcastFramesPerSecond.Fps30, 2000, null)]
+    [DataRow(BroadcastVideoQuality.FullHd1080, BroadcastFramesPerSecond.Fps60, 20000, null)]
+    [DataRow((BroadcastVideoQuality)2, null, null, WebConsts.ServerBroadcastValueInvalidMessage)]
+    [DataRow(null, (BroadcastFramesPerSecond)2, null, WebConsts.ServerBroadcastValueInvalidMessage)]
+    [DataRow(null, null, 1999, WebConsts.ServerBroadcastVideoBitrateInvalidMessage)]
+    [DataRow(null, null, 20001, WebConsts.ServerBroadcastVideoBitrateInvalidMessage)]
+    public void TheBroadcastOfAServerTakesAVideoQualityAFrameRateAndABitrateWithinItsLimits(BroadcastVideoQuality? videoQuality, BroadcastFramesPerSecond? framesPerSecond, int? videoBitrateInKbps, string? expected)
+    {
+        var form = new ServerBroadcastForm
+        {
+            VideoQuality = videoQuality,
+            FramesPerSecond = framesPerSecond,
+            VideoBitrateInKbps = videoBitrateInKbps
+        };
+
+        Assert.AreEqual(expected, Error(new ServerBroadcastFormValidator(), form));
+    }
+
+    [TestMethod]
     public void TheTitleOfTheBroadcastOfAServerHasAtMostAHundredCharacters()
     {
         var validator = new ServerBroadcastFormValidator();
@@ -222,7 +243,8 @@ public class ValidatorTests
             WebConsts.CampaignRequiredMessage, WebConsts.ServerInUseMessage, WebConsts.LastAdministratorMessage, WebConsts.InvalidRemoteCommandMessage,
             WebConsts.AntiCheatModeInvalidMessage, WebConsts.SkinPriceInvalidMessage, WebConsts.SkinRequiredMessage, WebConsts.PunishmentPointsInvalidMessage,
             WebConsts.ForcedNameInvalidNameMessage, WebConsts.SkinSettingsInvalidUrl, WebConsts.PunishmentReasonRequiredMessage, WebConsts.PunishmentDateInvalidMessage,
-            WebConsts.PunishmentMatchInvalidMessage, WebConsts.PunishmentNotFoundMessage, WebConsts.ServerBroadcastDelayInvalidMessage
+            WebConsts.PunishmentMatchInvalidMessage, WebConsts.PunishmentNotFoundMessage, WebConsts.ServerBroadcastDelayInvalidMessage,
+            WebConsts.ServerBroadcastValueInvalidMessage, WebConsts.ServerBroadcastVideoBitrateInvalidMessage
         ];
 
         var missing = messages.Where(message => !translations.ContainsKey(message)).ToList();

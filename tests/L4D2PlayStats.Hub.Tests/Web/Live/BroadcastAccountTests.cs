@@ -243,7 +243,10 @@ public class BroadcastAccountTests
             MinimumPlayers = null,
             StartAfterSeconds = null,
             StopAfterSeconds = null,
-            DelayInSeconds = delayInSeconds
+            DelayInSeconds = delayInSeconds,
+            VideoQuality = null,
+            FramesPerSecond = null,
+            VideoBitrateInKbps = null
         };
     }
 

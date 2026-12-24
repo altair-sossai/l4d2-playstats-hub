@@ -1,5 +1,6 @@
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Helpers;
 using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
 namespace L4D2PlayStats.Hub.Web.Models.Servers;
@@ -14,4 +15,8 @@ public class BroadcastSettingsResult(GameServer server)
     public int StartAfterSeconds { get; } = server.BroadcastStartAfterSeconds ?? CoreConsts.GameServerBroadcastDefaultStartAfterInSeconds;
     public int StopAfterSeconds { get; } = server.BroadcastStopAfterSeconds ?? CoreConsts.GameServerBroadcastDefaultStopAfterInSeconds;
     public int DelayInSeconds { get; } = server.BroadcastDelayInSeconds ?? CoreConsts.GameServerBroadcastDefaultDelayInSeconds;
+    public int VideoWidth { get; } = BroadcastVideo.Width(server.BroadcastVideoQuality);
+    public int VideoHeight { get; } = BroadcastVideo.Height(server.BroadcastVideoQuality);
+    public int FramesPerSecond { get; } = BroadcastVideo.FramesPerSecond(server.BroadcastFramesPerSecond);
+    public int VideoBitrateInKbps { get; } = BroadcastVideo.BitrateInKbps(server.BroadcastVideoBitrateInKbps, server.BroadcastVideoQuality, server.BroadcastFramesPerSecond);
 }

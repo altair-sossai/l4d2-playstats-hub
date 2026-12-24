@@ -67,7 +67,7 @@ public class BroadcastProgramTests
 
         var settings = await program.GetStringAsync(SettingsApi);
 
-        Assert.AreEqual("""{"server":"test-server","enabled":false,"title":"{campaign} {score} | {server}","privacy":"Public","minimumPlayers":4,"startAfterSeconds":30,"stopAfterSeconds":300,"delayInSeconds":60}""", settings);
+        Assert.AreEqual("""{"server":"test-server","enabled":false,"title":"{campaign} {score} | {server}","privacy":"Public","minimumPlayers":4,"startAfterSeconds":30,"stopAfterSeconds":300,"delayInSeconds":60,"videoWidth":1920,"videoHeight":1080,"framesPerSecond":60,"videoBitrateInKbps":12000}""", settings);
     }
 
     [TestMethod]
@@ -91,7 +91,10 @@ public class BroadcastProgramTests
             ["minimumPlayers"] = "8",
             ["startAfterSeconds"] = "0",
             ["stopAfterSeconds"] = "3600",
-            ["delayInSeconds"] = "120"
+            ["delayInSeconds"] = "120",
+            ["videoQuality"] = "Hd720",
+            ["framesPerSecond"] = "Fps30",
+            ["videoBitrateInKbps"] = "5000"
         };
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
@@ -108,7 +111,95 @@ public class BroadcastProgramTests
         Assert.Contains("name=\"minimumPlayers\" type=\"number\" min=\"1\" max=\"30\" value=\"8\"", page);
         Assert.Contains("name=\"startAfterSeconds\" type=\"number\" min=\"0\" max=\"600\" value=\"0\"", page);
         Assert.Contains("name=\"stopAfterSeconds\" type=\"number\" min=\"30\" max=\"3600\" value=\"3600\"", page);
-        Assert.AreEqual("""{"server":"test-server","enabled":true,"title":"{server} - {campaign}","privacy":"Unlisted","minimumPlayers":8,"startAfterSeconds":0,"stopAfterSeconds":3600,"delayInSeconds":120}""", settings);
+        Assert.Contains("<option value=\"Hd720\" selected=\"selected\">720p (1280x720)</option>", page);
+        Assert.Contains("<option value=\"Fps30\" selected=\"selected\">30</option>", page);
+        Assert.Contains("name=\"videoBitrateInKbps\" type=\"number\" min=\"2000\" max=\"20000\" value=\"5000\"", page);
+        Assert.AreEqual("""{"server":"test-server","enabled":true,"title":"{server} - {campaign}","privacy":"Unlisted","minimumPlayers":8,"startAfterSeconds":0,"stopAfterSeconds":3600,"delayInSeconds":120,"videoWidth":1280,"videoHeight":720,"framesPerSecond":30,"videoBitrateInKbps":5000}""", settings);
+    }
+
+    [TestMethod]
+    [DataRow("Hd720", "Fps30", 1280, 720, 30, 4000)]
+    [DataRow("Hd720", "Fps60", 1280, 720, 60, 6000)]
+    [DataRow("FullHd1080", "Fps30", 1920, 1080, 30, 8000)]
+    [DataRow("FullHd1080", "Fps60", 1920, 1080, 60, 12000)]
+    [DataRow("Hd720", "", 1280, 720, 60, 6000)]
+    [DataRow("", "Fps30", 1920, 1080, 30, 8000)]
+    public async Task WithoutAVideoBitrateTheProgramReadsTheOneOfTheQualityAndTheFramesPerSecond(string videoQuality, string framesPerSecond, int width, int height, int rate, int bitrate)
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var serverPage = $"/admin/servers/{credentials.Server.Id}";
+
+        var form = new Dictionary<string, string>
+        {
+            ["enabled"] = "false",
+            ["videoQuality"] = videoQuality,
+            ["framesPerSecond"] = framesPerSecond,
+            ["videoBitrateInKbps"] = ""
+        };
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var program = factory.ProgramClient(token);
+
+        await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", form);
+
+        var settings = await program.GetStringAsync(SettingsApi);
+
+        Assert.EndsWith($"\"videoWidth\":{width},\"videoHeight\":{height},\"framesPerSecond\":{rate},\"videoBitrateInKbps\":{bitrate}}}", settings);
+    }
+
+    [TestMethod]
+    public async Task TheDefaultVideoOfTheBroadcastIsChosenAgainOnItsTab()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var serverPage = $"/admin/servers/{credentials.Server.Id}";
+        var broadcastTab = $"{serverPage}?tab={WebConsts.ServerBroadcastTab}";
+
+        var options = new ServerBroadcastOptions
+        {
+            Enabled = false,
+            Title = null,
+            Privacy = BroadcastPrivacy.Public,
+            MinimumPlayers = null,
+            StartAfterSeconds = null,
+            StopAfterSeconds = null,
+            DelayInSeconds = null,
+            VideoQuality = BroadcastVideoQuality.Hd720,
+            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
+            VideoBitrateInKbps = 5000
+        };
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
+
+        var form = new Dictionary<string, string>
+        {
+            ["enabled"] = "false",
+            ["videoQuality"] = "",
+            ["framesPerSecond"] = "",
+            ["videoBitrateInKbps"] = ""
+        };
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", form);
+
+        var page = await administrator.GetStringAsync(broadcastTab);
+        var server = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().FindAsync(credentials.Server.Id));
+
+        Assert.IsNull(server!.BroadcastVideoQuality);
+        Assert.IsNull(server.BroadcastFramesPerSecond);
+        Assert.IsNull(server.BroadcastVideoBitrateInKbps);
+        Assert.Contains("<option value=\"\" selected=\"selected\">Default (1080p)</option>", page);
+        Assert.Contains("<option value=\"\" selected=\"selected\">Default (60)</option>", page);
+        Assert.Contains("name=\"videoBitrateInKbps\" type=\"number\" min=\"2000\" max=\"20000\">", page);
     }
 
     [TestMethod]
@@ -118,6 +209,11 @@ public class BroadcastProgramTests
     [DataRow("stopAfterSeconds", "29", WebConsts.ServerBroadcastStopAfterInvalidMessage)]
     [DataRow("stopAfterSeconds", "five minutes", WebConsts.ServerBroadcastValueInvalidMessage)]
     [DataRow("privacy", "Friends", WebConsts.ServerBroadcastValueInvalidMessage)]
+    [DataRow("videoQuality", "4k", WebConsts.ServerBroadcastValueInvalidMessage)]
+    [DataRow("framesPerSecond", "120", WebConsts.ServerBroadcastValueInvalidMessage)]
+    [DataRow("videoBitrateInKbps", "100", WebConsts.ServerBroadcastVideoBitrateInvalidMessage)]
+    [DataRow("videoBitrateInKbps", "20001", WebConsts.ServerBroadcastVideoBitrateInvalidMessage)]
+    [DataRow("videoBitrateInKbps", "the best", WebConsts.ServerBroadcastValueInvalidMessage)]
     public async Task AValueOfTheBroadcastOutsideItsLimitsIsRefusedAndNothingIsSaved(string field, string value, string message)
     {
         using var factory = new BroadcastWebFactory();
@@ -135,7 +231,10 @@ public class BroadcastProgramTests
             MinimumPlayers = 4,
             StartAfterSeconds = 10,
             StopAfterSeconds = 60,
-            DelayInSeconds = 90
+            DelayInSeconds = 90,
+            VideoQuality = BroadcastVideoQuality.Hd720,
+            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
+            VideoBitrateInKbps = 5000
         };
 
         await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
@@ -160,6 +259,9 @@ public class BroadcastProgramTests
         Assert.AreEqual(10, server.BroadcastStartAfterSeconds);
         Assert.AreEqual(60, server.BroadcastStopAfterSeconds);
         Assert.AreEqual(90, server.BroadcastDelayInSeconds);
+        Assert.AreEqual(BroadcastVideoQuality.Hd720, server.BroadcastVideoQuality);
+        Assert.AreEqual(BroadcastFramesPerSecond.Fps30, server.BroadcastFramesPerSecond);
+        Assert.AreEqual(5000, server.BroadcastVideoBitrateInKbps);
     }
 
     [TestMethod]

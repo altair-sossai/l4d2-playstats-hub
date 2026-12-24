@@ -2138,6 +2138,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<bool>("BroadcastEnabled")
                         .HasColumnType("boolean");
 
+                    b.Property<int?>("BroadcastFramesPerSecond")
+                        .HasColumnType("integer");
+
                     b.Property<string>("BroadcastKeyHash")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -2157,6 +2160,12 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                     b.Property<string>("BroadcastTitle")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<int?>("BroadcastVideoBitrateInKbps")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("BroadcastVideoQuality")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp without time zone");

@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 
 namespace L4D2PlayStats.Hub.Core;
 
@@ -37,6 +38,20 @@ public static partial class AppConsts
     public const int GameServerBroadcastMinStopAfterInSeconds = 30;
     public const int GameServerBroadcastMaxStopAfterInSeconds = 3600;
     public const int GameServerBroadcastDefaultStopAfterInSeconds = 300;
+    public const BroadcastVideoQuality GameServerBroadcastDefaultVideoQuality = BroadcastVideoQuality.FullHd1080;
+    public const int GameServerBroadcastHd720VideoWidth = 1280;
+    public const int GameServerBroadcastHd720VideoHeight = 720;
+    public const int GameServerBroadcastFullHd1080VideoWidth = 1920;
+    public const int GameServerBroadcastFullHd1080VideoHeight = 1080;
+    public const BroadcastFramesPerSecond GameServerBroadcastDefaultFramesPerSecond = BroadcastFramesPerSecond.Fps60;
+    public const int GameServerBroadcastFps30FramesPerSecond = 30;
+    public const int GameServerBroadcastFps60FramesPerSecond = 60;
+    public const int GameServerBroadcastMinVideoBitrateInKbps = 2000;
+    public const int GameServerBroadcastMaxVideoBitrateInKbps = 20000;
+    public const int GameServerBroadcastHd720Fps30VideoBitrateInKbps = 4000;
+    public const int GameServerBroadcastHd720Fps60VideoBitrateInKbps = 6000;
+    public const int GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps = 8000;
+    public const int GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps = 12000;
     public const int SettingKeyMaxLength = 100;
     public const int PlayerNameColumnMaxLength = 100;
     public const int ForcedNameMaxLength = 64;
