@@ -15,13 +15,4 @@ public class BroadcastWebFactory : HubWebFactory
 
         builder.ConfigureServices(services => services.AddHttpClient(WebConsts.YouTubeHttpClient).ConfigurePrimaryHttpMessageHandler(() => Google));
     }
-
-    public HttpClient ProgramClient(string token)
-    {
-        var client = Client();
-
-        client.DefaultRequestHeaders.TryAddWithoutValidation(WebConsts.AuthorizationHeader, token);
-
-        return client;
-    }
 }
