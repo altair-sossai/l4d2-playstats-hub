@@ -18,6 +18,7 @@ using L4D2PlayStats.Hub.Web.Validators.Live;
 using L4D2PlayStats.Hub.Web.Validators.Players;
 using L4D2PlayStats.Hub.Web.Validators.Punishments;
 using L4D2PlayStats.Hub.Web.Validators.Skins;
+using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Web;
@@ -135,6 +136,32 @@ public class ValidatorTests
         };
 
         Assert.AreEqual(expected, Error(new ServerBroadcastFormValidator(), form));
+    }
+
+    [TestMethod]
+    public void TheMessagesOfTheBroadcastSayTheLimitsTheValidatorUses()
+    {
+        Assert.Contains($"up to {CoreConsts.GameServerBroadcastTitleMaxLength} characters", WebConsts.ServerBroadcastTitleTooLongMessage);
+        Assert.Contains($"from {CoreConsts.GameServerBroadcastMinPlayers} to {CoreConsts.GameServerBroadcastMaxPlayers},", WebConsts.ServerBroadcastPlayersInvalidMessage);
+        Assert.Contains($"from {CoreConsts.GameServerBroadcastMinStartAfterInSeconds} to {CoreConsts.GameServerBroadcastMaxStartAfterInSeconds},", WebConsts.ServerBroadcastStartAfterInvalidMessage);
+        Assert.Contains($"from {CoreConsts.GameServerBroadcastMinStopAfterInSeconds} to {CoreConsts.GameServerBroadcastMaxStopAfterInSeconds},", WebConsts.ServerBroadcastStopAfterInvalidMessage);
+        Assert.Contains($"from {CoreConsts.GameServerBroadcastMinDelayInSeconds} to {CoreConsts.GameServerBroadcastMaxDelayInSeconds} seconds", WebConsts.ServerBroadcastDelayInvalidMessage);
+        Assert.Contains($"from {CoreConsts.GameServerBroadcastMinVideoBitrateInKbps} to {CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps} kbps", WebConsts.ServerBroadcastVideoBitrateInvalidMessage);
+    }
+
+    [TestMethod]
+    [DataRow("pt-BR")]
+    [DataRow("es-ES")]
+    public void TheTranslatedMessagesOfTheBroadcastSayTheSameLimits(string culture)
+    {
+        var translations = Translations(culture);
+
+        Assert.Contains($" {CoreConsts.GameServerBroadcastTitleMaxLength} ", translations[WebConsts.ServerBroadcastTitleTooLongMessage]);
+        Assert.Contains($" {CoreConsts.GameServerBroadcastMinPlayers} a {CoreConsts.GameServerBroadcastMaxPlayers},", translations[WebConsts.ServerBroadcastPlayersInvalidMessage]);
+        Assert.Contains($" {CoreConsts.GameServerBroadcastMinStartAfterInSeconds} a {CoreConsts.GameServerBroadcastMaxStartAfterInSeconds},", translations[WebConsts.ServerBroadcastStartAfterInvalidMessage]);
+        Assert.Contains($" {CoreConsts.GameServerBroadcastMinStopAfterInSeconds} a {CoreConsts.GameServerBroadcastMaxStopAfterInSeconds},", translations[WebConsts.ServerBroadcastStopAfterInvalidMessage]);
+        Assert.Contains($" {CoreConsts.GameServerBroadcastMinDelayInSeconds} a {CoreConsts.GameServerBroadcastMaxDelayInSeconds} ", translations[WebConsts.ServerBroadcastDelayInvalidMessage]);
+        Assert.Contains($" {CoreConsts.GameServerBroadcastMinVideoBitrateInKbps} a {CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps} kbps", translations[WebConsts.ServerBroadcastVideoBitrateInvalidMessage]);
     }
 
     [TestMethod]
