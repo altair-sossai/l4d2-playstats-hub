@@ -113,7 +113,7 @@ O resto da aba é para o programa que transmite as partidas deste servidor, como
 | Atraso da transmissão, em segundos (opcional) | 60 | Quanto tempo atrás do jogo a transmissão o mostra, para que ninguém que assiste consiga dizer a um time onde está o outro. De 60 a 900. Não é o atraso da página ao vivo, que a aba **Página do servidor ao vivo** dos servidores de jogo define para todos os servidores. |
 | Qualidade do vídeo da transmissão | 1080p | O tamanho do vídeo da transmissão: **720p** (1280x720) ou **1080p** (1920x1080). |
 | Quadros por segundo da transmissão | 60 | Quantos quadros o vídeo da transmissão tem por segundo: **30** ou **60**. |
-| Taxa de bits do vídeo da transmissão, em kbps (opcional) | Automática | Quantos dados o vídeo da transmissão usa por segundo. De 2000 a 20000. Vazio usa a taxa de bits da qualidade e dos quadros por segundo escolhidos: 4000 para 720p a 30, 6000 para 720p a 60, 8000 para 1080p a 30 e 12000 para 1080p a 60. |
+| Taxa de bits do vídeo da transmissão, em kbps (opcional) | Automática | Quantos dados o vídeo da transmissão usa por segundo. De 2000 a 20000. Vazio usa a taxa de bits da qualidade e dos quadros por segundo escolhidos: 4000 para 720p a 30, 6000 para 720p a 60, 8000 para 1080p a 30 e 12000 para 1080p a 60. Medido na máquina do projeto, o 1080p só fica melhor que o 720p a partir de uns 9000 kbps; abaixo disso, escolha 720p. |
 
 **Salvar** salva a conta e esses valores juntos: um texto que não é uma conta Steam, ou um valor fora da faixa, é recusado e nada é salvo. Nenhum desses valores está na [API pública](../public-api.pt.md).
 

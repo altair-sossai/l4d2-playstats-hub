@@ -113,7 +113,7 @@ El resto de la pestaña es para el programa que transmite las partidas de este s
 | Retraso de la transmisión, en segundos (opcional) | 60 | Cuánto tiempo detrás del juego lo muestra la transmisión, para que nadie que la vea pueda decirle a un equipo dónde está el otro. De 60 a 900. No es el retraso de la página en vivo, que la pestaña **Página del servidor en vivo** de los servidores de juego define para todos los servidores. |
 | Calidad del video de la transmisión | 1080p | El tamaño del video de la transmisión: **720p** (1280x720) o **1080p** (1920x1080). |
 | Fotogramas por segundo de la transmisión | 60 | Cuántos fotogramas tiene el video de la transmisión por segundo: **30** o **60**. |
-| Tasa de bits del video de la transmisión, en kbps (opcional) | Automática | Cuántos datos usa el video de la transmisión por segundo. De 2000 a 20000. Vacío usa la tasa de bits de la calidad y de los fotogramas por segundo elegidos: 4000 para 720p a 30, 6000 para 720p a 60, 8000 para 1080p a 30 y 12000 para 1080p a 60. |
+| Tasa de bits del video de la transmisión, en kbps (opcional) | Automática | Cuántos datos usa el video de la transmisión por segundo. De 2000 a 20000. Vacío usa la tasa de bits de la calidad y de los fotogramas por segundo elegidos: 4000 para 720p a 30, 6000 para 720p a 60, 8000 para 1080p a 30 y 12000 para 1080p a 60. Medido en la máquina del proyecto, 1080p solo se ve mejor que 720p a partir de unos 9000 kbps; por debajo, elige 720p. |
 
 **Guardar** guarda la cuenta y estos valores juntos: un texto que no es una cuenta de Steam, o un valor fuera de su rango, se rechaza y no se guarda nada. Ninguno de estos valores está en la [API pública](../public-api.es.md).
 
