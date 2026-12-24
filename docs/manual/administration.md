@@ -107,7 +107,7 @@ The rest of the tab is for the program that broadcasts the matches of this serve
 | Broadcast the matches of this server | Off | While it is on, the program joins the server and goes on air when a match starts. Turning it off during a broadcast ends it, as when the match ends. |
 | Title of the broadcast (optional) | `{campaign} {score} \| {server}` | The title on YouTube: `{campaign}` becomes the name of the campaign, `{score}` the score, `{server}` the name of the server and `{date}` the day and time the broadcast started. Up to 100 characters. |
 | Who can watch the broadcast | Public | **Public** lists the broadcast on the channel, **Unlisted** leaves it to who has the link, and **Private** to the owner of the channel. |
-| Players needed to broadcast (optional) | 6 | How many players, survivors and infected together, the server needs for a broadcast to start. From 1 to 30. |
+| Players needed to broadcast (optional) | 4 | How many players, survivors and infected together, the server needs for a broadcast to start. From 1 to 30. |
 | Seconds before the broadcast starts (optional) | 30 | How long the server must have those players before the program joins it. From 0 to 600. |
 | Seconds before the broadcast ends (optional) | 300 | How long the server must be without those players before the broadcast ends, so that a pause or a change of map does not end it. From 30 to 3600. |
 | Delay of the broadcast, in seconds (optional) | 60 | How far behind the game the broadcast shows it, so that nobody watching it can tell a team where the other team is. From 60 to 900. It is not the delay of the live page, which the **Live server page** tab of the game servers sets for every server. |

@@ -30,7 +30,7 @@ public static partial class AppConsts
     public const string GameServerBroadcastDefaultTitle = "{campaign} {score} | {server}";
     public const int GameServerBroadcastMinPlayers = 1;
     public const int GameServerBroadcastMaxPlayers = 30;
-    public const int GameServerBroadcastDefaultPlayers = 6;
+    public const int GameServerBroadcastDefaultPlayers = 4;
     public const int GameServerBroadcastMinStartAfterInSeconds = 0;
     public const int GameServerBroadcastMaxStartAfterInSeconds = 600;
     public const int GameServerBroadcastDefaultStartAfterInSeconds = 30;

@@ -67,7 +67,7 @@ public class BroadcastProgramTests
 
         var settings = await program.GetStringAsync(SettingsApi);
 
-        Assert.AreEqual("""{"server":"test-server","enabled":false,"title":"{campaign} {score} | {server}","privacy":"Public","minimumPlayers":6,"startAfterSeconds":30,"stopAfterSeconds":300,"delayInSeconds":60}""", settings);
+        Assert.AreEqual("""{"server":"test-server","enabled":false,"title":"{campaign} {score} | {server}","privacy":"Public","minimumPlayers":4,"startAfterSeconds":30,"stopAfterSeconds":300,"delayInSeconds":60}""", settings);
     }
 
     [TestMethod]
