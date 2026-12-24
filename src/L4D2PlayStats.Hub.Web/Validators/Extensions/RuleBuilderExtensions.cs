@@ -10,7 +10,12 @@ public static class RuleBuilderExtensions
     {
         return rule
             .NotEmpty().WithMessage(requiredMessage)
-            .Must(value => string.IsNullOrWhiteSpace(value) || SteamIdParser.Parse(value) != null).WithMessage(invalidMessage);
+            .OptionalSteamId(invalidMessage);
+    }
+
+    public static IRuleBuilderOptions<T, string?> OptionalSteamId<T>(this IRuleBuilder<T, string?> rule, string message)
+    {
+        return rule.Must(value => string.IsNullOrWhiteSpace(value) || SteamIdParser.Parse(value) != null).WithMessage(message);
     }
 
     public static IRuleBuilderOptions<T, string?> AnySteamId<T>(this IRuleBuilder<T, string?> rule, string message = AppConsts.InvalidSteamIdMessage)
