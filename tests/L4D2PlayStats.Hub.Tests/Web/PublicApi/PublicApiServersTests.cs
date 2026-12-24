@@ -8,6 +8,7 @@ using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
+using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Tests.Web.Live;
 using Microsoft.Extensions.DependencyInjection;
 using static L4D2PlayStats.Hub.Tests.Support.PublicApi.PublicApiSamples;
@@ -84,21 +85,7 @@ public class PublicApiServersTests
 
         var credentials = await StartAsync(factory);
 
-        var options = new ServerBroadcastOptions
-        {
-            Enabled = true,
-            Title = "{campaign}",
-            Privacy = BroadcastPrivacy.Unlisted,
-            MinimumPlayers = 8,
-            StartAfterSeconds = 10,
-            StopAfterSeconds = 60,
-            DelayInSeconds = 120,
-            VideoQuality = BroadcastVideoQuality.Hd720,
-            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
-            VideoBitrateInKbps = 5000
-        };
-
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, enabled: true, title: "{campaign}", privacy: BroadcastPrivacy.Unlisted, minimumPlayers: 8, startAfterSeconds: 10, stopAfterSeconds: 60, delayInSeconds: 120, videoQuality: BroadcastVideoQuality.Hd720, framesPerSecond: BroadcastFramesPerSecond.Fps30, videoBitrateInKbps: 5000));
 
         var live = await JsonAsync(client, "/api/v1/servers/test-server");
         var servers = await JsonAsync(client, "/api/v1/servers");

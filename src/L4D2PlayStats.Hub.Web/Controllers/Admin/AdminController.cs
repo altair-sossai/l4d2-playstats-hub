@@ -155,6 +155,7 @@ public class AdminController(
             var options = new ServerBroadcastOptions
             {
                 Enabled = form.Enabled,
+                CommunityId = SteamIdParser.Parse(form.Account),
                 Title = form.Title,
                 Privacy = form.Privacy,
                 MinimumPlayers = form.MinimumPlayers,
@@ -166,7 +167,6 @@ public class AdminController(
                 VideoBitrateInKbps = form.VideoBitrateInKbps
             };
 
-            await gameServerService.SetBroadcastAccountAsync(id, SteamIdParser.Parse(form.Account), cancellationToken);
             await gameServerService.SetBroadcastOptionsAsync(id, options, cancellationToken);
         }
 

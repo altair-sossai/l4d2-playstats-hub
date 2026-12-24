@@ -17,7 +17,6 @@ public interface IGameServerService
     Task<GameServer?> UpdateAsync(int id, string name, string? address, bool enabled, CancellationToken cancellationToken = default);
     Task<GameServer?> SetAlternativeAddressAsync(int id, string? alternativeAddress, CancellationToken cancellationToken = default);
     Task<GameServer?> SetDescriptionAsync(int id, string? description, CancellationToken cancellationToken = default);
-    Task<GameServer?> SetBroadcastAccountAsync(int id, long? communityId, CancellationToken cancellationToken = default);
     Task<GameServer?> SetBroadcastOptionsAsync(int id, ServerBroadcastOptions options, CancellationToken cancellationToken = default);
     Task<GameServerCredentials?> RegenerateKeyAsync(int id, GameServerKey key, CancellationToken cancellationToken = default);
     Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);

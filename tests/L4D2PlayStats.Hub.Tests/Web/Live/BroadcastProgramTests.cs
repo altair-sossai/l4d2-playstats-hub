@@ -163,21 +163,7 @@ public class BroadcastProgramTests
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
         var broadcastTab = $"{serverPage}?tab={WebConsts.ServerBroadcastTab}";
 
-        var options = new ServerBroadcastOptions
-        {
-            Enabled = false,
-            Title = null,
-            Privacy = BroadcastPrivacy.Public,
-            MinimumPlayers = null,
-            StartAfterSeconds = null,
-            StopAfterSeconds = null,
-            DelayInSeconds = null,
-            VideoQuality = BroadcastVideoQuality.Hd720,
-            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
-            VideoBitrateInKbps = 5000
-        };
-
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, videoQuality: BroadcastVideoQuality.Hd720, framesPerSecond: BroadcastFramesPerSecond.Fps30, videoBitrateInKbps: 5000));
 
         var form = new Dictionary<string, string>
         {
@@ -223,21 +209,7 @@ public class BroadcastProgramTests
         var credentials = await factory.CreateServerAsync();
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
 
-        var options = new ServerBroadcastOptions
-        {
-            Enabled = true,
-            Title = "{campaign}",
-            Privacy = BroadcastPrivacy.Private,
-            MinimumPlayers = 4,
-            StartAfterSeconds = 10,
-            StopAfterSeconds = 60,
-            DelayInSeconds = 90,
-            VideoQuality = BroadcastVideoQuality.Hd720,
-            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
-            VideoBitrateInKbps = 5000
-        };
-
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, enabled: true, title: "{campaign}", privacy: BroadcastPrivacy.Private, minimumPlayers: 4, startAfterSeconds: 10, stopAfterSeconds: 60, delayInSeconds: 90, videoQuality: BroadcastVideoQuality.Hd720, framesPerSecond: BroadcastFramesPerSecond.Fps30, videoBitrateInKbps: 5000));
 
         var form = new Dictionary<string, string>
         {
