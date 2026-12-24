@@ -7,6 +7,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -175,7 +176,7 @@ public class AdminController(
     [HttpPost("servers/{id:int}/broadcast-key")]
     public async Task<IActionResult> RegenerateBroadcastKey(int id, CancellationToken cancellationToken)
     {
-        var credentials = await gameServerService.RegenerateBroadcastKeyAsync(id, cancellationToken);
+        var credentials = await gameServerService.RegenerateKeyAsync(id, GameServerKey.Broadcast, cancellationToken);
         if (credentials == null)
             return NotFound();
 
@@ -187,7 +188,7 @@ public class AdminController(
     [HttpPost("servers/{id:int}/key")]
     public async Task<IActionResult> RegenerateKey(int id, CancellationToken cancellationToken)
     {
-        var credentials = await gameServerService.RegenerateKeyAsync(id, cancellationToken);
+        var credentials = await gameServerService.RegenerateKeyAsync(id, GameServerKey.Server, cancellationToken);
         if (credentials == null)
             return NotFound();
 

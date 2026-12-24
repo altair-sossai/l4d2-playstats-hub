@@ -514,7 +514,7 @@ public class BroadcastProgramTests
 
     private static async Task<string> BroadcastTokenAsync(HubWebFactory factory, int id)
     {
-        var credentials = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().RegenerateBroadcastKeyAsync(id));
+        var credentials = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().RegenerateKeyAsync(id, GameServerKey.Broadcast));
 
         return credentials!.Token;
     }
