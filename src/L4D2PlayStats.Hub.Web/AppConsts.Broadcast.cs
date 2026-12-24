@@ -12,9 +12,10 @@ public static partial class AppConsts
     public const string YouTubeTokenUrl = "https://oauth2.googleapis.com/token";
     public const string YouTubeRefreshGrant = "refresh_token";
     public const int YouTubeTokenTimeoutInSeconds = 15;
-    public const string ServerBroadcastValueInvalidMessage = "The delay, the players and the seconds of the broadcast must be whole numbers, or empty.";
+    public const string ServerBroadcastValueInvalidMessage = "The delay, the players, the seconds and the video bitrate of the broadcast must be whole numbers, or empty.";
     public const string ServerBroadcastTitleTooLongMessage = "The title of the broadcast can have up to 100 characters.";
     public const string ServerBroadcastPlayersInvalidMessage = "The players needed to broadcast must be a whole number from 1 to 30, or empty.";
     public const string ServerBroadcastStartAfterInvalidMessage = "The seconds before the broadcast starts must be a whole number from 0 to 600, or empty.";
     public const string ServerBroadcastStopAfterInvalidMessage = "The seconds before the broadcast ends must be a whole number from 30 to 3600, or empty.";
+    public const string ServerBroadcastVideoBitrateInvalidMessage = "The video bitrate of the broadcast must be a whole number from 2000 to 20000 kbps, or empty.";
 }

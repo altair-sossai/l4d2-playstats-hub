@@ -12,4 +12,7 @@ public class ServerBroadcastForm
     public int? StartAfterSeconds { get; set; }
     public int? StopAfterSeconds { get; set; }
     public int? DelayInSeconds { get; set; }
+    public BroadcastVideoQuality? VideoQuality { get; set; }
+    public BroadcastFramesPerSecond? FramesPerSecond { get; set; }
+    public int? VideoBitrateInKbps { get; set; }
 }

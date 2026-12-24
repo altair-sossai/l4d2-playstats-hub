@@ -159,7 +159,10 @@ public class AdminController(
                 MinimumPlayers = form.MinimumPlayers,
                 StartAfterSeconds = form.StartAfterSeconds,
                 StopAfterSeconds = form.StopAfterSeconds,
-                DelayInSeconds = form.DelayInSeconds
+                DelayInSeconds = form.DelayInSeconds,
+                VideoQuality = form.VideoQuality,
+                FramesPerSecond = form.FramesPerSecond,
+                VideoBitrateInKbps = form.VideoBitrateInKbps
             };
 
             await gameServerService.SetBroadcastAccountAsync(id, SteamIdParser.Parse(form.Account), cancellationToken);

@@ -2139,6 +2139,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.Property<bool>("BroadcastEnabled")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("BroadcastFramesPerSecond")
+                        .HasColumnType("int");
+
                     b.Property<string>("BroadcastKeyHash")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -2158,6 +2161,12 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.Property<string>("BroadcastTitle")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("BroadcastVideoBitrateInKbps")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("BroadcastVideoQuality")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");

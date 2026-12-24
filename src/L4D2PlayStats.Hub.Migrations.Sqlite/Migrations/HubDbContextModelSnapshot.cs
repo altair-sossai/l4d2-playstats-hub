@@ -2055,6 +2055,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<bool>("BroadcastEnabled")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int?>("BroadcastFramesPerSecond")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("BroadcastKeyHash")
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
@@ -2074,6 +2077,12 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.Property<string>("BroadcastTitle")
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("BroadcastVideoBitrateInKbps")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BroadcastVideoQuality")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");

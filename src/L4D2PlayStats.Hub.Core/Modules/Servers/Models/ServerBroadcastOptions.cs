@@ -11,4 +11,7 @@ public class ServerBroadcastOptions
     public required int? StartAfterSeconds { get; init; }
     public required int? StopAfterSeconds { get; init; }
     public required int? DelayInSeconds { get; init; }
+    public required BroadcastVideoQuality? VideoQuality { get; init; }
+    public required BroadcastFramesPerSecond? FramesPerSecond { get; init; }
+    public required int? VideoBitrateInKbps { get; init; }
 }

@@ -145,6 +145,9 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         server.BroadcastStartAfterSeconds = options.StartAfterSeconds;
         server.BroadcastStopAfterSeconds = options.StopAfterSeconds;
         server.BroadcastDelayInSeconds = options.DelayInSeconds;
+        server.BroadcastVideoQuality = options.VideoQuality;
+        server.BroadcastFramesPerSecond = options.FramesPerSecond;
+        server.BroadcastVideoBitrateInKbps = options.VideoBitrateInKbps;
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
