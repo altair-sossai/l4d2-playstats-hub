@@ -72,7 +72,7 @@ A aba **Servidores de jogo** lista os servidores, 20 por página, com o identifi
 |---|---|
 | Nome do servidor | O nome mostrado no site. |
 | Endereço em que os jogadores se conectam (opcional) | Mostrado na página do servidor ao vivo com um botão de copiar, e usado pelo botão `connect`. Por exemplo `play.example.com:27015` ou um IP e porta. |
-| Endereço alternativo, como um nome DNS (opcional) | Mostrado ao lado do endereço, como uma segunda forma de conectar. |
+| Endereço alternativo, como um nome DNS (opcional) | Mostrado ao lado do endereço, como uma segunda forma de conectar. Cada um dos dois endereços é um nome DNS ou um IP, com ou sem porta; qualquer outro texto é recusado. |
 | Descrição (opcional) | Um texto simples e curto, de até 300 caracteres, mostrado abaixo do nome na página do servidor ao vivo para ajudar os jogadores a escolher, como "para quem quer jogar sério" e "para quem quer jogar tranquilo". Não muda como o servidor conta para o ranking. |
 
 ![Adicionando um servidor de jogo](../images/pt/admin-servers-add.webp)

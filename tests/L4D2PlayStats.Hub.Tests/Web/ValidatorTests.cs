@@ -84,6 +84,40 @@ public class ValidatorTests
     }
 
     [TestMethod]
+    [DataRow(null, true)]
+    [DataRow("  ", true)]
+    [DataRow("play.example.com:27015", true)]
+    [DataRow("server.example.com", true)]
+    [DataRow(" 200.100.50.1:27015 ", true)]
+    [DataRow("203.0.113.10", true)]
+    [DataRow("play.example.com:0", false)]
+    [DataRow("play.example.com:65536", false)]
+    [DataRow("play.example.com:27015:1", false)]
+    [DataRow(":27015", false)]
+    [DataRow("play.example.com/connect", false)]
+    [DataRow("javascript:alert(1)", false)]
+    [DataRow("play example com", false)]
+    [DataRow("\"><script>", false)]
+    public void TheAddressesOfAServerAreADnsNameOrAnIpWithOrWithoutAPort(string? address, bool valid)
+    {
+        var expected = valid ? null : WebConsts.ServerAddressInvalidMessage;
+
+        Assert.AreEqual(expected, Error(new ServerFormValidator(), new ServerForm { Name = "Server", Address = address }));
+        Assert.AreEqual(expected, Error(new ServerFormValidator(), new ServerForm { Name = "Server", AlternativeAddress = address }));
+    }
+
+    [TestMethod]
+    public void AnAddressOfAServerFitsItsColumn()
+    {
+        var label = new string('a', 60);
+        var fits = $"{label}.{label}.{label}.com";
+        var tooLong = $"{label}.{label}.{label}.{label}.com";
+
+        Assert.IsNull(Error(new ServerFormValidator(), new ServerForm { Name = "Server", Address = fits }));
+        Assert.AreEqual(WebConsts.ServerAddressInvalidMessage, Error(new ServerFormValidator(), new ServerForm { Name = "Server", Address = tooLong }));
+    }
+
+    [TestMethod]
     [DataRow(null, null, null)]
     [DataRow(" ", 60, null)]
     [DataRow("76561197960287930", 900, null)]
@@ -271,7 +305,7 @@ public class ValidatorTests
             WebConsts.AntiCheatModeInvalidMessage, WebConsts.SkinPriceInvalidMessage, WebConsts.SkinRequiredMessage, WebConsts.PunishmentPointsInvalidMessage,
             WebConsts.ForcedNameInvalidNameMessage, WebConsts.SkinSettingsInvalidUrl, WebConsts.PunishmentReasonRequiredMessage, WebConsts.PunishmentDateInvalidMessage,
             WebConsts.PunishmentMatchInvalidMessage, WebConsts.PunishmentNotFoundMessage, WebConsts.ServerBroadcastDelayInvalidMessage,
-            WebConsts.ServerBroadcastValueInvalidMessage, WebConsts.ServerBroadcastVideoBitrateInvalidMessage
+            WebConsts.ServerBroadcastValueInvalidMessage, WebConsts.ServerBroadcastVideoBitrateInvalidMessage, WebConsts.ServerAddressInvalidMessage
         ];
 
         var missing = messages.Where(message => !translations.ContainsKey(message)).ToList();

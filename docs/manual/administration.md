@@ -72,7 +72,7 @@ The **Game servers** tab lists the servers, 20 per page, with the identifier, th
 |---|---|
 | Server name | The name shown on the site. |
 | Address players connect to (optional) | Shown on the live server page with a copy button, and used by the `connect` button. For example `play.example.com:27015` or an IP and port. |
-| Alternative address, such as a DNS name (optional) | Shown next to the address, as a second way to connect. |
+| Alternative address, such as a DNS name (optional) | Shown next to the address, as a second way to connect. Each of the two addresses is a DNS name or an IP, with or without a port; any other text is refused. |
 | Description (optional) | A short plain text, up to 300 characters, shown under the name on the live server page to help players choose, such as "for those who want to play seriously" and "for those who want to play relaxed". It does not change how the server counts for the ranking. |
 
 ![Adding a game server](../images/en/admin-servers-add.webp)
