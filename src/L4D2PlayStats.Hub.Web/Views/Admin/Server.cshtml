@@ -1,6 +1,6 @@
 @model ServerViewModel
-@using L4D2PlayStats.Hub.Core.Modules.Servers.Enums
 @using L4D2PlayStats.Hub.Core.Modules.Servers.Helpers
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
 @{
     var server = Model.Status.Server;
     ViewData["Title"] = server.Name;
@@ -77,7 +77,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="Description">@L["Description (optional)"] @FieldHelp.Tip(L["A short text that helps players choose this server, such as who it is for. Shown under the name on the servers page and on the live server page. Plain text, up to 300 characters."])</label>
-                                <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.GameServerDescriptionMaxLength">@server.Description</textarea>
+                                <textarea class="form-control" id="Description" name="Description" rows="3" maxlength="@CoreConsts.GameServerDescriptionMaxLength">@server.Description</textarea>
                             </div>
                             <div class="checkbox">
                                 <label for="Enabled">
@@ -117,8 +117,8 @@
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastTitle">@L["Title of the broadcast (optional)"]</label>
-                                <input class="form-control" id="BroadcastTitle" name="title" value="@server.BroadcastTitle" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastTitleMaxLength" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultTitle">
-                                <p class="help-block">@L["The title on YouTube: {0} becomes the name of the campaign, {1} the score, {2} the name of this server and {3} the day and time the broadcast started. Empty uses {4}.", "{campaign}", "{score}", "{server}", "{date}", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultTitle]</p>
+                                <input class="form-control" id="BroadcastTitle" name="title" value="@server.BroadcastTitle" maxlength="@CoreConsts.GameServerBroadcastTitleMaxLength" placeholder="@CoreConsts.GameServerBroadcastDefaultTitle">
+                                <p class="help-block">@L["The title on YouTube: {0} becomes the name of the campaign, {1} the score, {2} the name of this server and {3} the day and time the broadcast started. Empty uses {4}.", "{campaign}", "{score}", "{server}", "{date}", CoreConsts.GameServerBroadcastDefaultTitle]</p>
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastPrivacy">@L["Who can watch the broadcast"]</label>
@@ -130,23 +130,23 @@
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastMinimumPlayers">@L["Players needed to broadcast (optional)"]</label>
-                                <input class="form-control" id="BroadcastMinimumPlayers" name="minimumPlayers" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinPlayers" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxPlayers" value="@server.BroadcastMinimumPlayers" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultPlayers">
-                                <p class="help-block">@L["How many players, survivors and infected together, the server needs for a broadcast to start, from {0} to {1}. Empty uses {2}.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinPlayers, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxPlayers, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultPlayers]</p>
+                                <input class="form-control" id="BroadcastMinimumPlayers" name="minimumPlayers" type="number" min="@CoreConsts.GameServerBroadcastMinPlayers" max="@CoreConsts.GameServerBroadcastMaxPlayers" value="@server.BroadcastMinimumPlayers" placeholder="@CoreConsts.GameServerBroadcastDefaultPlayers">
+                                <p class="help-block">@L["How many players, survivors and infected together, the server needs for a broadcast to start, from {0} to {1}. Empty uses {2}.", CoreConsts.GameServerBroadcastMinPlayers, CoreConsts.GameServerBroadcastMaxPlayers, CoreConsts.GameServerBroadcastDefaultPlayers]</p>
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastStartAfterSeconds">@L["Seconds before the broadcast starts (optional)"]</label>
-                                <input class="form-control" id="BroadcastStartAfterSeconds" name="startAfterSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStartAfterInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStartAfterInSeconds" value="@server.BroadcastStartAfterSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStartAfterInSeconds">
-                                <p class="help-block">@L["How long the server must have those players before the program joins it, from {0} to {1} seconds. Empty uses {2}.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStartAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStartAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStartAfterInSeconds]</p>
+                                <input class="form-control" id="BroadcastStartAfterSeconds" name="startAfterSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinStartAfterInSeconds" max="@CoreConsts.GameServerBroadcastMaxStartAfterInSeconds" value="@server.BroadcastStartAfterSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultStartAfterInSeconds">
+                                <p class="help-block">@L["How long the server must have those players before the program joins it, from {0} to {1} seconds. Empty uses {2}.", CoreConsts.GameServerBroadcastMinStartAfterInSeconds, CoreConsts.GameServerBroadcastMaxStartAfterInSeconds, CoreConsts.GameServerBroadcastDefaultStartAfterInSeconds]</p>
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastStopAfterSeconds">@L["Seconds before the broadcast ends (optional)"]</label>
-                                <input class="form-control" id="BroadcastStopAfterSeconds" name="stopAfterSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStopAfterInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStopAfterInSeconds" value="@server.BroadcastStopAfterSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStopAfterInSeconds">
-                                <p class="help-block">@L["How long the server must be without those players before the broadcast ends, from {0} to {1} seconds, so that a pause or a change of map does not end it. Empty uses {2}.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinStopAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxStopAfterInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultStopAfterInSeconds]</p>
+                                <input class="form-control" id="BroadcastStopAfterSeconds" name="stopAfterSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinStopAfterInSeconds" max="@CoreConsts.GameServerBroadcastMaxStopAfterInSeconds" value="@server.BroadcastStopAfterSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultStopAfterInSeconds">
+                                <p class="help-block">@L["How long the server must be without those players before the broadcast ends, from {0} to {1} seconds, so that a pause or a change of map does not end it. Empty uses {2}.", CoreConsts.GameServerBroadcastMinStopAfterInSeconds, CoreConsts.GameServerBroadcastMaxStopAfterInSeconds, CoreConsts.GameServerBroadcastDefaultStopAfterInSeconds]</p>
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastDelayInSeconds">@L["Delay of the broadcast, in seconds (optional)"]</label>
-                                <input class="form-control" id="BroadcastDelayInSeconds" name="delayInSeconds" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds" value="@server.BroadcastDelayInSeconds" placeholder="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultDelayInSeconds">
-                                <p class="help-block">@L["How far behind the game the broadcast shows it, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty uses {2}. It is not the delay of the live page.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxDelayInSeconds, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastDefaultDelayInSeconds]</p>
+                                <input class="form-control" id="BroadcastDelayInSeconds" name="delayInSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinDelayInSeconds" max="@CoreConsts.GameServerBroadcastMaxDelayInSeconds" value="@server.BroadcastDelayInSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultDelayInSeconds">
+                                <p class="help-block">@L["How far behind the game the broadcast shows it, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty uses {2}. It is not the delay of the live page.", CoreConsts.GameServerBroadcastMinDelayInSeconds, CoreConsts.GameServerBroadcastMaxDelayInSeconds, CoreConsts.GameServerBroadcastDefaultDelayInSeconds]</p>
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastVideoQuality">@L["Video quality of the broadcast"]</label>
@@ -170,8 +170,8 @@
                             </div>
                             <div class="form-group" style="margin-bottom: 0">
                                 <label for="BroadcastVideoBitrateInKbps">@L["Video bitrate of the broadcast, in kbps (optional)"]</label>
-                                <input class="form-control" id="BroadcastVideoBitrateInKbps" name="videoBitrateInKbps" type="number" min="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinVideoBitrateInKbps" max="@L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxVideoBitrateInKbps" value="@server.BroadcastVideoBitrateInKbps">
-                                <p class="help-block" style="margin-bottom: 0">@L["How much data the video of the broadcast uses each second, from {0} to {1} kbps. Empty uses the bitrate of the quality and the frames per second chosen: {2} for 720p at 30, {3} for 720p at 60, {4} for 1080p at 30 and {5} for 1080p at 60.", L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMinVideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastMaxVideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastHd720Fps30VideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastHd720Fps60VideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps, L4D2PlayStats.Hub.Core.AppConsts.GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps]</p>
+                                <input class="form-control" id="BroadcastVideoBitrateInKbps" name="videoBitrateInKbps" type="number" min="@CoreConsts.GameServerBroadcastMinVideoBitrateInKbps" max="@CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps" value="@server.BroadcastVideoBitrateInKbps">
+                                <p class="help-block" style="margin-bottom: 0">@L["How much data the video of the broadcast uses each second, from {0} to {1} kbps. Empty uses the bitrate of the quality and the frames per second chosen: {2} for 720p at 30, {3} for 720p at 60, {4} for 1080p at 30 and {5} for 1080p at 60.", CoreConsts.GameServerBroadcastMinVideoBitrateInKbps, CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps, CoreConsts.GameServerBroadcastHd720Fps30VideoBitrateInKbps, CoreConsts.GameServerBroadcastHd720Fps60VideoBitrateInKbps, CoreConsts.GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps, CoreConsts.GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps]</p>
                             </div>
                         </div>
                     </div>
