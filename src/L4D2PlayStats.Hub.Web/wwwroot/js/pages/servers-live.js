@@ -11,6 +11,7 @@ var maxFeedItems = serversLiveConfig.values.livePageMaxFeedItems;
 var broadcastHiddenKey = serversLiveConfig.values.broadcastVideoHiddenStorageKey;
 var broadcastVideo = null;
 var broadcastPlayer = null;
+var broadcastHidden = null;
 var youTubePlayerApiRequested = false;
 var feedAfter = 0;
 var pushConnected = false;
@@ -50,13 +51,18 @@ function createRefresher(load, interval) {
 }
 
 function isBroadcastHidden() {
+    if (broadcastHidden !== null)
+        return broadcastHidden;
+
+    broadcastHidden = false;
+
     try {
-        return localStorage.getItem(broadcastHiddenKey) === '1';
+        broadcastHidden = localStorage.getItem(broadcastHiddenKey) === '1';
     } catch (err) {
         console.warn('Unable to access localStorage:', err);
     }
 
-    return false;
+    return broadcastHidden;
 }
 
 function showBroadcastLink() {
@@ -141,8 +147,11 @@ function syncBroadcast() {
 }
 
 function toggleBroadcast() {
+    broadcastHidden = !isBroadcastHidden();
+
+    // A browser that keeps nothing still hides and shows the video on this visit.
     try {
-        localStorage.setItem(broadcastHiddenKey, isBroadcastHidden() ? '0' : '1');
+        localStorage.setItem(broadcastHiddenKey, broadcastHidden ? '1' : '0');
     } catch (err) {
         console.warn('Unable to access localStorage:', err);
     }
