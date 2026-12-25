@@ -72,7 +72,7 @@ A aba **Servidores de jogo** lista os servidores, 20 por página, com o identifi
 |---|---|
 | Nome do servidor | O nome mostrado no site. |
 | Endereço em que os jogadores se conectam (opcional) | Mostrado na página do servidor ao vivo com um botão de copiar, e usado pelo botão `connect`. Por exemplo `play.example.com:27015` ou um IP e porta. |
-| Endereço alternativo, como um nome DNS (opcional) | Mostrado ao lado do endereço, como uma segunda forma de conectar. |
+| Endereço alternativo, como um nome DNS (opcional) | Mostrado ao lado do endereço, como uma segunda forma de conectar. Cada um dos dois endereços é um nome DNS ou um IP, com ou sem porta; qualquer outro texto é recusado. |
 | Descrição (opcional) | Um texto simples e curto, de até 300 caracteres, mostrado abaixo do nome na página do servidor ao vivo para ajudar os jogadores a escolher, como "para quem quer jogar sério" e "para quem quer jogar tranquilo". Não muda como o servidor conta para o ranking. |
 
 ![Adicionando um servidor de jogo](../images/pt/admin-servers-add.webp)
@@ -117,7 +117,7 @@ O resto da aba é para o programa que transmite as partidas deste servidor, como
 
 **Salvar** salva a conta e esses valores juntos: um texto que não é uma conta Steam, ou um valor fora da faixa, é recusado e nada é salvo. Nenhum desses valores está na [API pública](../public-api.pt.md).
 
-O programa entra no site com a **chave de transmissão** do servidor, gerada na aba Chave de transmissão. O token é mostrado uma única vez e vai nas configurações do programa (`Stream__Hub__Key` no L4D2 Match Stream). Não é a chave do servidor de jogo: ela só lê os valores acima (`GET /api/broadcast/settings`) e pede ao site o acesso ao canal do YouTube (`POST /api/broadcast/youtube-token`, veja [Transmissões](#transmissões)), e a chave do servidor de jogo não faz nenhuma das duas coisas. Uma nova chave de transmissão para o programa até que as configurações dele tenham o novo token.
+O programa entra no site com a **chave de transmissão** do servidor, gerada na aba Chave de transmissão. O token é mostrado uma única vez e vai nas configurações do programa (`Stream__Hub__Key` no L4D2 Match Stream). Não é a chave do servidor de jogo: ela só lê os valores acima (`GET /api/broadcast/settings`) e pede ao site o acesso ao canal do YouTube (`POST /api/broadcast/youtube-token`, veja [Transmissões](#transmissões)), e a chave do servidor de jogo não faz nenhuma das duas coisas. Uma nova chave de transmissão para o programa até que as configurações dele tenham o novo token. **Remover a chave de transmissão**, na mesma aba, deixa o servidor sem chave de transmissão: o programa é recusado até que uma nova chave seja gerada. A aba também mostra quando o programa fez a última requisição com a chave; o site guarda esse horário em memória, então ele começa vazio cada vez que o site reinicia.
 
 ## Módulos
 
@@ -220,7 +220,7 @@ As chaves do canal do YouTube para onde as partidas são transmitidas, para o pr
 | Refresh token | O refresh token do canal. Nunca é escrito de volta na página: um campo vazio mantém o salvo. |
 | Remover as chaves do YouTube salvas | Apaga os três valores. |
 
-O client secret e o refresh token são salvos criptografados, com a [chave de segredos](backups-and-updates.pt.md#a-chave-de-segredos). Eles nunca saem do site: quando o programa precisa criar, renomear ou encerrar uma transmissão, ele pede ao site, o site pede ao Google um acesso que dura cerca de uma hora, e só esse acesso vai para o programa.
+O client secret e o refresh token são salvos criptografados, com a [chave de segredos](backups-and-updates.pt.md#a-chave-de-segredos). Eles nunca saem do site: quando o programa precisa criar, renomear ou encerrar uma transmissão, ele pede ao site, o site pede ao Google um acesso que dura cerca de uma hora, e só esse acesso vai para o programa. O site guarda esse acesso em memória e entrega o mesmo até cinco minutos antes de ele expirar, então o Google é consultado cerca de uma vez por hora; salvar as configurações faz o site consultar o Google de novo. Cada acesso entregue é escrito no log do site com o servidor e o endereço que pediu, nunca com o próprio acesso. O programa pode fazer 60 requisições por minuto para cada servidor; acima disso o site responde `429` com os segundos de espera em `Retry-After`.
 
 ## Administradores
 

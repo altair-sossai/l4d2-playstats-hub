@@ -11,7 +11,6 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
-using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Tests.Support.Championships;
@@ -156,7 +155,7 @@ public class ChampionshipServerRulesTests
         var (reserved, _) = await ServersAsync(factory);
         var setup = await SetupAsync(factory, DateTime.UtcNow.AddMinutes(-20));
 
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(reserved.Server.Id, Streamer));
+        await factory.RunAsync(services => services.SetBroadcastAsync(reserved.Server.Id, Streamer));
 
         await ServerAsync(factory, setup.Championship, form =>
         {

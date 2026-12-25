@@ -1,8 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
-using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.Extensions.DependencyInjection;
@@ -54,7 +52,7 @@ public class BroadcastAccountTests
         var credentials = await factory.CreateServerAsync();
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
 
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(credentials.Server.Id, Broadcast));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, Broadcast));
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
@@ -105,13 +103,7 @@ public class BroadcastAccountTests
         var credentials = await factory.CreateServerAsync();
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
 
-        await factory.RunAsync(async services =>
-        {
-            var servers = services.GetRequiredService<IGameServerService>();
-
-            await servers.SetBroadcastAccountAsync(credentials.Server.Id, Broadcast);
-            await servers.SetBroadcastOptionsAsync(credentials.Server.Id, Delay(120));
-        });
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, Broadcast, delayInSeconds: 120));
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
@@ -159,7 +151,7 @@ public class BroadcastAccountTests
         var credentials = await factory.CreateServerAsync();
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
 
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(credentials.Server.Id, Broadcast));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, Broadcast));
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
@@ -179,7 +171,7 @@ public class BroadcastAccountTests
         var first = await factory.CreateServerAsync();
         var second = await factory.CreateServerAsync("Second");
 
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(first.Server.Id, Broadcast));
+        await factory.RunAsync(services => services.SetBroadcastAsync(first.Server.Id, Broadcast));
 
         using var firstServer = factory.ServerClient(first);
         using var secondServer = factory.ServerClient(second);
@@ -202,7 +194,7 @@ public class BroadcastAccountTests
 
         var credentials = await factory.CreateServerAsync();
 
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastAccountAsync(credentials.Server.Id, Broadcast));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, Broadcast));
 
         using var server = factory.ServerClient(credentials);
 
@@ -230,23 +222,6 @@ public class BroadcastAccountTests
         {
             ["account"] = account,
             ["delayInSeconds"] = delayInSeconds
-        };
-    }
-
-    private static ServerBroadcastOptions Delay(int delayInSeconds)
-    {
-        return new ServerBroadcastOptions
-        {
-            Enabled = false,
-            Title = null,
-            Privacy = BroadcastPrivacy.Public,
-            MinimumPlayers = null,
-            StartAfterSeconds = null,
-            StopAfterSeconds = null,
-            DelayInSeconds = delayInSeconds,
-            VideoQuality = null,
-            FramesPerSecond = null,
-            VideoBitrateInKbps = null
         };
     }
 

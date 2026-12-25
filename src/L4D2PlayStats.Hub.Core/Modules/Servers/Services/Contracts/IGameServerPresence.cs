@@ -9,6 +9,7 @@ public interface IGameServerPresence
     void InvalidKey(string publicId);
     void StatisticsReceived(int serverId);
     void LiveDataReceived(int serverId);
+    void BroadcastProgramSeen(int serverId);
     GameServerStatus GetStatus(GameServer server);
     void Forget(GameServer server);
 }

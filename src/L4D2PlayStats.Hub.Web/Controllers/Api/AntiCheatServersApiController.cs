@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
@@ -24,7 +25,7 @@ public class AntiCheatServersApiController(IGameServerService gameServerService,
     [HttpPost("validate")]
     public async Task<IActionResult> ValidateAsync([FromBody] AntiCheatServerTokenCommand? command, CancellationToken cancellationToken)
     {
-        var authentication = await gameServerService.ValidateAsync(command?.Token, cancellationToken);
+        var authentication = await gameServerService.ValidateAsync(command?.Token, GameServerKey.Server, cancellationToken);
         if (!authentication.Succeeded)
             return NotFound();
 

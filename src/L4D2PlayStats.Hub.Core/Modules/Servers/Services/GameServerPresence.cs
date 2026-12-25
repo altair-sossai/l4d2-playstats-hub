@@ -10,6 +10,7 @@ namespace L4D2PlayStats.Hub.Core.Modules.Servers.Services;
 public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGameServerPresence
 {
     private readonly ConcurrentDictionary<string, DateTime> _invalidKeys = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<int, DateTime> _lastBroadcastProgram = new();
     private readonly ConcurrentDictionary<int, DateTime> _lastLiveData = new();
     private readonly ConcurrentDictionary<int, DateTime> _lastSaved = new();
     private readonly ConcurrentDictionary<int, DateTime> _lastSeen = new();
@@ -46,6 +47,11 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         Seen(serverId);
     }
 
+    public void BroadcastProgramSeen(int serverId)
+    {
+        _lastBroadcastProgram[serverId] = clock.UtcNow;
+    }
+
     public GameServerStatus GetStatus(GameServer server)
     {
         var now = clock.UtcNow;
@@ -62,7 +68,8 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
             Signal = signal,
             ServerIdMatches = ServerIdMatches(server, signal),
             LastStatisticsAtUtc = _lastStatistics.TryGetValue(server.Id, out var statistics) ? statistics : null,
-            LastLiveDataAtUtc = _lastLiveData.TryGetValue(server.Id, out var liveData) ? liveData : null
+            LastLiveDataAtUtc = _lastLiveData.TryGetValue(server.Id, out var liveData) ? liveData : null,
+            LastBroadcastProgramAtUtc = _lastBroadcastProgram.TryGetValue(server.Id, out var broadcastProgram) ? broadcastProgram : null
         };
 
         var recentInvalidKey = invalidKey != null
@@ -88,6 +95,7 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         _lastSaved.TryRemove(server.Id, out _);
         _lastStatistics.TryRemove(server.Id, out _);
         _lastLiveData.TryRemove(server.Id, out _);
+        _lastBroadcastProgram.TryRemove(server.Id, out _);
         _invalidKeys.TryRemove(server.PublicId, out _);
     }
 

@@ -3,11 +3,13 @@ using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Infrastructure.YouTube;
 using L4D2PlayStats.Hub.Web.Models.Servers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace L4D2PlayStats.Hub.Web.Controllers.Api;
 
 [BroadcastProgramAuthorize]
-public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient) : ApiControllerBase
+[EnableRateLimiting(AppConsts.BroadcastApiPolicy)]
+public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient, ILogger<BroadcastProgramApiController> logger) : ApiControllerBase
 {
     [HttpGet(AppConsts.BroadcastSettingsApiRoute)]
     public IActionResult Settings()
@@ -25,6 +27,12 @@ public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient
 
         if (answer.AccessToken == null)
             return StatusCode(StatusCodes.Status502BadGateway, new { error = answer.Status.ToString() });
+
+        var server = HttpContext.GameServer();
+
+        logger.LogInformation("Access to the YouTube channel given to the broadcast program of the server {Server} at {Address}", server.PublicId, HttpContext.Connection.RemoteIpAddress);
+
+        Response.Headers.CacheControl = AppConsts.SecretPageCacheControl;
 
         var result = new YouTubeTokenResult
         {

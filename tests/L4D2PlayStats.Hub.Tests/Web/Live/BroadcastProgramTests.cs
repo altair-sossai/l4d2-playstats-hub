@@ -8,6 +8,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Web.Live;
@@ -39,9 +40,10 @@ public class BroadcastProgramTests
         var shown = await administrator.GetAsync(generated.Headers.Location!.OriginalString);
         var page = await shown.Content.ReadAsStringAsync();
         var token = Token(page);
+        var key = token["test-server:".Length..];
         var again = await administrator.GetStringAsync(keyTab);
 
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(new GameServerCredentials(credentials.Server, key));
 
         var settings = await program.GetAsync(SettingsApi);
 
@@ -54,6 +56,44 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
+    public async Task TheAdministratorRemovesTheBroadcastKeyAndTheProgramIsRefused()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var serverPage = $"/admin/servers/{credentials.Server.Id}";
+        var keyTab = $"{serverPage}?tab={WebConsts.ServerBroadcastKeyTab}";
+        var removeForm = $"action=\"{serverPage}/broadcast-key/delete\"";
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var gameServer = factory.ServerClient(credentials);
+
+        var withoutKey = await administrator.GetStringAsync(keyTab);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        using var program = factory.ServerClient(broadcast);
+
+        var withKey = await administrator.GetStringAsync(keyTab);
+        var before = await program.GetAsync(SettingsApi);
+        var removed = await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast-key/delete", []);
+        var afterRemoving = await administrator.GetStringAsync(removed.Headers.Location!.OriginalString);
+        var after = await program.GetAsync(SettingsApi);
+        var ofTheGameServer = await gameServer.GetAsync("/api/broadcast-accounts");
+        var server = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().FindAsync(credentials.Server.Id));
+
+        Assert.DoesNotContain(removeForm, withoutKey);
+        Assert.Contains(removeForm, withKey);
+        Assert.AreEqual(HttpStatusCode.OK, before.StatusCode);
+        Assert.AreEqual(keyTab, removed.Headers.Location!.OriginalString);
+        Assert.DoesNotContain(removeForm, afterRemoving);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, after.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, ofTheGameServer.StatusCode);
+        Assert.IsNull(server!.BroadcastKeyHash);
+    }
+
+    [TestMethod]
     public async Task TheProgramReadsTheDefaultsOfAServerThatSetNothing()
     {
         using var factory = new BroadcastWebFactory();
@@ -61,9 +101,9 @@ public class BroadcastProgramTests
         await factory.CompleteSetupAsync();
 
         var credentials = await factory.CreateServerAsync();
-        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
 
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(broadcast);
 
         var settings = await program.GetStringAsync(SettingsApi);
 
@@ -78,7 +118,7 @@ public class BroadcastProgramTests
         await factory.CompleteSetupAsync();
 
         var credentials = await factory.CreateServerAsync();
-        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
         var broadcastTab = $"{serverPage}?tab={WebConsts.ServerBroadcastTab}";
 
@@ -98,7 +138,7 @@ public class BroadcastProgramTests
         };
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(broadcast);
 
         var saved = await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", form);
         var page = await administrator.GetStringAsync(broadcastTab);
@@ -131,7 +171,7 @@ public class BroadcastProgramTests
         await factory.CompleteSetupAsync();
 
         var credentials = await factory.CreateServerAsync();
-        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
 
         var form = new Dictionary<string, string>
@@ -143,7 +183,7 @@ public class BroadcastProgramTests
         };
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(broadcast);
 
         await HubWebFactory.PostFormAsync(administrator, serverPage, $"{serverPage}/broadcast", form);
 
@@ -163,21 +203,7 @@ public class BroadcastProgramTests
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
         var broadcastTab = $"{serverPage}?tab={WebConsts.ServerBroadcastTab}";
 
-        var options = new ServerBroadcastOptions
-        {
-            Enabled = false,
-            Title = null,
-            Privacy = BroadcastPrivacy.Public,
-            MinimumPlayers = null,
-            StartAfterSeconds = null,
-            StopAfterSeconds = null,
-            DelayInSeconds = null,
-            VideoQuality = BroadcastVideoQuality.Hd720,
-            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
-            VideoBitrateInKbps = 5000
-        };
-
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, videoQuality: BroadcastVideoQuality.Hd720, framesPerSecond: BroadcastFramesPerSecond.Fps30, videoBitrateInKbps: 5000));
 
         var form = new Dictionary<string, string>
         {
@@ -223,21 +249,7 @@ public class BroadcastProgramTests
         var credentials = await factory.CreateServerAsync();
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
 
-        var options = new ServerBroadcastOptions
-        {
-            Enabled = true,
-            Title = "{campaign}",
-            Privacy = BroadcastPrivacy.Private,
-            MinimumPlayers = 4,
-            StartAfterSeconds = 10,
-            StopAfterSeconds = 60,
-            DelayInSeconds = 90,
-            VideoQuality = BroadcastVideoQuality.Hd720,
-            FramesPerSecond = BroadcastFramesPerSecond.Fps30,
-            VideoBitrateInKbps = 5000
-        };
-
-        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().SetBroadcastOptionsAsync(credentials.Server.Id, options));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, enabled: true, title: "{campaign}", privacy: BroadcastPrivacy.Private, minimumPlayers: 4, startAfterSeconds: 10, stopAfterSeconds: 60, delayInSeconds: 90, videoQuality: BroadcastVideoQuality.Hd720, framesPerSecond: BroadcastFramesPerSecond.Fps30, videoBitrateInKbps: 5000));
 
         var form = new Dictionary<string, string>
         {
@@ -273,14 +285,14 @@ public class BroadcastProgramTests
 
         var first = await factory.CreateServerAsync();
         var second = await factory.CreateServerAsync("Second");
-        var firstToken = await BroadcastTokenAsync(factory, first.Server.Id);
-        var secondToken = await BroadcastTokenAsync(factory, second.Server.Id);
+        var firstBroadcast = await BroadcastKeyAsync(factory, first.Server.Id);
+        var secondBroadcast = await BroadcastKeyAsync(factory, second.Server.Id);
 
         using var anonymous = factory.Client();
         using var gameServer = factory.ServerClient(first);
-        using var wrongKey = factory.ProgramClient("test-server:not-the-key");
-        using var program = factory.ProgramClient(firstToken);
-        using var otherProgram = factory.ProgramClient(secondToken);
+        using var wrongKey = factory.ServerClient(new GameServerCredentials(first.Server, "not-the-key"));
+        using var program = factory.ServerClient(firstBroadcast);
+        using var otherProgram = factory.ServerClient(secondBroadcast);
 
         var withoutKey = await anonymous.GetAsync(SettingsApi);
         var withTheKeyOfTheGameServer = await gameServer.GetAsync(SettingsApi);
@@ -293,7 +305,7 @@ public class BroadcastProgramTests
         var disabled = await program.GetAsync(SettingsApi);
 
         await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().UpdateAsync(first.Server.Id, "Test Server", null, true));
-        await BroadcastTokenAsync(factory, first.Server.Id);
+        await BroadcastKeyAsync(factory, first.Server.Id);
 
         var afterANewKey = await program.GetAsync(SettingsApi);
 
@@ -307,6 +319,95 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
+    public async Task TheBroadcastKeyDoesNotChangeTheStatusOfTheServer()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        using var program = factory.ServerClient(broadcast);
+        using var wrongKey = factory.ServerClient(new GameServerCredentials(credentials.Server, "not-the-key"));
+
+        var read = await program.GetAsync(SettingsApi);
+        var refused = await wrongKey.GetAsync(SettingsApi);
+
+        var presence = factory.Services.GetRequiredService<IGameServerPresence>();
+        var status = presence.GetStatus(credentials.Server);
+
+        Assert.AreEqual(HttpStatusCode.OK, read.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, refused.StatusCode);
+        Assert.AreEqual(GameServerConnectionState.Waiting, status.State);
+    }
+
+    [TestMethod]
+    public async Task EveryRefusalOfTheProgramHasTheSameAnswerAndTheGameServerStillGetsTheReason()
+    {
+        const string refusal = """{"error":"Unauthorized"}""";
+
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var first = await factory.CreateServerAsync();
+        var second = await factory.CreateServerAsync("Second");
+        var secondBroadcast = await BroadcastKeyAsync(factory, second.Server.Id);
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().UpdateAsync(second.Server.Id, "Second", null, false));
+
+        using var anonymous = factory.Client();
+        using var wrongKey = factory.ServerClient(new GameServerCredentials(first.Server, "not-the-key"));
+        using var unknown = factory.Client();
+        using var disabled = factory.ServerClient(secondBroadcast);
+
+        unknown.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", "no-such-server:not-the-key");
+
+        var withoutKey = await anonymous.GetAsync(SettingsApi);
+        var withAWrongKey = await wrongKey.GetAsync(SettingsApi);
+        var ofAnUnknownServer = await unknown.GetAsync(SettingsApi);
+        var ofADisabledServer = await disabled.GetAsync(SettingsApi);
+        var onTheApiOfTheGameServer = await wrongKey.GetAsync("/api/broadcast-accounts");
+
+        Assert.AreEqual(refusal, await withoutKey.Content.ReadAsStringAsync());
+        Assert.AreEqual(refusal, await withAWrongKey.Content.ReadAsStringAsync());
+        Assert.AreEqual(refusal, await ofAnUnknownServer.Content.ReadAsStringAsync());
+        Assert.AreEqual(refusal, await ofADisabledServer.Content.ReadAsStringAsync());
+        Assert.AreEqual(HttpStatusCode.Unauthorized, ofADisabledServer.StatusCode);
+        Assert.AreEqual("""{"error":"InvalidKey"}""", await onTheApiOfTheGameServer.Content.ReadAsStringAsync());
+    }
+
+    [TestMethod]
+    public async Task TheBroadcastKeyTabShowsTheLastRequestOfTheProgram()
+    {
+        const string lastRequest = "Last request of the program that broadcasts, since the site started: 2026-11-15 12:00:00Z";
+
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+        var keyTab = $"/admin/servers/{credentials.Server.Id}?tab={WebConsts.ServerBroadcastKeyTab}";
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var wrongKey = factory.ServerClient(new GameServerCredentials(credentials.Server, "not-the-key"));
+        using var program = factory.ServerClient(broadcast);
+
+        await wrongKey.GetAsync(SettingsApi);
+
+        var before = await administrator.GetStringAsync(keyTab);
+
+        await program.GetAsync(SettingsApi);
+
+        var after = await administrator.GetStringAsync(keyTab);
+
+        Assert.DoesNotContain("Last request of the program", before);
+        Assert.Contains(lastRequest, after);
+    }
+
+    [TestMethod]
     public async Task AServerWithNoBroadcastKeyRefusesEveryKey()
     {
         using var factory = new BroadcastWebFactory();
@@ -315,8 +416,8 @@ public class BroadcastProgramTests
 
         var credentials = await factory.CreateServerAsync();
 
-        using var program = factory.ProgramClient("test-server:");
-        using var guess = factory.ProgramClient("test-server:0000");
+        using var program = factory.ServerClient(new GameServerCredentials(credentials.Server, ""));
+        using var guess = factory.ServerClient(new GameServerCredentials(credentials.Server, "0000"));
 
         var empty = await program.GetAsync(SettingsApi);
         var guessed = await guess.GetAsync(SettingsApi);
@@ -335,11 +436,11 @@ public class BroadcastProgramTests
         await factory.SaveAsync(Keys());
 
         var credentials = await factory.CreateServerAsync();
-        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
 
         factory.Google.Answer = () => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"access_token":"access-of-one-hour","expires_in":3599,"scope":"https://www.googleapis.com/auth/youtube","token_type":"Bearer"}""") };
 
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(broadcast);
         using var anonymous = factory.Client();
 
         var answer = await program.PostAsync(TokenApi, null);
@@ -348,8 +449,154 @@ public class BroadcastProgramTests
 
         Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
         Assert.AreEqual("""{"accessToken":"access-of-one-hour","expiresInSeconds":3599}""", body);
+        Assert.IsTrue(answer.Headers.CacheControl!.NoStore);
         Assert.AreEqual($"POST https://oauth2.googleapis.com/token client_id={ClientId}&client_secret={ClientSecret}&refresh_token={RefreshToken}&grant_type=refresh_token", factory.Google.Bodies.Single());
         Assert.AreEqual(HttpStatusCode.Unauthorized, withoutKey.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task TheSiteKeepsTheAccessAndAsksGoogleAgainOnlyWhenItIsAboutToExpire()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = GoogleAccess;
+
+        using var program = factory.ServerClient(broadcast);
+
+        var first = await program.PostAsync(TokenApi, null);
+
+        factory.Clock.Advance(TimeSpan.FromMinutes(10));
+
+        var kept = await program.PostAsync(TokenApi, null);
+        var keptBody = await kept.Content.ReadAsStringAsync();
+        var askedWhileKept = factory.Google.Bodies.Count;
+
+        factory.Clock.Advance(TimeSpan.FromSeconds(3599 - 600 - WebConsts.YouTubeTokenRenewInMinutes * 60));
+
+        var renewed = await program.PostAsync(TokenApi, null);
+        var renewedBody = await renewed.Content.ReadAsStringAsync();
+
+        Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
+        Assert.AreEqual("""{"accessToken":"access-of-one-hour","expiresInSeconds":2999}""", keptBody);
+        Assert.AreEqual(1, askedWhileKept);
+        Assert.AreEqual("""{"accessToken":"access-of-one-hour","expiresInSeconds":3599}""", renewedBody);
+        Assert.HasCount(2, factory.Google.Bodies);
+    }
+
+    [TestMethod]
+    public async Task SavingTheSettingsForgetsTheAccessTheSiteKept()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = GoogleAccess;
+
+        using var program = factory.ServerClient(broadcast);
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        await program.PostAsync(TokenApi, null);
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeRefreshToken"] = "another-refresh-token" });
+
+        var answer = await program.PostAsync(TokenApi, null);
+
+        Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
+        Assert.HasCount(2, factory.Google.Bodies);
+        Assert.Contains("refresh_token=another-refresh-token", factory.Google.Bodies[1]);
+    }
+
+    [TestMethod]
+    public async Task ARefusalOfGoogleIsNotKept()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = () => new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = new StringContent("""{"error":"invalid_grant"}""") };
+
+        using var program = factory.ServerClient(broadcast);
+
+        var refused = await program.PostAsync(TokenApi, null);
+
+        factory.Google.Answer = GoogleAccess;
+
+        var answer = await program.PostAsync(TokenApi, null);
+
+        Assert.AreEqual(HttpStatusCode.BadGateway, refused.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
+        Assert.HasCount(2, factory.Google.Bodies);
+    }
+
+    [TestMethod]
+    public async Task EachAccessGivenIsLoggedWithTheServerAndWithoutTheAccess()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        factory.Google.Answer = GoogleAccess;
+
+        using var program = factory.ServerClient(broadcast);
+
+        await program.PostAsync(TokenApi, null);
+        await program.PostAsync(TokenApi, null);
+
+        var given = factory.Logs.Entries.Where(entry => entry.Message.StartsWith("Access to the YouTube channel given", StringComparison.Ordinal)).ToList();
+        var withTheAccess = factory.Logs.Entries.Where(entry => entry.Message.Contains("access-of-one-hour") || entry.Message.Contains(broadcast.Key)).ToList();
+
+        Assert.HasCount(2, given);
+        Assert.AreEqual(LogLevel.Information, given[0].Level);
+        Assert.Contains("test-server", given[0].Message);
+        Assert.IsEmpty(withTheAccess);
+    }
+
+    [TestMethod]
+    public async Task AProgramPastTheLimitOfRequestsWaitsWithTooManyRequests()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var first = await factory.CreateServerAsync();
+        var second = await factory.CreateServerAsync("Second");
+        var firstBroadcast = await BroadcastKeyAsync(factory, first.Server.Id);
+        var secondBroadcast = await BroadcastKeyAsync(factory, second.Server.Id);
+
+        using var program = factory.ServerClient(firstBroadcast);
+        using var otherProgram = factory.ServerClient(secondBroadcast);
+        using var gameServer = factory.ServerClient(first);
+
+        for (var request = 0; request < WebConsts.BroadcastApiRequestsPerMinute; request++)
+            Assert.AreEqual(HttpStatusCode.OK, (await program.GetAsync(SettingsApi)).StatusCode);
+
+        using var limited = await program.GetAsync(SettingsApi);
+        using var limitedToken = await program.PostAsync(TokenApi, null);
+        using var other = await otherProgram.GetAsync(SettingsApi);
+        using var pluginApi = await gameServer.GetAsync("/api/broadcast-accounts");
+
+        Assert.AreEqual(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.IsNotNull(limited.Headers.RetryAfter);
+        Assert.AreEqual(HttpStatusCode.TooManyRequests, limitedToken.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, other.StatusCode);
+        Assert.AreEqual(HttpStatusCode.OK, pluginApi.StatusCode);
     }
 
     [TestMethod]
@@ -361,9 +608,9 @@ public class BroadcastProgramTests
         await factory.SaveAsync(new BroadcastSettings { YouTubeClientId = ClientId, YouTubeClientSecret = ClientSecret });
 
         var credentials = await factory.CreateServerAsync();
-        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
 
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(broadcast);
 
         var answer = await program.PostAsync(TokenApi, null);
 
@@ -384,11 +631,11 @@ public class BroadcastProgramTests
         await factory.SaveAsync(Keys());
 
         var credentials = await factory.CreateServerAsync();
-        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
 
         factory.Google.Answer = () => new HttpResponseMessage(status) { Content = new StringContent(content) };
 
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(broadcast);
 
         var answer = await program.PostAsync(TokenApi, null);
         var body = await answer.Content.ReadAsStringAsync();
@@ -406,9 +653,9 @@ public class BroadcastProgramTests
         await factory.SaveAsync(Keys());
 
         var credentials = await factory.CreateServerAsync();
-        var token = await BroadcastTokenAsync(factory, credentials.Server.Id);
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
 
-        using var program = factory.ProgramClient(token);
+        using var program = factory.ServerClient(broadcast);
 
         var answer = await program.PostAsync(TokenApi, null);
 
@@ -488,11 +735,16 @@ public class BroadcastProgramTests
         };
     }
 
-    private static async Task<string> BroadcastTokenAsync(HubWebFactory factory, int id)
+    private static HttpResponseMessage GoogleAccess()
     {
-        var credentials = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().RegenerateBroadcastKeyAsync(id));
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("""{"access_token":"access-of-one-hour","expires_in":3599,"token_type":"Bearer"}""") };
+    }
 
-        return credentials!.Token;
+    private static async Task<GameServerCredentials> BroadcastKeyAsync(HubWebFactory factory, int id)
+    {
+        var credentials = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().RegenerateKeyAsync(id, GameServerKey.Broadcast));
+
+        return credentials!;
     }
 
     private static string Token(string page)

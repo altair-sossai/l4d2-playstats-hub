@@ -119,19 +119,6 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         return server;
     }
 
-    public async Task<GameServer?> SetBroadcastAccountAsync(int id, long? communityId, CancellationToken cancellationToken = default)
-    {
-        var server = await FindAsync(id, cancellationToken);
-        if (server == null)
-            return null;
-
-        server.BroadcastCommunityId = communityId;
-
-        await dbContext.SaveChangesAsync(cancellationToken);
-
-        return server;
-    }
-
     public async Task<GameServer?> SetBroadcastOptionsAsync(int id, ServerBroadcastOptions options, CancellationToken cancellationToken = default)
     {
         var server = await FindAsync(id, cancellationToken);
@@ -139,6 +126,7 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
             return null;
 
         server.BroadcastEnabled = options.Enabled;
+        server.BroadcastCommunityId = options.CommunityId;
         server.BroadcastTitle = Normalize(options.Title);
         server.BroadcastPrivacy = options.Privacy;
         server.BroadcastMinimumPlayers = options.MinimumPlayers;
@@ -154,32 +142,36 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         return server;
     }
 
-    public async Task<GameServerCredentials?> RegenerateKeyAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<GameServerCredentials?> RegenerateKeyAsync(int id, GameServerKey key, CancellationToken cancellationToken = default)
     {
         var server = await FindAsync(id, cancellationToken);
         if (server == null)
             return null;
 
-        var key = SecretGenerator.NewSecret(AppConsts.GameServerKeyBytes);
-        server.KeyHash = SecretGenerator.Hash(key);
+        var secret = SecretGenerator.NewSecret(AppConsts.GameServerKeyBytes);
+        var hash = SecretGenerator.Hash(secret);
+
+        if (key == GameServerKey.Broadcast)
+            server.BroadcastKeyHash = hash;
+        else
+            server.KeyHash = hash;
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        return new GameServerCredentials(server, key);
+        return new GameServerCredentials(server, secret);
     }
 
-    public async Task<GameServerCredentials?> RegenerateBroadcastKeyAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<GameServer?> RemoveBroadcastKeyAsync(int id, CancellationToken cancellationToken = default)
     {
         var server = await FindAsync(id, cancellationToken);
         if (server == null)
             return null;
 
-        var key = SecretGenerator.NewSecret(AppConsts.GameServerKeyBytes);
-        server.BroadcastKeyHash = SecretGenerator.Hash(key);
+        server.BroadcastKeyHash = null;
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        return new GameServerCredentials(server, key);
+        return server;
     }
 
     public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
@@ -213,16 +205,9 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         return authentication;
     }
 
-    public async Task<GameServerAuthentication> ValidateAsync(string? token, CancellationToken cancellationToken = default)
+    public async Task<GameServerAuthentication> ValidateAsync(string? token, GameServerKey key, CancellationToken cancellationToken = default)
     {
-        var (authentication, _) = await CheckAsync(token, GameServerKey.Server, cancellationToken);
-
-        return authentication;
-    }
-
-    public async Task<GameServerAuthentication> AuthenticateBroadcastAsync(string? token, CancellationToken cancellationToken = default)
-    {
-        var (authentication, _) = await CheckAsync(token, GameServerKey.Broadcast, cancellationToken);
+        var (authentication, _) = await CheckAsync(token, key, cancellationToken);
 
         return authentication;
     }

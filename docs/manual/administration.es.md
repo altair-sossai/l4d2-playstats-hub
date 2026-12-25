@@ -72,7 +72,7 @@ La pestaña **Servidores de juego** lista los servidores, 20 por página, con su
 |---|---|
 | Nombre del servidor | El nombre que se muestra en el sitio. |
 | Dirección a la que se conectan los jugadores (opcional) | Se muestra en la página del servidor en vivo con un botón para copiar, y la usa el botón `connect`. Por ejemplo `play.example.com:27015` o una IP y un puerto. |
-| Dirección alternativa, como un nombre DNS (opcional) | Se muestra junto a la dirección, como una segunda forma de conectarse. |
+| Dirección alternativa, como un nombre DNS (opcional) | Se muestra junto a la dirección, como una segunda forma de conectarse. Cada una de las dos direcciones es un nombre DNS o una IP, con o sin puerto; cualquier otro texto se rechaza. |
 | Descripción (opcional) | Un texto simple y corto, de hasta 300 caracteres, que se muestra debajo del nombre en la página del servidor en vivo para ayudar a los jugadores a elegir, como "para quien quiere jugar en serio" y "para quien quiere jugar tranquilo". No cambia cómo cuenta el servidor para el ranking. |
 
 ![Añadir un servidor de juego](../images/es/admin-servers-add.webp)
@@ -117,7 +117,7 @@ El resto de la pestaña es para el programa que transmite las partidas de este s
 
 **Guardar** guarda la cuenta y estos valores juntos: un texto que no es una cuenta de Steam, o un valor fuera de su rango, se rechaza y no se guarda nada. Ninguno de estos valores está en la [API pública](../public-api.es.md).
 
-El programa entra en el sitio con la **clave de transmisión** del servidor, generada en la pestaña Clave de transmisión. El token se muestra una sola vez y va en los ajustes del programa (`Stream__Hub__Key` en L4D2 Match Stream). No es la clave del servidor de juego: solo lee los valores de arriba (`GET /api/broadcast/settings`) y le pide al sitio el acceso al canal de YouTube (`POST /api/broadcast/youtube-token`, consulta [Transmisiones](#transmisiones)), y la clave del servidor de juego no hace ninguna de las dos cosas. Una nueva clave de transmisión detiene el programa hasta que sus ajustes tengan el token nuevo.
+El programa entra en el sitio con la **clave de transmisión** del servidor, generada en la pestaña Clave de transmisión. El token se muestra una sola vez y va en los ajustes del programa (`Stream__Hub__Key` en L4D2 Match Stream). No es la clave del servidor de juego: solo lee los valores de arriba (`GET /api/broadcast/settings`) y le pide al sitio el acceso al canal de YouTube (`POST /api/broadcast/youtube-token`, consulta [Transmisiones](#transmisiones)), y la clave del servidor de juego no hace ninguna de las dos cosas. Una nueva clave de transmisión detiene el programa hasta que sus ajustes tengan el token nuevo. **Quitar la clave de transmisión**, en la misma pestaña, deja el servidor sin clave de transmisión: el programa es rechazado hasta que se genere una nueva clave. La pestaña también muestra cuándo el programa hizo la última solicitud con la clave; el sitio guarda esa hora en memoria, así que empieza vacía cada vez que el sitio se reinicia.
 
 ## Módulos
 
@@ -220,7 +220,7 @@ Las claves del canal de YouTube al que se transmiten las partidas, para el progr
 | Refresh token | El refresh token del canal. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |
 | Quitar las claves de YouTube guardadas | Borra los tres valores. |
 
-El client secret y el refresh token se guardan cifrados, con la [clave de secretos](backups-and-updates.es.md#la-clave-de-secretos). Nunca salen del sitio: cuando el programa tiene que crear, renombrar o terminar una transmisión, se lo pide al sitio, el sitio le pide a Google un acceso que dura cerca de una hora, y solo ese acceso va al programa.
+El client secret y el refresh token se guardan cifrados, con la [clave de secretos](backups-and-updates.es.md#la-clave-de-secretos). Nunca salen del sitio: cuando el programa tiene que crear, renombrar o terminar una transmisión, se lo pide al sitio, el sitio le pide a Google un acceso que dura cerca de una hora, y solo ese acceso va al programa. El sitio guarda ese acceso en memoria y entrega el mismo hasta cinco minutos antes de que expire, así que a Google se le pregunta cerca de una vez por hora; guardar los ajustes hace que el sitio le pregunte a Google de nuevo. Cada acceso entregado se escribe en el log del sitio con el servidor y la dirección que lo pidió, nunca con el propio acceso. El programa puede hacer 60 solicitudes por minuto para cada servidor; por encima de eso el sitio responde `429` con los segundos de espera en `Retry-After`.
 
 ## Administradores
 

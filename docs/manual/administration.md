@@ -72,7 +72,7 @@ The **Game servers** tab lists the servers, 20 per page, with the identifier, th
 |---|---|
 | Server name | The name shown on the site. |
 | Address players connect to (optional) | Shown on the live server page with a copy button, and used by the `connect` button. For example `play.example.com:27015` or an IP and port. |
-| Alternative address, such as a DNS name (optional) | Shown next to the address, as a second way to connect. |
+| Alternative address, such as a DNS name (optional) | Shown next to the address, as a second way to connect. Each of the two addresses is a DNS name or an IP, with or without a port; any other text is refused. |
 | Description (optional) | A short plain text, up to 300 characters, shown under the name on the live server page to help players choose, such as "for those who want to play seriously" and "for those who want to play relaxed". It does not change how the server counts for the ranking. |
 
 ![Adding a game server](../images/en/admin-servers-add.webp)
@@ -117,7 +117,7 @@ The rest of the tab is for the program that broadcasts the matches of this serve
 
 **Save** saves the account and these values together: a text that is not a Steam account, or a value outside its range, is refused and nothing is saved. None of these values is in the [public API](../public-api.md).
 
-The program signs in to the site with the **broadcast key** of the server, generated on the Broadcast key tab. The token is shown once and goes in the settings of the program (`Stream__Hub__Key` in L4D2 Match Stream). It is not the key of the game server: it only reads the values above (`GET /api/broadcast/settings`) and asks the site for access to the YouTube channel (`POST /api/broadcast/youtube-token`, see [Broadcasts](#broadcasts)), and the key of the game server does neither. A new broadcast key stops the program until its settings have the new token.
+The program signs in to the site with the **broadcast key** of the server, generated on the Broadcast key tab. The token is shown once and goes in the settings of the program (`Stream__Hub__Key` in L4D2 Match Stream). It is not the key of the game server: it only reads the values above (`GET /api/broadcast/settings`) and asks the site for access to the YouTube channel (`POST /api/broadcast/youtube-token`, see [Broadcasts](#broadcasts)), and the key of the game server does neither. A new broadcast key stops the program until its settings have the new token. **Remove the broadcast key**, on the same tab, leaves the server with no broadcast key: the program is refused until a new key is generated. The tab also shows when the program last made a request with the key; the site keeps that time in memory, so it starts empty each time the site restarts.
 
 ## Modules
 
@@ -220,7 +220,7 @@ The keys of the YouTube channel the matches are broadcast to, for the program th
 | Refresh token | The refresh token of the channel. It is never written back to the page: an empty field keeps the saved one. |
 | Remove the saved YouTube keys | Clears the three values. |
 
-The client secret and the refresh token are saved encrypted, with the [secrets key](backups-and-updates.md#the-secrets-key). They never leave the site: when the program has to create, rename or end a broadcast, it asks the site, the site asks Google for an access that lasts about one hour, and only that access goes to the program.
+The client secret and the refresh token are saved encrypted, with the [secrets key](backups-and-updates.md#the-secrets-key). They never leave the site: when the program has to create, rename or end a broadcast, it asks the site, the site asks Google for an access that lasts about one hour, and only that access goes to the program. The site keeps that access in memory and gives the same one until five minutes before it expires, so Google is asked about once an hour; saving the settings makes the site ask Google again. Each access given is written to the log of the site with the server and the address that asked, never with the access itself. The program can make 60 requests a minute for each server; past that the site answers `429` with the seconds to wait in `Retry-After`.
 
 ## Administrators
 

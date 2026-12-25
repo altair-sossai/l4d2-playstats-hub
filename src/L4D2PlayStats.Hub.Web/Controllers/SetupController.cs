@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.Administrators.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -139,7 +140,7 @@ public class SetupController(
         if (!await currentUser.IsAdministratorAsync())
             return Forbid();
 
-        if (string.IsNullOrWhiteSpace(form.Name))
+        if (string.IsNullOrWhiteSpace(form.Name) || !GameServerAddress.IsValid(form.Address))
             return Redirect($"/setup?step={ServerStep}");
 
         var credentials = await gameServerService.CreateAsync(form.Name, form.Address, cancellationToken);

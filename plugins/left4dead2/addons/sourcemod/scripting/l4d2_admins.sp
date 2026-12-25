@@ -28,7 +28,7 @@ public Plugin myinfo =
     name        = "L4D2 - Administrators",
     author      = "Altair Sossai",
     description = "Gives the game server administrators chosen on L4D2 PlayStats Hub their SourceMod flags and immunity",
-    version     = "1.0.1",
+    version     = "1.0.2",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -163,18 +163,12 @@ void Refresh_Response(HTTPResponse response, any value)
 
 void Grant(Administrator administrator)
 {
-    AdminId admin = FindAdminByIdentity(AUTHMETHOD_STEAM, administrator.steamId);
+    AdminId admin = PlayStatsHub_FindOrCreateAdmin(administrator.steamId, administrator.name);
 
     if (admin == INVALID_ADMIN_ID)
     {
-        admin = CreateAdmin(administrator.name);
-
-        if (!admin.BindIdentity(AUTHMETHOD_STEAM, administrator.steamId))
-        {
-            RemoveAdmin(admin);
-            LogError("Could not give the administrator %s (%s) the flags of the site", administrator.name, administrator.steamId);
-            return;
-        }
+        LogError("Could not give the administrator %s (%s) the flags of the site", administrator.name, administrator.steamId);
+        return;
     }
 
     AdminFlag flag;

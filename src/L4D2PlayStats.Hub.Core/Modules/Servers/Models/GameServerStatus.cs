@@ -12,4 +12,5 @@ public class GameServerStatus
     public bool? ServerIdMatches { get; set; }
     public DateTime? LastStatisticsAtUtc { get; set; }
     public DateTime? LastLiveDataAtUtc { get; set; }
+    public DateTime? LastBroadcastProgramAtUtc { get; set; }
 }

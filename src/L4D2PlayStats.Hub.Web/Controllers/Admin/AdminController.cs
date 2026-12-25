@@ -7,6 +7,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Live.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -154,6 +155,7 @@ public class AdminController(
             var options = new ServerBroadcastOptions
             {
                 Enabled = form.Enabled,
+                CommunityId = SteamIdParser.Parse(form.Account),
                 Title = form.Title,
                 Privacy = form.Privacy,
                 MinimumPlayers = form.MinimumPlayers,
@@ -165,7 +167,6 @@ public class AdminController(
                 VideoBitrateInKbps = form.VideoBitrateInKbps
             };
 
-            await gameServerService.SetBroadcastAccountAsync(id, SteamIdParser.Parse(form.Account), cancellationToken);
             await gameServerService.SetBroadcastOptionsAsync(id, options, cancellationToken);
         }
 
@@ -175,7 +176,7 @@ public class AdminController(
     [HttpPost("servers/{id:int}/broadcast-key")]
     public async Task<IActionResult> RegenerateBroadcastKey(int id, CancellationToken cancellationToken)
     {
-        var credentials = await gameServerService.RegenerateBroadcastKeyAsync(id, cancellationToken);
+        var credentials = await gameServerService.RegenerateKeyAsync(id, GameServerKey.Broadcast, cancellationToken);
         if (credentials == null)
             return NotFound();
 
@@ -184,10 +185,20 @@ public class AdminController(
         return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastKeyTab));
     }
 
+    [HttpPost("servers/{id:int}/broadcast-key/delete")]
+    public async Task<IActionResult> RemoveBroadcastKey(int id, CancellationToken cancellationToken)
+    {
+        var server = await gameServerService.RemoveBroadcastKeyAsync(id, cancellationToken);
+        if (server == null)
+            return NotFound();
+
+        return Redirect(AdminTabs.Url($"{AppConsts.AdminServersUrl}/{id}", AppConsts.ServerBroadcastKeyTab));
+    }
+
     [HttpPost("servers/{id:int}/key")]
     public async Task<IActionResult> RegenerateKey(int id, CancellationToken cancellationToken)
     {
-        var credentials = await gameServerService.RegenerateKeyAsync(id, cancellationToken);
+        var credentials = await gameServerService.RegenerateKeyAsync(id, GameServerKey.Server, cancellationToken);
         if (credentials == null)
             return NotFound();
 

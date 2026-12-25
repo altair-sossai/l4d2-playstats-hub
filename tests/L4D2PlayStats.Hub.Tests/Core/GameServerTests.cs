@@ -85,7 +85,7 @@ public class GameServerTests
         using var hub = new TestHub();
 
         var credentials = await hub.CreateServerAsync();
-        var regenerated = await hub.RunAsync(services => services.GetRequiredService<IGameServerService>().RegenerateKeyAsync(credentials.Server.Id));
+        var regenerated = await hub.RunAsync(services => services.GetRequiredService<IGameServerService>().RegenerateKeyAsync(credentials.Server.Id, GameServerKey.Server));
 
         Assert.IsFalse((await AuthenticateAsync(hub, credentials.Token)).Succeeded);
         Assert.IsTrue((await AuthenticateAsync(hub, regenerated!.Token)).Succeeded);
@@ -208,7 +208,7 @@ public class GameServerTests
 
     private static Task<GameServerAuthentication> ValidateAsync(TestHub hub, string? token)
     {
-        return hub.RunAsync(services => services.GetRequiredService<IGameServerService>().ValidateAsync(token));
+        return hub.RunAsync(services => services.GetRequiredService<IGameServerService>().ValidateAsync(token, GameServerKey.Server));
     }
 
     private static Task SignalAsync(TestHub hub, GameServerCredentials credentials, string? serverId = null)

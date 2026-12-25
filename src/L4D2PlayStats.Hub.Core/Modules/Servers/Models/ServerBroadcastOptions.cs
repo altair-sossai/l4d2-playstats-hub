@@ -5,6 +5,7 @@ namespace L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 public class ServerBroadcastOptions
 {
     public required bool Enabled { get; init; }
+    public required long? CommunityId { get; init; }
     public required string? Title { get; init; }
     public required BroadcastPrivacy Privacy { get; init; }
     public required int? MinimumPlayers { get; init; }
