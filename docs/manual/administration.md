@@ -215,6 +215,7 @@ The keys of the YouTube channel the matches are broadcast to, for the program th
 
 | Setting | What it does |
 |---|---|
+| Address of the channel | The address of the YouTube channel, starting with `https://`. With it, `/youtube` and `/yt` on the site take the visitor to the channel, so the channel has a short address to share; empty, those two addresses answer that the page was not found. Removing the keys keeps it. |
 | Client ID | The client ID of the OAuth client of the Google Cloud project. An empty field keeps the saved one. |
 | Client secret | The client secret of that client. It is never written back to the page: an empty field keeps the saved one. |
 | Refresh token | The refresh token of the channel. It is never written back to the page: an empty field keeps the saved one. |

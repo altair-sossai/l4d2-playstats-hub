@@ -9,6 +9,9 @@ public static partial class AppConsts
     public const string GoogleAnalyticsIdInvalidMessage = "The Google Analytics ID was not changed: it can only have letters, digits and hyphens.";
     public const string GoogleAnalyticsIdPlaceholder = "G-XXXXXXXXXX";
 
+    public const string YouTubeChannelUrlInvalidMessage = "The address of the YouTube channel was not changed: it must start with https://.";
+    public const string YouTubeChannelUrlExample = "https://www.youtube.com/@example";
+
     public const string FooterLinksIgnoredMessage = "Some footer links were left out: each line must be a text, a vertical bar and an address that starts with http:// or https://.";
     public const string FooterLinkExample = "Discord | https://discord.gg/example";
     public const string AdminTabQuery = "tab";
