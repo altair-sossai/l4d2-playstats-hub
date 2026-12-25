@@ -32,4 +32,5 @@ public static partial class AppConsts
     public const int GameServerBroadcastHd720Fps60VideoBitrateInKbps = 6000;
     public const int GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps = 8000;
     public const int GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps = 12000;
+    public const int GameServerBroadcastOnAirWindowInSeconds = 90;
 }

@@ -8,6 +8,10 @@ var liveHubUrl = serversLiveConfig.values.liveHubUrl;
 var liveHubRetry = serversLiveConfig.values.liveHubRetryInMilliseconds;
 var requestTimeout = serversLiveConfig.values.livePageRequestTimeoutInMilliseconds;
 var maxFeedItems = serversLiveConfig.values.livePageMaxFeedItems;
+var broadcastHiddenKey = serversLiveConfig.values.broadcastVideoHiddenStorageKey;
+var broadcastVideo = null;
+var broadcastPlayer = null;
+var youTubePlayerApiRequested = false;
 var feedAfter = 0;
 var pushConnected = false;
 var dd = new diffDOM.DiffDOM();
@@ -45,6 +49,106 @@ function createRefresher(load, interval) {
     return refresher;
 }
 
+function isBroadcastHidden() {
+    try {
+        return localStorage.getItem(broadcastHiddenKey) === '1';
+    } catch (err) {
+        console.warn('Unable to access localStorage:', err);
+    }
+
+    return false;
+}
+
+function showBroadcastLink() {
+    if (broadcastPlayer) {
+        broadcastPlayer.destroy();
+        broadcastPlayer = null;
+    }
+
+    $('#live-broadcast-player').addClass('hidden');
+    $('#live-broadcast-link').removeClass('hidden');
+}
+
+function startBroadcastPlayer() {
+    if (!broadcastVideo || broadcastPlayer || isBroadcastHidden())
+        return;
+
+    // A channel that YouTube does not let play on other sites answers with an error: the visitor gets the picture of the broadcast and the way to YouTube.
+    broadcastPlayer = new YT.Player('live-broadcast-player', {
+        videoId: broadcastVideo,
+        width: '100%',
+        height: '100%',
+        playerVars: { playsinline: 1, rel: 0 },
+        events: { onError: showBroadcastLink }
+    });
+}
+
+function loadBroadcastPlayer() {
+    if (window.YT && window.YT.Player) {
+        startBroadcastPlayer();
+        return;
+    }
+
+    if (youTubePlayerApiRequested)
+        return;
+
+    youTubePlayerApiRequested = true;
+    window.onYouTubeIframeAPIReady = startBroadcastPlayer;
+
+    $.ajax({ url: serversLiveConfig.values.youTubePlayerApiUrl, dataType: 'script', cache: true }).fail(function () {
+        youTubePlayerApiRequested = false;
+        showBroadcastLink();
+    });
+}
+
+function renderBroadcast() {
+    var hidden = isBroadcastHidden();
+    var thumbnail = $('#live-broadcast-thumbnail');
+
+    if (broadcastPlayer) {
+        broadcastPlayer.destroy();
+        broadcastPlayer = null;
+    }
+
+    $('#live-broadcast-player').remove();
+    $('#live-broadcast-video').prepend('<div id="live-broadcast-player"></div>').toggleClass('hidden', hidden);
+    $('#live-broadcast-link').addClass('hidden').attr('href', serversLiveConfig.values.youTubeWatchUrl + broadcastVideo);
+    $('#live-broadcast-toggle').text(serversLiveConfig.texts[hidden ? "Show video" : "Hide video"]);
+    $('#live-broadcast').toggleClass('hidden', !broadcastVideo);
+
+    if (!broadcastVideo || hidden)
+        return;
+
+    // YouTube answers a picture it does not have with a tiny grey one, not with an error.
+    thumbnail.off('load').one('load', function () {
+        if (thumbnail[0].naturalWidth <= serversLiveConfig.values.youTubeMissingThumbnailWidth)
+            thumbnail.attr('src', serversLiveConfig.values.youTubeSmallLiveThumbnailUrl.replace('{0}', broadcastVideo));
+    });
+    thumbnail.attr('src', serversLiveConfig.values.youTubeLiveThumbnailUrl.replace('{0}', broadcastVideo));
+
+    loadBroadcastPlayer();
+}
+
+function syncBroadcast() {
+    var video = $('#live-broadcast-video-id').val() || null;
+
+    if (video === broadcastVideo)
+        return;
+
+    broadcastVideo = video;
+    renderBroadcast();
+}
+
+function toggleBroadcast() {
+    try {
+        localStorage.setItem(broadcastHiddenKey, isBroadcastHidden() ? '0' : '1');
+    } catch (err) {
+        console.warn('Unable to access localStorage:', err);
+    }
+
+    renderBroadcast();
+}
+
 function loadHeader(done) {
     $.ajax({
         url: serverUrl + '/header',
@@ -53,7 +157,7 @@ function loadHeader(done) {
         success: function (html) {
             var target = document.getElementById('game-info-header');
             sync(target, html);
-
+            syncBroadcast();
         },
         complete: done
     });
@@ -288,6 +392,9 @@ terminal.apply = function (command) {
 
 $(document).ready(function () {
     feedAfter = lastFeedSequence($('#feed p[data-feed-sequence]'));
+
+    $('#live-broadcast-toggle').on('click', toggleBroadcast);
+    syncBroadcast();
 
     refreshAll();
     startPush();

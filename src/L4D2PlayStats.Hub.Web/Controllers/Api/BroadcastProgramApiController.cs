@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Infrastructure.YouTube;
@@ -9,7 +10,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers.Api;
 
 [BroadcastProgramAuthorize]
 [EnableRateLimiting(AppConsts.BroadcastApiPolicy)]
-public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient, ILogger<BroadcastProgramApiController> logger) : ApiControllerBase
+public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient, IGameServerPresence presence, ILogger<BroadcastProgramApiController> logger) : ApiControllerBase
 {
     [HttpGet(AppConsts.BroadcastSettingsApiRoute)]
     public IActionResult Settings()
@@ -41,5 +42,28 @@ public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient
         };
 
         return Ok(result);
+    }
+
+    [HttpPut(AppConsts.BroadcastOnAirApiRoute)]
+    public async Task<IActionResult> OnAir([FromBody] BroadcastOnAirCommand command, CancellationToken cancellationToken)
+    {
+        if (await InvalidAsync(command, cancellationToken) is { } invalid)
+            return invalid;
+
+        var server = HttpContext.GameServer();
+
+        presence.BroadcastOnAir(server.Id, command.VideoId!);
+
+        return NoContent();
+    }
+
+    [HttpDelete(AppConsts.BroadcastOnAirApiRoute)]
+    public IActionResult OffAir()
+    {
+        var server = HttpContext.GameServer();
+
+        presence.BroadcastOffAir(server.Id);
+
+        return NoContent();
     }
 }

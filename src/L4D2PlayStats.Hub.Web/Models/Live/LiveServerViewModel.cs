@@ -14,5 +14,6 @@ public class LiveServerViewModel
     public ChampionshipServerSession? ChampionshipChat { get; init; }
     public bool Administrator { get; init; }
     public string SiteName { get; init; } = null!;
+    public string? BroadcastSubscribeUrl { get; init; }
     public bool SingleServer => Servers.Count <= 1;
 }

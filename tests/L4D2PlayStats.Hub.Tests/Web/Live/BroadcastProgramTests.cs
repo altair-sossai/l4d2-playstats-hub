@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text.Encodings.Web;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
@@ -12,6 +13,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 using WebConsts = L4D2PlayStats.Hub.Web.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Web.Live;
@@ -21,6 +23,11 @@ public class BroadcastProgramTests
 {
     private const string SettingsApi = "/api/broadcast/settings";
     private const string TokenApi = "/api/broadcast/youtube-token";
+    private const string OnAirApi = "/api/broadcast/on-air";
+    private const string ServerPage = "/servers/test-server";
+    private const string Video = "dQw4w9WgXcQ";
+    private const string VideoOnThePage = "id=\"live-broadcast-video-id\" value=\"dQw4w9WgXcQ\"";
+    private const string NoVideoOnThePage = "id=\"live-broadcast-video-id\"/>";
     private const string ClientId = "client-id-of-the-test";
     private const string ClientSecret = "client-secret-of-the-test";
     private const string RefreshToken = "refresh-token-of-the-test";
@@ -901,6 +908,141 @@ public class BroadcastProgramTests
         Assert.IsNull(settings.YouTubeClientId);
         Assert.IsNull(settings.YouTubeClientSecret);
         Assert.IsNull(settings.YouTubeRefreshToken);
+    }
+
+    [TestMethod]
+    public async Task TheVideoOnTheAirIsOnThePageOfTheServerUntilTheProgramSaysItEnded()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        using var program = factory.ServerClient(broadcast);
+        using var visitor = factory.Client();
+
+        var before = await visitor.GetStringAsync(ServerPage);
+        var told = await program.PutAsJsonAsync(OnAirApi, new { videoId = Video });
+        var onAir = await visitor.GetStringAsync(ServerPage);
+        var header = await visitor.GetStringAsync($"{ServerPage}/header");
+        var ended = await program.DeleteAsync(OnAirApi);
+        var after = await visitor.GetStringAsync($"{ServerPage}/header");
+
+        Assert.Contains(NoVideoOnThePage, before);
+        Assert.AreEqual(HttpStatusCode.NoContent, told.StatusCode);
+        Assert.Contains(VideoOnThePage, onAir);
+        Assert.Contains(VideoOnThePage, header);
+        Assert.AreEqual(HttpStatusCode.NoContent, ended.StatusCode);
+        Assert.Contains(NoVideoOnThePage, after);
+    }
+
+    [TestMethod]
+    public async Task AVideoTheProgramStoppedTellingAboutLeavesThePageOfTheServer()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        using var program = factory.ServerClient(broadcast);
+        using var visitor = factory.Client();
+
+        await program.PutAsJsonAsync(OnAirApi, new { videoId = Video });
+
+        factory.Clock.Advance(TimeSpan.FromSeconds(CoreConsts.GameServerBroadcastOnAirWindowInSeconds));
+
+        var withinTheWindow = await visitor.GetStringAsync($"{ServerPage}/header");
+
+        await program.PutAsJsonAsync(OnAirApi, new { videoId = Video });
+
+        factory.Clock.Advance(TimeSpan.FromSeconds(CoreConsts.GameServerBroadcastOnAirWindowInSeconds));
+
+        var toldAgain = await visitor.GetStringAsync($"{ServerPage}/header");
+
+        factory.Clock.Advance(TimeSpan.FromSeconds(1));
+
+        var forgotten = await visitor.GetStringAsync($"{ServerPage}/header");
+
+        Assert.Contains(VideoOnThePage, withinTheWindow);
+        Assert.Contains(VideoOnThePage, toldAgain);
+        Assert.Contains(NoVideoOnThePage, forgotten);
+    }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("abc")]
+    [DataRow("dQw4w9WgXcQ\"><script>")]
+    [DataRow("https://www.youtube.com/watch?v=dQw4w9WgXcQ")]
+    public async Task AVideoThatIsNotAnIdentifierOfYouTubeIsRefused(string video)
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        using var program = factory.ServerClient(broadcast);
+        using var visitor = factory.Client();
+
+        var told = await program.PutAsJsonAsync(OnAirApi, new { videoId = video });
+        var withoutAVideo = await program.PutAsJsonAsync(OnAirApi, new { });
+        var header = await visitor.GetStringAsync($"{ServerPage}/header");
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, told.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, withoutAVideo.StatusCode);
+        Assert.Contains(NoVideoOnThePage, header);
+    }
+
+    [TestMethod]
+    public async Task OnlyTheProgramThatBroadcastsSaysWhatIsOnTheAir()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+
+        await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        using var gameServer = factory.ServerClient(credentials);
+        using var visitor = factory.Client();
+
+        var ofTheGameServer = await gameServer.PutAsJsonAsync(OnAirApi, new { videoId = Video });
+        var ofAVisitor = await visitor.PutAsJsonAsync(OnAirApi, new { videoId = Video });
+        var ended = await visitor.DeleteAsync(OnAirApi);
+        var header = await visitor.GetStringAsync($"{ServerPage}/header");
+
+        Assert.AreEqual(HttpStatusCode.Unauthorized, ofTheGameServer.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, ofAVisitor.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Unauthorized, ended.StatusCode);
+        Assert.Contains(NoVideoOnThePage, header);
+    }
+
+    [TestMethod]
+    public async Task ThePageOfTheServerAsksToSubscribeOnlyWhenTheSiteKnowsItsChannel()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.CreateServerAsync();
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var visitor = factory.Client();
+
+        var withoutAChannel = await visitor.GetStringAsync(ServerPage);
+
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeChannelUrl"] = ChannelUrl });
+
+        var withAChannel = await visitor.GetStringAsync(ServerPage);
+
+        Assert.Contains("id=\"live-broadcast\"", withoutAChannel);
+        Assert.DoesNotContain("sub_confirmation", withoutAChannel);
+        Assert.Contains($"href=\"{ChannelUrl}?sub_confirmation=1\"", withAChannel);
     }
 
     private static BroadcastSettings Keys()

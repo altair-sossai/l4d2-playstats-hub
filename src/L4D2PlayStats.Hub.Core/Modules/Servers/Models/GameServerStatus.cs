@@ -13,4 +13,5 @@ public class GameServerStatus
     public DateTime? LastStatisticsAtUtc { get; set; }
     public DateTime? LastLiveDataAtUtc { get; set; }
     public DateTime? LastBroadcastProgramAtUtc { get; set; }
+    public string? BroadcastVideoId { get; set; }
 }

@@ -62,5 +62,11 @@
   "Client secret": "Client secret",
   "Refresh token": "Refresh token",
   "Remove the saved YouTube keys": "Remover as chaves do YouTube salvas",
-  "Connection": "Conexão"
+  "Connection": "Conexão",
+  "Live broadcast": "Transmissão ao vivo",
+  "Hide video": "Ocultar vídeo",
+  "Show video": "Mostrar vídeo",
+  "Enjoying the broadcast? Subscribe to the channel and do not miss the next matches.": "Curtindo a transmissão? Inscreva-se no canal e não perca as próximas partidas.",
+  "Subscribe to the channel": "Inscrever-se no canal",
+  "The video of the broadcast must be the identifier of a YouTube video.": "O vídeo da transmissão deve ser o identificador de um vídeo do YouTube."
 }

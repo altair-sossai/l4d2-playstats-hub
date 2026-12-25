@@ -25,6 +25,7 @@ public class ServerCardViewModel
     public int MaxPlayers => LiveServerFacts.MaxPlayers(Status, Snapshot);
     public bool AnyPlayerConnected => Snapshot.AnyPlayerConnected;
     public string? ConnectUrl => LiveServerFacts.ConnectUrl(Server);
+    public string? BroadcastVideoId => Status.BroadcastVideoId;
     public IReadOnlyDictionary<long, List<StreamChannelLink>> Channels { get; init; } = new Dictionary<long, List<StreamChannelLink>>();
 
     public IReadOnlyList<LivePlayer> Streamers => Snapshot.Survivors.Cast<LivePlayer>().Concat(Snapshot.Infecteds).Concat(Snapshot.Spectators)

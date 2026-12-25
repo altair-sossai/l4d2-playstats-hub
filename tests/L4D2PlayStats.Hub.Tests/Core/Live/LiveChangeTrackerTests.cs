@@ -165,6 +165,30 @@ public class LiveChangeTrackerTests
         Assert.AreEqual(LiveChange.Header, other);
     }
 
+    [TestMethod]
+    public void ABroadcastThatGoesOnTheAirOrLeavesItIsAHeaderChange()
+    {
+        var clock = new FakeClock();
+        var state = new LiveServerState(clock);
+        var tracker = new LiveChangeTracker();
+        var onAir = Online();
+
+        onAir.BroadcastVideoId = "video-1";
+
+        tracker.Detect(state, Online(), clock.UtcNow, Interval, Interval / 2);
+
+        var started = tracker.Detect(state, onAir, clock.UtcNow, Interval, Interval / 2);
+
+        clock.Advance(Interval);
+
+        var same = tracker.Detect(state, onAir, clock.UtcNow, Interval, Interval / 2);
+        var ended = tracker.Detect(state, Online(), clock.UtcNow, Interval, Interval / 2);
+
+        Assert.AreEqual(LiveChange.Header, started);
+        Assert.AreEqual(LiveChange.None, same);
+        Assert.AreEqual(LiveChange.Header, ended);
+    }
+
     private static LiveChange Detect(LiveChangeTracker tracker, LiveServerState state, FakeClock clock)
     {
         return tracker.Detect(state, Online(), clock.UtcNow, Interval, Interval / 2);

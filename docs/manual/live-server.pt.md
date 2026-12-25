@@ -33,6 +33,7 @@ Só os servidores ativados aparecem. Um servidor é ativado ou desativado na pá
 De cima para baixo:
 
 - **Abas dos servidores**, para trocar de servidor quando há vários. Cada aba com jogadores mostra quantos estão conectados e as vagas, como `7/30`, atualizada junto com o selo da barra do menu. No celular as abas ficam em uma linha, e um nome que não cabe termina em "…".
+- **Transmissão ao vivo**, só enquanto uma partida do servidor é transmitida para o YouTube e o vídeo está no ar: o vídeo da transmissão na largura da página, acima de todo o resto. **Ocultar vídeo** deixa só a barra do painel e **Mostrar vídeo** traz o vídeo de volta; o navegador lembra a escolha. O vídeo começa quando o visitante aperta o play. Embaixo dele, um convite para se inscrever com **Inscrever-se no canal**, que abre o canal no YouTube pedindo para confirmar a inscrição, quando o administrador salvou o endereço do canal em [Transmissões](administration.pt.md#transmissões). Quando o YouTube não deixa o vídeo tocar no site, o painel mostra uma imagem da transmissão com **Assistir no YouTube** no lugar. O painel aparece quando a transmissão entra no ar e sai quando ela termina, sem recarregar a página.
 - **O cabeçalho**: o nome do servidor, a configuração e o tamanho das equipes, e um selo **Anti-Cheat ligado** quando o servidor informa que o Anti-Cheat está ativo. Abaixo deles, a descrição do servidor, se o administrador escreveu uma.
 - **IP do servidor**, com um botão de copiar. O ícone ⓘ abre o endereço e, se estiver definido, o endereço alternativo (como um nome DNS).
 - **Jogadores**: jogadores conectados e vagas.
@@ -88,6 +89,7 @@ Em uma tela estreita, as equipes ficam uma embaixo da outra.
 
 ## Bom saber
 
+- O vídeo de uma transmissão fica atrás do jogo pelo atraso da transmissão (60 segundos por padrão, veja [A página de um servidor](administration.pt.md#a-página-de-um-servidor)), mais do que o resto da página ao vivo: o placar e os jogadores embaixo do vídeo podem mostrar o que o vídeo ainda não mostrou.
 - A página ao vivo fica uns 15 segundos atrás do jogo, de propósito, como no site que este projeto substitui. O atraso é definido em **Administração > Servidores de jogo > Página do servidor ao vivo**, de 0 a 600 segundos, e vale na hora; as mensagens enviadas pelo site não sofrem atraso.
 - O site avisa cada página ao vivo aberta quando a partida mudou, nunca antes do atraso e no máximo uma vez por intervalo de atualização da **Página do servidor ao vivo**. Isso usa um WebSocket em `/hubs/live`; quando ele não pode ser aberto, como atrás de um proxy sem suporte a WebSocket, passa para Server-Sent Events ou long polling, e se isso também falhar a página pergunta a cada intervalo de atualização, como antes. Com o canal aberto, a página ainda confere a cada 30 segundos.
 - A partida em andamento fica só na memória. Se o site reiniciar, a página fica vazia até o servidor de jogo enviar a próxima atualização.
