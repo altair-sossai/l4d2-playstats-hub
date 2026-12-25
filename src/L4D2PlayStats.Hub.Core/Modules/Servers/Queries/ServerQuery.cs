@@ -65,7 +65,7 @@ public class ServerQuery(IGameServerService gameServerService, IGameServerPresen
             State = status.State,
             Map = map,
             Campaign = LiveServerFacts.Campaign(catalog, map),
-            Configuration = snapshot.Configuration?.Name,
+            Configuration = LiveServerFacts.Configuration(status, snapshot),
             TeamSize = snapshot.Configuration?.TeamSize,
             MaxPlayers = LiveServerFacts.MaxPlayers(status, snapshot),
             SurvivorScore = snapshot.Scoreboard?.SurvivorScore,
