@@ -6,6 +6,7 @@ using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -589,14 +590,53 @@ public class BroadcastProgramTests
 
         using var limited = await program.GetAsync(SettingsApi);
         using var limitedToken = await program.PostAsync(TokenApi, null);
-        using var other = await otherProgram.GetAsync(SettingsApi);
+        using var ofAnotherServer = await otherProgram.GetAsync(SettingsApi);
         using var pluginApi = await gameServer.GetAsync("/api/broadcast-accounts");
+
+        var fromAnotherAddress = await factory.Server.SendAsync(context =>
+        {
+            context.Request.Method = HttpMethods.Get;
+            context.Request.Path = SettingsApi;
+            context.Request.Headers.Authorization = firstBroadcast.Token;
+            context.Connection.RemoteIpAddress = IPAddress.Parse("203.0.113.7");
+        });
 
         Assert.AreEqual(HttpStatusCode.TooManyRequests, limited.StatusCode);
         Assert.IsNotNull(limited.Headers.RetryAfter);
         Assert.AreEqual(HttpStatusCode.TooManyRequests, limitedToken.StatusCode);
-        Assert.AreEqual(HttpStatusCode.OK, other.StatusCode);
+        Assert.AreEqual(HttpStatusCode.TooManyRequests, ofAnotherServer.StatusCode);
+        Assert.AreEqual(StatusCodes.Status200OK, fromAnotherAddress.Response.StatusCode);
         Assert.AreEqual(HttpStatusCode.OK, pluginApi.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task AClientThatChangesTheServerAtEachRequestIsLimitedToo()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        using var client = factory.Client();
+
+        for (var request = 0; request < WebConsts.BroadcastApiRequestsPerMinute; request++)
+        {
+            using var message = new HttpRequestMessage(HttpMethod.Get, SettingsApi);
+
+            message.Headers.TryAddWithoutValidation("Authorization", $"made-up-server-{request}:not-the-key");
+
+            using var refused = await client.SendAsync(message);
+
+            Assert.AreEqual(HttpStatusCode.Unauthorized, refused.StatusCode);
+        }
+
+        using var oneMore = new HttpRequestMessage(HttpMethod.Get, SettingsApi);
+
+        oneMore.Headers.TryAddWithoutValidation("Authorization", "one-more-made-up-server:not-the-key");
+
+        using var limited = await client.SendAsync(oneMore);
+
+        Assert.AreEqual(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        Assert.IsNotNull(limited.Headers.RetryAfter);
     }
 
     [TestMethod]
