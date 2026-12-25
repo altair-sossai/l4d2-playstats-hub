@@ -16,6 +16,14 @@ public static class LiveServerFacts
         return status.Signal?.MaxPlayers ?? (snapshot.Configuration is { TeamSize: > 0 } configuration ? configuration.TeamSize : AppConsts.DefaultTeamSize) * 2;
     }
 
+    public static string? Configuration(GameServerStatus status, LiveSnapshot snapshot)
+    {
+        // The game sends the name of its match mode only when a round starts, and a site that restarted has lost it until the next one: what the server tells every 30 seconds fills that gap.
+        var name = string.IsNullOrEmpty(snapshot.Configuration?.Name) ? status.Signal?.Configuration : snapshot.Configuration.Name;
+
+        return string.IsNullOrEmpty(name) ? null : name;
+    }
+
     public static string? Campaign(CampaignCatalog catalog, string? map)
     {
         return string.IsNullOrEmpty(map) ? null : catalog.FindUsingMapName(map)?.Name;

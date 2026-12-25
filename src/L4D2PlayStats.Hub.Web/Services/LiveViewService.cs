@@ -16,6 +16,7 @@ using L4D2PlayStats.Hub.Core.Modules.Streams.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Models.Live;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace L4D2PlayStats.Hub.Web.Services;
 
@@ -91,6 +92,7 @@ public class LiveViewService(
     {
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         var site = await settingsService.GetAsync<SiteSettings>(cancellationToken);
+        var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);
         var communityId = currentUser.CommunityId;
         var chatEnabled = modules.IsEnabled(HubModule.SiteChat);
 
@@ -104,7 +106,8 @@ public class LiveViewService(
             ChatBan = chatEnabled && communityId != null ? await banService.ActiveAsync(communityId.Value, BanScopes.SiteChat, cancellationToken) : null,
             ChampionshipChat = chatEnabled && await championshipServers.ActiveAsync(server.Id, cancellationToken) is { CloseSiteChat: true } session ? session : null,
             Administrator = await currentUser.IsAdministratorAsync(),
-            SiteName = site.Name
+            SiteName = site.Name,
+            BroadcastSubscribeUrl = broadcast.YouTubeChannelUrl == null ? null : QueryHelpers.AddQueryString(broadcast.YouTubeChannelUrl, AppConsts.YouTubeSubscribeParameter, AppConsts.YouTubeSubscribeValue)
         };
     }
 

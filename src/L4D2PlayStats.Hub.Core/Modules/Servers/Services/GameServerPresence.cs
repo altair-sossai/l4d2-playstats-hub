@@ -9,6 +9,7 @@ namespace L4D2PlayStats.Hub.Core.Modules.Servers.Services;
 
 public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGameServerPresence
 {
+    private readonly ConcurrentDictionary<int, GameServerBroadcast> _broadcasts = new();
     private readonly ConcurrentDictionary<string, DateTime> _invalidKeys = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<int, DateTime> _lastBroadcastProgram = new();
     private readonly ConcurrentDictionary<int, DateTime> _lastLiveData = new();
@@ -52,6 +53,20 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         _lastBroadcastProgram[serverId] = clock.UtcNow;
     }
 
+    public void BroadcastOnAir(int serverId, string videoId)
+    {
+        _broadcasts[serverId] = new GameServerBroadcast
+        {
+            VideoId = videoId,
+            ReceivedAtUtc = clock.UtcNow
+        };
+    }
+
+    public void BroadcastOffAir(int serverId)
+    {
+        _broadcasts.TryRemove(serverId, out _);
+    }
+
     public GameServerStatus GetStatus(GameServer server)
     {
         var now = clock.UtcNow;
@@ -59,6 +74,10 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         var invalidKey = _invalidKeys.TryGetValue(server.PublicId, out var invalid) ? invalid : (DateTime?)null;
 
         var signal = _signals.GetValueOrDefault(server.Id);
+
+        // The program that broadcasts tells the video again while it is on the air: one it stopped telling about, as when the program closed, is over.
+        var onAir = _broadcasts.TryGetValue(server.Id, out var broadcast)
+                    && now - broadcast.ReceivedAtUtc <= TimeSpan.FromSeconds(AppConsts.GameServerBroadcastOnAirWindowInSeconds);
 
         var status = new GameServerStatus
         {
@@ -69,7 +88,8 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
             ServerIdMatches = ServerIdMatches(server, signal),
             LastStatisticsAtUtc = _lastStatistics.TryGetValue(server.Id, out var statistics) ? statistics : null,
             LastLiveDataAtUtc = _lastLiveData.TryGetValue(server.Id, out var liveData) ? liveData : null,
-            LastBroadcastProgramAtUtc = _lastBroadcastProgram.TryGetValue(server.Id, out var broadcastProgram) ? broadcastProgram : null
+            LastBroadcastProgramAtUtc = _lastBroadcastProgram.TryGetValue(server.Id, out var broadcastProgram) ? broadcastProgram : null,
+            BroadcastVideoId = onAir ? broadcast!.VideoId : null
         };
 
         var recentInvalidKey = invalidKey != null
@@ -96,6 +116,7 @@ public class GameServerPresence(IClock clock, ILiveSettings liveSettings) : IGam
         _lastStatistics.TryRemove(server.Id, out _);
         _lastLiveData.TryRemove(server.Id, out _);
         _lastBroadcastProgram.TryRemove(server.Id, out _);
+        _broadcasts.TryRemove(server.Id, out _);
         _invalidKeys.TryRemove(server.PublicId, out _);
     }
 

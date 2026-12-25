@@ -33,6 +33,7 @@ Only enabled servers appear. A server is enabled or disabled on its page in [Adm
 From top to bottom:
 
 - **Server tabs**, to switch between servers when there are several. Each tab with players shows how many are connected and the slots, such as `7/30`, refreshed together with the badge of the menu bar. On a phone the tabs stay on one line, and a name that does not fit ends in "…".
+- **Live broadcast**, only while a match of the server is broadcast to YouTube and the video is on the air: the video of the broadcast across the page, above everything else. **Hide video** leaves only the bar of the panel and **Show video** brings the video back; the browser remembers the choice. The video starts when the visitor presses play. Under it, an invitation to subscribe with **Subscribe to the channel**, which opens the channel on YouTube asking to confirm the subscription, when the administrator saved the address of the channel in [Broadcasts](administration.md#broadcasts). When YouTube does not let the video play on the site, the panel shows a picture of the broadcast with **Watch on YouTube** instead. The panel appears when the broadcast goes on the air and leaves when it ends, without reloading the page.
 - **The header**: the name of the server, the configuration and the team size, and an **Anti-Cheat on** badge when the server reports that the Anti-Cheat is active. Under them, the description of the server, if the administrator wrote one.
 - **Server IP**, with a copy button. The ⓘ icon opens the address and, if set, the alternative address (such as a DNS name).
 - **Players**: players connected and slots.
@@ -88,6 +89,7 @@ On a narrow screen the teams stack one under the other.
 
 ## Good to know
 
+- The video of a broadcast is behind the game by the delay of the broadcast (60 seconds by default, see [The page of a server](administration.md#the-page-of-a-server)), more than the rest of the live page: the score and the players under the video can show what the video has not shown yet.
 - The live page is about 15 seconds behind the game, on purpose, as on the site this project replaces. The delay is set in **Administration > Game servers > Live server page**, from 0 to 600 seconds, and applies at once; messages sent from the site are not delayed.
 - The site tells each open live page when the match changed, never before the delay and at most once per refresh interval of **Live server page**. This uses a WebSocket at `/hubs/live`; when it cannot be opened, as behind a proxy without WebSocket support, it falls back to Server-Sent Events or long polling, and if that fails too the page asks every refresh interval, as before. While the link is open the page still checks every 30 seconds.
 - The match in progress is kept in memory only. If the site restarts, the page is empty until the game server sends the next update.

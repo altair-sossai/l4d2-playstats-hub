@@ -6,8 +6,10 @@ namespace L4D2PlayStats.Hub.Core.Modules.Live.Helpers;
 
 public static class LiveFingerprint
 {
-    public static string Header(LiveSnapshot snapshot, GameServerSignal? signal)
+    public static string Header(LiveSnapshot snapshot, GameServerStatus status)
     {
+        var signal = status.Signal;
+
         return JsonSerializer.Serialize(new
         {
             snapshot.Configuration,
@@ -16,7 +18,8 @@ public static class LiveFingerprint
             snapshot.PlayerCount,
             signal?.Hostname,
             signal?.Map,
-            signal?.MaxPlayers
+            signal?.MaxPlayers,
+            status.BroadcastVideoId
         });
     }
 

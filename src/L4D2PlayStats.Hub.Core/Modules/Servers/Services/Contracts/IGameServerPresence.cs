@@ -10,6 +10,8 @@ public interface IGameServerPresence
     void StatisticsReceived(int serverId);
     void LiveDataReceived(int serverId);
     void BroadcastProgramSeen(int serverId);
+    void BroadcastOnAir(int serverId, string videoId);
+    void BroadcastOffAir(int serverId);
     GameServerStatus GetStatus(GameServer server);
     void Forget(GameServer server);
 }

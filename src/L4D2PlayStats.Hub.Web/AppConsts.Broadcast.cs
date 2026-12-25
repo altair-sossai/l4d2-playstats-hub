@@ -5,6 +5,9 @@ public static partial class AppConsts
     public const string BroadcastAccountsApiRoute = "api/broadcast-accounts";
     public const string BroadcastSettingsApiRoute = "api/broadcast/settings";
     public const string BroadcastYouTubeTokenApiRoute = "api/broadcast/youtube-token";
+    public const string BroadcastOnAirApiRoute = "api/broadcast/on-air";
+    public const string BroadcastVideoIdPattern = @"\A[A-Za-z0-9_-]{6,20}\z";
+    public const string BroadcastVideoIdInvalidMessage = "The video of the broadcast must be the identifier of a YouTube video.";
     public const string BroadcastTokenTempData = "BroadcastToken";
     public const string BroadcastKeySetting = "Stream__Hub__Key";
     public const string BroadcastGuideUrl = "https://github.com/altair-sossai/l4d2-match-stream#3-youtube";
@@ -13,6 +16,14 @@ public static partial class AppConsts
     public const string YouTubeRefreshGrant = "refresh_token";
     public const int YouTubeTokenTimeoutInSeconds = 15;
     public const int YouTubeTokenRenewInMinutes = 5;
+    public const string YouTubeSubscribeParameter = "sub_confirmation";
+    public const string YouTubeSubscribeValue = "1";
+    public const string YouTubePlayerApiUrl = "https://www.youtube.com/iframe_api";
+    public const string YouTubeWatchUrl = "https://www.youtube.com/watch?v=";
+    public const string YouTubeLiveThumbnailUrl = "https://i.ytimg.com/vi/{0}/maxresdefault_live.jpg";
+    public const string YouTubeSmallLiveThumbnailUrl = "https://i.ytimg.com/vi/{0}/hqdefault_live.jpg";
+    public const int YouTubeMissingThumbnailWidth = 120;
+    public const string BroadcastVideoHiddenStorageKey = "liveBroadcastHidden";
     public const string BroadcastApiPolicy = "BroadcastApi";
     public const int BroadcastApiRequestsPerMinute = 60;
     public const string BroadcastUnauthorizedError = "Unauthorized";

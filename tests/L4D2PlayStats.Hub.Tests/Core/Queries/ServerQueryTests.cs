@@ -69,6 +69,33 @@ public class ServerQueryTests
     }
 
     [TestMethod]
+    public async Task TheMatchModeComesFromWhatTheServerTellsWhileTheGameHasNotSentIt()
+    {
+        using var hub = new TestHub();
+
+        var server = (await hub.CreateServerAsync()).Server;
+
+        var withoutAnything = await hub.RunAsync(services => services.GetRequiredService<IServerQuery>().LiveAsync(server.PublicId));
+
+        await hub.RunAsync(services => services.GetRequiredService<IGameServerService>().SignalAsync(server, new GameServerSignal { Configuration = "" }));
+
+        var withThePlainGame = await hub.RunAsync(services => services.GetRequiredService<IServerQuery>().LiveAsync(server.PublicId));
+
+        await hub.RunAsync(services => services.GetRequiredService<IGameServerService>().SignalAsync(server, new GameServerSignal { Configuration = "ZoneMod" }));
+
+        var toldByTheServer = await hub.RunAsync(services => services.GetRequiredService<IServerQuery>().LiveAsync(server.PublicId));
+
+        Feed(hub, server, live => live.UpdateConfiguration(server, new LiveConfiguration { Name = "EQ", TeamSize = 4 }));
+
+        var sentByTheGame = await hub.RunAsync(services => services.GetRequiredService<IServerQuery>().LiveAsync(server.PublicId));
+
+        Assert.IsNull(withoutAnything!.Server.Configuration);
+        Assert.IsNull(withThePlainGame!.Server.Configuration);
+        Assert.AreEqual("ZoneMod", toldByTheServer!.Server.Configuration);
+        Assert.AreEqual("EQ", sentByTheGame!.Server.Configuration);
+    }
+
+    [TestMethod]
     public async Task TheLiveSnapshotShowsTheGameOnlyAfterTheDelay()
     {
         using var hub = new TestHub();
