@@ -7,6 +7,6 @@ public class BroadcastOnAirCommandValidator : AbstractValidator<BroadcastOnAirCo
 {
     public BroadcastOnAirCommandValidator()
     {
-        RuleFor(command => command.VideoId).NotNull().Matches(AppConsts.BroadcastVideoIdPattern).WithMessage(AppConsts.BroadcastVideoIdInvalidMessage);
+        RuleFor(command => command.VideoId).NotNull().WithMessage(AppConsts.BroadcastVideoIdInvalidMessage).Matches(AppConsts.BroadcastVideoIdPattern).WithMessage(AppConsts.BroadcastVideoIdInvalidMessage);
     }
 }

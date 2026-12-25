@@ -9,8 +9,13 @@ var liveHubRetry = serversLiveConfig.values.liveHubRetryInMilliseconds;
 var requestTimeout = serversLiveConfig.values.livePageRequestTimeoutInMilliseconds;
 var maxFeedItems = serversLiveConfig.values.livePageMaxFeedItems;
 var broadcastHiddenKey = serversLiveConfig.values.broadcastVideoHiddenStorageKey;
+var broadcastPlayerRetries = serversLiveConfig.values.broadcastPlayerRetries;
+var broadcastPlayerRetry = serversLiveConfig.values.broadcastPlayerRetryInMilliseconds;
 var broadcastVideo = null;
 var broadcastPlayer = null;
+var broadcastHidden = null;
+var broadcastRetries = 0;
+var broadcastRetryTimer = null;
 var youTubePlayerApiRequested = false;
 var feedAfter = 0;
 var pushConnected = false;
@@ -50,13 +55,18 @@ function createRefresher(load, interval) {
 }
 
 function isBroadcastHidden() {
+    if (broadcastHidden !== null)
+        return broadcastHidden;
+
+    broadcastHidden = false;
+
     try {
-        return localStorage.getItem(broadcastHiddenKey) === '1';
+        broadcastHidden = localStorage.getItem(broadcastHiddenKey) === '1';
     } catch (err) {
         console.warn('Unable to access localStorage:', err);
     }
 
-    return false;
+    return broadcastHidden;
 }
 
 function showBroadcastLink() {
@@ -67,6 +77,13 @@ function showBroadcastLink() {
 
     $('#live-broadcast-player').addClass('hidden');
     $('#live-broadcast-link').removeClass('hidden');
+
+    // YouTube refuses a broadcast until it is allowed on other sites, which comes moments after it goes on the air: the player is tried again a few times.
+    if (broadcastRetries >= broadcastPlayerRetries)
+        return;
+
+    broadcastRetries++;
+    broadcastRetryTimer = setTimeout(renderBroadcast, broadcastPlayerRetry);
 }
 
 function startBroadcastPlayer() {
@@ -95,7 +112,8 @@ function loadBroadcastPlayer() {
     youTubePlayerApiRequested = true;
     window.onYouTubeIframeAPIReady = startBroadcastPlayer;
 
-    $.ajax({ url: serversLiveConfig.values.youTubePlayerApiUrl, dataType: 'script', cache: true }).fail(function () {
+    // A script from another site that is blocked never says so: without a time limit the visitor would be left with an empty panel.
+    $.ajax({ url: serversLiveConfig.values.youTubePlayerApiUrl, dataType: 'script', cache: true, timeout: requestTimeout }).fail(function () {
         youTubePlayerApiRequested = false;
         showBroadcastLink();
     });
@@ -104,6 +122,8 @@ function loadBroadcastPlayer() {
 function renderBroadcast() {
     var hidden = isBroadcastHidden();
     var thumbnail = $('#live-broadcast-thumbnail');
+
+    clearTimeout(broadcastRetryTimer);
 
     if (broadcastPlayer) {
         broadcastPlayer.destroy();
@@ -136,12 +156,16 @@ function syncBroadcast() {
         return;
 
     broadcastVideo = video;
+    broadcastRetries = 0;
     renderBroadcast();
 }
 
 function toggleBroadcast() {
+    broadcastHidden = !isBroadcastHidden();
+
+    // A browser that keeps nothing still hides and shows the video on this visit.
     try {
-        localStorage.setItem(broadcastHiddenKey, isBroadcastHidden() ? '0' : '1');
+        localStorage.setItem(broadcastHiddenKey, broadcastHidden ? '1' : '0');
     } catch (err) {
         console.warn('Unable to access localStorage:', err);
     }

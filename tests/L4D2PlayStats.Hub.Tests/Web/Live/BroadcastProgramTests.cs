@@ -993,9 +993,34 @@ public class BroadcastProgramTests
         var withoutAVideo = await program.PutAsJsonAsync(OnAirApi, new { });
         var header = await visitor.GetStringAsync($"{ServerPage}/header");
 
+        var reason = await withoutAVideo.Content.ReadAsStringAsync();
+
         Assert.AreEqual(HttpStatusCode.BadRequest, told.StatusCode);
         Assert.AreEqual(HttpStatusCode.BadRequest, withoutAVideo.StatusCode);
+        Assert.Contains(WebConsts.BroadcastVideoIdInvalidMessage, reason);
         Assert.Contains(NoVideoOnThePage, header);
+    }
+
+    [TestMethod]
+    public async Task TheVideoOfAPrivateBroadcastIsNotShownOnThePageOfTheServer()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, enabled: true, privacy: BroadcastPrivacy.Private));
+
+        using var program = factory.ServerClient(broadcast);
+        using var visitor = factory.Client();
+
+        var told = await program.PutAsJsonAsync(OnAirApi, new { videoId = Video });
+        var page = await visitor.GetStringAsync(ServerPage);
+
+        Assert.AreEqual(HttpStatusCode.NoContent, told.StatusCode);
+        Assert.Contains(NoVideoOnThePage, page);
     }
 
     [TestMethod]
