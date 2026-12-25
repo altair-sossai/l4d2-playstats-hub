@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
@@ -52,7 +53,9 @@ public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient
 
         var server = HttpContext.GameServer();
 
-        presence.BroadcastOnAir(server.Id, command.VideoId!);
+        // A private broadcast plays for nobody on the site, so its video is not kept.
+        if (server.BroadcastPrivacy != BroadcastPrivacy.Private)
+            presence.BroadcastOnAir(server.Id, command.VideoId!);
 
         return NoContent();
     }
