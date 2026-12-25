@@ -9,7 +9,6 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Branding;
-using L4D2PlayStats.Hub.Web.Infrastructure.YouTube;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +16,7 @@ using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
 namespace L4D2PlayStats.Hub.Web.Services;
 
-public class AdminViewService(HubDbContext dbContext, IGameServerPresence presence, ISettingsService settingsService, BrandingStore brandingStore, YouTubeTokenCache youTubeTokenCache) : IAdminViewService
+public class AdminViewService(HubDbContext dbContext, IGameServerPresence presence, ISettingsService settingsService, BrandingStore brandingStore) : IAdminViewService
 {
     public async Task<ServerStatusViewModel> StatusAsync(GameServer server, CancellationToken cancellationToken = default)
     {
@@ -82,9 +81,6 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
         await settingsService.SaveAsync(model.Ranking, cancellationToken);
         await settingsService.SaveAsync(Privacy(model.Privacy), cancellationToken);
         await settingsService.SaveAsync(await BroadcastAsync(model, cancellationToken), cancellationToken);
-
-        // An access asked with the keys that were saved before must not be given after they change.
-        youTubeTokenCache.Clear();
 
         var logoProblem = await SaveLogoAsync(model, cancellationToken);
 

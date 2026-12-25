@@ -13,7 +13,7 @@ public class YouTubeTokenClient(IHttpClientFactory httpClientFactory, ISettingsS
         if (string.IsNullOrEmpty(settings.YouTubeClientId) || string.IsNullOrEmpty(settings.YouTubeClientSecret) || string.IsNullOrEmpty(settings.YouTubeRefreshToken))
             return new YouTubeTokenAnswer(YouTubeTokenStatus.NotConfigured, null, 0);
 
-        var kept = cache.Find();
+        var kept = cache.Find(settings);
 
         if (kept != null)
             return kept;
@@ -44,7 +44,7 @@ public class YouTubeTokenClient(IHttpClientFactory httpClientFactory, ISettingsS
 
                 var answer = new YouTubeTokenAnswer(YouTubeTokenStatus.Success, token.GetString(), expiresIn);
 
-                cache.Keep(answer);
+                cache.Keep(answer, settings);
 
                 return answer;
             }
