@@ -16,6 +16,7 @@ public static partial class AppConsts
     public const string BroadcastApiPolicy = "BroadcastApi";
     public const int BroadcastApiRequestsPerMinute = 60;
     public const char BroadcastApiPartitionSeparator = '|';
+    public const string BroadcastUnauthorizedError = "Unauthorized";
     public const string ServerBroadcastValueInvalidMessage = "A value of the broadcast is not valid: the delay, the players, the seconds and the video bitrate must be whole numbers, or empty, and who can watch, the video quality and the frames per second must be one of the choices.";
     public const string ServerBroadcastTitleTooLongMessage = "The title of the broadcast can have up to 100 characters.";
     public const string ServerBroadcastPlayersInvalidMessage = "The players needed to broadcast must be a whole number from 1 to 30, or empty.";

@@ -19,7 +19,10 @@ public class GameServerAuthorizeFilter(IGameServerService gameServerService, Gam
 
         if (!authentication.Succeeded)
         {
-            context.Result = new ObjectResult(new { error = authentication.Status.ToString() }) { StatusCode = StatusCodes.Status401Unauthorized };
+            // The plugins of the game server read the reason and show it to the administrator; the program that broadcasts gets one answer, which does not say whether the server exists or is disabled.
+            var error = key == GameServerKey.Server ? authentication.Status.ToString() : AppConsts.BroadcastUnauthorizedError;
+
+            context.Result = new ObjectResult(new { error }) { StatusCode = StatusCodes.Status401Unauthorized };
             return;
         }
 

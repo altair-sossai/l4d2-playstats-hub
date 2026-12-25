@@ -343,6 +343,42 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
+    public async Task EveryRefusalOfTheProgramHasTheSameAnswerAndTheGameServerStillGetsTheReason()
+    {
+        const string refusal = """{"error":"Unauthorized"}""";
+
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var first = await factory.CreateServerAsync();
+        var second = await factory.CreateServerAsync("Second");
+        var secondBroadcast = await BroadcastKeyAsync(factory, second.Server.Id);
+
+        await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().UpdateAsync(second.Server.Id, "Second", null, false));
+
+        using var anonymous = factory.Client();
+        using var wrongKey = factory.ServerClient(new GameServerCredentials(first.Server, "not-the-key"));
+        using var unknown = factory.Client();
+        using var disabled = factory.ServerClient(secondBroadcast);
+
+        unknown.DefaultRequestHeaders.TryAddWithoutValidation("Authorization", "no-such-server:not-the-key");
+
+        var withoutKey = await anonymous.GetAsync(SettingsApi);
+        var withAWrongKey = await wrongKey.GetAsync(SettingsApi);
+        var ofAnUnknownServer = await unknown.GetAsync(SettingsApi);
+        var ofADisabledServer = await disabled.GetAsync(SettingsApi);
+        var onTheApiOfTheGameServer = await wrongKey.GetAsync("/api/broadcast-accounts");
+
+        Assert.AreEqual(refusal, await withoutKey.Content.ReadAsStringAsync());
+        Assert.AreEqual(refusal, await withAWrongKey.Content.ReadAsStringAsync());
+        Assert.AreEqual(refusal, await ofAnUnknownServer.Content.ReadAsStringAsync());
+        Assert.AreEqual(refusal, await ofADisabledServer.Content.ReadAsStringAsync());
+        Assert.AreEqual(HttpStatusCode.Unauthorized, ofADisabledServer.StatusCode);
+        Assert.AreEqual("""{"error":"InvalidKey"}""", await onTheApiOfTheGameServer.Content.ReadAsStringAsync());
+    }
+
+    [TestMethod]
     public async Task AServerWithNoBroadcastKeyRefusesEveryKey()
     {
         using var factory = new BroadcastWebFactory();
