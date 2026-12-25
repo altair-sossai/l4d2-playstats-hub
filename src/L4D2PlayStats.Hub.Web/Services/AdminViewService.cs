@@ -82,6 +82,9 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
         await settingsService.SaveAsync(Privacy(model.Privacy), cancellationToken);
         await settingsService.SaveAsync(await BroadcastAsync(model, cancellationToken), cancellationToken);
 
+        if (!string.IsNullOrWhiteSpace(model.Broadcast.YouTubeChannelUrl) && SafeUrl.Https(model.Broadcast.YouTubeChannelUrl) == null)
+            problems.Add(AppConsts.YouTubeChannelUrlInvalidMessage);
+
         var logoProblem = await SaveLogoAsync(model, cancellationToken);
 
         if (logoProblem != null)
@@ -97,10 +100,18 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
 
     private async Task<BroadcastSettings> BroadcastAsync(SettingsViewModel model, CancellationToken cancellationToken)
     {
-        if (model.RemoveYouTubeKeys)
-            return new BroadcastSettings();
-
         var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);
+        var channelUrl = string.IsNullOrWhiteSpace(model.Broadcast.YouTubeChannelUrl) ? null : SafeUrl.Https(model.Broadcast.YouTubeChannelUrl) ?? broadcast.YouTubeChannelUrl;
+
+        if (model.RemoveYouTubeKeys)
+        {
+            return new BroadcastSettings
+            {
+                YouTubeChannelUrl = channelUrl
+            };
+        }
+
+        broadcast.YouTubeChannelUrl = channelUrl;
 
         if (!string.IsNullOrWhiteSpace(model.Broadcast.YouTubeClientId))
             broadcast.YouTubeClientId = model.Broadcast.YouTubeClientId.Trim();

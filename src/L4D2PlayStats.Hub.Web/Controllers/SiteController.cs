@@ -1,4 +1,6 @@
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Branding;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models.Live;
@@ -8,7 +10,7 @@ using Microsoft.AspNetCore.OutputCaching;
 
 namespace L4D2PlayStats.Hub.Web.Controllers;
 
-public class SiteController(BrandingStore brandingStore, ILiveViewService liveViewService) : Controller
+public class SiteController(BrandingStore brandingStore, ILiveViewService liveViewService, ISettingsService settingsService) : Controller
 {
     [HttpGet(AppConsts.LogoUrl)]
     [ResponseCache(Duration = AppConsts.LogoCacheInSeconds)]
@@ -42,6 +44,15 @@ public class SiteController(BrandingStore brandingStore, ILiveViewService liveVi
         var server = await liveViewService.MainServerAsync(cancellationToken);
 
         return server?.ConnectUrl == null ? Redirect("/servers") : Redirect(server.ConnectUrl);
+    }
+
+    [HttpGet(AppConsts.YouTubeUrl)]
+    [HttpGet(AppConsts.YouTubeShortUrl)]
+    public async Task<IActionResult> YouTube(CancellationToken cancellationToken)
+    {
+        var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);
+
+        return broadcast.YouTubeChannelUrl == null ? NotFound() : Redirect(broadcast.YouTubeChannelUrl);
     }
 
     [HttpGet("/api/server")]

@@ -215,6 +215,7 @@ Las claves del canal de YouTube al que se transmiten las partidas, para el progr
 
 | Ajuste | Qué hace |
 |---|---|
+| Dirección del canal | La dirección del canal de YouTube, empezando con `https://`. Con ella, `/youtube` y `/yt` en el sitio llevan al visitante al canal, y el canal pasa a tener una dirección corta para compartir; vacía, esas dos direcciones responden que la página no se encontró. Quitar las claves la mantiene. |
 | Client ID | El client ID del cliente de OAuth del proyecto de Google Cloud. Un campo vacío mantiene el guardado. |
 | Client secret | El client secret de ese cliente. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |
 | Refresh token | El refresh token del canal. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |

@@ -19,6 +19,8 @@ public static partial class AppConsts
     public const string BrandingFolder = "branding";
     public const string LogoFile = "logo";
     public const string LogoUrl = "/site/logo";
+    public const string YouTubeUrl = "/youtube";
+    public const string YouTubeShortUrl = "/yt";
     public const int LogoCacheInSeconds = 3600;
     public const int BytesPerMegabyte = 1048576;
     public const int LogoMaxBytes = BytesPerMegabyte;

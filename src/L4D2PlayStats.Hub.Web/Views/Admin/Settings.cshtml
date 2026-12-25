@@ -333,6 +333,11 @@
                             </a>
                         </p>
                         <div class="form-group">
+                            <label for="Broadcast_YouTubeChannelUrl">@L["Address of the channel (optional)"]</label>
+                            <input class="form-control" id="Broadcast_YouTubeChannelUrl" name="Broadcast.YouTubeChannelUrl" value="@Model.Broadcast.YouTubeChannelUrl" autocomplete="off" placeholder="@AppConsts.YouTubeChannelUrlExample">
+                            <span class="help-block">@L["With an address, {0} and {1} on this site take the visitor to the channel. Empty turns them off.", AppConsts.YouTubeUrl, AppConsts.YouTubeShortUrl]</span>
+                        </div>
+                        <div class="form-group">
                             <label for="Broadcast_YouTubeClientId">@L["Client ID"]</label>
                             <input class="form-control" id="Broadcast_YouTubeClientId" name="Broadcast.YouTubeClientId" value="@Model.Broadcast.YouTubeClientId" autocomplete="off">
                         </div>

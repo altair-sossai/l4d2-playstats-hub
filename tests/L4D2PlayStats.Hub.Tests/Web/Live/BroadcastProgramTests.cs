@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Encodings.Web;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
@@ -23,6 +24,7 @@ public class BroadcastProgramTests
     private const string ClientId = "client-id-of-the-test";
     private const string ClientSecret = "client-secret-of-the-test";
     private const string RefreshToken = "refresh-token-of-the-test";
+    private const string ChannelUrl = "https://www.youtube.com/@channel-of-the-test";
 
     [TestMethod]
     public async Task TheAdministratorGeneratesTheBroadcastKeyAndSeesItOnlyOnce()
@@ -806,6 +808,81 @@ public class BroadcastProgramTests
         Assert.IsNull(removed.YouTubeClientSecret);
         Assert.IsNull(removed.YouTubeRefreshToken);
         Assert.DoesNotContain("name=\"RemoveYouTubeKeys\"", page);
+    }
+
+    [TestMethod]
+    public async Task TheAddressOfTheChannelTakesTheVisitorToYouTube()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var visitor = factory.Client();
+
+        var withoutAnAddress = await visitor.GetAsync(WebConsts.YouTubeUrl);
+
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeChannelUrl"] = $" {ChannelUrl} " });
+
+        var byTheName = await visitor.GetAsync(WebConsts.YouTubeUrl);
+        var byTheShortName = await visitor.GetAsync(WebConsts.YouTubeShortUrl);
+        var page = await administrator.GetStringAsync($"/admin/settings?tab={WebConsts.SettingsBroadcastsTab}");
+
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeChannelUrl"] = "" });
+
+        var afterItWasEmptied = await visitor.GetAsync(WebConsts.YouTubeShortUrl);
+
+        Assert.AreEqual(HttpStatusCode.NotFound, withoutAnAddress.StatusCode);
+        Assert.AreEqual(HttpStatusCode.Redirect, byTheName.StatusCode);
+        Assert.AreEqual(ChannelUrl, byTheName.Headers.Location!.OriginalString);
+        Assert.AreEqual(HttpStatusCode.Redirect, byTheShortName.StatusCode);
+        Assert.AreEqual(ChannelUrl, byTheShortName.Headers.Location!.OriginalString);
+        Assert.Contains($"name=\"Broadcast.YouTubeChannelUrl\" value=\"{ChannelUrl}\"", page);
+        Assert.AreEqual(HttpStatusCode.NotFound, afterItWasEmptied.StatusCode);
+    }
+
+    [TestMethod]
+    [DataRow("http://www.youtube.com/@channel")]
+    [DataRow("javascript:alert(1)")]
+    [DataRow("//example.com")]
+    [DataRow("/players")]
+    [DataRow("youtube.com/@channel")]
+    public async Task AnAddressOfTheChannelThatIsNotHttpsKeepsTheSavedOne(string address)
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeChannelUrl"] = ChannelUrl });
+
+        var saved = await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeChannelUrl"] = address });
+        var page = await administrator.GetStringAsync(saved.Headers.Location!.OriginalString);
+        var settings = await factory.RunAsync(services => services.GetRequiredService<ISettingsService>().GetAsync<BroadcastSettings>());
+
+        Assert.AreEqual(ChannelUrl, settings.YouTubeChannelUrl);
+        Assert.Contains(HtmlEncoder.Default.Encode(WebConsts.YouTubeChannelUrlInvalidMessage), page);
+    }
+
+    [TestMethod]
+    public async Task RemovingTheKeysOfYouTubeKeepsTheAddressOfTheChannel()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeChannelUrl"] = ChannelUrl, ["RemoveYouTubeKeys"] = "true" });
+
+        var settings = await factory.RunAsync(services => services.GetRequiredService<ISettingsService>().GetAsync<BroadcastSettings>());
+
+        Assert.AreEqual(ChannelUrl, settings.YouTubeChannelUrl);
+        Assert.IsNull(settings.YouTubeClientId);
+        Assert.IsNull(settings.YouTubeClientSecret);
+        Assert.IsNull(settings.YouTubeRefreshToken);
     }
 
     private static BroadcastSettings Keys()

@@ -56,6 +56,8 @@
   "Remove the broadcast key? The program that broadcasts stops until a new key is generated and put in its settings.": "Remover a chave de transmissão? O programa que transmite para até que uma nova chave seja gerada e colocada nas configurações dele.",
   "YouTube channel of the broadcasts": "Canal do YouTube das transmissões",
   "The keys of the Google Cloud project that lets the program that broadcasts the matches create the broadcasts on the YouTube channel. The site keeps them encrypted and gives that program only an access that lasts about one hour, so the keys never leave the site. What each game server broadcasts is set on its Broadcast tab.": "As chaves do projeto do Google Cloud que permite ao programa que transmite as partidas criar as transmissões no canal do YouTube. O site as guarda criptografadas e dá a esse programa só um acesso que dura cerca de uma hora, então as chaves nunca saem do site. O que cada servidor de jogo transmite é definido na aba Transmissão dele.",
+  "Address of the channel (optional)": "Endereço do canal (opcional)",
+  "With an address, {0} and {1} on this site take the visitor to the channel. Empty turns them off.": "Com um endereço, {0} e {1} neste site levam o visitante ao canal. Vazio os desliga.",
   "Client ID": "Client ID",
   "Client secret": "Client secret",
   "Refresh token": "Refresh token",
