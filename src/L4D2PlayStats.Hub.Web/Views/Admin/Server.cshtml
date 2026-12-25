@@ -203,6 +203,10 @@
                         {
                             <p class="text-muted">@L["A broadcast key was already generated. A new one stops the program that broadcasts until its settings have the new token."]</p>
                         }
+                        @if (Model.Status.Status.LastBroadcastProgramAtUtc != null)
+                        {
+                            <p class="text-muted">@L["Last request of the program that broadcasts, since the site started"]: @Model.Status.Status.LastBroadcastProgramAtUtc.Value.ToString("u")</p>
+                        }
                         <form method="post" asp-antiforgery="true" action="/admin/servers/@server.Id/broadcast-key" data-confirm="@L["Generate a new broadcast key?"]">
                             <button class="btn btn-default" type="submit">
                                 <span class="glyphicon glyphicon-refresh"></span> @L["Generate a broadcast key"]

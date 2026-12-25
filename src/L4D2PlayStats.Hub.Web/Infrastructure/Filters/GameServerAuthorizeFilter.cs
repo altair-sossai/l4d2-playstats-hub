@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 
-public class GameServerAuthorizeFilter(IGameServerService gameServerService, GameServerKey key) : IAsyncAuthorizationFilter
+public class GameServerAuthorizeFilter(IGameServerService gameServerService, IGameServerPresence presence, GameServerKey key) : IAsyncAuthorizationFilter
 {
     public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
     {
@@ -25,6 +25,9 @@ public class GameServerAuthorizeFilter(IGameServerService gameServerService, Gam
             context.Result = new ObjectResult(new { error }) { StatusCode = StatusCodes.Status401Unauthorized };
             return;
         }
+
+        if (key == GameServerKey.Broadcast)
+            presence.BroadcastProgramSeen(authentication.Server!.Id);
 
         context.HttpContext.Items[AppConsts.GameServerItem] = authentication.Server;
     }

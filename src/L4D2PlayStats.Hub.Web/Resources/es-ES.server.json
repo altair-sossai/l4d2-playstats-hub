@@ -49,6 +49,7 @@
   "The program that broadcasts the matches of this server uses this key to read the Broadcast tab and to ask the site for access to the YouTube channel. It is not the key of the game server, and the game server does not use it.": "El programa que transmite las partidas de este servidor usa esta clave para leer la pestaña Transmisión y para pedirle al sitio el acceso al canal de YouTube. No es la clave del servidor de juego, y el servidor de juego no la usa.",
   "Put this token in the settings of the program that broadcasts, as {0}:": "Pon este token en los ajustes del programa que transmite, como {0}:",
   "A broadcast key was already generated. A new one stops the program that broadcasts until its settings have the new token.": "Ya se generó una clave de transmisión. Una nueva detiene el programa que transmite hasta que sus ajustes tengan el nuevo token.",
+  "Last request of the program that broadcasts, since the site started": "Última solicitud del programa que transmite, desde que el sitio se inició",
   "Generate a new broadcast key?": "¿Generar una nueva clave de transmisión?",
   "Generate a broadcast key": "Generar una clave de transmisión",
   "Remove the broadcast key": "Quitar la clave de transmisión",

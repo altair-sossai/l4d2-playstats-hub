@@ -379,6 +379,35 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
+    public async Task TheBroadcastKeyTabShowsTheLastRequestOfTheProgram()
+    {
+        const string lastRequest = "Last request of the program that broadcasts, since the site started: 2026-11-15 12:00:00Z";
+
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+        var keyTab = $"/admin/servers/{credentials.Server.Id}?tab={WebConsts.ServerBroadcastKeyTab}";
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var wrongKey = factory.ServerClient(new GameServerCredentials(credentials.Server, "not-the-key"));
+        using var program = factory.ServerClient(broadcast);
+
+        await wrongKey.GetAsync(SettingsApi);
+
+        var before = await administrator.GetStringAsync(keyTab);
+
+        await program.GetAsync(SettingsApi);
+
+        var after = await administrator.GetStringAsync(keyTab);
+
+        Assert.DoesNotContain("Last request of the program", before);
+        Assert.Contains(lastRequest, after);
+    }
+
+    [TestMethod]
     public async Task AServerWithNoBroadcastKeyRefusesEveryKey()
     {
         using var factory = new BroadcastWebFactory();
