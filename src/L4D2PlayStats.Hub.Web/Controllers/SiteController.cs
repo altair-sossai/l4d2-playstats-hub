@@ -52,7 +52,13 @@ public class SiteController(BrandingStore brandingStore, ILiveViewService liveVi
     {
         var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);
 
-        return broadcast.YouTubeChannelUrl == null ? NotFound() : Redirect(broadcast.YouTubeChannelUrl);
+        if (broadcast.YouTubeChannelUrl == null)
+            return NotFound();
+
+        // An address typed with an accent cannot go into the header of the answer as it is: the server refuses it and the visitor gets an error.
+        var channel = new Uri(broadcast.YouTubeChannelUrl);
+
+        return Redirect(channel.AbsoluteUri);
     }
 
     [HttpGet("/api/server")]

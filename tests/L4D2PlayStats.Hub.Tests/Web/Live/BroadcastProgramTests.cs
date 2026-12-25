@@ -811,6 +811,24 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
+    public async Task AnAddressOfTheChannelWithAnAccentReachesTheVisitorEncoded()
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var visitor = factory.Client();
+
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeChannelUrl"] = "https://www.youtube.com/@canal-do-jo\u00e3o" });
+
+        var answer = await visitor.GetAsync(WebConsts.YouTubeShortUrl);
+
+        Assert.AreEqual(HttpStatusCode.Redirect, answer.StatusCode);
+        Assert.AreEqual("https://www.youtube.com/@canal-do-jo%C3%A3o", answer.Headers.Location!.OriginalString);
+    }
+
+    [TestMethod]
     public async Task TheAddressOfTheChannelTakesTheVisitorToYouTube()
     {
         using var factory = new BroadcastWebFactory();
