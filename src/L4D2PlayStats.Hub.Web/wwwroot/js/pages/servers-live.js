@@ -95,7 +95,8 @@ function loadBroadcastPlayer() {
     youTubePlayerApiRequested = true;
     window.onYouTubeIframeAPIReady = startBroadcastPlayer;
 
-    $.ajax({ url: serversLiveConfig.values.youTubePlayerApiUrl, dataType: 'script', cache: true }).fail(function () {
+    // A script from another site that is blocked never says so: without a time limit the visitor would be left with an empty panel.
+    $.ajax({ url: serversLiveConfig.values.youTubePlayerApiUrl, dataType: 'script', cache: true, timeout: requestTimeout }).fail(function () {
         youTubePlayerApiRequested = false;
         showBroadcastLink();
     });
