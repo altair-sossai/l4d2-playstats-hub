@@ -9,9 +9,13 @@ var liveHubRetry = serversLiveConfig.values.liveHubRetryInMilliseconds;
 var requestTimeout = serversLiveConfig.values.livePageRequestTimeoutInMilliseconds;
 var maxFeedItems = serversLiveConfig.values.livePageMaxFeedItems;
 var broadcastHiddenKey = serversLiveConfig.values.broadcastVideoHiddenStorageKey;
+var broadcastPlayerRetries = serversLiveConfig.values.broadcastPlayerRetries;
+var broadcastPlayerRetry = serversLiveConfig.values.broadcastPlayerRetryInMilliseconds;
 var broadcastVideo = null;
 var broadcastPlayer = null;
 var broadcastHidden = null;
+var broadcastRetries = 0;
+var broadcastRetryTimer = null;
 var youTubePlayerApiRequested = false;
 var feedAfter = 0;
 var pushConnected = false;
@@ -73,6 +77,13 @@ function showBroadcastLink() {
 
     $('#live-broadcast-player').addClass('hidden');
     $('#live-broadcast-link').removeClass('hidden');
+
+    // YouTube refuses a broadcast until it is allowed on other sites, which comes moments after it goes on the air: the player is tried again a few times.
+    if (broadcastRetries >= broadcastPlayerRetries)
+        return;
+
+    broadcastRetries++;
+    broadcastRetryTimer = setTimeout(renderBroadcast, broadcastPlayerRetry);
 }
 
 function startBroadcastPlayer() {
@@ -112,6 +123,8 @@ function renderBroadcast() {
     var hidden = isBroadcastHidden();
     var thumbnail = $('#live-broadcast-thumbnail');
 
+    clearTimeout(broadcastRetryTimer);
+
     if (broadcastPlayer) {
         broadcastPlayer.destroy();
         broadcastPlayer = null;
@@ -143,6 +156,7 @@ function syncBroadcast() {
         return;
 
     broadcastVideo = video;
+    broadcastRetries = 0;
     renderBroadcast();
 }
 

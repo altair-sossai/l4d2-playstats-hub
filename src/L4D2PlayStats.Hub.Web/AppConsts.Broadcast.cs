@@ -24,6 +24,8 @@ public static partial class AppConsts
     public const string YouTubeSmallLiveThumbnailUrl = "https://i.ytimg.com/vi/{0}/hqdefault_live.jpg";
     public const int YouTubeMissingThumbnailWidth = 120;
     public const string BroadcastVideoHiddenStorageKey = "liveBroadcastHidden";
+    public const int BroadcastPlayerRetries = 3;
+    public const int BroadcastPlayerRetryInMilliseconds = 60000;
     public const string BroadcastApiPolicy = "BroadcastApi";
     public const int BroadcastApiRequestsPerMinute = 60;
     public const string BroadcastUnauthorizedError = "Unauthorized";
