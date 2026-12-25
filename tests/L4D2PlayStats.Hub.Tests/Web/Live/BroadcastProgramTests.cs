@@ -993,8 +993,11 @@ public class BroadcastProgramTests
         var withoutAVideo = await program.PutAsJsonAsync(OnAirApi, new { });
         var header = await visitor.GetStringAsync($"{ServerPage}/header");
 
+        var reason = await withoutAVideo.Content.ReadAsStringAsync();
+
         Assert.AreEqual(HttpStatusCode.BadRequest, told.StatusCode);
         Assert.AreEqual(HttpStatusCode.BadRequest, withoutAVideo.StatusCode);
+        Assert.Contains(WebConsts.BroadcastVideoIdInvalidMessage, reason);
         Assert.Contains(NoVideoOnThePage, header);
     }
 
