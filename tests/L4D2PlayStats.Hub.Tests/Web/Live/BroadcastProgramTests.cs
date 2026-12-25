@@ -6,6 +6,7 @@ using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
+using L4D2PlayStats.Hub.Web.Infrastructure.YouTube;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -491,7 +492,7 @@ public class BroadcastProgramTests
     }
 
     [TestMethod]
-    public async Task SavingTheSettingsForgetsTheAccessTheSiteKept()
+    public async Task AfterTheKeysChangeTheKeptAccessIsNotGivenAndGoogleIsAskedAgain()
     {
         using var factory = new BroadcastWebFactory();
 
@@ -507,13 +508,55 @@ public class BroadcastProgramTests
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
         await program.PostAsync(TokenApi, null);
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub" });
+
+        var withTheSameKeys = await program.PostAsync(TokenApi, null);
+        var askedWithTheSameKeys = factory.Google.Bodies.Count;
+
         await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["Broadcast.YouTubeRefreshToken"] = "another-refresh-token" });
 
         var answer = await program.PostAsync(TokenApi, null);
 
+        Assert.AreEqual(HttpStatusCode.OK, withTheSameKeys.StatusCode);
+        Assert.AreEqual(1, askedWithTheSameKeys);
         Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
         Assert.HasCount(2, factory.Google.Bodies);
         Assert.Contains("refresh_token=another-refresh-token", factory.Google.Bodies[1]);
+    }
+
+    [TestMethod]
+    [DataRow("another-client-id", ClientSecret, RefreshToken)]
+    [DataRow(ClientId, "another-client-secret", RefreshToken)]
+    [DataRow(ClientId, ClientSecret, "another-refresh-token")]
+    public async Task AnAccessKeptByARequestThatStartedWithTheOldKeysIsNotGivenWithTheNewKeys(string oldClientId, string oldClientSecret, string oldRefreshToken)
+    {
+        using var factory = new BroadcastWebFactory();
+
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(Keys());
+
+        var credentials = await factory.CreateServerAsync();
+        var broadcast = await BroadcastKeyAsync(factory, credentials.Server.Id);
+        var cache = factory.Services.GetRequiredService<YouTubeTokenCache>();
+
+        var oldKeys = new BroadcastSettings
+        {
+            YouTubeClientId = oldClientId,
+            YouTubeClientSecret = oldClientSecret,
+            YouTubeRefreshToken = oldRefreshToken
+        };
+
+        factory.Google.Answer = GoogleAccess;
+
+        using var program = factory.ServerClient(broadcast);
+
+        cache.Keep(new YouTubeTokenAnswer(YouTubeTokenStatus.Success, "access-of-the-old-keys", 3599), oldKeys);
+
+        var answer = await program.PostAsync(TokenApi, null);
+        var body = await answer.Content.ReadAsStringAsync();
+
+        Assert.AreEqual("""{"accessToken":"access-of-one-hour","expiresInSeconds":3599}""", body);
+        Assert.AreEqual($"POST https://oauth2.googleapis.com/token client_id={ClientId}&client_secret={ClientSecret}&refresh_token={RefreshToken}&grant_type=refresh_token", factory.Google.Bodies.Single());
     }
 
     [TestMethod]
