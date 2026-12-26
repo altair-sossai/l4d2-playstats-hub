@@ -173,6 +173,19 @@ function toggleBroadcast() {
     renderBroadcast();
 }
 
+function turnFullscreenBroadcast() {
+    var fullscreen = document.fullscreenElement;
+
+    if (!fullscreen || !$.contains(document.getElementById('live-broadcast'), fullscreen))
+        return;
+
+    if (!screen.orientation || !screen.orientation.lock)
+        return;
+
+    // A phone held upright shows the fullscreen video as a strip across the middle of the screen. Where the browser cannot turn the screen (a computer, an iPhone), the visitor turns the device; the browser frees the screen by itself when fullscreen ends.
+    screen.orientation.lock('landscape').catch($.noop);
+}
+
 function loadHeader(done) {
     $.ajax({
         url: serverUrl + '/header',
@@ -418,6 +431,7 @@ $(document).ready(function () {
     feedAfter = lastFeedSequence($('#feed p[data-feed-sequence]'));
 
     $('#live-broadcast-toggle').on('click', toggleBroadcast);
+    $(document).on('fullscreenchange', turnFullscreenBroadcast);
     syncBroadcast();
 
     refreshAll();
