@@ -265,6 +265,20 @@
                                                 </td>
                                             </tr>
                                         }
+                                        @foreach (var player in team.RageQuitters)
+                                        {
+                                            <tr class="@(CurrentUser.ItIsMe(player.CommunityId) ? "it-is-me" : string.Empty)">
+                                                <td style="padding: 2px" class="slim">
+                                                    <a href="@Model.PlayerUrl(player.CommunityId)" title="@player.Name">
+                                                        <img src="/avatar/@player.CommunityId" alt="@player.Name" title="@player.Name" style="width: 32px; border-radius: 5px" onerror="imgOnError(this)"/>
+                                                    </a>
+                                                </td>
+                                                <td class="vertical-align-middle">
+                                                    <a href="@Model.PlayerUrl(player.CommunityId)">@(player.Name?.TruncatePlayerName() ?? "-")</a>
+                                                    <span class="label label-rage-quit" data-toggle="tooltip" data-placement="top" title="@L["Left before the end of the match"]">@L["Rage quit"]</span>
+                                                </td>
+                                            </tr>
+                                        }
                                         </tbody>
                                     </table>
                                 </div>

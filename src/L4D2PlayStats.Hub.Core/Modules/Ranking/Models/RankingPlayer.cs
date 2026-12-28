@@ -66,7 +66,7 @@ public class RankingPlayer(long communityId) : MatchPlayerStatistics
     public int RageQuit { get; set; }
     public List<MatchOutcome> Results { get; } = [];
     public int MaxWinStreak => MaxStreak(MatchOutcome.Win);
-    public int MaxLossStreak => MaxStreak(MatchOutcome.Loss);
+    public int MaxLossStreak => MaxStreak(MatchOutcome.Loss, MatchOutcome.RageQuit);
     public int MaxDrawStreak => MaxStreak(MatchOutcome.Draw);
     public int Punishment { get; set; }
     public int Games => Wins + Loss;
@@ -97,14 +97,14 @@ public class RankingPlayer(long communityId) : MatchPlayerStatistics
         return campaign;
     }
 
-    private int MaxStreak(MatchOutcome outcome)
+    private int MaxStreak(params MatchOutcome[] outcomes)
     {
         var max = 0;
         var length = 0;
 
         foreach (var current in Results)
         {
-            length = current == outcome ? length + 1 : 0;
+            length = outcomes.Contains(current) ? length + 1 : 0;
             max = Math.Max(max, length);
         }
 

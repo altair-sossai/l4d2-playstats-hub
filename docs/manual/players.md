@@ -83,11 +83,11 @@ An address that is not a valid SteamID64, such as `/player/0` or `/player/abc`, 
 | Games, Wins, Loss, Win rate, Rage quit | As in the [ranking](ranking.md#the-ranking-page). |
 | Punishment | Experience taken by the punishments in force in the selected period, with a link to the **Punishments** tab. |
 | Longest win streak, Longest loss streak | The most matches won or lost in a row. |
-| Match history | A strip with the result of each match, oldest to newest. |
+| Match history | A strip with the result of each match, oldest to newest: green for a win, red for a loss, grey for a draw and purple for a rage quit, which counts as a loss in the totals. |
 
 **Statistics as survivor** and **Statistics as infected** add up the numbers of every ranked match of the period: MVP awards, tank wipes, kills, damage, deaths, skeets, levels, crowns and so on. The ⓘ icons explain the less obvious ones.
 
-**Last matches** lists the player's matches of the period with the same cards as the [match list](matches.md#the-match-list). When you are signed in, your own row is highlighted.
+**Last matches** lists the player's matches of the period with the same cards as the [match list](matches.md#the-match-list). When you are signed in, your own row is highlighted. A match the player left is in the list too, with the **Rage quit** label next to their name.
 
 ## Steam data
 

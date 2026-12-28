@@ -23,6 +23,6 @@ public class PlayerComparisonResult
     /// <summary>Results of both players by campaign, the most played first.</summary>
     public required IReadOnlyList<PlayerCampaignComparisonResult> Campaigns { get; init; }
 
-    /// <summary>The most recent matches of the period in which either player took part, newest first.</summary>
+    /// <summary>The most recent matches of the period in which either player took part, newest first. A match a player left before the last map is included, without that player in its teams.</summary>
     public required IReadOnlyList<MatchSummaryResult> RecentMatches { get; init; }
 }

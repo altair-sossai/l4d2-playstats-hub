@@ -25,5 +25,6 @@
   "The whole match": "La partida completa",
   "This map": "Este mapa",
   "This match is the result of a championship game. In the administration of the championship, set that game to Not played yet or type its result, then delete the match.": "Esta partida es el resultado de un juego de campeonato. En la administración del campeonato, cambia ese juego a Aún no jugado o escribe su resultado y luego elimina la partida.",
-  "This match is the result of game {0} of a series of {1}. In the administration of the championship, set that game to Not played yet or type its result, then delete the match.": "Esta partida es el resultado del juego {0} de una serie de {1}. En la administración del campeonato, cambia ese juego a Aún no jugado o escribe su resultado y luego elimina la partida."
+  "This match is the result of game {0} of a series of {1}. In the administration of the championship, set that game to Not played yet or type its result, then delete the match.": "Esta partida es el resultado del juego {0} de una serie de {1}. En la administración del campeonato, cambia ese juego a Aún no jugado o escribe su resultado y luego elimina la partida.",
+  "Left before the end of the match": "Salió antes del final de la partida"
 }

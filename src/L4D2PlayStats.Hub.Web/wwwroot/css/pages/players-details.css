@@ -252,6 +252,10 @@ th {
     background-color: #c6cbd1;
 }
 
+.streak-rage-quit {
+    background-color: #8250df;
+}
+
 .player-tabs {
     margin-bottom: 15px;
 }
