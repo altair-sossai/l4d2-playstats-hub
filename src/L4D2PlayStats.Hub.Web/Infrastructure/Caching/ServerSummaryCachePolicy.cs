@@ -12,7 +12,7 @@ public class ServerSummaryCachePolicy : IOutputCachePolicy
         context.EnableOutputCaching = true;
         context.AllowCacheLookup = cacheable;
         context.AllowCacheStorage = cacheable;
-        context.AllowLocking = true;
+        context.AllowLocking = false;
         context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(AppConsts.ServerSummaryCacheInSeconds);
         context.Tags.Add(AppConsts.PageCacheTag);
 

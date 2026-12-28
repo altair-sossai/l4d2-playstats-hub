@@ -17,7 +17,7 @@ public class PublicApiCachePolicy : IOutputCachePolicy
         context.EnableOutputCaching = true;
         context.AllowCacheLookup = cacheable;
         context.AllowCacheStorage = cacheable;
-        context.AllowLocking = true;
+        context.AllowLocking = false;
         context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(AppConsts.PublicApiCacheInSeconds);
         context.Tags.Add(AppConsts.PageCacheTag);
         context.Tags.Add(AppConsts.CommunityCacheTag);

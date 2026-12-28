@@ -20,7 +20,7 @@ public class PageCachePolicy : IOutputCachePolicy
         context.EnableOutputCaching = true;
         context.AllowCacheLookup = cacheable;
         context.AllowCacheStorage = cacheable;
-        context.AllowLocking = true;
+        context.AllowLocking = false;
         context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(AppConsts.PageCacheInSeconds);
         context.Tags.Add(AppConsts.PageCacheTag);
         context.CacheVaryByRules.QueryKeys = AppConsts.PageCacheAllQueryKeys;
