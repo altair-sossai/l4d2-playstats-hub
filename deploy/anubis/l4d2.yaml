@@ -1,0 +1,26 @@
+bots:
+  - name: link-previews
+    user_agent_regex: (?i:discordbot|whatsapp|telegrambot|twitterbot|slackbot|facebookexternalhit|linkedinbot)
+    action: ALLOW
+  - name: player-comparisons
+    path_regex: ^/player/\d+/\d+/?$
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 4
+
+dnsbl: false
+
+honeypot:
+  enabled: false
+
+openGraph:
+  enabled: false
+
+status_codes:
+  CHALLENGE: 200
+  DENY: 403
+
+store:
+  backend: memory
+  parameters: {}

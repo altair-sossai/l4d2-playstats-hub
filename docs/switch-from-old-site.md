@@ -257,6 +257,7 @@ On l4d2.com.br one release of this repository updates the site and the plugins o
 |---|---|
 | The release | Every push to `main` that passes its checks (Build and test and Plugins, whichever run for it; Browser tests and Databases run only by hand) is released by the GitHub workflow [Auto release](../.github/workflows/auto-release.yml): it tags the commit with the next patch version (`v0.10.1` becomes `v0.10.2`) and runs the [Release](../.github/workflows/release.yml) workflow for it. A push that only changes documentation runs no checks and is not released. Only the latest commit of `main` is released, and a tag pushed by hand still works as before, for example to start a new minor version. |
 | The site | The Azure Pipelines pipeline `l4d2-playstats-hub`, from [deploy/azure-pipelines.yml](../deploy/azure-pipelines.yml), runs on every `v*` tag. Over the SSH connection of the VPS it waits for the Linux package of the release, then runs the installer with that version. The data and `/etc/l4d2-playstats-hub/hub.env` are kept, so the site stays on port `5000`. |
+| Anubis | The same pipeline, before nginx, runs [deploy/anubis/install.sh](../deploy/anubis/install.sh). See [The check of the player comparisons](#the-check-of-the-player-comparisons). |
 | nginx | The same pipeline, right after the installer, runs [deploy/nginx/install.sh](../deploy/nginx/install.sh), which puts the files of [deploy/nginx](../deploy/nginx) of that release in `/etc/nginx`. See [The nginx configuration](#the-nginx-configuration). |
 | The plugins | The pipeline of `l4d2-zone-server` runs after it, and on every push to its `master`. It downloads `l4d2-playstats-hub-plugins.zip` of the same release (the latest one on a push), copies its `plugins`, `translations` and `configs` over the `addons` of the repository, writes `cfg/playstats_token.cfg` from the secret variable `PLAYSTATS_TOKEN` of the pipeline, and deploys. The plugins of this repository are no longer kept in `l4d2-zone-server`. |
 
@@ -279,6 +280,7 @@ The folder [deploy/nginx](../deploy/nginx) mirrors `/etc/nginx` on the VPS of l4
 | `conf.d/websocket-upgrade.conf` | The `map` of `$connection_upgrade`, for the WebSocket of the live page. |
 | `conf.d/rate-limit.conf` | The limits of requests for each IP address. |
 | `conf.d/crawlers.conf` | The crawler of Meta, `meta-externalagent`, refused with 403 in the addresses `robots.txt` asks crawlers not to open. |
+| `conf.d/anubis.conf` | Where each player comparison goes: to the site when it is opened from one of its pages, to Anubis when it is not. |
 | `sites-available/l4d2.com.br` | The site: the certificate of Certbot, the proxy to port `5000`, the 32 MB limit for uploads, the same as the largest form of the site, the junk addresses answered with 404, also a match with a Steam ID in place of the map, the links that change the theme answered only when they are opened from the site, the icon not sent to the player comparisons, where each limit applies, the host of the site passed in `X-Forwarded-Host` in place of the one the visitor sends, and the version of nginx hidden from the answers. |
 | `sites-available/unsafe.l4d2.com.br` | The same site over plain HTTP, for the browser of the game, with the same limits, junk addresses and headers as `l4d2.com.br` and no certificate. |
 
@@ -302,6 +304,28 @@ sudo grep 'dry run' /var/log/nginx/error.log
 To turn it on, remove the line `limit_req_dry_run on;` from `deploy/nginx/sites-available/l4d2.com.br` and `unsafe.l4d2.com.br` and release.
 
 On a new machine, install nginx and get the certificate with `certbot certonly` first: the site file points to the certificate, `options-ssl-nginx.conf` and `ssl-dhparams.pem` in `/etc/letsencrypt`, and nginx refuses the configuration while any of them is missing. The other site of the VPS, `aac.l4d2.com.br`, is not in this repository and the script does not touch it.
+
+### The check of the player comparisons
+
+Scrapers open hundreds of thousands of comparisons a day, each one from a new address, so a limit for each address does not see them. [Anubis](https://anubis.techaro.lol), a free and open program, checks the browser before the page: it asks for a short calculation in JavaScript, which takes one or two seconds and no click, and keeps a cookie for 7 days.
+
+| Who opens `/player/{id}/{id}` | What happens |
+|---|---|
+| Someone who clicks on a comparison in the site | Goes straight to the page. |
+| Someone who opens the address directly, or from another site | Is checked once and then sees the page. |
+| Discord, WhatsApp, Telegram, Facebook, X, Slack and LinkedIn, for the preview of a link | Get the page without the check. |
+| The browser of the game, through `unsafe.l4d2.com.br` | Is never checked. |
+
+The folder [deploy/anubis](../deploy/anubis) has everything needed to build it again on another machine:
+
+| File | What it does |
+|---|---|
+| `install.sh` | Installs the version of Anubis written in it, after comparing its SHA-256, puts the other files in place and starts the service `anubis@l4d2`. If it does not start, the previous files are put back. |
+| `l4d2.yaml` | The rules: who is checked, who is not and how hard the calculation is. |
+| `l4d2.env` | The addresses, all of them only inside the machine, and the cookie. |
+| `override.conf` | The limits of memory and processor of the service. |
+
+The key that signs the cookies is created on the machine, in `/etc/anubis/l4d2.key.env`, and is not in the repository. Losing it only makes everyone be checked again. If Anubis stops, nginx sends the comparisons straight to the site. To change its version, change `ANUBIS_VERSION` and `ANUBIS_SHA256` in `install.sh` and release.
 
 ## Part 4: going back
 

@@ -15,6 +15,7 @@ FILES=(
   "conf.d/websocket-upgrade.conf"
   "conf.d/rate-limit.conf"
   "conf.d/crawlers.conf"
+  "conf.d/anubis.conf"
   "sites-available/${SITES[0]}"
   "sites-available/${SITES[1]}"
 )
