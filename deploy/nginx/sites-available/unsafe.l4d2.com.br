@@ -16,6 +16,10 @@ server {
         return 404;
     }
 
+    location ~ "^/matches/\d+/statistics/\d{11,}/?$" {
+        return 404;
+    }
+
     location ~* "^/player/\d+/\d+/?$" {
         limit_req zone=player_comparison burst=20 nodelay;
         limit_req_log_level info;
