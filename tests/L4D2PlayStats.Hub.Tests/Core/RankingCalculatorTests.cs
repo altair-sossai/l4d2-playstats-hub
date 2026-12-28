@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
+using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -98,6 +99,17 @@ public class RankingCalculatorTests
         Assert.AreEqual(0, Player(ranking, Caio).Experience);
         Assert.AreEqual(1, Player(ranking, Caio).RageQuit);
         Assert.AreEqual(1, Player(ranking, Caio).Loss);
+    }
+
+    [TestMethod]
+    public void ARageQuitHasItsOwnResultAndKeepsTheLossStreak()
+    {
+        var quitter = new MatchPlayer { CommunityId = Caio, Name = "Caio", RageQuits = 1, Participant = true };
+        var ranking = Calculate(Match(1, Winner(Ana), Loser(Caio)), Match(2, Winner(Ana), Loser(Bia), quitter), Match(3, Winner(Ana), Loser(Caio)));
+
+        CollectionAssert.AreEqual(new[] { MatchOutcome.Loss, MatchOutcome.RageQuit, MatchOutcome.Loss }, Player(ranking, Caio).Results);
+        Assert.AreEqual(3, Player(ranking, Caio).MaxLossStreak);
+        Assert.AreEqual(3, Player(ranking, Caio).Loss);
     }
 
     [TestMethod]

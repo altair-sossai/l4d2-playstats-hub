@@ -39,7 +39,7 @@ Como foi conferido: a página de detalhes e a página de estatísticas de uma pa
 
 | Item | Onde no site antigo | Situação | Observações |
 |---|---|---|---|
-| Equipes A e B: os jogadores de cada metade do último mapa, na ordem da lista de jogadores do arquivo | api Core/Modules/Statistics/Extensions/StatisticsExtensions.cs:53-54 | done | |
+| Equipes A e B: os jogadores de cada metade do último mapa, na ordem da lista de jogadores do arquivo | api Core/Modules/Statistics/Extensions/StatisticsExtensions.cs:53-54 | adapted | Quem saiu antes do último mapa aparece depois dos outros, com a etiqueta "Rage quit"; o site antigo não o mostrava. |
 | Nome do jogador tirado do último mapa | api Core/Modules/Matches/Match.cs:163 | done | |
 | Pontuação da equipe: a pontuação do último mapa | api Core/Modules/Matches/Match.cs:65 | done | |
 | Totais por jogador em todos os mapas e nas duas metades (mortes, incaps, dano recebido, commons, SI mortos, dano em SI, dano no tank, pedras recebidas, dano na witch, skeets incluindo hurt e melee, melee skeets, levels incluindo hurt, crowns incluindo hurt, FF causado, dano como infectado, dano causado como tank, dano de ácido, dano de high pounce) | api Core/Modules/Matches/Match.cs:104-146 | done | |

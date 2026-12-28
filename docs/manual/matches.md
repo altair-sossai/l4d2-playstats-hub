@@ -29,7 +29,7 @@ Each card shows:
 - the campaign, the configuration (such as `ZoneMod v2.9.2b`) and a **Competitive** or **Casual** label;
 - the date and time of the match, in the time zone of the site, and how long it lasted;
 - which team won and by how many points;
-- the two teams with their final score, and each player with their MVP awards and tank wipes: a yellow star for each SI MVP, a blue star for each CI MVP and a Tank for each [tank wipe](ranking.md#tank-wipes);
+- the two teams with their final score, and each player with their MVP awards and tank wipes: a yellow star for each SI MVP, a blue star for each CI MVP and a Tank for each [tank wipe](ranking.md#tank-wipes). A player who was on the first map and not on the last one comes after the others, with a purple **Rage quit** label;
 - a **Details** button.
 
 The filters at the top choose a season, a year or all seasons, and one game server or all of them. Seasons are named by their first and last month, as in the period selectors: **From 01/2026 to 02/2026**. With one game server registered, the server filter has only that server.

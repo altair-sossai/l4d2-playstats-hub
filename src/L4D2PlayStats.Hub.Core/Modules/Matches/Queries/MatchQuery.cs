@@ -31,6 +31,17 @@ public class MatchQuery(HubDbContext dbContext, IMatchQueryService matchQuerySer
             .Select(file => new { MatchId = file.MatchId!.Value, file.Content })
             .ToListAsync(cancellationToken);
 
+        var abandonedIds = page.Items
+            .Where(match => match.Players.Any(player => player.RageQuits > 0))
+            .Select(match => match.Id)
+            .ToList();
+
+        var oldest = await dbContext.StatisticsFiles
+            .AsNoTracking()
+            .Where(file => file.MatchId != null && abandonedIds.Contains(file.MatchId.Value) && file.FileDate == file.Match!.FirstFileDate)
+            .Select(file => new { MatchId = file.MatchId!.Value, file.Content })
+            .ToListAsync(cancellationToken);
+
         var maps = files
             .GroupBy(file => file.MatchId)
             .ToDictionary(group => group.Key, group => group
@@ -39,11 +50,20 @@ public class MatchQuery(HubDbContext dbContext, IMatchQueryService matchQuerySer
                 .Select(file => new MatchMapResult(file.Id, file.MapName, file.TeamAScore, file.TeamBScore, file.TankWipeByTeamA, file.TankWipeByTeamB))
                 .ToList());
 
-        var contents = newest
+        var newestContents = newest
             .GroupBy(file => file.MatchId)
             .ToDictionary(group => group.Key, group => group.First().Content);
 
-        return page.Map(match => MatchResultFactory.Create(match, maps.GetValueOrDefault(match.Id) ?? [], Parse(contents.GetValueOrDefault(match.Id)), displayNames));
+        var oldestContents = oldest
+            .GroupBy(file => file.MatchId)
+            .ToDictionary(group => group.Key, group => group.First().Content);
+
+        return page.Map(match => MatchResultFactory.Create(
+            match,
+            maps.GetValueOrDefault(match.Id) ?? [],
+            Parse(newestContents.GetValueOrDefault(match.Id)),
+            Parse(oldestContents.GetValueOrDefault(match.Id)),
+            displayNames));
     }
 
     public async Task<MatchResult?> FindAsync(int id, CancellationToken cancellationToken = default)
@@ -61,7 +81,7 @@ public class MatchQuery(HubDbContext dbContext, IMatchQueryService matchQuerySer
             .Select(file => new MatchMapResult(file.Id, file.MapName, file.TeamAScore, file.TeamBScore, file.TankWipeByTeamA, file.TankWipeByTeamB))
             .ToList();
 
-        return MatchResultFactory.Create(match, maps, Parse(files.LastOrDefault()?.Content), displayNames);
+        return MatchResultFactory.Create(match, maps, Parse(files.LastOrDefault()?.Content), Parse(files.FirstOrDefault()?.Content), displayNames);
     }
 
     public Task<IReadOnlyList<MatchStatisticsResult>> StatisticsAsync(MatchResult match, CancellationToken cancellationToken = default)

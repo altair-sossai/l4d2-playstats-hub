@@ -83,11 +83,11 @@ Una dirección que no es un SteamID64 válido, como `/player/0` o `/player/abc`,
 | Juegos, Victorias, Derrotas, Porcentaje de victorias, Rage quit | Como en el [ranking](ranking.es.md#la-página-del-ranking). |
 | Castigo | Experiencia quitada por los castigos en vigor en el período elegido, con un enlace a la pestaña **Castigos**. |
 | Racha de victorias más larga, Racha de derrotas más larga | La mayor cantidad de partidas ganadas o perdidas seguidas. |
-| Historial de partidas | Una franja con el resultado de cada partida, de la más antigua a la más reciente. |
+| Historial de partidas | Una franja con el resultado de cada partida, de la más antigua a la más reciente: verde para victoria, rojo para derrota, gris para empate y morado para rage quit, que cuenta como derrota en los totales. |
 
 **Estadísticas como superviviente** y **Estadísticas como infectado** suman los números de todas las partidas de ranking del período: premios de MVP, tank wipes, eliminaciones, daño, muertes, skeets, levels, crowns, etc. Los íconos ⓘ explican los menos obvios.
 
-**Últimas partidas** lista las partidas del jugador en el período con las mismas tarjetas que la [lista de partidas](matches.es.md#la-lista-de-partidas). Cuando has iniciado sesión, tu propia fila aparece resaltada.
+**Últimas partidas** lista las partidas del jugador en el período con las mismas tarjetas que la [lista de partidas](matches.es.md#la-lista-de-partidas). Cuando has iniciado sesión, tu propia fila aparece resaltada. Una partida que el jugador abandonó también está en la lista, con la etiqueta **Rage quit** junto a su nombre.
 
 ## Datos de Steam
 

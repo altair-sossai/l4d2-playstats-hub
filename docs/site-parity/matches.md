@@ -39,7 +39,7 @@ How it was checked: the details page and the statistics page of one real match (
 
 | Item | Where in the old site | Status | Notes |
 |---|---|---|---|
-| Teams A and B: the players of each half of the last map, in the order of the file's player list | api Core/Modules/Statistics/Extensions/StatisticsExtensions.cs:53-54 | done | |
+| Teams A and B: the players of each half of the last map, in the order of the file's player list | api Core/Modules/Statistics/Extensions/StatisticsExtensions.cs:53-54 | adapted | A player who left before the last map is added after the others, with a "Rage quit" label; the old site did not show them. |
 | Player name taken from the last map | api Core/Modules/Matches/Match.cs:163 | done | |
 | Team score: the score of the last map | api Core/Modules/Matches/Match.cs:65 | done | |
 | Per-player totals over every map and both halves (died, incaps, damage taken, commons, SI killed, SI damage, tank damage, rock eats, witch damage, skeets incl. hurt and melee, melee skeets, levels incl. hurt, crowns incl. hurt, FF given, infected damage, tank damage dealt, spit damage, high pounce damage) | api Core/Modules/Matches/Match.cs:104-146 | done | |

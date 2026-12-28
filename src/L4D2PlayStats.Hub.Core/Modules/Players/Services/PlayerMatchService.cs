@@ -20,7 +20,7 @@ public class PlayerMatchService(HubDbContext dbContext) : IPlayerMatchService
             .InPeriod(seasonId, year)
             .NewestFirst()
             .Take(recentMatches)
-            .Select(m => new { m.Id, Present = m.Players.Any(p => (p.TeamA || p.TeamB) && ids.Contains(p.CommunityId)) })
+            .Select(m => new { m.Id, Present = m.Players.Any(p => (p.TeamA || p.TeamB || p.RageQuits > 0) && ids.Contains(p.CommunityId)) })
             .ToListAsync(cancellationToken);
 
         return [.. recent.Where(m => m.Present).Select(m => m.Id)];

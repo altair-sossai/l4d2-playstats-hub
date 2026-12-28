@@ -12,5 +12,8 @@ public enum MatchOutcome
     Loss,
 
     /// <summary>Both teams ended the match with the same score.</summary>
-    Draw
+    Draw,
+
+    /// <summary>The player was on the first map and not on the last one. It counts as a loss.</summary>
+    RageQuit
 }

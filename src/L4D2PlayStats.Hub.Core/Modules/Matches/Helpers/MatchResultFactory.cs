@@ -6,9 +6,9 @@ namespace L4D2PlayStats.Hub.Core.Modules.Matches.Helpers;
 
 public static class MatchResultFactory
 {
-    public static MatchResult Create(Match match, IReadOnlyList<MatchMapResult> maps, ParsedStatistics? newest, IDisplayNameStore displayNames)
+    public static MatchResult Create(Match match, IReadOnlyList<MatchMapResult> maps, ParsedStatistics? newest, ParsedStatistics? oldest, IDisplayNameStore displayNames)
     {
-        var teams = MatchRosters.FromNewestFile(match, newest, displayNames);
+        var teams = MatchRosters.FromFiles(match, newest, oldest, displayNames);
 
         return new MatchResult
         {

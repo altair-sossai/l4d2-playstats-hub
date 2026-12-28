@@ -68,7 +68,7 @@ public static class RankingCalculator
                 campaign.RageQuit += row.RageQuits;
 
                 for (var i = 0; i < row.RageQuits; i++)
-                    player.Results.Add(MatchOutcome.Loss);
+                    player.Results.Add(MatchOutcome.RageQuit);
 
                 Experience(experience, row.CommunityId).RageQuit = true;
             }

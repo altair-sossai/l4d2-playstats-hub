@@ -87,6 +87,46 @@ public class PlayerMatchTests
     }
 
     [TestMethod]
+    public async Task AMatchThePlayerLeftIsListedWithThePlayerInTheTeamAsARageQuitter()
+    {
+        using var hub = new TestHub();
+
+        var server = (await hub.CreateServerAsync()).Server;
+        var quitter = StatisticsBuilder.Sample().Survivors('B')[0];
+
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", Night, 1, 300, 200));
+        await hub.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", Night.AddMinutes(15), 2, 900, 450).WithoutPlayer(quitter));
+
+        var ids = await RecentAsync(hub, [quitter]);
+        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().ListAsync(new MatchFilter { Ids = ids }));
+        var listed = page.Items.Single();
+        var found = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().FindAsync(listed.Id));
+
+        foreach (var match in new[] { listed, found! })
+        {
+            Assert.AreEqual(quitter, match.TeamB!.RageQuitters.Single().CommunityId);
+            Assert.IsFalse(string.IsNullOrEmpty(match.TeamB.RageQuitters.Single().Name));
+            Assert.IsFalse(match.TeamB.Players.Any(player => player.CommunityId == quitter));
+            Assert.IsEmpty(match.TeamA!.RageQuitters);
+        }
+    }
+
+    [TestMethod]
+    public async Task AMatchNobodyLeftHasNoRageQuitters()
+    {
+        using var hub = new TestHub();
+
+        var server = (await hub.CreateServerAsync()).Server;
+
+        await UploadMatchAsync(hub, server, Night, "c2m1_highway", "c2m2_fairgrounds");
+
+        var ids = await RecentAsync(hub, [StatisticsBuilder.PlayerA1]);
+        var page = await hub.RunAsync(services => services.GetRequiredService<IMatchQuery>().ListAsync(new MatchFilter { Ids = ids }));
+
+        Assert.IsTrue(page.Items.Single().Teams.All(team => team.RageQuitters.Count == 0));
+    }
+
+    [TestMethod]
     public async Task AMatchOfAnotherSeasonOrYearIsNotListed()
     {
         using var hub = new TestHub();

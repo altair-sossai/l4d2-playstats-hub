@@ -13,13 +13,18 @@ public static class MatchRosters
         return [StoredTeam(match, AppConsts.TeamACode, displayNames), StoredTeam(match, AppConsts.TeamBCode, displayNames)];
     }
 
-    public static MatchTeamResult[] FromNewestFile(Match match, ParsedStatistics? newest, IDisplayNameStore displayNames)
+    public static MatchTeamResult[] FromFiles(Match match, ParsedStatistics? newest, ParsedStatistics? oldest, IDisplayNameStore displayNames)
     {
         var rows = match.Players
             .GroupBy(player => player.CommunityId)
             .ToDictionary(group => group.Key, group => group.First());
 
-        return [FileTeam(match, AppConsts.TeamACode, newest, rows, displayNames), FileTeam(match, AppConsts.TeamBCode, newest, rows, displayNames)];
+        MatchTeamResult[] teams = [FileTeam(match, AppConsts.TeamACode, newest, rows, displayNames), FileTeam(match, AppConsts.TeamBCode, newest, rows, displayNames)];
+
+        foreach (var team in teams)
+            AddRageQuitters(team, match, oldest, displayNames);
+
+        return teams;
     }
 
     public static DateTime StartedAtUtc(Match match, TimeZoneInfo timeZone)
@@ -67,6 +72,24 @@ public static class MatchRosters
         }
 
         return true;
+    }
+
+    private static void AddRageQuitters(MatchTeamResult team, Match match, ParsedStatistics? oldest, IDisplayNameStore displayNames)
+    {
+        if (oldest == null)
+            return;
+
+        var survivors = oldest.SurvivorsOf(team.Code)
+            .Select(playerName => playerName.CommunityId)
+            .ToHashSet();
+
+        var rageQuitters = match.Players
+            .Where(player => player.RageQuits > 0 && survivors.Contains(player.CommunityId.ToString()))
+            .OrderBy(player => player.Order)
+            .ThenBy(player => player.Id);
+
+        foreach (var player in rageQuitters)
+            team.AddRageQuitter(player.CommunityId, displayNames.Apply(player.CommunityId, player.Name));
     }
 
     private static void AddStoredPlayers(MatchTeamResult team, Match match, IDisplayNameStore displayNames)
