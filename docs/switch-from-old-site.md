@@ -278,6 +278,7 @@ The folder [deploy/nginx](../deploy/nginx) mirrors `/etc/nginx` on the VPS of l4
 |---|---|
 | `conf.d/websocket-upgrade.conf` | The `map` of `$connection_upgrade`, for the WebSocket of the live page. |
 | `conf.d/rate-limit.conf` | The limits of requests for each IP address. |
+| `conf.d/crawlers.conf` | The crawler of Meta, `meta-externalagent`, refused with 403 in the addresses `robots.txt` asks crawlers not to open. |
 | `sites-available/l4d2.com.br` | The site: the certificate of Certbot, the proxy to port `5000`, the 32 MB limit for uploads, the same as the largest form of the site, the junk addresses answered with 404, also a match with a Steam ID in place of the map, the links that change the theme answered only when they are opened from the site, the icon not sent to the player comparisons, where each limit applies, the host of the site passed in `X-Forwarded-Host` in place of the one the visitor sends, and the version of nginx hidden from the answers. |
 | `sites-available/unsafe.l4d2.com.br` | The same site over plain HTTP, for the browser of the game, with the same limits, junk addresses and headers as `l4d2.com.br` and no certificate. |
 

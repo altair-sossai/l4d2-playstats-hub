@@ -14,6 +14,7 @@ SOURCE_URL="https://raw.githubusercontent.com/${REPOSITORY}/${VERSION}/deploy/ng
 FILES=(
   "conf.d/websocket-upgrade.conf"
   "conf.d/rate-limit.conf"
+  "conf.d/crawlers.conf"
   "sites-available/${SITES[0]}"
   "sites-available/${SITES[1]}"
 )

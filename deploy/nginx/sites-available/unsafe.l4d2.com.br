@@ -6,6 +6,10 @@ server {
     client_max_body_size 32m;
     server_tokens off;
 
+    if ($refused_crawler) {
+        return 403;
+    }
+
     location ~ "^/player/(\d+/)?[^/]*[^0-9/]" {
         access_log off;
         return 404;
