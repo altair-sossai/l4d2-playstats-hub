@@ -20,6 +20,7 @@ public static class HubTelemetry
         {
             options.ConnectionString = configuration[AppConsts.ApplicationInsightsConnectionStringKey];
             options.SamplingRatio = AppConsts.TelemetrySamplingRatio;
+            options.EnableTraceBasedLogsSampler = false;
         });
 
         services.Configure<LoggerFilterOptions>(options => options.AddFilter<OpenTelemetryLoggerProvider>(null, AppConsts.TelemetryMinimumLogLevel));
