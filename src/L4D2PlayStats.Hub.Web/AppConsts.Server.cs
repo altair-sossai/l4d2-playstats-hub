@@ -30,8 +30,8 @@ public static partial class AppConsts
     public const string IconThemeDark = "dark";
     public const string FeedKindMessage = "message";
     public const string FeedKindEvent = "event";
-    public const string FeedMessagePartial = "_Message";
-    public const string FeedEventPartialFormat = "GameEvents/_{0}";
+    public const string FeedMessagePartial = "~/Views/Servers/_Message.cshtml";
+    public const string FeedEventPartialFormat = "~/Views/Servers/GameEvents/_{0}.cshtml";
     public const string EventPlaceholderPattern = @"\{(\d+)\}";
     public const string EventPlayerClass = "game-event-player";
     public const string EventHighlightClass = "game-event-highlight";

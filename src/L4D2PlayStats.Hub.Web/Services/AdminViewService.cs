@@ -93,11 +93,6 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
         return problems;
     }
 
-    public string SiteUrl(HttpRequest request, SiteSettings site)
-    {
-        return string.IsNullOrEmpty(site.PublicUrl) ? $"{request.Scheme}://{request.Host}" : site.PublicUrl;
-    }
-
     private async Task<BroadcastSettings> BroadcastAsync(SettingsViewModel model, CancellationToken cancellationToken)
     {
         var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);

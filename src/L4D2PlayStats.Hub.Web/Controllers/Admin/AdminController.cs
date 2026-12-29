@@ -14,6 +14,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Admin;
@@ -111,7 +112,7 @@ public class AdminController(
             Status = await adminViewService.StatusAsync(server, cancellationToken),
             Token = TempData[AppConsts.TokenTempData] as string,
             BroadcastToken = TempData[AppConsts.BroadcastTokenTempData] as string,
-            SiteUrl = adminViewService.SiteUrl(Request, site)
+            SiteUrl = Request.SiteUrl(site)
         };
 
         if (model.Token != null || model.BroadcastToken != null)

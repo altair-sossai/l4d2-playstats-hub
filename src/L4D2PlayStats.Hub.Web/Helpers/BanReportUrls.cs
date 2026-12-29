@@ -11,7 +11,7 @@ public static class BanReportUrls
             _ => AppConsts.BanReportsOpenPageQuery
         };
 
-        return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.AdminTabQuery, tab), (pageQuery, page > 1 ? page : null));
+        return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.AdminTabQuery, tab), (pageQuery, page));
     }
 
     public static string Details(int reportId)

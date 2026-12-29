@@ -66,6 +66,19 @@ public class LiveServerState(IClock clock, Func<LiveServerSettings> settings)
         };
     }
 
+    public LiveSnapshot Undelayed()
+    {
+        return new LiveSnapshot
+        {
+            Configuration = _configuration.Latest,
+            Round = _round.Latest,
+            Scoreboard = _scoreboard.Latest,
+            Survivors = _survivors.Latest,
+            Infecteds = _infecteds.Latest,
+            Spectators = _spectators.Latest
+        };
+    }
+
     public IReadOnlyList<FeedItem> FeedAfter(long sequence)
     {
         var items = _feed.Items;

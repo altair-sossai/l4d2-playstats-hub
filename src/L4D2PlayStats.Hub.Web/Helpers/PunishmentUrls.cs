@@ -6,7 +6,7 @@ public static class PunishmentUrls
     {
         var pageQuery = tab == AppConsts.PunishmentsRemovedTab ? AppConsts.PunishmentsRemovedPageQuery : AppConsts.AdminPageQuery;
 
-        return QueryUrl.Build(AppConsts.PunishmentsAdminUrl, (AppConsts.SearchQuery, search), (AppConsts.AdminTabQuery, tab == AppConsts.PunishmentsActiveTab ? null : tab), (pageQuery, page > 1 ? page : null));
+        return QueryUrl.Build(AppConsts.PunishmentsAdminUrl, (AppConsts.SearchQuery, search), (AppConsts.AdminTabQuery, tab == AppConsts.PunishmentsActiveTab ? null : tab), (pageQuery, page));
     }
 
     public static string Add(long communityId)

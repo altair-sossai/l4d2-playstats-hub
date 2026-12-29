@@ -13,7 +13,7 @@ public static class BanUrls
             _ => AppConsts.AdminPageQuery
         };
 
-        return QueryUrl.Build(AppConsts.BansAdminUrl, (AppConsts.SearchQuery, search), (AppConsts.BansScopeQuery, Scope(scope)), (AppConsts.AdminTabQuery, tab == AppConsts.BansActiveTab ? null : tab), (pageQuery, page > 1 ? page : null));
+        return QueryUrl.Build(AppConsts.BansAdminUrl, (AppConsts.SearchQuery, search), (AppConsts.BansScopeQuery, Scope(scope)), (AppConsts.AdminTabQuery, tab == AppConsts.BansActiveTab ? null : tab), (pageQuery, page));
     }
 
     public static string Add(long communityId, BanScopes scope)
@@ -23,7 +23,7 @@ public static class BanUrls
 
     public static string Public(string? search, int page)
     {
-        return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.SearchQuery, search), (AppConsts.AdminPageQuery, page > 1 ? page : null));
+        return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.SearchQuery, search), (AppConsts.AdminPageQuery, page));
     }
 
     private static string? Scope(BanScopes scope)

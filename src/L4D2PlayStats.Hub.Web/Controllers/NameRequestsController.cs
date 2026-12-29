@@ -28,20 +28,14 @@ public class NameRequestsController(INameRequestService nameRequestService, IPla
     }
 
     [HttpPost("")]
-    public async Task<IActionResult> Ask(string? name, CancellationToken cancellationToken)
+    public Task<IActionResult> Ask(string? name, CancellationToken cancellationToken)
     {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<NameRequestException>(() => nameRequestService.AskAsync(me, name, cancellationToken), () => Redirect(AppConsts.NameRequestsUrl));
+        return RunSignedInAsync<NameRequestException>(currentUser, me => nameRequestService.AskAsync(me, name, cancellationToken), () => Redirect(AppConsts.NameRequestsUrl));
     }
 
     [HttpPost("{requestId:int}/cancel")]
-    public async Task<IActionResult> Cancel(int requestId, string? returnUrl, CancellationToken cancellationToken)
+    public Task<IActionResult> Cancel(int requestId, string? returnUrl, CancellationToken cancellationToken)
     {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<NameRequestException>(() => nameRequestService.CancelAsync(requestId, me, cancellationToken), () => Back(returnUrl, AppConsts.NameRequestsUrl));
+        return RunSignedInAsync<NameRequestException>(currentUser, me => nameRequestService.CancelAsync(requestId, me, cancellationToken), () => Back(returnUrl, AppConsts.NameRequestsUrl));
     }
 }

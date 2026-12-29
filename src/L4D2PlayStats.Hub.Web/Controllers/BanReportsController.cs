@@ -82,31 +82,22 @@ public class BanReportsController(
 
     [HttpPost(AppConsts.BanReportsUrl)]
     [Authorize]
-    public async Task<IActionResult> Ask(BanReportForm form, CancellationToken cancellationToken)
+    public Task<IActionResult> Ask(BanReportForm form, CancellationToken cancellationToken)
     {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<BanReportException>(() => reportService.AskAsync(me, currentUser.Name, SteamIdParser.Parse(form.CommunityId), form.Reason, cancellationToken), () => Redirect(BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
+        return RunSignedInAsync<BanReportException>(currentUser, me => reportService.AskAsync(me, currentUser.Name, SteamIdParser.Parse(form.CommunityId), form.Reason, cancellationToken), () => Redirect(BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
     }
 
     [HttpPost(AppConsts.BanReportsUrl + "/{reportId:int}/cancel")]
     [Authorize]
-    public async Task<IActionResult> Cancel(int reportId, string? returnUrl, CancellationToken cancellationToken)
+    public Task<IActionResult> Cancel(int reportId, string? returnUrl, CancellationToken cancellationToken)
     {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<BanReportException>(() => reportService.CancelAsync(reportId, me, cancellationToken), () => Back(returnUrl, BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
+        return RunSignedInAsync<BanReportException>(currentUser, me => reportService.CancelAsync(reportId, me, cancellationToken), () => Back(returnUrl, BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
     }
 
     [HttpPost(AppConsts.BanReportsUrl + "/{reportId:int}/vote")]
     [Authorize]
-    public async Task<IActionResult> Vote(int reportId, bool inFavor, CancellationToken cancellationToken)
+    public Task<IActionResult> Vote(int reportId, bool inFavor, CancellationToken cancellationToken)
     {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<BanReportException>(() => voteService.VoteAsync(reportId, me, inFavor, cancellationToken), () => Redirect(BanReportUrls.Details(reportId)));
+        return RunSignedInAsync<BanReportException>(currentUser, me => voteService.VoteAsync(reportId, me, inFavor, cancellationToken), () => Redirect(BanReportUrls.Details(reportId)));
     }
 }

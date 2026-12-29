@@ -28,4 +28,9 @@ public static class LiveDisplay
 
         return local.ToString(AppConsts.ShortTimeFormat, CultureInfo.InvariantCulture);
     }
+
+    public static string FeedPartial(FeedItem item)
+    {
+        return item is LiveChatMessage ? AppConsts.FeedMessagePartial : string.Format(AppConsts.FeedEventPartialFormat, item.GetType().Name);
+    }
 }
