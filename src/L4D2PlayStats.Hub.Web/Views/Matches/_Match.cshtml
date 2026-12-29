@@ -181,18 +181,20 @@
         <div class="row">
             <div class="col-xs-2 left-side text-center">
                 <img src="@Model.CampaignImage" alt="@campaign" title="@campaign" class="img-responsive img-thumbnail img-campaign" data-lity/>
-                @if (Model.ShowDetailsButton)
-                {
-                    <a href="@Model.DetailsUrl" class="btn btn-danger btn-xs btn-block" style="margin-top: 10px;">
-                        @L["Details"]
-                    </a>
-                }
-                @if (Model.Video is { } video)
-                {
-                    <a href="@YouTubeUrls.Watch(video.VideoId, video.StartInSeconds)" class="btn btn-default btn-xs btn-block match-video" target="_blank" rel="noopener" title="@L["Watch this match on YouTube"]">
-                        <img src="~/imgs/streams/youtube.svg" alt=""/> YouTube
-                    </a>
-                }
+                <div class="match-buttons">
+                    @if (Model.ShowDetailsButton)
+                    {
+                        <a href="@Model.DetailsUrl" class="btn btn-danger btn-xs btn-block">
+                            @L["Details"]
+                        </a>
+                    }
+                    @if (Model.Video is { } video)
+                    {
+                        <a href="@YouTubeUrls.Watch(video.VideoId, video.StartInSeconds)" class="btn btn-default btn-xs btn-block match-video" target="_blank" rel="noopener" title="@L["Watch this match on YouTube"]">
+                            <img src="~/imgs/streams/youtube.svg" alt=""/> YouTube
+                        </a>
+                    }
+                </div>
             </div>
             <div class="col-xs-10 right-side">
                 <div class="row teams">
