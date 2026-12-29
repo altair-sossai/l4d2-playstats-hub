@@ -62,7 +62,6 @@
                         <div class="series-map-links">
                             @foreach (var link in links)
                             {
-                                var linkName = L[ChampionshipGameLinkDisplay.Name(link.Type)].Value;
                                 var icon = ChampionshipGameLinkDisplay.Icon(link.Type);
 
                                 <a class="btn btn-default btn-xs series-map-link" href="@link.Url" target="_blank" rel="noopener noreferrer nofollow" title="@L[ChampionshipGameLinkDisplay.Hint(link.Type)]">
@@ -74,7 +73,7 @@
                                     {
                                         <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
                                     }
-                                    <span>@linkName</span>
+                                    <span>@link.Type</span>
                                 </a>
                             }
                         </div>

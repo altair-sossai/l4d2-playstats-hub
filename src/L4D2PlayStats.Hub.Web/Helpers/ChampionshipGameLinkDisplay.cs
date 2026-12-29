@@ -19,11 +19,6 @@ public static class ChampionshipGameLinkDisplay
         };
     }
 
-    public static string Name(ChampionshipGameLinkType type)
-    {
-        return type == ChampionshipGameLinkType.Demo ? "Demo" : type.ToString();
-    }
-
     public static string Hint(ChampionshipGameLinkType type)
     {
         return type switch

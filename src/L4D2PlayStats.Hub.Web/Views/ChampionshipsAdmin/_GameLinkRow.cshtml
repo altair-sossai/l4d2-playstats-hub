@@ -6,7 +6,7 @@
         <select class="form-control input-sm" name="type" aria-label="@L["Type"]">
             @foreach (var type in ChampionshipGameLinkDisplay.Types)
             {
-                <option value="@type" selected="@(type == Model.Type)" data-example="@ChampionshipGameLinkDisplay.Example(type)" data-pattern="@ChampionshipGameLinkDisplay.Pattern(type)" data-invalid="@L[ChampionshipGameLinkDisplay.Invalid(type)]">@L[ChampionshipGameLinkDisplay.Name(type)]</option>
+                <option value="@type" selected="@(type == Model.Type)" data-example="@ChampionshipGameLinkDisplay.Example(type)" data-pattern="@ChampionshipGameLinkDisplay.Pattern(type)" data-invalid="@L[ChampionshipGameLinkDisplay.Invalid(type)]">@type</option>
             }
         </select>
     </td>
