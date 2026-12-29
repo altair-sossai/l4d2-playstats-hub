@@ -34,6 +34,7 @@
     }
     <link rel="stylesheet" href="~/css/pages/players-details.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/pages/stream-chips.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
     @if (punishments > 0)
     {
         <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
@@ -133,6 +134,14 @@
             @L["Campaigns"] <span class="badge">@Model.Campaigns.Count.ToString("N0")</span>
         </a>
     </li>
+    @if (Model.Clips is { Visible: true })
+    {
+        <li role="presentation">
+            <a href="#@AppConsts.ClipsTabAnchor" role="tab" data-toggle="tab">
+                @L["Clips"] <span class="badge">@Model.Clips.Total.ToString("N0")</span>
+            </a>
+        </li>
+    }
     @if (Model.SkinShop)
     {
         <li role="presentation">
@@ -178,6 +187,13 @@
 <div class="tab-content player-tab-content">
 @await Html.PartialAsync("_DetailsGeneral", Model)
 @await Html.PartialAsync("_DetailsCampaigns", Model)
+@if (Model.Clips is { Visible: true })
+{
+    <div role="tabpanel" class="tab-pane" id="@AppConsts.ClipsTabAnchor">
+        @await Html.PartialAsync("_DetailsClips", Model.Clips)
+    </div>
+}
+
 @await Html.PartialAsync("_DetailsSkins", Model)
 
 @await Html.PartialAsync("_DetailsRelations", Model)

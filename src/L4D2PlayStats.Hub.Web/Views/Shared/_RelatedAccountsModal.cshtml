@@ -8,9 +8,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="ra-title">
                         <span class="glyphicon glyphicon-link"></span> @L["Related accounts"]
                     </h4>

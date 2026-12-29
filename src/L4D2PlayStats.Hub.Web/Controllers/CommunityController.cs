@@ -47,7 +47,7 @@ public class CommunityController(
 
         var model = new CommunityRankingViewModel
         {
-            Players = new PagedListModel<CommunityRankingRow>(rows),
+            Players = rows,
             MinimumComparisons = settings.MinimumComparisonsToBeListed,
             MinimumMatches = settings.MinimumMatchesToBeCandidate,
             Settings = settings,

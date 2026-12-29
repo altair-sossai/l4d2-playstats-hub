@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
@@ -52,7 +53,7 @@ public class ChampionshipsAdminController(
     {
         var championships = await championshipService.PageAsync(page, AppConsts.ChampionshipsPageSize, cancellationToken);
 
-        return View(new ChampionshipsAdminIndexModel(new PagedListModel<ChampionshipSummary>(championships), await siteClock.ZoneAsync(cancellationToken), AdminListUrls.Page(AppConsts.AdminChampionshipsUrl, championships.Number)));
+        return View(new ChampionshipsAdminIndexModel(championships, await siteClock.ZoneAsync(cancellationToken), AdminListUrls.Page(AppConsts.AdminChampionshipsUrl, championships.Number)));
     }
 
     [HttpPost("")]
@@ -125,15 +126,15 @@ public class ChampionshipsAdminController(
         return View(new ChampionshipAdminModel
         {
             Page = page,
-            Requests = new PagedListModel<ChampionshipJoinRequest>(requests, requestsPage, AppConsts.ChampionshipRequestsPageSize),
+            Requests = Page<ChampionshipJoinRequest>.Of(requests, requestsPage, AppConsts.ChampionshipRequestsPageSize),
             PendingRequests = requests.Count(request => request.Status == ChampionshipJoinRequestStatus.Pending),
-            Participants = new PagedListModel<ChampionshipParticipant>(participants, participantsPage, AppConsts.ChampionshipParticipantsPageSize),
-            Teams = new PagedListModel<ChampionshipTeam>(page.Teams, teamsPage, AppConsts.ChampionshipTeamsPageSize),
-            Free = new PagedListModel<long>(ChampionshipDraftService.Free(championship), freePage, AppConsts.ChampionshipFreePageSize),
-            Series = new PagedListModel<ChampionshipSeries>(series, gamesPage, AppConsts.ChampionshipGamesPageSize),
-            History = new PagedListModel<ChampionshipLog>(history),
-            Staff = new PagedListModel<ChampionshipStaffMember>(championship.Staff.OrderBy(member => member.Role).ThenBy(member => member.AddedAtUtc).ThenBy(member => member.Id).ToList(), staffPage, AppConsts.ChampionshipStaffPageSize),
-            AntiCheatExemptions = new PagedListModel<ChampionshipAntiCheatExemption>(championship.AntiCheatExemptions.OrderBy(exemption => exemption.AddedAtUtc).ThenBy(exemption => exemption.Id).ToList(), antiCheatPage, AppConsts.ChampionshipAntiCheatPageSize),
+            Participants = Page<ChampionshipParticipant>.Of(participants, participantsPage, AppConsts.ChampionshipParticipantsPageSize),
+            Teams = Page<ChampionshipTeam>.Of(page.Teams, teamsPage, AppConsts.ChampionshipTeamsPageSize),
+            Free = Page<long>.Of(ChampionshipDraftService.Free(championship), freePage, AppConsts.ChampionshipFreePageSize),
+            Series = Page<ChampionshipSeries>.Of(series, gamesPage, AppConsts.ChampionshipGamesPageSize),
+            History = history,
+            Staff = Page<ChampionshipStaffMember>.Of(championship.Staff.OrderBy(member => member.Role).ThenBy(member => member.AddedAtUtc).ThenBy(member => member.Id).ToList(), staffPage, AppConsts.ChampionshipStaffPageSize),
+            AntiCheatExemptions = Page<ChampionshipAntiCheatExemption>.Of(championship.AntiCheatExemptions.OrderBy(exemption => exemption.AddedAtUtc).ThenBy(exemption => exemption.Id).ToList(), antiCheatPage, AppConsts.ChampionshipAntiCheatPageSize),
             Servers = await gameServerService.ListAsync(cancellationToken),
             Entrants = entrants,
             StageFilter = stage

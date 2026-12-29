@@ -33,7 +33,7 @@
         @if (method == ChampionshipDraftMethod.Roulette)
         {
             <form method="post" asp-antiforgery="true" action="@Model.Url/draft/spin" data-confirm="@L["Spin the roulette? A player without a team goes to one of the teams with fewest players."]">
-                <button class="btn btn-primary" type="submit" disabled="@(free.TotalItems == 0)">
+                <button class="btn btn-primary" type="submit" disabled="@(free.Total == 0)">
                     <span class="glyphicon glyphicon-repeat"></span> @L["Spin the roulette"]
                 </button>
             </form>
@@ -41,7 +41,7 @@
         @if (method == ChampionshipDraftMethod.Pots)
         {
             <form method="post" asp-antiforgery="true" action="@Model.Url/draft/pots" data-confirm="@L["Draw the pots now?"]">
-                <button class="btn btn-primary" type="submit" disabled="@(free.TotalItems == 0)">
+                <button class="btn btn-primary" type="submit" disabled="@(free.Total == 0)">
                     <span class="glyphicon glyphicon-random"></span> @L["Draw the pots"]
                 </button>
             </form>
@@ -98,8 +98,8 @@
                 </table>
             }
         }
-        <p class="admin-section">@L["Players without a team"] <span class="badge">@free.TotalItems</span></p>
-        @if (free.TotalItems == 0)
+        <p class="admin-section">@L["Players without a team"] <span class="badge">@free.Total</span></p>
+        @if (free.Total == 0)
         {
             <div class="admin-empty">@L["Every participant is in a team."]</div>
         }

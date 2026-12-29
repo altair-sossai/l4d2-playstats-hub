@@ -14,9 +14,7 @@
             <input type="hidden" id="ca-block-id" name="communityId" value="">
             <input type="hidden" id="ca-block-return" name="returnUrl" value="@returnUrl" data-default="@returnUrl" data-return-hash>
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="ca-block-title">
                     <span class="glyphicon glyphicon-ban-circle text-warning"></span> @L["Block this voter"]
                 </h4>

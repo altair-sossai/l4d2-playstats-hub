@@ -32,7 +32,7 @@ public class RemoteCommandsController(
         var model = new RemoteCommandsViewModel
         {
             Servers = await liveViewService.EnabledServersAsync(cancellationToken),
-            Logs = new PagedListModel<RemoteCommandLog>(logs),
+            Logs = logs,
             Delivered = await remoteCommandService.DeliveredCountAsync(cancellationToken),
             TimeZone = await siteClock.ZoneAsync(cancellationToken)
         };

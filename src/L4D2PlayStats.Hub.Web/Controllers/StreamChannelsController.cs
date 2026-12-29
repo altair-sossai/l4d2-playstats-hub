@@ -29,32 +29,24 @@ public class StreamChannelsController(IStreamChannelService streamChannelService
     [HttpPost("{platform}")]
     public Task<IActionResult> Ask(StreamPlatform platform, string? link, CancellationToken cancellationToken)
     {
-        return RunAsync((me, token) => streamChannelService.AskAsync(me, platform, link, token), cancellationToken);
+        return RunSignedInAsync<StreamChannelException>(currentUser, me => streamChannelService.AskAsync(me, platform, link, cancellationToken), () => Redirect(AppConsts.StreamChannelsUrl));
     }
 
     [HttpPost("{platform}/hide")]
     public Task<IActionResult> Hide(StreamPlatform platform, CancellationToken cancellationToken)
     {
-        return RunAsync((me, token) => streamChannelService.HideAsync(me, platform, token), cancellationToken);
+        return RunSignedInAsync<StreamChannelException>(currentUser, me => streamChannelService.HideAsync(me, platform, cancellationToken), () => Redirect(AppConsts.StreamChannelsUrl));
     }
 
     [HttpPost("{platform}/show")]
     public Task<IActionResult> Show(StreamPlatform platform, CancellationToken cancellationToken)
     {
-        return RunAsync((me, token) => streamChannelService.ShowAsync(me, platform, token), cancellationToken);
+        return RunSignedInAsync<StreamChannelException>(currentUser, me => streamChannelService.ShowAsync(me, platform, cancellationToken), () => Redirect(AppConsts.StreamChannelsUrl));
     }
 
     [HttpPost("{platform}/remove")]
     public Task<IActionResult> Remove(StreamPlatform platform, CancellationToken cancellationToken)
     {
-        return RunAsync((me, token) => streamChannelService.RemoveAsync(me, platform, token), cancellationToken);
-    }
-
-    private async Task<IActionResult> RunAsync(Func<long, CancellationToken, Task> action, CancellationToken cancellationToken)
-    {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<StreamChannelException>(() => action(me, cancellationToken), () => Redirect(AppConsts.StreamChannelsUrl));
+        return RunSignedInAsync<StreamChannelException>(currentUser, me => streamChannelService.RemoveAsync(me, platform, cancellationToken), () => Redirect(AppConsts.StreamChannelsUrl));
     }
 }

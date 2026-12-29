@@ -1,0 +1,27 @@
+@model ClipCardsModel
+@inject ICampaignImageService CampaignImages
+<div class="clip-cards">
+    @foreach (var clip in Model.Clips)
+    {
+        var name = DisplayNames.NameOrId(clip.CommunityId, clip.Name);
+
+        <a class="clip-card" href="@ClipUrls.Page(clip.Id)" data-clip-id="@clip.Id">
+            <span class="clip-card-image">
+                <img src="@CampaignImages.Url(clip.Campaign)" alt="@clip.Place" loading="lazy" onerror="this.onerror = null; this.src = '@CampaignImages.NoImage'"/>
+                <span class="glyphicon glyphicon-play-circle"></span>
+                <span class="clip-card-length">@L["{0} s", clip.SecondsBefore + clip.SecondsAfter]</span>
+            </span>
+            <span class="clip-card-body">
+                <strong>@(clip.Description ?? clip.Place)</strong>
+                <span class="clip-card-author">
+                    <img src="@AppConsts.AvatarUrl@clip.CommunityId" alt="" onerror="imgOnError(this)"/> @name
+                </span>
+                <small class="text-muted">@(clip.Description == null ? clip.Broadcast.ServerName : clip.Place) · @Display.DateTime(clip.MomentAtUtc, Model.TimeZone)</small>
+                @if (Model.Mine)
+                {
+                    @await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only you"].Value))
+                }
+            </span>
+        </a>
+    }
+</div>

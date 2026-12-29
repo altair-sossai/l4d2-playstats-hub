@@ -2,7 +2,10 @@ using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Broadcasts;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles.Helpers;
 using L4D2PlayStats.Hub.Tests.Support;
@@ -48,6 +51,47 @@ public partial class MatchPagesTests
         Assert.Contains("&quot;labels&quot;:[&quot;c2m1_highway&quot;,&quot;c2m2_fairgrounds&quot;]", body);
         Assert.Contains("See the latest L4D2 PlayStats matches, including scores, campaigns, and players.", body);
         Assert.IsTrue(Regex.IsMatch(body, "<li class=\"nav-fit active\">\\s*<a href=\"/matches\">"));
+    }
+
+    [TestMethod]
+    public async Task ABroadcastMatchOpensTheVideoWhereItStarts()
+    {
+        using var factory = await FactoryWithMatchAsync();
+        using var client = factory.Client();
+
+        var match = await MatchAsync(factory);
+        var file = await LastFileAsync(factory);
+        var before = await client.GetStringAsync("/matches");
+
+        await factory.RunAsync(async services =>
+        {
+            var dbContext = services.GetRequiredService<HubDbContext>();
+
+            dbContext.Broadcasts.Add(new Broadcast
+            {
+                GameServerId = match.GameServerId,
+                ServerName = "Test Server",
+                VideoId = BroadcastSamples.Video,
+                CreatedAtUtc = match.StartedAtUtc!.Value,
+                RecordedUntilUtc = match.EndedAtUtc!.Value,
+                Marks =
+                [
+                    new BroadcastMark
+                    {
+                        CapturedAtUtc = match.StartedAtUtc.Value.AddMinutes(-10),
+                        PositionInSeconds = 0
+                    }
+                ]
+            });
+
+            await dbContext.SaveChangesAsync();
+            await services.GetRequiredService<ISettingsService>().SaveAsync(new BroadcastSettings { MatchVideoLeadInSeconds = 0 });
+        });
+
+        foreach (var page in new[] { "/matches", $"/matches/{match.Id}", $"/player/{StatisticsBuilder.PlayerA1}" })
+            Assert.Contains($"href=\"https://www.youtube.com/watch?v={BroadcastSamples.Video}&amp;t=600s\" class=\"btn btn-default btn-xs btn-block match-video\" target=\"_blank\" rel=\"noopener\"", await client.GetStringAsync(page), page);
+
+        Assert.DoesNotContain("match-video", before);
     }
 
     [TestMethod]

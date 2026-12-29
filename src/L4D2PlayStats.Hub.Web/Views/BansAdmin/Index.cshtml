@@ -5,12 +5,12 @@
     var servers = Model.Available.HasFlag(BanScopes.Servers);
     var tabList = new List<AdminTab>
     {
-        new(AppConsts.BansActiveTab, L["Bans.Active"].Value, "ban-circle", Model.Active.TotalItems),
+        new(AppConsts.BansActiveTab, L["Bans.Active"].Value, "ban-circle", Model.Active.Total),
         new(AppConsts.BansEndedTab, L["Ended"].Value, "time")
     };
 
     if (servers)
-        tabList.Add(new AdminTab(AppConsts.BansAlertsTab, L["Alerts"].Value, "link", Model.Alerts.TotalItems));
+        tabList.Add(new AdminTab(AppConsts.BansAlertsTab, L["Alerts"].Value, "link", Model.Alerts.Total));
 
     var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Model.Tab, tabList.Select(tab => tab.Key).ToArray()));
     var activePages = PaginationModel.Of(Model.Active, number => BanUrls.Admin(Model.Search, AppConsts.BansActiveTab, number, Model.Scope));
@@ -45,7 +45,7 @@
     @if (servers)
     {
         <div>
-            <strong>@Model.Alerts.TotalItems.ToString("N0", culture)</strong>
+            <strong>@Model.Alerts.Total.ToString("N0", culture)</strong>
             <small>@L["related accounts to check"]</small>
         </div>
     }
@@ -82,14 +82,7 @@
 
 <div class="admin-toolbar">
     <form method="get" class="admin-filters" action="@AppConsts.BansAdminUrl">
-        <div class="input-group admin-search">
-            <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or reason"]" aria-label="@L["Name, Steam ID or reason"]">
-            <span class="input-group-btn">
-                <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
-                    <span class="glyphicon glyphicon-search"></span>
-                </button>
-            </span>
-        </div>
+        @await Html.PartialAsync("_SearchBox", new SearchBoxModel(Model.Search, L["Name, Steam ID or reason"].Value))
         <select class="form-control ban-filter" name="@AppConsts.BansScopeQuery" aria-label="@L["Block from"]">
             <option value="">@L["All the bans"]</option>
             @foreach (var scope in Model.Available.Each())
@@ -119,7 +112,7 @@
 
 <div class="tab-content">
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BansActiveTab)" id="@AdminTabs.PaneId(AppConsts.BansActiveTab)">
-        @if (Model.Active.TotalItems == 0)
+        @if (Model.Active.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["Nobody is banned."] : L["No active ban matches the search."])</div>
         }
@@ -132,7 +125,7 @@
     </div>
 
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BansEndedTab)" id="@AdminTabs.PaneId(AppConsts.BansEndedTab)">
-        @if (Model.Ended.TotalItems == 0)
+        @if (Model.Ended.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No ban has ended yet."] : L["No ended ban matches the search."])</div>
         }
@@ -148,7 +141,7 @@
     {
         <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BansAlertsTab)" id="@AdminTabs.PaneId(AppConsts.BansAlertsTab)">
             <p class="text-muted">@L["An account shows up here when it connects to a game server from the same IP address as a banned account after the ban, or when it already shared an address with an account banned on a server or imported. Ban it, or ignore the alert if it is not the same person."]</p>
-            @if (Model.Alerts.TotalItems == 0)
+            @if (Model.Alerts.Total == 0)
             {
                 <div class="admin-empty">@L["No related account to check."]</div>
             }
@@ -168,9 +161,7 @@
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
             <input type="hidden" name="relatedToBanId" id="ban-related-to">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="ban-add-title">@L["Ban a player"]</h4>
             </div>
             <div class="modal-body">
@@ -207,12 +198,7 @@
                     <textarea class="form-control" id="ban-add-reason" name="reason" rows="2" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.BanReasonMaxLength"></textarea>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-danger">
-                    <span class="glyphicon glyphicon-ban-circle"></span> @L["Ban"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Ban"].Value, "ban-circle", "btn-danger"))
         </form>
     </div>
 </div>
@@ -223,9 +209,7 @@
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
             <input type="hidden" name="id" id="ban-edit-id">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="ban-edit-title">@L["Edit the ban"]</h4>
             </div>
             <div class="modal-body">
@@ -237,12 +221,7 @@
                     <textarea class="form-control" id="ban-edit-reason" name="reason" rows="2" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.BanReasonMaxLength"></textarea>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -253,9 +232,7 @@
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
             <input type="hidden" name="id" id="ban-lift-id">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="ban-lift-title">@L["Unban"]</h4>
             </div>
             <div class="modal-body">
@@ -265,12 +242,7 @@
                     <textarea class="form-control" id="ban-lift-reason" name="reason" rows="2" maxlength="@L4D2PlayStats.Hub.Core.AppConsts.BanLiftReasonMaxLength"></textarea>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-danger">
-                    <span class="glyphicon glyphicon-ok-circle"></span> @L["Unban"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Unban"].Value, "ok-circle", "btn-danger"))
         </form>
     </div>
 </div>
@@ -281,21 +253,14 @@
         <div class="modal-dialog" role="document">
             <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.BansAdminUrl/import" data-confirm="@L["Import the bans of this file into the list?"]">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="ban-import-title">@L["Import from banned_user.cfg"]</h4>
                 </div>
                 <div class="modal-body">
                     <p>@L["Paste the contents of the cfg/banned_user.cfg file of a game server. Each banid line becomes a ban; the comments above it (Name, Ban date, Expire in and Ban reason) give the name, the date, the end and the reason. Players who are already banned are left as they are."]</p>
                     <textarea class="form-control admin-mono" name="text" rows="10" required placeholder="// Name: Player&#10;// Ban reason: Cheating&#10;banid 0 STEAM_1:0:12345678"></textarea>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-primary">
-                        <span class="glyphicon glyphicon-import"></span> @L["Import"]
-                    </button>
-                </div>
+                @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Import"].Value, "import", "btn-primary"))
             </form>
         </div>
     </div>

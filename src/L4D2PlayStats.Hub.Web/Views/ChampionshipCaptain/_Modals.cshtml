@@ -12,9 +12,7 @@
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/identity" enctype="multipart/form-data" data-confirm="@L["Send this name, tag and flag to the administration? They only appear to the other players after they are approved."]">
             <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="captain-identity-title">@L["Change name, tag or flag"]</h4>
             </div>
             <div class="modal-body">
@@ -34,12 +32,7 @@
                     <input type="file" class="form-control" id="captain-flag" name="flag" accept="image/png,image/jpeg,image/webp,image/gif">
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-send"></span> @L["Send for approval"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Send for approval"].Value, "send", "btn-primary"))
         </form>
     </div>
 </div>
@@ -51,9 +44,7 @@
             <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/vice" data-confirm="@L["Make this player the vice-captain? The vice-captain can do everything in the captain area, except choosing the vice-captain."]">
                 <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="captain-vice-title">@L["Choose the vice-captain"]</h4>
                 </div>
                 <div class="modal-body">
@@ -90,9 +81,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="captain-dates-title-@series.Id">@L["Dates against {0}", opponent]</h4>
                 </div>
                 <div class="modal-body">
@@ -175,9 +164,7 @@
                 <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/veto" data-confirm="@L["The veto cannot be changed. Veto this campaign?"]">
                     <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="captain-veto-title-@series.Id">@L["Veto a campaign"]</h4>
                     </div>
                     <div class="modal-body">
@@ -208,9 +195,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="captain-campaigns-title-@series.Id">@L["Campaigns against {0}", opponent]</h4>
                     </div>
                     <div class="modal-body">

@@ -767,7 +767,10 @@ public class BroadcastProgramTests
             ["tab"] = WebConsts.SettingsBroadcastsTab,
             ["Broadcast.YouTubeClientId"] = $" {ClientId} ",
             ["Broadcast.YouTubeClientSecret"] = ClientSecret,
-            ["Broadcast.YouTubeRefreshToken"] = RefreshToken
+            ["Broadcast.YouTubeRefreshToken"] = RefreshToken,
+            ["Broadcast.MatchVideosShown"] = "false",
+            ["Broadcast.MatchVideoLeadInSeconds"] = "15",
+            ["Broadcast.PositionAdjustmentInSeconds"] = "-7"
         };
 
         using var administrator = factory.Client(HubWebFactory.Administrator);
@@ -781,6 +784,9 @@ public class BroadcastProgramTests
         Assert.AreEqual(ClientId, settings.YouTubeClientId);
         Assert.AreEqual(ClientSecret, settings.YouTubeClientSecret);
         Assert.AreEqual(RefreshToken, settings.YouTubeRefreshToken);
+        Assert.IsFalse(settings.MatchVideosShown);
+        Assert.AreEqual(15, settings.MatchVideoLeadInSeconds);
+        Assert.AreEqual(-7, settings.PositionAdjustmentInSeconds);
         Assert.DoesNotContain(ClientSecret, stored);
         Assert.DoesNotContain(RefreshToken, stored);
         Assert.Contains($"name=\"Broadcast.YouTubeClientId\" value=\"{ClientId}\"", page);
@@ -803,7 +809,7 @@ public class BroadcastProgramTests
 
         var kept = await factory.RunAsync(services => services.GetRequiredService<ISettingsService>().GetAsync<BroadcastSettings>());
 
-        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["RemoveYouTubeKeys"] = "true" });
+        await HubWebFactory.PostFormAsync(administrator, "/admin/settings", "/admin/settings", new Dictionary<string, string> { ["Site.Name"] = "Hub", ["RemoveYouTubeKeys"] = "true", ["Broadcast.PositionAdjustmentInSeconds"] = "4" });
 
         var removed = await factory.RunAsync(services => services.GetRequiredService<ISettingsService>().GetAsync<BroadcastSettings>());
         var page = await administrator.GetStringAsync($"/admin/settings?tab={WebConsts.SettingsBroadcastsTab}");
@@ -814,6 +820,8 @@ public class BroadcastProgramTests
         Assert.IsNull(removed.YouTubeClientId);
         Assert.IsNull(removed.YouTubeClientSecret);
         Assert.IsNull(removed.YouTubeRefreshToken);
+        Assert.IsTrue(removed.MatchVideosShown);
+        Assert.AreEqual(4, removed.PositionAdjustmentInSeconds);
         Assert.DoesNotContain("name=\"RemoveYouTubeKeys\"", page);
     }
 

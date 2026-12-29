@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Players.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Bans.Extensions;
@@ -37,6 +38,6 @@ public static class BanExtensions
 
     public static string ShownName(this Ban ban, IDisplayNameStore displayNames)
     {
-        return displayNames.Apply(ban.CommunityId, ban.Name ?? ban.CommunityId.ToString());
+        return displayNames.NameOrId(ban.CommunityId, ban.Name);
     }
 }

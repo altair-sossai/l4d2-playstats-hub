@@ -28,8 +28,6 @@
 #define PENDING_MAX 256
 #define RETRY_INTERVAL 10.0
 #define FIX_TEAMS_DURATION 60.0
-#define HTTP_CONNECT_TIMEOUT 3
-#define HTTP_TIMEOUT 5
 #define NO_WINNER -1
 
 #define SLOT_TAG "{orange}[%t] {default}%t", "Slot"
@@ -1349,15 +1347,12 @@ void SendNext()
     char path[PATH_LENGTH];
     g_hPendingPaths.GetString(0, path, sizeof(path));
 
-    HTTPRequest request = PlayStatsHub_CreateRequest(path);
+    HTTPRequest request = PlayStatsHub_CreateShortRequest(path);
     if (request == null)
     {
         ClearPending();
         return;
     }
-
-    request.ConnectTimeout = HTTP_CONNECT_TIMEOUT;
-    request.Timeout = HTTP_TIMEOUT;
 
     JSONObject body = view_as<JSONObject>(g_hPendingBodies.Get(0));
     HubMethod method = view_as<HubMethod>(g_hPendingMethods.Get(0));

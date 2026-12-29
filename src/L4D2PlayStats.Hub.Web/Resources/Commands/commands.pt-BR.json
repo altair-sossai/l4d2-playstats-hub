@@ -255,6 +255,18 @@
           "notes": ["Também abre sozinho 60 s depois de você entrar num jogo novo.", "Um lembrete aparece no chat a cada 200 s."]
         },
         {
+          "id": "site-clip",
+          "names": ["!clip"],
+          "who": ["Todos"],
+          "module": "Clips",
+          "description": "Guarda este momento da partida como um clipe no site: um trecho da transmissão ao vivo no YouTube, com o mapa, o placar, os jogadores e o chat.",
+          "notes": [
+            "Dá para escrever uma descrição junto: !clip boomer duplo na porta. Para o comando não aparecer no chat, use /clip.",
+            "Só funciona enquanto a partida está sendo transmitida ao vivo.",
+            "O clipe fica na sua página do site. Só você vê até escolher mostrar para todos; lá também dá para ajustar o começo e o fim."
+          ]
+        },
+        {
           "id": "site-commands",
           "names": ["!comandos", "!commands"],
           "who": ["Todos"],

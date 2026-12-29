@@ -43,7 +43,8 @@ O site abre em `http://localhost:5080`. Na primeira execução, ele imprime um c
 
 ## Regras de código
 
-- **Sem comentários no código.** Os nomes e os métodos pequenos carregam o significado. A única exceção é a documentação `///` da [API pública](#api-pública), que vira a referência dela.
+- **Comentário só para o porquê.** Os nomes e os métodos pequenos dizem o que o código faz; o comentário é para o motivo que ele não mostra. A documentação `///` da [API pública](#api-pública) é a exceção: ela vira a referência dela.
+- **Reaproveite antes de escrever.** Procure a peça que já faz aquilo e, quando um trecho for necessário pela segunda vez, leve-o para um lugar só em vez de copiar. As [peças comuns das páginas](#páginas-web) estão listadas abaixo.
 - **As constantes ficam em `AppConsts`**, na raiz do projeto que as usa. Nada de números mágicos nem de strings repetidas no código.
 - **Um tipo por arquivo.** Cada classe, record, interface e enum tem o próprio arquivo, com o nome do tipo.
 - **Não altere o resultado de uma chamada inline.** Escreva `var player = Find(id); player.Wins++;` em vez de `Find(id).Wins++`.
@@ -102,6 +103,16 @@ Um teste falha quando o modelo e as migrations do banco de dados em uso não bat
 - Estilos e scripts ficam em arquivos estáticos que o navegador guarda em cache: `wwwroot/css/admin.css`, `administration.css` e `pagination.css` para os estilos compartilhados da administração e das listas (carregados pelas partials `_AdminStyles`, `_AdministrationStyles` e `_PaginationStyles`), `wwwroot/css/pages` para os estilos de cada página e partial, e `wwwroot/js/pages` para o script de cada página e partial. Só as regras que dependem do tema ficam num pequeno `<style>` inline. Nenhuma view ou partial tem script inline, exceto o snippet do Google Analytics do layout: cada uma tem o seu arquivo em `wwwroot/js/pages`, que lê os textos traduzidos e os valores do servidor em `var <nome>Config` a partir de um bloco `<script type="application/json" id="<nome>-config">` que a view escreve logo antes dele, com chaves legíveis como `refreshInterval` (um teste confere que toda chave lida por um script existe na view dele). Todo estilo e script local é referenciado com `asp-append-version`, que acrescenta um hash do arquivo ao endereço: um arquivo versionado fica em cache por um ano, e um estilo ou script sem versão é conferido de novo a cada carregamento, então um deploy nunca deixa o navegador com um arquivo antigo. O `wwwroot/js/hub.js`, carregado pelo layout, tem os helpers compartilhados: `Hub.escapeHtml`, `Hub.format`, `Hub.alert`, `Hub.errorText`. Um formulário ou botão com `data-confirm="…"` pergunta antes de continuar, e `PlayerPicker.open` e `PlayerPicker.swap` (do `_PlayerPickerModal`) escolhem um jogador, o segundo de dentro de outra janela.
 - Todo texto exibido a um visitante passa pelo localizador: `@L["Text in English"]`. O texto em inglês é a chave. As traduções ficam em `Resources/pt-BR*.json` e `Resources/es-ES*.json`: o arquivo principal e um arquivo por área, como `pt-BR.players.json`. Quando uma palavra em inglês precisa de duas traduções, use uma chave com um prefixo de contexto, como `Rarity.Common`, e informe o texto em inglês dela em `Resources/en-US.json`.
 - Um formulário que faz POST precisa de `asp-antiforgery="true"`, e o controller dele precisa de `[AutoValidateAntiforgeryToken]`. Um checkbox vinculado a um booleano é seguido por um input hidden com o mesmo nome e o valor `false`.
+- As páginas usam estas peças comuns; use-as em vez de escrever o HTML de novo:
+
+  | Necessidade | Peça |
+  |---|---|
+  | Uma lista com páginas | `Page<T>` (`Page<T>.Of` corta uma lista já em memória, `ToPageAsync` uma consulta), `PaginationModel.Of` e a partial `_Pagination` |
+  | Uma caixa de busca | `_SearchForm`, com o botão que limpa a busca, ou `_SearchBox` dentro de um formulário com outros filtros |
+  | Uma janela | `_ModalClose` no cabeçalho e `_ModalFooter` para Cancelar e o botão que salva; `_DetailsButton` e `_DetailsModal` para os detalhes de uma linha |
+  | Um endereço do site | Os helpers `*Urls`, montados com `QueryUrl`, que deixa de fora valores vazios e a página 1; `Request.SiteUrl(site)` para o endereço completo |
+  | O nome de um jogador | `DisplayNames.Apply`, ou `DisplayNames.NameOrId` quando o jogador sem nome mostra o SteamID64 |
+  | Uma ação do jogador conectado | `RunSignedInAsync` de `HubControllerBase`, que mostra a mensagem da exceção do módulo |
 - As páginas administrativas usam `[Authorize(Policy = AppConsts.AdministratorPolicy)]` e ficam em `/admin`.
 - A página inicial e a página Comandos também abrem dentro do jogo (`!ranking`, `!comandos`, `!commands`), em um navegador de 2012. Veja em [docs/in-game-browser.pt.md](docs/in-game-browser.pt.md) o que ele suporta.
 

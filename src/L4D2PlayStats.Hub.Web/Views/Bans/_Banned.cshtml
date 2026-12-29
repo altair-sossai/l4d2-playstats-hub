@@ -15,7 +15,7 @@
     </div>
 </form>
 
-@if (Model.Bans.TotalItems == 0)
+@if (Model.Bans.Total == 0)
 {
     <div class="alert alert-info text-center">@(string.IsNullOrEmpty(Model.Search) ? L["Nobody is banned right now."] : L["No ban matches the search."])</div>
 }

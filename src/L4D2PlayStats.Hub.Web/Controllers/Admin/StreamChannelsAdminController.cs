@@ -26,8 +26,8 @@ public class StreamChannelsAdminController(IStreamChannelService streamChannelSe
 
         return View(new StreamChannelsAdminModel
         {
-            Requests = new PagedListModel<StreamChannelRow>(requests),
-            Channels = new PagedListModel<StreamChannelRow>(channels),
+            Requests = requests,
+            Channels = channels,
             Waiting = await streamChannelService.WaitingAsync(cancellationToken),
             TimeZone = await siteClock.ZoneAsync(cancellationToken),
             Search = q?.Trim(),

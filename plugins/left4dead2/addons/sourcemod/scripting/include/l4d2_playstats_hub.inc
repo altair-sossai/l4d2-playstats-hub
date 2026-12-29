@@ -31,6 +31,9 @@
 #define PLAYSTATS_HUB_VERSION_LENGTH 32
 #define PLAYSTATS_HUB_ERROR_LENGTH 32
 #define PLAYSTATS_HUB_CONTENT_TYPE_LENGTH 64
+#define PLAYSTATS_HUB_SCHEME_SEPARATOR "://"
+#define PLAYSTATS_HUB_CONNECT_TIMEOUT 3
+#define PLAYSTATS_HUB_TIMEOUT 5
 
 enum PlayStatsHubResult
 {
@@ -58,7 +61,8 @@ static const char g_sPlayStatsHubPlugins[][] =
     "l4d2_admins",
     "l4d2_shared_queue",
     "l4d2_championship_access",
-    "l4d2_broadcast_accounts"
+    "l4d2_broadcast_accounts",
+    "l4d2_clip"
 };
 
 static ConVar g_hPlayStatsHubUrl;
@@ -123,6 +127,20 @@ stock bool PlayStatsHub_GetPublicUrl(char[] url, int maxlength)
     return PlayStatsHub_GetUrl(url, maxlength);
 }
 
+stock bool PlayStatsHub_GetChatAddress(char[] address, int maxlength)
+{
+    char url[PLAYSTATS_HUB_URL_LENGTH];
+    if (!PlayStatsHub_GetPublicUrl(url, sizeof(url)))
+        return false;
+
+    int scheme = StrContains(url, PLAYSTATS_HUB_SCHEME_SEPARATOR);
+    int start = scheme == -1 ? 0 : scheme + strlen(PLAYSTATS_HUB_SCHEME_SEPARATOR);
+
+    strcopy(address, maxlength, url[start]);
+
+    return address[0] != '\0';
+}
+
 stock bool PlayStatsHub_GetToken(char[] token, int maxlength)
 {
     g_hPlayStatsHubToken.GetString(token, maxlength);
@@ -159,6 +177,18 @@ stock HTTPRequest PlayStatsHub_CreateRequest(const char[] path)
     char token[PLAYSTATS_HUB_TOKEN_LENGTH];
     if (PlayStatsHub_GetToken(token, sizeof(token)))
         request.SetHeader(PLAYSTATS_HUB_AUTHORIZATION_HEADER, "%s", token);
+
+    return request;
+}
+
+stock HTTPRequest PlayStatsHub_CreateShortRequest(const char[] path)
+{
+    HTTPRequest request = PlayStatsHub_CreateRequest(path);
+    if (request == null)
+        return null;
+
+    request.ConnectTimeout = PLAYSTATS_HUB_CONNECT_TIMEOUT;
+    request.Timeout = PLAYSTATS_HUB_TIMEOUT;
 
     return request;
 }

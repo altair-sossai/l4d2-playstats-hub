@@ -20,8 +20,6 @@
 #define TEAM_INFECTED 3
 #define TEAMS_PER_MATCH 2
 #define DEFAULT_TEAM_SIZE 4
-#define HTTP_CONNECT_TIMEOUT 3
-#define HTTP_TIMEOUT 5
 #define STATE_LENGTH 32
 #define ADDRESS_LENGTH 128
 #define ACCOUNT_LENGTH 16
@@ -99,12 +97,9 @@ Action Check_Timer(Handle timer)
     if (g_bRequestPending || !ShouldRedirect() || !HasPendingSpectator())
         return Plugin_Continue;
 
-    HTTPRequest request = PlayStatsHub_CreateRequest(SERVERS_PATH);
+    HTTPRequest request = PlayStatsHub_CreateShortRequest(SERVERS_PATH);
     if (request == null)
         return Plugin_Continue;
-
-    request.ConnectTimeout = HTTP_CONNECT_TIMEOUT;
-    request.Timeout = HTTP_TIMEOUT;
 
     g_bRequestPending = true;
     request.Get(Servers_Response);

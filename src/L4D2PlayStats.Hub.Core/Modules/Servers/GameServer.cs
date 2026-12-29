@@ -26,4 +26,6 @@ public class GameServer
     public bool Enabled { get; set; } = true;
     public DateTime CreatedAtUtc { get; set; }
     public DateTime? LastSeenAtUtc { get; set; }
+
+    public int EffectiveBroadcastDelayInSeconds => BroadcastDelayInSeconds ?? AppConsts.GameServerBroadcastDefaultDelayInSeconds;
 }

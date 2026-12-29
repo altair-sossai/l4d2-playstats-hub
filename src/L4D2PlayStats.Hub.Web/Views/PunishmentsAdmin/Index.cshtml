@@ -5,8 +5,8 @@
     var culture = CultureInfo.CurrentUICulture;
     var tabList = new List<AdminTab>
     {
-        new(AppConsts.PunishmentsActiveTab, L["Punishment.InForce"].Value, "minus-sign", Model.Active.TotalItems),
-        new(AppConsts.PunishmentsRemovedTab, L["Punishment.Removed"].Value, "time", Model.Removed.TotalItems)
+        new(AppConsts.PunishmentsActiveTab, L["Punishment.InForce"].Value, "minus-sign", Model.Active.Total),
+        new(AppConsts.PunishmentsRemovedTab, L["Punishment.Removed"].Value, "time", Model.Removed.Total)
     };
     var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Model.Tab, tabList.Select(tab => tab.Key).ToArray()));
     var activePages = PaginationModel.Of(Model.Active, number => PunishmentUrls.Admin(Model.Search, AppConsts.PunishmentsActiveTab, number));
@@ -31,7 +31,7 @@
 
 <div class="admin-stats">
     <div>
-        <strong>@Model.Active.TotalItems.ToString("N0", culture)</strong>
+        <strong>@Model.Active.Total.ToString("N0", culture)</strong>
         <small>@L["punishments in force"]</small>
     </div>
     <div>
@@ -50,20 +50,7 @@
 }
 
 <div class="admin-toolbar">
-    <form method="get" class="admin-filters" action="@AppConsts.PunishmentsAdminUrl">
-        <div class="input-group admin-search">
-            <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or reason"]" aria-label="@L["Name, Steam ID or reason"]">
-            <span class="input-group-btn">
-                <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
-                    <span class="glyphicon glyphicon-search"></span>
-                </button>
-            </span>
-        </div>
-        @if (!string.IsNullOrEmpty(Model.Search))
-        {
-            <a class="btn btn-link" href="@AppConsts.PunishmentsAdminUrl">@L["Clear filters"]</a>
-        }
-    </form>
+    @await Html.PartialAsync("_SearchForm", new SearchFormModel(AppConsts.PunishmentsAdminUrl, Model.Search, L["Name, Steam ID or reason"].Value))
     <div class="admin-toolbar-actions">
         <button class="btn btn-primary" type="button" data-punishment-add="">
             <span class="glyphicon glyphicon-plus"></span> @L["Add"]
@@ -75,7 +62,7 @@
 
 <div class="tab-content">
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PunishmentsActiveTab)" id="@AdminTabs.PaneId(AppConsts.PunishmentsActiveTab)">
-        @if (Model.Active.TotalItems == 0)
+        @if (Model.Active.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["Nobody is punished."] : L["No punishment in force matches the search."])</div>
         }
@@ -88,7 +75,7 @@
     </div>
 
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PunishmentsRemovedTab)" id="@AdminTabs.PaneId(AppConsts.PunishmentsRemovedTab)">
-        @if (Model.Removed.TotalItems == 0)
+        @if (Model.Removed.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No punishment was revoked or hidden."] : L["No removed punishment matches the search."])</div>
         }
@@ -107,9 +94,7 @@
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
             <input type="hidden" name="id" id="punishment-id">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="punishment-save-title"></h4>
             </div>
             <div class="modal-body">
@@ -158,12 +143,7 @@
                     <input class="form-control" id="punishment-match" name="matchId" type="number" min="1">
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -174,9 +154,7 @@
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
             <input type="hidden" name="id" id="punishment-remove-id">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="punishment-remove-title"></h4>
             </div>
             <div class="modal-body">
@@ -199,9 +177,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="punishment-match-title">@L["Choose a match"]</h4>
             </div>
             <div class="modal-body">

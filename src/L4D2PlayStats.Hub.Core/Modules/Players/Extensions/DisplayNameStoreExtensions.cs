@@ -18,4 +18,9 @@ public static class DisplayNameStoreExtensions
     {
         return communityId == null ? name : store.Find(communityId.Value) ?? name;
     }
+
+    public static string NameOrId(this IDisplayNameStore store, long communityId, string? name)
+    {
+        return store.Apply(communityId, name) ?? communityId.ToString();
+    }
 }

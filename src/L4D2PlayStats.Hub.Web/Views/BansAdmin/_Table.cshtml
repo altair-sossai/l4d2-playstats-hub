@@ -11,7 +11,7 @@
     <tbody>
     @foreach (var ban in Model.Bans)
     {
-        var name = DisplayNames.Apply(ban.CommunityId, ban.Name ?? ban.CommunityId.ToString());
+        var name = DisplayNames.NameOrId(ban.CommunityId, ban.Name);
 
         <tr class="@(Model.Ended ? "ban-ended-row" : "ban-row")" data-ban-id="@ban.Id" data-community-id="@ban.CommunityId">
             <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">

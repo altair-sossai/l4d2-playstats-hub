@@ -25,7 +25,7 @@
     var pageTitle = metadata?.Title ?? ViewData["Title"] as string;
     var title = string.IsNullOrEmpty(pageTitle) || pageTitle == site.Name ? site.Name : $"{pageTitle} | {site.Name}";
     var description = metadata?.Description ?? L["Statistics, rankings, players, and matches from the {0} Left 4 Dead 2 server.", site.Name].Value;
-    var siteUrl = string.IsNullOrWhiteSpace(site.PublicUrl) ? $"{Context.Request.Scheme}://{Context.Request.Host}" : site.PublicUrl.TrimEnd('/');
+    var siteUrl = Context.Request.SiteUrl(site);
     var canonical = $"{siteUrl}{ErrorPages.OriginalPath(Context)}";
     var pageImage = !string.IsNullOrWhiteSpace(metadata?.Image) ? metadata.Image : Branding.HasLogo ? AppConsts.LogoUrl : null;
     var image = pageImage == null ? null : Uri.TryCreate(pageImage, UriKind.Absolute, out var imageUri) && (imageUri.Scheme == Uri.UriSchemeHttp || imageUri.Scheme == Uri.UriSchemeHttps) ? pageImage : $"{siteUrl}/{pageImage.TrimStart('/')}";
@@ -203,7 +203,7 @@
                         <a href="@AppConsts.AntiCheatUrl">@L["Anti-Cheat"]</a>
                     </li>
                 }
-                <li class="dropdown @(ViewBag.Players ?? ViewBag.Patent ?? ViewBag.Bans ?? ViewBag.Commands)" id="nav-more" data-own="true">
+                <li class="dropdown @(ViewBag.Players ?? ViewBag.Patent ?? ViewBag.Bans ?? ViewBag.Clips ?? ViewBag.Commands)" id="nav-more" data-own="true">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
                         @L["More"] <span class="caret"></span>
                     </a>
@@ -230,6 +230,15 @@
                                 <a href="@AppConsts.BansUrl">
                                     <img src="~/imgs/menu/bans.svg" alt="" class="img-responsive img-header-icon">
                                     @L["Bans"]
+                                </a>
+                            </li>
+                        }
+                        @if (modules.IsEnabled(HubModule.Clips))
+                        {
+                            <li class="@ViewBag.Clips">
+                                <a href="@AppConsts.ClipsUrl">
+                                    <img src="~/imgs/menu/clips.svg" alt="" class="img-responsive img-header-icon">
+                                    @L["Clips"]
                                 </a>
                             </li>
                         }
@@ -333,6 +342,15 @@
                                     @L["My name"]
                                 </a>
                             </li>
+                            if (modules.IsEnabled(HubModule.Clips))
+                            {
+                                <li>
+                                    <a href="@AppConsts.ClipsMineUrl">
+                                        <img src="~/imgs/menu/clips.svg" alt="@L["My clips"]" title="@L["My clips"]" class="img-responsive img-header-icon">
+                                        @L["My clips"]
+                                    </a>
+                                </li>
+                            }
                             if (modules.IsEnabled(HubModule.StreamChannels))
                             {
                                 <li>
@@ -443,9 +461,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title"></h4>
             </div>
             <div class="modal-body"></div>

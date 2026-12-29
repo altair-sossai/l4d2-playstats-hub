@@ -41,7 +41,7 @@ Every administration page has the same menu on the left, with the page you are o
 |---|---|
 | Site | Overview, Settings, Modules, Administrators, Backup |
 | Game servers | Game servers, Remote commands, Player connections |
-| Moderation | Bans, Ban requests, Punishments, Site chat, Forced names, Streaming channels |
+| Moderation | Bans, Ban requests, Punishments, Site chat, Forced names, Clips, Streaming channels |
 | Ranking | Game modes, Campaigns, Patents, Community ranking |
 | Championships | Championships |
 | Skin shop | Purchases, Prices, Catalog, Shop settings |
@@ -134,6 +134,7 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 | Weapon skin shop | Stars, purchases, gifts and equipped skins. | Ranking | Off | No **Skins** menu item, no stars in the menu bar, no Skins tab on the player page. The game server gets no skins. |
 | Community ranking | Pairwise voting and its ranking. | | Off | No **Community** menu item. |
 | Shared queue | One queue of players for every game server, kept by the site for the `l4d2_shared_queue` plugin. | | Off | The site does not answer the plugin, and each game server keeps a queue of its own. |
+| Clips | [Clips](clips.md) of the live broadcasts, made by the players with `!clip`. | Live server | Off | No **Clips** and **My clips** menu items, no Clips tab on the player page, and the command answers that the clips are not available. |
 | Anti-Cheat | The page with the Anti-Cheat download and instructions, and who must use the Anti-Cheat on the game servers. | | Off | No **Anti-Cheat** menu item and no **Anti-Cheat settings** page. The anti-cheat plugin gets no mode or lists from the site. |
 | Championships | Championships with participants, teams, draft, stages, brackets, dates and results. | | Off | No **Championships** menu item and no **Championships** page in the administration. The game servers follow no rules of a championship, and `l4d2_championship_access` kicks nobody. |
 | Bans | The players banned from the game servers, the bans given in the game, and the alerts of related accounts. | | Off | No **Bans** item in the **More** menu, no warning on the player pages, no import and no alerts. The **Bans** page of the administration stays for what the other modules block. The game servers let everyone in. |
@@ -220,6 +221,9 @@ The keys of the YouTube channel the matches are broadcast to, for the program th
 | Client secret | The client secret of that client. It is never written back to the page: an empty field keeps the saved one. |
 | Refresh token | The refresh token of the channel. It is never written back to the page: an empty field keeps the saved one. |
 | Remove the saved YouTube keys | Clears the three values. |
+| Show a YouTube button on the matches that were broadcast | On by default. The button opens the video where the match starts, in [Last matches](matches.md#the-match-list), on the page of the match and on the page of a player. Only broadcasts made since the site keeps the position of the video have it, and a video removed from YouTube leaves the button without a video. |
+| Seconds shown before the start of the match | How much of the video comes before the start of the match when the button opens it. From 0 to 300, 5 by default. |
+| Adjustment of the position, in seconds | Moves the start of every match and of every [clip](clips.md) in the video, also the ones already made: a positive number when they start too early, a negative one when they start too late. From -60 to 60, 0 by default. |
 
 The client secret and the refresh token are saved encrypted, with the [secrets key](backups-and-updates.md#the-secrets-key). They never leave the site: when the program has to create, rename or end a broadcast, it asks the site, the site asks Google for an access that lasts about one hour, and only that access goes to the program. The site keeps that access in memory and gives the same one until five minutes before it expires, so Google is asked about once an hour; an access is only given with the keys it was asked with, so after the keys change the site asks Google again. Each access given is written to the log of the site with the server and the address that asked, never with the access itself. The programs at the same address can make 60 requests a minute together, whatever the server; past that the site answers `429` with the seconds to wait in `Retry-After`.
 

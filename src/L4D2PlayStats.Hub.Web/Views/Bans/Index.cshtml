@@ -4,15 +4,15 @@
 @{
     var site = await Settings.GetAsync<SiteSettings>();
     var requests = Model.Requests;
-    var tabList = new List<AdminTab> { new(AppConsts.BansBannedTab, L["Banned players"].Value, "ban-circle", Model.Bans.TotalItems) };
+    var tabList = new List<AdminTab> { new(AppConsts.BansBannedTab, L["Banned players"].Value, "ban-circle", Model.Bans.Total) };
 
     if (requests != null)
     {
-        tabList.Add(new AdminTab(AppConsts.BanReportsOpenTab, L["Being voted"].Value, "thumbs-up", requests.Open.TotalItems));
-        tabList.Add(new AdminTab(AppConsts.BanReportsClosedTab, L["Closed requests"].Value, "time", requests.Closed.TotalItems));
+        tabList.Add(new AdminTab(AppConsts.BanReportsOpenTab, L["Being voted"].Value, "thumbs-up", requests.Open.Total));
+        tabList.Add(new AdminTab(AppConsts.BanReportsClosedTab, L["Closed requests"].Value, "time", requests.Closed.Total));
 
         if (requests.SignedIn)
-            tabList.Add(new AdminTab(AppConsts.BanReportsMineTab, L["My requests"].Value, "user", requests.Mine.TotalItems));
+            tabList.Add(new AdminTab(AppConsts.BanReportsMineTab, L["My requests"].Value, "user", requests.Mine.Total));
     }
 
     var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Model.Tab, tabList.Select(tab => tab.Key).ToArray()));

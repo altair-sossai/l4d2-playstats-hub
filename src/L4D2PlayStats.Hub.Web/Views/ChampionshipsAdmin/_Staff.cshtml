@@ -4,7 +4,7 @@
     var championship = Model.Championship;
     var view = Model.Page;
     var tab = AppConsts.ChampionshipAdminStaffTab;
-    var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipStaffPageQuery, Model.Staff.Page);
+    var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipStaffPageQuery, Model.Staff.Number);
     var pagination = PaginationModel.Of(Model.Staff, number => AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipStaffPageQuery, number));
     var full = championship.Staff.Count >= CoreConsts.ChampionshipMaxStaff;
 }
@@ -20,7 +20,7 @@
     <span class="text-muted">@L["{0} of {1}", championship.Staff.Count, CoreConsts.ChampionshipMaxStaff]</span>
 </div>
 
-@if (Model.Staff.TotalItems == 0)
+@if (Model.Staff.Total == 0)
 {
     <div class="admin-list">
         <div class="admin-empty">@L["No one in the staff yet."]</div>

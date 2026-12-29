@@ -14,5 +14,6 @@ public enum HubModule
     BanRequests,
     ServerAdministrators,
     StreamChannels,
-    Queue
+    Queue,
+    Clips
 }

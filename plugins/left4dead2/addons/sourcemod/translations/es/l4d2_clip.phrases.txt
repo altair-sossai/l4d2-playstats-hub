@@ -1,0 +1,39 @@
+"Phrases"
+{
+    "Tag"
+    {
+        "es"    "[{green}Clip{default}]"
+    }
+    "Created"
+    {
+        "es"    "Momento guardado: {olive}{1}{default} s antes y {olive}{2}{default} s después. El video se abre en un momento, cuando la transmisión llegue aquí."
+    }
+    "Address"
+    {
+        "es"    "Míralo, descríbelo y elige quién lo ve: {olive}{1}"
+    }
+    "NoBroadcast"
+    {
+        "es"    "Esta partida no está en vivo en YouTube ahora, así que no hay video para el clip."
+    }
+    "Cooldown"
+    {
+        "es"    "Espera {olive}{1}{default} s para hacer otro clip."
+    }
+    "LimitReached"
+    {
+        "es"    "Ya hiciste los {olive}{1}{default} clips de una partida."
+    }
+    "SpectatorsNotAllowed"
+    {
+        "es"    "Solo quien está jugando puede hacer clips."
+    }
+    "Unavailable"
+    {
+        "es"    "Los clips no están disponibles en este servidor."
+    }
+    "Failed"
+    {
+        "es"    "El clip no se guardó: el sitio no respondió. Inténtalo de nuevo."
+    }
+}

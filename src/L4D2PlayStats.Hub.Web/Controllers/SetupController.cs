@@ -5,6 +5,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Authentication;
@@ -175,7 +176,7 @@ public class SetupController(
         {
             Status = await adminViewService.StatusAsync(server, cancellationToken),
             Token = TempData[AppConsts.TokenTempData] as string,
-            SiteUrl = adminViewService.SiteUrl(Request, site),
+            SiteUrl = Request.SiteUrl(site),
             Wizard = true
         };
     }

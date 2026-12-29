@@ -39,6 +39,9 @@
 
     moderation.Add((AppConsts.ForcedNamesUrl, L["Forced names"].Value, L["Forced names"].Value, "tag"));
 
+    if (modules.IsEnabled(HubModule.Clips))
+        moderation.Add((AppConsts.ClipsAdminUrl, L["Clips"].Value, L["Clips"].Value, "film"));
+
     if (modules.IsEnabled(HubModule.StreamChannels))
         moderation.Add((AppConsts.StreamChannelsAdminUrl, L["Streaming channels"].Value, L["Streaming channels"].Value, "facetime-video"));
 

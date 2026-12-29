@@ -2,7 +2,7 @@
 @{
     var pagination = PaginationModel.Of(Model.Rows, number => BanReportUrls.Page(Model.Tab, number));
 }
-@if (Model.Rows.TotalItems == 0)
+@if (Model.Rows.Total == 0)
 {
     <div class="admin-empty">@Model.Empty</div>
 }

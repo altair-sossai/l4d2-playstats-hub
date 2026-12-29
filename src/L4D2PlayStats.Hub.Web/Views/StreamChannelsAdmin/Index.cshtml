@@ -4,7 +4,7 @@
     var tabs = new AdminTabsModel(
     [
         new AdminTab(AppConsts.StreamChannelsRequestsTab, L["Requests"].Value, "inbox", Model.Waiting),
-        new AdminTab(AppConsts.StreamChannelsListTab, L["Channels"].Value, "facetime-video", Model.Channels.TotalItems)
+        new AdminTab(AppConsts.StreamChannelsListTab, L["Channels"].Value, "facetime-video", Model.Channels.Total)
     ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.StreamChannelsRequestsTab, AppConsts.StreamChannelsListTab));
 }
 
@@ -25,27 +25,14 @@
 </p>
 
 <div class="admin-toolbar">
-    <form method="get" class="admin-filters" action="@AppConsts.StreamChannelsAdminUrl">
-        <div class="input-group admin-search">
-            <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or channel"]" aria-label="@L["Name, Steam ID or channel"]">
-            <span class="input-group-btn">
-                <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
-                    <span class="glyphicon glyphicon-search"></span>
-                </button>
-            </span>
-        </div>
-        @if (!string.IsNullOrEmpty(Model.Search))
-        {
-            <a class="btn btn-link" href="@AppConsts.StreamChannelsAdminUrl">@L["Clear filters"]</a>
-        }
-    </form>
+    @await Html.PartialAsync("_SearchForm", new SearchFormModel(AppConsts.StreamChannelsAdminUrl, Model.Search, L["Name, Steam ID or channel"].Value))
 </div>
 
 @await Html.PartialAsync("_AdminTabs", tabs)
 
 <div class="tab-content">
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.StreamChannelsRequestsTab)" id="@AdminTabs.PaneId(AppConsts.StreamChannelsRequestsTab)">
-        @if (Model.Requests.TotalItems == 0)
+        @if (Model.Requests.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No request is waiting."] : L["No request matches the search."])</div>
         }
@@ -57,7 +44,7 @@
     </div>
 
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.StreamChannelsListTab)" id="@AdminTabs.PaneId(AppConsts.StreamChannelsListTab)">
-        @if (Model.Channels.TotalItems == 0)
+        @if (Model.Channels.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No channel yet."] : L["No channel matches the search."])</div>
         }

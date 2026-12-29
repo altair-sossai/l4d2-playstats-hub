@@ -7,7 +7,7 @@
     var pagination = PaginationModel.Of(Model.Servers, number => AdminListUrls.TabPage(AppConsts.AdminServersUrl, AppConsts.ServersListTab, AppConsts.AdminPageQuery, number));
     var tabs = new AdminTabsModel(
     [
-        new AdminTab(AppConsts.ServersListTab, L["Game servers"].Value, "hdd", Model.Servers.TotalItems),
+        new AdminTab(AppConsts.ServersListTab, L["Game servers"].Value, "hdd", Model.Servers.Total),
         new AdminTab(AppConsts.ServersLiveTab, L["Live server page"].Value, "time")
     ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ServersListTab, AppConsts.ServersLiveTab));
 }
@@ -33,7 +33,7 @@
             </div>
         </div>
 
-        @if (Model.Servers.TotalItems == 0)
+        @if (Model.Servers.Total == 0)
         {
             <div class="admin-list">
                 <div class="admin-empty">@L["No game server yet."]</div>
@@ -135,9 +135,7 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="/admin/servers" data-confirm="@L["Add this game server? It gets a token to send its statistics to the site."]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="server-add-title">@L["Add a game server"]</h4>
             </div>
             <div class="modal-body">
@@ -159,12 +157,7 @@
                 </div>
                 <p class="help-block" style="margin: 10px 0 0">@L["After saving, the page of the new server shows its token once, with the instructions to connect it."]</p>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>

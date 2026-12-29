@@ -1,0 +1,9 @@
+@model SettingsViewModel
+<label for="Site_TimeZone">@L["Time zone"] @FieldHelp.More(L["The clock of the site: the dates on the pages and the start and end of each season."], L["Time zone"], L["Every date and time on the site is shown in this time zone. It also decides the day used by the vote limits of the community ranking and the moment each season starts and ends: a season that ends on 31 December ends at midnight in this time zone.\nChoose the time zone of your community from the list, such as America/Sao_Paulo or Europe/Lisbon. A name the server does not recognize is not saved, and the previous time zone stays."])</label>
+<input class="form-control" id="Site_TimeZone" name="Site.TimeZone" value="@Model.Site.TimeZone" list="timezones">
+<datalist id="timezones">
+    @foreach (var zone in Model.TimeZones)
+    {
+        <option value="@zone"></option>
+    }
+</datalist>

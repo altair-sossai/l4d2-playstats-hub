@@ -1,0 +1,170 @@
+.clip-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.clip-card {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid rgba(128, 128, 128, .3);
+    border-radius: 5px;
+    color: inherit;
+}
+
+    .clip-card:hover,
+    .clip-card:focus {
+        border-color: rgba(128, 128, 128, .7);
+        color: inherit;
+        text-decoration: none;
+    }
+
+.clip-card-image {
+    position: relative;
+    flex: 0 0 96px;
+    align-self: flex-start;
+}
+
+    .clip-card-image > img {
+        width: 100%;
+        border-radius: 4px;
+    }
+
+    .clip-card-image > .glyphicon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        font-size: 30px;
+        opacity: .85;
+        text-shadow: 0 0 8px rgba(0, 0, 0, .8);
+    }
+
+.clip-card-length {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    padding: 0 5px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, .75);
+    color: #fff;
+    font-size: 11px;
+}
+
+.clip-card-body {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .clip-card-body > strong,
+    .clip-card-body > small {
+        display: block;
+    }
+
+    .clip-card-body > strong {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+.clip-card-author {
+    display: block;
+    margin: 5px 0;
+}
+
+    .clip-card-author > img {
+        width: 20px;
+        border-radius: 5px;
+    }
+
+.clip-title {
+    overflow-wrap: anywhere;
+}
+
+.clip-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+    .clip-author > img {
+        width: 48px;
+        border-radius: 5px;
+    }
+
+    .clip-author > .label {
+        margin-left: auto;
+    }
+
+.clip-player {
+    overflow: hidden;
+}
+
+    .clip-player iframe {
+        display: block;
+        width: min(100%, max(320px, calc((100vh - 230px) * 16 / 9)));
+        height: auto;
+        margin: 0 auto;
+        border: 0;
+        aspect-ratio: 16 / 9;
+        background: #000;
+    }
+
+.clip-message {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.clip-player-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.clip-share {
+    margin-left: auto;
+}
+
+.clip-icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: -4px;
+}
+
+.clip-facts th {
+    width: 35%;
+    white-space: nowrap;
+}
+
+.clip-players > * {
+    display: inline-block;
+    margin-right: 12px;
+}
+
+.clip-feed {
+    max-height: 420px;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+.clip-offset {
+    display: inline-block;
+    min-width: 44px;
+}
+
+.clip-admin-subject {
+    overflow-wrap: anywhere;
+}
+
+.clip-decision {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(128, 128, 128, .25);
+}

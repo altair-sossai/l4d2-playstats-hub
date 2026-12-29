@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services;
@@ -10,7 +11,7 @@ public class ChampionshipDraftBoardModel
 
     public required ChampionshipPageModel Page { get; init; }
     public ChampionshipTeam? Team { get; init; }
-    public required PagedListModel<long> Free { get; init; }
+    public required Page<long> Free { get; init; }
     public required Func<int, string> FreePageUrl { get; init; }
     public string? PickUrl { get; init; }
 
@@ -22,7 +23,7 @@ public class ChampionshipDraftBoardModel
         {
             Page = page,
             Team = team,
-            Free = new PagedListModel<long>(free, freePage, AppConsts.ChampionshipFreePageSize),
+            Free = Page<long>.Of(free, freePage, AppConsts.ChampionshipFreePageSize),
             FreePageUrl = freePageUrl,
             PickUrl = pickUrl
         };

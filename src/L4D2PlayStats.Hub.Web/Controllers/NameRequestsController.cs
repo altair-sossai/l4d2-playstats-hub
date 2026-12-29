@@ -24,24 +24,18 @@ public class NameRequestsController(INameRequestService nameRequestService, IPla
         var requests = await nameRequestService.PageAsync(me, page, AppConsts.NameRequestsPageSize, cancellationToken);
         var name = await playerNameService.KnownNameAsync(me, cancellationToken) ?? currentUser.Name ?? me.ToString();
 
-        return View(new NameRequestsModel(new PagedListModel<NameRequest>(requests), name, await nameRequestService.IsPendingAsync(me, cancellationToken), await siteClock.ZoneAsync(cancellationToken)));
+        return View(new NameRequestsModel(requests, name, await nameRequestService.IsPendingAsync(me, cancellationToken), await siteClock.ZoneAsync(cancellationToken)));
     }
 
     [HttpPost("")]
-    public async Task<IActionResult> Ask(string? name, CancellationToken cancellationToken)
+    public Task<IActionResult> Ask(string? name, CancellationToken cancellationToken)
     {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<NameRequestException>(() => nameRequestService.AskAsync(me, name, cancellationToken), () => Redirect(AppConsts.NameRequestsUrl));
+        return RunSignedInAsync<NameRequestException>(currentUser, me => nameRequestService.AskAsync(me, name, cancellationToken), () => Redirect(AppConsts.NameRequestsUrl));
     }
 
     [HttpPost("{requestId:int}/cancel")]
-    public async Task<IActionResult> Cancel(int requestId, string? returnUrl, CancellationToken cancellationToken)
+    public Task<IActionResult> Cancel(int requestId, string? returnUrl, CancellationToken cancellationToken)
     {
-        if (currentUser.CommunityId is not { } me)
-            return Challenge();
-
-        return await RunAsync<NameRequestException>(() => nameRequestService.CancelAsync(requestId, me, cancellationToken), () => Back(returnUrl, AppConsts.NameRequestsUrl));
+        return RunSignedInAsync<NameRequestException>(currentUser, me => nameRequestService.CancelAsync(requestId, me, cancellationToken), () => Back(returnUrl, AppConsts.NameRequestsUrl));
     }
 }

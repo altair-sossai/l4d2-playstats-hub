@@ -10,9 +10,7 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/stages" data-confirm="@L["Add this stage at the end of the championship?"]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="stage-add-title">@L["Add a stage"]</h4>
             </div>
             <div class="modal-body">
@@ -33,12 +31,7 @@
                 </div>
                 <p class="help-block" style="margin: 10px 0 0">@L["The stage is added at the end. A knockout stage must be the last one. Set its format with Edit."]</p>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -55,9 +48,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/stages/@stage.Id" data-confirm="@L["Save the changes to this stage?"]">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="stage-edit-title-@stage.Id">@L["Edit the stage"]</h4>
                 </div>
                 <div class="modal-body">
@@ -206,12 +197,7 @@
                         </label>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-primary">
-                        <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                    </button>
-                </div>
+                @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
             </form>
         </div>
     </div>
@@ -222,9 +208,7 @@
             <div class="modal-dialog" role="document">
                 <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/stages/@stage.Id/generate" data-confirm="@L["Build this stage? Its groups and series are created and the championship is put in progress."]">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="stage-build-title-@stage.Id">@L["Build the stage {0}", stage.Name]</h4>
                     </div>
                     <div class="modal-body">
@@ -264,9 +248,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="stage-penalties-title-@stage.Id">@L["Penalty points of {0}", stage.Name]</h4>
                     </div>
                     <div class="modal-body">

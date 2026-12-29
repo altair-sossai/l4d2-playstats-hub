@@ -48,9 +48,9 @@ public class BansAdminController(
 
         return View(new BansAdminModel
         {
-            Active = new PagedListModel<Ban>(active),
-            Ended = new PagedListModel<Ban>(ended),
-            Alerts = new PagedListModel<BanAlertEntry>(alerts),
+            Active = active,
+            Ended = ended,
+            Alerts = alerts,
             ActiveCount = await banService.CountAsync(new BanListQuery(PlayerSearch.Of(null), BanListFilter.Active), cancellationToken),
             Available = available,
             Scope = scope,

@@ -14,7 +14,6 @@
 #define COMMANDS_DEFAULT_PATH "/commands"
 #define INGAME_PATH_LENGTH 128
 #define INGAME_URL_LENGTH 384
-#define SCHEME_SEPARATOR "://"
 #define STEAM_ID_LENGTH 32
 #define TITLE_LENGTH 64
 #define HINT_INTERVAL 200.0
@@ -107,7 +106,7 @@ Action DisplayRankingUrlTick(Handle timer)
         return Plugin_Continue;
 
     char site[PLAYSTATS_HUB_URL_LENGTH];
-    if (GetSiteAddress(site, sizeof(site)))
+    if (PlayStatsHub_GetChatAddress(site, sizeof(site)))
         CPrintToChatAll("%t", "RankingWebsite", site);
 
     CPrintToChatAll("%t", "RankingCommandHint");
@@ -191,20 +190,6 @@ bool GetInGameBase(char[] base, int maxlength)
         return true;
 
     return PlayStatsHub_GetUrl(base, maxlength);
-}
-
-bool GetSiteAddress(char[] site, int maxlength)
-{
-    char url[PLAYSTATS_HUB_URL_LENGTH];
-    if (!PlayStatsHub_GetPublicUrl(url, sizeof(url)))
-        return false;
-
-    int scheme = StrContains(url, SCHEME_SEPARATOR);
-    int start = scheme == -1 ? 0 : scheme + strlen(SCHEME_SEPARATOR);
-
-    strcopy(site, maxlength, url[start]);
-
-    return site[0] != '\0';
 }
 
 bool IsNewGame()

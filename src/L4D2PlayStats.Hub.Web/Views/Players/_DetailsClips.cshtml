@@ -1,0 +1,13 @@
+@model PlayerClipsModel
+@if (Model.Total == 0)
+{
+    <p class="text-muted">@L["You have no clip yet. Write !clip in the chat of the game while the match is live on YouTube."]</p>
+}
+else
+{
+    @await Html.PartialAsync("_ClipCards", new ClipCardsModel(Model.Clips, Model.TimeZone, Model.Mine))
+    @if (Model.HasMore || Model.Mine)
+    {
+        <a class="btn btn-default btn-sm" href="@Model.Url">@(Model.Mine ? L["My clips"] : L["All the clips"])</a>
+    }
+}

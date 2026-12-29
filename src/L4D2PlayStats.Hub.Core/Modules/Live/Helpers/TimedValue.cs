@@ -6,6 +6,8 @@ public class TimedValue<T>(IClock clock, Func<TimeSpan> delay, TimeSpan expireIn
 {
     private readonly Lock _lock = new();
     private readonly Queue<(DateTime PublishAt, T Value)> _pending = new();
+    private T _latest = default!;
+    private DateTime? _latestAt;
     private DateTime? _publishedAt;
     private T _value = default!;
 
@@ -26,10 +28,23 @@ public class TimedValue<T>(IClock clock, Func<TimeSpan> delay, TimeSpan expireIn
         }
     }
 
+    public T Latest
+    {
+        get
+        {
+            lock (_lock)
+            {
+                return _latestAt == null || clock.UtcNow >= _latestAt.Value + expireIn ? initialValue : _latest;
+            }
+        }
+    }
+
     public void Set(T value)
     {
         lock (_lock)
         {
+            _latest = value;
+            _latestAt = clock.UtcNow;
             _pending.Enqueue((clock.UtcNow + delay(), value));
 
             Publish();

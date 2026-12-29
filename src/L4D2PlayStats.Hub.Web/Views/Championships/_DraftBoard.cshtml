@@ -145,8 +145,8 @@
             </div>
         </div>
         <div class="draft-col-free @(captainMode ? "col-md-5" : "col-md-4")">
-            <h4 class="championship-section-title">@L["Players without a team"] <span class="badge">@free.TotalItems</span></h4>
-            @if (free.TotalItems == 0)
+            <h4 class="championship-section-title">@L["Players without a team"] <span class="badge">@free.Total</span></h4>
+            @if (free.Total == 0)
             {
                 <div class="admin-list">
                     <div class="admin-empty">@L["Every player is in a team."]</div>

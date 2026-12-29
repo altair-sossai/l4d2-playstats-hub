@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.OutputCaching;
 
 namespace L4D2PlayStats.Hub.Web.Controllers;
 
-public class PlayersController(IPlayerViewService playerViewService, IPlayerCommunityService playerCommunityService, ISettingsService settingsService) : Controller
+public class PlayersController(IPlayerViewService playerViewService, IPlayerCommunityService playerCommunityService, IClipViewService clipViewService, ISettingsService settingsService) : Controller
 {
     [RequireModule(HubModule.Ranking)]
     [HttpGet("/players")]
@@ -54,6 +54,7 @@ public class PlayersController(IPlayerViewService playerViewService, IPlayerComm
             return await PlayerNotFoundAsync(selected, communityId, cancellationToken);
 
         model.Community = await playerCommunityService.BuildAsync(communityId, compareWith, cancellationToken);
+        model.Clips = compareWith == null ? await clipViewService.PlayerAsync(communityId, cancellationToken) : null;
 
         return View(model);
     }
@@ -63,6 +64,7 @@ public class PlayersController(IPlayerViewService playerViewService, IPlayerComm
         var model = await playerViewService.NotFoundAsync(period, communityId, cancellationToken);
 
         model.Community = await playerCommunityService.BuildAsync(communityId, null, cancellationToken);
+        model.Clips = await clipViewService.PlayerAsync(communityId, cancellationToken);
 
         return View(AppConsts.PlayerNotFoundView, model);
     }

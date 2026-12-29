@@ -1,3 +1,5 @@
+using L4D2PlayStats.Hub.Core.Modules.Broadcasts.Models;
+using L4D2PlayStats.Hub.Core.Modules.Broadcasts.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
@@ -11,7 +13,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers.Api;
 
 [BroadcastProgramAuthorize]
 [EnableRateLimiting(AppConsts.BroadcastApiPolicy)]
-public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient, IGameServerPresence presence, ILogger<BroadcastProgramApiController> logger) : ApiControllerBase
+public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient, IGameServerPresence presence, IBroadcastService broadcastService, ILogger<BroadcastProgramApiController> logger) : ApiControllerBase
 {
     [HttpGet(AppConsts.BroadcastSettingsApiRoute)]
     public IActionResult Settings()
@@ -54,8 +56,13 @@ public class BroadcastProgramApiController(YouTubeTokenClient youTubeTokenClient
         var server = HttpContext.GameServer();
 
         // A private broadcast plays for nobody on the site, so its video is not kept.
-        if (server.BroadcastPrivacy != BroadcastPrivacy.Private)
-            presence.BroadcastOnAir(server.Id, command.VideoId!);
+        if (server.BroadcastPrivacy == BroadcastPrivacy.Private)
+            return NoContent();
+
+        presence.BroadcastOnAir(server.Id, command.VideoId!);
+
+        if (command is { CapturedAt: { } capturedAt, PositionInSeconds: { } position })
+            await broadcastService.RecordAsync(server, command.VideoId!, new BroadcastPosition(capturedAt.UtcDateTime, position), cancellationToken);
 
         return NoContent();
     }

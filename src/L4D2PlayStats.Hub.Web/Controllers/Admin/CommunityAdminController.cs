@@ -42,7 +42,7 @@ public class CommunityAdminController(
         var model = new CommunityAdminViewModel
         {
             Settings = await settingsService.GetAsync<CommunityRankingSettings>(cancellationToken),
-            Voters = new PagedListModel<CommunityVoter>(await communityRankingService.VotersAsync(page, size, cancellationToken)),
+            Voters = await communityRankingService.VotersAsync(page, size, cancellationToken),
             Blocked = await banService.CountAsync(new BanListQuery(PlayerSearch.Of(null), BanListFilter.Active, BanScopes.CommunityVotes), cancellationToken),
             Tab = CommunityAdminUrls.Tab(tab, page),
             Votes = await dbContext.Set<CommunityVote>().CountAsync(cancellationToken),

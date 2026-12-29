@@ -1,10 +1,11 @@
+using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Skins;
 
 namespace L4D2PlayStats.Hub.Web.Models.Skins;
 
 public class SkinPurchasesAdminModel
 {
-    public required PagedListModel<SkinPurchaseRowModel> Purchases { get; init; }
+    public required Page<SkinPurchaseRowModel> Purchases { get; init; }
     public string? Query { get; init; }
     public string? Player { get; init; }
     public string? PlayerName { get; init; }

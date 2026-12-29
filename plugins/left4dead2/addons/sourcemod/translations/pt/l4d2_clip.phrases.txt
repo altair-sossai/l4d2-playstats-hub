@@ -1,0 +1,39 @@
+"Phrases"
+{
+    "Tag"
+    {
+        "pt"    "[{green}Clipe{default}]"
+    }
+    "Created"
+    {
+        "pt"    "Momento salvo: {olive}{1}{default} s antes e {olive}{2}{default} s depois. O vídeo abre em instantes, quando a transmissão chegar aqui."
+    }
+    "Address"
+    {
+        "pt"    "Assista, descreva e escolha quem vê: {olive}{1}"
+    }
+    "NoBroadcast"
+    {
+        "pt"    "Esta partida não está ao vivo no YouTube agora, então não há vídeo para o clipe."
+    }
+    "Cooldown"
+    {
+        "pt"    "Espere {olive}{1}{default} s para fazer outro clipe."
+    }
+    "LimitReached"
+    {
+        "pt"    "Você já fez os {olive}{1}{default} clipes de uma partida."
+    }
+    "SpectatorsNotAllowed"
+    {
+        "pt"    "Só quem está jogando pode fazer clipes."
+    }
+    "Unavailable"
+    {
+        "pt"    "Os clipes não estão disponíveis neste servidor."
+    }
+    "Failed"
+    {
+        "pt"    "O clipe não foi salvo: o site não respondeu. Tente de novo."
+    }
+}

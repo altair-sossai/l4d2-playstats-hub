@@ -71,7 +71,7 @@
     </div>
 </div>
 
-@if (Model.Administrators.TotalItems == 0)
+@if (Model.Administrators.Total == 0)
 {
     <div class="admin-empty">@L["No administrator has this access."]</div>
 }
@@ -172,9 +172,7 @@ else
         <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.AdminAdministratorsUrl" data-confirm="@L["Save this administrator? An administrator of the site gets access to the whole administration area, and the game servers apply the flags at once."]">
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="admin-edit-title" data-add="@L["Add an administrator"]" data-edit="@L["Edit the administrator"]">@L["Add an administrator"]</h4>
             </div>
             <div class="modal-body">
@@ -250,12 +248,7 @@ else
                     </div>
                 </fieldset>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -264,21 +257,14 @@ else
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.AdminAdministratorsUrl/import" data-confirm="@L["Import the administrators of this file? They become administrators of the game servers with the flags and the immunity of the file."]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="admin-import-title">@L["Import from admins_simple.ini"]</h4>
             </div>
             <div class="modal-body">
                 <p>@L["Paste the contents of the addons/sourcemod/configs/admins_simple.ini file of a game server. Each line with a Steam ID becomes an administrator of the game servers with its flags and immunity, and the comment above the line gives the name. Groups (@name), IP addresses, names and passwords are left out. The access to the site does not change."]</p>
                 <textarea class="form-control admin-mono" name="text" rows="10" required placeholder="// Player&#10;&quot;STEAM_0:1:12345678&quot; &quot;99:z&quot;"></textarea>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-import"></span> @L["Import"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Import"].Value, "import", "btn-primary"))
         </form>
     </div>
 </div>

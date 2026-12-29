@@ -1,11 +1,12 @@
+using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Skins;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Enums;
 
 namespace L4D2PlayStats.Hub.Web.Models.Skins;
 
-public class SkinPricesAdminModel(PagedListModel<Skin> skins, IReadOnlyCollection<Skin> allSkins, IReadOnlyList<string> weapons, string? assetsUrl, string? query, SkinRarity? rarity, string? weapon, int customPrices)
+public class SkinPricesAdminModel(Page<Skin> skins, IReadOnlyCollection<Skin> allSkins, IReadOnlyList<string> weapons, string? assetsUrl, string? query, SkinRarity? rarity, string? weapon, int customPrices)
 {
-    public PagedListModel<Skin> Skins { get; } = skins;
+    public Page<Skin> Skins { get; } = skins;
     public IReadOnlyCollection<Skin> AllSkins { get; } = allSkins;
     public IReadOnlyList<string> Weapons { get; } = weapons;
     public string? AssetsUrl { get; } = assetsUrl;

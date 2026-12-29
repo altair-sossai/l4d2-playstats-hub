@@ -5,7 +5,7 @@
     var view = Model.Page;
     var built = view.Stages.Where(stage => stage.Generated).ToList();
     var campaigns = view.AdminCampaigns;
-    var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Page));
+    var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Number));
     var championshipServer = Model.ServerName(Model.Championship.ServerId);
 }
 
@@ -13,9 +13,7 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/deadlines" data-confirm="@L["Save the deadline of this round? Every series of the round shows it."]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="games-deadline-title">@L["Deadline of a round"]</h4>
             </div>
             <div class="modal-body">
@@ -41,12 +39,7 @@
                 </div>
                 <p class="help-block" style="margin-bottom: 0">@L["Leave the date empty to remove the deadline. Times in the time zone of the site: {0}.", view.TimeZone.Id]</p>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -55,9 +48,7 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/campaigns" data-confirm="@L["Change the campaigns of this stage? Only the games not played yet change."]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="games-campaigns-title">@L["Campaigns of a stage"]</h4>
             </div>
             <div class="modal-body">
@@ -78,12 +69,7 @@
                     <label><input type="radio" name="campaigns" value="@AppConsts.ChampionshipClearCampaigns"> @L["Clear the campaigns"]</label>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -100,9 +86,7 @@
                 <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id" id="series-form-@series.Id" data-confirm="@L["Save the changes to this series? A walkover finishes the series and cancels the games not played."]">
                     <input type="hidden" name="returnUrl" value="@returnUrl">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="series-edit-title-@series.Id">@teamA × @teamB</h4>
                     </div>
                     <div class="modal-body">
@@ -196,12 +180,7 @@
                             </table>
                         }
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-primary">
-                            <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                        </button>
-                    </div>
+                    @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
                 </form>
                 @foreach (var proposal in series.Proposals)
                 {
@@ -220,9 +199,7 @@
             <input type="hidden" name="returnUrl" value="@returnUrl">
             <input type="hidden" id="game-original-campaign" name="originalCampaignId" value="">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="game-edit-title"></h4>
             </div>
             <div class="modal-body">
@@ -291,12 +268,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>

@@ -13,7 +13,7 @@
     @foreach (var row in Model.Rows.Items)
     {
         var channel = row.Channel;
-        var name = DisplayNames.Apply(channel.CommunityId, row.Name ?? channel.CommunityId.ToString());
+        var name = DisplayNames.NameOrId(channel.CommunityId, row.Name);
         var status = channel.Status();
         var subject = channel.Subject();
         var template = $"stream-{Model.Key}-{channel.Id}";

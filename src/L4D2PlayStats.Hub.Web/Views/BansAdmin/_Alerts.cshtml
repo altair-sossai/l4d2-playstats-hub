@@ -11,8 +11,8 @@
     <tbody>
     @foreach (var entry in Model.Alerts.Items)
     {
-        var name = DisplayNames.Apply(entry.Alert.CommunityId, entry.Name ?? entry.Alert.CommunityId.ToString());
-        var bannedName = DisplayNames.Apply(entry.Ban.CommunityId, entry.Ban.Name ?? entry.Ban.CommunityId.ToString());
+        var name = DisplayNames.NameOrId(entry.Alert.CommunityId, entry.Name);
+        var bannedName = DisplayNames.NameOrId(entry.Ban.CommunityId, entry.Ban.Name);
         var ends = entry.Ban.EndsAtUtc == null ? L["Banned permanently"].Value : L["Banned until {0}", Display.DateTime(entry.Ban.EndsAtUtc.Value, Model.TimeZone)].Value;
         var found = Display.DateTime(entry.Alert.CreatedAtUtc, Model.TimeZone);
         var rows = new List<DetailsRow>

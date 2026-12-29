@@ -33,7 +33,7 @@
 
 @await Html.PartialAsync("_RankingModals", Model)
 
-@if (Model.Players.TotalItems == 0)
+@if (Model.Players.Total == 0)
 {
     <div class="jumbotron text-center" style="margin-top: 20px">
         <p>@L["Nobody has enough comparisons to be listed yet."]</p>
@@ -78,21 +78,7 @@ else
 
             <tr class="hover @(CurrentUser.ItIsMe(player.CommunityId) ? "it-is-me" : string.Empty)" data-player="@player.CommunityId" data-name="@player.Name" data-position="@player.Position" data-rating="@CommunityDisplay.RatingWithMargin(player.Rating, player.Deviation)" data-comparisons="@player.Comparisons" data-wins="@player.Wins" data-draws="@player.Draws" data-losses="@player.Losses" data-patent="@row.Patent?.FullName" data-profile="@PlayerUrls.Details(player.CommunityId)">
                 <td class="text-center vertical-align-middle">
-                    @switch (player.Position)
-                    {
-                        case 1:
-                            <img src="~/imgs/first-place.png" alt="@L["First place"]" title="@L["First place"]" class="place" data-toggle="tooltip" data-placement="top"/>
-                            break;
-                        case 2:
-                            <img src="~/imgs/second-place.png" alt="@L["Second place"]" title="@L["Second place"]" class="place" data-toggle="tooltip" data-placement="top"/>
-                            break;
-                        case 3:
-                            <img src="~/imgs/third-place.png" alt="@L["Third place"]" title="@L["Third place"]" class="place" data-toggle="tooltip" data-placement="top"/>
-                            break;
-                        default:
-                            @($"#{player.Position:N0}")
-                            break;
-                    }
+                    @await Html.PartialAsync("_RankingPosition", player.Position)
                 </td>
                 @if (row.Patent != null)
                 {

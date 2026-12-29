@@ -134,7 +134,7 @@ public class CommandCatalogTests
         var catalog = factory.Services.GetRequiredService<ICommandCatalog>();
         var english = new CultureInfo("en-US");
         var all = catalog.All(english);
-        var everything = catalog.Sections(english, new ModuleSettings { Ranking = true, SkinShop = true, CommunityRanking = true, AntiCheat = true });
+        var everything = catalog.Sections(english, new ModuleSettings { Ranking = true, SkinShop = true, CommunityRanking = true, Clips = true, AntiCheat = true });
         var nothing = catalog.Sections(english, new ModuleSettings { Ranking = false, LiveServer = false });
         var ids = nothing.SelectMany(section => section.Commands.Select(command => command.Id)).ToHashSet();
 
@@ -145,6 +145,7 @@ public class CommandCatalogTests
         Assert.DoesNotContain("admin-rmix", ids);
         Assert.DoesNotContain("site-ranking", ids);
         Assert.DoesNotContain("site-skins", ids);
+        Assert.DoesNotContain("site-clip", ids);
         Assert.DoesNotContain("admin-skins", ids);
         Assert.DoesNotContain("admin-anticheat", ids);
         Assert.Contains("mix-vote", ids);

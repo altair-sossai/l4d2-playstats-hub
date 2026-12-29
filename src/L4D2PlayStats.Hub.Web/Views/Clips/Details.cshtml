@@ -1,0 +1,203 @@
+@model ClipPageModel
+@inject ICampaignImageService CampaignImages
+@inject ISettingsService Settings
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var clip = Model.Clip;
+    var cut = Model.Cut;
+    var name = DisplayNames.NameOrId(clip.CommunityId, clip.Name);
+    var title = L["Clip by {0}", name].Value;
+    var site = await Settings.GetAsync<SiteSettings>();
+    var siteUrl = Context.Request.SiteUrl(site);
+    var teams = new[] { (LiveTeam.Survivor, L["Survivors"].Value), (LiveTeam.Infected, L["Infecteds"].Value), (LiveTeam.Spectator, L["Spectators"].Value) };
+
+    ViewData["PageMetadata"] = new PageMetadata
+    {
+        Title = title,
+        Description = clip.Description ?? clip.Place,
+        Image = CampaignImages.Url(clip.Campaign),
+        ImageAlt = clip.Place,
+        NoIndex = !clip.Published
+    };
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
+}
+
+@section Scripts {
+    <script type="application/json" id="clips-details-config">{ "values": { "videoId": @Json.Serialize(cut?.VideoId), "moment": @Json.Serialize(cut?.Moment), "secondsBefore": @Json.Serialize(clip.SecondsBefore), "secondsAfter": @Json.Serialize(clip.SecondsAfter), "readyInSeconds": @Json.Serialize(Model.ReadyInSeconds), "prepareIntervalInSeconds": @Json.Serialize(AppConsts.ClipPrepareIntervalInSeconds), "youTubePlayerApiUrl": @Json.Serialize(AppConsts.YouTubePlayerApiUrl), "requestTimeoutInMilliseconds": @Json.Serialize(AppConsts.YouTubePlayerApiTimeoutInMilliseconds), "checkInMilliseconds": @Json.Serialize(AppConsts.ClipPlayerCheckInMilliseconds), "seekToleranceInSeconds": @Json.Serialize(AppConsts.ClipSeekToleranceInSeconds) } }</script>
+    <script src="~/js/pages/clips-details.js" asp-append-version="true"></script>
+}
+
+<div class="admin-header">
+    <h3 class="clip-title">@(clip.Description ?? title)</h3>
+</div>
+
+<div class="clip-author">
+    <img src="@AppConsts.AvatarUrl@clip.CommunityId" alt="@name" onerror="imgOnError(this)"/>
+    <div>
+        <a href="@PlayerUrls.Details(clip.CommunityId)"><strong>@name</strong></a><br/>
+        <small class="text-muted">@Display.DateTime(clip.MomentAtUtc, Model.TimeZone) · @clip.Broadcast.ServerName</small>
+    </div>
+    @if (Model.Mine)
+    {
+        @await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only you"].Value))
+    }
+</div>
+
+<div class="panel panel-default clip-player">
+    @if (cut == null)
+    {
+        <div class="clip-message">@L["The moment is not in the video of the broadcast."]</div>
+    }
+    else
+    {
+        <div class="clip-message @(Model.Ready ? "hidden" : null)" id="clip-waiting">
+            <span class="glyphicon glyphicon-time"></span>
+            @L["The broadcast is behind the match. The video of the clip opens here in a moment, with no need to reload the page."]
+        </div>
+        <div id="clip-video"></div>
+        <div class="clip-message hidden" id="clip-unavailable">@L["YouTube does not play this video here: it may have been removed. What happened in the moment stays below."]</div>
+        <div class="panel-footer clip-player-footer @(Model.Ready ? null : "hidden")" id="clip-footer">
+            <button type="button" class="btn btn-default btn-sm" id="clip-replay"><span class="glyphicon glyphicon-repeat"></span> @L["Watch from the start"]</button>
+            <a class="btn btn-default btn-sm" href="@YouTubeUrls.Watch(cut.VideoId, cut.Start)" target="_blank" rel="noopener"><img src="~/imgs/streams/youtube.svg" alt="" class="clip-icon"/> @L["Watch on YouTube"]</a>
+            @if (clip.Published)
+            {
+                <span class="clip-share">@L["Copy the link"] @await Html.PartialAsync("_CopyButton", $"{siteUrl}{ClipUrls.Page(clip.Id)}")</span>
+            }
+        </div>
+    }
+</div>
+
+@if (Model.Mine)
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">@L["Your clip"]</h3>
+        </div>
+        <div class="panel-body">
+            <form method="post" asp-antiforgery="true" action="@ClipUrls.Page(clip.Id)">
+                <div class="form-group">
+                    <label for="Description">@L["Description"]</label>
+                    <input class="form-control" id="Description" name="Description" type="text" maxlength="@CoreConsts.ClipDescriptionMaxLength" value="@clip.Description" placeholder="@L["What happened in this moment?"]">
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 form-group">
+                        <label for="SecondsBefore">@L["Seconds before the moment"] @FieldHelp.Tip(L["The moment is when you wrote !clip. The video above starts again with the new seconds, so you can check before saving."])</label>
+                        <input class="form-control" id="SecondsBefore" name="SecondsBefore" type="number" min="0" max="@Model.MaximumSecondsBefore" value="@clip.SecondsBefore" required>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                        <label for="SecondsAfter">@L["Seconds after the moment"]</label>
+                        <input class="form-control" id="SecondsAfter" name="SecondsAfter" type="number" min="0" max="@Model.MaximumSecondsAfter" value="@clip.SecondsAfter" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="Published">@L["Who can watch"]</label>
+                    <select class="form-control" id="Published" name="Published">
+                        <option value="false" selected="@(!clip.Published)">@L["Only me"]</option>
+                        <option value="true" selected="@(clip.Published)">@L["Everyone, on my page and in the clips of the site"]</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" type="submit"><span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]</button>
+                <button class="btn btn-default" type="submit" form="clip-delete"><span class="glyphicon glyphicon-trash"></span> @L["Delete the clip"]</button>
+            </form>
+            <form id="clip-delete" method="post" asp-antiforgery="true" action="@ClipUrls.Page(clip.Id)/delete" data-confirm="@L["Delete this clip? It cannot be undone. The broadcast stays on YouTube."]"></form>
+        </div>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["The moment"]</h3>
+            </div>
+            <table class="table table-condensed clip-facts">
+                <tbody>
+                @if (clip.Campaign != null)
+                {
+                    <tr>
+                        <th>@L["Campaign"]</th>
+                        <td>@clip.Campaign</td>
+                    </tr>
+                }
+                @if (clip.Map != null)
+                {
+                    <tr>
+                        <th>@L["Map"]</th>
+                        <td>@clip.Map@(clip.SecondHalf == null ? null : $" · {(clip.SecondHalf.Value ? L["second half"].Value : L["first half"].Value)}")</td>
+                    </tr>
+                }
+                @if (clip.ConfigurationName != null)
+                {
+                    <tr>
+                        <th>@L["Configuration"]</th>
+                        <td>@clip.ConfigurationName</td>
+                    </tr>
+                }
+                @if (clip.SurvivorScore != null && clip.InfectedScore != null)
+                {
+                    <tr>
+                        <th>@L["Score"]</th>
+                        <td><span class="text-info">@L["Survivors"] @Display.Number(clip.SurvivorScore.Value)</span> × <span class="text-danger">@Display.Number(clip.InfectedScore.Value) @L["Infecteds"]</span></td>
+                    </tr>
+                }
+                @foreach (var (team, label) in teams)
+                {
+                    var players = Model.Team(team);
+
+                    if (players.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    <tr>
+                        <th>@label</th>
+                        <td class="clip-players">
+                            @foreach (var player in players)
+                            {
+                                <a href="@PlayerUrls.Details(player.CommunityId)">@DisplayNames.NameOrId(player.CommunityId, player.Name)</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (Model.Camera.Count > 0)
+                {
+                    <tr>
+                        <th>@L["On camera"] @FieldHelp.Tip(L["Who the broadcast was watching during the clip, and for how long."])</th>
+                        <td class="clip-players">
+                            @foreach (var camera in Model.Camera)
+                            {
+                                <span><a href="@PlayerUrls.Details(camera.CommunityId)">@DisplayNames.NameOrId(camera.CommunityId, Model.NameOf(camera.CommunityId))</a> <small class="text-muted">@L["{0} s", camera.Seconds]</small></span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["Chat and events"]</h3>
+            </div>
+            <div class="panel-body clip-feed" id="clip-feed">
+                @if (Model.Feed.Count == 0)
+                {
+                    <span class="text-muted">@(clip.Prepared ? L["Nothing was written and nothing stood out in this moment."] : L["The chat and the events of the moment show here together with the video."])</span>
+                }
+                @foreach (var item in Model.Feed)
+                {
+                    <p title="@LiveDisplay.Time(item.When, Model.TimeZone)">
+                        <small class="text-muted clip-offset">@ClipDisplay.Offset(clip, item.When)</small>
+                        @await Html.PartialAsync(LiveDisplay.FeedPartial(item), item)
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

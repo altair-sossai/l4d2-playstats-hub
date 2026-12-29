@@ -14,6 +14,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Skins.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Admin;
@@ -68,7 +69,7 @@ public class AdminController(
 
         return View(new ServersViewModel
         {
-            Servers = new PagedListModel<ServerStatusViewModel>(servers),
+            Servers = servers,
             ReturnUrl = AdminListUrls.TabPage(AppConsts.AdminServersUrl, AppConsts.ServersListTab, AppConsts.AdminPageQuery, servers.Number)
         });
     }
@@ -111,7 +112,7 @@ public class AdminController(
             Status = await adminViewService.StatusAsync(server, cancellationToken),
             Token = TempData[AppConsts.TokenTempData] as string,
             BroadcastToken = TempData[AppConsts.BroadcastTokenTempData] as string,
-            SiteUrl = adminViewService.SiteUrl(Request, site)
+            SiteUrl = Request.SiteUrl(site)
         };
 
         if (model.Token != null || model.BroadcastToken != null)
@@ -261,8 +262,8 @@ public class AdminController(
 
         var model = new GameModesViewModel
         {
-            Rules = new PagedListModel<GameModeRule>(rules),
-            Configurations = new PagedListModel<SeenConfiguration>(configurations.Map(c => new SeenConfiguration(c, ruleSet.Find(c.Name, c.TeamSize)))),
+            Rules = rules,
+            Configurations = configurations.Map(c => new SeenConfiguration(c, ruleSet.Find(c.Name, c.TeamSize))),
             ReturnUrl = AdminListUrls.TabPage(AppConsts.AdminGameModesUrl, AppConsts.GameModesRulesTab, AppConsts.AdminPageQuery, rules.Number)
         };
 
@@ -293,7 +294,7 @@ public class AdminController(
 
         return View(new CampaignsViewModel
         {
-            Campaigns = new PagedListModel<Campaign>(campaigns),
+            Campaigns = campaigns,
             ReturnUrl = AdminListUrls.Page(AppConsts.AdminCampaignsUrl, campaigns.Number)
         });
     }

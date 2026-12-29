@@ -1,6 +1,6 @@
 @model ChampionshipAdminModel
 @{
-    var returnUrl = AdminListUrls.TabPage(Model.Url, AppConsts.ChampionshipAdminParticipantsTab, AppConsts.ChampionshipParticipantsPageQuery, Model.Participants.Page);
+    var returnUrl = AdminListUrls.TabPage(Model.Url, AppConsts.ChampionshipAdminParticipantsTab, AppConsts.ChampionshipParticipantsPageQuery, Model.Participants.Number);
 }
 
 <div class="modal fade" id="participants-add-modal" tabindex="-1" role="dialog" aria-labelledby="participants-add-title">
@@ -8,9 +8,7 @@
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/participants" data-confirm="@L["Add these players as participants of the championship?"]">
             <input type="hidden" name="returnUrl" value="@returnUrl">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="participants-add-title">@L["Add participants"]</h4>
             </div>
             <div class="modal-body">
@@ -22,12 +20,7 @@
                     </button>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -37,9 +30,7 @@
         <form class="modal-content" id="participant-pot-form" method="post" asp-antiforgery="true" action="" data-confirm="@L["Save the pot of this participant? It is used when the teams are formed by pots."]">
             <input type="hidden" name="returnUrl" value="@returnUrl">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="participant-pot-title">@L["Edit the participant"]</h4>
             </div>
             <div class="modal-body">
@@ -49,12 +40,7 @@
                     <input type="number" class="form-control" id="participant-pot" name="pot" min="0" max="@L4D2PlayStats.Hub.Core.AppConsts.ChampionshipMaxTeams" value="0">
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>

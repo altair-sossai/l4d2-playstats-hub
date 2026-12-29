@@ -27,15 +27,15 @@ public partial class PaginationTests
     [TestMethod]
     public void APageAlreadyCutByTheDatabaseKeepsItsItemsAndClampsThePage()
     {
-        var page = new PagedListModel<int>(new Page<int>([41, 42], Paging.Clamp(9, 42, 20), 20, 42));
-        var empty = new PagedListModel<int>(new Page<int>([], Paging.Clamp(3, 0, 20), 20, 0));
+        var page = new Page<int>([41, 42], Paging.Clamp(9, 42, 20), 20, 42);
+        var empty = new Page<int>([], Paging.Clamp(3, 0, 20), 20, 0);
 
-        Assert.AreEqual(3, page.Page);
+        Assert.AreEqual(3, page.Number);
         Assert.AreEqual(3, page.TotalPages);
         Assert.AreEqual(41, page.FirstItem);
         Assert.AreEqual(42, page.LastItem);
         CollectionAssert.AreEqual(new[] { 41, 42 }, page.Items.ToList());
-        Assert.AreEqual(1, empty.Page);
+        Assert.AreEqual(1, empty.Number);
         Assert.AreEqual(0, empty.FirstItem);
         Assert.AreEqual(40, Paging.Skip(3, 20));
         Assert.AreEqual(1, Paging.Clamp(-5, 10, 20));

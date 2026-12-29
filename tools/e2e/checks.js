@@ -4,6 +4,7 @@ const { banChecks } = require('./bans');
 const { banRequestChecks } = require('./ban-requests');
 const { punishmentChecks } = require('./punishments');
 const { streamChecks } = require('./streams');
+const { clipChecks } = require('./clips');
 const { sleep } = require('./browser');
 
 const phone = 390;
@@ -712,7 +713,8 @@ function checks(context) {
         ...banChecks(context),
         ...banRequestChecks(context),
         ...punishmentChecks(),
-        ...streamChecks(context)
+        ...streamChecks(context),
+        ...clipChecks(context)
     ];
 }
 

@@ -12,5 +12,6 @@ public enum NotificationTopic
     Seasons,
     Backups,
     Bans,
-    StreamChannels
+    StreamChannels,
+    Clips
 }

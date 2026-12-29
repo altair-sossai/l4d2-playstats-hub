@@ -41,7 +41,7 @@ Todas las páginas de administración tienen el mismo menú a la izquierda, con 
 |---|---|
 | Sitio | Vista general, Configuración, Módulos, Administradores, Copia de seguridad |
 | Servidores de juego | Servidores de juego, Comandos remotos, Conexiones de jugadores |
-| Moderación | Baneos, Solicitudes de baneo, Castigos, Chat del sitio, Nombres forzados, Canales de streaming |
+| Moderación | Baneos, Solicitudes de baneo, Castigos, Chat del sitio, Nombres forzados, Clips, Canales de streaming |
 | Ranking | Modos de juego, Campañas, Patentes, Ranking de la comunidad |
 | Campeonatos | Campeonatos |
 | Tienda de skins | Compras, Precios, Catálogo, Ajustes de la tienda |
@@ -134,6 +134,7 @@ El núcleo siempre está activado: el registro de servidores de juego, la subida
 | Tienda de skins de armas | Estrellas, compras, regalos y skins equipadas. | Ranking | Desactivado | No hay elemento **Skins** en el menú, ni estrellas en la barra del menú, ni pestaña Skins en la página del jugador. El servidor de juego no recibe skins. |
 | Ranking de la comunidad | Votación por parejas y su ranking. | | Desactivado | No hay elemento **Comunidad** en el menú. |
 | Cola compartida | Una sola cola de jugadores para todos los servidores de juego, guardada por el sitio para el plugin `l4d2_shared_queue`. | | Desactivado | El sitio no responde al plugin, y cada servidor de juego mantiene una cola propia. |
+| Clips | [Clips](clips.es.md) de las transmisiones en vivo, hechos por los jugadores con `!clip`. | Servidor en vivo | Desactivado | Sin **Clips** ni **Mis clips** en los menús, sin la pestaña Clips en la página del jugador, y el comando responde que los clips no están disponibles. |
 | Anti-Cheat | La página con la descarga y las instrucciones del Anti-Cheat, y quién debe usar el Anti-Cheat en los servidores de juego. | | Desactivado | No hay elemento **Anti-Cheat** en el menú ni página **Ajustes del Anti-Cheat**. El plugin de anti-cheat no recibe modo ni listas del sitio. |
 | Campeonatos | Campeonatos con participantes, equipos, draft, fases, cuadros, fechas y resultados. | | Desactivado | No hay elemento **Campeonatos** en el menú ni página **Campeonatos** en la administración. Los servidores de juego no siguen reglas de campeonato, y `l4d2_championship_access` no expulsa a nadie. |
 | Baneos | Los jugadores baneados de los servidores, los baneos dados en el juego y las alertas de cuentas relacionadas. | | Desactivado | No hay elemento **Baneos** en el menú **Más**, ni aviso en las páginas de los jugadores, ni importación, ni alertas. La página **Baneos** de la administración sigue para lo que impiden los otros módulos. Los servidores dejan entrar a todos. |
@@ -220,6 +221,9 @@ Las claves del canal de YouTube al que se transmiten las partidas, para el progr
 | Client secret | El client secret de ese cliente. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |
 | Refresh token | El refresh token del canal. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |
 | Quitar las claves de YouTube guardadas | Borra los tres valores. |
+| Mostrar un botón de YouTube en las partidas que fueron transmitidas | Activado por defecto. El botón abre el video donde empieza la partida, en [Últimas partidas](matches.es.md#la-lista-de-partidas), en la página de la partida y en la página de un jugador. Solo aparece en las transmisiones hechas desde que el sitio guarda la posición del video, y un video eliminado de YouTube deja el botón sin video. |
+| Segundos mostrados antes del comienzo de la partida | Cuánto del video viene antes del comienzo de la partida cuando el botón lo abre. De 0 a 300, 5 por defecto. |
+| Ajuste de la posición, en segundos | Mueve el comienzo de todas las partidas y de todos los [clips](clips.es.md) en el video, también los ya hechos: un número positivo cuando empiezan demasiado pronto, uno negativo cuando empiezan demasiado tarde. De -60 a 60, 0 por defecto. |
 
 El client secret y el refresh token se guardan cifrados, con la [clave de secretos](backups-and-updates.es.md#la-clave-de-secretos). Nunca salen del sitio: cuando el programa tiene que crear, renombrar o terminar una transmisión, se lo pide al sitio, el sitio le pide a Google un acceso que dura cerca de una hora, y solo ese acceso va al programa. El sitio guarda ese acceso en memoria y entrega el mismo hasta cinco minutos antes de que expire, así que a Google se le pregunta cerca de una vez por hora; un acceso solo se entrega con las claves con las que se pidió, así que después de que las claves cambian el sitio le pregunta a Google de nuevo. Cada acceso entregado se escribe en el log del sitio con el servidor y la dirección que lo pidió, nunca con el propio acceso. Los programas de una misma dirección pueden hacer 60 solicitudes por minuto en total, sea cual sea el servidor; por encima de eso el sitio responde `429` con los segundos de espera en `Retry-After`.
 

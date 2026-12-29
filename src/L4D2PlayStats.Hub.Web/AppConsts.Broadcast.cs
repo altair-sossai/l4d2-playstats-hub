@@ -36,4 +36,9 @@ public static partial class AppConsts
     public const string ServerBroadcastStopAfterInvalidMessage = "The seconds before the broadcast ends must be a whole number from 30 to 3600, or empty.";
     public const string ServerBroadcastDelayInvalidMessage = "The delay of the broadcast must be a whole number from 60 to 900 seconds, or empty.";
     public const string ServerBroadcastVideoBitrateInvalidMessage = "The video bitrate of the broadcast must be a whole number from 2000 to 20000 kbps, or empty.";
+    public const int BroadcastEarliestPositionInSeconds = -86400;
+    public const int BroadcastLatestPositionInSeconds = 172800;
+    public const string BroadcastPositionInvalidMessage = "The position of the broadcast must be a number of seconds within the video.";
+    public const int YouTubePlayerApiTimeoutInMilliseconds = 10000;
+    public const string YouTubeStartParameter = "t";
 }

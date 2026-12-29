@@ -18,6 +18,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 - [Baneos](#baneos)
 - [Solicitudes de baneo](#solicitudes-de-baneo)
 - [Administradores de los servidores](#administradores-de-los-servidores)
+- [Clips](#clips)
 - [Canales de streaming](#canales-de-streaming)
 - [Cola compartida](#cola-compartida)
 - [Anti-Cheat](#anti-cheat)
@@ -45,11 +46,12 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Baneos](#baneos) | Los jugadores baneados de los servidores de juego. | Desactivado | | `l4d2_bans` |
 | [Solicitudes de baneo](#solicitudes-de-baneo) | Los jugadores piden un baneo, y la comunidad vota. | Desactivado | Baneos | |
 | [Administradores de los servidores](#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado | | `l4d2_admins` |
+| [Clips](#clips) | Momentos de las transmisiones en vivo, marcados por los jugadores con `!clip`. | Desactivado | Servidor en vivo | `l4d2_clip` |
 | [Canales de streaming](#canales-de-streaming) | Los canales donde los jugadores transmiten en vivo, mostrados mientras juegan. | Desactivado | | Ninguno |
 | [Cola compartida](#cola-compartida) | Una sola cola de jugadores para todos los servidores de juego. | Desactivado | | `l4d2_shared_queue`, en lugar de `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
-Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los once plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
+Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los doce plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
 
 ## Activar o desactivar un módulo
 
@@ -262,6 +264,20 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 - **Administradores** del sitio eligen en **Administración > Administradores** quién es administrador del sitio, de los servidores de juego o de ambos, y pueden importar un `admins_simple.ini`.
 - **Administradores de los servidores de juego** reciben las flags y la inmunidad elegidas en todos los servidores de juego. No tienen acceso al área de administración del sitio.
 - **Los servidores de juego** leen la lista en `GET /api/server-administrators` con su token, y guardan una copia para cuando el sitio no responde.
+
+## Clips
+
+| | |
+|---|---|
+| Para qué sirve | Permite que un jugador guarde un momento de la partida con `!clip`: un tramo de la transmisión en vivo del servidor en YouTube, con la partida, el chat y los eventos. |
+| Por defecto | Desactivado |
+| Necesita | El módulo [Servidor en vivo](#servidor-en-vivo), el plugin `l4d2_clip` y [l4d2-match-stream](https://github.com/altair-sossai/l4d2-match-stream), el programa que transmite las partidas del servidor. |
+| Manual | [Clips](manual/clips.es.md) |
+
+- **Los jugadores** escriben `!clip` en el juego. En **Mis clips** ajustan el principio y el final, escriben una descripción y eligen si todos pueden verlo.
+- **Los visitantes** ven los clips mostrados a todos en **Más > Clips** y en la página de cada jugador.
+- **Los administradores** ven todos los clips, quitan los impropios y eligen la duración, los límites y quién puede usar el comando en **Administración > Clips**.
+- **El sitio** no guarda video: una transmisión eliminada de YouTube se lleva el video de sus clips.
 
 ## Canales de streaming
 
