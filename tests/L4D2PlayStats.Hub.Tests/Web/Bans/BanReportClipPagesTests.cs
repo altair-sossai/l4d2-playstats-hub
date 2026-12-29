@@ -39,12 +39,28 @@ public class BanReportClipPagesTests
     }
 
     [TestMethod]
+    public async Task ThePageAsksForABanOnlyWithAClipTheWindowOffers()
+    {
+        using var factory = await CreateAsync();
+        var hidden = await ClipAsync(factory, Second, false, Second, Accused);
+        var shown = await ClipAsync(factory, Second, true, Second, Accused);
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var player = factory.Client(HubWebFactory.Player);
+
+        Assert.DoesNotContain("clip-accusable", await administrator.GetStringAsync($"/clips/{hidden}"));
+        Assert.Contains("clip-accusable", await administrator.GetStringAsync($"/clips/{shown}"));
+        Assert.Contains("clip-accusable", await player.GetStringAsync($"/clips/{shown}"));
+    }
+
+    [TestMethod]
     public async Task TheVoteShowsAnEmbeddedClipThatNobodyElseSawBefore()
     {
         using var factory = await CreateAsync();
         var clipId = await ClipAsync(factory, HubWebFactory.Player, false, HubWebFactory.Player, Accused);
 
         using var player = factory.Client(HubWebFactory.Player);
+        using var voter = factory.Client(Second);
         using var visitor = factory.Client();
 
         await HubWebFactory.PostFormAsync(player, "/bans", "/bans/requests", new Dictionary<string, string> { ["communityId"] = Accused.ToString(), ["reason"] = "Reason", ["clipId"] = clipId.ToString() });
@@ -66,6 +82,7 @@ public class BanReportClipPagesTests
         Assert.Contains($"href=\"/clips/{clipId}\"", vote);
         Assert.Contains($"class=\"ban-report-sub\" href=\"/clips/{clipId}\"", await visitor.GetStringAsync("/bans?tab=open"));
         Assert.AreEqual(HttpStatusCode.OK, (await visitor.GetAsync($"/clips/{clipId}")).StatusCode);
+        Assert.DoesNotContain("clip-accusable", await voter.GetStringAsync($"/clips/{clipId}"));
     }
 
     [TestMethod]

@@ -74,7 +74,7 @@ public class ClipsController(IClipService clipService, IClipViewService viewServ
 
         var settings = await settingsService.GetAsync<ClipSettings>(cancellationToken);
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
-        var asks = modules.IsEnabled(HubModule.BanRequests) && currentUser.CommunityId != null && clip.Prepared && player.Cut != null;
+        var asks = modules.IsEnabled(HubModule.BanRequests) && currentUser.CommunityId != null && (mine || clip.Published) && clip.Prepared && player.Cut != null;
 
         return View(new ClipPageModel(player, settings)
         {
