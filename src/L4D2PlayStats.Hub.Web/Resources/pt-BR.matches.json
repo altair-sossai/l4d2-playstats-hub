@@ -1,5 +1,10 @@
 {
   "Watch this match on YouTube": "Assistir a esta partida no YouTube",
+  "Links of the match": "Links da partida",
+  "Where this match was broadcast or recorded, on any channel: a video on YouTube, Twitch or Kick, or a demo to download. Up to {0} links. To open the video where the match starts, copy the link with the time, such as &t=600s.": "Onde esta partida foi transmitida ou gravada, em qualquer canal: um vídeo no YouTube, na Twitch ou no Kick, ou uma demo para baixar. Até {0} links. Para abrir o vídeo onde a partida começa, copie o link com o tempo, como &t=600s.",
+  "The broadcast of the site is already on the match and does not need a link here.": "A transmissão do site já está na partida e não precisa de um link aqui.",
+  "Save the links of this match? They show to every visitor.": "Salvar os links desta partida? Eles aparecem para todos os visitantes.",
+  "Name of the channel (optional)": "Nome do canal (opcional)",
   "Choose a different player.": "Escolha um jogador diferente.",
   "Choose the new player.": "Escolha o novo jogador.",
   "Choose the player to replace.": "Escolha o jogador que será trocado.",

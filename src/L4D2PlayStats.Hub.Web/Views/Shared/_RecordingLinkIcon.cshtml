@@ -1,0 +1,9 @@
+@model RecordingLinkType
+@if (RecordingLinkDisplay.Icon(Model) is { } icon)
+{
+    <img src="@icon" alt="" class="stream-icon"/>
+}
+else
+{
+    <span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span>
+}

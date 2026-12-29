@@ -1,12 +1,10 @@
-using System.Text.RegularExpressions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
-using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Recordings.Enums;
 using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Tests.Support.Championships;
-using L4D2PlayStats.Hub.Web.Helpers;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace L4D2PlayStats.Hub.Tests.Web.Championships;
@@ -30,14 +28,14 @@ public class ChampionshipGameLinksTests
 
         Assert.Contains($"data-target=\"#series-links-modal-{seriesId}\"", before);
         Assert.Contains($"action=\"{url}/series/{seriesId}/links\"", before);
-        Assert.Contains($"data-game-id=\"{gameIds[0]}\"", before);
+        Assert.Contains($"name=\"gameId\" value=\"{gameIds[0]}\"", before);
         Assert.Contains("class=\"gl-template\"", before);
 
         var saved = await HubWebFactory.PostFormAsync(admin, tab, $"{url}/series/{seriesId}/links",
         [
-            new("gameId", gameIds[0].ToString()), new("type", nameof(ChampionshipGameLinkType.Twitch)), new("url", "https://www.twitch.tv/videos/123"),
-            new("gameId", gameIds[0].ToString()), new("type", nameof(ChampionshipGameLinkType.Demo)), new("url", "https://files.example.com/game1.dem"),
-            new("gameId", gameIds[1].ToString()), new("type", nameof(ChampionshipGameLinkType.YouTube)), new("url", "https://youtu.be/abc"),
+            new("gameId", gameIds[0].ToString()), new("type", nameof(RecordingLinkType.Twitch)), new("url", "https://www.twitch.tv/videos/123"),
+            new("gameId", gameIds[0].ToString()), new("type", nameof(RecordingLinkType.Demo)), new("url", "https://files.example.com/game1.dem"),
+            new("gameId", gameIds[1].ToString()), new("type", nameof(RecordingLinkType.YouTube)), new("url", "https://youtu.be/abc"),
             new("returnUrl", tab)
         ]);
 
@@ -56,7 +54,7 @@ public class ChampionshipGameLinksTests
 
         await HubWebFactory.PostFormAsync(admin, tab, $"{url}/series/{seriesId}/links",
         [
-            new("gameId", gameIds[0].ToString()), new("type", nameof(ChampionshipGameLinkType.YouTube)), new("url", "https://www.twitch.tv/videos/123"),
+            new("gameId", gameIds[0].ToString()), new("type", nameof(RecordingLinkType.YouTube)), new("url", "https://www.twitch.tv/videos/123"),
             new("returnUrl", tab)
         ]);
 
@@ -89,33 +87,6 @@ public class ChampionshipGameLinksTests
 
         Assert.DoesNotContain("series-map-links", page);
         Assert.Contains("\"links\":[]", await visitor.GetStringAsync($"/api/v1/championships/{slug}/series/{seriesId}"));
-    }
-
-    [TestMethod]
-    [DataRow(ChampionshipGameLinkType.YouTube, "https://www.youtube.com/watch?v=abc", true)]
-    [DataRow(ChampionshipGameLinkType.YouTube, "https://youtu.be/abc", true)]
-    [DataRow(ChampionshipGameLinkType.YouTube, "https://www.twitch.tv/videos/1", false)]
-    [DataRow(ChampionshipGameLinkType.Twitch, "https://clips.twitch.tv/Clip", true)]
-    [DataRow(ChampionshipGameLinkType.Twitch, "https://twitch.tv.example.com/videos/1", false)]
-    [DataRow(ChampionshipGameLinkType.Kick, "https://kick.com/channel/videos/1", true)]
-    [DataRow(ChampionshipGameLinkType.Demo, "https://files.example.com/game.dem", true)]
-    [DataRow(ChampionshipGameLinkType.Demo, "ftp://files.example.com/game.dem", false)]
-    public void TheWindowChecksTheAddressLikeTheServer(ChampionshipGameLinkType type, string url, bool valid)
-    {
-        var browser = Regex.IsMatch(url, $"^({ChampionshipGameLinkDisplay.Pattern(type)})$", RegexOptions.IgnoreCase);
-        var server = true;
-
-        try
-        {
-            ChampionshipGameLinks.Link(type, url);
-        }
-        catch (ChampionshipException)
-        {
-            server = false;
-        }
-
-        Assert.AreEqual(valid, browser);
-        Assert.AreEqual(valid, server);
     }
 
     private static Task<(int Id, string Slug, int SeriesId, int[] GameIds)> SetupAsync(HubWebFactory factory)

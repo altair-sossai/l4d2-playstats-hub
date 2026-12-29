@@ -11,6 +11,7 @@ Cada partida jugada en tus servidores de juego tiene una página con los equipos
 - [La lista de partidas](#la-lista-de-partidas)
 - [Detalles de la partida](#detalles-de-la-partida)
 - [Estadísticas de un mapa](#estadísticas-de-un-mapa)
+- [Enlaces de una partida](#enlaces-de-una-partida)
 - [Editar el marcador de un mapa](#editar-el-marcador-de-un-mapa)
 - [Cambiar un jugador](#cambiar-un-jugador)
 - [Eliminar un mapa o una partida](#eliminar-un-mapa-o-una-partida)
@@ -31,7 +32,8 @@ Cada tarjeta muestra:
 - qué equipo ganó y por cuántos puntos;
 - los dos equipos con su marcador final, y cada jugador con sus premios de MVP y tank wipes: una estrella amarilla por cada MVP de SI, una estrella azul por cada MVP de CI y un Tank por cada [tank wipe](ranking.es.md#tank-wipes). Quien estaba en el primer mapa y no está en el último aparece después de los demás, con una etiqueta morada **Rage quit**;
 - un botón **Detalles**;
-- un botón **YouTube**, cuando la partida fue [transmitida](administration.es.md#transmisiones), que abre el video en el momento en que empieza la partida. La página de la partida y las partidas de un jugador también lo tienen. Una partida que ya estaba en curso cuando empezó la transmisión se abre al comienzo del video. Mientras la transmisión sigue en vivo, YouTube la abre en el momento actual; el comienzo de la partida se abre cuando la transmisión termina.
+- un botón **YouTube**, cuando la partida fue [transmitida](administration.es.md#transmisiones), que abre el video en el momento en que empieza la partida. La página de la partida y las partidas de un jugador también lo tienen. Una partida que ya estaba en curso cuando empezó la transmisión se abre al comienzo del video. Mientras la transmisión sigue en vivo, YouTube la abre en el momento actual; el comienzo de la partida se abre cuando la transmisión termina;
+- un botón para cada [enlace de la partida](#enlaces-de-una-partida) añadido por la administración.
 
 Los filtros de arriba eligen una temporada, un año o todas las temporadas, y un servidor de juego o todos. Las temporadas se nombran por su primer y su último mes, como en los selectores de período: **De 01/2026 a 02/2026**. Con un solo servidor de juego registrado, el filtro de servidor tiene solo ese servidor.
 
@@ -58,6 +60,18 @@ Las tablas de supervivientes muestran, para cada jugador, el valor y la parte de
 ![Las estadísticas de un mapa](../images/es/match-map-statistics.webp)
 
 La página de un mapa muestra el marcador, la hora de inicio y de fin, y una pestaña por mitad de ronda. Cada mitad lista los supervivientes y los infectados con sus números, el MVP y el LVP de la mitad, un Tank junto al jugador infectado que terminó la mitad con un tank wipe, los tiempos de la ronda, de las pausas y de cada Tank, y los jugadores que estuvieron conectados.
+
+## Enlaces de una partida
+
+Una partida también puede haberse transmitido o grabado en el canal de otra persona, o en un canal que el sitio no conoce. Un administrador la añade con el botón **Enlaces** en la parte superior de la página de la partida, que abre una ventana con hasta 5 enlaces. Cada uno tiene:
+
+- el **tipo**: YouTube, Twitch, Kick o Demo;
+- la **dirección** del video. Un enlace de YouTube debe ser de youtube.com o youtu.be, uno de Twitch de twitch.tv y uno de Kick de kick.com; una demo acepta cualquier dirección que empiece con http:// o https://. Para abrir el video donde empieza la partida, copia el enlace con el tiempo: `&t=600s` en YouTube, `?t=0h10m0s` en Twitch;
+- el **nombre del canal**, opcional. Es el texto del botón; sin él el botón dice YouTube, Twitch, Kick o Demo.
+
+**Añadir un enlace** crea una línea, la papelera la quita, y todo se guarda de una vez después de una confirmación. Los botones aparecen para todos debajo de la imagen de la campaña, en la lista de partidas, en la página de la partida y en las partidas de un jugador.
+
+Las partidas transmitidas por el propio sitio reciben su botón de YouTube sin ningún enlace aquí. Un enlace a ese mismo video ocupa el lugar del botón, lo que sirve para corregir el segundo en que se abre. Los enlaces se mantienen cuando la partida se reconstruye y desaparecen cuando se elimina.
 
 ## Editar el marcador de un mapa
 

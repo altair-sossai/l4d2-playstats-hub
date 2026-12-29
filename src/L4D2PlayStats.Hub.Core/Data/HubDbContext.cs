@@ -34,6 +34,7 @@ public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubS
     public DbSet<StatisticsFile> StatisticsFiles => Set<StatisticsFile>();
     public DbSet<Match> Matches => Set<Match>();
     public DbSet<MatchPlayer> MatchPlayers => Set<MatchPlayer>();
+    public DbSet<MatchRecordingLink> MatchRecordingLinks => Set<MatchRecordingLink>();
     public DbSet<PlayerProfile> PlayerProfiles => Set<PlayerProfile>();
     public DbSet<NameRequest> NameRequests => Set<NameRequest>();
     public DbSet<Punishment> Punishments => Set<Punishment>();

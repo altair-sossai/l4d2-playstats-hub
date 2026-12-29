@@ -1,4 +1,4 @@
-using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Recordings.Enums;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 
@@ -9,7 +9,7 @@ public class ChampionshipGameLinkResult
 {
     /// <summary>Kind of the link.</summary>
     /// <example>YouTube</example>
-    public required ChampionshipGameLinkType Type { get; init; }
+    public required RecordingLinkType Type { get; init; }
 
     /// <summary>Address of the video or of the demo.</summary>
     /// <example>https://www.youtube.com/watch?v=dQw4w9WgXcQ</example>

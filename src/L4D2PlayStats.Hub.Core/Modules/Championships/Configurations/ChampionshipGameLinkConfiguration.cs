@@ -7,7 +7,7 @@ public class ChampionshipGameLinkConfiguration : IEntityTypeConfiguration<Champi
 {
     public void Configure(EntityTypeBuilder<ChampionshipGameLink> builder)
     {
-        builder.Property(e => e.Url).HasMaxLength(AppConsts.ChampionshipUrlMaxLength).IsRequired();
+        builder.Property(e => e.Url).HasMaxLength(AppConsts.RecordingLinkUrlMaxLength).IsRequired();
         builder.HasIndex(e => new { e.GameId, e.Order });
     }
 }

@@ -11,6 +11,7 @@ Toda partida jogada nos seus servidores de jogo tem uma página com as equipes, 
 - [A lista de partidas](#a-lista-de-partidas)
 - [Detalhes da partida](#detalhes-da-partida)
 - [Estatísticas do mapa](#estatísticas-do-mapa)
+- [Links de uma partida](#links-de-uma-partida)
 - [Editando o placar de um mapa](#editando-o-placar-de-um-mapa)
 - [Trocando um jogador](#trocando-um-jogador)
 - [Excluindo um mapa ou uma partida](#excluindo-um-mapa-ou-uma-partida)
@@ -31,7 +32,8 @@ Cada cartão mostra:
 - qual equipe ganhou e por quantos pontos;
 - as duas equipes com o placar final, e cada jogador com os seus prêmios de MVP e tank wipes: uma estrela amarela para cada MVP de SI, uma estrela azul para cada MVP de CI e um Tank para cada [tank wipe](ranking.pt.md#tank-wipes). Quem estava no primeiro mapa e não está no último vem depois dos outros, com uma etiqueta roxa **Rage quit**;
 - um botão **Detalhes**;
-- um botão **YouTube**, quando a partida foi [transmitida](administration.pt.md#transmissões), que abre o vídeo no momento em que a partida começa. A página da partida e as partidas de um jogador também o têm. Uma partida que já estava em andamento quando a transmissão começou abre no início do vídeo. Enquanto a transmissão ainda está no ar, o YouTube abre no ponto ao vivo; o começo da partida abre depois que a transmissão termina.
+- um botão **YouTube**, quando a partida foi [transmitida](administration.pt.md#transmissões), que abre o vídeo no momento em que a partida começa. A página da partida e as partidas de um jogador também o têm. Uma partida que já estava em andamento quando a transmissão começou abre no início do vídeo. Enquanto a transmissão ainda está no ar, o YouTube abre no ponto ao vivo; o começo da partida abre depois que a transmissão termina;
+- um botão para cada [link da partida](#links-de-uma-partida) adicionado pela administração.
 
 Os filtros no topo escolhem uma temporada, um ano ou todas as temporadas, e um servidor de jogo ou todos. As temporadas aparecem pelo primeiro e pelo último mês, como nos seletores de período: **De 01/2026 até 02/2026**. Com um único servidor de jogo cadastrado, o filtro de servidor tem só esse servidor.
 
@@ -58,6 +60,18 @@ As tabelas de sobreviventes mostram, para cada jogador, o valor e a parcela da e
 ![As estatísticas de um mapa](../images/pt/match-map-statistics.webp)
 
 A página de um mapa mostra o placar, a hora de início e de fim e uma aba por metade de rodada. Cada metade lista os sobreviventes e os infectados com os seus números, o MVP e o LVP da metade, um Tank ao lado do jogador infectado que encerrou a metade com um tank wipe, os tempos da rodada, das pausas e de cada Tank, e os jogadores que estavam conectados.
+
+## Links de uma partida
+
+Uma partida também pode ter sido transmitida ou gravada no canal de outra pessoa, ou num canal que o site não conhece. Um administrador a adiciona com o botão **Links** no topo da página da partida, que abre uma janela com até 5 links. Cada um tem:
+
+- o **tipo**: YouTube, Twitch, Kick ou Demo;
+- o **endereço** do vídeo. Um link do YouTube precisa ser do youtube.com ou do youtu.be, um da Twitch do twitch.tv e um do Kick do kick.com; uma demo aceita qualquer endereço que comece com http:// ou https://. Para abrir o vídeo onde a partida começa, copie o link com o tempo: `&t=600s` no YouTube, `?t=0h10m0s` na Twitch;
+- o **nome do canal**, opcional. Ele é o texto do botão; sem ele o botão diz YouTube, Twitch, Kick ou Demo.
+
+**Adicionar um link** cria uma linha, a lixeira a remove, e tudo é salvo de uma vez depois de uma confirmação. Os botões aparecem para todos embaixo da imagem da campanha, na lista de partidas, na página da partida e nas partidas de um jogador.
+
+As partidas transmitidas pelo próprio site ganham o botão do YouTube sem nenhum link aqui. Um link para esse mesmo vídeo toma o lugar do botão, o que serve para corrigir o segundo em que ele abre. Os links ficam quando a partida é reconstruída e somem quando ela é excluída.
 
 ## Editando o placar de um mapa
 

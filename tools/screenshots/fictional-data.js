@@ -31,7 +31,7 @@ const extraNameColumns = {
     AntiCheatWhitelist: [['AddedByCommunityId', 'AddedByName']],
     AntiCheatRequired: [['AddedByCommunityId', 'AddedByName']]
 };
-const clearedTables = ['ChampionshipAntiCheatExemptions', 'ChampionshipBroadcasts', 'ChampionshipCampaigns', 'ChampionshipDateProposals', 'ChampionshipDraftPicks', 'ChampionshipGameLinks', 'ChampionshipGames', 'ChampionshipJoinRequests', 'ChampionshipLogs', 'ChampionshipParticipants', 'ChampionshipSeries', 'ChampionshipStaff', 'ChampionshipStages', 'ChampionshipTeamMembers', 'ChampionshipTeams', 'Championships', 'Bans', 'BanAlerts', 'BanReports', 'BanReportVotes', 'Punishments', 'Notifications', 'NotificationReads', 'StreamChannels', 'NameRequests', 'QueueEntries', 'QueueGames', 'QueueStarters'];
+const clearedTables = ['ChampionshipAntiCheatExemptions', 'ChampionshipBroadcasts', 'ChampionshipCampaigns', 'ChampionshipDateProposals', 'ChampionshipDraftPicks', 'ChampionshipGameLinks', 'ChampionshipGames', 'ChampionshipJoinRequests', 'ChampionshipLogs', 'ChampionshipParticipants', 'ChampionshipSeries', 'ChampionshipStaff', 'ChampionshipStages', 'ChampionshipTeamMembers', 'ChampionshipTeams', 'Championships', 'MatchRecordingLinks', 'Bans', 'BanAlerts', 'BanReports', 'BanReportVotes', 'Punishments', 'Notifications', 'NotificationReads', 'StreamChannels', 'NameRequests', 'QueueEntries', 'QueueGames', 'QueueStarters'];
 const secretSettings = { SiteSettings: ['SteamApiKey', 'GoogleAnalyticsId'], AntiCheatSettings: ['ServiceKeyHash'], BackupSettings: ['ContainerUrl', 'ConnectionString'] };
 const freeTextColumns = { ChatBans: ['Reason'], Punishments: ['Reason', 'RemovalReason'], RemoteCommandLogs: ['Command'] };
 

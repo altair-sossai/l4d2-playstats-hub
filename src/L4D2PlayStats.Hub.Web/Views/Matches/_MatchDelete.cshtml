@@ -5,6 +5,12 @@
     var matchText = L["Delete the match on {0}, played on {1}, with its {2} maps? Its statistics leave the ranking, the pages of the players and the stars of the skins.\nThis cannot be undone.", Model.Campaign, when, Model.MapCount].Value;
 }
 <div class="match-admin-toolbar">
+    @if (Model.Map == null)
+    {
+        <button type="button" class="btn btn-default btn-sm" data-toggle="modal" data-target="#match-links-modal">
+            <span class="glyphicon glyphicon-facetime-video"></span> @L["Links"]
+        </button>
+    }
     @if (Model.Championship != null)
     {
         <span class="text-muted small">@L["This match is the result of game {0} of a series of {1}. In the administration of the championship, set that game to Not played yet or type its result, then delete the match.", Model.Championship.GameNumber, Model.Championship.Championship]</span>
