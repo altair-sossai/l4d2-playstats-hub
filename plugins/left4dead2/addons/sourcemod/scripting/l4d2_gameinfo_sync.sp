@@ -19,8 +19,6 @@
 #include <l4d2_skill_detect>
 #include <l4d2_anti_cheat>
 
-#define GAMEINFO_HTTP_CONNECT_TIMEOUT 3
-#define GAMEINFO_HTTP_TIMEOUT 5
 #define GAMEINFO_ADMIN_OVERRIDE "sm_playstats_live_admin"
 
 public Plugin myinfo =
@@ -418,7 +416,7 @@ Action Say_Callback(int client, char[] command, int args)
 
     jObject.SetString("message", message);
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/messages");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/messages");
     
     request.Put(jObject, DoNothing, jObject);
 
@@ -584,7 +582,7 @@ void SendPlayerConnectionInfo(int client)
     GetClientName(client, name, sizeof(name));
     connectionInfo.SetString("name", name);
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/player-connection-info");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/player-connection-info");
 
     request.Post(connectionInfo, SendPlayerConnectionInfoResponse, GetClientUserId(client));
 
@@ -609,7 +607,7 @@ void SendConfiguration()
     if (strlen(g_sConfigurationName) > 0)
         command.SetString("name", g_sConfigurationName);
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/configuration");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/configuration");
     
     g_bConfigurationRequestPending = true;
 
@@ -640,7 +638,7 @@ void SendRound()
     if (g_iAntiCheatStatus != -1)
         command.SetInt("antiCheatStatus", g_iAntiCheatStatus);
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/round");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/round");
 
     g_bRoundRequestPending = true;
 
@@ -668,7 +666,7 @@ void SendScoreboard()
     command.SetBool("isTankInPlay", IsTankInPlay());
     command.SetBool("tankIsDead", g_bTankIsDead);
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/scoreboard");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/scoreboard");
 
     g_bScoreboardRequestPending = true;
 
@@ -787,7 +785,7 @@ void SendPlayers()
     delete infecteds;
     delete spectators;
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/players");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/players");
 
     g_bPlayersRequestPending = true;
 
@@ -909,7 +907,7 @@ void SendEvent(JSONObject event)
         return;
     }
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/events");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/events");
 
     request.Post(event, DoNothing, event);
 }
@@ -924,7 +922,7 @@ void CheckForNewExternalMessages()
     if (strlen(g_sLastMessage) != 0)
         FormatEx(path, sizeof(path), "/api/external-chat?after=%s", g_sLastMessage);
 
-    HTTPRequest request = BuildHTTPRequest(path);
+    HTTPRequest request = PlayStatsHub_CreateShortRequest(path);
 
     g_bExternalMessagesRequestPending = true;
 
@@ -972,7 +970,7 @@ void CheckForNewServerCommands()
     if (g_bInTransition || g_bServerCommandsRequestPending || !PlayStatsHub_IsConfigured())
         return;
 
-    HTTPRequest request = BuildHTTPRequest("/api/game-info/server-command/dequeue");
+    HTTPRequest request = PlayStatsHub_CreateShortRequest("/api/game-info/server-command/dequeue");
 
     g_bServerCommandsRequestPending = true;
 
@@ -1128,15 +1126,6 @@ JSONObject BuildPlayer(int client)
     }
 
     return player;
-}
-
-HTTPRequest BuildHTTPRequest(const char[] path)
-{
-    HTTPRequest request = PlayStatsHub_CreateRequest(path);
-    request.ConnectTimeout = GAMEINFO_HTTP_CONNECT_TIMEOUT;
-    request.Timeout = GAMEINFO_HTTP_TIMEOUT;
-
-    return request;
 }
 
 void ClearInfectedDamage()

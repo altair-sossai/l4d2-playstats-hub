@@ -334,7 +334,9 @@ While the server is kept, the cvar `l4d2_championship_game` is `1`, for other pl
 
 Since 1.2.0 the plugin also acts on the account itself. When the account changes team (`player_team`), it goes back to the spectators in the next frame, whoever moved it: the account itself, a command such as `sm_swapto` or another plugin. And every 5 seconds the plugin checks whether another human is connected: after `l4d2_broadcast_alone_timeout` seconds with none, it disconnects the account with the reason `The server has no players` and writes it in the SourceMod log. The program that broadcasts leaves by itself when the match ends, so this is for an account that stayed behind. Keep the value above the time that program waits to leave (5 minutes in L4D2 Match Stream), or the account comes back until the program gives up.
 
-The shared code is in `scripting/include/l4d2_playstats_hub.inc`: the shared cvars, the request with the token, and the heartbeat.
+`l4d2_clip` sends `{"communityId":"7656...","name":"...","team":2,"description":"..."}`, one request at a time for each player. The answer is `{"status":"Created","id":12,"secondsBefore":45,"secondsAfter":15,"cameraBefore":120,"cameraAfter":60}`, or another `status` with the reason: `NoBroadcast`, `Cooldown` (with `waitInSeconds`), `LimitReached` (with `maximum`) or `SpectatorsNotAllowed`; `404` means the module is off. With `l4d2_broadcast_accounts` loaded, the plugin checks every second whom the broadcast account watches and, after the clip, sends the stretches of `cameraBefore` and `cameraAfter` seconds around the command, in seconds from it: `{"stretches":[{"communityId":"7656...","from":-40,"to":12.5}]}`.
+
+The shared code is in `scripting/include/l4d2_playstats_hub.inc`: the shared cvars, the request with the token (`PlayStatsHub_CreateShortRequest` gives up after 3 seconds to connect or 5 in all), the address of the site as the chat shows it, and the heartbeat.
 
 ## Building
 

@@ -334,7 +334,9 @@ Mientras el servidor está reservado, la cvar `l4d2_championship_game` vale `1`,
 
 Desde la 1.2.0 el plugin también actúa sobre la propia cuenta. Cuando la cuenta cambia de equipo (`player_team`), vuelve a los espectadores en el frame siguiente, sea quien sea que la movió: la propia cuenta, un comando como `sm_swapto` u otro plugin. Y cada 5 segundos el plugin comprueba si hay otro humano conectado: después de `l4d2_broadcast_alone_timeout` segundos sin ninguno, desconecta la cuenta con el motivo `The server has no players` y lo registra en el log de SourceMod. El programa que transmite sale solo cuando la partida termina, así que esto sirve para una cuenta que se quedó atrás. Mantén el valor por encima del tiempo que ese programa espera para salir (5 minutos en L4D2 Match Stream), o la cuenta vuelve hasta que el programa desiste.
 
-El código compartido está en `scripting/include/l4d2_playstats_hub.inc`: las cvars compartidas, la solicitud con el token, y el heartbeat.
+`l4d2_clip` envía `{"communityId":"7656...","name":"...","team":2,"description":"..."}`, una solicitud a la vez para cada jugador. La respuesta es `{"status":"Created","id":12,"secondsBefore":45,"secondsAfter":15,"cameraBefore":120,"cameraAfter":60}`, u otro `status` con el motivo: `NoBroadcast`, `Cooldown` (con `waitInSeconds`), `LimitReached` (con `maximum`) o `SpectatorsNotAllowed`; `404` quiere decir que el módulo está desactivado. Con `l4d2_broadcast_accounts` cargado, el plugin comprueba cada segundo a quién mira la cuenta de transmisión y, después del clip, envía los tramos de los `cameraBefore` y `cameraAfter` segundos alrededor del comando, en segundos desde él: `{"stretches":[{"communityId":"7656...","from":-40,"to":12.5}]}`.
+
+El código compartido está en `scripting/include/l4d2_playstats_hub.inc`: las cvars compartidas, la solicitud con el token (`PlayStatsHub_CreateShortRequest` se rinde después de 3 segundos para conectar o 5 en total), la dirección del sitio como la muestra el chat, y el heartbeat.
 
 ## Compilación
 

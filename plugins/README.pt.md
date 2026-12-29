@@ -334,7 +334,9 @@ O `l4d2_broadcast_accounts` pergunta ao site qual é a conta de transmissão des
 
 Desde a 1.2.0 o plugin também age sobre a própria conta. Quando a conta muda de time (`player_team`), ela volta para os espectadores no frame seguinte, seja quem for que a moveu: a própria conta, um comando como `sm_swapto` ou outro plugin. E a cada 5 segundos o plugin confere se há outro humano conectado: depois de `l4d2_broadcast_alone_timeout` segundos sem nenhum, ele desconecta a conta com o motivo `The server has no players` e registra isso no log do SourceMod. O programa que transmite sai sozinho quando a partida termina, então isto serve para uma conta que ficou para trás. Mantenha o valor acima do tempo que esse programa espera para sair (5 minutos no L4D2 Match Stream), ou a conta volta até o programa desistir.
 
-O código compartilhado está em `scripting/include/l4d2_playstats_hub.inc`: as cvars compartilhadas, a requisição com o token e o heartbeat.
+O `l4d2_clip` envia `{"communityId":"7656...","name":"...","team":2,"description":"..."}`, uma requisição por vez para cada jogador. A resposta é `{"status":"Created","id":12,"secondsBefore":45,"secondsAfter":15,"cameraBefore":120,"cameraAfter":60}`, ou outro `status` com o motivo: `NoBroadcast`, `Cooldown` (com `waitInSeconds`), `LimitReached` (com `maximum`) ou `SpectatorsNotAllowed`; `404` quer dizer que o módulo está desligado. Com o `l4d2_broadcast_accounts` carregado, o plugin verifica a cada segundo quem a conta de transmissão está vendo e, depois do clipe, envia os trechos dos `cameraBefore` e `cameraAfter` segundos em volta do comando, em segundos a partir dele: `{"stretches":[{"communityId":"7656...","from":-40,"to":12.5}]}`.
+
+O código compartilhado está em `scripting/include/l4d2_playstats_hub.inc`: as cvars compartilhadas, a requisição com o token (`PlayStatsHub_CreateShortRequest` desiste depois de 3 segundos para conectar ou 5 no total), o endereço do site como o chat o mostra e o heartbeat.
 
 ## Compilação
 
