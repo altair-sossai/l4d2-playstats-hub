@@ -112,6 +112,7 @@ A test fails when the model and the migrations of the database in use do not mat
   | A window | `_ModalClose` for the header and `_ModalFooter` for Cancel and the button that saves; `_DetailsButton` and `_DetailsModal` for the details of a row |
   | An address of the site | The `*Urls` helpers, built with `QueryUrl`, which leaves out empty values and page 1; `Request.SiteUrl(site)` for the full address |
   | The name of a player | `DisplayNames.Apply`, or `DisplayNames.NameOrId` when a player without a name shows the SteamID64 |
+  | Links to videos and demos | `RecordingLinks` for the rules, `_RecordingLinkList` with `recording-links.js` to edit them and `_RecordingLinkIcon` for a button |
   | An action of the signed-in player | `RunSignedInAsync` of `HubControllerBase`, which shows the message of the exception of the module |
 - Admin pages use `[Authorize(Policy = AppConsts.AdministratorPolicy)]` and live under `/admin`.
 - The home page and the Commands page also open inside the game (`!ranking`, `!comandos`, `!commands`), in a browser from 2012. See [docs/in-game-browser.md](docs/in-game-browser.md) for what it supports.

@@ -1,0 +1,17 @@
+@model RecordingLinkListModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+<table class="table table-condensed gl-table">
+    <tbody class="gl-rows">
+    @foreach (var link in Model.Links)
+    {
+        @await Html.PartialAsync("_RecordingLinkRow", new RecordingLinkRowModel(link, Model.GameId, Model.WithChannel))
+    }
+    </tbody>
+</table>
+<p class="help-block gl-empty">@L["No links for this game yet."]</p>
+<button type="button" class="btn btn-default btn-xs gl-add" disabled="@(Model.Links.Count >= CoreConsts.RecordingLinksMaximum)">
+    <span class="glyphicon glyphicon-plus"></span> @L["Add a link"]
+</button>
+<template class="gl-template">
+    @await Html.PartialAsync("_RecordingLinkRow", new RecordingLinkRowModel(null, Model.GameId, Model.WithChannel))
+</template>

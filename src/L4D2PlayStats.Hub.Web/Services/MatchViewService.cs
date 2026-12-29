@@ -17,6 +17,7 @@ namespace L4D2PlayStats.Hub.Web.Services;
 public class MatchViewService(
     IMatchQuery matchQuery,
     IMatchVideoQuery matchVideoQuery,
+    IMatchRecordingLinkQuery recordingLinkQuery,
     IRankingQuery rankingQuery,
     ISeasonService seasonService,
     IGameServerService gameServerService,
@@ -105,6 +106,7 @@ public class MatchViewService(
         var now = await seasonService.SiteNowAsync(cancellationToken);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
         var videos = await matchVideoQuery.FindAsync(matches, cancellationToken);
+        var links = await recordingLinkQuery.FindAsync([.. matches.Select(match => match.Id)], cancellationToken);
 
         return
         [
@@ -117,7 +119,8 @@ public class MatchViewService(
                 ShowDetailsButton = showDetailsButton,
                 ShowServer = servers.Count > 1,
                 PlayerPeriod = playerPeriod,
-                Video = videos.GetValueOrDefault(match.Id)
+                Video = videos.GetValueOrDefault(match.Id),
+                Links = links.GetValueOrDefault(match.Id) ?? []
             })
         ];
     }

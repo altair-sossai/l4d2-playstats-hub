@@ -1,0 +1,26 @@
+@model RecordingLinkRowModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+<tr class="gl-row">
+    <td class="gl-type">
+        @if (Model.GameId != null)
+        {
+            <input type="hidden" name="gameId" value="@Model.GameId">
+        }
+        <select class="form-control input-sm" name="type" aria-label="@L["Type"]">
+            @foreach (var type in RecordingLinkDisplay.Types)
+            {
+                <option value="@type" selected="@(type == Model.Link?.Type)" data-example="@RecordingLinkDisplay.Example(type)" data-pattern="@RecordingLinkDisplay.Pattern(type)" data-invalid="@L[RecordingLinks.WrongAddressMessage(type)]">@type</option>
+            }
+        </select>
+    </td>
+    <td>
+        <input class="form-control input-sm" type="url" name="url" value="@Model.Link?.Url" maxlength="@CoreConsts.RecordingLinkUrlMaxLength" placeholder="@RecordingLinkDisplay.Example(Model.Link?.Type ?? RecordingLinkDisplay.Types[0])" aria-label="@L["Address"]">
+        @if (Model.WithChannel)
+        {
+            <input class="form-control input-sm gl-channel" name="channel" value="@Model.Link?.Channel" maxlength="@CoreConsts.RecordingLinkChannelMaxLength" placeholder="@L["Name of the channel (optional)"]" aria-label="@L["Name of the channel (optional)"]" autocomplete="off">
+        }
+    </td>
+    <td class="gl-actions">
+        <button type="button" class="btn btn-danger btn-xs gl-remove" title="@L["Remove"]" aria-label="@L["Remove"]"><span class="glyphicon glyphicon-trash"></span></button>
+    </td>
+</tr>

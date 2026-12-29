@@ -1,0 +1,23 @@
+@model MatchCardModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+<div class="modal fade" id="match-links-modal" tabindex="-1" role="dialog" aria-labelledby="match-links-title">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content gl-editor" data-max-links="@CoreConsts.RecordingLinksMaximum" method="post" asp-antiforgery="true" action="@AppConsts.MatchesAdminUrl/@Model.Match.Id/links" data-confirm="@L["Save the links of this match? They show to every visitor."]">
+            <div class="modal-header">
+                @await Html.PartialAsync("_ModalClose")
+                <h4 class="modal-title" id="match-links-title">@L["Links of the match"]</h4>
+            </div>
+            <div class="modal-body">
+                <p class="help-block">@L["Where this match was broadcast or recorded, on any channel: a video on YouTube, Twitch or Kick, or a demo to download. Up to {0} links. To open the video where the match starts, copy the link with the time, such as &t=600s.", CoreConsts.RecordingLinksMaximum]</p>
+                @if (Model.VideoShown)
+                {
+                    <p class="help-block">@L["The broadcast of the site is already on the match and does not need a link here."]</p>
+                }
+                <div class="gl-game @(Model.Links.Count == 0 ? "gl-none" : null)">
+                    @await Html.PartialAsync("_RecordingLinkList", new RecordingLinkListModel(Model.Links, null, true))
+                </div>
+            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
+        </form>
+    </div>
+</div>

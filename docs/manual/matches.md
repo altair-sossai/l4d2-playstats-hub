@@ -11,6 +11,7 @@ Every match played on your game servers has a page with the teams, the score of 
 - [The match list](#the-match-list)
 - [Match details](#match-details)
 - [Map statistics](#map-statistics)
+- [Links of a match](#links-of-a-match)
 - [Editing the score of a map](#editing-the-score-of-a-map)
 - [Replacing a player](#replacing-a-player)
 - [Deleting a map or a match](#deleting-a-map-or-a-match)
@@ -31,7 +32,8 @@ Each card shows:
 - which team won and by how many points;
 - the two teams with their final score, and each player with their MVP awards and tank wipes: a yellow star for each SI MVP, a blue star for each CI MVP and a Tank for each [tank wipe](ranking.md#tank-wipes). A player who was on the first map and not on the last one comes after the others, with a purple **Rage quit** label;
 - a **Details** button;
-- a **YouTube** button, when the match was [broadcast](administration.md#broadcasts), which opens the video at the moment the match starts. The page of the match and the matches of a player have it too. A match already going on when the broadcast started opens at the beginning of the video. While the broadcast is still on the air, YouTube opens it at the live moment; the start of the match opens once the broadcast ends.
+- a **YouTube** button, when the match was [broadcast](administration.md#broadcasts), which opens the video at the moment the match starts. The page of the match and the matches of a player have it too. A match already going on when the broadcast started opens at the beginning of the video. While the broadcast is still on the air, YouTube opens it at the live moment; the start of the match opens once the broadcast ends;
+- a button for each [link of the match](#links-of-a-match) added by the administration.
 
 The filters at the top choose a season, a year or all seasons, and one game server or all of them. Seasons are named by their first and last month, as in the period selectors: **From 01/2026 to 02/2026**. With one game server registered, the server filter has only that server.
 
@@ -58,6 +60,18 @@ The survivor tables show, for each player, the value and the share of the team (
 ![The statistics of one map](../images/en/match-map-statistics.webp)
 
 The page of one map shows the score, the start and end time, and one tab per round half. Each half lists the survivors and the infected with their numbers, the MVP and LVP of the half, a Tank next to the infected player who ended the half with a tank wipe, the times of the round, of pauses and of each Tank, and the players who were connected.
+
+## Links of a match
+
+A match can also have been broadcast or recorded on the channel of someone else, or on a channel the site does not know about. An administrator adds it with the **Links** button at the top of the page of the match, which opens a window with up to 5 links. Each one has:
+
+- the **type**: YouTube, Twitch, Kick or Demo;
+- the **address** of the video. A YouTube link must be from youtube.com or youtu.be, a Twitch one from twitch.tv and a Kick one from kick.com; a demo takes any address that starts with http:// or https://. To open the video where the match starts, copy the link with the time: `&t=600s` on YouTube, `?t=0h10m0s` on Twitch;
+- the **name of the channel**, optional. It is the text of the button; without it the button says YouTube, Twitch, Kick or Demo.
+
+**Add a link** creates a line, the trash can removes it, and everything is saved at once after a confirmation. The buttons show to everyone under the picture of the campaign, in the list of matches, on the page of the match and in the matches of a player.
+
+The matches broadcast by the site itself get their YouTube button without any link here. A link to that same video takes the place of the button, which serves to correct the second where it opens. The links stay when the match is built again and go away when it is deleted.
 
 ## Editing the score of a map
 

@@ -1,10 +1,11 @@
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
-using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Recordings.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Recordings.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services;
@@ -14,31 +15,16 @@ public class ChampionshipGameLinkService(HubDbContext dbContext, IClock clock, I
     public async Task SaveAsync(int seriesId, IReadOnlyList<ChampionshipGameLinkForm> links, long? savedBy, CancellationToken cancellationToken = default)
     {
         var (championship, stage, series) = await loader.SeriesAsync(seriesId, cancellationToken);
-        var wanted = new Dictionary<int, List<(ChampionshipGameLinkType Type, string Url)>>();
 
-        foreach (var link in links)
-        {
-            var game = series.Games.FirstOrDefault(item => item.Id == link.GameId) ?? throw new ChampionshipException("The game was not found.");
+        if (links.Any(link => series.Games.All(game => game.Id != link.GameId)))
+            throw new ChampionshipException("The game was not found.");
 
-            if (!Enum.IsDefined(link.Type))
-                throw new ChampionshipException("Choose the type of the link.");
+        var wanted = links
+            .GroupBy(link => link.GameId)
+            .ToDictionary(group => group.Key, group => RecordingLinks.Filled(group.Select(link => new RecordingLink(link.Type, link.Url ?? string.Empty))));
 
-            var url = ChampionshipGameLinks.Link(link.Type, link.Url);
-
-            if (url == null)
-                continue;
-
-            if (!wanted.TryGetValue(game.Id, out var list))
-                wanted[game.Id] = list = [];
-
-            if (list.Any(item => item.Url.Equals(url, StringComparison.OrdinalIgnoreCase)))
-                continue;
-
-            if (list.Count >= AppConsts.ChampionshipMaxGameLinks)
-                throw new ChampionshipException("A game has at most five links. Remove one before adding another.");
-
-            list.Add((link.Type, url));
-        }
+        if (wanted.Values.Select(RecordingLinks.Error).FirstOrDefault(message => message != null) is { } error)
+            throw new ChampionshipException(error);
 
         var changed = false;
 
@@ -47,7 +33,7 @@ public class ChampionshipGameLinkService(HubDbContext dbContext, IClock clock, I
             var current = ChampionshipGameLinks.Ordered(game);
             var next = wanted.GetValueOrDefault(game.Id) ?? [];
 
-            if (current.Select(link => (link.Type, link.Url)).SequenceEqual(next))
+            if (current.Select(link => new RecordingLink(link.Type, link.Url)).SequenceEqual(next))
                 continue;
 
             dbContext.ChampionshipGameLinks.RemoveRange(current);

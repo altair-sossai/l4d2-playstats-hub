@@ -188,10 +188,16 @@
                             @L["Details"]
                         </a>
                     }
-                    @if (Model.Video is { } video)
+                    @if (Model.VideoShown)
                     {
-                        <a href="@YouTubeUrls.Watch(video.VideoId, video.StartInSeconds)" class="btn btn-default btn-xs btn-block match-video" target="_blank" rel="noopener" title="@L["Watch this match on YouTube"]">
+                        <a href="@YouTubeUrls.Watch(Model.Video!.VideoId, Model.Video.StartInSeconds)" class="btn btn-default btn-xs btn-block match-video" target="_blank" rel="noopener" title="@L["Watch this match on YouTube"]">
                             <img src="~/imgs/streams/youtube.svg" alt=""/> YouTube
+                        </a>
+                    }
+                    @foreach (var link in Model.Links)
+                    {
+                        <a href="@link.Url" class="btn btn-default btn-xs btn-block match-video" target="_blank" rel="noopener noreferrer nofollow" title="@L[RecordingLinkDisplay.Hint(link.Type)]@(link.Channel == null ? null : $" · {link.Channel}")">
+                            @await Html.PartialAsync("_RecordingLinkIcon", link.Type) @(link.Channel ?? link.Type.ToString())
                         </a>
                     }
                 </div>

@@ -6,6 +6,7 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
+using L4D2PlayStats.Hub.Core.Modules.Recordings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -480,12 +481,12 @@ public class ChampionshipsAdminController(
     }
 
     [HttpPost("{id:int}/series/{seriesId:int}/links")]
-    public Task<IActionResult> SaveLinks(int id, int seriesId, int[]? gameId, ChampionshipGameLinkType[]? type, string?[]? url, string? returnUrl, CancellationToken cancellationToken)
+    public Task<IActionResult> SaveLinks(int id, int seriesId, int[]? gameId, RecordingLinkType[]? type, string?[]? url, string? returnUrl, CancellationToken cancellationToken)
     {
         var games = gameId ?? [];
         var types = type ?? [];
         var urls = url ?? [];
-        var links = games.Select((game, index) => new ChampionshipGameLinkForm(game, index < types.Length ? types[index] : (ChampionshipGameLinkType)(-1), index < urls.Length ? urls[index] : null)).ToList();
+        var links = games.Select((game, index) => new ChampionshipGameLinkForm(game, index < types.Length ? types[index] : (RecordingLinkType)(-1), index < urls.Length ? urls[index] : null)).ToList();
 
         return Run(() => gameLinkService.SaveAsync(seriesId, links, Me, cancellationToken), returnUrl, Address(id, AppConsts.ChampionshipAdminGamesTab));
     }

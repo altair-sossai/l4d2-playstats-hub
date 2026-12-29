@@ -21,6 +21,10 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/pages/matches-details.css" asp-append-version="true"/>
+    @if (Model.Administrator)
+    {
+        <link rel="stylesheet" href="~/css/pages/recording-links.css" asp-append-version="true"/>
+    }
 }
 
 @section Scripts {
@@ -28,6 +32,7 @@
     {
         <script type="application/json" id="matches-details-config">{ "values": { "matchesUrl": @Json.Serialize(AppConsts.MatchesUrl), "invalidScoreRange": @Json.Serialize(L["Invalid score range"].Value), "antiforgeryHeaders": @Json.Serialize(new Dictionary<string, string?> { [AppConsts.AntiforgeryHeader] = Antiforgery.GetAndStoreTokens(Context).RequestToken }) } }</script>
         <script src="~/js/pages/matches-details.js" asp-append-version="true"></script>
+        <script src="~/js/pages/recording-links.js" asp-append-version="true"></script>
     }
 }
 
@@ -61,6 +66,7 @@
 @if (Model.Administrator)
 {
     @await Html.PartialAsync("_MatchDelete", new MatchDeleteModel(match, campaignName, Model.Card.MatchStart, Model.Statistics.Count, null, championshipLink))
+    @await Html.PartialAsync("_MatchLinks", Model.Card)
 }
 
 <div class="match">
