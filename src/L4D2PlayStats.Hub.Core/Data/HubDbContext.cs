@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Modules.Administrators;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat;
+using L4D2PlayStats.Hub.Core.Modules.Broadcasts;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.GameModes;
@@ -64,6 +65,7 @@ public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubS
     public DbSet<QueueEntry> QueueEntries => Set<QueueEntry>();
     public DbSet<QueueStarter> QueueStarters => Set<QueueStarter>();
     public DbSet<QueueGame> QueueGames => Set<QueueGame>();
+    public DbSet<Broadcast> Broadcasts => Set<Broadcast>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {

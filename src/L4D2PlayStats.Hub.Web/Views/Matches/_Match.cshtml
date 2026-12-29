@@ -187,6 +187,12 @@
                         @L["Details"]
                     </a>
                 }
+                @if (Model.Video is { } video)
+                {
+                    <a href="@YouTubeUrls.Watch(video.VideoId, video.StartInSeconds)" class="btn btn-default btn-xs btn-block match-video" target="_blank" rel="noopener" title="@L["Watch this match on YouTube"]">
+                        <img src="~/imgs/streams/youtube.svg" alt=""/> YouTube
+                    </a>
+                }
             </div>
             <div class="col-xs-10 right-side">
                 <div class="row teams">

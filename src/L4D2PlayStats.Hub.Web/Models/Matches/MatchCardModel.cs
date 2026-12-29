@@ -13,6 +13,7 @@ public class MatchCardModel
     public bool ShowDetailsButton { get; init; } = true;
     public bool ShowServer { get; init; }
     public string? PlayerPeriod { get; init; }
+    public MatchVideo? Video { get; init; }
 
     public DateTime MatchStart => Match.MatchStartIsUtc ? MatchDisplay.SiteTime(Match.MatchStart, TimeZone) : Match.MatchStart;
     public string DetailsUrl => MatchLinks.Page(Match.Id);

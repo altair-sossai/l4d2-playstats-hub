@@ -30,7 +30,8 @@ Cada cartão mostra:
 - a data e a hora da partida, no fuso horário do site, e quanto tempo ela durou;
 - qual equipe ganhou e por quantos pontos;
 - as duas equipes com o placar final, e cada jogador com os seus prêmios de MVP e tank wipes: uma estrela amarela para cada MVP de SI, uma estrela azul para cada MVP de CI e um Tank para cada [tank wipe](ranking.pt.md#tank-wipes). Quem estava no primeiro mapa e não está no último vem depois dos outros, com uma etiqueta roxa **Rage quit**;
-- um botão **Detalhes**.
+- um botão **Detalhes**;
+- um botão **YouTube**, quando a partida foi [transmitida](administration.pt.md#transmissões), que abre o vídeo no momento em que a partida começa. A página da partida e as partidas de um jogador também o têm. Uma partida que já estava em andamento quando a transmissão começou abre no início do vídeo. Enquanto a transmissão ainda está no ar, o YouTube abre no ponto ao vivo; o começo da partida abre depois que a transmissão termina.
 
 Os filtros no topo escolhem uma temporada, um ano ou todas as temporadas, e um servidor de jogo ou todos. As temporadas aparecem pelo primeiro e pelo último mês, como nos seletores de período: **De 01/2026 até 02/2026**. Com um único servidor de jogo cadastrado, o filtro de servidor tem só esse servidor.
 

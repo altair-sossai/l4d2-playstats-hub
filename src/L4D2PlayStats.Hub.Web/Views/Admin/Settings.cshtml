@@ -345,6 +345,28 @@
                         </div>
                     </div>
                 </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">@L["Matches in the video"]</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="checkbox" style="margin-top: 0">
+                            <label for="Broadcast_MatchVideosShown">
+                                <input type="checkbox" id="Broadcast_MatchVideosShown" name="Broadcast.MatchVideosShown" value="true" checked="@Model.Broadcast.MatchVideosShown">
+                                <input type="hidden" name="Broadcast.MatchVideosShown" value="false">
+                                @L["Show a YouTube button on the matches that were broadcast"] @FieldHelp.Tip(L["The button opens the video of the broadcast at the moment the match starts. Only broadcasts made since the site keeps the position of the video have it."])
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="Broadcast_MatchVideoLeadInSeconds">@L["Seconds shown before the start of the match"]</label>
+                            <input class="form-control" id="Broadcast_MatchVideoLeadInSeconds" name="Broadcast.MatchVideoLeadInSeconds" type="number" min="0" max="@CoreConsts.MatchVideoLongestLeadInSeconds" value="@Model.Broadcast.MatchVideoLeadInSeconds">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label for="Broadcast_PositionAdjustmentInSeconds">@L["Adjustment of the position, in seconds"] @FieldHelp.Tip(L["Moves the start of every match and of every clip in the video, also the ones already made. Use a positive number when they start too early, and a negative one when they start too late."])</label>
+                            <input class="form-control" id="Broadcast_PositionAdjustmentInSeconds" name="Broadcast.PositionAdjustmentInSeconds" type="number" min="-@CoreConsts.BroadcastLargestPositionAdjustmentInSeconds" max="@CoreConsts.BroadcastLargestPositionAdjustmentInSeconds" value="@Model.Broadcast.PositionAdjustmentInSeconds">
+                        </div>
+                    </div>
+                </div>
                 </div>
             </div>
         </div>

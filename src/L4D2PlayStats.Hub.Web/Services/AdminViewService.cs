@@ -98,15 +98,19 @@ public class AdminViewService(HubDbContext dbContext, IGameServerPresence presen
         var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);
         var channelUrl = string.IsNullOrWhiteSpace(model.Broadcast.YouTubeChannelUrl) ? null : SafeUrl.Https(model.Broadcast.YouTubeChannelUrl) ?? broadcast.YouTubeChannelUrl;
 
+        broadcast.YouTubeChannelUrl = channelUrl;
+        broadcast.MatchVideosShown = model.Broadcast.MatchVideosShown;
+        broadcast.MatchVideoLeadInSeconds = model.Broadcast.MatchVideoLeadInSeconds;
+        broadcast.PositionAdjustmentInSeconds = model.Broadcast.PositionAdjustmentInSeconds;
+
         if (model.RemoveYouTubeKeys)
         {
-            return new BroadcastSettings
-            {
-                YouTubeChannelUrl = channelUrl
-            };
-        }
+            broadcast.YouTubeClientId = null;
+            broadcast.YouTubeClientSecret = null;
+            broadcast.YouTubeRefreshToken = null;
 
-        broadcast.YouTubeChannelUrl = channelUrl;
+            return broadcast;
+        }
 
         if (!string.IsNullOrWhiteSpace(model.Broadcast.YouTubeClientId))
             broadcast.YouTubeClientId = model.Broadcast.YouTubeClientId.Trim();

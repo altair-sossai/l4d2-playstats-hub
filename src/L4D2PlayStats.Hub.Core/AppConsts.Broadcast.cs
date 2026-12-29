@@ -33,4 +33,9 @@ public static partial class AppConsts
     public const int GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps = 8000;
     public const int GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps = 12000;
     public const int GameServerBroadcastOnAirWindowInSeconds = 90;
+    public const int BroadcastLargestPositionAdjustmentInSeconds = 60;
+    public const int DefaultMatchVideoLeadInSeconds = 5;
+    public const int MatchVideoLongestLeadInSeconds = 300;
+    public const int BroadcastVideoIdMaxLength = 20;
+    public const double BroadcastMarkToleranceInSeconds = 1;
 }

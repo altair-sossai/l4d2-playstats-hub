@@ -86,6 +86,17 @@ a, a:visited, a:hover, a:active {
     max-height: 155px;
 }
 
+.match .match-video {
+    overflow: hidden;
+    margin-top: 5px;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.match .match-video img {
+    width: 14px;
+}
+
 .show-mobile {
     display: none;
 }
