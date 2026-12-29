@@ -1,0 +1,16 @@
+@model int
+@switch (Model)
+{
+    case 1:
+        <img src="~/imgs/first-place.png" alt="@L["First place"]" title="@L["First place"]" class="place" data-toggle="tooltip" data-placement="top"/>
+        break;
+    case 2:
+        <img src="~/imgs/second-place.png" alt="@L["Second place"]" title="@L["Second place"]" class="place" data-toggle="tooltip" data-placement="top"/>
+        break;
+    case 3:
+        <img src="~/imgs/third-place.png" alt="@L["Third place"]" title="@L["Third place"]" class="place" data-toggle="tooltip" data-placement="top"/>
+        break;
+    default:
+        @($"#{Model:N0}")
+        break;
+}

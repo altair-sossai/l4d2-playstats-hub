@@ -144,9 +144,7 @@
             <div class="modal-dialog" role="document">
                 <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.StreamChannelsUrl/@platform" data-confirm="@L["Send this channel for approval? The administration checks that it is yours and approves or refuses it."]">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="@modal-title"><img src="@StreamDisplay.Icon(platform)" alt="" class="stream-icon"/> @title</h4>
                     </div>
                     <div class="modal-body">
@@ -156,12 +154,7 @@
                             <span class="help-block">@L["Paste the address of your channel, such as {0}. Only your own channel: the administration refuses channels of other people.", StreamDisplay.Example(platform)]</span>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-primary">
-                            <span class="glyphicon glyphicon-send"></span> @L["Send for approval"]
-                        </button>
-                    </div>
+                    @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Send for approval"].Value, "send", "btn-primary"))
                 </form>
             </div>
         </div>

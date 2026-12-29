@@ -1,0 +1,7 @@
+@model ModalFooterModel
+<div class="modal-footer">
+    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
+    <button type="submit" class="btn @Model.ButtonClass">
+        <span class="glyphicon glyphicon-@Model.Icon"></span> @Model.Label
+    </button>
+</div>

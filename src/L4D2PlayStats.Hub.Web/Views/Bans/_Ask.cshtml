@@ -4,9 +4,7 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.BanReportsUrl" data-confirm="@L["Send this request to the administration? If it goes to a vote, everyone reads it with your name."]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="ban-report-title">@L["Ask for a ban"]</h4>
             </div>
             <div class="modal-body">
@@ -29,12 +27,7 @@
                     <span class="help-block"><span class="ban-report-length">0</span> / @CoreConsts.BanReportReasonMaxLength</span>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-danger">
-                    <span class="glyphicon glyphicon-send"></span> @L["Send the request"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Send the request"].Value, "send", "btn-danger"))
         </form>
     </div>
 </div>

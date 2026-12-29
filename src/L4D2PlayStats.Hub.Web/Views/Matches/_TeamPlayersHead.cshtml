@@ -1,0 +1,28 @@
+@model IReadOnlyList<MatchPlayerResult>
+<thead>
+<tr>
+    <th class="text-center"></th>
+    @foreach (var player in Model)
+    {
+        <th class="text-center" colspan="2">
+            <a href="/player/@player.CommunityId" title="@player.Name?.TruncatePlayerName()">
+                @player.Name?.TruncatePlayerName()
+            </a>
+        </th>
+    }
+    <th class="text-center">@L["Total"]</th>
+</tr>
+<tr>
+    <th></th>
+    @for (var i = 0; i < Model.Count; i++)
+    {
+        <th class="text-right">
+            <small>@L["Value"]</small>
+        </th>
+        <th class="text-left">
+            <small>@L["Team %"]</small>
+        </th>
+    }
+    <th></th>
+</tr>
+</thead>

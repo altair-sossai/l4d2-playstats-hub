@@ -34,9 +34,4 @@ public class PlayerDetailsModel(
     public IReadOnlyList<PlayerCampaignRow> Campaigns => details.Campaigns;
     public PlayerRelation? HeadToHead => details.HeadToHead;
     public IReadOnlyList<PlayerRelationRow> Relations => details.Relations;
-
-    public DateTime LocalTime(DateTime utc)
-    {
-        return SiteTime.FromUtc(utc, TimeZone);
-    }
 }

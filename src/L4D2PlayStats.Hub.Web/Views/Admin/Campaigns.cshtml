@@ -78,9 +78,7 @@ else
             <input type="hidden" id="campaign-id" name="Id" value="">
             <input type="hidden" id="campaign-maps" name="Maps" value="">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="campaign-edit-title" data-add="@L["Add a campaign"]" data-edit="@L["Edit the campaign"]">@L["Add a campaign"]</h4>
             </div>
             <div class="modal-body">
@@ -111,12 +109,7 @@ else
                     </template>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>

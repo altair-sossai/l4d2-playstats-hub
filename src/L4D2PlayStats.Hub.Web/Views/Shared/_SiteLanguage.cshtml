@@ -1,0 +1,11 @@
+@model SettingsViewModel
+@{
+    var cultures = new Dictionary<string, string> { ["en-US"] = "English", ["pt-BR"] = "Português", ["es-ES"] = "Español" };
+}
+<label for="Site_DefaultCulture">@L["Default language"] @FieldHelp.Tip(L["The language of visitors who have not chosen one. Each visitor can change it in the settings menu, and the choice is remembered in that browser."])</label>
+<select class="form-control" id="Site_DefaultCulture" name="Site.DefaultCulture">
+    @foreach (var culture in cultures)
+    {
+        <option value="@culture.Key" selected="@(culture.Key == Model.Site.DefaultCulture)">@culture.Value</option>
+    }
+</select>

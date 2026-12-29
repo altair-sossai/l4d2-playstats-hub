@@ -3,7 +3,6 @@
 @inject BrandingStore Branding
 @{
     ViewData["Title"] = L["Settings"].Value;
-    var cultures = new Dictionary<string, string> { ["en-US"] = "English", ["pt-BR"] = "Português", ["es-ES"] = "Español" };
     var logoTypes = string.Join(",", AppConsts.LogoContentTypes.Keys);
     var logoMegabytes = AppConsts.LogoMaxBytes / AppConsts.BytesPerMegabyte;
     var tabs = new AdminTabsModel(
@@ -57,25 +56,12 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="form-group">
-                                    <label for="Site_DefaultCulture">@L["Default language"] @FieldHelp.Tip(L["The language of visitors who have not chosen one. Each visitor can change it in the settings menu, and the choice is remembered in that browser."])</label>
-                                    <select class="form-control" id="Site_DefaultCulture" name="Site.DefaultCulture">
-                                        @foreach (var culture in cultures)
-                                        {
-                                            <option value="@culture.Key" selected="@(culture.Key == Model.Site.DefaultCulture)">@culture.Value</option>
-                                        }
-                                    </select>
+                                    @await Html.PartialAsync("_SiteLanguage", Model)
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="form-group">
-                                    <label for="Site_TimeZone">@L["Time zone"] @FieldHelp.More(L["The clock of the site: the dates on the pages and the start and end of each season."], L["Time zone"], L["Every date and time on the site is shown in this time zone. It also decides the day used by the vote limits of the community ranking and the moment each season starts and ends: a season that ends on 31 December ends at midnight in this time zone.\nChoose the time zone of your community from the list, such as America/Sao_Paulo or Europe/Lisbon. A name the server does not recognize is not saved, and the previous time zone stays."])</label>
-                                    <input class="form-control" id="Site_TimeZone" name="Site.TimeZone" value="@Model.Site.TimeZone" list="timezones">
-                                    <datalist id="timezones">
-                                        @foreach (var zone in Model.TimeZones)
-                                        {
-                                            <option value="@zone"></option>
-                                        }
-                                    </datalist>
+                                    @await Html.PartialAsync("_SiteTimeZone", Model)
                                 </div>
                             </div>
                         </div>

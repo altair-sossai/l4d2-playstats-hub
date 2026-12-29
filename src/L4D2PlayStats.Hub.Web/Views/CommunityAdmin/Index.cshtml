@@ -300,9 +300,7 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="/admin/community/reset">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title text-danger" id="community-reset-title">
                     <span class="glyphicon glyphicon-warning-sign"></span> @L["Reset the community ranking?"]
                 </h4>
@@ -313,12 +311,7 @@
                     <strong>@L["This cannot be undone. Are you sure?"]</strong>
                 </p>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-danger">
-                    <span class="glyphicon glyphicon-trash"></span> @L["Yes, delete everything"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Yes, delete everything"].Value, "trash", "btn-danger"))
         </form>
     </div>
 </div>
@@ -328,9 +321,7 @@
         <form class="modal-content" method="post" asp-antiforgery="true" action="/admin/community/voters/delete" data-confirm="@L["Remove all votes of this voter?"]">
             <input type="hidden" name="returnUrl" value="@votersUrl">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="ca-remove-title">@L["Remove votes"]</h4>
             </div>
             <div class="modal-body">
@@ -347,12 +338,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-danger">
-                    <span class="glyphicon glyphicon-trash"></span> @L["Remove votes"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Remove votes"].Value, "trash", "btn-danger"))
         </form>
     </div>
 </div>

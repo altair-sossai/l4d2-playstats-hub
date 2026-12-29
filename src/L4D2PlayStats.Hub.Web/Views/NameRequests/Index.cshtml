@@ -75,9 +75,7 @@ else
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.NameRequestsUrl" data-confirm="@L["Ask for this name? The administration receives your request and approves or refuses it."]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="name-request-title">@L["Ask for a new name"]</h4>
             </div>
             <div class="modal-body">
@@ -87,12 +85,7 @@ else
                     <span class="help-block">@L["The name you will use on the game servers and on the site."]</span>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>

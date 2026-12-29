@@ -25,20 +25,7 @@
 </p>
 
 <div class="admin-toolbar">
-    <form method="get" class="admin-filters" action="@AppConsts.StreamChannelsAdminUrl">
-        <div class="input-group admin-search">
-            <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or channel"]" aria-label="@L["Name, Steam ID or channel"]">
-            <span class="input-group-btn">
-                <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
-                    <span class="glyphicon glyphicon-search"></span>
-                </button>
-            </span>
-        </div>
-        @if (!string.IsNullOrEmpty(Model.Search))
-        {
-            <a class="btn btn-link" href="@AppConsts.StreamChannelsAdminUrl">@L["Clear filters"]</a>
-        }
-    </form>
+    @await Html.PartialAsync("_SearchForm", new SearchFormModel(AppConsts.StreamChannelsAdminUrl, Model.Search, L["Name, Steam ID or channel"].Value))
 </div>
 
 @await Html.PartialAsync("_AdminTabs", tabs)

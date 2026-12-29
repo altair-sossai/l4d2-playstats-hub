@@ -1,0 +1,8 @@
+@model SearchFormModel
+<form method="get" class="admin-filters" action="@Model.Url">
+    @await Html.PartialAsync("_SearchBox", new SearchBoxModel(Model.Search, Model.Placeholder))
+    @if (!string.IsNullOrEmpty(Model.Search))
+    {
+        <a class="btn btn-link" href="@Model.Url">@L["Clear filters"]</a>
+    }
+</form>

@@ -10,9 +10,7 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/teams" data-confirm="@L["Add this team to the championship?"]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="team-add-title">@L["Add a team"]</h4>
             </div>
             <div class="modal-body">
@@ -27,12 +25,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -41,9 +34,7 @@
     <div class="modal-dialog modal-sm" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/teams/many" data-confirm="@L["Add these teams? They are named Team A, Team B and so on, and can be renamed later."]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="teams-add-title">@L["Add several teams"]</h4>
             </div>
             <div class="modal-body">
@@ -52,12 +43,7 @@
                     <input type="number" class="form-control" id="teams-add-count" name="count" min="1" max="@CoreConsts.ChampionshipMaxTeams" value="4" required>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -71,9 +57,7 @@
         <div class="modal-dialog" role="document">
             <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/teams/@team.Id" enctype="multipart/form-data" data-confirm="@L["Save the changes to this team? A name, tag or flag changed here is shown at once."]">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="team-edit-title-@team.Id">@L["Edit the team"]</h4>
                 </div>
                 <div class="modal-body">
@@ -144,12 +128,7 @@
                         </label>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-primary">
-                        <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                    </button>
-                </div>
+                @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
             </form>
         </div>
     </div>
@@ -160,9 +139,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="team-review-title-@team.Id">@L["Review the change of {0}", team.Name]</h4>
                     </div>
                     <div class="modal-body">
@@ -233,9 +210,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="team-players-title-@team.Id">@L["Players of {0}", team.Name] <small>@members.Count / @championship.RosterSize</small></h4>
                 </div>
                 <div class="modal-body">

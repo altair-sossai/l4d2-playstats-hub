@@ -1,0 +1,9 @@
+@model SearchBoxModel
+<div class="input-group admin-search">
+    <input class="form-control" name="@AppConsts.SearchQuery" type="search" value="@Model.Search" placeholder="@Model.Placeholder" aria-label="@Model.Placeholder">
+    <span class="input-group-btn">
+        <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
+            <span class="glyphicon glyphicon-search"></span>
+        </button>
+    </span>
+</div>

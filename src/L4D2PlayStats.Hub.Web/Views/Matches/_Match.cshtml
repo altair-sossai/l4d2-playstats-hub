@@ -8,6 +8,35 @@
 
     var fontColor = light ? AppConsts.MatchChartLightFontColor : AppConsts.MatchChartDarkFontColor;
 
+    var legend = new
+    {
+        display = true,
+        position = "bottom",
+        labels = new { fontColor }
+    };
+
+    var scales = new
+    {
+        xAxes = new object[]
+        {
+            new
+            {
+                ticks = new { fontColor }
+            }
+        },
+        yAxes = new object[]
+        {
+            new
+            {
+                ticks = new
+                {
+                    fontColor,
+                    beginAtZero = true
+                }
+            }
+        }
+    };
+
     var scoreboardChart = new
     {
         type = "line",
@@ -31,35 +60,10 @@
                 text = L["Scoreboard"].Value,
                 fontColor
             },
-            legend = new
-            {
-                display = true,
-                position = "bottom",
-                labels = new { fontColor }
-            },
+            legend,
             responsive = true,
             maintainAspectRatio = false,
-            scales = new
-            {
-                xAxes = new object[]
-                {
-                    new
-                    {
-                        ticks = new { fontColor }
-                    }
-                },
-                yAxes = new object[]
-                {
-                    new
-                    {
-                        ticks = new
-                        {
-                            fontColor,
-                            beginAtZero = true
-                        }
-                    }
-                }
-            }
+            scales
         }
     };
 
@@ -84,35 +88,10 @@
                 image = Url.Content("~/imgs/infected-type/tank.jpg"),
                 label = L["Tank wipe"].Value
             },
-            legend = new
-            {
-                display = true,
-                position = "bottom",
-                labels = new { fontColor }
-            },
+            legend,
             responsive = true,
             maintainAspectRatio = false,
-            scales = new
-            {
-                xAxes = new object[]
-                {
-                    new
-                    {
-                        ticks = new { fontColor }
-                    }
-                },
-                yAxes = new object[]
-                {
-                    new
-                    {
-                        ticks = new
-                        {
-                            fontColor,
-                            beginAtZero = true
-                        }
-                    }
-                }
-            }
+            scales
         }
     };
 

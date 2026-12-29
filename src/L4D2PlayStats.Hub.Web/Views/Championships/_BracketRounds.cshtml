@@ -1,0 +1,28 @@
+@model (ChampionshipPageModel Page, ChampionshipStage Stage)
+@{
+    var stage = Model.Stage;
+    var rounds = Model.Page.Rounds(stage);
+    var third = ChampionshipStages.ThirdPlace(stage);
+}
+
+<div class="bracket-home">
+    @for (var round = 1; round <= rounds; round++)
+    {
+        <div class="bracket-home-round">
+            <div class="bracket-home-round-title">@ChampionshipTexts.Round(L, stage, round, rounds)</div>
+            <div class="bracket-home-round-series">
+                @foreach (var series in ChampionshipStages.BracketRound(stage, round))
+                {
+                    @await Html.PartialAsync("_BracketMatch", (Model.Page, series))
+                }
+            </div>
+        </div>
+    }
+</div>
+@if (third != null)
+{
+    <div class="bracket-home-third">
+        <div class="bracket-home-round-title">@L["Third place"]</div>
+        @await Html.PartialAsync("_BracketMatch", (Model.Page, third))
+    </div>
+}

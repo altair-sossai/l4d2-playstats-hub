@@ -33,13 +33,7 @@
 
 @if (Model.Statistics.Count == 0)
 {
-    <div class="row">
-        <div class="col-xs-12">
-            <h4 class="text-center">
-                @L["No match found"]
-            </h4>
-        </div>
-    </div>
+    @await Html.PartialAsync("_NoMatch")
     return;
 }
 
@@ -160,33 +154,7 @@
         @string.Format(L["Statistics of team {0} playing as survivors"].Value, team.Code)
     </div>
     <table class="table table-striped table-hover table-condensed table-responsive">
-        <thead>
-        <tr>
-            <th class="text-center"></th>
-            @foreach (var player in team.Players)
-            {
-                <th class="text-center" colspan="2">
-                    <a href="/player/@player.CommunityId" title="@player.Name?.TruncatePlayerName()">
-                        @player.Name?.TruncatePlayerName()
-                    </a>
-                </th>
-            }
-            <th class="text-center">@L["Total"]</th>
-        </tr>
-        <tr>
-            <th></th>
-            @for (var i = 0; i < team.Players.Count; i++)
-            {
-                <th class="text-right">
-                    <small>@L["Value"]</small>
-                </th>
-                <th class="text-left">
-                    <small>@L["Team %"]</small>
-                </th>
-            }
-            <th></th>
-        </tr>
-        </thead>
+        @await Html.PartialAsync("_TeamPlayersHead", team.Players)
         <tbody>
         <tr>
             <td>@L["SI MVP awards"]</td>
@@ -441,33 +409,7 @@
             @string.Format(L["Statistics of team {0} playing as infected"].Value, team.Code)
         </div>
         <table class="table table-striped table-hover table-condensed table-responsive">
-            <thead>
-            <tr>
-                <th class="text-center"></th>
-                @foreach (var player in team.Players)
-                {
-                    <th class="text-center" colspan="2">
-                        <a href="/player/@player.CommunityId" title="@player.Name?.TruncatePlayerName()">
-                            @player.Name?.TruncatePlayerName()
-                        </a>
-                    </th>
-                }
-                <th class="text-center">@L["Total"]</th>
-            </tr>
-            <tr>
-                <th></th>
-                @for (var i = 0; i < team.Players.Count; i++)
-                {
-                    <th class="text-right">
-                        <small>@L["Value"]</small>
-                    </th>
-                    <th class="text-left">
-                        <small>@L["Team %"]</small>
-                    </th>
-                }
-                <th></th>
-            </tr>
-            </thead>
+            @await Html.PartialAsync("_TeamPlayersHead", team.Players)
             <tbody>
             <tr>
                 <td>

@@ -40,14 +40,7 @@
 
 <div class="admin-toolbar">
     <form method="get" class="admin-filters" action="@AppConsts.ForcedNamesUrl">
-        <div class="input-group admin-search">
-            <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name or Steam ID"]" aria-label="@L["Name or Steam ID"]">
-            <span class="input-group-btn">
-                <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
-                    <span class="glyphicon glyphicon-search"></span>
-                </button>
-            </span>
-        </div>
+        @await Html.PartialAsync("_SearchBox", new SearchBoxModel(Model.Search, L["Name or Steam ID"].Value))
     </form>
     <div class="admin-toolbar-actions">
         <button class="btn btn-default" type="button" data-toggle="modal" data-target="#fn-import-modal">
@@ -132,7 +125,7 @@
                 <tbody>
                 @foreach (var request in Model.Requests.Items)
                 {
-                    var name = DisplayNames.Apply(request.CommunityId, request.CommunityId.ToString());
+                    var name = DisplayNames.NameOrId(request.CommunityId, null);
 
                     <tr>
                         <td class="text-center vertical-align-middle slim hide-mobile" style="margin: 0; padding: 0">
@@ -181,9 +174,7 @@
         <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.ForcedNamesUrl/save" data-related-accounts="@AppConsts.RelatedForcedNamesList" data-related-accounts-player="#fn-player" data-confirm="@L["Save this forced name? The player is shown with it on the servers and on the site."]">
             <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="fn-edit-title" data-add="@L["Add a forced name"]" data-edit="@L["Edit the forced name"]"></h4>
             </div>
             <div class="modal-body">
@@ -204,12 +195,7 @@
                     <span class="help-block">@L["The name the player always uses on the game servers and on the site."]</span>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>
@@ -218,21 +204,14 @@
     <div class="modal-dialog" role="document">
         <form class="modal-content" method="post" asp-antiforgery="true" action="@AppConsts.ForcedNamesUrl/import" data-confirm="@L["Import the names of this file into the list of forced names?"]">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="fn-import-title">@L["Import from forced_names.cfg"]</h4>
             </div>
             <div class="modal-body">
                 <p>@L["Paste the contents of the forced_names.cfg file of the l4d2_forced_names plugin. Each line with a Steam ID and a name between quotes is added, or updates the name already on the list."]</p>
                 <textarea class="form-control admin-mono" name="text" rows="10" required placeholder="&quot;STEAM_0:0:12345678&quot; &quot;Player&quot;"></textarea>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-import"></span> @L["Import"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Import"].Value, "import", "btn-primary"))
         </form>
     </div>
 </div>

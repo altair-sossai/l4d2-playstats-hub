@@ -8,9 +8,7 @@
         <form class="modal-content" method="post" asp-antiforgery="true" action="@Model.Url/anti-cheat" data-confirm="@L["Let this player play the games of the championship without the Anti-Cheat?"]">
             <input type="hidden" name="returnUrl" value="@returnUrl">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                @await Html.PartialAsync("_ModalClose")
                 <h4 class="modal-title" id="anti-cheat-add-title">@L["Exempt from the Anti-Cheat"]</h4>
             </div>
             <div class="modal-body">
@@ -24,12 +22,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                <button type="submit" class="btn btn-primary">
-                    <span class="glyphicon glyphicon-floppy-disk"></span> @L["Save"]
-                </button>
-            </div>
+            @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))
         </form>
     </div>
 </div>

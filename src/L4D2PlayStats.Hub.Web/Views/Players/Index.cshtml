@@ -88,21 +88,7 @@
 
             <tr class="hover @(CurrentUser.ItIsMe(player.CommunityId) ? "it-is-me" : string.Empty)">
                 <td class="text-center vertical-align-middle">
-                    @switch (player.Position)
-                    {
-                        case 1:
-                            <img src="~/imgs/first-place.png" alt="@L["First place"]" title="@L["First place"]" class="place" data-toggle="tooltip" data-placement="top"/>
-                            break;
-                        case 2:
-                            <img src="~/imgs/second-place.png" alt="@L["Second place"]" title="@L["Second place"]" class="place" data-toggle="tooltip" data-placement="top"/>
-                            break;
-                        case 3:
-                            <img src="~/imgs/third-place.png" alt="@L["Third place"]" title="@L["Third place"]" class="place" data-toggle="tooltip" data-placement="top"/>
-                            break;
-                        default:
-                            @($"#{player.Position:N0}")
-                            break;
-                    }
+                    @await Html.PartialAsync("_RankingPosition", player.Position)
                 </td>
                 <td class="text-center vertical-align-middle slim" style="margin: 0; padding: 0">
                     <a href="@PlayerUrls.Details(player.CommunityId, null, seasonId)" title="@row.Name">

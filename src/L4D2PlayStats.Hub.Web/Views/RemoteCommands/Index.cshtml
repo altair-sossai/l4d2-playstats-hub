@@ -120,9 +120,7 @@
         <div class="modal-dialog" role="document">
             <form class="modal-content" method="post" asp-antiforgery="true" action="/admin/remote-commands" data-confirm="@L["Send this command to the server now?"]">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="remote-command-title">@L["Send a command to a game server"]</h4>
                 </div>
                 <div class="modal-body">
@@ -148,12 +146,7 @@
                         <span class="help-block" style="margin-bottom: 0">@L["The terminal button builds the command step by step, and you can still edit it before sending."]</span>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-primary">
-                        <span class="glyphicon glyphicon-send"></span> @L["Send"]
-                    </button>
-                </div>
+                @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Send"].Value, "send", "btn-primary"))
             </form>
         </div>
     </div>

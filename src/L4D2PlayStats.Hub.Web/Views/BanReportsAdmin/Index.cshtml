@@ -34,20 +34,7 @@
         <p class="text-muted">@L["What the players asked for. Open a request to read it and refuse it, ban the player or open a vote. Nobody else sees a request before that."]</p>
 
         <div class="admin-toolbar">
-            <form method="get" class="admin-filters" action="@AppConsts.BanReportsAdminUrl">
-                <div class="input-group admin-search">
-                    <input class="form-control" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or reason"]" aria-label="@L["Name, Steam ID or reason"]">
-                    <span class="input-group-btn">
-                        <button class="btn btn-default" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
-                            <span class="glyphicon glyphicon-search"></span>
-                        </button>
-                    </span>
-                </div>
-                @if (!string.IsNullOrEmpty(Model.Search))
-                {
-                    <a class="btn btn-link" href="@AppConsts.BanReportsAdminUrl">@L["Clear filters"]</a>
-                }
-            </form>
+            @await Html.PartialAsync("_SearchForm", new SearchFormModel(AppConsts.BanReportsAdminUrl, Model.Search, L["Name, Steam ID or reason"].Value))
         </div>
 
         @if (Model.Requests.Total == 0)

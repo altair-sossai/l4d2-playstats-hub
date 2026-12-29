@@ -64,21 +64,14 @@
         <div class="modal-dialog" role="document">
             <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "reopen")">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="ban-report-reopen-title">@L["Open the vote again"]</h4>
                 </div>
                 <div class="modal-body">
                     <p>@L["Open the vote again? The votes already given stay, and it goes on until {0}. Everyone is notified.", Display.DateTime(report.VotingEndsAtUtc!.Value, Model.TimeZone)]</p>
                     @await Html.PartialAsync("_BanReportTally", Model.Tally)
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-primary">
-                        <span class="glyphicon glyphicon-repeat"></span> @L["Open the vote again"]
-                    </button>
-                </div>
+                @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Open the vote again"].Value, "repeat", "btn-primary"))
             </form>
         </div>
     </div>
@@ -92,21 +85,14 @@
             <div class="modal-dialog" role="document">
                 <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "close")">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="ban-report-close-title">@L["End the vote now"]</h4>
                     </div>
                     <div class="modal-body">
                         <p>@L["End the vote now? The votes given until now decide the result."]</p>
                         @await Html.PartialAsync("_BanReportTally", Model.Tally)
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-primary">
-                            <span class="glyphicon glyphicon-stop"></span> @L["End the vote now"]
-                        </button>
-                    </div>
+                    @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["End the vote now"].Value, "stop", "btn-primary"))
                 </form>
             </div>
         </div>
@@ -118,9 +104,7 @@
             <div class="modal-dialog" role="document">
                 <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "open")" data-ban-form data-confirm="@L["Open the vote? The request becomes public and everyone is notified."]">
                     <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        @await Html.PartialAsync("_ModalClose")
                         <h4 class="modal-title" id="ban-report-open-title">@L["Open a vote"]</h4>
                     </div>
                     <div class="modal-body">
@@ -136,12 +120,7 @@
                             <textarea class="form-control" id="ban-report-open-reason" name="reason" rows="2" maxlength="@CoreConsts.BanReasonMaxLength"></textarea>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                        <button type="submit" class="btn btn-primary">
-                            <span class="glyphicon glyphicon-thumbs-up"></span> @L["Open a vote"]
-                        </button>
-                    </div>
+                    @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Open a vote"].Value, "thumbs-up", "btn-primary"))
                 </form>
             </div>
         </div>
@@ -151,9 +130,7 @@
         <div class="modal-dialog" role="document">
             <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "ban")" data-ban-form data-confirm="@L["Ban this player? What you chose is blocked at once, and the player is told about it."]">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="ban-report-ban-title">@L["Ban {0}", Model.Name]</h4>
                 </div>
                 <div class="modal-body">
@@ -171,12 +148,7 @@
                         <textarea class="form-control" id="ban-report-note" name="note" rows="2" maxlength="@CoreConsts.BanReportDecisionMaxLength"></textarea>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-danger">
-                        <span class="glyphicon glyphicon-ban-circle"></span> @L["Ban"]
-                    </button>
-                </div>
+                @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Ban"].Value, "ban-circle", "btn-danger"))
             </form>
         </div>
     </div>
@@ -185,9 +157,7 @@
         <div class="modal-dialog" role="document">
             <form class="modal-content" method="post" asp-antiforgery="true" action="@BanReportUrls.Admin(report.Id, "refuse")" data-confirm="@L["Refuse this request? Who asked is told why."]">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="@L["Close"]">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    @await Html.PartialAsync("_ModalClose")
                     <h4 class="modal-title" id="ban-report-refuse-title">@L["Refuse the request"]</h4>
                 </div>
                 <div class="modal-body">
@@ -196,12 +166,7 @@
                         <textarea class="form-control" id="ban-report-refusal" name="reason" rows="3" required maxlength="@CoreConsts.BanReportDecisionMaxLength"></textarea>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">@L["Cancel"]</button>
-                    <button type="submit" class="btn btn-danger">
-                        <span class="glyphicon glyphicon-remove"></span> @L["Refuse"]
-                    </button>
-                </div>
+                @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Refuse"].Value, "remove", "btn-danger"))
             </form>
         </div>
     </div>

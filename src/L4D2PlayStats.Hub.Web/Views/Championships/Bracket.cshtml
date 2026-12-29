@@ -15,34 +15,12 @@
 
 @foreach (var stage in stages)
 {
-    var rounds = Model.Rounds(stage);
-    var third = ChampionshipStages.ThirdPlace(stage);
 
     <section class="championship-section championship-bracket-home">
         <div class="championship-section-head">
             <h2>@stage.Name <small class="text-muted">@L["Best of {0}", stage.BestOf]</small></h2>
         </div>
-        <div class="bracket-home">
-            @for (var round = 1; round <= rounds; round++)
-            {
-                <div class="bracket-home-round">
-                    <div class="bracket-home-round-title">@ChampionshipTexts.Round(L, stage, round, rounds)</div>
-                    <div class="bracket-home-round-series">
-                        @foreach (var series in ChampionshipStages.BracketRound(stage, round))
-                        {
-                            @await Html.PartialAsync("_BracketMatch", (Model, series))
-                        }
-                    </div>
-                </div>
-            }
-        </div>
-        @if (third != null)
-        {
-            <div class="bracket-home-third">
-                <div class="bracket-home-round-title">@L["Third place"]</div>
-                @await Html.PartialAsync("_BracketMatch", (Model, third))
-            </div>
-        }
+        @await Html.PartialAsync("_BracketRounds", (Model, stage))
     </section>
 }
 

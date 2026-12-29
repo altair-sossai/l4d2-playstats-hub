@@ -43,7 +43,8 @@ The site opens on `http://localhost:5080`. On the first run it prints a setup co
 
 ## Code rules
 
-- **No comments in code.** Names and small methods carry the meaning. The one exception is the `///` documentation of the [public API](#public-api), which becomes its reference.
+- **Comments only for the why.** Names and small methods carry the meaning; a comment is for the reason the code does not show. The `///` documentation of the [public API](#public-api) is the exception: it becomes its reference.
+- **Reuse before writing.** Look for the piece that already does it, and when a block is needed a second time, move it to one place instead of copying it. The [shared pieces of the pages](#web-pages) are listed below.
 - **Constants live in `AppConsts`**, at the root of the project that uses them. No magic numbers or repeated strings in the code.
 - **One type per file.** Every class, record, interface and enum has its own file, named after it.
 - **Do not change the result of a call inline.** Write `var player = Find(id); player.Wins++;` instead of `Find(id).Wins++`.
@@ -102,6 +103,16 @@ A test fails when the model and the migrations of the database in use do not mat
 - Styles and scripts live in static files that the browser caches: `wwwroot/css/admin.css`, `administration.css` and `pagination.css` for the shared admin and list styles (loaded by the `_AdminStyles`, `_AdministrationStyles` and `_PaginationStyles` partials), `wwwroot/css/pages` for the styles of each page and partial, and `wwwroot/js/pages` for the script of each page and partial. Only rules that depend on the theme stay in a small inline `<style>`. No view or partial has inline script, except the Google Analytics snippet of the layout: each one has its file in `wwwroot/js/pages`, which reads its translated texts and server values into `var <name>Config` from a `<script type="application/json" id="<name>-config">` block that the view writes just before it, with readable keys such as `refreshInterval` (a test checks that every key a script reads exists in its view). Every local style and script is referenced with `asp-append-version`, which adds a hash of the file to its address: a versioned file is cached for a year, an unversioned style or script is checked again on every load, so a deploy never leaves a browser with an old file. `wwwroot/js/hub.js`, loaded by the layout, has the shared helpers: `Hub.escapeHtml`, `Hub.format`, `Hub.alert`, `Hub.errorText`. A form or button with `data-confirm="…"` asks before it goes on, and `PlayerPicker.open` and `PlayerPicker.swap` (from `_PlayerPickerModal`) choose a player, the second one from inside another window.
 - Every text shown to a visitor goes through the localizer: `@L["Text in English"]`. The English text is the key. Translations are in `Resources/pt-BR*.json` and `Resources/es-ES*.json`: the main file and one file per area, such as `pt-BR.players.json`. When one English word needs two translations, use a key with a context prefix, such as `Rarity.Common`, and give its English text in `Resources/en-US.json`.
 - A form that posts needs `asp-antiforgery="true"`, and its controller needs `[AutoValidateAntiforgeryToken]`. A checkbox bound to a boolean is followed by a hidden input with the same name and the value `false`.
+- The pages share these pieces of the code; use them instead of writing the markup again:
+
+  | Need | Piece |
+  |---|---|
+  | A list in pages | `Page<T>` (`Page<T>.Of` cuts a list already in memory, `ToPageAsync` a query), `PaginationModel.Of` and the `_Pagination` partial |
+  | A search box | `_SearchForm`, with the button that clears the search, or `_SearchBox` inside a form with other filters |
+  | A window | `_ModalClose` for the header and `_ModalFooter` for Cancel and the button that saves; `_DetailsButton` and `_DetailsModal` for the details of a row |
+  | An address of the site | The `*Urls` helpers, built with `QueryUrl`, which leaves out empty values and page 1; `Request.SiteUrl(site)` for the full address |
+  | The name of a player | `DisplayNames.Apply`, or `DisplayNames.NameOrId` when a player without a name shows the SteamID64 |
+  | An action of the signed-in player | `RunSignedInAsync` of `HubControllerBase`, which shows the message of the exception of the module |
 - Admin pages use `[Authorize(Policy = AppConsts.AdministratorPolicy)]` and live under `/admin`.
 - The home page and the Commands page also open inside the game (`!ranking`, `!comandos`, `!commands`), in a browser from 2012. See [docs/in-game-browser.md](docs/in-game-browser.md) for what it supports.
 
