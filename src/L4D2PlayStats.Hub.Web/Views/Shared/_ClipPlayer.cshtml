@@ -1,0 +1,31 @@
+@model ClipPlayerModel
+@inject ISettingsService Settings
+@{
+    var clip = Model.Clip;
+    var cut = Model.Cut;
+    var site = await Settings.GetAsync<SiteSettings>();
+    var siteUrl = Context.Request.SiteUrl(site);
+}
+<div class="panel panel-default clip-player">
+    @if (cut == null)
+    {
+        <div class="clip-message">@L["The moment is not in the video of the broadcast."]</div>
+    }
+    else
+    {
+        <div class="clip-message @(Model.Ready ? "hidden" : null)" id="clip-waiting">
+            <span class="glyphicon glyphicon-time"></span>
+            @L["The broadcast is behind the match. The video of the clip opens here in a moment, with no need to reload the page."]
+        </div>
+        <div id="clip-video"></div>
+        <div class="clip-message hidden" id="clip-unavailable">@L["YouTube does not play this video here: it may have been removed. What happened in the moment stays on the page of the clip."]</div>
+        <div class="panel-footer clip-player-footer @(Model.Ready ? null : "hidden")" id="clip-footer">
+            <button type="button" class="btn btn-default btn-sm" id="clip-replay"><span class="glyphicon glyphicon-repeat"></span> @L["Watch from the start"]</button>
+            <a class="btn btn-default btn-sm" href="@YouTubeUrls.Watch(cut.VideoId, cut.Start)" target="_blank" rel="noopener"><img src="~/imgs/streams/youtube.svg" alt="" class="clip-icon"/> @L["Watch on YouTube"]</a>
+            @if (clip.Published)
+            {
+                <span class="clip-share">@L["Copy the link"] @await Html.PartialAsync("_CopyButton", $"{siteUrl}{ClipUrls.Page(clip.Id)}")</span>
+            }
+        </div>
+    }
+</div>

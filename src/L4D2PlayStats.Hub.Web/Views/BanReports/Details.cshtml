@@ -18,6 +18,7 @@
     @await Html.PartialAsync("_AdministrationStyles")
     <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/pages/ban-reports.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
 }
 
 <ol class="breadcrumb">
@@ -67,6 +68,11 @@
 </div>
 <template id="ban-report-details">@await Html.PartialAsync("_RequestDetails", Model)</template>
 
+@if (Model.Clip != null)
+{
+    @await Html.PartialAsync("_Clip", Model)
+}
+
 @if (report.VotingStartedAtUtc != null)
 {
     @await Html.PartialAsync("_Voting", Model)
@@ -77,4 +83,8 @@
 @section Scripts {
     <script src="~/js/pages/ban-form.js" asp-append-version="true"></script>
     <script src="~/js/pages/ban-reports-details.js" asp-append-version="true"></script>
+    @if (Model.Clip != null)
+    {
+        @await Html.PartialAsync("_ClipPlayerScripts", Model.Clip)
+    }
 }

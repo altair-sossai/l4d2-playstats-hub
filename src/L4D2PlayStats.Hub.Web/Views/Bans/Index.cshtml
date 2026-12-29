@@ -118,7 +118,7 @@ else
 @section Scripts {
     @if (requests is { SignedIn: true, Obstacle: null })
     {
-        <script type="application/json" id="ban-reports-config">{ "values": { "checkUrl": @Json.Serialize(AppConsts.BanReportCheckUrl), "askQuery": @Json.Serialize(AppConsts.BanReportAskQuery), "playerQuery": @Json.Serialize(AppConsts.BanReportPlayerQuery) } }</script>
+        <script type="application/json" id="ban-reports-config">{ "values": { "checkUrl": @Json.Serialize(AppConsts.BanReportCheckUrl), "clipsUrl": @Json.Serialize(AppConsts.BanReportClipsUrl), "clipQuery": @Json.Serialize(AppConsts.BanReportClipQuery), "askQuery": @Json.Serialize(AppConsts.BanReportAskQuery), "playerQuery": @Json.Serialize(AppConsts.BanReportPlayerQuery) } }</script>
         <script src="~/js/pages/ban-reports.js" asp-append-version="true"></script>
     }
 }

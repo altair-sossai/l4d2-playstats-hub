@@ -14,7 +14,7 @@ public interface IBanReportService
     Task<Page<BanReport>> PageAsync(PlayerSearch search, int page, int size, CancellationToken cancellationToken = default);
     Task<int> WaitingAsync(CancellationToken cancellationToken = default);
     Task<string?> ObstacleAsync(long requesterId, long? accusedId, CancellationToken cancellationToken = default);
-    Task<BanReport> AskAsync(long requesterId, string? requesterName, long? accusedId, string? reason, CancellationToken cancellationToken = default);
+    Task<BanReport> AskAsync(long requesterId, string? requesterName, long? accusedId, string? reason, int? clipId, CancellationToken cancellationToken = default);
     Task CancelAsync(int reportId, long requesterId, CancellationToken cancellationToken = default);
     Task OpenVoteAsync(int reportId, BanProposal proposal, int hours, BanActor actor, CancellationToken cancellationToken = default);
     Task CloseVoteAsync(int reportId, BanActor actor, CancellationToken cancellationToken = default);

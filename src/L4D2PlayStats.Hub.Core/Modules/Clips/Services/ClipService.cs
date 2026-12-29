@@ -5,6 +5,7 @@ using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
+using L4D2PlayStats.Hub.Core.Modules.BanReports.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Clips.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Clips.Exceptions;
@@ -37,6 +38,7 @@ public class ClipService(
     IGameServerPresence presence,
     ILiveServerStore liveServerStore,
     ILiveSettings liveSettings,
+    IBanReportClipQuery banReportClipQuery,
     INotificationService notifications) : IClipService
 {
     public async Task<ClipRequestResult> RequestAsync(GameServer server, ClipCommand command, CancellationToken cancellationToken = default)
@@ -218,6 +220,16 @@ public class ClipService(
         return NewestAsync(Published(Complete()).Where(clip => clip.CommunityId == communityId), page, size, cancellationToken);
     }
 
+    public Task<Page<Clip>> OfAccusedAsync(long requesterId, long accusedId, int page, int size, CancellationToken cancellationToken = default)
+    {
+        return NewestAsync(OfAccused(requesterId, accusedId), page, size, cancellationToken);
+    }
+
+    public Task<Clip?> FindOfAccusedAsync(int clipId, long requesterId, long accusedId, CancellationToken cancellationToken = default)
+    {
+        return OfAccused(requesterId, accusedId).FirstOrDefaultAsync(clip => clip.Id == clipId, cancellationToken);
+    }
+
     public async Task UpdateAsync(int clipId, long communityId, ClipEdit edit, CancellationToken cancellationToken = default)
     {
         var settings = await settingsService.GetAsync<ClipSettings>(cancellationToken);
@@ -225,7 +237,7 @@ public class ClipService(
 
         await using (await hubState.LockAsync(cancellationToken))
         {
-            var clip = await OwnAsync(clipId, communityId, cancellationToken);
+            var clip = await ChangeableAsync(clipId, communityId, cancellationToken);
 
             // A clip keeps the seconds it was made with even after the administration lowers the limit.
             var before = Math.Clamp(edit.SecondsBefore, 0, Math.Max(settings.MaximumSecondsBefore, clip.SecondsBefore));
@@ -252,7 +264,7 @@ public class ClipService(
     {
         await using (await hubState.LockAsync(cancellationToken))
         {
-            var clip = await OwnAsync(clipId, communityId, cancellationToken);
+            var clip = await ChangeableAsync(clipId, communityId, cancellationToken);
 
             dbContext.Clips.Remove(clip);
 
@@ -281,9 +293,19 @@ public class ClipService(
         hubState.ContentChanged();
     }
 
-    private async Task<Clip> OwnAsync(int clipId, long communityId, CancellationToken cancellationToken)
+    private async Task<Clip> ChangeableAsync(int clipId, long communityId, CancellationToken cancellationToken)
     {
-        return await dbContext.Clips.FirstOrDefaultAsync(clip => clip.Id == clipId && clip.CommunityId == communityId, cancellationToken) ?? throw new ClipException(AppConsts.ClipNotFoundMessage);
+        var clip = await dbContext.Clips.FirstOrDefaultAsync(item => item.Id == clipId && item.CommunityId == communityId, cancellationToken) ?? throw new ClipException(AppConsts.ClipNotFoundMessage);
+
+        if (await banReportClipQuery.HoldingAsync(clipId, communityId, cancellationToken) != null)
+            throw new ClipException(AppConsts.ClipInBanRequestMessage);
+
+        return clip;
+    }
+
+    private IQueryable<Clip> OfAccused(long requesterId, long accusedId)
+    {
+        return Complete().Where(clip => clip.Prepared && (clip.PublishedAtUtc != null || clip.CommunityId == requesterId) && clip.Players.Any(player => player.CommunityId == accusedId));
     }
 
     private IQueryable<Clip> Complete()

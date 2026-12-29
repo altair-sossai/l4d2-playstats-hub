@@ -26,6 +26,10 @@
             </td>
             <td class="vertical-align-middle ban-report-excerpt">
                 <a href="@PlayerUrls.Details(report.CommunityId)" target="@(Model.Administration ? "_blank" : null)">@row.Name</a>
+                @if (row.ClipId != null)
+                {
+                    <a class="ban-report-sub" href="@ClipUrls.Page(row.ClipId.Value)" target="@(Model.Administration ? "_blank" : null)" title="@L["Watch the clip"]"><small><span class="glyphicon glyphicon-film"></span> @L["Clip"]</small></a>
+                }
                 <div class="ban-report-phone">
                     <div class="ban-report-phone-line">
                         @await Html.PartialAsync("_BanReportState", item)

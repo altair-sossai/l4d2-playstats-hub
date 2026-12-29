@@ -1,5 +1,6 @@
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Clips;
 
 namespace L4D2PlayStats.Hub.Core.Modules.BanReports;
 
@@ -10,6 +11,8 @@ public class BanReport
     public long? OpenCommunityId { get; set; }
     public string? Name { get; set; }
     public string Reason { get; set; } = null!;
+    public int? ClipId { get; set; }
+    public Clip? Clip { get; set; }
     public long RequestedBy { get; set; }
     public string? RequestedByName { get; set; }
     public BanReportStatus Status { get; set; }

@@ -68,6 +68,33 @@ async function setUp(browser) {
     expect(await browser.eval(`document.getElementById('SecondsAfter').value`) === String(secondsAfter), 'The settings of the clips were not saved');
 }
 
+async function banRequest(browser, created) {
+    await as(browser, author.id, desktop, `/clips/${created.id}`);
+    await browser.click('.clip-author-side .dropdown-toggle', { settle: 200 });
+    expect(await browser.eval(`!document.querySelector('.clip-accusable a[href*="${author.id}"]')`), 'The author can ask for their own ban on the page of the clip');
+    await browser.click(`.clip-accusable a[href*="${watched.id}"]`, { navigates: true });
+    await browser.modalShown('#ban-report-modal');
+    await browser.until(`document.querySelector('#ban-report-clips [name=clipId]:checked')`, 'the clips of the player');
+    expect(await browser.eval(`$('#ban-report-player').val() === '${watched.id}' && $('[name=clipId]:checked').val() === '${created.id}'`), 'The window does not bring the player and the clip');
+    await browser.fill({ '#ban-report-reason': 'E2E reason' });
+    await browser.submit('#ban-report-modal [type=submit]');
+    await ok(browser, 'Asking for a ban with a clip');
+
+    const id = await browser.eval(`document.querySelector('#tab-mine .ban-report-row a[href="/clips/${created.id}"]').closest('tr').getAttribute('data-report-id')`);
+
+    for (const width of [desktop, phone]) {
+        await as(browser, author.id, width, `/bans/requests/${id}`);
+        expect(await browser.eval(`!!document.getElementById('clip-video') || !!document.querySelector('.clip-player iframe')`), `The request does not show the video of the clip at ${width}px`);
+        await noHorizontalScroll(browser, `A request with a clip at ${width}px`);
+    }
+
+    await browser.open(`/clips/${created.id}`);
+    expect(await browser.eval(`!document.getElementById('SecondsBefore') && !!document.querySelector('a[href="/bans/requests/${id}"]')`), 'The clip of an open request can be changed');
+    await browser.open(`/bans/requests/${id}`);
+    await browser.submit(`form[action="/bans/requests/${id}/cancel"] [type=submit]`);
+    await ok(browser, 'Cancelling the request');
+}
+
 async function matchVideos(browser) {
     const buttons = `Array.from(document.querySelectorAll('.match .match-video')).map(link => link.href)`;
 
@@ -131,6 +158,8 @@ function clipChecks(context) {
                 await browser.submit('#Description');
                 await ok(browser, 'Saving the clip');
                 expect(await browser.eval(`document.getElementById('SecondsBefore').value + document.getElementById('Published').value`) === '30true', 'The clip was not saved');
+
+                await banRequest(browser, created);
 
                 await browser.open('/notifications');
                 expect(await browser.eval(`!!document.querySelector('a[href*="${page}"]') || document.body.innerText.includes('is ready')`), 'The author was not told that the clip is ready');

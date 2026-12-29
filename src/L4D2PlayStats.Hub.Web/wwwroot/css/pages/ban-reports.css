@@ -12,6 +12,55 @@
     overflow-wrap: anywhere;
 }
 
+.ban-report-clips {
+    max-height: 230px;
+    overflow-y: auto;
+    border: 1px solid rgba(128, 128, 128, .3);
+    border-radius: 4px;
+}
+
+.ban-report-clip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 10px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+    .ban-report-clip + .ban-report-clip {
+        border-top: 1px solid rgba(128, 128, 128, .2);
+    }
+
+    .ban-report-clip > input[type="radio"] {
+        flex: none;
+        margin: 0;
+    }
+
+.ban-report-clip-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .ban-report-clip-text > strong,
+    .ban-report-clip-text > small {
+        display: block;
+    }
+
+.ban-report-no-clip {
+    margin: 0;
+}
+
+.ban-report-clip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
 .ban-report-progress {
     margin-bottom: 5px;
 }

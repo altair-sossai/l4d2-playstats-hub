@@ -21,6 +21,7 @@
                     </div>
                     <div class="alert alert-warning ban-report-obstacle" style="display: none; margin: 10px 0 0"></div>
                 </div>
+                <div id="ban-report-clips" data-clip="@Model.ClipId"></div>
                 <div class="form-group" style="margin-bottom: 0">
                     <label for="ban-report-reason">@L["Reason"] @FieldHelp.Tip(L["Say what happened, when and on which map. Links to clips and screenshots help."])</label>
                     <textarea class="form-control" id="ban-report-reason" name="reason" rows="8" required maxlength="@CoreConsts.BanReportReasonMaxLength"></textarea>

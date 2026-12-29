@@ -1,0 +1,25 @@
+@model BanReportClipsModel
+<div class="form-group">
+    <label id="ban-report-clips-label">@L["Clip"] @FieldHelp.Tip(L["Whoever reads the request watches the clip in it, even one that only you can see now."])</label>
+    @if (Model.Clips.Count == 0)
+    {
+        <p class="text-muted ban-report-no-clip">@L["There is no clip with this player. To make one, write !clip in the chat of the game while the match is live on YouTube."]</p>
+    }
+    else
+    {
+        <div class="ban-report-clips" role="radiogroup" aria-labelledby="ban-report-clips-label">
+            <label class="ban-report-clip">
+                <input type="radio" name="clipId" value="" checked="@(Model.Clips.All(clip => clip.Id != Model.ChosenId))">
+                <span class="ban-report-clip-text">@L["No clip"]</span>
+            </label>
+            @foreach (var clip in Model.Clips)
+            {
+                <label class="ban-report-clip">
+                    <input type="radio" name="clipId" value="@clip.Id" checked="@(clip.Id == Model.ChosenId)">
+                    @await Html.PartialAsync("_ClipLine", (clip, Model.TimeZone))
+                    <a href="@ClipUrls.Page(clip.Id)" target="_blank" rel="noopener" title="@L["Watch the clip"]" aria-label="@L["Watch the clip"]" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-play"></span></a>
+                </label>
+            }
+        </div>
+    }
+</div>

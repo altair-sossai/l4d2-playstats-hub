@@ -1,0 +1,8 @@
+@model (Clip Clip, TimeZoneInfo TimeZone)
+@{
+    var clip = Model.Clip;
+}
+<span class="ban-report-clip-text">
+    <strong>@(clip.Description ?? clip.Place)</strong>
+    <small class="text-muted">@(clip.Description == null ? null : $"{clip.Place} · ")@Display.DateTime(clip.MomentAtUtc, Model.TimeZone) · @L["Clip by {0}", DisplayNames.NameOrId(clip.CommunityId, clip.Name)]</small>
+</span>

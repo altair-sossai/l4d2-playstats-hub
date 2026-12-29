@@ -11,6 +11,7 @@ Esta página es del módulo **Clips**, desactivado por defecto. Un administrador
 - [Hacer un clip](#hacer-un-clip)
 - [La página de un clip](#la-página-de-un-clip)
 - [Dónde aparecen los clips](#dónde-aparecen-los-clips)
+- [Pedir un baneo con un clip](#pedir-un-baneo-con-un-clip)
 - [Para administradores](#para-administradores)
 - [Bueno saber](#bueno-saber)
 
@@ -45,7 +46,16 @@ Debajo del video, **El momento** muestra la partida y los jugadores de cada equi
 - **La página del jugador**: una pestaña **Clips** con los clips que el jugador muestra a todos.
 - **Mis clips** (`/clips/mine`), en el menú de ajustes (el engranaje): todos los tuyos, también los que solo tú ves.
 
-Un clip que solo su autor puede ver no se abre para nadie más, salvo los administradores.
+Un clip que solo su autor puede ver no se abre para nadie más, salvo los administradores, a no ser que una [solicitud de baneo](ban-requests.es.md) lo muestre.
+
+## Pedir un baneo con un clip
+
+Con el módulo **Solicitudes de baneo** encendido, un jugador con la sesión iniciada tiene el botón **Pedir un baneo** en la página de un clip. Elige a quién, entre los jugadores del clip, y escribe el motivo: quien lee la solicitud ve el clip allí mismo.
+
+- El jugador tiene que aparecer en el clip, y el clip tiene que ser tuyo o estar mostrado a todos.
+- Cuando la solicitud pasa a votación, todos ven el clip en ella, incluso uno que solo tú veías. No entra en la lista pública de clips.
+- Mientras la solicitud está abierta, el autor no cambia ni borra el clip. Si otra persona pidió el baneo con tu clip, esto empieza cuando se abre la votación.
+- Cuando el clip se borra o se quita, la solicitud sigue, sin él.
 
 ## Para administradores
 

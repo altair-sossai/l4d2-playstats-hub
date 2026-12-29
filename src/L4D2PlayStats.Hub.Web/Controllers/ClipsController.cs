@@ -1,4 +1,4 @@
-using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.BanReports.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Clips;
 using L4D2PlayStats.Hub.Core.Modules.Clips.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Clips.Models;
@@ -13,6 +13,7 @@ using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Clips;
+using L4D2PlayStats.Hub.Web.Services.Contracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OutputCaching;
@@ -22,7 +23,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers;
 [AutoValidateAntiforgeryToken]
 [RequireModule(HubModule.Clips)]
 [Route(AppConsts.ClipsUrl)]
-public class ClipsController(IClipService clipService, ISettingsService settingsService, ISiteClock siteClock, IClock clock, ICurrentUser currentUser) : HubControllerBase
+public class ClipsController(IClipService clipService, IClipViewService viewService, IBanReportClipQuery banReportClipQuery, ISettingsService settingsService, ISiteClock siteClock, ICurrentUser currentUser) : HubControllerBase
 {
     [HttpGet("")]
     [OutputCache(PolicyName = AppConsts.PageCachePolicy, Tags = [AppConsts.ContentCacheTag])]
@@ -60,22 +61,26 @@ public class ClipsController(IClipService clipService, ISettingsService settings
     [OutputCache(PolicyName = AppConsts.PageCachePolicy, Tags = [AppConsts.ContentCacheTag])]
     public async Task<IActionResult> Details(int clipId, CancellationToken cancellationToken)
     {
-        var clip = await clipService.FindAsync(clipId, cancellationToken);
+        var player = await viewService.VideoAsync(clipId, cancellationToken);
 
-        if (clip == null)
+        if (player == null)
             return NotFound();
 
+        var clip = player.Clip;
         var mine = currentUser.ItIsMe(clip.CommunityId);
 
-        if (!mine && !(clip.Published && clip.Prepared) && !await currentUser.IsAdministratorAsync())
+        if (!mine && !(clip.Published && clip.Prepared) && !await currentUser.IsAdministratorAsync() && !await banReportClipQuery.IsPublicAsync(clipId, cancellationToken))
             return NotFound();
 
         var settings = await settingsService.GetAsync<ClipSettings>(cancellationToken);
-        var broadcast = await settingsService.GetAsync<BroadcastSettings>(cancellationToken);
+        var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
+        var asks = modules.IsEnabled(HubModule.BanRequests) && currentUser.CommunityId != null && clip.Prepared && player.Cut != null;
 
-        return View(new ClipPageModel(clip, settings, broadcast.PositionAdjustmentInSeconds, clock.UtcNow)
+        return View(new ClipPageModel(player, settings)
         {
             Mine = mine,
+            BanReportId = mine ? await banReportClipQuery.HoldingAsync(clipId, clip.CommunityId, cancellationToken) : null,
+            Accusable = asks ? [.. clip.Players.Where(item => !currentUser.ItIsMe(item.CommunityId))] : [],
             TimeZone = await siteClock.ZoneAsync(cancellationToken)
         });
     }

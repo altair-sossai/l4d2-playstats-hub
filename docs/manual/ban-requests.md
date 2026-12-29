@@ -23,6 +23,8 @@ Turn on **Ban requests** in **Administration → Modules**. It needs the [Bans](
 
 Open the page of the player and choose **Ask for a ban**, or open **More → Bans** and use the same button at the top of the page. A visitor signs in with Steam first and then finds the window open. Choose the player and write the reason: it is mandatory, up to 2000 characters, and the links become clickable.
 
+With the [Clips](clips.md) module on, the window also offers the clips that show the player: yours, and the ones shown to everyone. Choose one, and its video plays on the page of the request. The clip is optional, and you can also start from it: **Ask for a ban**, on the page of a clip, lists who is in it and opens the window with the player and the clip already chosen.
+
 You can ask for a ban when:
 
 - you are signed in and played at least one match with or against that player, in any season;
@@ -44,7 +46,7 @@ You can ask for a ban when:
 
 ## Voting
 
-When a vote opens, everyone gets a notification. The page of the request shows the proposed ban (what it blocks and for how long), and each player answers **Yes, ban** or **No, do not ban**, with no text. The same page faces the votes in favor and against, with the photo and the name of who voted on each side under the totals, and your own photo with a yellow frame. There is one vote per player, and it can be changed until the vote ends.
+When a vote opens, everyone gets a notification. The page of the request shows the proposed ban (what it blocks and for how long), and each player answers **Yes, ban** or **No, do not ban**, with no text. The same page faces the votes in favor and against, with the photo and the name of who voted on each side under the totals, and your own photo with a yellow frame. When the request has a clip, its video is on the page, above the votes, and **Open the clip** shows the players, the chat and the events of the moment. The lists have a link to it too. There is one vote per player, and it can be changed until the vote ends.
 
 The player of the request does not vote. A player banned from the game servers, banned from voting on bans, or with fewer matches than the minimum does not vote either.
 

@@ -23,6 +23,8 @@ Ligue **Pedidos de banimento** em **Administração → Módulos**. Ele precisa 
 
 Abra a página do jogador e escolha **Pedir banimento**, ou abra **Mais → Banimentos** e use o mesmo botão no topo da página. Um visitante entra com a Steam primeiro e depois encontra a janela aberta. Escolha o jogador e escreva o motivo: ele é obrigatório, com até 2000 caracteres, e os links ficam clicáveis.
 
+Com o módulo [Clipes](clips.pt.md) ligado, a janela também oferece os clipes em que o jogador aparece: os seus, e os mostrados a todos. Escolha um, e o vídeo dele toca na página do pedido. O clipe é opcional, e você também pode começar por ele: **Pedir banimento**, na página de um clipe, lista quem está nele e abre a janela com o jogador e o clipe já escolhidos.
+
 Você pode pedir um banimento quando:
 
 - está logado e jogou ao menos uma partida com ou contra aquele jogador, em qualquer temporada;
@@ -44,7 +46,7 @@ Você pode pedir um banimento quando:
 
 ## Votação
 
-Quando uma votação abre, todos recebem uma notificação. A página do pedido mostra o banimento proposto (o que ele impede e por quanto tempo), e cada jogador responde **Sim, banir** ou **Não, não banir**, sem texto. A mesma página coloca frente a frente os votos a favor e contra, com a foto e o nome de quem votou de cada lado embaixo do placar, e a sua foto com uma moldura amarela. É um voto por jogador, que pode ser mudado até o fim da votação.
+Quando uma votação abre, todos recebem uma notificação. A página do pedido mostra o banimento proposto (o que ele impede e por quanto tempo), e cada jogador responde **Sim, banir** ou **Não, não banir**, sem texto. A mesma página coloca frente a frente os votos a favor e contra, com a foto e o nome de quem votou de cada lado embaixo do placar, e a sua foto com uma moldura amarela. Quando o pedido tem um clipe, o vídeo dele fica na página, acima dos votos, e **Abrir o clipe** mostra os jogadores, o chat e os eventos do momento. As listas também têm um link para ele. É um voto por jogador, que pode ser mudado até o fim da votação.
 
 O jogador do pedido não vota. Um jogador banido dos servidores de jogo, impedido de votar em banimentos, ou com menos partidas do que o mínimo também não vota.
 

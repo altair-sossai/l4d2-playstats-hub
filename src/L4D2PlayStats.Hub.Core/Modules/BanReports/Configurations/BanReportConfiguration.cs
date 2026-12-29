@@ -18,6 +18,7 @@ public class BanReportConfiguration : IEntityTypeConfiguration<BanReport>
         builder.HasIndex(e => e.OpenCommunityId).IsUnique();
         builder.HasIndex(e => new { e.Status, e.CreatedAtUtc });
         builder.HasIndex(e => new { e.RequestedBy, e.Status });
+        builder.HasOne(e => e.Clip).WithMany().HasForeignKey(e => e.ClipId).OnDelete(DeleteBehavior.SetNull);
         builder.HasMany(e => e.Votes).WithOne().HasForeignKey(e => e.ReportId).OnDelete(DeleteBehavior.Cascade);
     }
 }

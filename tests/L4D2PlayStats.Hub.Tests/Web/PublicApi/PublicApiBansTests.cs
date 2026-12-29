@@ -87,7 +87,7 @@ public class PublicApiBansTests
         using var client = factory.Client();
         using var requester = factory.Client(HubWebFactory.Player);
 
-        var report = await factory.RunAsync(services => services.GetRequiredService<IBanReportService>().AskAsync(HubWebFactory.Player, "Player", Accused, "He blocked the door."));
+        var report = await factory.RunAsync(services => services.GetRequiredService<IBanReportService>().AskAsync(HubWebFactory.Player, "Player", Accused, "He blocked the door.", null));
 
         await ProblemAsync(client, $"/api/v1/ban-requests/{report.Id}", HttpStatusCode.NotFound);
         await ProblemAsync(requester, $"/api/v1/ban-requests/{report.Id}", HttpStatusCode.NotFound);
@@ -126,7 +126,7 @@ public class PublicApiBansTests
 
         await factory.SaveAsync(new BanReportSettings { MinimumVotes = 1, ShowVoterNames = false });
 
-        var report = await factory.RunAsync(services => services.GetRequiredService<IBanReportService>().AskAsync(HubWebFactory.Player, "Player", Accused, "He blocked the door."));
+        var report = await factory.RunAsync(services => services.GetRequiredService<IBanReportService>().AskAsync(HubWebFactory.Player, "Player", Accused, "He blocked the door.", null));
 
         await factory.RunAsync(services => services.GetRequiredService<IBanReportService>().OpenVoteAsync(report.Id, new BanProposal(BanScopes.Servers, 1440, null, null), 72, new BanActor(HubWebFactory.Administrator, SecretAdmin)));
         await factory.RunAsync(services => services.GetRequiredService<IBanReportVoteService>().VoteAsync(report.Id, Second, true));

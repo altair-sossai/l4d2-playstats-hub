@@ -23,6 +23,8 @@ Enciende **Solicitudes de baneo** en **Administración → Módulos**. Necesita 
 
 Abre la página del jugador y elige **Pedir un baneo**, o abre **Más → Baneos** y usa el mismo botón en la parte superior de la página. Un visitante entra primero con Steam y después encuentra la ventana abierta. Elige al jugador y escribe el motivo: es obligatorio, de hasta 2000 caracteres, y los enlaces se pueden abrir.
 
+Con el módulo [Clips](clips.es.md) encendido, la ventana también ofrece los clips en los que aparece el jugador: los tuyos, y los mostrados a todos. Elige uno, y su video se reproduce en la página de la solicitud. El clip es opcional, y también puedes empezar por él: **Pedir un baneo**, en la página de un clip, lista quién está en él y abre la ventana con el jugador y el clip ya elegidos.
+
 Puedes pedir un baneo cuando:
 
 - tienes la sesión iniciada y jugaste al menos una partida con o contra ese jugador, en cualquier temporada;
@@ -44,7 +46,7 @@ Puedes pedir un baneo cuando:
 
 ## Votación
 
-Cuando se abre una votación, todos reciben una notificación. La página de la solicitud muestra el baneo propuesto (qué impide y por cuánto tiempo), y cada jugador responde **Sí, banear** o **No, no banear**, sin texto. La misma página enfrenta los votos a favor y en contra, con la foto y el nombre de quien votó de cada lado debajo del marcador, y tu foto con un marco amarillo. Hay un voto por jugador, que se puede cambiar hasta el final de la votación.
+Cuando se abre una votación, todos reciben una notificación. La página de la solicitud muestra el baneo propuesto (qué impide y por cuánto tiempo), y cada jugador responde **Sí, banear** o **No, no banear**, sin texto. La misma página enfrenta los votos a favor y en contra, con la foto y el nombre de quien votó de cada lado debajo del marcador, y tu foto con un marco amarillo. Cuando la solicitud tiene un clip, su video está en la página, encima de los votos, y **Abrir el clip** muestra los jugadores, el chat y los eventos del momento. Las listas también tienen un enlace a él. Hay un voto por jugador, que se puede cambiar hasta el final de la votación.
 
 El jugador de la solicitud no vota. Un jugador baneado de los servidores de juego, impedido de votar en baneos, o con menos partidas que el mínimo tampoco vota.
 
