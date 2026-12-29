@@ -164,7 +164,7 @@ public class CommunityRankingServiceTests
     {
         using var community = new CommunityTestHub();
 
-        await community.StartAsync(new CommunityRankingSettings { MinimumMatchesToVote = 1, MinimumComparisonsToBeListed = 2, VotesPerDay = EnoughVotes });
+        await community.StartAsync(new CommunityRankingSettings { MinimumMatchesToVote = 1, MinimumComparisonsToBeListed = 2, VotesPerDay = EnoughVotes, MaximumComparisonsPerPlayer = 0 });
 
         var first = (await community.AnswerAsync(community.Voter, CommunityVoteOutcome.Left))!;
         var afterOne = await community.RankingAsync();
