@@ -18,7 +18,7 @@ namespace L4D2PlayStats.Hub.Web.Controllers;
 public class BansController(IBanService banService, IBanReportViewService reportViewService, ISettingsService settingsService, ISiteClock siteClock, ICurrentUser currentUser) : Controller
 {
     [HttpGet(AppConsts.BansUrl)]
-    public async Task<IActionResult> Index(string? q, string? tab, string? player, bool ask = false, int page = 1, int openPage = 1, int closedPage = 1, int minePage = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Index(string? q, string? tab, string? player, int? clip, bool ask = false, int page = 1, int openPage = 1, int closedPage = 1, int minePage = 1, CancellationToken cancellationToken = default)
     {
         ViewBag.Bans = AppConsts.ActiveMenu;
 
@@ -26,7 +26,7 @@ public class BansController(IBanService banService, IBanReportViewService report
         var mine = currentUser.CommunityId is { } me ? await banService.ActiveListAsync(me, cancellationToken) : [];
 
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
-        var requests = modules.IsEnabled(HubModule.BanRequests) ? await reportViewService.IndexAsync(ask, SteamIdParser.Parse(player), openPage, closedPage, minePage, cancellationToken) : null;
+        var requests = modules.IsEnabled(HubModule.BanRequests) ? await reportViewService.IndexAsync(ask, SteamIdParser.Parse(player), clip, openPage, closedPage, minePage, cancellationToken) : null;
 
         return View(new BansIndexModel(bans, mine, q?.Trim(), await siteClock.ZoneAsync(cancellationToken), requests, tab));
     }

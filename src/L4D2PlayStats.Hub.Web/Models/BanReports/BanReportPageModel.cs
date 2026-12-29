@@ -3,6 +3,7 @@ using L4D2PlayStats.Hub.Core.Modules.BanReports.Models;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
+using L4D2PlayStats.Hub.Web.Models.Clips;
 
 namespace L4D2PlayStats.Hub.Web.Models.BanReports;
 
@@ -11,6 +12,7 @@ public class BanReportPageModel
     public required BanReport Report { get; init; }
     public required string Name { get; init; }
     public required string Requester { get; init; }
+    public required ClipPlayerModel? Clip { get; init; }
     public required BanReportTally Tally { get; init; }
     public required PlayerEncounters Encounters { get; init; }
     public required IReadOnlyList<BanReportVoteRow>? Votes { get; init; }

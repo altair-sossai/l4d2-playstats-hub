@@ -80,11 +80,23 @@ public class BanReportsController(
         return Ok(new { obstacle = obstacle == null ? null : localizer[obstacle].Value });
     }
 
+    [HttpGet(AppConsts.BanReportClipsUrl)]
+    [Authorize]
+    public async Task<IActionResult> Clips(string? player, int? clip, CancellationToken cancellationToken)
+    {
+        if (SteamIdParser.Parse(player) is not { } accusedId)
+            return NoContent();
+
+        var model = await viewService.ClipsAsync(accusedId, clip, cancellationToken);
+
+        return model == null ? NoContent() : PartialView("_ClipChoices", model);
+    }
+
     [HttpPost(AppConsts.BanReportsUrl)]
     [Authorize]
     public Task<IActionResult> Ask(BanReportForm form, CancellationToken cancellationToken)
     {
-        return RunSignedInAsync<BanReportException>(currentUser, me => reportService.AskAsync(me, currentUser.Name, SteamIdParser.Parse(form.CommunityId), form.Reason, cancellationToken), () => Redirect(BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
+        return RunSignedInAsync<BanReportException>(currentUser, me => reportService.AskAsync(me, currentUser.Name, SteamIdParser.Parse(form.CommunityId), form.Reason, form.ClipId, cancellationToken), () => Redirect(BanReportUrls.Page(AppConsts.BanReportsMineTab, 1)));
     }
 
     [HttpPost(AppConsts.BanReportsUrl + "/{reportId:int}/cancel")]

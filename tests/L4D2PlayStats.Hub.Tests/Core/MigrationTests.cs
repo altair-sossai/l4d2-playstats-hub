@@ -1,3 +1,4 @@
+using L4D2PlayStats.Hub.Core.Modules.BanReports;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.GameModes;
 using L4D2PlayStats.Hub.Core.Modules.Punishments;
@@ -18,6 +19,7 @@ public class MigrationTests
     private const string BeforeChampionshipBroadcasts = "ChampionshipTeamTagNames";
     private const string BeforeChampionshipPickDeadlines = "ChampionshipGameLinks";
     private const string BeforeMinimumMapMinutes = "ChampionshipPickDeadlines";
+    private const string BeforeBanReportClips = "MatchRecordingLinks";
 
     [TestMethod]
     public async Task TheMigrationsCreateTheWholeDatabase()
@@ -196,6 +198,42 @@ public class MigrationTests
         var rule = await dbContext.GameModeRules.AsNoTracking().SingleAsync();
 
         Assert.AreEqual(3, rule.MinimumMapMinutes);
+    }
+
+    [TestMethod]
+    public async Task TheRequestsAndTheirVotesStayWhenTheClipsArrive()
+    {
+        using var database = new TestDatabase();
+        await using var dbContext = database.CreateContext();
+        var now = new DateTime(2026, 12, 1);
+
+        await dbContext.Database.MigrateAsync();
+
+        dbContext.Set<BanReport>().Add(new BanReport
+        {
+            CommunityId = StatisticsBuilder.PlayerA1,
+            Reason = "Reason",
+            CreatedAtUtc = now,
+            Votes =
+            [
+                new BanReportVote
+                {
+                    VoterId = StatisticsBuilder.PlayerA1 + 1,
+                    InFavor = true,
+                    CreatedAtUtc = now
+                }
+            ]
+        });
+
+        await dbContext.SaveChangesAsync();
+        dbContext.ChangeTracker.Clear();
+        await dbContext.GetService<IMigrator>().MigrateAsync(BeforeBanReportClips);
+        await dbContext.Database.MigrateAsync();
+
+        var report = await dbContext.Set<BanReport>().AsNoTracking().Include(item => item.Votes).SingleAsync();
+
+        Assert.HasCount(1, report.Votes);
+        Assert.IsNull(report.ClipId);
     }
 
     [TestMethod]

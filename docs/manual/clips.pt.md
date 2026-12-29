@@ -11,6 +11,7 @@ Esta página é do módulo **Clipes**, desligado por padrão. Um administrador o
 - [Fazendo um clipe](#fazendo-um-clipe)
 - [A página de um clipe](#a-página-de-um-clipe)
 - [Onde os clipes aparecem](#onde-os-clipes-aparecem)
+- [Pedindo um banimento com um clipe](#pedindo-um-banimento-com-um-clipe)
 - [Para administradores](#para-administradores)
 - [Bom saber](#bom-saber)
 
@@ -45,7 +46,16 @@ Abaixo do vídeo, **O momento** mostra a partida e os jogadores de cada time, e 
 - **A página do jogador**: uma aba **Clipes** com os clipes que o jogador mostra a todos.
 - **Meus clipes** (`/clips/mine`), no menu de configurações (a engrenagem): todos os seus, também os que só você vê.
 
-Um clipe que só o autor pode assistir não abre para mais ninguém além dos administradores.
+Um clipe que só o autor pode assistir não abre para mais ninguém além dos administradores, a não ser que um [pedido de banimento](ban-requests.pt.md) o mostre.
+
+## Pedindo um banimento com um clipe
+
+Com o módulo **Pedidos de banimento** ligado, um jogador logado tem o botão **Pedir banimento** na página de um clipe. Escolha quem, entre os jogadores do clipe, e escreva o motivo: quem lê o pedido assiste ao clipe ali mesmo.
+
+- O jogador precisa aparecer no clipe, e o clipe precisa ser seu ou mostrado a todos.
+- Quando o pedido vai para votação, todos assistem ao clipe nele, mesmo um que só você via. Ele não entra na lista pública de clipes.
+- Enquanto o pedido está aberto, o autor não muda nem apaga o clipe. Se outra pessoa pediu com o seu clipe, isso começa quando a votação abre.
+- Quando o clipe é apagado ou removido, o pedido continua, sem ele.
 
 ## Para administradores
 

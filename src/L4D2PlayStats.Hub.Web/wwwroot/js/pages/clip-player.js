@@ -1,4 +1,4 @@
-var clipConfig = JSON.parse(document.getElementById('clips-details-config').textContent).values;
+var clipConfig = JSON.parse(document.getElementById('clip-player-config').textContent).values;
 var clipPlayer = null;
 var clipPosition = null;
 var clipTimer = null;

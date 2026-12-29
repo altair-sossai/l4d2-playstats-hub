@@ -8,6 +8,8 @@ using L4D2PlayStats.Hub.Core.Modules.BanReports.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Clips;
+using L4D2PlayStats.Hub.Core.Modules.Clips.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Players.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
@@ -25,6 +27,8 @@ public class BanReportViewService(
     IBanReportService reportService,
     IBanReportVoteService voteService,
     IBanService banService,
+    IClipService clipService,
+    IClipViewService clipViewService,
     IPlayerNameService playerNameService,
     IPlayerMatchService playerMatchService,
     ISettingsService settingsService,
@@ -32,7 +36,7 @@ public class BanReportViewService(
     IClock clock,
     ICurrentUser currentUser) : IBanReportViewService
 {
-    public async Task<BanReportsIndexModel> IndexAsync(bool ask, long? player, int openPage, int closedPage, int minePage, CancellationToken cancellationToken = default)
+    public async Task<BanReportsIndexModel> IndexAsync(bool ask, long? player, int? clipId, int openPage, int closedPage, int minePage, CancellationToken cancellationToken = default)
     {
         var me = currentUser.CommunityId;
         var size = AppConsts.BanReportsPageSize;
@@ -50,6 +54,7 @@ public class BanReportViewService(
             Asking = ask || chosen != null,
             Player = chosen,
             PlayerName = chosen == null ? null : names[chosen.Value],
+            ClipId = clipId,
             PlayerObstacle = chosen == null ? null : await reportService.ObstacleAsync(me!.Value, chosen, cancellationToken)
         };
     }
@@ -73,6 +78,7 @@ public class BanReportViewService(
             Report = report,
             Name = names[report.CommunityId],
             Requester = names[report.RequestedBy],
+            Clip = report.ClipId == null ? null : await clipViewService.VideoAsync(report.ClipId.Value, cancellationToken),
             Tally = await voteService.TallyAsync(report.Id, cancellationToken),
             Encounters = await playerMatchService.EncountersAsync(report.RequestedBy, report.CommunityId, cancellationToken),
             Votes = listed ? await VotesAsync(report.Id, administrator, cancellationToken) : null,
@@ -90,6 +96,23 @@ public class BanReportViewService(
         };
     }
 
+    public async Task<BanReportClipsModel?> ClipsAsync(long accusedId, int? clipId, CancellationToken cancellationToken = default)
+    {
+        var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
+
+        if (!modules.IsEnabled(HubModule.Clips) || currentUser.CommunityId is not { } me)
+            return null;
+
+        var newest = await clipService.OfAccusedAsync(me, accusedId, 1, AppConsts.BanReportClipsCount, cancellationToken);
+        List<Clip> clips = [.. newest.Items];
+
+        // The window opened from the page of an older clip shows that clip too.
+        if (clipId != null && clips.All(clip => clip.Id != clipId) && await clipService.FindOfAccusedAsync(clipId.Value, me, accusedId, cancellationToken) is { } chosen)
+            clips.Insert(0, chosen);
+
+        return new BanReportClipsModel(clips, clipId, await siteClock.ZoneAsync(cancellationToken));
+    }
+
     public async Task<BanReportButtonModel?> ButtonAsync(long communityId, CancellationToken cancellationToken = default)
     {
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
@@ -102,12 +125,14 @@ public class BanReportViewService(
 
     public async Task<Page<BanReportRow>> RowsAsync(Page<BanReport> reports, CancellationToken cancellationToken = default)
     {
+        var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
+        var clips = modules.IsEnabled(HubModule.Clips);
         var names = await playerNameService.NamesAsync([.. reports.Items.SelectMany(report => new[] { report.CommunityId, report.RequestedBy }).Distinct()], cancellationToken);
         List<int> ids = [.. reports.Items.Select(report => report.Id)];
         var tallies = await voteService.TalliesAsync(ids, cancellationToken);
         var mine = currentUser.CommunityId is { } me ? await voteService.AllOfVoterAsync(ids, me, cancellationToken) : [];
 
-        return reports.Map(report => new BanReportRow(report, names[report.CommunityId], names[report.RequestedBy], tallies[report.Id], mine.TryGetValue(report.Id, out var inFavor) ? inFavor : null));
+        return reports.Map(report => new BanReportRow(report, names[report.CommunityId], names[report.RequestedBy], tallies[report.Id], mine.TryGetValue(report.Id, out var inFavor) ? inFavor : null, clips ? report.ClipId : null));
     }
 
     private async Task<List<BanReportVoteRow>> VotesAsync(int reportId, bool administrator, CancellationToken cancellationToken)

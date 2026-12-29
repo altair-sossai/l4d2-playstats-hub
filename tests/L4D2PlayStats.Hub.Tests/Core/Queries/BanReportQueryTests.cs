@@ -147,7 +147,7 @@ public class BanReportQueryTests
 
     private static async Task<int> AskAsync(TestHub hub)
     {
-        var report = await hub.RunAsync(services => services.GetRequiredService<IBanReportService>().AskAsync(Alice, "Player 1", Accused, "He blocked the door."));
+        var report = await hub.RunAsync(services => services.GetRequiredService<IBanReportService>().AskAsync(Alice, "Player 1", Accused, "He blocked the door.", null));
 
         return report.Id;
     }

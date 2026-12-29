@@ -1,0 +1,9 @@
+@model BanReportPageModel
+@{
+    var clip = Model.Clip!.Clip;
+}
+<div class="ban-report-clip-head">
+    @await Html.PartialAsync("_ClipLine", (clip, Model.TimeZone))
+    <a class="btn btn-default btn-sm" href="@ClipUrls.Page(clip.Id)" title="@L["The players, the chat and the events of the moment."]">@L["Open the clip"]</a>
+</div>
+@await Html.PartialAsync("_ClipPlayer", Model.Clip)

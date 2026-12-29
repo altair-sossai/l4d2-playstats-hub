@@ -1,14 +1,10 @@
 @model ClipPageModel
 @inject ICampaignImageService CampaignImages
-@inject ISettingsService Settings
 @using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
 @{
     var clip = Model.Clip;
-    var cut = Model.Cut;
     var name = DisplayNames.NameOrId(clip.CommunityId, clip.Name);
     var title = L["Clip by {0}", name].Value;
-    var site = await Settings.GetAsync<SiteSettings>();
-    var siteUrl = Context.Request.SiteUrl(site);
     var teams = new[] { (LiveTeam.Survivor, L["Survivors"].Value), (LiveTeam.Infected, L["Infecteds"].Value), (LiveTeam.Spectator, L["Spectators"].Value) };
 
     ViewData["PageMetadata"] = new PageMetadata
@@ -28,8 +24,7 @@
 }
 
 @section Scripts {
-    <script type="application/json" id="clips-details-config">{ "values": { "videoId": @Json.Serialize(cut?.VideoId), "moment": @Json.Serialize(cut?.Moment), "secondsBefore": @Json.Serialize(clip.SecondsBefore), "secondsAfter": @Json.Serialize(clip.SecondsAfter), "readyInSeconds": @Json.Serialize(Model.ReadyInSeconds), "prepareIntervalInSeconds": @Json.Serialize(AppConsts.ClipPrepareIntervalInSeconds), "youTubePlayerApiUrl": @Json.Serialize(AppConsts.YouTubePlayerApiUrl), "requestTimeoutInMilliseconds": @Json.Serialize(AppConsts.YouTubePlayerApiTimeoutInMilliseconds), "checkInMilliseconds": @Json.Serialize(AppConsts.ClipPlayerCheckInMilliseconds), "seekToleranceInSeconds": @Json.Serialize(AppConsts.ClipSeekToleranceInSeconds) } }</script>
-    <script src="~/js/pages/clips-details.js" asp-append-version="true"></script>
+    @await Html.PartialAsync("_ClipPlayerScripts", Model.Player)
 }
 
 <div class="admin-header">
@@ -42,37 +37,38 @@
         <a href="@PlayerUrls.Details(clip.CommunityId)"><strong>@name</strong></a><br/>
         <small class="text-muted">@Display.DateTime(clip.MomentAtUtc, Model.TimeZone) · @clip.Broadcast.ServerName</small>
     </div>
-    @if (Model.Mine)
-    {
-        @await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only you"].Value))
-    }
+    <div class="clip-author-side">
+        @if (Model.Mine)
+        {
+            @await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only you"].Value))
+        }
+        @if (Model.Accusable.Count > 0)
+        {
+            <div class="btn-group">
+                <button class="btn btn-default btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <span class="glyphicon glyphicon-flag"></span> @L["Ask for a ban"] <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-right clip-accusable">
+                    <li class="dropdown-header">@L["Who is in the clip"]</li>
+                    @foreach (var player in Model.Accusable)
+                    {
+                        <li><a href="@BanReportUrls.Ask(player.CommunityId, clip.Id)" rel="nofollow">@DisplayNames.NameOrId(player.CommunityId, player.Name)</a></li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
 </div>
 
-<div class="panel panel-default clip-player">
-    @if (cut == null)
-    {
-        <div class="clip-message">@L["The moment is not in the video of the broadcast."]</div>
-    }
-    else
-    {
-        <div class="clip-message @(Model.Ready ? "hidden" : null)" id="clip-waiting">
-            <span class="glyphicon glyphicon-time"></span>
-            @L["The broadcast is behind the match. The video of the clip opens here in a moment, with no need to reload the page."]
-        </div>
-        <div id="clip-video"></div>
-        <div class="clip-message hidden" id="clip-unavailable">@L["YouTube does not play this video here: it may have been removed. What happened in the moment stays below."]</div>
-        <div class="panel-footer clip-player-footer @(Model.Ready ? null : "hidden")" id="clip-footer">
-            <button type="button" class="btn btn-default btn-sm" id="clip-replay"><span class="glyphicon glyphicon-repeat"></span> @L["Watch from the start"]</button>
-            <a class="btn btn-default btn-sm" href="@YouTubeUrls.Watch(cut.VideoId, cut.Start)" target="_blank" rel="noopener"><img src="~/imgs/streams/youtube.svg" alt="" class="clip-icon"/> @L["Watch on YouTube"]</a>
-            @if (clip.Published)
-            {
-                <span class="clip-share">@L["Copy the link"] @await Html.PartialAsync("_CopyButton", $"{siteUrl}{ClipUrls.Page(clip.Id)}")</span>
-            }
-        </div>
-    }
-</div>
+@await Html.PartialAsync("_ClipPlayer", Model.Player)
 
-@if (Model.Mine)
+@if (Model.BanReportId != null)
+{
+    <div class="alert alert-info">
+        @L[CoreConsts.ClipInBanRequestMessage] <a href="@BanReportUrls.Details(Model.BanReportId.Value)" class="alert-link">@L["Open the request"]</a>
+    </div>
+}
+else if (Model.Mine)
 {
     <div class="panel panel-default">
         <div class="panel-heading">

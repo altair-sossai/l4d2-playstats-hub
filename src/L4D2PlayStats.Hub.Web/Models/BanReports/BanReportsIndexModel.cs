@@ -12,5 +12,6 @@ public class BanReportsIndexModel
     public bool Asking { get; init; }
     public long? Player { get; init; }
     public string? PlayerName { get; init; }
+    public int? ClipId { get; init; }
     public string? PlayerObstacle { get; init; }
 }

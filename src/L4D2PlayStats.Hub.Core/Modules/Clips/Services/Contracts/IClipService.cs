@@ -15,6 +15,8 @@ public interface IClipService
     Task<Page<Clip>> PublishedPageAsync(PlayerSearch search, int page, int size, CancellationToken cancellationToken = default);
     Task<Page<Clip>> OfPlayerAsync(long communityId, int page, int size, CancellationToken cancellationToken = default);
     Task<Page<Clip>> PublishedOfPlayerAsync(long communityId, int page, int size, CancellationToken cancellationToken = default);
+    Task<Page<Clip>> OfAccusedAsync(long requesterId, long accusedId, int page, int size, CancellationToken cancellationToken = default);
+    Task<Clip?> FindOfAccusedAsync(int clipId, long requesterId, long accusedId, CancellationToken cancellationToken = default);
     Task UpdateAsync(int clipId, long communityId, ClipEdit edit, CancellationToken cancellationToken = default);
     Task DeleteAsync(int clipId, long communityId, CancellationToken cancellationToken = default);
     Task RemoveAsync(int clipId, string? reason, CancellationToken cancellationToken = default);

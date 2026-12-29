@@ -200,5 +200,14 @@
   "Time left": "Tiempo restante",
   "{0} left, until {1}": "faltan {0}, hasta {1}",
   "Annulled votes": "Votos anulados",
-  "Vote of {0}": "Voto de {0}"
+  "Vote of {0}": "Voto de {0}",
+  "Watch the clip": "Ver el clip",
+  "No clip": "Sin clip",
+  "Who is in the clip": "Quién está en el clip",
+  "Open the request": "Abrir la solicitud",
+  "The players, the chat and the events of the moment.": "Los jugadores, el chat y los eventos del momento.",
+  "Whoever reads the request watches the clip in it, even one that only you can see now.": "Quien lee la solicitud ve el clip en ella, incluso uno que hoy solo tú ves.",
+  "There is no clip with this player. To make one, write !clip in the chat of the game while the match is live on YouTube.": "No hay ningún clip con este jugador. Para hacer uno, escribe !clip en el chat del juego mientras la partida está en vivo en YouTube.",
+  "Choose a clip that shows the player: one of yours, or one shown to everyone.": "Elige un clip en el que aparece el jugador: uno tuyo, o uno mostrado a todos.",
+  "This clip is in an open ban request. You can change it or delete it when the request is closed.": "Este clip está en una solicitud de baneo abierta. Puedes cambiarlo o borrarlo cuando la solicitud se cierre."
 }

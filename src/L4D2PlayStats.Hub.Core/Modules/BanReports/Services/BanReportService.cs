@@ -15,6 +15,7 @@ using L4D2PlayStats.Hub.Core.Modules.BanReports.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Models;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Settings;
+using L4D2PlayStats.Hub.Core.Modules.Clips.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Community.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Models;
@@ -39,6 +40,7 @@ public class BanReportService(
     IBanService banService,
     IBanReportVoteService voteService,
     IActionPauseService pauseService,
+    IClipService clipService,
     ICommunityPlayerService communityPlayerService,
     IPlayerMatchService playerMatchService,
     IPlayerNameService playerNameService,
@@ -100,7 +102,7 @@ public class BanReportService(
         return accusedId == null ? null : await AccusedObstacleAsync(requesterId, accusedId.Value, settings, cancellationToken);
     }
 
-    public async Task<BanReport> AskAsync(long requesterId, string? requesterName, long? accusedId, string? reason, CancellationToken cancellationToken = default)
+    public async Task<BanReport> AskAsync(long requesterId, string? requesterName, long? accusedId, string? reason, int? clipId, CancellationToken cancellationToken = default)
     {
         if (accusedId == null || !SteamIds.IsValid(accusedId.Value))
             throw new BanReportException(AppConsts.BanReportInvalidPlayerMessage);
@@ -112,12 +114,16 @@ public class BanReportService(
             if (await ObstacleAsync(requesterId, accusedId, cancellationToken) is { } obstacle)
                 throw new BanReportException(obstacle);
 
+            if (clipId != null && await clipService.FindOfAccusedAsync(clipId.Value, requesterId, accusedId.Value, cancellationToken) == null)
+                throw new BanReportException(AppConsts.BanReportClipMessage);
+
             var report = new BanReport
             {
                 CommunityId = accusedId.Value,
                 OpenCommunityId = accusedId.Value,
                 Name = Text.Clip(await playerNameService.RealNameAsync(accusedId.Value, cancellationToken), AppConsts.LivePlayerNameMaxLength),
                 Reason = text,
+                ClipId = clipId,
                 RequestedBy = requesterId,
                 RequestedByName = Text.Clip(requesterName, AppConsts.LivePlayerNameMaxLength),
                 Status = BanReportStatus.Pending,

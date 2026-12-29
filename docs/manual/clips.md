@@ -11,6 +11,7 @@ This page belongs to the **Clips** module, off by default. An administrator turn
 - [Making a clip](#making-a-clip)
 - [The page of a clip](#the-page-of-a-clip)
 - [Where the clips are shown](#where-the-clips-are-shown)
+- [Asking for a ban with a clip](#asking-for-a-ban-with-a-clip)
 - [For administrators](#for-administrators)
 - [Good to know](#good-to-know)
 
@@ -45,7 +46,16 @@ Below the video, **The moment** shows the match and the players of each team, an
 - **The page of the player**: a **Clips** tab with the clips the player shows to everyone.
 - **My clips** (`/clips/mine`), in the settings menu (the gear): all of yours, also the ones only you see.
 
-A clip only its author can watch opens for nobody else besides the administrators.
+A clip only its author can watch opens for nobody else besides the administrators, unless a [ban request](ban-requests.md) shows it.
+
+## Asking for a ban with a clip
+
+With the **Ban requests** module on, a signed-in player has the **Ask for a ban** button on the page of a clip. Choose who, among the players in the clip, and write the reason: whoever reads the request watches the clip there.
+
+- The clip has to show the player, and to be yours or shown to everyone.
+- Once the request goes to a vote, everyone watches the clip in it, even one that only you could see. It does not enter the public list of clips.
+- While the request is open, the author does not change or delete the clip. When someone else asked with your clip, this starts when the vote opens.
+- When the clip is deleted or removed, the request stays, without it.
 
 ## For administrators
 

@@ -154,6 +154,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("ClipId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime?>("ClosedAtUtc")
                         .HasColumnType("TEXT");
 
@@ -231,6 +234,8 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ClipId");
 
                     b.HasIndex("OpenCommunityId")
                         .IsUnique();
@@ -2684,6 +2689,16 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.HasIndex("Request", "RequestedAtUtc");
 
                     b.ToTable("StreamChannels", (string)null);
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReport", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Clips.Clip", "Clip")
+                        .WithMany()
+                        .HasForeignKey("ClipId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Clip");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReportVote", b =>

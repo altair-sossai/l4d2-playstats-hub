@@ -26,6 +26,7 @@ public static partial class AppConsts
     public const string BanReportAlreadyBannedMessage = "This player is already banned.";
     public const string BanReportTooSoonMessage = "A request about this player was closed recently. Wait some days before asking again.";
     public const string BanReportReasonMessage = "Write the reason of your request.";
+    public const string BanReportClipMessage = "Choose a clip that shows the player: one of yours, or one shown to everyone.";
     public const string BanReportNotFoundMessage = "The request was not found.";
     public const string BanReportClosedMessage = "The request was already answered.";
     public const string BanReportNothingToCancelMessage = "There is no request to cancel.";

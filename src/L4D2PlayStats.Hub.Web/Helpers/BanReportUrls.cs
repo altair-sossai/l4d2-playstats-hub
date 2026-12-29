@@ -33,4 +33,9 @@ public static class BanReportUrls
     {
         return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.BanReportAskQuery, "true"), (AppConsts.BanReportPlayerQuery, communityId));
     }
+
+    public static string Ask(long communityId, int clipId)
+    {
+        return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.BanReportAskQuery, "true"), (AppConsts.BanReportPlayerQuery, communityId), (AppConsts.BanReportClipQuery, clipId));
+    }
 }

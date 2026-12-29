@@ -7,17 +7,17 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 
 namespace L4D2PlayStats.Hub.Web.Models.Clips;
 
-public class ClipPageModel(Clip clip, ClipSettings settings, int positionAdjustmentInSeconds, DateTime now)
+public class ClipPageModel(ClipPlayerModel player, ClipSettings settings)
 {
-    public Clip Clip { get; } = clip;
-    public ClipCut? Cut { get; } = ClipTimeline.Cut(clip, positionAdjustmentInSeconds);
-    public IReadOnlyList<FeedItem> Feed { get; } = ClipTimeline.Feed(clip);
-    public IReadOnlyList<ClipCamera> Camera { get; } = ClipTimeline.Camera(clip);
-    public bool Ready { get; } = clip.ReadyAtUtc <= now;
-    public int ReadyInSeconds { get; } = Math.Max(0, (int)Math.Ceiling((clip.ReadyAtUtc - now).TotalSeconds));
-    public int MaximumSecondsBefore { get; } = Math.Max(settings.MaximumSecondsBefore, clip.SecondsBefore);
-    public int MaximumSecondsAfter { get; } = Math.Max(settings.MaximumSecondsAfter, clip.SecondsAfter);
+    public Clip Clip { get; } = player.Clip;
+    public ClipPlayerModel Player { get; } = player;
+    public IReadOnlyList<FeedItem> Feed { get; } = ClipTimeline.Feed(player.Clip);
+    public IReadOnlyList<ClipCamera> Camera { get; } = ClipTimeline.Camera(player.Clip);
+    public int MaximumSecondsBefore { get; } = Math.Max(settings.MaximumSecondsBefore, player.Clip.SecondsBefore);
+    public int MaximumSecondsAfter { get; } = Math.Max(settings.MaximumSecondsAfter, player.Clip.SecondsAfter);
     public bool Mine { get; init; }
+    public int? BanReportId { get; init; }
+    public IReadOnlyList<ClipPlayer> Accusable { get; init; } = [];
     public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
 
     public IReadOnlyList<ClipPlayer> Team(LiveTeam team)

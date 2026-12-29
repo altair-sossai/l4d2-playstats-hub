@@ -612,7 +612,7 @@ public class BanReportTests
 
     private static Task<BanReport> AskAsync(TestHub hub, long requester, long accused, string reason)
     {
-        return hub.RunAsync(services => Reports(services).AskAsync(requester, $"Player {requester % 100}", accused, reason));
+        return hub.RunAsync(services => Reports(services).AskAsync(requester, $"Player {requester % 100}", accused, reason, null));
     }
 
     private static async Task<string> RefusedAsync(TestHub hub, long requester, long? accused, string reason, long? first = null)
@@ -620,7 +620,7 @@ public class BanReportTests
         if (first != null)
             await AskAsync(hub, requester, first.Value, reason);
 
-        var exception = await Assert.ThrowsExactlyAsync<BanReportException>(() => hub.RunAsync(services => Reports(services).AskAsync(requester, "Player", accused, reason)));
+        var exception = await Assert.ThrowsExactlyAsync<BanReportException>(() => hub.RunAsync(services => Reports(services).AskAsync(requester, "Player", accused, reason, null)));
 
         return exception.Message;
     }
