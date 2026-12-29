@@ -44,7 +44,7 @@
 
 <div class="admin-stats">
     <div>
-        <strong>@Model.Logs.TotalItems.ToString("N0", culture)</strong>
+        <strong>@Model.Logs.Total.ToString("N0", culture)</strong>
         <small>@L["commands sent"]</small>
     </div>
     <div>
@@ -67,7 +67,7 @@
         </div>
 
         <div class="admin-list">
-            @if (Model.Logs.TotalItems == 0)
+            @if (Model.Logs.Total == 0)
             {
                 <div class="admin-empty">@L["No command was sent yet."]</div>
             }

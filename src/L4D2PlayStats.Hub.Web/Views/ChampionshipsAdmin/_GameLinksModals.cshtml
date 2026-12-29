@@ -2,7 +2,7 @@
 @using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
 @{
     var view = Model.Page;
-    var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Page));
+    var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Number));
 }
 
 @foreach (var series in Model.Series.Items.Where(series => series.HasTeams))

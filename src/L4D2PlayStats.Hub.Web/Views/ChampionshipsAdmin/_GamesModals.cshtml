@@ -5,7 +5,7 @@
     var view = Model.Page;
     var built = view.Stages.Where(stage => stage.Generated).ToList();
     var campaigns = view.AdminCampaigns;
-    var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Page));
+    var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Number));
     var championshipServer = Model.ServerName(Model.Championship.ServerId);
 }
 

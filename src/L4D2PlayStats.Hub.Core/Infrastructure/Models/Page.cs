@@ -13,6 +13,13 @@ public class Page<T>(IReadOnlyList<T> items, int number, int size, int total)
     public int FirstItem => Total == 0 ? 0 : Paging.Skip(Number, Size) + 1;
     public int LastItem => Math.Min(Number * Size, Total);
 
+    public static Page<T> Of(IReadOnlyCollection<T> source, int page, int size)
+    {
+        var number = Paging.Clamp(page, source.Count, size);
+
+        return new Page<T>([.. source.Skip(Paging.Skip(number, size)).Take(size)], number, size, source.Count);
+    }
+
     public static Page<T> Empty(int size)
     {
         return new Page<T>([], 1, size, 0);

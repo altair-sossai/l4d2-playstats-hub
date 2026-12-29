@@ -4,7 +4,7 @@
     var championship = Model.Championship;
     var view = Model.Page;
     var tab = AppConsts.ChampionshipAdminAntiCheatTab;
-    var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipAntiCheatPageQuery, Model.AntiCheatExemptions.Page);
+    var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipAntiCheatPageQuery, Model.AntiCheatExemptions.Number);
     var pagination = PaginationModel.Of(Model.AntiCheatExemptions, number => AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipAntiCheatPageQuery, number));
     var full = championship.AntiCheatExemptions.Count >= CoreConsts.ChampionshipMaxAntiCheatExemptions;
 }
@@ -28,7 +28,7 @@
     <span class="text-muted">@L["{0} of {1}", championship.AntiCheatExemptions.Count, CoreConsts.ChampionshipMaxAntiCheatExemptions]</span>
 </div>
 
-@if (Model.AntiCheatExemptions.TotalItems == 0)
+@if (Model.AntiCheatExemptions.Total == 0)
 {
     <div class="admin-list">
         <div class="admin-empty">@L["No player is exempt: everyone must use the Anti-Cheat."]</div>

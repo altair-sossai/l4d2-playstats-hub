@@ -4,7 +4,7 @@
     var view = Model.Page;
     var teams = championship.Teams.SelectMany(team => team.Members.Select(member => (member.CommunityId, team.Id))).ToDictionary(pair => pair.CommunityId, pair => pair.Id);
     var tab = AppConsts.ChampionshipAdminParticipantsTab;
-    var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipParticipantsPageQuery, Model.Participants.Page);
+    var returnUrl = AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipParticipantsPageQuery, Model.Participants.Number);
     var pagination = PaginationModel.Of(Model.Participants, number => AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipParticipantsPageQuery, number));
     var requestsPagination = PaginationModel.Of(Model.Requests, number => AdminListUrls.TabPage(Model.Url, tab, AppConsts.ChampionshipRequestsPageQuery, number));
 }
@@ -19,7 +19,7 @@
     </div>
 </div>
 
-@if (Model.Requests.TotalItems > 0 || championship.JoinRequests)
+@if (Model.Requests.Total > 0 || championship.JoinRequests)
 {
     var pending = Model.PendingRequests;
 
@@ -33,7 +33,7 @@
                 }
             </h3>
         </div>
-        @if (Model.Requests.TotalItems == 0)
+        @if (Model.Requests.Total == 0)
         {
             <div class="panel-body text-muted">@L["No request yet. Players ask to join on the page of the championship while its status is Participants."]</div>
         }
@@ -101,7 +101,7 @@
     @await Html.PartialAsync("_Pagination", requestsPagination)
 }
 
-@if (Model.Participants.TotalItems == 0)
+@if (Model.Participants.Total == 0)
 {
     <div class="admin-list">
         <div class="admin-empty">@L["No participant yet."]</div>

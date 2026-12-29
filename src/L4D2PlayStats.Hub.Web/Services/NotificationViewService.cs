@@ -35,7 +35,7 @@ public class NotificationViewService(INotificationService notifications, IPlayer
         var views = await ViewsAsync(rows.Items.ToList(), cancellationToken);
         var lookup = views.ToDictionary(view => view.Id);
 
-        return new NotificationsIndexModel(new PagedListModel<NotificationView>(rows.Map(item => lookup[item.Id])), await notifications.UnreadAsync(me, administrator, cancellationToken), await siteClock.ZoneAsync(cancellationToken));
+        return new NotificationsIndexModel(rows.Map(item => lookup[item.Id]), await notifications.UnreadAsync(me, administrator, cancellationToken), await siteClock.ZoneAsync(cancellationToken));
     }
 
     private async Task<List<NotificationView>> ViewsAsync(IReadOnlyCollection<NotificationItem> items, CancellationToken cancellationToken)

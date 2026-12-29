@@ -10,11 +10,11 @@ namespace L4D2PlayStats.Hub.Web.Services;
 
 public class PunishmentViewService(IPunishmentService punishmentService, IPlayerNameService playerNameService) : IPunishmentViewService
 {
-    public async Task<PagedListModel<PunishmentRow>> PageAsync(Page<Punishment> punishments, CancellationToken cancellationToken = default)
+    public async Task<Page<PunishmentRow>> PageAsync(Page<Punishment> punishments, CancellationToken cancellationToken = default)
     {
         var names = await NamesAsync(punishments.Items, cancellationToken);
 
-        return new PagedListModel<PunishmentRow>(punishments.Map(punishment => Row(punishment, names)));
+        return punishments.Map(punishment => Row(punishment, names));
     }
 
     public async Task<PlayerPunishmentsModel> PlayerAsync(long communityId, bool administrator, CancellationToken cancellationToken = default)

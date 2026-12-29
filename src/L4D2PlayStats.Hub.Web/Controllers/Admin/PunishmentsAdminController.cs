@@ -58,7 +58,7 @@ public class PunishmentsAdminController(
             ActivePoints = await punishmentService.PointsAsync(inForce, cancellationToken),
             Tab = activeTab,
             Search = term,
-            ReturnUrl = PunishmentUrls.Admin(term, activeTab, activeTab == AppConsts.PunishmentsRemovedTab ? removedList.Page : activePage.Page),
+            ReturnUrl = PunishmentUrls.Admin(term, activeTab, activeTab == AppConsts.PunishmentsRemovedTab ? removedList.Number : activePage.Number),
             TimeZone = timeZone,
             Now = ChampionshipDates.Input(clock.UtcNow, timeZone),
             DefaultPoints = ranking.DefaultPunishment

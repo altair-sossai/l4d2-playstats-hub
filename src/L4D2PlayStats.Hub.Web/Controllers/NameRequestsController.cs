@@ -24,7 +24,7 @@ public class NameRequestsController(INameRequestService nameRequestService, IPla
         var requests = await nameRequestService.PageAsync(me, page, AppConsts.NameRequestsPageSize, cancellationToken);
         var name = await playerNameService.KnownNameAsync(me, cancellationToken) ?? currentUser.Name ?? me.ToString();
 
-        return View(new NameRequestsModel(new PagedListModel<NameRequest>(requests), name, await nameRequestService.IsPendingAsync(me, cancellationToken), await siteClock.ZoneAsync(cancellationToken)));
+        return View(new NameRequestsModel(requests, name, await nameRequestService.IsPendingAsync(me, cancellationToken), await siteClock.ZoneAsync(cancellationToken)));
     }
 
     [HttpPost("")]

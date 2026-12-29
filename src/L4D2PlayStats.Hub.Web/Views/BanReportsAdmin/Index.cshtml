@@ -50,7 +50,7 @@
             </form>
         </div>
 
-        @if (Model.Requests.TotalItems == 0)
+        @if (Model.Requests.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No ban requests yet."] : L["No ban request matches the search."])</div>
         }

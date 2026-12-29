@@ -29,7 +29,7 @@ public class AntiCheatAdminController(ISettingsService settingsService, IAntiChe
         var listed = await accessService.IdsAsync(shownList, cancellationToken);
         var others = await accessService.IdsAsync(shownList.Other(), cancellationToken);
         var timeZone = await siteClock.ZoneAsync(cancellationToken);
-        var rows = new PagedListModel<AntiCheatAccessPlayerResult>(players.Map(player => new AntiCheatAccessPlayerResult(player)));
+        var rows = players.Map(player => new AntiCheatAccessPlayerResult(player));
         var model = new AntiCheatAdminModel(settings, access, shownList, rows, q, timeZone, listed, others.Count)
         {
             ServiceKey = TempData[AppConsts.AntiCheatServiceKeyTempData] as string

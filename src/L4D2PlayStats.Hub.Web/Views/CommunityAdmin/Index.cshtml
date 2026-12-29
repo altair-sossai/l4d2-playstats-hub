@@ -4,7 +4,7 @@
     var timeZone = await SiteClock.ZoneAsync();
     ViewData["Title"] = L["Community ranking"].Value;
     var settings = Model.Settings;
-    var votersUrl = CommunityAdminUrls.Voters(Model.Voters.Page);
+    var votersUrl = CommunityAdminUrls.Voters(Model.Voters.Number);
     var blockedUrl = BanUrls.Admin(null, AppConsts.BansActiveTab, 1, BanScopes.CommunityVotes);
     var votersPagination = PaginationModel.Of(Model.Voters, CommunityAdminUrls.Voters);
     ViewData[AppConsts.CommunityBlockModalItem] = votersUrl;
@@ -80,7 +80,7 @@
     </li>
     <li role="presentation" class="@(Model.Tab == AppConsts.CommunityVotersTab ? "active" : "")">
         <a href="#@AppConsts.CommunityVotersAnchor" role="tab" data-toggle="tab" data-tab="@AppConsts.CommunityVotersTab">
-            <span class="glyphicon glyphicon-user"></span> @L["Voters"] <span class="badge">@Display.Number(Model.Voters.TotalItems)</span>
+            <span class="glyphicon glyphicon-user"></span> @L["Voters"] <span class="badge">@Display.Number(Model.Voters.Total)</span>
         </a>
     </li>
     <li role="presentation" class="@(Model.Tab == AppConsts.PauseTab ? "active" : "")">
@@ -182,7 +182,7 @@
             </div>
         </div>
 
-        @if (Model.Voters.TotalItems == 0)
+        @if (Model.Voters.Total == 0)
         {
             <div class="admin-empty">@L["Nobody has voted yet."]</div>
         }

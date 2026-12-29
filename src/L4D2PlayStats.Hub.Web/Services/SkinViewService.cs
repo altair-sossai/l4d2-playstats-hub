@@ -83,7 +83,7 @@ public class SkinViewService(
 
         return new SkinPurchasesAdminModel
         {
-            Purchases = new PagedListModel<SkinPurchaseRowModel>(rows),
+            Purchases = rows,
             Query = query,
             Player = playerId?.ToString(CultureInfo.InvariantCulture),
             PlayerName = playerId == null ? null : PlayerDisplayNames.Known(playerId.Value, names[playerId.Value]) ?? await skinShopService.PurchaserNameAsync(playerId.Value, cancellationToken) ?? names[playerId.Value],
@@ -110,7 +110,7 @@ public class SkinViewService(
         var listed = await skinService.PageAsync(rarity, weapon, ids, page, AppConsts.SkinListPageSize, cancellationToken);
 
         return new SkinPricesAdminModel(
-            new PagedListModel<Skin>(listed),
+            listed,
             [.. SkinLists.Available(skins)],
             SkinWeapons.Sort(SkinWeapons.All.Concat(skins.Select(skin => skin.Weapon))),
             settings.AssetsUrl,

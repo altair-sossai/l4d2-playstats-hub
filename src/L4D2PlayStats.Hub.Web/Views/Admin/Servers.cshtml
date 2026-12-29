@@ -7,7 +7,7 @@
     var pagination = PaginationModel.Of(Model.Servers, number => AdminListUrls.TabPage(AppConsts.AdminServersUrl, AppConsts.ServersListTab, AppConsts.AdminPageQuery, number));
     var tabs = new AdminTabsModel(
     [
-        new AdminTab(AppConsts.ServersListTab, L["Game servers"].Value, "hdd", Model.Servers.TotalItems),
+        new AdminTab(AppConsts.ServersListTab, L["Game servers"].Value, "hdd", Model.Servers.Total),
         new AdminTab(AppConsts.ServersLiveTab, L["Live server page"].Value, "time")
     ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ServersListTab, AppConsts.ServersLiveTab));
 }
@@ -33,7 +33,7 @@
             </div>
         </div>
 
-        @if (Model.Servers.TotalItems == 0)
+        @if (Model.Servers.Total == 0)
         {
             <div class="admin-list">
                 <div class="admin-empty">@L["No game server yet."]</div>

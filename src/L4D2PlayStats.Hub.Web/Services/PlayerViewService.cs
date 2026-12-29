@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
+using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Live.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Models;
@@ -121,7 +122,7 @@ public class PlayerViewService(
         var sorted = await rankingQuery.SortedAsync(period.Selection, property, asc, cancellationToken);
         var rows = sorted.Select(player => new PlayerListRow(player, property ?? PlayerResultProperty.Experience)).ToList();
 
-        return new PlayersModel(new PagedListModel<PlayerListRow>(rows, page, AppConsts.PlayersPageSize), orderBy, sort, asc, period);
+        return new PlayersModel(Page<PlayerListRow>.Of(rows, page, AppConsts.PlayersPageSize), orderBy, sort, asc, period);
     }
 
     private async Task<IReadOnlyList<MatchCardModel>> MatchesAsync(IReadOnlyList<int> ids, PlayerPeriodModel period, CancellationToken cancellationToken)

@@ -1,6 +1,6 @@
 @model ChampionshipAdminModel
 @{
-    var returnUrl = AdminListUrls.TabPage(Model.Url, AppConsts.ChampionshipAdminParticipantsTab, AppConsts.ChampionshipParticipantsPageQuery, Model.Participants.Page);
+    var returnUrl = AdminListUrls.TabPage(Model.Url, AppConsts.ChampionshipAdminParticipantsTab, AppConsts.ChampionshipParticipantsPageQuery, Model.Participants.Number);
 }
 
 <div class="modal fade" id="participants-add-modal" tabindex="-1" role="dialog" aria-labelledby="participants-add-title">

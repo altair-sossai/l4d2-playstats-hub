@@ -24,8 +24,8 @@ public class ForcedNamesController(IForcedNameService forcedNameService, INameRe
 
         return View(new ForcedNamesViewModel
         {
-            Names = new PagedListModel<ForcedNameEntry>(names),
-            Requests = new PagedListModel<NameRequest>(requests),
+            Names = names,
+            Requests = requests,
             PendingRequests = await nameRequestService.PendingAsync(cancellationToken),
             Search = q?.Trim(),
             ReturnUrl = ForcedNameUrls.Page(q, names.Number),

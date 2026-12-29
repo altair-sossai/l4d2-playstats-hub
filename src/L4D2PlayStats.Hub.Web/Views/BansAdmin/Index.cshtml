@@ -5,12 +5,12 @@
     var servers = Model.Available.HasFlag(BanScopes.Servers);
     var tabList = new List<AdminTab>
     {
-        new(AppConsts.BansActiveTab, L["Bans.Active"].Value, "ban-circle", Model.Active.TotalItems),
+        new(AppConsts.BansActiveTab, L["Bans.Active"].Value, "ban-circle", Model.Active.Total),
         new(AppConsts.BansEndedTab, L["Ended"].Value, "time")
     };
 
     if (servers)
-        tabList.Add(new AdminTab(AppConsts.BansAlertsTab, L["Alerts"].Value, "link", Model.Alerts.TotalItems));
+        tabList.Add(new AdminTab(AppConsts.BansAlertsTab, L["Alerts"].Value, "link", Model.Alerts.Total));
 
     var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Model.Tab, tabList.Select(tab => tab.Key).ToArray()));
     var activePages = PaginationModel.Of(Model.Active, number => BanUrls.Admin(Model.Search, AppConsts.BansActiveTab, number, Model.Scope));
@@ -45,7 +45,7 @@
     @if (servers)
     {
         <div>
-            <strong>@Model.Alerts.TotalItems.ToString("N0", culture)</strong>
+            <strong>@Model.Alerts.Total.ToString("N0", culture)</strong>
             <small>@L["related accounts to check"]</small>
         </div>
     }
@@ -119,7 +119,7 @@
 
 <div class="tab-content">
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BansActiveTab)" id="@AdminTabs.PaneId(AppConsts.BansActiveTab)">
-        @if (Model.Active.TotalItems == 0)
+        @if (Model.Active.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["Nobody is banned."] : L["No active ban matches the search."])</div>
         }
@@ -132,7 +132,7 @@
     </div>
 
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BansEndedTab)" id="@AdminTabs.PaneId(AppConsts.BansEndedTab)">
-        @if (Model.Ended.TotalItems == 0)
+        @if (Model.Ended.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No ban has ended yet."] : L["No ended ban matches the search."])</div>
         }
@@ -148,7 +148,7 @@
     {
         <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.BansAlertsTab)" id="@AdminTabs.PaneId(AppConsts.BansAlertsTab)">
             <p class="text-muted">@L["An account shows up here when it connects to a game server from the same IP address as a banned account after the ban, or when it already shared an address with an account banned on a server or imported. Ban it, or ignore the alert if it is not the same person."]</p>
-            @if (Model.Alerts.TotalItems == 0)
+            @if (Model.Alerts.Total == 0)
             {
                 <div class="admin-empty">@L["No related account to check."]</div>
             }

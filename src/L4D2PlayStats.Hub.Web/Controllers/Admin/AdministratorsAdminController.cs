@@ -34,7 +34,7 @@ public class AdministratorsAdminController(
 
         return View(new AdministratorsAdminModel
         {
-            Administrators = new PagedListModel<Administrator>(administrators),
+            Administrators = administrators,
             Access = access,
             Current = currentUser.CommunityId,
             ServersEnabled = modules.IsEnabled(HubModule.ServerAdministrators),

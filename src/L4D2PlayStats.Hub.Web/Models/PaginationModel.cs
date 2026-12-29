@@ -18,11 +18,6 @@ public class PaginationModel(int page, int totalPages, int firstItem, int lastIt
             .Where(number => number == 1 || number == TotalPages || Math.Abs(number - Page) <= AppConsts.PaginationWindow)
     ];
 
-    public static PaginationModel Of<T>(PagedListModel<T> list, Func<int, string> pageUrl)
-    {
-        return new PaginationModel(list.Page, list.TotalPages, list.FirstItem, list.LastItem, list.TotalItems, pageUrl);
-    }
-
     public static PaginationModel Of<T>(Page<T> page, Func<int, string> pageUrl)
     {
         return new PaginationModel(page.Number, page.TotalPages, page.FirstItem, page.LastItem, page.Total, pageUrl);

@@ -28,6 +28,6 @@ public class BansController(IBanService banService, IBanReportViewService report
         var modules = await settingsService.GetAsync<ModuleSettings>(cancellationToken);
         var requests = modules.IsEnabled(HubModule.BanRequests) ? await reportViewService.IndexAsync(ask, SteamIdParser.Parse(player), openPage, closedPage, minePage, cancellationToken) : null;
 
-        return View(new BansIndexModel(new PagedListModel<Ban>(bans), mine, q?.Trim(), await siteClock.ZoneAsync(cancellationToken), requests, tab));
+        return View(new BansIndexModel(bans, mine, q?.Trim(), await siteClock.ZoneAsync(cancellationToken), requests, tab));
     }
 }

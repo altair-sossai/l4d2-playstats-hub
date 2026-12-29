@@ -11,9 +11,6 @@ public static class ResultPages
 
     public static Page<TResult> Requested<TSource, TResult>(IReadOnlyList<TSource> items, int requested, int size, Func<TSource, TResult> selector)
     {
-        var number = Paging.Clamp(requested, items.Count, size);
-        var page = new Page<TSource>([.. items.Skip(Paging.Skip(number, size)).Take(size)], number, size, items.Count);
-
-        return Requested(page, requested, selector);
+        return Requested(Page<TSource>.Of(items, requested, size), requested, selector);
     }
 }

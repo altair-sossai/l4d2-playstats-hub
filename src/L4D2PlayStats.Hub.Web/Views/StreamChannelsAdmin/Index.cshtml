@@ -4,7 +4,7 @@
     var tabs = new AdminTabsModel(
     [
         new AdminTab(AppConsts.StreamChannelsRequestsTab, L["Requests"].Value, "inbox", Model.Waiting),
-        new AdminTab(AppConsts.StreamChannelsListTab, L["Channels"].Value, "facetime-video", Model.Channels.TotalItems)
+        new AdminTab(AppConsts.StreamChannelsListTab, L["Channels"].Value, "facetime-video", Model.Channels.Total)
     ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.StreamChannelsRequestsTab, AppConsts.StreamChannelsListTab));
 }
 
@@ -45,7 +45,7 @@
 
 <div class="tab-content">
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.StreamChannelsRequestsTab)" id="@AdminTabs.PaneId(AppConsts.StreamChannelsRequestsTab)">
-        @if (Model.Requests.TotalItems == 0)
+        @if (Model.Requests.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No request is waiting."] : L["No request matches the search."])</div>
         }
@@ -57,7 +57,7 @@
     </div>
 
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.StreamChannelsListTab)" id="@AdminTabs.PaneId(AppConsts.StreamChannelsListTab)">
-        @if (Model.Channels.TotalItems == 0)
+        @if (Model.Channels.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No channel yet."] : L["No channel matches the search."])</div>
         }

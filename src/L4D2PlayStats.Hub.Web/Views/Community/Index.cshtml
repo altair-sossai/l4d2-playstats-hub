@@ -33,7 +33,7 @@
 
 @await Html.PartialAsync("_RankingModals", Model)
 
-@if (Model.Players.TotalItems == 0)
+@if (Model.Players.Total == 0)
 {
     <div class="jumbotron text-center" style="margin-top: 20px">
         <p>@L["Nobody has enough comparisons to be listed yet."]</p>

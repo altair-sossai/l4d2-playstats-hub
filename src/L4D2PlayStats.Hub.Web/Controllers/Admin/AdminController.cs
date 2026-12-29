@@ -69,7 +69,7 @@ public class AdminController(
 
         return View(new ServersViewModel
         {
-            Servers = new PagedListModel<ServerStatusViewModel>(servers),
+            Servers = servers,
             ReturnUrl = AdminListUrls.TabPage(AppConsts.AdminServersUrl, AppConsts.ServersListTab, AppConsts.AdminPageQuery, servers.Number)
         });
     }
@@ -262,8 +262,8 @@ public class AdminController(
 
         var model = new GameModesViewModel
         {
-            Rules = new PagedListModel<GameModeRule>(rules),
-            Configurations = new PagedListModel<SeenConfiguration>(configurations.Map(c => new SeenConfiguration(c, ruleSet.Find(c.Name, c.TeamSize)))),
+            Rules = rules,
+            Configurations = configurations.Map(c => new SeenConfiguration(c, ruleSet.Find(c.Name, c.TeamSize))),
             ReturnUrl = AdminListUrls.TabPage(AppConsts.AdminGameModesUrl, AppConsts.GameModesRulesTab, AppConsts.AdminPageQuery, rules.Number)
         };
 
@@ -294,7 +294,7 @@ public class AdminController(
 
         return View(new CampaignsViewModel
         {
-            Campaigns = new PagedListModel<Campaign>(campaigns),
+            Campaigns = campaigns,
             ReturnUrl = AdminListUrls.Page(AppConsts.AdminCampaignsUrl, campaigns.Number)
         });
     }

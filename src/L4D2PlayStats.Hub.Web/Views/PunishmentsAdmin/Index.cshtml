@@ -5,8 +5,8 @@
     var culture = CultureInfo.CurrentUICulture;
     var tabList = new List<AdminTab>
     {
-        new(AppConsts.PunishmentsActiveTab, L["Punishment.InForce"].Value, "minus-sign", Model.Active.TotalItems),
-        new(AppConsts.PunishmentsRemovedTab, L["Punishment.Removed"].Value, "time", Model.Removed.TotalItems)
+        new(AppConsts.PunishmentsActiveTab, L["Punishment.InForce"].Value, "minus-sign", Model.Active.Total),
+        new(AppConsts.PunishmentsRemovedTab, L["Punishment.Removed"].Value, "time", Model.Removed.Total)
     };
     var tabs = new AdminTabsModel(tabList, AdminTabs.Active(Model.Tab, tabList.Select(tab => tab.Key).ToArray()));
     var activePages = PaginationModel.Of(Model.Active, number => PunishmentUrls.Admin(Model.Search, AppConsts.PunishmentsActiveTab, number));
@@ -31,7 +31,7 @@
 
 <div class="admin-stats">
     <div>
-        <strong>@Model.Active.TotalItems.ToString("N0", culture)</strong>
+        <strong>@Model.Active.Total.ToString("N0", culture)</strong>
         <small>@L["punishments in force"]</small>
     </div>
     <div>
@@ -75,7 +75,7 @@
 
 <div class="tab-content">
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PunishmentsActiveTab)" id="@AdminTabs.PaneId(AppConsts.PunishmentsActiveTab)">
-        @if (Model.Active.TotalItems == 0)
+        @if (Model.Active.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["Nobody is punished."] : L["No punishment in force matches the search."])</div>
         }
@@ -88,7 +88,7 @@
     </div>
 
     <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.PunishmentsRemovedTab)" id="@AdminTabs.PaneId(AppConsts.PunishmentsRemovedTab)">
-        @if (Model.Removed.TotalItems == 0)
+        @if (Model.Removed.Total == 0)
         {
             <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No punishment was revoked or hidden."] : L["No removed punishment matches the search."])</div>
         }

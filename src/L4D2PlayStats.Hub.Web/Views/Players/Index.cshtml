@@ -13,14 +13,14 @@
     ViewData["PageMetadata"] = new PageMetadata
     {
         Title = L["Players"],
-        Description = L["Browse statistics for {0} players from the {1} server.", Model.Players.TotalItems, site.Name],
+        Description = L["Browse statistics for {0} players from the {1} server.", Model.Players.Total, site.Name],
         Image = topPlayer == null ? null : $"/avatar/{topPlayer.CommunityId}",
         ImageAlt = topPlayer?.Name
     };
 
     var statistic = Model.OrderBy ?? PlayerResultProperty.Experience;
     var showPerGame = !Model.Summary && PlayerProperties.HasPerGame(statistic);
-    var position = Model.Asc ? Model.Players.TotalItems - Model.Players.FirstItem + 1 : Model.Players.FirstItem;
+    var position = Model.Asc ? Model.Players.Total - Model.Players.FirstItem + 1 : Model.Players.FirstItem;
 
     string SortUrl(PlayerResultProperty? column)
     {
