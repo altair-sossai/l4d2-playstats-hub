@@ -1,0 +1,26 @@
+@model ClipsModel
+@{
+    ViewData["Title"] = L["My clips"].Value;
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3><span class="glyphicon glyphicon-film"></span> @L["My clips"]</h3>
+</div>
+
+<p class="text-muted">@L["The moments you marked with !clip. Open one to watch it, describe it and choose who can see it."]</p>
+
+@if (Model.Clips.Total == 0)
+{
+    <div class="admin-empty">@L["You have no clip yet. Write !clip in the chat of the game while the match is live on YouTube."]</div>
+}
+else
+{
+    @await Html.PartialAsync("_ClipCards", new ClipCardsModel(Model.Clips.Items, Model.TimeZone, true))
+    @await Html.PartialAsync("_Pagination", PaginationModel.Of(Model.Clips, ClipUrls.Mine))
+}

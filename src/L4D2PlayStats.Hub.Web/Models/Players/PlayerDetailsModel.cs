@@ -2,6 +2,7 @@ using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
+using L4D2PlayStats.Hub.Web.Models.Clips;
 using L4D2PlayStats.Hub.Web.Models.Matches;
 using L4D2PlayStats.Hub.Web.Models.Punishments;
 using L4D2PlayStats.Hub.Web.Models.Ranking;
@@ -28,6 +29,7 @@ public class PlayerDetailsModel(
     public PlayerPunishmentsModel SecondPlayerPunishments { get; init; } = PlayerPunishmentsModel.None;
     public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
     public PlayerCommunityModel? Community { get; set; }
+    public PlayerClipsModel? Clips { get; set; }
     public PlayerSteamModel FirstPlayerSteam { get; init; } = new(null, TimeZoneInfo.Utc, DateTime.UtcNow);
     public PlayerSteamModel? SecondPlayerSteam { get; init; }
     public IReadOnlyList<MatchCardModel> LastMatches { get; } = matches;

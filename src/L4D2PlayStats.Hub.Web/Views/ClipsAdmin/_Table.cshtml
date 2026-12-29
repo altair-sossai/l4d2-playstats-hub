@@ -1,0 +1,37 @@
+@model ClipsAdminModel
+<table class="table table-striped table-hover table-bordered table-condensed admin-table" style="margin-bottom: 0">
+    <thead>
+    <tr>
+        <th>@L["Player"]</th>
+        <th>@L["Clip"]</th>
+        <th class="text-center hide-mobile">@L["Who can watch"]</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var clip in Model.Clips.Items)
+    {
+        var name = DisplayNames.NameOrId(clip.CommunityId, clip.Name);
+        var template = $"clip-{clip.Id}";
+
+        <tr data-clip-id="@clip.Id">
+            <td class="vertical-align-middle">
+                <a href="@PlayerUrls.Details(clip.CommunityId)" target="_blank">@name</a>
+            </td>
+            <td class="vertical-align-middle clip-admin-subject">
+                <a href="@ClipUrls.Page(clip.Id)" target="_blank">@(clip.Description ?? clip.Place)</a><br/>
+                <small class="text-muted">@Display.DateTime(clip.MomentAtUtc, Model.TimeZone)</small>
+            </td>
+            <td class="text-center vertical-align-middle hide-mobile">
+                @await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only the author"].Value))
+            </td>
+            <td class="text-center vertical-align-middle slim">
+                @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel(template, $"{name} · {clip.Place}"))
+                <template id="@template">
+                    @await Html.PartialAsync("_Details", new ClipDetailsModel(clip, name, Model.TimeZone, Model.ReturnUrl))
+                </template>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -414,6 +414,66 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.ToTable("BanAlerts", (string)null);
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Broadcasts.Broadcast", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("GameServerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("RecordedUntilUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ServerName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("VideoId")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameServerId", "VideoId")
+                        .IsUnique()
+                        .HasFilter("[GameServerId] IS NOT NULL");
+
+                    b.ToTable("Broadcasts", (string)null);
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Broadcasts.BroadcastMark", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BroadcastId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CapturedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<double>("PositionInSeconds")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BroadcastId", "CapturedAtUtc");
+
+                    b.ToTable("BroadcastMarks", (string)null);
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Campaigns.Campaign", b =>
                 {
                     b.Property<int>("Id")
@@ -1372,6 +1432,116 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                         .IsUnique();
 
                     b.ToTable("ChampionshipTeamMembers");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Clips.Clip", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BroadcastId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Camera")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Campaign")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("ConfigurationName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Feed")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("InfectedScore")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Map")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("MomentAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("Prepared")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("PublishedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ReadyAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool?>("SecondHalf")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SecondsAfter")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SecondsBefore")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SurvivorScore")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BroadcastId");
+
+                    b.HasIndex("CommunityId", "MomentAtUtc");
+
+                    b.HasIndex("Prepared", "ReadyAtUtc");
+
+                    b.HasIndex("PublishedAtUtc", "MomentAtUtc");
+
+                    b.ToTable("Clips", (string)null);
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Clips.ClipPlayer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClipId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Team")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClipId");
+
+                    b.HasIndex("CommunityId");
+
+                    b.ToTable("ClipPlayers", (string)null);
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Community.CommunityOffer", b =>
@@ -2606,6 +2776,25 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Broadcasts.Broadcast", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Servers.GameServer", "GameServer")
+                        .WithMany()
+                        .HasForeignKey("GameServerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("GameServer");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Broadcasts.BroadcastMark", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Broadcasts.Broadcast", null)
+                        .WithMany("Marks")
+                        .HasForeignKey("BroadcastId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Campaigns.CampaignMap", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Campaigns.Campaign", null)
@@ -2813,6 +3002,26 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Clips.Clip", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Broadcasts.Broadcast", "Broadcast")
+                        .WithMany()
+                        .HasForeignKey("BroadcastId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Broadcast");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Clips.ClipPlayer", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Clips.Clip", null)
+                        .WithMany("Players")
+                        .HasForeignKey("ClipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Matches.Match", b =>
                 {
                     b.HasOne("L4D2PlayStats.Hub.Core.Modules.Servers.GameServer", "GameServer")
@@ -2954,6 +3163,11 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.Navigation("Votes");
                 });
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Broadcasts.Broadcast", b =>
+                {
+                    b.Navigation("Marks");
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Campaigns.Campaign", b =>
                 {
                     b.Navigation("Maps");
@@ -3007,6 +3221,11 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Championships.ChampionshipTeam", b =>
                 {
                     b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Clips.Clip", b =>
+                {
+                    b.Navigation("Players");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Matches.Match", b =>

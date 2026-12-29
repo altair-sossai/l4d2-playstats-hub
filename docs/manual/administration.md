@@ -41,7 +41,7 @@ Every administration page has the same menu on the left, with the page you are o
 |---|---|
 | Site | Overview, Settings, Modules, Administrators, Backup |
 | Game servers | Game servers, Remote commands, Player connections |
-| Moderation | Bans, Ban requests, Punishments, Site chat, Forced names, Streaming channels |
+| Moderation | Bans, Ban requests, Punishments, Site chat, Forced names, Clips, Streaming channels |
 | Ranking | Game modes, Campaigns, Patents, Community ranking |
 | Championships | Championships |
 | Skin shop | Purchases, Prices, Catalog, Shop settings |
@@ -134,6 +134,7 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 | Weapon skin shop | Stars, purchases, gifts and equipped skins. | Ranking | Off | No **Skins** menu item, no stars in the menu bar, no Skins tab on the player page. The game server gets no skins. |
 | Community ranking | Pairwise voting and its ranking. | | Off | No **Community** menu item. |
 | Shared queue | One queue of players for every game server, kept by the site for the `l4d2_shared_queue` plugin. | | Off | The site does not answer the plugin, and each game server keeps a queue of its own. |
+| Clips | [Clips](clips.md) of the live broadcasts, made by the players with `!clip`. | Live server | Off | No **Clips** and **My clips** menu items, no Clips tab on the player page, and the command answers that the clips are not available. |
 | Anti-Cheat | The page with the Anti-Cheat download and instructions, and who must use the Anti-Cheat on the game servers. | | Off | No **Anti-Cheat** menu item and no **Anti-Cheat settings** page. The anti-cheat plugin gets no mode or lists from the site. |
 | Championships | Championships with participants, teams, draft, stages, brackets, dates and results. | | Off | No **Championships** menu item and no **Championships** page in the administration. The game servers follow no rules of a championship, and `l4d2_championship_access` kicks nobody. |
 | Bans | The players banned from the game servers, the bans given in the game, and the alerts of related accounts. | | Off | No **Bans** item in the **More** menu, no warning on the player pages, no import and no alerts. The **Bans** page of the administration stays for what the other modules block. The game servers let everyone in. |

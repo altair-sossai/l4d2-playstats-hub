@@ -1,0 +1,51 @@
+@model ClipDetailsModel
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@{
+    var clip = Model.Clip;
+}
+<div class="details-player">
+    <img src="@AppConsts.AvatarUrl@clip.CommunityId" alt="@Model.Name" onerror="imgOnError(this)"/>
+    <div>
+        <a href="@PlayerUrls.Details(clip.CommunityId)" target="_blank"><strong>@Model.Name</strong></a><br/>
+        <small class="text-muted">@SteamIds.DisplaySteamId(clip.CommunityId)</small>
+    </div>
+</div>
+<dl class="details-list">
+    <div>
+        <dt>@L["Description"]</dt>
+        <dd>@(clip.Description ?? "—")</dd>
+    </div>
+    <div>
+        <dt>@L["Who can watch"]</dt>
+        <dd>@await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only the author"].Value))</dd>
+    </div>
+    <div>
+        <dt>@L["Moment"]</dt>
+        <dd>@Display.DateTime(clip.MomentAtUtc, Model.TimeZone)</dd>
+    </div>
+    <div>
+        <dt>@L["Length"]</dt>
+        <dd>@L["{0} s before and {1} s after", clip.SecondsBefore, clip.SecondsAfter]</dd>
+    </div>
+    <div>
+        <dt>@L["Server"]</dt>
+        <dd>@clip.Broadcast.ServerName</dd>
+    </div>
+    <div>
+        <dt>@L["Map"]</dt>
+        <dd>@(clip.Map ?? "—")</dd>
+    </div>
+</dl>
+<a class="btn btn-default btn-block" href="@ClipUrls.Page(clip.Id)" target="_blank">
+    <span class="glyphicon glyphicon-film"></span> @L["Open the clip"]
+</a>
+<form class="clip-decision" method="post" asp-antiforgery="true" action="@AppConsts.ClipsAdminUrl/@clip.Id/remove" data-confirm="@L["Remove this clip? It cannot be undone, and the player is told about it."]">
+    <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+    <div class="form-group">
+        <label>@L["Reason of the removal"]</label>
+        <input class="form-control" name="reason" type="text" maxlength="@CoreConsts.ClipRemovalReasonMaxLength" placeholder="@L["Optional. The player sees it."]">
+    </div>
+    <button class="btn btn-default btn-block" type="submit">
+        <span class="glyphicon glyphicon-trash"></span> @L["Remove the clip"]
+    </button>
+</form>

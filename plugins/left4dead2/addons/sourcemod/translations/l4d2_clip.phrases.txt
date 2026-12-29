@@ -1,0 +1,43 @@
+"Phrases"
+{
+    "Tag"
+    {
+        "en"    "[{green}Clip{default}]"
+    }
+    "Created"
+    {
+        "#format"    "{1:d},{2:d}"
+        "en"         "Moment saved: {olive}{1}{default} s before and {olive}{2}{default} s after. The video opens in a moment, when the broadcast gets here."
+    }
+    "Address"
+    {
+        "#format"    "{1:s}"
+        "en"         "Watch it, describe it and choose who sees it: {olive}{1}"
+    }
+    "NoBroadcast"
+    {
+        "en"    "This match is not live on YouTube right now, so there is no video to clip."
+    }
+    "Cooldown"
+    {
+        "#format"    "{1:d}"
+        "en"         "Wait {olive}{1}{default} s to make another clip."
+    }
+    "LimitReached"
+    {
+        "#format"    "{1:d}"
+        "en"         "You have already made the {olive}{1}{default} clips of a match."
+    }
+    "SpectatorsNotAllowed"
+    {
+        "en"    "Only who is playing can make clips."
+    }
+    "Unavailable"
+    {
+        "en"    "Clips are not available on this server."
+    }
+    "Failed"
+    {
+        "en"    "The clip was not saved: the site did not answer. Try again."
+    }
+}

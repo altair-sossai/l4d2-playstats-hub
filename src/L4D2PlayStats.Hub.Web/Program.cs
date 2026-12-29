@@ -100,6 +100,7 @@ builder.Services.AddHostedService<LivePushBackgroundService>();
 builder.Services.AddHostedService<ChampionshipGameBackgroundService>();
 builder.Services.AddHostedService<NotificationCleanupBackgroundService>();
 builder.Services.AddHostedService<BanReportBackgroundService>();
+builder.Services.AddHostedService<ClipBackgroundService>();
 builder.Services.AddSingleton<LiveWatchers>();
 builder.Services.AddSingleton<LiveNotifier>();
 builder.Services.AddHostedService<DraftPushBackgroundService>();

@@ -41,7 +41,7 @@ Todas as páginas da administração têm o mesmo menu à esquerda, com a págin
 |---|---|
 | Site | Visão geral, Configurações, Módulos, Administradores, Backup |
 | Servidores de jogo | Servidores de jogo, Comandos remotos, Conexões de jogadores |
-| Moderação | Banimentos, Pedidos de banimento, Punições, Chat do site, Nomes forçados, Canais de live |
+| Moderação | Banimentos, Pedidos de banimento, Punições, Chat do site, Nomes forçados, Clipes, Canais de live |
 | Ranking | Modos de jogo, Campanhas, Patentes, Ranking da comunidade |
 | Campeonatos | Campeonatos |
 | Loja de skins | Compras, Preços, Catálogo, Configurações da loja |
@@ -134,6 +134,7 @@ O núcleo está sempre ligado: cadastro de servidores de jogo, envio de estatís
 | Loja de skins de armas | Estrelas, compras, presentes e skins equipadas. | Ranking | Desligado | Sem o item **Skins** no menu, sem estrelas na barra do menu, sem a aba Skins na página do jogador. O servidor de jogo não recebe skins. |
 | Ranking da comunidade | Votação em duplas e o ranking dela. | | Desligado | Sem o item **Comunidade** no menu. |
 | Fila compartilhada | Uma só fila de jogadores para todos os servidores de jogo, guardada pelo site para o plugin `l4d2_shared_queue`. | | Desligado | O site não responde ao plugin, e cada servidor de jogo mantém uma fila própria. |
+| Clipes | [Clipes](clips.pt.md) das transmissões ao vivo, feitos pelos jogadores com `!clip`. | Servidor ao vivo | Desligado | Sem os itens **Clipes** e **Meus clipes** nos menus, sem a aba Clipes na página do jogador, e o comando responde que os clipes não estão disponíveis. |
 | Anti-Cheat | A página com o download e as instruções do Anti-Cheat, e quem precisa usar o Anti-Cheat nos servidores de jogo. | | Desligado | Sem o item **Anti-Cheat** no menu e sem a página **Configurações do Anti-Cheat**. O plugin de anti-cheat não recebe modo nem listas do site. |
 | Campeonatos | Campeonatos com participantes, equipes, draft, fases, chaves, datas e resultados. | | Desligado | Sem o item **Campeonatos** no menu e sem a página **Campeonatos** na administração. Os servidores de jogo não seguem regras de campeonato, e o `l4d2_championship_access` não expulsa ninguém. |
 | Banimentos | Os jogadores banidos dos servidores, os banimentos dados no jogo e os alertas de contas relacionadas. | | Desligado | Sem o item **Banimentos** no menu **Mais**, sem o aviso nas páginas dos jogadores, sem importação e sem alertas. A página **Banimentos** da administração continua para o que os outros módulos impedem. Os servidores deixam todos entrarem. |

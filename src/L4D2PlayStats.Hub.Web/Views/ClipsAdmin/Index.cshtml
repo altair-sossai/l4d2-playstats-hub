@@ -1,0 +1,121 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model ClipsAdminModel
+@{
+    ViewData["Title"] = L["Clips"].Value;
+    var settings = Model.Settings;
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.ClipsListTab, L["Clips"].Value, "film"),
+        new AdminTab(AppConsts.ClipsSettingsTab, L["Settings"].Value, "cog")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.ClipsListTab, AppConsts.ClipsSettingsTab));
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3>@L["Clips"]</h3>
+</div>
+
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ClipsListTab)" id="@AdminTabs.PaneId(AppConsts.ClipsListTab)">
+        <p class="text-muted">@L["The moments the players marked with !clip, also the ones only their authors see. A clip is a stretch of a broadcast on YouTube: removing it takes nothing out of the video."]</p>
+
+        <div class="admin-toolbar">
+            @await Html.PartialAsync("_SearchForm", new SearchFormModel(AppConsts.ClipsAdminUrl, Model.Search, L["Player, Steam ID, map or description"].Value))
+        </div>
+
+        @if (Model.Clips.Total == 0)
+        {
+            <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No clip yet."] : L["No clip matches the search."])</div>
+        }
+        else
+        {
+            @await Html.PartialAsync("_Table", Model)
+            @await Html.PartialAsync("_Pagination", PaginationModel.Of(Model.Clips, number => ClipUrls.Admin(Model.Search, number)))
+        }
+    </div>
+
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.ClipsSettingsTab)" id="@AdminTabs.PaneId(AppConsts.ClipsSettingsTab)">
+        <form method="post" asp-antiforgery="true" action="@AppConsts.ClipsAdminUrl/settings">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["The clip"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label for="SecondsBefore">@L["Seconds before the command"] @FieldHelp.Tip(L["What a new clip keeps from before the player wrote !clip. The author can change it on the page of the clip."])</label>
+                                <input class="form-control" id="SecondsBefore" name="SecondsBefore" type="number" min="@CoreConsts.ClipMinimumLengthInSeconds" max="@CoreConsts.ClipLongestSideInSeconds" value="@settings.SecondsBefore">
+                            </div>
+                            <div class="form-group">
+                                <label for="SecondsAfter">@L["Seconds after the command"] @FieldHelp.Tip(L["What a new clip keeps from after the player wrote !clip. The author can change it on the page of the clip."])</label>
+                                <input class="form-control" id="SecondsAfter" name="SecondsAfter" type="number" min="0" max="@CoreConsts.ClipLongestSideInSeconds" value="@settings.SecondsAfter">
+                            </div>
+                            <div class="form-group">
+                                <label for="MaximumSecondsBefore">@L["Most seconds before, chosen by the author"] @FieldHelp.Tip(L["How far back the author can take the start of the clip. The chat, the events and who was on camera are kept for this whole stretch."])</label>
+                                <input class="form-control" id="MaximumSecondsBefore" name="MaximumSecondsBefore" type="number" min="@CoreConsts.ClipMinimumLengthInSeconds" max="@CoreConsts.ClipLongestSideInSeconds" value="@settings.MaximumSecondsBefore">
+                            </div>
+                            <div class="form-group">
+                                <label for="MaximumSecondsAfter">@L["Most seconds after, chosen by the author"] @FieldHelp.Tip(L["How far ahead the author can take the end of the clip. The chat, the events and who was on camera are kept for this whole stretch."])</label>
+                                <input class="form-control" id="MaximumSecondsAfter" name="MaximumSecondsAfter" type="number" min="0" max="@CoreConsts.ClipLongestSideInSeconds" value="@settings.MaximumSecondsAfter">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0">
+                                <label for="PublishedAtOnce">@L["Who can watch a new clip"] @FieldHelp.Tip(L["The author can change it at any time on the page of the clip. The administrators watch every clip."])</label>
+                                <select class="form-control" id="PublishedAtOnce" name="PublishedAtOnce">
+                                    <option value="false" selected="@(!settings.PublishedAtOnce)">@L["Only the author, until they show it to everyone"]</option>
+                                    <option value="true" selected="@settings.PublishedAtOnce">@L["Everyone, at once"]</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["Who can use the command"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label for="CooldownInSeconds">@L["Seconds between two clips of a player"] @FieldHelp.Tip(L["0 for no wait."])</label>
+                                <input class="form-control" id="CooldownInSeconds" name="CooldownInSeconds" type="number" min="0" max="@CoreConsts.ClipLongestCooldownInSeconds" value="@settings.CooldownInSeconds">
+                            </div>
+                            <div class="form-group">
+                                <label for="MaximumPerMatch">@L["Clips of a player in a match"] @FieldHelp.Tip(L["Counts the clips of the player in the same campaign of the same broadcast. 0 for no limit."])</label>
+                                <input class="form-control" id="MaximumPerMatch" name="MaximumPerMatch" type="number" min="0" max="@CoreConsts.ClipLargestMaximumPerMatch" value="@settings.MaximumPerMatch">
+                            </div>
+                            <div class="checkbox" style="margin-bottom: 0">
+                                <label for="SpectatorsAllowed">
+                                    <input id="SpectatorsAllowed" name="SpectatorsAllowed" type="checkbox" value="true" checked="@settings.SpectatorsAllowed">
+                                    <input name="SpectatorsAllowed" type="hidden" value="false">
+                                    @L["Spectators can make clips"]
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["The video"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group" style="margin-bottom: 0">
+                                <label for="AvailabilityMarginInSeconds">@L["Extra wait for the video, in seconds"] @FieldHelp.Tip(L["A clip is ready after its last second and the delay of the broadcast of the server. This is added for the time YouTube takes to make the video available."])</label>
+                                <input class="form-control" id="AvailabilityMarginInSeconds" name="AvailabilityMarginInSeconds" type="number" min="0" max="@CoreConsts.ClipLongestAvailabilityMarginInSeconds" value="@settings.AvailabilityMarginInSeconds">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @await Html.PartialAsync("_FormSaveButton")
+        </form>
+    </div>
+</div>
+
+@await Html.PartialAsync("_DetailsModal")

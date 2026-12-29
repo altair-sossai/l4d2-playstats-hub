@@ -1,0 +1,2 @@
+@model (bool Published, string Hidden)
+<span class="label label-@(Model.Published ? "success" : "default")">@(Model.Published ? L["Everyone"].Value : Model.Hidden)</span>

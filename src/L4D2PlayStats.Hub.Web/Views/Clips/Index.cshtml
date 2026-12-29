@@ -1,0 +1,39 @@
+@model ClipsModel
+@inject ICurrentUser CurrentUser
+@{
+    ViewData["PageMetadata"] = new PageMetadata
+    {
+        Title = L["Clips"].Value,
+        Description = L["The best moments of the matches, chosen by the players."].Value
+    };
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
+}
+
+<div class="admin-header">
+    <h3><span class="glyphicon glyphicon-film"></span> @L["Clips"]</h3>
+</div>
+
+<p class="text-muted">@L["The best moments of the matches, chosen by the players. To make one, write !clip in the chat of the game while the match is live on YouTube."]</p>
+
+<div class="admin-toolbar">
+    @await Html.PartialAsync("_SearchForm", new SearchFormModel(AppConsts.ClipsUrl, Model.Search, L["Player, Steam ID, map or description"].Value))
+    @if (CurrentUser.IsAuthenticated)
+    {
+        <a class="btn btn-default" href="@AppConsts.ClipsMineUrl">@L["My clips"]</a>
+    }
+</div>
+
+@if (Model.Clips.Total == 0)
+{
+    <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["No clip yet."] : L["No clip matches the search."])</div>
+}
+else
+{
+    @await Html.PartialAsync("_ClipCards", new ClipCardsModel(Model.Clips.Items, Model.TimeZone, false))
+    @await Html.PartialAsync("_Pagination", PaginationModel.Of(Model.Clips, number => ClipUrls.List(Model.Search, number)))
+}

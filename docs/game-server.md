@@ -71,13 +71,13 @@ Both have a folder named `left4dead2` laid out like the game folder of the serve
 | File | What it is |
 |---|---|
 | `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` and `l4d2_admins`. |
-| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue`, `l4d2_championship_access` and `l4d2_broadcast_accounts`, which the match modes load. |
+| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_broadcast_accounts` and `l4d2_clip`, which the match modes load. |
 | `addons/sourcemod/scripting/` | Their sources, only for compiling. |
 | `addons/sourcemod/translations/` | The chat texts. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | The weapons and skins of the skins plugin. |
 | `cfg/playstats.cfg` | Your settings. You edit it in the next step. |
 
-The seven plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
+The eight plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
 
 `l4d2_playstats_sync.smx` is the only one every server needs. Delete the `.smx` of the plugins you do not want:
 
@@ -94,6 +94,7 @@ The seven plugins in `optional/` load only with a match mode (step 5), where Com
 | `l4d2_admins` | Gives the administrators chosen on the site their SourceMod flags on the server, instead of `admins_simple.ini`. | Game server administrators |
 | `l4d2_championship_access` | During a championship game, kicks from the server of the game whoever is not a player of the two teams nor in the staff of the championship. | Championships |
 | `l4d2_broadcast_accounts` | Tells the other plugins which Steam account broadcasts the matches of the server from inside the game, the one chosen on the page of the server on the site, so the queue and the count of the spectators that wait leave it out. It keeps that account among the spectators and disconnects it when no player is left on the server. Only for a server with a broadcast account. | None |
+| `l4d2_clip` | Keeps a moment of the live broadcast of the match as a clip of the player on the site, with `!clip`. Only for a server whose matches are broadcast on YouTube. | Clips |
 
 ## Step 4: set the address and the token
 
@@ -106,7 +107,7 @@ The seven plugins in `optional/` load only with a match mode (step 5), where Com
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-That is all you must change. The rest of `cfg/playstats.cfg` lists every other setting of the eleven plugins, turned off with `//` and with its default value; each one has an explanation above it.
+That is all you must change. The rest of `cfg/playstats.cfg` lists every other setting of the twelve plugins, turned off with `//` and with its default value; each one has an explanation above it.
 
 `cfg/playstats.cfg` also turns on `sm_stats_writestats 1`, which makes `l4d2_playstats` write the statistics files. Its default is `0`, and the ZoneMod match modes of Competitive Rework do not change it. If your match modes already set it with `confogl_addcvar`, delete that line from `cfg/playstats.cfg`.
 
@@ -132,6 +133,8 @@ With the Shared queue module, also replace `sm plugins load optional/l4d2_queue.
 With the Championships module, when a championship should keep the server of its games for the players of both teams and its staff (**Only the participants can join the server** on its Server tab), also add `sm plugins load optional/l4d2_championship_access.smx` to `cfg/sharedplugins.cfg`. It has no setting of its own. See [How the rules work](manual/championships.md#how-the-rules-work).
 
 When the server has a broadcast account (**Broadcast account (optional)** on the page of the server, see [The page of a server](manual/administration.md#the-page-of-a-server)), also add `sm plugins load optional/l4d2_broadcast_accounts.smx`, before the line of `l4d2_shared_queue`. It reads the account from the site and tells the other plugins which player it is: `l4d2_shared_queue` leaves it out of the queue and of the teams, and `l4d2_server_redirect` does not count it as a spectator that waits. Its only setting is `l4d2_broadcast_alone_timeout`, in `cfg/playstats.cfg`: the seconds the account stays alone on the server before it is disconnected (600 by default, 0 never).
+
+With the Clips module, on a server whose matches are broadcast on YouTube, also add `sm plugins load optional/l4d2_clip.smx`, after the line of `l4d2_broadcast_accounts`, which tells it whom the broadcast was watching. It has no setting of its own: the length of the clips and the limits are in **Administration > Clips**. See [Clips](manual/clips.md).
 
 Then restart the game server.
 

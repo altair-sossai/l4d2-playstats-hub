@@ -2,7 +2,7 @@
 
 🌐 **English** | [Português](README.pt.md) | [Español](README.es.md)
 
-The eleven SourceMod plugins that connect a Left 4 Dead 2 server to L4D2 PlayStats Hub. To install them, copy everything inside the `left4dead2` folder of this directory (or of the release zip) into the `left4dead2` folder of your game server, then set two values in `cfg/playstats.cfg`. For a guided walk-through, from registering the server on the site to the first match, see [Connecting a game server](../docs/game-server.md).
+The twelve SourceMod plugins that connect a Left 4 Dead 2 server to L4D2 PlayStats Hub. To install them, copy everything inside the `left4dead2` folder of this directory (or of the release zip) into the `left4dead2` folder of your game server, then set two values in `cfg/playstats.cfg`. For a guided walk-through, from registering the server on the site to the first match, see [Connecting a game server](../docs/game-server.md).
 
 ## Contents
 
@@ -31,7 +31,7 @@ plugins/
 ├── left4dead2/                      copy what is inside onto the server's left4dead2 folder
 │   ├── addons/sourcemod/
 │   │   ├── plugins/                 l4d2_gameinfo_sync, l4d2_weapon_skins, l4d2_bans and l4d2_admins (.smx)
-│   │   │   └── optional/            the other seven (.smx), loaded by the match modes
+│   │   │   └── optional/            the other eight (.smx), loaded by the match modes
 │   │   ├── scripting/               their sources (.sp) and the include files to compile them
 │   │   ├── translations/            chat texts: English, pt, es, chi and zho
 │   │   └── configs/weapon_skins.cfg the weapons and skins the skins plugin knows
@@ -60,6 +60,7 @@ The `.smx` files in the repository are always the result of compiling the source
 | `l4d2_shared_queue` | The queue of players of `l4d2_queue` (from [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server)), with one queue kept by the site for every game server: players join the end as they connect, the winners of a game go back to the front and the losers to the end, the teams are arranged from the queue at the start of a new game, and `!fila` and `!vaga` work as before. During a championship game it leaves the teams alone (since 1.1.0). Each server shows and uses only its own players, in the order of the shared queue. It replaces `l4d2_queue`: never load both. | Shared queue | REST in Pawn, left4dhooks, readyup |
 | `l4d2_championship_access` | Keeps the server of a championship game for the players of both teams of the series and the staff of the championship, while the site says so: anyone else is kicked with "This server is reserved for the championship game.", also whoever was already on the server. Only for a championship with **Only the participants can join the server** on. When the site stops answering during the game, the server stays kept for up to 10 minutes (since 1.1.1). It also puts the server on the first map of the first game of the series (since 1.1.0). | Championships | REST in Pawn, left4dhooks |
 | `l4d2_broadcast_accounts` | Reads from the site the broadcast account of this server, the Steam account that broadcasts its matches from inside the game as a spectator (**Broadcast account (optional)** on the page of the server in the administration), when the map starts, when the server leaves hibernation and every five minutes. It tells the other plugins which client is that account, so `l4d2_shared_queue` (1.2.0) and `l4d2_server_redirect` (1.3.0) leave it out. Since 1.1.0 it also protects the account: it gives it an entry among the SourceMod admins with no permission and immunity 101, above the highest the site gives an administrator (100), so `sm_kick`, `sm_ban`, `sm_votekick`, `sm_voteban` and every command that respects immunity refuse it as a target, and `sm_kickspecs` of the match modes leaves it on the server; and it blocks the kick vote of the game (`callvote Kick`) against it. A root admin and the server console can still remove it. Since 1.2.0 it keeps the account among the spectators, putting it back at once when a command or another plugin moves it to a team, and disconnects it after it has been the only player on the server for `l4d2_broadcast_alone_timeout` seconds, so the server is left empty. It keeps a copy in `addons/sourcemod/data/l4d2_broadcast_accounts_<port>.txt` and uses it while the site cannot be reached. Only for a server with a broadcast account. | None | REST in Pawn |
+| `l4d2_clip` | `!clip` keeps the moment of the match as a clip of the player on the site: a stretch of the live broadcast of the server on YouTube. The text after the command is the description, and `/clip` keeps the command out of the chat. The site decides who can use it, how long the clip is and the limits, and the player reads the answer in the chat. With `l4d2_broadcast_accounts` loaded, it also tells the site whom the broadcast was watching. | [Clips](../docs/modules.md#clips) | REST in Pawn |
 
 Only `l4d2_playstats_sync` is required. Each of the others works without the rest; delete the `.smx` of a plugin you do not want before you copy the folder, or after.
 
@@ -69,7 +70,7 @@ Only `l4d2_playstats_sync` is required. Each of the others works without the res
 |---|---|---|---|
 | Left 4 Dead 2 dedicated server | All | No | SteamCMD, app 222860 |
 | Metamod:Source and SourceMod 1.12 | All | Yes | <https://www.sourcemod.net/downloads.php?branch=stable> |
-| REST in Pawn extension 1.3 (`rip.ext`) | All eleven | **No, you add it** | <https://github.com/ErikMinekus/sm-ripext/releases> |
+| REST in Pawn extension 1.3 (`rip.ext`) | All twelve | **No, you add it** | <https://github.com/ErikMinekus/sm-ripext/releases> |
 | Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue` | Yes | <https://github.com/SilvDev/Left4DHooks/releases> |
 | `l4d2_playstats` | The statistics files that `l4d2_playstats_sync` uploads | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `readyup`, `pause`, `l4d_boss_percent`, `l4d2_hybrid_scoremod` or `l4d2_hybrid_scoremod_zone`, `l4d2_skill_detect` | Optional: extra live data in `l4d2_gameinfo_sync` (ready-up, pauses, boss percents, bonus, skeets and other events) | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
@@ -94,18 +95,18 @@ To install REST in Pawn, download `sm-ripext-<version>-linux.zip` or `-windows.z
 7. Restart the game server.
 8. Run `sm_playstats_test` in the server console (see [Checking the installation](#checking-the-installation)).
 
-Copy the folder as it is: `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` and `l4d2_admins` go in `addons/sourcemod/plugins/`, which SourceMod loads when the server starts, and the other seven in `addons/sourcemod/plugins/optional/`, which only a match mode loads (see [L4D2 Competitive Rework match modes](#l4d2-competitive-rework-match-modes)). That is where L4D2 Competitive Rework servers keep them, so a server that ran the earlier versions keeps loading them with the lines it already has. While no match mode is loaded, `l4d2_playstats_sync` does not run and the site shows the server as offline; to keep it connected, add `sm plugins load optional/l4d2_playstats_sync.smx` at the end of `cfg/server.cfg`.
+Copy the folder as it is: `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` and `l4d2_admins` go in `addons/sourcemod/plugins/`, which SourceMod loads when the server starts, and the other eight in `addons/sourcemod/plugins/optional/`, which only a match mode loads (see [L4D2 Competitive Rework match modes](#l4d2-competitive-rework-match-modes)). That is where L4D2 Competitive Rework servers keep them, so a server that ran the earlier versions keeps loading them with the lines it already has. While no match mode is loaded, `l4d2_playstats_sync` does not run and the site shows the server as offline; to keep it connected, add `sm plugins load optional/l4d2_playstats_sync.smx` at the end of `cfg/server.cfg`.
 
 ## Settings
 
-Every setting of the eleven plugins is in `cfg/playstats.cfg`, with an explanation above each line. Only the first part of that file has to change; the rest is turned off with `//` and shows the default value. `l4d2_championship_access` has no setting of its own besides `playstats_url` and `playstats_token`.
+Every setting of the twelve plugins is in `cfg/playstats.cfg`, with an explanation above each line. Only the first part of that file has to change; the rest is turned off with `//` and shows the default value. `l4d2_championship_access` and `l4d2_clip` have no setting of their own besides `playstats_url` and `playstats_token`.
 
 You must set:
 
 | Cvar | Plugin | Default | Values | What to do |
 |---|---|---|---|---|
-| `playstats_url` | All eleven | empty | Address of the site with `https://` or `http://`, without a slash at the end | Paste the line the site shows |
-| `playstats_token` | All eleven | empty | `<identifier>:<key>`, as the site shows it | Paste the line the site shows. Keep it secret |
+| `playstats_url` | All twelve | empty | Address of the site with `https://` or `http://`, without a slash at the end | Paste the line the site shows |
+| `playstats_token` | All twelve | empty | `<identifier>:<key>`, as the site shows it | Paste the line the site shows. Keep it secret |
 | `sm_stats_writestats` | `l4d2_playstats` (Competitive Rework) | `0` | `0` off, `1` write the statistics files, `2` also write readable tables | Keep the `1` that `cfg/playstats.cfg` sets, unless a match mode already sets it |
 
 You may change (each line is off in the file, and the plugin uses the default):
@@ -165,6 +166,7 @@ sm plugins load l4d2_bans.smx
 sm plugins load optional/l4d2_server_redirect.smx
 sm plugins load l4d2_admins.smx
 sm plugins load optional/l4d2_broadcast_accounts.smx
+sm plugins load optional/l4d2_clip.smx
 sm plugins load optional/l4d2_shared_queue.smx
 sm plugins load optional/l4d2_championship_access.smx
 ```
@@ -175,7 +177,9 @@ Load `l4d2_championship_access` only with the **Championships** module on, when 
 
 Load `l4d2_broadcast_accounts` only on a server with a broadcast account, in a community that broadcasts its matches from inside the game, and before `l4d2_shared_queue`. It is not in the suggested lines either.
 
-Without those lines the seven plugins in `optional/` never load, and the four in `addons/sourcemod/plugins/` stop when a match mode loads.
+Load `l4d2_clip` only with the **Clips** module on, on a server whose matches are broadcast on YouTube, after `l4d2_broadcast_accounts`. It is not in the suggested lines either.
+
+Without those lines the eight plugins in `optional/` never load, and the four in `addons/sourcemod/plugins/` stop when a match mode loads.
 
 The match modes of L4D2 Competitive Rework already load `optional/l4d2_playstats.smx` (in `confogl_plugins.cfg`) and the optional plugins `l4d2_gameinfo_sync` uses. The ZoneMod modes do not set `sm_stats_writestats`, which is why `cfg/playstats.cfg` sets it to `1`. If your server's modes set it with `confogl_addcvar`, delete that line from `cfg/playstats.cfg`.
 
@@ -308,6 +312,7 @@ Every request carries the header `Authorization: <playstats_token>`. SteamID64 v
 | `l4d2_shared_queue` | `POST /api/queue/connections` and `POST /api/queue/disconnections` for each player, `PUT /api/queue/players` when it loads and every `l4d2_shared_queue_sync_interval` seconds, `PUT /api/queue/teams` when a new game goes live, `PUT /api/queue/winner` at the end of each map, `POST /api/queue/reorganize` at the start of a new game |
 | `l4d2_championship_access` | `GET /api/championship-access` when the configuration files have run, every 30 seconds, and when a player who is not on its list connects while the server is kept |
 | `l4d2_broadcast_accounts` | `GET /api/broadcast-accounts` when the configuration files have run, when the server leaves hibernation and every five minutes |
+| `l4d2_clip` | `POST /api/clips` when a player writes the command, and `PUT /api/clips/{id}/camera` once, after the last second the clip can have |
 | `l4d2-anti-cheat` (separate, 1.7.0 or newer, with `l4d2_web_url` and `playstats_token`; 1.8.0 or newer for the `enforce` of the championships) | `GET /api/anti-cheat-access/server`, `PUT /api/anti-cheat-access/server/mode`, `POST /api/anti-cheat-access/server/{list}`, `DELETE /api/anti-cheat-access/server/{list}?player=<steamid>` |
 
 The heartbeat is sent when the configuration files have run, then every 30 seconds while the server is not hibernating, and right after `playstats_url` or `playstats_token` changes. Only one heartbeat is in flight at a time, with the default timeouts of REST in Pawn (10 seconds to connect, 30 in total). It carries the value of `l4d2_server_id` as `serverId`, which the site compares with the identifier of the token.
@@ -356,7 +361,7 @@ Linux and macOS:
 SPCOMP=~/sourcemod/addons/sourcemod/scripting/spcomp64 ./build.sh
 ```
 
-Both compile every `.sp` file in `left4dead2/addons/sourcemod/scripting/` straight into `left4dead2/addons/sourcemod/plugins/`, and `l4d2_broadcast_accounts`, `l4d2_championship_access`, `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_server_redirect`, `l4d2_shared_queue` and `l4d2_show_patent_icon` into its `optional/` folder. Commit the `.smx` files together with the sources. The standard SourceMod include files are taken from the `include` folder next to the compiler; set `SOURCEMOD_INCLUDE` if they are somewhere else.
+Both compile every `.sp` file in `left4dead2/addons/sourcemod/scripting/` straight into `left4dead2/addons/sourcemod/plugins/`, and `l4d2_broadcast_accounts`, `l4d2_championship_access`, `l4d2_clip`, `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_server_redirect`, `l4d2_shared_queue` and `l4d2_show_patent_icon` into its `optional/` folder. Commit the `.smx` files together with the sources. The standard SourceMod include files are taken from the `include` folder next to the compiler; set `SOURCEMOD_INCLUDE` if they are somewhere else.
 
 The build is reproducible: the same sources and the same compiler give the same bytes on Windows and Linux. To get there, the scripts compile in a temporary folder with relative include paths, fix the compile date and time that SourceMod embeds (`__DATE__` and `__TIME__`), write the plugins uncompressed (`-z0`, because zlib does not compress the same way on every system) and every plugin sets its stack size with `#pragma dynamic` (otherwise the compiler's estimate changes from one run to the next). Each plugin is also compiled once with `-E`, so any warning fails the build.
 

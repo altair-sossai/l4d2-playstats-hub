@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Modules.Live.Models;
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Helpers;
+using L4D2PlayStats.Hub.Web.Models.Clips;
 
 namespace L4D2PlayStats.Hub.Web.Models.Players;
 
@@ -19,6 +20,7 @@ public class PlayerNotFoundModel(long communityId, PlayerConnectionResult? playe
     public bool Ranking => Period != null;
     public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
     public PlayerCommunityModel? Community { get; set; }
+    public PlayerClipsModel? Clips { get; set; }
     public PlayerSteamModel Steam { get; init; } = new(null, TimeZoneInfo.Utc, DateTime.UtcNow);
 
     public DateTime LocalTime(DateTime utc)

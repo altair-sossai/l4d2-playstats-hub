@@ -71,13 +71,13 @@ Os dois têm uma pasta chamada `left4dead2` com a mesma estrutura da pasta do jo
 | Arquivo | O que é |
 |---|---|
 | `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` e `l4d2_admins`. |
-| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue`, `l4d2_championship_access` e `l4d2_broadcast_accounts`, que os modos de partida carregam. |
+| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_broadcast_accounts` e `l4d2_clip`, que os modos de partida carregam. |
 | `addons/sourcemod/scripting/` | O código-fonte deles, só para compilar. |
 | `addons/sourcemod/translations/` | Os textos do chat. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | As armas e skins do plugin de skins. |
 | `cfg/playstats.cfg` | Suas configurações. Você o edita no próximo passo. |
 
-Os sete plugins de `optional/` só carregam com um modo de partida (passo 5), que é onde os servidores com o Competitive Rework já os guardam. Para que o site veja o servidor enquanto nenhuma partida está sendo jogada, o passo 4 também carrega o `l4d2_playstats_sync` pelo `cfg/server.cfg`.
+Os oito plugins de `optional/` só carregam com um modo de partida (passo 5), que é onde os servidores com o Competitive Rework já os guardam. Para que o site veja o servidor enquanto nenhuma partida está sendo jogada, o passo 4 também carrega o `l4d2_playstats_sync` pelo `cfg/server.cfg`.
 
 O `l4d2_playstats_sync.smx` é o único de que todo servidor precisa. Apague o `.smx` dos plugins que você não quer:
 
@@ -94,6 +94,7 @@ O `l4d2_playstats_sync.smx` é o único de que todo servidor precisa. Apague o `
 | `l4d2_admins` | Dá aos administradores escolhidos no site as flags do SourceMod no servidor, em vez do `admins_simple.ini`. | Administradores dos servidores |
 | `l4d2_championship_access` | Durante um jogo de campeonato, expulsa do servidor do jogo quem não é jogador das duas equipes nem da equipe do campeonato. | Campeonatos |
 | `l4d2_broadcast_accounts` | Diz aos outros plugins qual conta Steam transmite as partidas do servidor de dentro do jogo, a escolhida na página do servidor no site, para que a fila e a contagem dos espectadores que esperam a deixem de fora. Mantém essa conta entre os espectadores e a desconecta quando não sobra nenhum jogador no servidor. Só para um servidor com conta de transmissão. | Nenhum |
+| `l4d2_clip` | Guarda um momento da transmissão ao vivo da partida como um clipe do jogador no site, com `!clip`. Só para um servidor com as partidas transmitidas no YouTube. | Clipes |
 
 ## Passo 4: defina o endereço e o token
 
@@ -106,7 +107,7 @@ O `l4d2_playstats_sync.smx` é o único de que todo servidor precisa. Apague o `
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-Isso é tudo o que você precisa mudar. O resto do `cfg/playstats.cfg` lista todas as outras configurações dos onze plugins, desligadas com `//` e com o valor padrão; cada uma tem uma explicação acima.
+Isso é tudo o que você precisa mudar. O resto do `cfg/playstats.cfg` lista todas as outras configurações dos doze plugins, desligadas com `//` e com o valor padrão; cada uma tem uma explicação acima.
 
 O `cfg/playstats.cfg` também liga `sm_stats_writestats 1`, que faz o `l4d2_playstats` gravar os arquivos de estatísticas. O padrão é `0`, e os modos de partida ZoneMod do Competitive Rework não o mudam. Se os seus modos de partida já o definem com `confogl_addcvar`, apague essa linha do `cfg/playstats.cfg`.
 
@@ -132,6 +133,8 @@ Com o módulo Fila compartilhada, troque também `sm plugins load optional/l4d2_
 Com o módulo Campeonatos, quando um campeonato deve reservar o servidor dos seus jogos aos jogadores das duas equipes e à sua equipe (**Só os participantes podem entrar no servidor** na aba Servidor dele), adicione também `sm plugins load optional/l4d2_championship_access.smx` ao `cfg/sharedplugins.cfg`. Ele não tem configuração própria. Veja [Como as regras funcionam](manual/championships.pt.md#como-as-regras-funcionam).
 
 Quando o servidor tem uma conta de transmissão (**Conta de transmissão (opcional)** na página do servidor, veja [A página de um servidor](manual/administration.pt.md#a-página-de-um-servidor)), adicione também `sm plugins load optional/l4d2_broadcast_accounts.smx`, antes da linha do `l4d2_shared_queue`. Ele lê a conta no site e diz aos outros plugins qual jogador é ela: o `l4d2_shared_queue` a deixa fora da fila e dos times, e o `l4d2_server_redirect` não a conta como espectador que espera. A única configuração dele é `l4d2_broadcast_alone_timeout`, no `cfg/playstats.cfg`: os segundos que a conta fica sozinha no servidor antes de ser desconectada (600 por padrão, 0 nunca).
+
+Com o módulo Clipes, num servidor com as partidas transmitidas no YouTube, adicione também `sm plugins load optional/l4d2_clip.smx`, depois da linha do `l4d2_broadcast_accounts`, que diz a ele quem a transmissão estava mostrando. Ele não tem configuração própria: a duração dos clipes e os limites ficam em **Administração > Clipes**. Veja [Clipes](manual/clips.pt.md).
 
 Depois reinicie o servidor de jogo.
 

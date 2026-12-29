@@ -18,6 +18,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 - [Bans](#bans)
 - [Ban requests](#ban-requests)
 - [Game server administrators](#game-server-administrators)
+- [Clips](#clips)
 - [Streaming channels](#streaming-channels)
 - [Shared queue](#shared-queue)
 - [Anti-Cheat](#anti-cheat)
@@ -45,11 +46,12 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Bans](#bans) | The players banned from the game servers. | Off | | `l4d2_bans` |
 | [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
 | [Game server administrators](#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off | | `l4d2_admins` |
+| [Clips](#clips) | Moments of the live broadcasts, marked by the players with `!clip`. | Off | Live server | `l4d2_clip` |
 | [Streaming channels](#streaming-channels) | The channels where the players stream, shown while they play. | Off | | None |
 | [Shared queue](#shared-queue) | One queue of players for every game server. | Off | | `l4d2_shared_queue`, instead of `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The eleven plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The twelve plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 
@@ -262,6 +264,20 @@ The games are normal matches of the server: they count for the ranking like any 
 - **Administrators** of the site choose in **Administration > Administrators** who is an administrator of the site, of the game servers or both, and can import an `admins_simple.ini`.
 - **Administrators of the game servers** get the chosen flags and immunity on every game server. They have no access to the administration area of the site.
 - **The game servers** read the list from `GET /api/server-administrators` with their token, and keep a copy for when the site cannot be reached.
+
+## Clips
+
+| | |
+|---|---|
+| What it is for | Lets a player keep a moment of the match with `!clip`: a stretch of the live broadcast of the server on YouTube, with the match, the chat and the events. |
+| Default | Off |
+| Needs | The [Live server](#live-server) module, the `l4d2_clip` plugin and [l4d2-match-stream](https://github.com/altair-sossai/l4d2-match-stream), the program that broadcasts the matches of the server. |
+| Manual | [Clips](manual/clips.md) |
+
+- **Players** write `!clip` in the game. In **My clips** they adjust the start and the end, write a description and choose whether everyone can watch.
+- **Visitors** see the clips shown to everyone in **More > Clips** and on the page of each player.
+- **Administrators** see every clip, remove the improper ones and choose the length, the limits and who can use the command in **Administration > Clips**.
+- **The site** stores no video: a broadcast removed from YouTube takes the video of its clips with it.
 
 ## Streaming channels
 

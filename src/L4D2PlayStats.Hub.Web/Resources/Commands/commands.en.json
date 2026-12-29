@@ -255,6 +255,18 @@
           "notes": ["It also opens by itself 60 s after you join a new game.", "A reminder shows in the chat every 200 s."]
         },
         {
+          "id": "site-clip",
+          "names": ["!clip"],
+          "who": ["Everyone"],
+          "module": "Clips",
+          "description": "Keeps this moment of the match as a clip on the site: a stretch of the live broadcast on YouTube, with the map, the score, the players and the chat.",
+          "notes": [
+            "You can write a description together: !clip double boom at the door. To keep the command out of the chat, use /clip.",
+            "It only works while the match is being broadcast live.",
+            "The clip is on your page of the site. Only you see it until you choose to show it to everyone; there you also adjust the start and the end."
+          ]
+        },
+        {
           "id": "site-commands",
           "names": ["!comandos", "!commands"],
           "who": ["Everyone"],

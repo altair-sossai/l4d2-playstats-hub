@@ -203,7 +203,7 @@
                         <a href="@AppConsts.AntiCheatUrl">@L["Anti-Cheat"]</a>
                     </li>
                 }
-                <li class="dropdown @(ViewBag.Players ?? ViewBag.Patent ?? ViewBag.Bans ?? ViewBag.Commands)" id="nav-more" data-own="true">
+                <li class="dropdown @(ViewBag.Players ?? ViewBag.Patent ?? ViewBag.Bans ?? ViewBag.Clips ?? ViewBag.Commands)" id="nav-more" data-own="true">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
                         @L["More"] <span class="caret"></span>
                     </a>
@@ -230,6 +230,15 @@
                                 <a href="@AppConsts.BansUrl">
                                     <img src="~/imgs/menu/bans.svg" alt="" class="img-responsive img-header-icon">
                                     @L["Bans"]
+                                </a>
+                            </li>
+                        }
+                        @if (modules.IsEnabled(HubModule.Clips))
+                        {
+                            <li class="@ViewBag.Clips">
+                                <a href="@AppConsts.ClipsUrl">
+                                    <img src="~/imgs/menu/clips.svg" alt="" class="img-responsive img-header-icon">
+                                    @L["Clips"]
                                 </a>
                             </li>
                         }
@@ -333,6 +342,15 @@
                                     @L["My name"]
                                 </a>
                             </li>
+                            if (modules.IsEnabled(HubModule.Clips))
+                            {
+                                <li>
+                                    <a href="@AppConsts.ClipsMineUrl">
+                                        <img src="~/imgs/menu/clips.svg" alt="@L["My clips"]" title="@L["My clips"]" class="img-responsive img-header-icon">
+                                        @L["My clips"]
+                                    </a>
+                                </li>
+                            }
                             if (modules.IsEnabled(HubModule.StreamChannels))
                             {
                                 <li>
