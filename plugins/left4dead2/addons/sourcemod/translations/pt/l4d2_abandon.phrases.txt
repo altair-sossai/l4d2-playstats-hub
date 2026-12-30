@@ -1,0 +1,107 @@
+"Phrases"
+{
+    "Tag"
+    {
+        "pt"    "Abandono"
+    }
+    "MatchStarted"
+    {
+        "pt"    "A partida está valendo: sair e não voltar tira XP e dá ban. Precisa sair? {olive}!sub{default} pede um substituto, {olive}!endmatch{default} vota para encerrar a partida."
+    }
+    "PlayerQuit"
+    {
+        "pt"    "{blue}{1}{default} saiu da partida e tem {olive}{2} min{default} para voltar."
+    }
+    "PlayerLostConnection"
+    {
+        "pt"    "{blue}{1}{default} perdeu a conexão e tem {olive}{2} min{default} para voltar."
+    }
+    "ReturnToTheTeam"
+    {
+        "pt"    "Seu time está esperando: volte em até {olive}{1} min{default} ou conta como abandono."
+    }
+    "WelcomeBack"
+    {
+        "pt"    "Você voltou a tempo: não conta como abandono."
+    }
+    "NoMatch"
+    {
+        "pt"    "Nenhuma partida está valendo para você agora: pode sair."
+    }
+    "WaitToAskAgain"
+    {
+        "pt"    "Você já pediu um substituto. Espere um pouco para pedir de novo."
+    }
+    "SubstituteWanted"
+    {
+        "pt"    "{blue}{1}{default} precisa de um substituto. Espectadores: escrevam {olive}!accept{default} para jogar no lugar."
+    }
+    "NobodyToSubstitute"
+    {
+        "pt"    "Não há espectador agora. O seu pedido continua aberto: siga jogando até alguém aceitar."
+    }
+    "OnlySpectatorsAccept"
+    {
+        "pt"    "Só um espectador pode entrar no lugar de alguém."
+    }
+    "NoRequest"
+    {
+        "pt"    "Ninguém está pedindo substituto."
+    }
+    "InvalidLerp"
+    {
+        "pt"    "O seu lerp ({1}) precisa estar entre {2} e {3} para jogar."
+    }
+    "WaitForTheTank"
+    {
+        "pt"    "{blue}{1}{default} está jogando de Tank. Tente de novo quando acabar."
+    }
+    "SubstituteFailed"
+    {
+        "pt"    "O substituto não conseguiu entrar. Fique na partida, o lugar ainda é seu."
+    }
+    "SubstituteEntered"
+    {
+        "pt"    "{blue}{1}{default} entrou no lugar de {blue}{2}{default}, que já pode sair."
+    }
+    "OnlyPlayersVote"
+    {
+        "pt"    "Só quem está jogando pode votar para encerrar a partida."
+    }
+    "AlreadyVoted"
+    {
+        "pt"    "Você já votou para encerrar a partida ({1}/{2})."
+    }
+    "EndMatchVote"
+    {
+        "pt"    "{blue}{1}{default} quer encerrar a partida ({olive}{2}/{3}{default}). Concorda? Escreva {olive}!endmatch{default}."
+    }
+    "MatchEnded"
+    {
+        "pt"    "Os jogadores encerraram a partida: todos podem sair."
+    }
+    "PlayerBanned"
+    {
+        "pt"    "{blue}{1}{default} abandonou a partida: {olive}-{2} XP{default} e ban de {olive}{3}{default}."
+    }
+    "PlayerPunished"
+    {
+        "pt"    "{blue}{1}{default} abandonou a partida: {olive}-{2} XP{default}."
+    }
+    "KickReason"
+    {
+        "pt"    "Você abandonou a partida: -{1} XP e ban de {2}"
+    }
+    "OneDay"
+    {
+        "pt"    "1 dia"
+    }
+    "Days"
+    {
+        "pt"    "{1} dias"
+    }
+    "Hours"
+    {
+        "pt"    "{1} h"
+    }
+}

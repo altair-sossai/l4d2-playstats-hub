@@ -1,0 +1,38 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model RulesSettings
+@{
+    ViewData["Title"] = L["Rules"].Value;
+    var texts = new[]
+    {
+        (Name: nameof(Model.RulesPortuguese), Title: L["Portuguese"].Value, Value: Model.RulesPortuguese),
+        (Name: nameof(Model.Rules), Title: L["English"].Value, Value: Model.Rules),
+        (Name: nameof(Model.RulesSpanish), Title: L["Spanish"].Value, Value: Model.RulesSpanish)
+    };
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+}
+
+<div class="admin-header">
+    <h3>@L["Rules"]</h3>
+    <a class="btn btn-default" href="@AppConsts.RulesUrl" target="_blank"><span class="glyphicon glyphicon-new-window"></span> @L["Open the page"]</a>
+</div>
+
+<p class="admin-lead">@L["The text of the Rules page, in Markdown: # titles, - lists, **bold**, *italic* and [links](https://...). The page shows the text of the language of the visitor, or the English one."] @L["The match abandons are explained by the site itself, with the values in force, when they are on."]</p>
+
+<form method="post" asp-antiforgery="true" action="@AppConsts.RulesAdminUrl">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            @foreach (var text in texts)
+            {
+                <div class="form-group">
+                    <label for="@text.Name">@text.Title</label>
+                    <textarea class="form-control admin-mono" id="@text.Name" name="@text.Name" rows="16" maxlength="@CoreConsts.RulesTextMaxLength">@text.Value</textarea>
+                </div>
+            }
+        </div>
+    </div>
+    @await Html.PartialAsync("_FormSaveButton")
+</form>

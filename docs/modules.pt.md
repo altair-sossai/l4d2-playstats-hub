@@ -19,6 +19,8 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 - [Pedidos de banimento](#pedidos-de-banimento)
 - [Administradores dos servidores](#administradores-dos-servidores)
 - [Clipes](#clipes)
+- [Abandonos de partida](#abandonos-de-partida)
+- [Regras](#regras)
 - [Canais de live](#canais-de-live)
 - [Fila compartilhada](#fila-compartilhada)
 - [Anti-Cheat](#anti-cheat)
@@ -47,11 +49,13 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Pedidos de banimento](#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado | Banimentos | |
 | [Administradores dos servidores](#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado | | `l4d2_admins` |
 | [Clipes](#clipes) | Momentos das transmissões ao vivo, marcados pelos jogadores com `!clip`. | Desligado | Servidor ao vivo | `l4d2_clip` |
+| [Abandonos de partida](#abandonos-de-partida) | Pune, por regra, quem deixa uma partida e não volta. | Desligado | Ranking, Bans | `l4d2_abandon` |
+| [Regras](#regras) | Uma página pública com as regras dos servidores. | Desligado | | |
 | [Canais de live](#canais-de-live) | Os canais onde os jogadores fazem live, mostrados enquanto eles jogam. | Desligado | | Nenhum |
 | [Fila compartilhada](#fila-compartilhada) | Uma só fila de jogadores para todos os servidores de jogo. | Desligado | | `l4d2_shared_queue`, no lugar do `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado | | O plugin do Anti-Cheat, um projeto separado |
 
-Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os doze plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
+Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os treze plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
 
 ## Ligando e desligando um módulo
 
@@ -278,6 +282,30 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 - **Visitantes** veem os clipes mostrados a todos em **Mais > Clipes** e na página de cada jogador.
 - **Administradores** veem todos os clipes, removem os impróprios e escolhem a duração, os limites e quem pode usar o comando em **Administração > Clipes**.
 - **O site** não guarda vídeo: uma transmissão apagada do YouTube leva junto o vídeo dos seus clipes.
+
+## Abandonos de partida
+
+| | |
+|---|---|
+| Para que serve | Tira experiência e bane, por regra e sem ninguém decidir, quem deixa uma partida em andamento e não volta a tempo. |
+| Padrão | Desligado, e começa só registrando |
+| Precisa de | Os módulos [Ranking](#ranking) e [Bans](#bans) e o plugin `l4d2_abandon`. |
+| Manual | [Regras e abandonos de partida](manual/rules.pt.md) |
+
+- **Jogadores** têm alguns minutos para voltar, pedem um substituto com `!sub` e votam para encerrar a partida com `!endmatch`.
+- **Administradores** escolhem os tempos e as punições, veem cada abandono e desfazem um errado em **Administração > Abandonos de partida**.
+
+## Regras
+
+| | |
+|---|---|
+| Para que serve | Uma página pública, com link no menu, com as regras dos servidores. |
+| Padrão | Desligado |
+| Precisa de | Nada. |
+| Manual | [Regras e abandonos de partida](manual/rules.pt.md) |
+
+- **Administradores** escrevem o texto em cada idioma em **Administração > Regras**.
+- **Visitantes** leem no seu idioma. Com os abandonos de partida ligados, a página também os explica, com os valores em vigor.
 
 ## Canais de live
 

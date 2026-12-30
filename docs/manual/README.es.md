@@ -40,6 +40,7 @@ La lista de abajo indica qué páginas son para jugadores y cuáles para adminis
 | [Solicitudes de baneo](ban-requests.es.md) | Todos | Pedir el baneo de un jugador, quién ve una solicitud, la votación y lo que decide la administración. |
 | [Canales de streaming](streaming-channels.es.md) | Todos | Los jugadores muestran los canales de YouTube, Twitch, Kick y TikTok donde transmiten en vivo, después de que la administración los apruebe, en su página y en la página en vivo. |
 | [Clips](clips.es.md) | Todos | Los jugadores guardan momentos de las partidas transmitidas en YouTube con `!clip`, los describen y eligen quién puede verlos. |
+| [Reglas y abandonos de partida](rules.es.md) | Todos | La página Reglas, qué cuenta como dejar una partida, cómo salir sin castigo y cuánto cuesta un abandono. |
 | [Comandos del servidor de juego](commands.es.md) | Todos | La página Comandos: todos los comandos del servidor de juego con ejemplos, y los catálogos de los que sale su texto. |
 | [Idiomas, temas y teléfonos](languages-and-themes.es.md) | Todos | Los tres idiomas, los temas oscuro y claro, y el diseño en el teléfono. |
 | [API pública](../public-api.es.md) | Desarrolladores | La API JSON de solo lectura con los datos del sitio, para bots, widgets y overlays: endpoints, límites y ejemplos. |

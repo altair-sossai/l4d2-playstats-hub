@@ -36,7 +36,7 @@
     }
     <div>
         <dt>@L["Punished by"]</dt>
-        <dd>@(row.CreatedBy ?? L["The administration"].Value), @Display.DateTime(punishment.CreatedAtUtc, Model.TimeZone)</dd>
+        <dd>@(row.CreatedBy ?? (punishment.AbandonId == null ? L["The administration"].Value : L["Automatic rule"].Value)), @Display.DateTime(punishment.CreatedAtUtc, Model.TimeZone)</dd>
     </div>
     @if (punishment.UpdatedAtUtc != null)
     {

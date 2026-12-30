@@ -5,6 +5,7 @@ const { banRequestChecks } = require('./ban-requests');
 const { punishmentChecks } = require('./punishments');
 const { streamChecks } = require('./streams');
 const { clipChecks } = require('./clips');
+const { abandonChecks } = require('./abandons');
 const { sleep } = require('./browser');
 
 const phone = 390;
@@ -17,7 +18,7 @@ const languages = [
     { culture: 'es-ES', matches: 'Últimas partidas' },
     { culture: 'en-US', matches: 'Last matches' }
 ];
-const phonePages = ['/', '/championships', '/players', '/matches', '/matches/1', '/matches/1/statistics/1', `/player/${fixtures.players[0].id}`, `/player/${fixtures.unknownPlayer}`, '/community', '/community/votes', '/servers', '/patents', '/history', '/skins', '/anti-cheat', '/bans', '/bans/requests', '/commands'];
+const phonePages = ['/', '/championships', '/players', '/matches', '/matches/1', '/matches/1/statistics/1', `/player/${fixtures.players[0].id}`, `/player/${fixtures.unknownPlayer}`, '/community', '/community/votes', '/servers', '/patents', '/history', '/skins', '/anti-cheat', '/bans', '/bans/requests', '/commands', '/rules'];
 const adminPages = [
     { path: '/admin', help: false },
     { path: '/admin/servers' },
@@ -35,6 +36,8 @@ const adminPages = [
     { path: '/admin/site-chat' },
     { path: '/admin/bans' },
     { path: '/admin/punishments' },
+    { path: '/admin/abandons' },
+    { path: '/admin/rules', help: false },
     { path: '/admin/channels' },
     { path: '/admin/remote-commands' },
     { path: '/admin/player-connections' },
@@ -714,7 +717,8 @@ function checks(context) {
         ...banRequestChecks(context),
         ...punishmentChecks(),
         ...streamChecks(context),
-        ...clipChecks(context)
+        ...clipChecks(context),
+        ...abandonChecks(context)
     ];
 }
 

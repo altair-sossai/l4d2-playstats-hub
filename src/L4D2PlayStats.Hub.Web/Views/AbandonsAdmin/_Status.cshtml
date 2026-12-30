@@ -1,0 +1,13 @@
+@model AbandonStatus
+@if (Model == AbandonStatus.Applied)
+{
+    <span class="label label-danger">@L["Punished"]</span>
+}
+else if (Model == AbandonStatus.Revoked)
+{
+    <span class="label label-default">@L["Undone"]</span>
+}
+else
+{
+    <span class="label label-info">@L["Only recorded"]</span>
+}

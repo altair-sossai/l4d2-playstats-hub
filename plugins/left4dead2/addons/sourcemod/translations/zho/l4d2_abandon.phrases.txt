@@ -1,0 +1,107 @@
+"Phrases"
+{
+    "Tag"
+    {
+        "zho"    "棄賽"
+    }
+    "MatchStarted"
+    {
+        "zho"    "比賽正式開始：離開且不返回會扣除經驗並被封禁。需要離開？輸入 {olive}!sub{default} 請求替補，{olive}!endmatch{default} 投票結束比賽。"
+    }
+    "PlayerQuit"
+    {
+        "zho"    "{blue}{1}{default} 離開了比賽，需在 {olive}{2} 分鐘{default}內返回。"
+    }
+    "PlayerLostConnection"
+    {
+        "zho"    "{blue}{1}{default} 斷線了，需在 {olive}{2} 分鐘{default}內返回。"
+    }
+    "ReturnToTheTeam"
+    {
+        "zho"    "隊友在等你：請在 {olive}{1} 分鐘{default}內回到隊伍，否則視為棄賽。"
+    }
+    "WelcomeBack"
+    {
+        "zho"    "你及時返回了：不計為棄賽。"
+    }
+    "NoMatch"
+    {
+        "zho"    "目前沒有計入你的比賽：你可以離開。"
+    }
+    "WaitToAskAgain"
+    {
+        "zho"    "你已經請求過替補，請稍後再試。"
+    }
+    "SubstituteWanted"
+    {
+        "zho"    "{blue}{1}{default} 需要替補。旁觀者請輸入 {olive}!accept{default} 頂替上場。"
+    }
+    "NobodyToSubstitute"
+    {
+        "zho"    "目前沒有旁觀者。你的請求仍然有效：請繼續比賽直到有人接受。"
+    }
+    "OnlySpectatorsAccept"
+    {
+        "zho"    "只有旁觀者可以頂替。"
+    }
+    "NoRequest"
+    {
+        "zho"    "目前沒有人請求替補。"
+    }
+    "InvalidLerp"
+    {
+        "zho"    "你的 lerp（{1}）必須在 {2} 到 {3} 之間才能上場。"
+    }
+    "WaitForTheTank"
+    {
+        "zho"    "{blue}{1}{default} 正在操控 Tank，請稍後再試。"
+    }
+    "SubstituteFailed"
+    {
+        "zho"    "替補未能加入。請留在比賽中，位置仍是你的。"
+    }
+    "SubstituteEntered"
+    {
+        "zho"    "{blue}{1}{default} 頂替了 {blue}{2}{default}，後者現在可以離開。"
+    }
+    "OnlyPlayersVote"
+    {
+        "zho"    "只有場上玩家可以投票結束比賽。"
+    }
+    "AlreadyVoted"
+    {
+        "zho"    "你已投票結束比賽（{1}/{2}）。"
+    }
+    "EndMatchVote"
+    {
+        "zho"    "{blue}{1}{default} 想結束比賽（{olive}{2}/{3}{default}）。同意請輸入 {olive}!endmatch{default}。"
+    }
+    "MatchEnded"
+    {
+        "zho"    "玩家已投票結束比賽：所有人都可以離開。"
+    }
+    "PlayerBanned"
+    {
+        "zho"    "{blue}{1}{default} 棄賽：{olive}-{2} XP{default}，封禁 {olive}{3}{default}。"
+    }
+    "PlayerPunished"
+    {
+        "zho"    "{blue}{1}{default} 棄賽：{olive}-{2} XP{default}。"
+    }
+    "KickReason"
+    {
+        "zho"    "你棄賽了：-{1} XP，封禁 {2}"
+    }
+    "OneDay"
+    {
+        "zho"    "1 天"
+    }
+    "Days"
+    {
+        "zho"    "{1} 天"
+    }
+    "Hours"
+    {
+        "zho"    "{1} 小時"
+    }
+}

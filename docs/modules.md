@@ -19,6 +19,8 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 - [Ban requests](#ban-requests)
 - [Game server administrators](#game-server-administrators)
 - [Clips](#clips)
+- [Match abandons](#match-abandons)
+- [Rules](#rules)
 - [Streaming channels](#streaming-channels)
 - [Shared queue](#shared-queue)
 - [Anti-Cheat](#anti-cheat)
@@ -47,11 +49,13 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Ban requests](#ban-requests) | Players ask for a ban, and the community votes. | Off | Bans | |
 | [Game server administrators](#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off | | `l4d2_admins` |
 | [Clips](#clips) | Moments of the live broadcasts, marked by the players with `!clip`. | Off | Live server | `l4d2_clip` |
+| [Match abandons](#match-abandons) | Punishes, by rule, who leaves a match and does not come back. | Off | Ranking, Bans | `l4d2_abandon` |
+| [Rules](#rules) | A public page with the rules of the servers. | Off | | |
 | [Streaming channels](#streaming-channels) | The channels where the players stream, shown while they play. | Off | | None |
 | [Shared queue](#shared-queue) | One queue of players for every game server. | Off | | `l4d2_shared_queue`, instead of `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The twelve plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The thirteen plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 
@@ -278,6 +282,30 @@ The games are normal matches of the server: they count for the ranking like any 
 - **Visitors** see the clips shown to everyone in **More > Clips** and on the page of each player.
 - **Administrators** see every clip, remove the improper ones and choose the length, the limits and who can use the command in **Administration > Clips**.
 - **The site** stores no video: a broadcast removed from YouTube takes the video of its clips with it.
+
+## Match abandons
+
+| | |
+|---|---|
+| What it is for | Takes experience and bans, by rule and without anyone deciding, who leaves a match in progress and does not come back in time. |
+| Default | Off, and it starts by only recording |
+| Needs | The [Ranking](#ranking) and [Bans](#bans) modules and the `l4d2_abandon` plugin. |
+| Manual | [Rules and match abandons](manual/rules.md) |
+
+- **Players** have some minutes to come back, ask for a substitute with `!sub` and vote to end the match with `!endmatch`.
+- **Administrators** choose the times and the punishments, see each abandon and undo a wrong one in **Administration > Match abandons**.
+
+## Rules
+
+| | |
+|---|---|
+| What it is for | A public page, linked in the menu, with the rules of the servers. |
+| Default | Off |
+| Needs | Nothing. |
+| Manual | [Rules and match abandons](manual/rules.md) |
+
+- **Administrators** write the text in each language in **Administration > Rules**.
+- **Visitors** read it in their language. With the match abandons on, the page also explains them, with the values in force.
 
 ## Streaming channels
 

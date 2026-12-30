@@ -1,0 +1,63 @@
+.rules-page {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.rules-page h3 {
+    margin-bottom: 20px;
+}
+
+.rules-page h5 {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.rules-table td:last-child {
+    width: 38%;
+    font-weight: bold;
+}
+
+.rules-punished {
+    color: #e74c3c;
+}
+
+.rules-free {
+    color: #18a56b;
+}
+
+.rules-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.rules-step {
+    flex: 1 1 140px;
+    padding: 12px;
+    border: 1px solid rgba(128, 128, 128, .35);
+    border-radius: 5px;
+    text-align: center;
+}
+
+    .rules-step > * {
+        display: block;
+    }
+
+    .rules-step strong {
+        font-size: 18px;
+    }
+
+.rules-text h3,
+.rules-text h4,
+.rules-text h5 {
+    margin: 22px 0 10px;
+}
+
+.rules-text > :first-child {
+    margin-top: 0;
+}
+
+.rules-text > :last-child {
+    margin-bottom: 0;
+}

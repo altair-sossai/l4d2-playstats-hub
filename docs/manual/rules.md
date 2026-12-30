@@ -1,0 +1,94 @@
+# Rules and match abandons
+
+🌐 **English** | [Português](rules.pt.md) | [Español](rules.es.md)
+
+The **Rules** page (`/rules`), linked in the menu, tells the players what is expected of them on the game servers. The **match abandons** are the first rule the site applies by itself: who leaves a match and does not come back loses experience and is banned for a while, with nobody deciding case by case.
+
+These are two modules, off by default: **Rules** and **Match abandons**. An administrator turns them on in **Administration > Modules**. The abandons need the ranking and the [bans](bans.md) modules, and the `l4d2_abandon` plugin on the game servers.
+
+## Contents
+
+- [The Rules page](#the-rules-page)
+- [What an abandon is](#what-an-abandon-is)
+- [Leaving without an abandon](#leaving-without-an-abandon)
+- [What an abandon costs](#what-an-abandon-costs)
+- [For administrators](#for-administrators)
+- [Good to know](#good-to-know)
+
+## The Rules page
+
+The administration writes the text in **Administration > Rules** (`/admin/rules`), in Markdown, one for each language of the site. A visitor reads the one of their language, or the English one when it is empty.
+
+With the match abandons on, the page starts with that rule, written by the site with the values in force, so it never disagrees with the settings.
+
+## What an abandon is
+
+The rule starts when the first map goes live with both teams complete, and goes on until the end of the match.
+
+| What happened | Result |
+|---|---|
+| Left the server, went to the spectators or was moved there for being away, and came back within 5 minutes | Nothing |
+| Did not come back in 5 minutes | Abandon |
+| Lost the connection: the game, the internet or the power | Abandon only after 10 minutes |
+| Asked for a substitute, and someone took the place | No abandon |
+| Left a match that was already missing someone who did not come back | No abandon |
+| Was kicked, or moved to the spectators by someone else | No abandon |
+| The server was full most of the time, or went down | No abandon |
+| Most of the players left at once, or three or more lost the connection at once | No abandon |
+| The match was played to the end, given up by a team or ended by vote | Everyone is free to leave |
+| Had already left when the match was given up or ended by vote | Still has to come back to the server in time |
+
+Coming back to a team that is already complete also counts as coming back: the player has no place left, and is free. A player who reconnects has at least 2 minutes to join a team.
+
+Championship games are left out.
+
+## Leaving without an abandon
+
+| Command | What it does |
+|---|---|
+| `!sub` | Asks for a substitute. The spectators are told, once a minute, until someone accepts. |
+| `!accept` | A spectator takes the place of who asked first. From then on the match counts for them. |
+| `!endmatch` | Votes to end the match. With 60% of the players on the teams, everyone is free to leave. The map does not change. |
+
+`!substituto`, `!aceitar` and `!encerrar` do the same.
+
+## What an abandon costs
+
+| Abandon | Experience | Ban from the servers |
+|---|---|---|
+| 1st | -150 | 1 day |
+| 2nd | -300 | 2 days |
+| 3rd and the next ones | -500 | 1 week |
+
+- The abandons of every game server count together.
+- After 30 days without an abandon, the next one is the first again.
+- The experience already includes the [rage quit](ranking.md): when the match shows one for the same player, it is not taken twice.
+- The ban appears in the public list of bans, and the experience on the page of the player, both as given by the automatic rule.
+
+## For administrators
+
+**Administration > Match abandons** (`/admin/abandons`) has two tabs.
+
+**Match abandons** lists each abandon. Open a row with the eye button to see the details or to undo it: the player gets the experience back, the ban is lifted and the abandon stops counting.
+
+**Settings**:
+
+| Setting | Default | What it does |
+|---|---|---|
+| What to do with an abandon | Only record it | While it only records, nobody is punished: use it to check the list first. The abandons recorded this way never count later. |
+| Minutes to come back | 5 | For who left, went to the spectators or was away. |
+| Minutes to come back after losing the connection | 10 | Never less than the time above. |
+| Days without an abandon to start over | 30 | When the count goes back to the first. |
+| Votes to end the match, in % | 60 | Of the players on the teams. From 51 to 100. |
+| Experience lost and ban, in hours | 150 and 24, 300 and 48, 500 and 168 | For the 1st, the 2nd and the 3rd abandon on. `0` skips that part. |
+
+The game servers read the times when a map starts. The punishment uses the values of the moment when the abandon reaches the site.
+
+The game servers need the `l4d2_abandon` plugin. See [Connecting a game server](../game-server.md#step-5-load-the-plugins-in-your-match-modes).
+
+## Good to know
+
+- The game server only tells what happened; the site decides. When the site does not answer, the abandon waits on the server and is sent again.
+- A player who was already banned could not come back, so the abandon is not counted.
+- When the server restarts because everyone left, who left first still has to come back in time.
+- Turning the module off stops the rule at the next map. The punishments already given stay.

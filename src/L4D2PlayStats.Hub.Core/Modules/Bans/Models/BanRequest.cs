@@ -6,5 +6,6 @@ public record BanRequest(long CommunityId, string? Name, DateTime? EndsAtUtc, st
 {
     public BanScopes Scopes { get; init; } = BanScopes.Servers;
     public int? ReportId { get; init; }
+    public int? AbandonId { get; init; }
     public bool OnlyMissingScopes { get; init; }
 }

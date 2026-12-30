@@ -10,6 +10,7 @@ public class Punishment
     public string? Reason { get; set; }
     public DateTime AppliesAtUtc { get; set; }
     public int? MatchId { get; set; }
+    public int? AbandonId { get; set; }
     public PunishmentStatus Status { get; set; }
     public long? CreatedByCommunityId { get; set; }
     public DateTime CreatedAtUtc { get; set; }
