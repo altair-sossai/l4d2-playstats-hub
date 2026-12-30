@@ -8,6 +8,7 @@
 #undef REQUIRE_PLUGIN
 #include <lerpmonitor>
 #include <l4d2_broadcast_accounts>
+#include <l4d2_afk_to_spec>
 #define REQUIRE_PLUGIN
 #include <colors>
 #include <l4d2_playstats_hub>
@@ -21,6 +22,7 @@
 #define STATUS_COMMAND "sm_shared_queue_status"
 #define LERPMONITOR_LIBRARY "lerpmonitor"
 #define BROADCAST_ACCOUNTS_LIBRARY "l4d2_broadcast_accounts"
+#define AFK_LIBRARY "l4d2_afk_to_spec"
 #define CHAMPIONSHIP_GAME_CVAR "l4d2_championship_game"
 #define MAX_QUEUE_MESSAGE_LENGTH 120
 #define STEAM_ID_LENGTH 64
@@ -28,6 +30,8 @@
 #define PENDING_MAX 256
 #define RETRY_INTERVAL 10.0
 #define FIX_TEAMS_DURATION 60.0
+#define FILL_AFK_SLOT_DELAY 0.5
+#define JOINED_TEAM_DELAY 1.0
 #define NO_WINNER -1
 
 #define SLOT_TAG "{orange}[%t] {default}%t", "Slot"
@@ -50,6 +54,7 @@ ConVar g_cvDisconnectTimeout,
        g_cvEndMapDelay,
        g_cvMaxClaims,
        g_cvSyncInterval,
+       g_cvFillAfkSlot,
        g_cvMinLerp,
        g_cvMaxLerp;
 
@@ -66,10 +71,13 @@ Handle g_hSyncTimer = null;
 
 int g_iClaims[MAXPLAYERS + 1][MAXPLAYERS + 1];
 
+bool g_bChoseSpectators[MAXPLAYERS + 1];
+
 int g_iWinningTeam = NO_WINNER;
 
 bool g_bLerpMonitorIsAvailable = false,
      g_bBroadcastAccountsIsAvailable = false,
+     g_bAfkIsAvailable = false,
      g_bFixingTeams = false,
      g_bQueueShown = false,
      g_bMixInProgress = false,
@@ -92,7 +100,7 @@ public Plugin myinfo =
     name        = "L4D2 - Shared Queue",
     author      = "Altair Sossai",
     description = "Arranges players in one queue shared by the game servers of L4D2 PlayStats Hub, showing who are the next players who should play",
-    version     = "1.2.0",
+    version     = "1.3.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -106,6 +114,7 @@ public void OnPluginStart()
     g_cvEndMapDelay = CreateConVar("l4d2_shared_queue_endmap_delay", "8.0", "How many seconds after the map's second round ends before showing the queue to everyone (waits for the MVP/stats to be shown first)", FCVAR_NOTIFY, true, 0.0);
     g_cvMaxClaims = CreateConVar("l4d2_shared_queue_max_claims", "2", "How many times a player can claim a slot from the same player before the game goes live", FCVAR_NOTIFY, true, 0.0);
     g_cvSyncInterval = CreateConVar("l4d2_shared_queue_sync_interval", "15", "Seconds between two updates of the queue from the site, which brings the changes made by the other game servers", FCVAR_NOTIFY, true, 5.0, true, 60.0);
+    g_cvFillAfkSlot = CreateConVar("l4d2_shared_queue_fill_afk_slot", "1", "Whether the next player of the queue takes the slot of a player moved to spectators for being AFK in the ready-up of a new game", FCVAR_NOTIFY, true, 0.0, true, 1.0);
 
     g_cvSyncInterval.AddChangeHook(SyncInterval_Changed);
 
@@ -129,6 +138,11 @@ public void OnPluginStart()
 
     RegServerCmd(STATUS_COMMAND, StatusCmd, "Prints the queue of this server, the teams of the game and the requests waiting for L4D2 PlayStats Hub");
 
+    AddCommandListener(Spectate_Callback, "sm_spectate");
+    AddCommandListener(Spectate_Callback, "sm_spec");
+    AddCommandListener(Spectate_Callback, "sm_s");
+    AddCommandListener(JoinTeam_Callback, "jointeam");
+
     CreateTimer(3.0, WinningTeam_Timer, _, TIMER_REPEAT);
 
     StartSyncTimer();
@@ -151,12 +165,16 @@ public void OnAllPluginsLoaded()
 {
     g_bLerpMonitorIsAvailable = LibraryExists(LERPMONITOR_LIBRARY);
     g_bBroadcastAccountsIsAvailable = LibraryExists(BROADCAST_ACCOUNTS_LIBRARY);
+    g_bAfkIsAvailable = LibraryExists(AFK_LIBRARY);
 }
 
 public void OnLibraryAdded(const char[] name)
 {
     if (StrEqual(name, BROADCAST_ACCOUNTS_LIBRARY))
         g_bBroadcastAccountsIsAvailable = true;
+
+    if (StrEqual(name, AFK_LIBRARY))
+        g_bAfkIsAvailable = true;
 
     if (!StrEqual(name, LERPMONITOR_LIBRARY))
         return;
@@ -173,6 +191,9 @@ public void OnLibraryRemoved(const char[] name)
 
     if (StrEqual(name, BROADCAST_ACCOUNTS_LIBRARY))
         g_bBroadcastAccountsIsAvailable = false;
+
+    if (StrEqual(name, AFK_LIBRARY))
+        g_bAfkIsAvailable = false;
 }
 
 void SyncInterval_Changed(ConVar convar, const char[] oldValue, const char[] newValue)
@@ -228,14 +249,92 @@ Action ShowQueueEndMap_Timer(Handle timer)
 
 void PlayerTeam_Event(Event event, const char[] name, bool dontBroadcast)
 {
-    if (!g_bFixingTeams || !IsNewGame())
-        return;
-
     int client = GetClientOfUserId(event.GetInt("userid"));
     if (!IsPlayerClient(client))
         return;
 
+    // Repeating !s swaps a spectator to a team and back in a moment
+    if (IsSurvivorOrInfected(event.GetInt("team")))
+        CreateTimer(JOINED_TEAM_DELAY, JoinedTeam_Timer, GetClientUserId(client));
+
+    if (!g_bFixingTeams || !IsNewGame())
+        return;
+
     CreateTimer(1.0, FixTeam_Timer);
+}
+
+Action JoinedTeam_Timer(Handle timer, any userId)
+{
+    int client = GetClientOfUserId(userId);
+
+    if (IsPlayerClient(client) && IsSurvivorOrInfected(GetClientTeam(client)))
+        g_bChoseSpectators[client] = false;
+
+    return Plugin_Stop;
+}
+
+Action Spectate_Callback(int client, const char[] command, int args)
+{
+    if (IsValidClient(client) && IsSurvivorOrInfected(GetClientTeam(client)))
+        g_bChoseSpectators[client] = true;
+
+    return Plugin_Continue;
+}
+
+Action JoinTeam_Callback(int client, const char[] command, int args)
+{
+    char team[16];
+    GetCmdArg(1, team, sizeof(team));
+
+    if (IsValidClient(client) && (StringToInt(team) == L4D_TEAM_SPECTATOR || StrEqual(team, "spectator", false)))
+        g_bChoseSpectators[client] = true;
+
+    return Plugin_Continue;
+}
+
+public void L4D2Afk_OnMovedToSpectator(int client)
+{
+    if (g_cvFillAfkSlot.BoolValue)
+        CreateTimer(FILL_AFK_SLOT_DELAY, FillAfkSlot_Timer, _, TIMER_FLAG_NO_MAPCHANGE);
+}
+
+public void L4D2Afk_OnReturned(int client)
+{
+    if (g_bFixingTeams)
+        FixTeams();
+}
+
+Action FillAfkSlot_Timer(Handle timer)
+{
+    if (IsChampionshipGame() || !IsInReady() || !IsNewGame() || GameRules_GetProp("m_bInSecondHalfOfRound") || g_bMixInProgress)
+        return Plugin_Stop;
+
+    RemoveExpiredPlayers();
+
+    Player player;
+
+    for (int i = 0; i < g_aQueue.Length; i++)
+    {
+        g_aQueue.GetArray(i, player);
+
+        int client = GetClientUsingSteamId(player.steamId);
+        if (client == -1 || GetClientTeam(client) != L4D_TEAM_SPECTATOR)
+            continue;
+
+        if (g_bChoseSpectators[client] || !L4D2Afk_IsPresent(client) || HasInvalidLerp(client))
+            continue;
+
+        if (!MoveToFirstOpenTeam(client))
+            return Plugin_Stop;
+
+        if (!IsSurvivorOrInfected(GetClientTeam(client)))
+            continue;
+
+        CPrintToChatAll(SLOT_TAG, "SlotFilled", client);
+        return Plugin_Stop;
+    }
+
+    return Plugin_Stop;
 }
 
 Action WinningTeam_Timer(Handle timer)
@@ -490,6 +589,11 @@ public void OnRoundIsLive()
 
     SnapshotTeams();
     SendTeams();
+}
+
+public void OnClientPutInServer(int client)
+{
+    g_bChoseSpectators[client] = false;
 }
 
 public void OnClientPostAdminCheck(int client)
@@ -866,7 +970,7 @@ void FixTeams()
         g_aQueue.GetArray(i, player);
 
         int client = GetClientUsingSteamId(player.steamId);
-        if (client == -1 || HasInvalidLerp(client))
+        if (client == -1 || HasInvalidLerp(client) || IsAway(client))
             continue;
 
         nextPlayers[np++] = client;
@@ -918,7 +1022,7 @@ bool MustFixTheTeams()
         g_aQueue.GetArray(i, player);
 
         int client = GetClientUsingSteamId(player.steamId);
-        if (client == -1 || HasInvalidLerp(client))
+        if (client == -1 || HasInvalidLerp(client) || IsAway(client))
             continue;
 
         if (GetClientTeam(client) == L4D_TEAM_SPECTATOR)
@@ -1016,6 +1120,11 @@ bool MoveToFirstOpenTeam(int client)
     }
 
     return false;
+}
+
+bool IsAway(int client)
+{
+    return g_bAfkIsAvailable && L4D2Afk_IsAway(client);
 }
 
 bool HasInvalidLerp(int client)

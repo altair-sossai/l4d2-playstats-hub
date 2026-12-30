@@ -57,4 +57,9 @@
         "#format"    "{1:.1f},{2:.1f},{3:.1f}"
         "chi"        "你的 lerp ({olive}{1}ms{default}) 无效。请在申请名额前将其调整到 {olive}{2}ms{default} 至 {olive}{3}ms{default} 之间。"
     }
+    "SlotFilled"
+    {
+        "#format"    "{1:N}"
+        "chi"        "{blue}{1}{default} 是队列中的下一位，已补上空位。"
+    }
 }

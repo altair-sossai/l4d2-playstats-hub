@@ -61,4 +61,9 @@
     {
         "en"    "This is a championship game: the queue is off and each team chooses who plays. Join your team from the {olive}team menu{default}."
     }
+    "SlotFilled"
+    {
+        "#format"    "{1:N}"
+        "en"         "{blue}{1}{default} is the next in the queue and took the open slot."
+    }
 }

@@ -61,4 +61,9 @@
     {
         "es"    "Este es un partido del campeonato: la cola está apagada y cada equipo elige quién juega. Entra en tu equipo desde el {olive}menú de equipos{default}."
     }
+    "SlotFilled"
+    {
+        "#format"    "{1:N}"
+        "es"         "{blue}{1}{default} es el siguiente en la cola y ocupó el lugar libre."
+    }
 }
