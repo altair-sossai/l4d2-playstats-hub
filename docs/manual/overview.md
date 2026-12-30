@@ -26,7 +26,7 @@ The menu at the top of every page leads to the features. A feature the administr
 |---|---|---|
 | Ranking | The top 100 players of the current season. | [Ranking](ranking.md) |
 | Community | The ranking voted by the players. | [Community ranking](community-ranking.md) |
-| Last matches | Every match, newest first. | [Matches](matches.md) |
+| Games | Every match, newest first. | [Matches](matches.md) |
 | Championships | The championships in progress and the finished ones. | [Championships](championships.md) |
 | Server | The match in progress on your game servers. | [Live server](live-server.md) |
 | Skins | The weapon skin shop. | [Weapon skin shop](skin-shop.md) |
