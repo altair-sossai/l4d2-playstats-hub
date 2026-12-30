@@ -197,16 +197,16 @@
                         <a href="/skins">@L["Skins"]</a>
                     </li>
                 }
-                @if (modules.IsEnabled(HubModule.Rules))
-                {
-                    <li class="nav-fit @ViewBag.Rules">
-                        <a href="@AppConsts.RulesUrl">@L["Rules"]</a>
-                    </li>
-                }
                 @if (antiCheat)
                 {
                     <li class="nav-fit @ViewBag.AntiCheat">
                         <a href="@AppConsts.AntiCheatUrl">@L["Anti-Cheat"]</a>
+                    </li>
+                }
+                @if (modules.IsEnabled(HubModule.Rules))
+                {
+                    <li class="nav-fit @ViewBag.Rules">
+                        <a href="@AppConsts.RulesUrl">@L["Rules"]</a>
                     </li>
                 }
                 <li class="dropdown @(ViewBag.Players ?? ViewBag.Patent ?? ViewBag.Bans ?? ViewBag.Clips ?? ViewBag.Commands)" id="nav-more" data-own="true">
