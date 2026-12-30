@@ -134,10 +134,10 @@ You may change (each line is off in the file, and the plugin uses the default):
 | `l4d2_broadcast_alone_timeout` | `l4d2_broadcast_accounts` | `600` | `0` or more | Seconds the broadcast account stays on the server with no other player before it is disconnected. `0` never disconnects it. |
 | `gameinfo_related_accounts_chat` | `l4d2_gameinfo_sync` | `1` | `0` or `1` | Says in chat when a player connects from the same IP address as another account seen before. `0` prints it only in the console. The site has its own setting for who sees these accounts on the player page ([Settings > Privacy](../docs/manual/administration.md#privacy)). |
 | `gameinfo_boomer_vomit_min_survivors` | `l4d2_gameinfo_sync` | `3` | `1` or more | Fewest survivors a boomer must vomit on for the event to reach the site. |
-| `weapon_skins_enabled` | `l4d2_weapon_skins` | `0` | `0` or `1` | Turns the skins on. With `0` players do not download the skin files. Turn it on only after the skin files are on the server and on the FastDL. |
+| `weapon_skins_enabled` | `l4d2_weapon_skins` | `0` | `0` or `1` | Turns the skins on. With `0` players do not download the skin files and the plugin does not read the shop from the site; the limit of dropped weapons (`weapon_skins_pile_max`) still applies. Turn it on only after the skin files are on the server and on the FastDL. |
 | `weapon_skins_kick_no_downloads` | `l4d2_weapon_skins` | `0` | `0` or `1` | Kicks players whose game refuses to download the server files (`cl_allowdownload 0`, or `cl_downloadfilter` other than `all` or `nosounds`). With `0` they play, and while one of them is on the server the skins are off in third person for everyone. |
 | `weapon_skins_pile_radius` | `l4d2_weapon_skins` | `120.0` | `0` or more | Radius, in game units, used to find primary weapons dropped close to each other. |
-| `weapon_skins_pile_max` | `l4d2_weapon_skins` | `3` | `0` or more | Most dropped primary weapons kept inside that radius; the oldest ones are removed. `0` turns it off. |
+| `weapon_skins_pile_max` | `l4d2_weapon_skins` | `3` | `0` or more | Most dropped primary weapons kept inside that radius; the oldest ones are removed. `0` turns it off. It applies with the skins off too. |
 | `weapon_skins_preview_all` | `l4d2_weapon_skins` | `0` | `0` or `1` | Test mode: every skin is downloaded from the next map on, and admins with the config flag (`i`) or root can use any of them without buying it and outside the ready-up. Keep `0` on a public server. |
 
 Where to set them:
