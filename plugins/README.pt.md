@@ -134,7 +134,7 @@ Você pode mudar (cada linha está desligada no arquivo, e o plugin usa o padrã
 | `l4d2_broadcast_alone_timeout` | `l4d2_broadcast_accounts` | `600` | `0` ou mais | Segundos que a conta de transmissão fica no servidor sem nenhum outro jogador antes de ser desconectada. `0` nunca a desconecta. |
 | `gameinfo_related_accounts_chat` | `l4d2_gameinfo_sync` | `1` | `0` ou `1` | Avisa no chat quando um jogador se conecta do mesmo endereço IP de outra conta já vista. `0` mostra só no console. O site tem uma configuração própria para quem vê essas contas na página do jogador ([Configurações > Privacidade](../docs/manual/administration.pt.md#privacidade)). |
 | `gameinfo_boomer_vomit_min_survivors` | `l4d2_gameinfo_sync` | `3` | `1` ou mais | Mínimo de sobreviventes que um boomer precisa vomitar para o evento chegar ao site. |
-| `weapon_skins_enabled` | `l4d2_weapon_skins` | `0` | `0` ou `1` | Liga as skins. Ligue só depois que os arquivos das skins estiverem no servidor e no FastDL. |
+| `weapon_skins_enabled` | `l4d2_weapon_skins` | `0` | `0` ou `1` | Liga as skins. Com `0` os jogadores não baixam os arquivos das skins. Ligue só depois que os arquivos das skins estiverem no servidor e no FastDL. |
 | `weapon_skins_kick_no_downloads` | `l4d2_weapon_skins` | `0` | `0` ou `1` | Expulsa os jogadores cujo jogo se recusa a baixar os arquivos do servidor (`cl_allowdownload 0`, ou `cl_downloadfilter` diferente de `all` ou `nosounds`). Com `0` eles jogam, e enquanto um deles está no servidor as skins ficam desligadas em terceira pessoa para todos. |
 | `weapon_skins_pile_radius` | `l4d2_weapon_skins` | `120.0` | `0` ou mais | Raio, em unidades do jogo, usado para encontrar armas primárias largadas perto umas das outras. |
 | `weapon_skins_pile_max` | `l4d2_weapon_skins` | `3` | `0` ou mais | Máximo de armas primárias largadas mantidas dentro desse raio; as mais antigas são removidas. `0` desliga. |
@@ -231,7 +231,7 @@ O `l4d2_show_patent_icon` e o `l4d2_weapon_skins` mostram arquivos que não faze
 
 4. Ligue as skins com `weapon_skins_enabled 1` em `cfg/playstats.cfg`, e reinicie o servidor enquanto ele está vazio, para que os jogadores baixem os arquivos ao se conectar e não durante uma troca de mapa.
 
-Sem `sv_downloadurl`, o próprio jogo envia os arquivos, muito devagar; com modelos grandes, os jogadores podem desistir antes de terminar. Os plugins adicionam os arquivos à lista de downloads a cada mapa: os sprites das patentes sempre, e para as skins, os modelos de todas as armas e os materiais das skins que alguém comprou (todas elas com `weapon_skins_preview_all 1`).
+Sem `sv_downloadurl`, o próprio jogo envia os arquivos, muito devagar; com modelos grandes, os jogadores podem desistir antes de terminar. Os plugins adicionam os arquivos à lista de downloads a cada mapa: os sprites das patentes com `patent_icon_enabled 1`, e com `weapon_skins_enabled 1`, os modelos de todas as armas e os materiais das skins que alguém comprou (todas elas com `weapon_skins_preview_all 1`).
 
 Os jogadores precisam de `cl_allowdownload 1` e `cl_downloadfilter all` (ou `nosounds`) no jogo para baixar os arquivos. `weapon_skins_kick_no_downloads 1` expulsa quem se recusa, com uma mensagem que diz o que mudar.
 
@@ -251,7 +251,7 @@ As skins que um jogador pode escolher vêm do site: o `weapon_skins.cfg` liga o 
 | `sm_ranking` (`!ranking`) | Todos | Abre a página do ranking dentro do jogo. |
 | `sm_comandos`, `sm_commands` (`!comandos`, `!commands`) | Todos | Abre a página com os comandos do servidor dentro do jogo. |
 | `sm_skin`, `sm_skins` (`!skin`) | Todos | `!skin` mostra a ajuda; `!skin next`, `!skin prev`, `!skin <name>` e `!skin default` escolhem a skin da arma na mão, ou da arma indicada depois; `!skin status` mostra as moedas e as skins que você tem. Os sobreviventes trocam de skin durante o ready-up. |
-| `sm_skin on`, `sm_skin off`, `sm_skin test <skin\|default> [weapon]` | Admins com a flag config (`i`) ou root; `on` e `off` também pelo console do servidor | `on` e `off` sobrepõem `weapon_skins_enabled` até o plugin ser carregado de novo (um reinício, ou um modo de partida que recarrega os plugins). `test` experimenta uma skin em você até o mapa mudar, sem comprar. O acesso pode ser mudado com o override `sm_weaponskins_admin` em `addons/sourcemod/configs/admin_overrides.cfg`. |
+| `sm_skin on`, `sm_skin off`, `sm_skin test <skin\|default> [weapon]` | Admins com a flag config (`i`) ou root; `on` e `off` também pelo console do servidor | `on` e `off` sobrepõem `weapon_skins_enabled` até o plugin ser carregado de novo (um reinício, ou um modo de partida que recarrega os plugins). Se forem ligadas quando as skins estavam desligadas desde o início do mapa, elas aparecem a partir do próximo mapa, quando os jogadores baixam os arquivos. `test` experimenta uma skin em você até o mapa mudar, sem comprar. O acesso pode ser mudado com o override `sm_weaponskins_admin` em `addons/sourcemod/configs/admin_overrides.cfg`. |
 
 A página ao vivo do site marca como admin todo jogador com a flag generic (`b`) ou root. Para mudar, use o override `sm_playstats_live_admin` em `addons/sourcemod/configs/admin_overrides.cfg`.
 

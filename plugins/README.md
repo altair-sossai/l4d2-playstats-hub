@@ -134,7 +134,7 @@ You may change (each line is off in the file, and the plugin uses the default):
 | `l4d2_broadcast_alone_timeout` | `l4d2_broadcast_accounts` | `600` | `0` or more | Seconds the broadcast account stays on the server with no other player before it is disconnected. `0` never disconnects it. |
 | `gameinfo_related_accounts_chat` | `l4d2_gameinfo_sync` | `1` | `0` or `1` | Says in chat when a player connects from the same IP address as another account seen before. `0` prints it only in the console. The site has its own setting for who sees these accounts on the player page ([Settings > Privacy](../docs/manual/administration.md#privacy)). |
 | `gameinfo_boomer_vomit_min_survivors` | `l4d2_gameinfo_sync` | `3` | `1` or more | Fewest survivors a boomer must vomit on for the event to reach the site. |
-| `weapon_skins_enabled` | `l4d2_weapon_skins` | `0` | `0` or `1` | Turns the skins on. Turn it on only after the skin files are on the server and on the FastDL. |
+| `weapon_skins_enabled` | `l4d2_weapon_skins` | `0` | `0` or `1` | Turns the skins on. With `0` players do not download the skin files. Turn it on only after the skin files are on the server and on the FastDL. |
 | `weapon_skins_kick_no_downloads` | `l4d2_weapon_skins` | `0` | `0` or `1` | Kicks players whose game refuses to download the server files (`cl_allowdownload 0`, or `cl_downloadfilter` other than `all` or `nosounds`). With `0` they play, and while one of them is on the server the skins are off in third person for everyone. |
 | `weapon_skins_pile_radius` | `l4d2_weapon_skins` | `120.0` | `0` or more | Radius, in game units, used to find primary weapons dropped close to each other. |
 | `weapon_skins_pile_max` | `l4d2_weapon_skins` | `3` | `0` or more | Most dropped primary weapons kept inside that radius; the oldest ones are removed. `0` turns it off. |
@@ -231,7 +231,7 @@ The skins plugin keeps two cache files in `addons/sourcemod/data/` (`weapon_skin
 
 4. Turn the skins on with `weapon_skins_enabled 1` in `cfg/playstats.cfg`, and restart the server while it is empty, so players download the files when they connect and not during a map change.
 
-Without `sv_downloadurl`, the game sends the files itself, very slowly; with large models, players may give up before they finish. The plugins add the files to the download list on every map: the patent sprites always, and for skins, the models of every weapon and the materials of the skins someone has bought (all of them with `weapon_skins_preview_all 1`).
+Without `sv_downloadurl`, the game sends the files itself, very slowly; with large models, players may give up before they finish. The plugins add the files to the download list on every map: the patent sprites with `patent_icon_enabled 1`, and with `weapon_skins_enabled 1`, the models of every weapon and the materials of the skins someone has bought (all of them with `weapon_skins_preview_all 1`).
 
 Players need `cl_allowdownload 1` and `cl_downloadfilter all` (or `nosounds`) in their game to download the files. `weapon_skins_kick_no_downloads 1` kicks those who refuse, with a message that tells them what to change.
 
@@ -251,7 +251,7 @@ The skins a player can choose come from the site: `weapon_skins.cfg` maps each s
 | `sm_ranking` (`!ranking`) | Everyone | Opens the in-game ranking page. |
 | `sm_comandos`, `sm_commands` (`!comandos`, `!commands`) | Everyone | Opens the page with the server commands inside the game. |
 | `sm_skin`, `sm_skins` (`!skin`) | Everyone | `!skin` shows the help; `!skin next`, `!skin prev`, `!skin <name>` and `!skin default` choose the skin of the weapon in hand, or of the weapon given after it; `!skin status` shows the coins and the skins owned. Survivors change skins during the ready-up. |
-| `sm_skin on`, `sm_skin off`, `sm_skin test <skin\|default> [weapon]` | Admins with the config flag (`i`) or root; `on` and `off` also from the server console | `on` and `off` override `weapon_skins_enabled` until the plugin is loaded again (a restart, or a match mode that reloads the plugins). `test` tries a skin on yourself until the map changes, without buying it. The access can be changed with the `sm_weaponskins_admin` override in `addons/sourcemod/configs/admin_overrides.cfg`. |
+| `sm_skin on`, `sm_skin off`, `sm_skin test <skin\|default> [weapon]` | Admins with the config flag (`i`) or root; `on` and `off` also from the server console | `on` and `off` override `weapon_skins_enabled` until the plugin is loaded again (a restart, or a match mode that reloads the plugins). Turned on with the skins off since the map started, they show up from the next map on, when players download the files. `test` tries a skin on yourself until the map changes, without buying it. The access can be changed with the `sm_weaponskins_admin` override in `addons/sourcemod/configs/admin_overrides.cfg`. |
 
 The live page of the site marks as an admin every player with the generic flag (`b`) or root. To change it, set the `sm_playstats_live_admin` override in `addons/sourcemod/configs/admin_overrides.cfg`.
 

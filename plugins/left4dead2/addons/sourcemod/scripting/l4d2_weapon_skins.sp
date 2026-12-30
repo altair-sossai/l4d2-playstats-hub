@@ -63,7 +63,7 @@ public Plugin myinfo =
 	name = "L4D2 Weapon Skins",
 	author = "Altair Sossai",
 	description = "Lets players use the custom weapon skins they bought in the skin shop, downloaded through FastDL",
-	version = "4.1.1",
+	version = "4.1.2",
 	url = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -134,6 +134,7 @@ bool
 	g_bReadyUpAvailable = false,
 	g_bWorldModelsEnabled = false,
 	g_bSkinsLoaded = false,
+	g_bSkinFilesRequested = false,
 	g_bPlayersLoaded = false,
 	g_bSkinsRequestFailing = false,
 	g_bPlayersRequestFailing = false,
@@ -161,7 +162,7 @@ public void OnPluginStart()
 
 	PlayStatsHub_CreateConVars();
 
-	g_hEnabled = CreateConVar("weapon_skins_enabled", "0", "Enable the weapon skins", _, true, 0.0, true, 1.0);
+	g_hEnabled = CreateConVar("weapon_skins_enabled", "0", "Enable the weapon skins: 1 = on, 0 = off (the files of the skins are not downloaded either)", _, true, 0.0, true, 1.0);
 	g_hKickNoDownloads = CreateConVar("weapon_skins_kick_no_downloads", "0", "Kick players whose game does not download the server files, so everyone can see the skins", _, true, 0.0, true, 1.0);
 	g_hPileRadius = CreateConVar("weapon_skins_pile_radius", "120.0", "Radius, in game units, used to find primary weapons dropped close to each other", _, true, 0.0);
 	g_hPreviewAll = CreateConVar("weapon_skins_preview_all", "0", "Test mode: every skin is downloaded on the next map and root admins can use any of them, without buying it and outside the ready-up", _, true, 0.0, true, 1.0);
@@ -311,6 +312,11 @@ public void OnMapStart()
 
 public void OnConfigsExecuted()
 {
+	if (!g_bSkinFilesRequested && ShouldRequestSkinFiles())
+	{
+		LoadSkins();
+	}
+
 	RefreshShop();
 }
 
@@ -371,6 +377,11 @@ void ToggleSkins(int client, bool enabled)
 bool IsEnabled()
 {
 	return g_iOverride == -1 ? g_hEnabled.BoolValue : g_iOverride == 1;
+}
+
+bool ShouldRequestSkinFiles()
+{
+	return IsEnabled() || g_hPreviewAll.BoolValue;
 }
 
 void SetEnabled(int admin, bool enabled)
@@ -1580,6 +1591,8 @@ void RefreshWorldModelsState()
 
 void LoadSkins()
 {
+	g_bSkinFilesRequested = ShouldRequestSkinFiles();
+
 	g_hSkins.Clear();
 	g_hSkinsByName.Clear();
 	g_hWeaponModels.Clear();
@@ -1701,6 +1714,11 @@ bool PrepareWeaponModels(WeaponModels models)
 	if (models.viewModel[0] == '\0' || models.worldModel[0] == '\0' || models.defaultViewModel[0] == '\0' || models.defaultWorldModel[0] == '\0' || models.models[0] == '\0')
 	{
 		LogError("Weapon \"%s\" is missing required keys", models.weapon);
+		return false;
+	}
+
+	if (!g_bSkinFilesRequested)
+	{
 		return false;
 	}
 
