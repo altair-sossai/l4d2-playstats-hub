@@ -197,6 +197,12 @@
                         <a href="/skins">@L["Skins"]</a>
                     </li>
                 }
+                @if (modules.IsEnabled(HubModule.Rules))
+                {
+                    <li class="nav-fit @ViewBag.Rules">
+                        <a href="@AppConsts.RulesUrl">@L["Rules"]</a>
+                    </li>
+                }
                 @if (antiCheat)
                 {
                     <li class="nav-fit @ViewBag.AntiCheat">

@@ -62,7 +62,8 @@ static const char g_sPlayStatsHubPlugins[][] =
     "l4d2_shared_queue",
     "l4d2_championship_access",
     "l4d2_broadcast_accounts",
-    "l4d2_clip"
+    "l4d2_clip",
+    "l4d2_abandon"
 };
 
 static ConVar g_hPlayStatsHubUrl;

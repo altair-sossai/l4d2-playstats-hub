@@ -134,6 +134,41 @@
           ]
         },
         {
+          "id": "match-substitute",
+          "names": ["!sub", "!substituto"],
+          "who": ["Jugadores de los equipos"],
+          "when": ["Partida en curso"],
+          "module": "Abandons",
+          "description": "Pide un sustituto: se avisa a los espectadores, y el primero en responder `!accept` toma tu lugar.",
+          "notes": [
+            "Sigue jugando hasta que alguien acepte. Después del cambio puedes irte sin ban.",
+            "No se puede cambiar mientras controlas el Tank."
+          ]
+        },
+        {
+          "id": "match-accept",
+          "names": ["!accept", "!aceitar"],
+          "who": ["Espectadores"],
+          "when": ["Partida en curso"],
+          "module": "Abandons",
+          "description": "Toma el lugar del jugador que pidió un sustituto primero.",
+          "notes": [
+            "Desde ese momento, la partida cuenta para ti, hasta el final."
+          ]
+        },
+        {
+          "id": "match-end",
+          "names": ["!endmatch", "!encerrar"],
+          "who": ["Jugadores de los equipos"],
+          "when": ["Partida en curso"],
+          "module": "Abandons",
+          "description": "Vota para terminar la partida, para que todos puedan irse sin ban.",
+          "notes": [
+            "Pasa con el 60 % de los jugadores en los equipos, salvo que la administración haya elegido otro número: 5 de 8.",
+            "El mapa no cambia: quien quiera sigue jugando, o vota otra campaña."
+          ]
+        },
+        {
           "id": "match-decided",
           "title": "\"Partida decidida, ¿seguir jugando?\"",
           "who": ["Equipo que va perdiendo"],
@@ -319,7 +354,20 @@
           "id": "rules-afk",
           "title": "AFK en el ready-up",
           "when": ["Automático"],
-          "description": "Un jugador AFK en el ready-up pasa a los espectadores: tras 180 s en una partida nueva, o 360 s en una partida en curso. Solo ocurre cuando alguien espera una plaza."
+          "description": "En el primer mapa de una partida nueva, el jugador de un equipo que no dé señales durante 60 s pasa a los espectadores, y el siguiente de la cola toma la plaza. En los demás casos, el AFK en el ready-up cuenta desde la última señal: 180 s en una partida nueva, o 360 s en una partida en curso. Solo ocurre con los dos equipos completos y alguien esperando una plaza."
+        },
+        {
+          "id": "rules-abandon",
+          "title": "Salir de una partida",
+          "when": ["Automático"],
+          "module": "Abandons",
+          "description": "Quien sale de una partida en curso y no vuelve a tiempo pierde experiencia y queda baneado por un tiempo, mayor cada vez. Los tiempos y los valores están en la página Reglas."
+        },
+        {
+          "id": "rules-spectator-chat",
+          "title": "Chat de los espectadores",
+          "when": ["Automático"],
+          "description": "Con la ronda en curso, lo que un espectador escribe en el chat público llega solo a los demás espectadores. En el ready-up y en la pausa, todos lo leen."
         },
         {
           "id": "rules-tank-spec",
@@ -492,9 +540,14 @@
         },
         {
           "id": "match-votekick",
-          "title": "Votación para expulsar",
-          "who": ["Todos"],
-          "description": "La votación de expulsión del juego está desactivada en este servidor. Si alguien está molestando, avisa a los admins: chat del equipo empezando con `@`."
+          "names": ["!kickvote", "!expulsar"],
+          "syntax": ["!kickvote [jugador]"],
+          "who": ["Jugadores de los equipos"],
+          "description": "Vota para expulsar a un jugador. Solo empieza con los dos equipos completos, y necesita el Sí de más de la mitad de cada equipo: 3 y 3 en un 4 contra 4. No votar no cuenta como Sí.",
+          "notes": [
+            "El expulsado no puede volver durante 5 minutos. No es un ban.",
+            "También se abre desde el menú de votación del juego. No existe en un partido del campeonato."
+          ]
         }
       ]
     },

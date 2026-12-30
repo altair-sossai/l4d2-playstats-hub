@@ -71,7 +71,7 @@ Ambos tienen una carpeta llamada `left4dead2` con la misma estructura que la car
 | Archivo | Qué es |
 |---|---|
 | `addons/sourcemod/plugins/*.smx` | `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans` y `l4d2_admins`. |
-| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_broadcast_accounts` y `l4d2_clip`, que cargan los modos de partida. |
+| `addons/sourcemod/plugins/optional/*.smx` | `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_server_redirect`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_broadcast_accounts`, `l4d2_clip` y `l4d2_abandon`, que cargan los modos de partida. |
 | `addons/sourcemod/scripting/` | Sus fuentes, solo para compilar. |
 | `addons/sourcemod/translations/` | Los textos del chat. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | Las armas y skins del plugin de skins. |
@@ -95,6 +95,7 @@ Los ocho plugins de `optional/` solo se cargan con un modo de partida (paso 5), 
 | `l4d2_championship_access` | Durante un partido de campeonato, expulsa del servidor del partido a quien no es jugador de los dos equipos ni del equipo del campeonato. | Campeonatos |
 | `l4d2_broadcast_accounts` | Les dice a los otros plugins qué cuenta de Steam transmite las partidas del servidor desde dentro del juego, la elegida en la página del servidor en el sitio, para que la cola y el conteo de los espectadores que esperan la dejen fuera. Mantiene esa cuenta entre los espectadores y la desconecta cuando no queda ningún jugador en el servidor. Solo para un servidor con cuenta de transmisión. | Ninguno |
 | `l4d2_clip` | Guarda un momento de la transmisión en vivo de la partida como un clip del jugador en el sitio, con `!clip`. Solo para un servidor con las partidas transmitidas en YouTube. | Clips |
+| `l4d2_abandon` | Avisa al sitio quién dejó una partida en curso y no volvió a tiempo, y da a los jugadores `!sub`, `!accept` y `!endmatch`. El sitio quita la experiencia y banea. | Abandonos de partida |
 
 ## Paso 4: define la dirección y el token
 
@@ -107,7 +108,7 @@ Los ocho plugins de `optional/` solo se cargan con un modo de partida (paso 5), 
    sm plugins load optional/l4d2_playstats_sync.smx
    ```
 
-Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los doce plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
+Es todo lo que debes cambiar. El resto de `cfg/playstats.cfg` lista todos los demás ajustes de los trece plugins, desactivados con `//` y con su valor por defecto; cada uno tiene una explicación encima.
 
 `cfg/playstats.cfg` también activa `sm_stats_writestats 1`, que hace que `l4d2_playstats` escriba los archivos de estadísticas. Su valor por defecto es `0`, y los modos de partida ZoneMod de Competitive Rework no lo cambian. Si tus modos de partida ya lo definen con `confogl_addcvar`, borra esa línea de `cfg/playstats.cfg`.
 
@@ -135,6 +136,8 @@ Con el módulo Campeonatos, cuando un campeonato debe reservar el servidor de su
 Cuando el servidor tiene una cuenta de transmisión (**Cuenta de transmisión (opcional)** en la página del servidor, consulta [La página de un servidor](manual/administration.es.md#la-página-de-un-servidor)), añade también `sm plugins load optional/l4d2_broadcast_accounts.smx`, antes de la línea de `l4d2_shared_queue`. Lee la cuenta del sitio y les dice a los otros plugins qué jugador es: `l4d2_shared_queue` la deja fuera de la cola y de los equipos, y `l4d2_server_redirect` no la cuenta como espectador que espera. Su único ajuste es `l4d2_broadcast_alone_timeout`, en `cfg/playstats.cfg`: los segundos que la cuenta se queda sola en el servidor antes de ser desconectada (600 por defecto, 0 nunca).
 
 Con el módulo Clips, en un servidor con las partidas transmitidas en YouTube, añade también `sm plugins load optional/l4d2_clip.smx`, después de la línea de `l4d2_broadcast_accounts`, que le dice a quién mostraba la transmisión. No tiene ajustes propios: la duración de los clips y los límites están en **Administración > Clips**. Consulta [Clips](manual/clips.es.md).
+
+Con el módulo Abandonos de partida, añade también `sm plugins load optional/l4d2_abandon.smx`, después de la línea de `l4d2_broadcast_accounts`. No tiene ajustes propios: los tiempos, los castigos y si ya castiga están en **Administración > Abandonos de partida**. Con `l4d2_afk_to_spec`, `l4d2_early_victory` y `l4d2_vote_kick` de [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server) cargados, también sabe a quién movieron por ausencia, cuándo una partida se decidió antes y a quién expulsaron por voto. Consulta [Reglas y abandonos de partida](manual/rules.es.md).
 
 Luego reinicia el servidor de juego.
 

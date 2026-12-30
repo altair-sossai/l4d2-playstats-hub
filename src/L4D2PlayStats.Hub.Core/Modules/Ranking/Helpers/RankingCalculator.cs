@@ -70,7 +70,10 @@ public static class RankingCalculator
                 for (var i = 0; i < row.RageQuits; i++)
                     player.Results.Add(MatchOutcome.RageQuit);
 
-                Experience(experience, row.CommunityId).RageQuit = true;
+                var calculation = Experience(experience, row.CommunityId);
+
+                calculation.RageQuit = true;
+                calculation.ChargedAsAbandon = match.ChargedAbandons.Contains(row.CommunityId);
             }
 
             previousExperience.Clear();
@@ -216,6 +219,7 @@ public static class RankingCalculator
         public bool Win { get; set; }
         public bool Loss { get; set; }
         public bool RageQuit { get; set; }
+        public bool ChargedAsAbandon { get; set; }
         public int Mvps { get; set; }
         public int MvpsCommon { get; set; }
         public int TankWipes { get; set; }
@@ -223,7 +227,7 @@ public static class RankingCalculator
         public decimal Total(RankingSettings settings)
         {
             if (RageQuit)
-                return settings.RageQuit;
+                return ChargedAsAbandon ? 0 : settings.RageQuit;
 
             var total = 0m;
 

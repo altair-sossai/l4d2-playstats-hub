@@ -1,0 +1,35 @@
+@model RulesPageModel
+@inject ISettingsService Settings
+@{
+    var site = await Settings.GetAsync<SiteSettings>();
+
+    ViewData["PageMetadata"] = new PageMetadata
+    {
+        Title = L["Rules"],
+        Description = L["The rules of the {0} servers: what is expected of who plays, and what happens to who does not follow them.", site.Name]
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/rules.css" asp-append-version="true"/>
+}
+
+<div class="rules-page">
+    <h3>@L["Rules"]</h3>
+    @if (Model.Abandons != null)
+    {
+        @await Html.PartialAsync("_Abandons", Model)
+    }
+    @if (Model.Text != null)
+    {
+        <div class="panel panel-default">
+            <div class="panel-body rules-text">
+                @ChampionshipMarkdown.Render(Model.Text)
+            </div>
+        </div>
+    }
+    @if (Model.Abandons == null && Model.Text == null)
+    {
+        <p class="text-muted">@L["The rules were not written yet."]</p>
+    }
+</div>

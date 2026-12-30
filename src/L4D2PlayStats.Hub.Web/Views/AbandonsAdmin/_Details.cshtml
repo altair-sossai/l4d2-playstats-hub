@@ -1,0 +1,65 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model AbandonDetailsModel
+@{
+    var abandon = Model.Abandon;
+}
+<div class="details-player">
+    <img src="@AppConsts.AvatarUrl@abandon.CommunityId" alt="" onerror="imgOnError(this)"/>
+    <div>
+        <strong>@Model.Name</strong>
+        <small>@SteamIds.DisplaySteamId(abandon.CommunityId)</small>
+    </div>
+</div>
+<dl class="details-list">
+    <div>
+        <dt>@L["Status"]</dt>
+        <dd>@await Html.PartialAsync("_Status", abandon.Status)</dd>
+    </div>
+    <div>
+        <dt>@L["How"]</dt>
+        <dd>@L[AbandonDisplay.Kind(abandon.Kind)]</dd>
+    </div>
+    <div>
+        <dt>@L["Left at"]</dt>
+        <dd>@Display.DateTime(abandon.LeftAtUtc, Model.TimeZone)</dd>
+    </div>
+    <div>
+        <dt>@L["Server"]</dt>
+        <dd>@abandon.GameServer!.Name@(abandon.Map == null ? null : $" · {abandon.Map}")</dd>
+    </div>
+    <div>
+        <dt>@L["Abandon in a row"]</dt>
+        <dd>@abandon.Step@(abandon.Step == CoreConsts.AbandonLastStep ? "+" : null)</dd>
+    </div>
+    <div>
+        <dt>@(abandon.Status == AbandonStatus.Recorded ? L["Punishment it would have"] : L["Punishment"])</dt>
+        <dd>-@Display.Number(abandon.Points) XP · @AbandonDisplay.Ban(abandon.BanInHours, L)</dd>
+    </div>
+    @if (abandon.RevokedAtUtc != null)
+    {
+        <div>
+            <dt>@L["Undone on"]</dt>
+            <dd>@Display.DateTime(abandon.RevokedAtUtc.Value, Model.TimeZone)@(string.IsNullOrWhiteSpace(abandon.RevokedByName) ? null : $", {L["by {0}", DisplayNames.Apply(abandon.RevokedByCommunityId, abandon.RevokedByName)!].Value}")</dd>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(abandon.RevocationReason))
+        {
+            <div>
+                <dt>@L["Why"]</dt>
+                <dd>@abandon.RevocationReason</dd>
+            </div>
+        }
+    }
+</dl>
+@if (abandon.Status != AbandonStatus.Revoked)
+{
+    <form method="post" asp-antiforgery="true" action="@AppConsts.AbandonsAdminUrl/@abandon.Id/undo" data-confirm="@L["Undo this abandon? The player gets the experience back, the ban is lifted and it stops counting."]">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+        <div class="form-group" style="margin-top: 12px">
+            <label>@L["Why"]</label>
+            <input class="form-control" name="reason" type="text" maxlength="@CoreConsts.AbandonRevocationReasonMaxLength" placeholder="@L["Optional"]">
+        </div>
+        <button class="btn btn-default btn-block" type="submit">
+            <span class="glyphicon glyphicon-ok-circle"></span> @L["Undo the abandon"]
+        </button>
+    </form>
+}

@@ -27,6 +27,9 @@ public static class BanExtensions
         if (ban.Source == BanSource.Import)
             return BanOrigin.Import;
 
+        if (ban.AbandonId != null)
+            return BanOrigin.AbandonRule;
+
         if (!string.IsNullOrWhiteSpace(ban.CreatedByName))
             return BanOrigin.Administrator;
 

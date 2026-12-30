@@ -1,0 +1,73 @@
+@model RulesPageModel
+@{
+    var settings = Model.Abandons!;
+    var rageQuit = Display.Number(Math.Abs(Model.RageQuitPoints));
+    var steps = new[]
+    {
+        (Title: L["1st time"].Value, Penalty: settings.Penalty(1)),
+        (Title: L["2nd time"].Value, Penalty: settings.Penalty(2)),
+        (Title: L["3rd time on"].Value, Penalty: settings.Penalty(3))
+    };
+    var cases = new[]
+    {
+        (Case: L["You left, went to the spectators or were moved there for being away, and came back within {0} minutes", settings.MinutesToReturn].Value, Result: L["Nothing happens"].Value, Punished: false),
+        (Case: L["You did not come back in {0} minutes", settings.MinutesToReturn].Value, Result: L["Abandon"].Value, Punished: true),
+        (Case: L["The game, the internet or the power failed: you have {0} minutes to come back", settings.MinutesToReturnAfterConnectionLoss].Value, Result: L["Abandon only after that"].Value, Punished: true),
+        (Case: L["You asked for a substitute with !sub and someone took your place"].Value, Result: L["No ban. The rage quit still costs {0} XP", rageQuit].Value, Punished: false),
+        (Case: L["You left a match that was already missing someone who did not come back"].Value, Result: L["No ban. The rage quit still costs {0} XP", rageQuit].Value, Punished: false),
+        (Case: L["You were kicked, or the server went down or was full when you tried to come back"].Value, Result: L["Nothing happens"].Value, Punished: false),
+        (Case: L["The match ended: played to the end, given up by a team or ended by the players with !endmatch"].Value, Result: L["Everyone is free to leave"].Value, Punished: false),
+        (Case: L["You had already left when a team gave up or the players ended the match"].Value, Result: L["You still have to come back to the server in time"].Value, Punished: true)
+    };
+}
+<div class="panel panel-default" id="abandons">
+    <div class="panel-heading">
+        <h4 class="panel-title">@L["Do not leave the match halfway"]</h4>
+    </div>
+    <div class="panel-body">
+        @if (settings.Mode == AbandonMode.RecordOnly)
+        {
+            <div class="alert alert-info">@L["This rule is being tested: the abandons are recorded, but nobody loses experience or is banned yet."]</div>
+        }
+        <p>@L["When the first map goes live, the other players count on you until the end. Nobody decides who is punished: the servers follow the table below, the same for everyone."]</p>
+        <table class="table table-bordered table-condensed rules-table">
+            <thead>
+            <tr>
+                <th>@L["What happened"]</th>
+                <th>@L["Result"]</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in cases)
+            {
+                <tr>
+                    <td>@item.Case</td>
+                    <td class="@(item.Punished ? "rules-punished" : "rules-free")">@item.Result</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <h5>@L["What an abandon costs"]</h5>
+        <div class="rules-steps">
+            @foreach (var step in steps)
+            {
+                <div class="rules-step">
+                    <span>@step.Title</span>
+                    <strong>-@Display.Number(step.Penalty.Points) XP</strong>
+                    <strong>@AbandonDisplay.Ban(step.Penalty.BanInHours, L)</strong>
+                    <small>@L["away from the servers"]</small>
+                </div>
+            }
+        </div>
+        <p>@L["The abandons of every server count together. After {0} days without one, the count starts over.", settings.DaysToForget]</p>
+
+        <h5>@L["Need to leave? Do it right"]</h5>
+        <ul>
+            <li>@Html.Raw(L["Write <b>!sub</b> and wait for a spectator to answer <b>!accept</b>. When they take your place, you can go."].Value)</li>
+            <li>@Html.Raw(L["If nobody wants to go on, write <b>!endmatch</b>. With {0}% of the players, the match ends and everyone can leave.", settings.EndMatchPercentage].Value)</li>
+            <li>@Html.Raw(L["If you went to the spectators by mistake, write <b>!slot</b> to take your place back."].Value)</li>
+        </ul>
+        <p class="text-muted" style="margin-bottom: 0">@L["In championship games this does not apply: they have their own rules. If you think an abandon was counted by mistake, talk to the administration."]</p>
+    </div>
+</div>

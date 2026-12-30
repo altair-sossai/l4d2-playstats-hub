@@ -39,9 +39,9 @@ Todas las páginas de administración tienen el mismo menú a la izquierda, con 
 
 | Grupo | Páginas |
 |---|---|
-| Sitio | Vista general, Configuración, Módulos, Administradores, Copia de seguridad |
+| Sitio | Vista general, Configuración, Módulos, Administradores, Copia de seguridad, Reglas |
 | Servidores de juego | Servidores de juego, Comandos remotos, Conexiones de jugadores |
-| Moderación | Baneos, Solicitudes de baneo, Castigos, Chat del sitio, Nombres forzados, Clips, Canales de streaming |
+| Moderación | Baneos, Solicitudes de baneo, Castigos, Abandonos de partida, Chat del sitio, Nombres forzados, Clips, Canales de streaming |
 | Ranking | Modos de juego, Campañas, Patentes, Ranking de la comunidad |
 | Campeonatos | Campeonatos |
 | Tienda de skins | Compras, Precios, Catálogo, Ajustes de la tienda |
@@ -135,6 +135,8 @@ El núcleo siempre está activado: el registro de servidores de juego, la subida
 | Ranking de la comunidad | Votación por parejas y su ranking. | | Desactivado | No hay elemento **Comunidad** en el menú. |
 | Cola compartida | Una sola cola de jugadores para todos los servidores de juego, guardada por el sitio para el plugin `l4d2_shared_queue`. | | Desactivado | El sitio no responde al plugin, y cada servidor de juego mantiene una cola propia. |
 | Clips | [Clips](clips.es.md) de las transmisiones en vivo, hechos por los jugadores con `!clip`. | Servidor en vivo | Desactivado | Sin **Clips** ni **Mis clips** en los menús, sin la pestaña Clips en la página del jugador, y el comando responde que los clips no están disponibles. |
+| Abandonos de partida | Quita experiencia y banea a [quien deja una partida](rules.es.md) y no vuelve. | Ranking, Bans | Desactivado | Los servidores de juego dejan de vigilar quién sale. Los castigos ya dados siguen. |
+| Reglas | La página [Reglas](rules.es.md), enlazada en el menú. | | Desactivado | Sin **Reglas** en el menú. El texto se conserva. |
 | Anti-Cheat | La página con la descarga y las instrucciones del Anti-Cheat, y quién debe usar el Anti-Cheat en los servidores de juego. | | Desactivado | No hay elemento **Anti-Cheat** en el menú ni página **Ajustes del Anti-Cheat**. El plugin de anti-cheat no recibe modo ni listas del sitio. |
 | Campeonatos | Campeonatos con participantes, equipos, draft, fases, cuadros, fechas y resultados. | | Desactivado | No hay elemento **Campeonatos** en el menú ni página **Campeonatos** en la administración. Los servidores de juego no siguen reglas de campeonato, y `l4d2_championship_access` no expulsa a nadie. |
 | Baneos | Los jugadores baneados de los servidores, los baneos dados en el juego y las alertas de cuentas relacionadas. | | Desactivado | No hay elemento **Baneos** en el menú **Más**, ni aviso en las páginas de los jugadores, ni importación, ni alertas. La página **Baneos** de la administración sigue para lo que impiden los otros módulos. Los servidores dejan entrar a todos. |

@@ -22,6 +22,74 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Abandons.Abandon", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BanInHours")
+                        .HasColumnType("int");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("GameServerId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("LeftAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Map")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RevocationReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<DateTime?>("RevokedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("RevokedByCommunityId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("RevokedByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Step")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameServerId");
+
+                    b.HasIndex("LeftAtUtc");
+
+                    b.HasIndex("CommunityId", "Status", "LeftAtUtc");
+
+                    b.ToTable("Abandons", (string)null);
+                });
+
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Administrators.Administrator", b =>
                 {
                     b.Property<long>("CommunityId")
@@ -299,6 +367,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AbandonId")
+                        .HasColumnType("int");
 
                     b.Property<int>("Attempts")
                         .HasColumnType("int");
@@ -2171,6 +2242,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AbandonId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("AppliesAtUtc")
                         .HasColumnType("datetime2");
 
@@ -2794,6 +2868,17 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                     b.HasIndex("Request", "RequestedAtUtc");
 
                     b.ToTable("StreamChannels", (string)null);
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Abandons.Abandon", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Servers.GameServer", "GameServer")
+                        .WithMany()
+                        .HasForeignKey("GameServerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("GameServer");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.BanReports.BanReport", b =>

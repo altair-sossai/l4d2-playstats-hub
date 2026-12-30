@@ -12,6 +12,9 @@
         (AppConsts.AdminBackupUrl, L["Backup"].Value, L["Backup"].Value, "floppy-disk")
     };
 
+    if (modules.IsEnabled(HubModule.Rules))
+        site.Add((AppConsts.RulesAdminUrl, L["Rules"].Value, L["Rules"].Value, "book"));
+
     var servers = new List<(string Url, string Title, string Page, string Icon)>
     {
         (AppConsts.AdminServersUrl, L["Game servers"].Value, L["Game servers"].Value, "hdd")
@@ -33,6 +36,9 @@
 
     if (modules.IsEnabled(HubModule.Ranking))
         moderation.Add((AppConsts.PunishmentsAdminUrl, L["Punishments"].Value, L["Punishments"].Value, "minus-sign"));
+
+    if (modules.IsEnabled(HubModule.Abandons))
+        moderation.Add((AppConsts.AbandonsAdminUrl, L["Match abandons"].Value, L["Match abandons"].Value, "log-out"));
 
     if (modules.IsEnabled(HubModule.SiteChat))
         moderation.Add((AppConsts.SiteChatAdminUrl, L["Site chat"].Value, L["Site chat"].Value, "~/imgs/menu/chat-bans.svg"));

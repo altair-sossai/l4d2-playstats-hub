@@ -134,6 +134,41 @@
           ]
         },
         {
+          "id": "match-substitute",
+          "names": ["!sub", "!substituto"],
+          "who": ["Team players"],
+          "when": ["Match in progress"],
+          "module": "Abandons",
+          "description": "Asks for a substitute: the spectators are told, and the first one to answer `!accept` takes your place.",
+          "notes": [
+            "Keep playing until someone accepts. After the swap you can leave without a ban.",
+            "It is not possible to swap while you control the Tank."
+          ]
+        },
+        {
+          "id": "match-accept",
+          "names": ["!accept", "!aceitar"],
+          "who": ["Spectators"],
+          "when": ["Match in progress"],
+          "module": "Abandons",
+          "description": "Takes the place of the player who asked for a substitute first.",
+          "notes": [
+            "From then on the match counts for you, until the end."
+          ]
+        },
+        {
+          "id": "match-end",
+          "names": ["!endmatch", "!encerrar"],
+          "who": ["Team players"],
+          "when": ["Match in progress"],
+          "module": "Abandons",
+          "description": "Votes to end the match, so that everyone can leave without a ban.",
+          "notes": [
+            "It passes with 60% of the players on the teams, unless the administration chose another number: 5 of 8.",
+            "The map does not change: whoever wants to stay goes on playing, or votes for another campaign."
+          ]
+        },
+        {
           "id": "match-decided",
           "title": "\"Game decided, keep playing?\"",
           "who": ["Losing team"],
@@ -319,7 +354,20 @@
           "id": "rules-afk",
           "title": "AFK in the ready-up",
           "when": ["Automatic"],
-          "description": "A player who is AFK in the ready-up goes to the spectators: after 180 s in a new game, or 360 s in a game in progress. This only happens when someone is waiting for a slot."
+          "description": "In the first map of a new game, a player on a team who gives no sign for 60 s goes to the spectators, and the next one of the queue takes the slot. In the other cases, being AFK in the ready-up counts from the last sign: 180 s in a new game, or 360 s in a game in progress. This only happens when both teams are full and someone is waiting for a slot."
+        },
+        {
+          "id": "rules-abandon",
+          "title": "Leaving a match",
+          "when": ["Automatic"],
+          "module": "Abandons",
+          "description": "Who leaves a match in progress and does not come back in time loses experience and is banned for a while, more each time. The times and the values are on the Rules page."
+        },
+        {
+          "id": "rules-spectator-chat",
+          "title": "Chat of the spectators",
+          "when": ["Automatic"],
+          "description": "While the round is in progress, what a spectator writes in the public chat reaches only the other spectators. In the ready-up and in a pause, everyone reads it."
         },
         {
           "id": "rules-tank-spec",
@@ -492,9 +540,14 @@
         },
         {
           "id": "match-votekick",
-          "title": "Vote kick",
-          "who": ["Everyone"],
-          "description": "The game's vote kick is turned off on this server. If someone is causing trouble, tell the admins: team chat starting with `@`."
+          "names": ["!kickvote", "!expulsar"],
+          "syntax": ["!kickvote [player]"],
+          "who": ["Team players"],
+          "description": "Votes to kick a player. It only starts with both teams complete, and needs Yes from more than half of each team: 3 and 3 in a 4v4. Not voting is not a Yes.",
+          "notes": [
+            "Who is kicked cannot come back for 5 minutes. It is not a ban.",
+            "It also opens from the vote menu of the game. There is none in a championship game."
+          ]
         }
       ]
     },

@@ -5,6 +5,7 @@ using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
+using L4D2PlayStats.Hub.Core.Modules.Abandons.Models;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Notifications.Models;
@@ -34,6 +35,15 @@ public class PunishmentService(HubDbContext dbContext, HubState hubState, IClock
             .GroupBy(p => p.CommunityId)
             .Select(group => new { CommunityId = group.Key, Points = group.Sum(p => p.Points) })
             .ToDictionaryAsync(total => total.CommunityId, total => total.Points, cancellationToken);
+    }
+
+    public Task<List<ChargedAbandon>> ChargedAbandonsAsync(CancellationToken cancellationToken = default)
+    {
+        return dbContext.Punishments
+            .AsNoTracking()
+            .Where(punishment => punishment.Status == PunishmentStatus.Active)
+            .Join(dbContext.Abandons, punishment => punishment.AbandonId, abandon => abandon.Id, (_, abandon) => new ChargedAbandon(abandon.CommunityId, abandon.GameServerId, abandon.LeftAtUtc))
+            .ToListAsync(cancellationToken);
     }
 
     public Task<Page<Punishment>> PageAsync(PunishmentListQuery query, int page, int size, CancellationToken cancellationToken = default)
@@ -69,6 +79,7 @@ public class PunishmentService(HubDbContext dbContext, HubState hubState, IClock
         {
             CommunityId = communityId,
             Status = PunishmentStatus.Active,
+            AbandonId = details.AbandonId,
             CreatedByCommunityId = actor,
             CreatedAtUtc = clock.UtcNow
         };

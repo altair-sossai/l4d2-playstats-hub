@@ -15,5 +15,7 @@ public enum HubModule
     ServerAdministrators,
     StreamChannels,
     Queue,
-    Clips
+    Clips,
+    Abandons,
+    Rules
 }

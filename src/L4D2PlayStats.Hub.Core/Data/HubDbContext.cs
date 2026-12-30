@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Infrastructure;
+using L4D2PlayStats.Hub.Core.Modules.Abandons;
 using L4D2PlayStats.Hub.Core.Modules.Administrators;
 using L4D2PlayStats.Hub.Core.Modules.AntiCheat;
 using L4D2PlayStats.Hub.Core.Modules.Broadcasts;
@@ -69,6 +70,7 @@ public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubS
     public DbSet<QueueGame> QueueGames => Set<QueueGame>();
     public DbSet<Broadcast> Broadcasts => Set<Broadcast>();
     public DbSet<Clip> Clips => Set<Clip>();
+    public DbSet<Abandon> Abandons => Set<Abandon>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {

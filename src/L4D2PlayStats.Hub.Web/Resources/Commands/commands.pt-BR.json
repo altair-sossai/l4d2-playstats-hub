@@ -134,6 +134,41 @@
           ]
         },
         {
+          "id": "match-substitute",
+          "names": ["!sub", "!substituto"],
+          "who": ["Jogadores dos times"],
+          "when": ["Partida em andamento"],
+          "module": "Abandons",
+          "description": "Pede um substituto: os espectadores são avisados, e o primeiro a responder `!accept` entra no seu lugar.",
+          "notes": [
+            "Continue jogando até alguém aceitar. Depois da troca, você pode sair sem ban.",
+            "Não dá para trocar enquanto você controla o Tank."
+          ]
+        },
+        {
+          "id": "match-accept",
+          "names": ["!accept", "!aceitar"],
+          "who": ["Espectadores"],
+          "when": ["Partida em andamento"],
+          "module": "Abandons",
+          "description": "Entra no lugar do jogador que pediu um substituto primeiro.",
+          "notes": [
+            "A partir daí, a partida vale para você, até o fim."
+          ]
+        },
+        {
+          "id": "match-end",
+          "names": ["!endmatch", "!encerrar"],
+          "who": ["Jogadores dos times"],
+          "when": ["Partida em andamento"],
+          "module": "Abandons",
+          "description": "Vota para encerrar a partida, para todos poderem sair sem ban.",
+          "notes": [
+            "Passa com 60% dos jogadores nos times, a não ser que a administração tenha escolhido outro número: 5 de 8.",
+            "O mapa não muda: quem quiser continua jogando, ou vota em outra campanha."
+          ]
+        },
+        {
           "id": "match-decided",
           "title": "\"Jogo decidido, continuar jogando?\"",
           "who": ["Time que está perdendo"],
@@ -319,7 +354,20 @@
           "id": "rules-afk",
           "title": "AFK no ready-up",
           "when": ["Automático"],
-          "description": "Um jogador AFK no ready-up vai para os espectadores: depois de 180 s num jogo novo, ou de 360 s num jogo em andamento. Isso só acontece quando há alguém esperando uma vaga."
+          "description": "No primeiro mapa de um jogo novo, o jogador de um time que não der sinal por 60 s vai para os espectadores, e o próximo da fila entra no lugar. Nos outros casos, o AFK no ready-up conta desde o último sinal: 180 s num jogo novo, ou 360 s num jogo em andamento. Isso só acontece com os dois times completos e alguém esperando uma vaga."
+        },
+        {
+          "id": "rules-abandon",
+          "title": "Sair de uma partida",
+          "when": ["Automático"],
+          "module": "Abandons",
+          "description": "Quem sai de uma partida em andamento e não volta a tempo perde experiência e fica banido por um tempo, maior a cada vez. Os tempos e os valores estão na página Regras."
+        },
+        {
+          "id": "rules-spectator-chat",
+          "title": "Chat dos espectadores",
+          "when": ["Automático"],
+          "description": "Com a rodada em andamento, o que um espectador escreve no chat público chega só aos outros espectadores. No ready-up e no pause, todos leem."
         },
         {
           "id": "rules-tank-spec",
@@ -492,9 +540,14 @@
         },
         {
           "id": "match-votekick",
-          "title": "Votação para expulsar",
-          "who": ["Todos"],
-          "description": "A votação de expulsão do jogo está desligada neste servidor. Se alguém estiver atrapalhando, avise os admins: chat do time começando com `@`."
+          "names": ["!kickvote", "!expulsar"],
+          "syntax": ["!kickvote [jogador]"],
+          "who": ["Jogadores dos times"],
+          "description": "Vota para expulsar um jogador. Só começa com os dois times completos, e precisa do Sim de mais da metade de cada time: 3 e 3 num 4x4. Não votar não conta como Sim.",
+          "notes": [
+            "O expulso não consegue voltar por 5 minutos. Não é um ban.",
+            "Também abre pelo menu de votação do jogo. Não existe em jogo de campeonato."
+          ]
         }
       ]
     },

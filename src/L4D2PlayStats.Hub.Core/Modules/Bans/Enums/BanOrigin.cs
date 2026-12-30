@@ -18,5 +18,8 @@ public enum BanOrigin
     GameServer,
 
     /// <summary>Imported from a ban list of a game server.</summary>
-    Import
+    Import,
+
+    /// <summary>Added by the rule for the players who abandon a match, without anyone deciding it.</summary>
+    AbandonRule
 }

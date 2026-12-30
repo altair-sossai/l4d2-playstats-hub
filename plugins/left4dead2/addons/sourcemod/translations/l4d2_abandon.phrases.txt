@@ -1,0 +1,121 @@
+"Phrases"
+{
+    "Tag"
+    {
+        "en"    "Abandon"
+    }
+    "MatchStarted"
+    {
+        "en"    "The match counts now: leaving without coming back takes XP and bans. Need to go? {olive}!sub{default} asks for a substitute, {olive}!endmatch{default} votes to end the match."
+    }
+    "PlayerQuit"
+    {
+        "#format"    "{1:s},{2:d}"
+        "en"         "{blue}{1}{default} left the match and has {olive}{2} min{default} to come back."
+    }
+    "PlayerLostConnection"
+    {
+        "#format"    "{1:s},{2:d}"
+        "en"         "{blue}{1}{default} lost the connection and has {olive}{2} min{default} to come back."
+    }
+    "ReturnToTheTeam"
+    {
+        "#format"    "{1:d}"
+        "en"         "Your team is waiting for you: go back to it within {olive}{1} min{default} or it counts as an abandon."
+    }
+    "WelcomeBack"
+    {
+        "en"    "You came back in time: it does not count as an abandon."
+    }
+    "NoMatch"
+    {
+        "en"    "No match is counting for you now: you can leave."
+    }
+    "WaitToAskAgain"
+    {
+        "en"    "You already asked for a substitute. Wait a little to ask again."
+    }
+    "SubstituteWanted"
+    {
+        "#format"    "{1:N}"
+        "en"         "{blue}{1}{default} needs a substitute. Spectators: write {olive}!accept{default} to play in their place."
+    }
+    "NobodyToSubstitute"
+    {
+        "en"    "There is no spectator now. Your request stays open: keep playing until someone accepts it."
+    }
+    "OnlySpectatorsAccept"
+    {
+        "en"    "Only a spectator can take someone's place."
+    }
+    "NoRequest"
+    {
+        "en"    "Nobody is asking for a substitute."
+    }
+    "InvalidLerp"
+    {
+        "#format"    "{1:.1f},{2:.1f},{3:.1f}"
+        "en"         "Your lerp ({1}) must be between {2} and {3} to play."
+    }
+    "WaitForTheTank"
+    {
+        "#format"    "{1:N}"
+        "en"         "{blue}{1}{default} is playing as the Tank. Try again when it is over."
+    }
+    "SubstituteFailed"
+    {
+        "en"    "The substitute could not join. Stay in the match, your place is still yours."
+    }
+    "SubstituteEntered"
+    {
+        "#format"    "{1:N},{2:N}"
+        "en"         "{blue}{1}{default} took the place of {blue}{2}{default}, who can leave now."
+    }
+    "OnlyPlayersVote"
+    {
+        "en"    "Only who is playing can vote to end the match."
+    }
+    "AlreadyVoted"
+    {
+        "#format"    "{1:d},{2:d}"
+        "en"         "You already voted to end the match ({1}/{2})."
+    }
+    "EndMatchVote"
+    {
+        "#format"    "{1:N},{2:d},{3:d}"
+        "en"         "{blue}{1}{default} wants to end the match ({olive}{2}/{3}{default}). Agree? Write {olive}!endmatch{default}."
+    }
+    "MatchEnded"
+    {
+        "en"    "The players ended the match: everyone can leave."
+    }
+    "PlayerBanned"
+    {
+        "#format"    "{1:s},{2:d},{3:s}"
+        "en"         "{blue}{1}{default} abandoned the match: {olive}-{2} XP{default} and banned for {olive}{3}{default}."
+    }
+    "PlayerPunished"
+    {
+        "#format"    "{1:s},{2:d}"
+        "en"         "{blue}{1}{default} abandoned the match: {olive}-{2} XP{default}."
+    }
+    "KickReason"
+    {
+        "#format"    "{1:d},{2:s}"
+        "en"         "You abandoned the match: -{1} XP and banned for {2}"
+    }
+    "OneDay"
+    {
+        "en"    "1 day"
+    }
+    "Days"
+    {
+        "#format"    "{1:d}"
+        "en"         "{1} days"
+    }
+    "Hours"
+    {
+        "#format"    "{1:d}"
+        "en"         "{1} h"
+    }
+}

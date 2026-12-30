@@ -1,6 +1,7 @@
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Infrastructure;
 using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
+using L4D2PlayStats.Hub.Core.Modules.Abandons.Models;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
 using L4D2PlayStats.Hub.Core.Modules.Matches.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Patents.Services.Contracts;
@@ -87,7 +88,17 @@ public class RankingService(
             .AsSplitQuery()
             .ToListAsync(cancellationToken);
 
-        return [.. matches.Select(m => new RankingMatch(m.Id, m.Campaign, m.Players))];
+        var abandons = await punishmentService.ChargedAbandonsAsync(cancellationToken);
+
+        return [.. matches.Select(m => new RankingMatch(m.Id, m.Campaign, m.Players)
+        {
+            ChargedAbandons = abandons.Where(abandon => IsFrom(abandon, m)).Select(abandon => abandon.CommunityId).ToHashSet()
+        })];
+    }
+
+    private static bool IsFrom(ChargedAbandon abandon, Match match)
+    {
+        return abandon.GameServerId == match.GameServerId && abandon.LeftAtUtc >= match.StartedAtUtc && abandon.LeftAtUtc <= match.EndedAtUtc;
     }
 
     private async Task<IReadOnlyList<RankingPlayer>> CalculateAsync(List<RankingMatch> matches, IReadOnlyDictionary<long, int> punishments, CancellationToken cancellationToken)
