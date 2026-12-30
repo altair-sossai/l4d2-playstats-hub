@@ -277,14 +277,22 @@ public void OnRoundIsLive()
         g_bReleased = false;
     }
 
-    if (g_bReleased || !AreTeamsFull())
+    if (g_bReleased)
         return;
+
+    if (!AreTeamsFull())
+    {
+        LogMessage("The teams are not complete: nobody new counts in the match");
+        return;
+    }
 
     for (int client = 1; client <= MaxClients; client++)
     {
         if (IsPlayerClient(client) && IsPlaying(GetClientTeam(client)))
             Bind(client);
     }
+
+    LogMessage("The match is live and follows %d players", g_aParticipants.Length);
 
     if (newMatch && g_bApplies)
         CPrintToChatAll(ABANDON_TAG, "MatchStarted");
@@ -364,6 +372,9 @@ void EndMatch(bool played)
         player.matchOver = true;
         expected.PushArray(player);
     }
+
+    if (g_bMatch)
+        LogMessage("The match is over (%s): %d players still have to come back", played ? "played to the end" : "ended before", expected.Length);
 
     delete g_aParticipants;
     g_aParticipants = expected;
@@ -749,7 +760,7 @@ void FollowAbsence(int index, Participant player)
     g_aParticipants.SetArray(index, player);
 
     if (player.excused)
-        LogMessage("%s (%s) did not come back in time, but is excused", player.name, player.steamId);
+        LogMessage("%s (%s) did not come back in time, but is excused (%s, server full for %d of %d seconds)", player.name, player.steamId, player.leftShort ? "left with a player missing" : "left with the teams complete", player.secondsFull, player.secondsOut);
     else
         PushReport(player);
 }

@@ -330,6 +330,7 @@ Action FillAfkSlot_Timer(Handle timer)
         if (!IsSurvivorOrInfected(GetClientTeam(client)))
             continue;
 
+        LogMessage("%L took the slot of who was away", client);
         CPrintToChatAll(SLOT_TAG, "SlotFilled", client);
         return Plugin_Stop;
     }
