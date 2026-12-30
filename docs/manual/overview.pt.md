@@ -26,7 +26,7 @@ O menu no topo de cada página leva aos recursos. Um recurso que o administrador
 |---|---|---|
 | Ranking | Os 100 melhores jogadores da temporada atual. | [Ranking](ranking.pt.md) |
 | Comunidade | O ranking votado pelos jogadores. | [Ranking da comunidade](community-ranking.pt.md) |
-| Últimos jogos | Todas as partidas, das mais recentes para as mais antigas. | [Partidas](matches.pt.md) |
+| Jogos | Todas as partidas, das mais recentes para as mais antigas. | [Partidas](matches.pt.md) |
 | Campeonatos | Os campeonatos em andamento e os encerrados. | [Campeonatos](championships.pt.md) |
 | Servidor | A partida em andamento nos seus servidores de jogo. | [Servidor ao vivo](live-server.pt.md) |
 | Skins | A loja de skins de armas. | [Loja de skins de armas](skin-shop.pt.md) |

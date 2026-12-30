@@ -26,7 +26,7 @@ El menú de arriba de cada página lleva a las funciones. Una función que el ad
 |---|---|---|
 | Ranking | Los 100 mejores jugadores de la temporada actual. | [Ranking](ranking.es.md) |
 | Comunidad | El ranking votado por los jugadores. | [Ranking de la comunidad](community-ranking.es.md) |
-| Últimas partidas | Todas las partidas, de la más reciente a la más antigua. | [Partidas](matches.es.md) |
+| Juegos | Todas las partidas, de la más reciente a la más antigua. | [Partidas](matches.es.md) |
 | Campeonatos | Los campeonatos en curso y los terminados. | [Campeonatos](championships.es.md) |
 | Servidor | La partida en curso en tus servidores de juego. | [Servidor en vivo](live-server.es.md) |
 | Skins | La tienda de skins de armas. | [Tienda de skins de armas](skin-shop.es.md) |
