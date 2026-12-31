@@ -13,7 +13,8 @@
 #define STATISTICS_FILE_PATTERN "^\\w{4}-\\w{2}-\\w{2}_\\w{2}-\\w{2}_\\d{4}.*\\.txt$"
 #define STATISTICS_FILE_NAME_LENGTH 128
 #define STATISTICS_MAX_FILE_SIZE 1048576
-#define STATISTICS_SYNC_DELAY 10.0
+#define STATISTICS_ROUND_START_DELAY 10.0
+#define STATISTICS_ROUND_END_DELAY 2.0
 #define STATISTICS_UPLOAD_TIMEOUT 60
 #define STATISTICS_SYNC_TIMEOUT 600
 #define STATISTICS_RESEND_UNCHANGED_AFTER 1800
@@ -32,7 +33,7 @@ public Plugin myinfo =
     name        = "L4D2 - Player Statistics Sync",
     author      = "Altair Sossai",
     description = "Connects the game server to L4D2 PlayStats Hub and uploads the statistics files written by l4d2_playstats",
-    version     = "2.0.4",
+    version     = "2.0.5",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -67,6 +68,7 @@ public void OnPluginStart()
     RegAdminCmd(TEST_COMMAND, Command_Test, ADMFLAG_ROOT, "Checks the connection with the L4D2 PlayStats Hub site");
 
     HookEvent("round_start", Event_RoundStart, EventHookMode_PostNoCopy);
+    HookEvent("round_end", Event_RoundEnd, EventHookMode_PostNoCopy);
 
     CreateTimer(PLAYSTATS_HUB_HEARTBEAT_INTERVAL, Timer_Heartbeat, _, TIMER_REPEAT);
 }
@@ -367,12 +369,24 @@ void DescribePlugins(char[] plugins, int maxlength)
 
 void Event_RoundStart(Event event, const char[] name, bool dontBroadcast)
 {
+    ScheduleSync(STATISTICS_ROUND_START_DELAY);
+}
+
+// l4d2_playstats writes the second half one second after round_end, and in a finale the players leave soon after it,
+// so the next round start may only come hours later.
+void Event_RoundEnd(Event event, const char[] name, bool dontBroadcast)
+{
+    ScheduleSync(STATISTICS_ROUND_END_DELAY);
+}
+
+void ScheduleSync(float delay)
+{
     if (g_bSyncScheduled)
         return;
 
     g_bSyncScheduled = true;
 
-    CreateTimer(STATISTICS_SYNC_DELAY, Timer_Sync);
+    CreateTimer(delay, Timer_Sync);
 }
 
 Action Timer_Sync(Handle timer)
@@ -727,9 +741,9 @@ void OnUploadAnswered(HTTPResponse response, DataPack pack, const char[] error)
     g_bUploadFailing = true;
 
     if (response.Status == HTTPStatus_Invalid)
-        LogError("Could not send %s: %s. The files stay on the server and are tried again at the next round start; this is logged once until a file is sent.", fileName, error);
+        LogError("Could not send %s: %s. The files stay on the server and are tried again when the next round starts or ends; this is logged once until a file is sent.", fileName, error);
     else
-        LogError("Could not send %s (HTTP %d). The files stay on the server and are tried again at the next round start; this is logged once until a file is sent.", fileName, response.Status);
+        LogError("Could not send %s (HTTP %d). The files stay on the server and are tried again when the next round starts or ends; this is logged once until a file is sent.", fileName, response.Status);
 }
 
 bool MustBeDeleted(HTTPResponse response)

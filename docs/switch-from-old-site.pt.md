@@ -281,7 +281,7 @@ A pasta [deploy/nginx](../deploy/nginx) espelha o `/etc/nginx` da VPS do l4d2.co
 |---|---|
 | `conf.d/websocket-upgrade.conf` | O `map` do `$connection_upgrade`, para o WebSocket da página ao vivo. |
 | `conf.d/rate-limit.conf` | Os limites de pedidos por endereço IP. |
-| `conf.d/crawlers.conf` | O robô da Meta, `meta-externalagent`, recusado com 403 nos endereços que o `robots.txt` pede para robôs não abrirem. |
+| `conf.d/crawlers.conf` | Os robôs da Meta, `meta-externalagent` e `meta-webindexer`, recusados com 403 nos endereços que o `robots.txt` pede para robôs não abrirem. |
 | `conf.d/anubis.conf` | Para onde vai cada comparação de jogadores: para o site quando é aberta a partir de uma página dele, para o Anubis quando não é. |
 | `sites-available/l4d2.com.br` | O site: o certificado do Certbot, o proxy para a porta `5000`, o limite de 32 MB para envios, igual ao do maior formulário do site, os endereços inválidos respondidos com 404, também o de uma partida com um Steam ID no lugar do mapa, os links de troca de tema atendidos só quando são abertos a partir do site, o ícone não enviado às comparações de jogadores, onde cada limite se aplica, o host do site enviado em `X-Forwarded-Host` no lugar do que o visitante manda e a versão do nginx escondida das respostas. |
 | `sites-available/unsafe.l4d2.com.br` | O mesmo site por HTTP simples, para o navegador do jogo, com os mesmos limites, endereços inválidos e cabeçalhos do `l4d2.com.br` e sem certificado. |
