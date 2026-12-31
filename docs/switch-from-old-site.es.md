@@ -281,7 +281,7 @@ La carpeta [deploy/nginx](../deploy/nginx) refleja el `/etc/nginx` del VPS de l4
 |---|---|
 | `conf.d/websocket-upgrade.conf` | El `map` de `$connection_upgrade`, para el WebSocket de la página en vivo. |
 | `conf.d/rate-limit.conf` | Los límites de solicitudes por dirección IP. |
-| `conf.d/crawlers.conf` | El robot de Meta, `meta-externalagent`, rechazado con 403 en las direcciones que `robots.txt` pide a los robots no abrir. |
+| `conf.d/crawlers.conf` | Los robots de Meta, `meta-externalagent` y `meta-webindexer`, rechazados con 403 en las direcciones que `robots.txt` pide a los robots no abrir. |
 | `conf.d/anubis.conf` | A dónde va cada comparación de jugadores: al sitio cuando se abre desde una de sus páginas, a Anubis cuando no. |
 | `sites-available/l4d2.com.br` | El sitio: el certificado de Certbot, el proxy al puerto `5000`, el límite de 32 MB para los envíos, igual al del formulario más grande del sitio, las direcciones inválidas respondidas con 404, también la de una partida con un Steam ID en lugar del mapa, los enlaces que cambian el tema atendidos solo cuando se abren desde el sitio, el icono no enviado a las comparaciones de jugadores, dónde se aplica cada límite, el host del sitio enviado en `X-Forwarded-Host` en lugar del que manda el visitante y la versión de nginx oculta en las respuestas. |
 | `sites-available/unsafe.l4d2.com.br` | El mismo sitio por HTTP simple, para el navegador del juego, con los mismos límites, direcciones inválidas y cabeceras que `l4d2.com.br` y sin certificado. |
