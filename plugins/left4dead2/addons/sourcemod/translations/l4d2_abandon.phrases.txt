@@ -6,47 +6,43 @@
     }
     "MatchStarted"
     {
-        "en"    "The match counts now: leaving without coming back takes XP and bans. Need to go? {olive}!sub{default} asks for a substitute, {olive}!endmatch{default} votes to end the match."
+        "en"    "Leaving without coming back gets a ban. Need to go? {olive}!sub{default}"
     }
     "PlayerQuit"
     {
         "#format"    "{1:s},{2:d}"
-        "en"         "{blue}{1}{default} left the match and has {olive}{2} min{default} to come back."
+        "en"         "{blue}{1}{default} left: {olive}{2} min{default} to come back."
     }
     "PlayerLostConnection"
     {
         "#format"    "{1:s},{2:d}"
-        "en"         "{blue}{1}{default} lost the connection and has {olive}{2} min{default} to come back."
+        "en"         "{blue}{1}{default} lost the connection: {olive}{2} min{default} to come back."
     }
     "ReturnToTheTeam"
     {
         "#format"    "{1:d}"
-        "en"         "Your team is waiting for you: go back to it within {olive}{1} min{default} or it counts as an abandon."
-    }
-    "WelcomeBack"
-    {
-        "en"    "You came back in time: it does not count as an abandon."
+        "en"         "Go back to your team within {olive}{1} min{default} or you get a ban."
     }
     "NoMatch"
     {
-        "en"    "No match is counting for you now: you can leave."
+        "en"    "You can leave: no match is counting for you."
     }
     "WaitToAskAgain"
     {
-        "en"    "You already asked for a substitute. Wait a little to ask again."
+        "en"    "You already asked. Wait a little."
     }
     "SubstituteWanted"
     {
         "#format"    "{1:N}"
-        "en"         "{blue}{1}{default} needs a substitute. Spectators: write {olive}!accept{default} to play in their place."
+        "en"         "{blue}{1}{default} needs a substitute: {olive}!accept{default} to play."
     }
     "NobodyToSubstitute"
     {
-        "en"    "There is no spectator now. Your request stays open: keep playing until someone accepts it."
+        "en"    "No spectators now. Keep playing: the request stays open."
     }
     "OnlySpectatorsAccept"
     {
-        "en"    "Only a spectator can take someone's place."
+        "en"    "Only spectators can accept."
     }
     "NoRequest"
     {
@@ -60,44 +56,44 @@
     "WaitForTheTank"
     {
         "#format"    "{1:N}"
-        "en"         "{blue}{1}{default} is playing as the Tank. Try again when it is over."
+        "en"         "{blue}{1}{default} is the Tank. Try again after it."
     }
     "SubstituteFailed"
     {
-        "en"    "The substitute could not join. Stay in the match, your place is still yours."
+        "en"    "The substitute could not join. Stay in the match."
     }
     "SubstituteEntered"
     {
         "#format"    "{1:N},{2:N}"
-        "en"         "{blue}{1}{default} took the place of {blue}{2}{default}, who can leave now."
+        "en"         "{blue}{1}{default} took the place of {blue}{2}{default}."
     }
     "OnlyPlayersVote"
     {
-        "en"    "Only who is playing can vote to end the match."
+        "en"    "Only players on a team can vote."
     }
     "AlreadyVoted"
     {
         "#format"    "{1:d},{2:d}"
-        "en"         "You already voted to end the match ({1}/{2})."
+        "en"         "You already voted ({1}/{2})."
     }
     "EndMatchVote"
     {
         "#format"    "{1:N},{2:d},{3:d}"
-        "en"         "{blue}{1}{default} wants to end the match ({olive}{2}/{3}{default}). Agree? Write {olive}!endmatch{default}."
+        "en"         "{blue}{1}{default} wants to end the match ({olive}{2}/{3}{default}): {olive}!endmatch{default}"
     }
     "MatchEnded"
     {
-        "en"    "The players ended the match: everyone can leave."
+        "en"    "Match ended: everyone can leave."
     }
     "PlayerBanned"
     {
         "#format"    "{1:s},{2:d},{3:s}"
-        "en"         "{blue}{1}{default} abandoned the match: {olive}-{2} XP{default} and banned for {olive}{3}{default}."
+        "en"         "{blue}{1}{default} abandoned: {olive}-{2} XP{default} and banned for {olive}{3}{default}."
     }
     "PlayerPunished"
     {
         "#format"    "{1:s},{2:d}"
-        "en"         "{blue}{1}{default} abandoned the match: {olive}-{2} XP{default}."
+        "en"         "{blue}{1}{default} abandoned: {olive}-{2} XP{default}."
     }
     "KickReason"
     {

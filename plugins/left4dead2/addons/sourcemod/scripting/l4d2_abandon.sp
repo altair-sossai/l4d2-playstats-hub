@@ -36,6 +36,7 @@
 #define SECONDS_PLAYING_TO_RETURN 3
 #define SECONDS_TO_JOIN_A_TEAM 120
 #define SECONDS_OF_A_REMINDER 60
+#define SECONDS_BETWEEN_SUBSTITUTE_REMINDERS 180
 #define SECONDS_BETWEEN_REQUESTS 30
 #define SECONDS_OF_A_COLLECTIVE_EXIT 60
 #define SECONDS_BEFORE_THE_END 30
@@ -127,7 +128,7 @@ public Plugin myinfo =
     name        = "L4D2 - Abandon",
     author      = "Altair Sossai",
     description = "Tells L4D2 PlayStats Hub who left a match and did not come back in time, and lets the players ask for a substitute or end the match",
-    version     = "1.0.0",
+    version     = "1.0.1",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -794,12 +795,7 @@ Action Slot_Callback(int client, const char[] command, int args)
 
 void Return(int index, Participant player)
 {
-    int client = FindClient(player.steamId);
-
     LogMessage("%s (%s) came back to the match", player.name, player.steamId);
-
-    if (g_bApplies)
-        CPrintToChat(client, ABANDON_TAG, "WelcomeBack");
 
     player.kind = Absence_None;
     player.leftServer = false;
@@ -895,7 +891,7 @@ Action SubstituteCmd(int client, int args)
     if (g_aRequests.FindValue(userId) == NOT_FOUND)
         g_aRequests.Push(userId);
 
-    g_iNextReminder = now + SECONDS_OF_A_REMINDER;
+    g_iNextReminder = now + SECONDS_BETWEEN_SUBSTITUTE_REMINDERS;
 
     CPrintToChatAll(ABANDON_TAG, "SubstituteWanted", client);
 
@@ -1016,7 +1012,7 @@ void RemindSpectators()
     if (now < g_iNextReminder || g_aRequests.Length == 0)
         return;
 
-    g_iNextReminder = now + SECONDS_OF_A_REMINDER;
+    g_iNextReminder = now + SECONDS_BETWEEN_SUBSTITUTE_REMINDERS;
 
     int leaving = NextRequest();
     if (leaving == NOT_FOUND)

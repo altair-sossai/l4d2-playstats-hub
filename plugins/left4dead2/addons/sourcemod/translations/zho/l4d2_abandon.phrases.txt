@@ -6,43 +6,39 @@
     }
     "MatchStarted"
     {
-        "zho"    "比賽正式開始：離開且不返回會扣除經驗並被封禁。需要離開？輸入 {olive}!sub{default} 請求替補，{olive}!endmatch{default} 投票結束比賽。"
+        "zho"    "離開不返回會被封禁。需要離開？{olive}!sub{default}"
     }
     "PlayerQuit"
     {
-        "zho"    "{blue}{1}{default} 離開了比賽，需在 {olive}{2} 分鐘{default}內返回。"
+        "zho"    "{blue}{1}{default} 離開了：{olive}{2} 分鐘{default}內可返回。"
     }
     "PlayerLostConnection"
     {
-        "zho"    "{blue}{1}{default} 斷線了，需在 {olive}{2} 分鐘{default}內返回。"
+        "zho"    "{blue}{1}{default} 斷線了：{olive}{2} 分鐘{default}內可返回。"
     }
     "ReturnToTheTeam"
     {
-        "zho"    "隊友在等你：請在 {olive}{1} 分鐘{default}內回到隊伍，否則視為棄賽。"
-    }
-    "WelcomeBack"
-    {
-        "zho"    "你及時返回了：不計為棄賽。"
+        "zho"    "請在 {olive}{1} 分鐘{default}內回到隊伍，否則會被封禁。"
     }
     "NoMatch"
     {
-        "zho"    "目前沒有計入你的比賽：你可以離開。"
+        "zho"    "你可以離開：沒有計入你的比賽。"
     }
     "WaitToAskAgain"
     {
-        "zho"    "你已經請求過替補，請稍後再試。"
+        "zho"    "你已經請求過，請稍候。"
     }
     "SubstituteWanted"
     {
-        "zho"    "{blue}{1}{default} 需要替補。旁觀者請輸入 {olive}!accept{default} 頂替上場。"
+        "zho"    "{blue}{1}{default} 需要替補：輸入 {olive}!accept{default} 上場。"
     }
     "NobodyToSubstitute"
     {
-        "zho"    "目前沒有旁觀者。你的請求仍然有效：請繼續比賽直到有人接受。"
+        "zho"    "目前沒有旁觀者。請繼續比賽，請求仍然有效。"
     }
     "OnlySpectatorsAccept"
     {
-        "zho"    "只有旁觀者可以頂替。"
+        "zho"    "只有旁觀者可以接受。"
     }
     "NoRequest"
     {
@@ -58,27 +54,27 @@
     }
     "SubstituteFailed"
     {
-        "zho"    "替補未能加入。請留在比賽中，位置仍是你的。"
+        "zho"    "替補未能加入。請留在比賽中。"
     }
     "SubstituteEntered"
     {
-        "zho"    "{blue}{1}{default} 頂替了 {blue}{2}{default}，後者現在可以離開。"
+        "zho"    "{blue}{1}{default} 頂替了 {blue}{2}{default}。"
     }
     "OnlyPlayersVote"
     {
-        "zho"    "只有場上玩家可以投票結束比賽。"
+        "zho"    "只有場上玩家可以投票。"
     }
     "AlreadyVoted"
     {
-        "zho"    "你已投票結束比賽（{1}/{2}）。"
+        "zho"    "你已投票（{1}/{2}）。"
     }
     "EndMatchVote"
     {
-        "zho"    "{blue}{1}{default} 想結束比賽（{olive}{2}/{3}{default}）。同意請輸入 {olive}!endmatch{default}。"
+        "zho"    "{blue}{1}{default} 想結束比賽（{olive}{2}/{3}{default}）：{olive}!endmatch{default}"
     }
     "MatchEnded"
     {
-        "zho"    "玩家已投票結束比賽：所有人都可以離開。"
+        "zho"    "比賽已結束：所有人都可以離開。"
     }
     "PlayerBanned"
     {

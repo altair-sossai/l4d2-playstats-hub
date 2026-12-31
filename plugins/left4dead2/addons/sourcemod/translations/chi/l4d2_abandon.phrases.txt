@@ -6,43 +6,39 @@
     }
     "MatchStarted"
     {
-        "chi"    "比赛正式开始：离开且不返回会扣除经验并被封禁。需要离开？输入 {olive}!sub{default} 请求替补，{olive}!endmatch{default} 投票结束比赛。"
+        "chi"    "离开不返回会被封禁。需要离开？{olive}!sub{default}"
     }
     "PlayerQuit"
     {
-        "chi"    "{blue}{1}{default} 离开了比赛，需在 {olive}{2} 分钟{default}内返回。"
+        "chi"    "{blue}{1}{default} 离开了：{olive}{2} 分钟{default}内可返回。"
     }
     "PlayerLostConnection"
     {
-        "chi"    "{blue}{1}{default} 掉线了，需在 {olive}{2} 分钟{default}内返回。"
+        "chi"    "{blue}{1}{default} 掉线了：{olive}{2} 分钟{default}内可返回。"
     }
     "ReturnToTheTeam"
     {
-        "chi"    "队友在等你：请在 {olive}{1} 分钟{default}内回到队伍，否则视为弃赛。"
-    }
-    "WelcomeBack"
-    {
-        "chi"    "你及时返回了：不计为弃赛。"
+        "chi"    "请在 {olive}{1} 分钟{default}内回到队伍，否则会被封禁。"
     }
     "NoMatch"
     {
-        "chi"    "目前没有计入你的比赛：你可以离开。"
+        "chi"    "你可以离开：没有计入你的比赛。"
     }
     "WaitToAskAgain"
     {
-        "chi"    "你已经请求过替补，请稍后再试。"
+        "chi"    "你已经请求过，请稍候。"
     }
     "SubstituteWanted"
     {
-        "chi"    "{blue}{1}{default} 需要替补。旁观者请输入 {olive}!accept{default} 顶替上场。"
+        "chi"    "{blue}{1}{default} 需要替补：输入 {olive}!accept{default} 上场。"
     }
     "NobodyToSubstitute"
     {
-        "chi"    "目前没有旁观者。你的请求仍然有效：请继续比赛直到有人接受。"
+        "chi"    "目前没有旁观者。请继续比赛，请求仍然有效。"
     }
     "OnlySpectatorsAccept"
     {
-        "chi"    "只有旁观者可以顶替。"
+        "chi"    "只有旁观者可以接受。"
     }
     "NoRequest"
     {
@@ -58,27 +54,27 @@
     }
     "SubstituteFailed"
     {
-        "chi"    "替补未能加入。请留在比赛中，位置仍是你的。"
+        "chi"    "替补未能加入。请留在比赛中。"
     }
     "SubstituteEntered"
     {
-        "chi"    "{blue}{1}{default} 顶替了 {blue}{2}{default}，后者现在可以离开。"
+        "chi"    "{blue}{1}{default} 顶替了 {blue}{2}{default}。"
     }
     "OnlyPlayersVote"
     {
-        "chi"    "只有场上玩家可以投票结束比赛。"
+        "chi"    "只有场上玩家可以投票。"
     }
     "AlreadyVoted"
     {
-        "chi"    "你已投票结束比赛（{1}/{2}）。"
+        "chi"    "你已投票（{1}/{2}）。"
     }
     "EndMatchVote"
     {
-        "chi"    "{blue}{1}{default} 想结束比赛（{olive}{2}/{3}{default}）。同意请输入 {olive}!endmatch{default}。"
+        "chi"    "{blue}{1}{default} 想结束比赛（{olive}{2}/{3}{default}）：{olive}!endmatch{default}"
     }
     "MatchEnded"
     {
-        "chi"    "玩家已投票结束比赛：所有人都可以离开。"
+        "chi"    "比赛已结束：所有人都可以离开。"
     }
     "PlayerBanned"
     {
