@@ -36,6 +36,7 @@ A regra começa quando o primeiro mapa entra em jogo com os dois times completos
 | O servidor ficou cheio na maior parte do tempo, ou caiu | Não é abandono |
 | A maioria dos jogadores saiu de uma vez, ou três ou mais perderam a conexão ao mesmo tempo | Não é abandono |
 | A partida foi jogada até o fim, teve a desistência de um time ou foi encerrada por voto | Todos podem sair |
+| O mapa antes do finale terminou, numa campanha de cinco mapas ou mais, e o finale ainda não começou | Todos podem sair, até ele entrar em jogo |
 | Já tinha saído quando a partida acabou por desistência ou votação | Ainda precisa voltar ao servidor no prazo |
 
 Voltar para um time que já está completo também conta como voltar: o jogador ficou sem lugar, e está livre. Quem reconecta tem ao menos 2 minutos para entrar num time.

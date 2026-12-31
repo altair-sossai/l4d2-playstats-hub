@@ -41,6 +41,7 @@
 #define SECONDS_OF_A_COLLECTIVE_EXIT 60
 #define SECONDS_BEFORE_THE_END 30
 #define LOST_CONNECTIONS_OF_A_FAILURE 3
+#define MAPS_OF_A_CAMPAIGN_WITH_OPTIONAL_FINALE 5
 
 #define ABANDON_TAG "{orange}[%t]{default} %t", "Tag"
 
@@ -128,7 +129,7 @@ public Plugin myinfo =
     name        = "L4D2 - Abandon",
     author      = "Altair Sossai",
     description = "Tells L4D2 PlayStats Hub who left a match and did not come back in time, and lets the players ask for a substitute or end the match",
-    version     = "1.0.1",
+    version     = "1.0.2",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -308,11 +309,28 @@ public void OnMixStarted()
 
 public void L4D2_OnEndVersusModeRound_Post()
 {
-    if (!GameRules_GetProp("m_bInSecondHalfOfRound") || !L4D_IsMissionFinalMap())
+    if (!GameRules_GetProp("m_bInSecondHalfOfRound"))
         return;
 
-    EndMatch(true);
-    g_bReleased = true;
+    if (L4D_IsMissionFinalMap())
+    {
+        EndMatch(true);
+        g_bReleased = true;
+    }
+    else if (IsFinaleOptional())
+    {
+        LogMessage("The finale comes next and is optional: nobody has to stay until it goes live");
+        EndMatch(false);
+    }
+}
+
+// The players almost never play the finale of a campaign with five maps: they vote for another
+// campaign instead. When they do play it, the match counts again as soon as it goes live
+bool IsFinaleOptional()
+{
+    int maps = L4D_GetMaxChapters();
+
+    return maps >= MAPS_OF_A_CAMPAIGN_WITH_OPTIONAL_FINALE && L4D_GetCurrentChapter() == maps - 1;
 }
 
 public void L4D2EarlyVictory_OnMatchDecided(bool surrendered)
