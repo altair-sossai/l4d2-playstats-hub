@@ -6,43 +6,39 @@
     }
     "MatchStarted"
     {
-        "es"    "La partida ya cuenta: salir y no volver quita XP y da ban. ¿Necesitas irte? {olive}!sub{default} pide un sustituto, {olive}!endmatch{default} vota para terminar la partida."
+        "es"    "Salir y no volver da ban. ¿Necesitas irte? {olive}!sub{default}"
     }
     "PlayerQuit"
     {
-        "es"    "{blue}{1}{default} salió de la partida y tiene {olive}{2} min{default} para volver."
+        "es"    "{blue}{1}{default} salió: {olive}{2} min{default} para volver."
     }
     "PlayerLostConnection"
     {
-        "es"    "{blue}{1}{default} perdió la conexión y tiene {olive}{2} min{default} para volver."
+        "es"    "{blue}{1}{default} se cayó: {olive}{2} min{default} para volver."
     }
     "ReturnToTheTeam"
     {
-        "es"    "Tu equipo te espera: vuelve en hasta {olive}{1} min{default} o cuenta como abandono."
-    }
-    "WelcomeBack"
-    {
-        "es"    "Volviste a tiempo: no cuenta como abandono."
+        "es"    "Vuelve a tu equipo en {olive}{1} min{default} o recibes un ban."
     }
     "NoMatch"
     {
-        "es"    "Ninguna partida cuenta para ti ahora: puedes salir."
+        "es"    "Puedes salir: ninguna partida cuenta para ti."
     }
     "WaitToAskAgain"
     {
-        "es"    "Ya pediste un sustituto. Espera un poco para pedirlo de nuevo."
+        "es"    "Ya lo pediste. Espera un poco."
     }
     "SubstituteWanted"
     {
-        "es"    "{blue}{1}{default} necesita un sustituto. Espectadores: escriban {olive}!accept{default} para jugar en su lugar."
+        "es"    "{blue}{1}{default} necesita un sustituto: {olive}!accept{default} para jugar."
     }
     "NobodyToSubstitute"
     {
-        "es"    "No hay espectadores ahora. Tu pedido sigue abierto: sigue jugando hasta que alguien acepte."
+        "es"    "Sin espectadores ahora. Sigue jugando: el pedido queda abierto."
     }
     "OnlySpectatorsAccept"
     {
-        "es"    "Solo un espectador puede tomar el lugar de alguien."
+        "es"    "Solo los espectadores pueden aceptar."
     }
     "NoRequest"
     {
@@ -54,39 +50,39 @@
     }
     "WaitForTheTank"
     {
-        "es"    "{blue}{1}{default} está jugando de Tank. Inténtalo de nuevo cuando termine."
+        "es"    "{blue}{1}{default} está de Tank. Inténtalo después."
     }
     "SubstituteFailed"
     {
-        "es"    "El sustituto no pudo entrar. Quédate en la partida, el lugar sigue siendo tuyo."
+        "es"    "El sustituto no pudo entrar. Quédate en la partida."
     }
     "SubstituteEntered"
     {
-        "es"    "{blue}{1}{default} tomó el lugar de {blue}{2}{default}, que ya puede salir."
+        "es"    "{blue}{1}{default} entró en lugar de {blue}{2}{default}."
     }
     "OnlyPlayersVote"
     {
-        "es"    "Solo quien está jugando puede votar para terminar la partida."
+        "es"    "Solo quien está jugando puede votar."
     }
     "AlreadyVoted"
     {
-        "es"    "Ya votaste para terminar la partida ({1}/{2})."
+        "es"    "Ya votaste ({1}/{2})."
     }
     "EndMatchVote"
     {
-        "es"    "{blue}{1}{default} quiere terminar la partida ({olive}{2}/{3}{default}). ¿De acuerdo? Escribe {olive}!endmatch{default}."
+        "es"    "{blue}{1}{default} quiere terminar la partida ({olive}{2}/{3}{default}): {olive}!endmatch{default}"
     }
     "MatchEnded"
     {
-        "es"    "Los jugadores terminaron la partida: todos pueden salir."
+        "es"    "Partida terminada: todos pueden salir."
     }
     "PlayerBanned"
     {
-        "es"    "{blue}{1}{default} abandonó la partida: {olive}-{2} XP{default} y ban de {olive}{3}{default}."
+        "es"    "{blue}{1}{default} abandonó: {olive}-{2} XP{default} y ban de {olive}{3}{default}."
     }
     "PlayerPunished"
     {
-        "es"    "{blue}{1}{default} abandonó la partida: {olive}-{2} XP{default}."
+        "es"    "{blue}{1}{default} abandonó: {olive}-{2} XP{default}."
     }
     "KickReason"
     {
