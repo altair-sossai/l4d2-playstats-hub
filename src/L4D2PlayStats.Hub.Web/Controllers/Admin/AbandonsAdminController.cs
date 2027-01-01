@@ -1,11 +1,11 @@
 using L4D2PlayStats.Hub.Core.Modules.Abandons.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Abandons.Settings;
-using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models;
 using L4D2PlayStats.Hub.Web.Models.Abandons;
@@ -42,7 +42,7 @@ public class AbandonsAdminController(IAbandonService abandonService, ISettingsSe
     [HttpPost("{abandonId:int}/undo")]
     public async Task<IActionResult> Undo(int abandonId, string? reason, string? returnUrl, CancellationToken cancellationToken)
     {
-        if (await abandonService.RevokeAsync(abandonId, reason, new BanActor(currentUser.CommunityId, currentUser.Name), cancellationToken))
+        if (await abandonService.RevokeAsync(abandonId, reason, currentUser.BanActor(), cancellationToken))
             Saved();
         else
             Error(AppConsts.AbandonNotFoundMessage);
