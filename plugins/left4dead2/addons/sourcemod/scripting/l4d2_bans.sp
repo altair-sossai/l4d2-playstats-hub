@@ -7,7 +7,6 @@
 #define BANS_PATH "/api/bans"
 #define BANS_LIFT_PATH "/api/bans/lift"
 #define BANS_CONNECTIONS_PATH "/api/bans/connections"
-#define BANS_PUBLIC_PATH "/bans"
 #define SYNC_COMMAND "sm_playstats_ban_sync"
 #define RETRY_INTERVAL 60.0
 #define PENDING_MAX 64
@@ -24,7 +23,7 @@ public Plugin myinfo =
     name        = "L4D2 - Bans",
     author      = "Altair Sossai",
     description = "Sends the bans of the server to L4D2 PlayStats Hub and keeps the banned players out",
-    version     = "1.0.1",
+    version     = "1.0.2",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -274,16 +273,19 @@ void Enforce(int client, JSONObject result)
     char site[PLAYSTATS_HUB_URL_LENGTH];
     PlayStatsHub_GetPublicUrl(site, sizeof(site));
 
+    char page[PATH_LENGTH];
+    result.GetString("page", page, sizeof(page));
+
     char message[KICK_LENGTH];
 
     if (result.GetBool("permanent"))
-        FormatEx(message, sizeof(message), "%T", reason[0] == '\0' ? "BannedPermanently" : "BannedPermanentlyWithReason", client, reason, site, BANS_PUBLIC_PATH);
+        FormatEx(message, sizeof(message), "%T", reason[0] == '\0' ? "BannedPermanently" : "BannedPermanentlyWithReason", client, reason, site, page);
     else
     {
         char endsAt[DATE_LENGTH];
         result.GetString("endsAt", endsAt, sizeof(endsAt));
 
-        FormatEx(message, sizeof(message), "%T", reason[0] == '\0' ? "BannedUntil" : "BannedUntilWithReason", client, endsAt, reason, site, BANS_PUBLIC_PATH);
+        FormatEx(message, sizeof(message), "%T", reason[0] == '\0' ? "BannedUntil" : "BannedUntilWithReason", client, endsAt, reason, site, page);
     }
 
     int minutes = result.GetInt("minutesLeft");

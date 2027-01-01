@@ -2,18 +2,18 @@
 {
     "BannedPermanently"
     {
-        "es"    "Estás baneado de este servidor de forma permanente.\n{2}{3}"
+        "es"    "Estás baneado de este servidor de forma permanente.\nMira los detalles: {2}{3}"
     }
     "BannedPermanentlyWithReason"
     {
-        "es"    "Estás baneado de este servidor de forma permanente.\nMotivo: {1}\n{2}{3}"
+        "es"    "Estás baneado de este servidor de forma permanente.\nMotivo: {1}\nMira los detalles: {2}{3}"
     }
     "BannedUntil"
     {
-        "es"    "Estás baneado de este servidor hasta {1}.\n{3}{4}"
+        "es"    "Estás baneado de este servidor hasta {1}.\nMira los detalles: {3}{4}"
     }
     "BannedUntilWithReason"
     {
-        "es"    "Estás baneado de este servidor hasta {1}.\nMotivo: {2}\n{3}{4}"
+        "es"    "Estás baneado de este servidor hasta {1}.\nMotivo: {2}\nMira los detalles: {3}{4}"
     }
 }

@@ -37,7 +37,8 @@ public class BansServerApiTests
         Assert.IsFalse(status.GetProperty("permanent").GetBoolean());
         Assert.AreEqual(90, status.GetProperty("minutesLeft").GetInt32());
         Assert.IsFalse(string.IsNullOrEmpty(status.GetProperty("endsAt").GetString()));
-        Assert.AreEqual("Zone #1", ban!.GameServerName);
+        Assert.AreEqual($"/bans/{ban!.Id}", status.GetProperty("page").GetString());
+        Assert.AreEqual("Zone #1", ban.GameServerName);
         Assert.AreEqual(Admin, ban.CreatedByCommunityId);
     }
 
