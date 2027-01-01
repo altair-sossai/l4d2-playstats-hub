@@ -15,6 +15,7 @@ Todo jogador que jogou nos seus servidores de jogo tem uma página com os result
 - [Aba Geral](#aba-geral)
 - [Dados da Steam](#dados-da-steam)
 - [Aba Campanhas](#aba-campanhas)
+- [Aba Clipes](#aba-clipes)
 - [Aba Skins](#aba-skins)
 - [Aba Relações](#aba-relações)
 - [Abas de votos da comunidade](#abas-de-votos-da-comunidade)
@@ -36,7 +37,7 @@ A lista tem os mesmos jogadores do ranking do período, todos eles e não só os
 
 ## A página do jogador
 
-Clique em um jogador em qualquer lugar do site para abrir a página dele: o ranking, as partidas, o servidor ao vivo, o ranking da comunidade e as páginas da administração levam todos a ela, nunca direto para a Steam. Ela tem um seletor de período, um botão **Comparar...** e até seis abas.
+Clique em um jogador em qualquer lugar do site para abrir a página dele: o ranking, as partidas, o servidor ao vivo, o ranking da comunidade e as páginas da administração levam todos a ela, nunca direto para a Steam. Ela tem um seletor de período, um botão **Comparar...** e até oito abas.
 
 Quando o módulo do ranking da comunidade está ligado, um quadro embaixo do avatar mostra a posição do jogador no [ranking da comunidade](community-ranking.pt.md) e a pontuação, ou **Ainda fora do ranking da comunidade** com o número de comparações. Ele não muda com o período, porque o ranking da comunidade não reinicia com a temporada. Quando dois jogadores são comparados, cada um tem o seu quadro.
 
@@ -109,6 +110,10 @@ A cada 10 minutos o site lê até 100 jogadores: primeiro os que nunca foram lid
 ![A aba de campanhas](../images/pt/player-campaigns.webp)
 
 Os jogos disputados em cada campanha no período, da mais jogada para a menos jogada, com vitórias, empates, derrotas e rage quits. Aqui os empates contam como jogos, e um rage quit conta como derrota.
+
+## Aba Clipes
+
+Os [clipes](clips.pt.md) que o jogador mostra para todos, dos mais recentes para os mais antigos. Só aparece quando o módulo de clipes está ligado e o jogador tem um clipe assim; na sua própria página ela está sempre lá.
 
 ## Aba Skins
 
