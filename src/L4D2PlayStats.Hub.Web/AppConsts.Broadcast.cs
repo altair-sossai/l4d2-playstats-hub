@@ -29,11 +29,12 @@ public static partial class AppConsts
     public const string BroadcastApiPolicy = "BroadcastApi";
     public const int BroadcastApiRequestsPerMinute = 60;
     public const string BroadcastUnauthorizedError = "Unauthorized";
-    public const string ServerBroadcastValueInvalidMessage = "A value of the broadcast is not valid: the delay, the players, the seconds and the video bitrate must be whole numbers, or empty, and who can watch, the video quality and the frames per second must be one of the choices.";
+    public const string ServerBroadcastValueInvalidMessage = "A value of the broadcast is not valid: the delay, the players, the seconds, the broadcasts per match and the video bitrate must be whole numbers, or empty, and who can watch, the video quality and the frames per second must be one of the choices.";
     public const string ServerBroadcastTitleTooLongMessage = "The title of the broadcast can have up to 100 characters.";
     public const string ServerBroadcastPlayersInvalidMessage = "The players needed to broadcast must be a whole number from 1 to 30, or empty.";
     public const string ServerBroadcastStartAfterInvalidMessage = "The seconds before the broadcast starts must be a whole number from 0 to 600, or empty.";
     public const string ServerBroadcastStopAfterInvalidMessage = "The seconds before the broadcast ends must be a whole number from 30 to 3600, or empty.";
+    public const string ServerBroadcastMaximumPerMatchInvalidMessage = "The broadcasts per match must be a whole number from 1 to 10, or empty.";
     public const string ServerBroadcastDelayInvalidMessage = "The delay of the broadcast must be a whole number from 60 to 900 seconds, or empty.";
     public const string ServerBroadcastVideoBitrateInvalidMessage = "The video bitrate of the broadcast must be a whole number from 2000 to 20000 kbps, or empty.";
     public const int BroadcastEarliestPositionInSeconds = -86400;

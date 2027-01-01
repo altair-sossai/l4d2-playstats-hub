@@ -2426,6 +2426,9 @@ namespace L4D2PlayStats.Hub.Migrations.PostgreSql.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
+                    b.Property<int?>("BroadcastMaximumPerMatch")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("BroadcastMinimumPlayers")
                         .HasColumnType("integer");
 

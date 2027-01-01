@@ -118,7 +118,7 @@ public class BroadcastProgramTests
 
         var settings = await program.GetStringAsync(SettingsApi);
 
-        Assert.AreEqual("""{"server":"test-server","enabled":false,"title":"{campaign} {score} | {server}","privacy":"Public","minimumPlayers":4,"startAfterSeconds":30,"stopAfterSeconds":300,"delayInSeconds":60,"videoWidth":1920,"videoHeight":1080,"framesPerSecond":60,"videoBitrateInKbps":12000}""", settings);
+        Assert.AreEqual("""{"server":"test-server","enabled":false,"title":"{campaign} {score} | {server}","privacy":"Public","minimumPlayers":4,"startAfterSeconds":30,"stopAfterSeconds":300,"maximumPerMatch":3,"delayInSeconds":60,"videoWidth":1920,"videoHeight":1080,"framesPerSecond":60,"videoBitrateInKbps":12000}""", settings);
     }
 
     [TestMethod]
@@ -142,6 +142,7 @@ public class BroadcastProgramTests
             ["minimumPlayers"] = "8",
             ["startAfterSeconds"] = "0",
             ["stopAfterSeconds"] = "3600",
+            ["maximumPerMatch"] = "5",
             ["delayInSeconds"] = "120",
             ["videoQuality"] = "Hd720",
             ["framesPerSecond"] = "Fps30",
@@ -162,10 +163,11 @@ public class BroadcastProgramTests
         Assert.Contains("name=\"minimumPlayers\" type=\"number\" min=\"1\" max=\"30\" value=\"8\"", page);
         Assert.Contains("name=\"startAfterSeconds\" type=\"number\" min=\"0\" max=\"600\" value=\"0\"", page);
         Assert.Contains("name=\"stopAfterSeconds\" type=\"number\" min=\"30\" max=\"3600\" value=\"3600\"", page);
+        Assert.Contains("name=\"maximumPerMatch\" type=\"number\" min=\"1\" max=\"10\" value=\"5\"", page);
         Assert.Contains("<option value=\"Hd720\" selected=\"selected\">720p (1280x720)</option>", page);
         Assert.Contains("<option value=\"Fps30\" selected=\"selected\">30</option>", page);
         Assert.Contains("name=\"videoBitrateInKbps\" type=\"number\" min=\"2000\" max=\"20000\" value=\"5000\"", page);
-        Assert.AreEqual("""{"server":"test-server","enabled":true,"title":"{server} - {campaign}","privacy":"Unlisted","minimumPlayers":8,"startAfterSeconds":0,"stopAfterSeconds":3600,"delayInSeconds":120,"videoWidth":1280,"videoHeight":720,"framesPerSecond":30,"videoBitrateInKbps":5000}""", settings);
+        Assert.AreEqual("""{"server":"test-server","enabled":true,"title":"{server} - {campaign}","privacy":"Unlisted","minimumPlayers":8,"startAfterSeconds":0,"stopAfterSeconds":3600,"maximumPerMatch":5,"delayInSeconds":120,"videoWidth":1280,"videoHeight":720,"framesPerSecond":30,"videoBitrateInKbps":5000}""", settings);
     }
 
     [TestMethod]
@@ -245,6 +247,9 @@ public class BroadcastProgramTests
     [DataRow("startAfterSeconds", "601", WebConsts.ServerBroadcastStartAfterInvalidMessage)]
     [DataRow("stopAfterSeconds", "29", WebConsts.ServerBroadcastStopAfterInvalidMessage)]
     [DataRow("stopAfterSeconds", "five minutes", WebConsts.ServerBroadcastValueInvalidMessage)]
+    [DataRow("maximumPerMatch", "0", WebConsts.ServerBroadcastMaximumPerMatchInvalidMessage)]
+    [DataRow("maximumPerMatch", "11", WebConsts.ServerBroadcastMaximumPerMatchInvalidMessage)]
+    [DataRow("maximumPerMatch", "a few", WebConsts.ServerBroadcastValueInvalidMessage)]
     [DataRow("privacy", "Friends", WebConsts.ServerBroadcastValueInvalidMessage)]
     [DataRow("videoQuality", "4k", WebConsts.ServerBroadcastValueInvalidMessage)]
     [DataRow("framesPerSecond", "120", WebConsts.ServerBroadcastValueInvalidMessage)]
@@ -260,7 +265,7 @@ public class BroadcastProgramTests
         var credentials = await factory.CreateServerAsync();
         var serverPage = $"/admin/servers/{credentials.Server.Id}";
 
-        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, enabled: true, title: "{campaign}", privacy: BroadcastPrivacy.Private, minimumPlayers: 4, startAfterSeconds: 10, stopAfterSeconds: 60, delayInSeconds: 90, videoQuality: BroadcastVideoQuality.Hd720, framesPerSecond: BroadcastFramesPerSecond.Fps30, videoBitrateInKbps: 5000));
+        await factory.RunAsync(services => services.SetBroadcastAsync(credentials.Server.Id, enabled: true, title: "{campaign}", privacy: BroadcastPrivacy.Private, minimumPlayers: 4, startAfterSeconds: 10, stopAfterSeconds: 60, maximumPerMatch: 2, delayInSeconds: 90, videoQuality: BroadcastVideoQuality.Hd720, framesPerSecond: BroadcastFramesPerSecond.Fps30, videoBitrateInKbps: 5000));
 
         var form = new Dictionary<string, string>
         {
@@ -281,6 +286,7 @@ public class BroadcastProgramTests
         Assert.AreEqual(4, server.BroadcastMinimumPlayers);
         Assert.AreEqual(10, server.BroadcastStartAfterSeconds);
         Assert.AreEqual(60, server.BroadcastStopAfterSeconds);
+        Assert.AreEqual(2, server.BroadcastMaximumPerMatch);
         Assert.AreEqual(90, server.BroadcastDelayInSeconds);
         Assert.AreEqual(BroadcastVideoQuality.Hd720, server.BroadcastVideoQuality);
         Assert.AreEqual(BroadcastFramesPerSecond.Fps30, server.BroadcastFramesPerSecond);
