@@ -64,12 +64,12 @@
                         <input type="hidden" name="CampaignRule" value="@stage.CampaignRule">
                         <input type="hidden" name="ThirdPlace" value="@(stage.ThirdPlace ? "true" : "false")">
                     }
-                    <div class="row">
-                        <div class="col-sm-4 form-group">
+                    <div class="row admin-fields">
+                        <div class="col-xs-12 col-sm-8 form-group">
                             <label for="stage-name-@stage.Id">@L["Name"]</label>
                             <input class="form-control" id="stage-name-@stage.Id" name="Name" value="@stage.Name" maxlength="@CoreConsts.ChampionshipStageNameMaxLength" required>
                         </div>
-                        <div class="col-sm-4 form-group">
+                        <div class="col-xs-12 col-sm-4 form-group">
                             <label for="stage-type-@stage.Id">@L["Type"]</label>
                             <select class="form-control" id="stage-type-@stage.Id" name="@(locked ? null : "Type")" disabled="@locked">
                                 @foreach (var type in Enum.GetValues<ChampionshipStageType>())
@@ -78,7 +78,7 @@
                                 }
                             </select>
                         </div>
-                        <div class="col-sm-4 form-group">
+                        <div class="col-xs-12 col-sm-8 form-group">
                             <label for="stage-seeding-@stage.Id">@L["Order of the teams"]</label>
                             <select class="form-control" id="stage-seeding-@stage.Id" name="@(locked ? null : "Seeding")" disabled="@locked">
                                 @foreach (var seeding in Enum.GetValues<ChampionshipSeeding>().Where(seeding => previous != null || seeding != ChampionshipSeeding.Standings))
@@ -87,66 +87,66 @@
                                 }
                             </select>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3 form-group">
+                        <div class="col-xs-6 col-sm-4 form-group">
                             <label for="stage-bestof-@stage.Id">@L["Best of"]</label>
                             <input type="number" class="form-control" id="stage-bestof-@stage.Id" name="@(locked ? null : "BestOf")" min="1" max="@CoreConsts.ChampionshipMaxBestOf" value="@stage.BestOf" disabled="@locked">
                         </div>
+                        <div class="col-xs-12 col-sm-8 form-group">
+                            <label for="stage-rule-@stage.Id">@L["Campaigns"]</label>
+                            <select class="form-control" id="stage-rule-@stage.Id" name="@(locked ? null : "CampaignRule")" disabled="@locked">
+                                @foreach (var rule in Enum.GetValues<ChampionshipCampaignRule>())
+                                {
+                                    <option value="@rule" selected="@(rule == stage.CampaignRule)">@ChampionshipTexts.CampaignRule(L, rule)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-xs-6 col-sm-4 form-group">
+                            <label for="stage-maps-@stage.Id">@L["Minimum maps"] @FieldHelp.Tip(L["Only campaigns with at least this many maps can be chosen or drawn. 0 for any."])</label>
+                            <input type="number" class="form-control" id="stage-maps-@stage.Id" name="MinimumMaps" min="0" max="@CoreConsts.ChampionshipMaxMinimumMaps" value="@stage.MinimumMaps">
+                        </div>
                         @if (stage.IsKnockout)
                         {
-                            <div class="col-sm-3 form-group">
+                            <div class="col-xs-6 col-sm-4 form-group">
                                 <label for="stage-final-@stage.Id">@L["Final best of"]</label>
                                 <input type="number" class="form-control" id="stage-final-@stage.Id" name="@(locked ? null : "FinalBestOf")" min="1" max="@CoreConsts.ChampionshipMaxBestOf" value="@stage.FinalBestOf" disabled="@locked">
-                            </div>
-                            <div class="col-sm-6 form-group">
-                                <div class="checkbox championship-checkbox">
-                                    <label for="stage-third-@stage.Id">
-                                        <input type="checkbox" id="stage-third-@stage.Id" name="@(locked ? null : "ThirdPlace")" value="true" checked="@stage.ThirdPlace" disabled="@locked">
-                                        @if (!locked)
-                                        {
-                                            <input type="hidden" name="ThirdPlace" value="false">
-                                        }
-                                        @L["Third place series"]
-                                    </label>
-                                </div>
                             </div>
                         }
                         else
                         {
-                            <div class="col-sm-3 form-group">
+                            <div class="col-xs-6 col-sm-4 form-group">
                                 <label for="stage-groups-@stage.Id">@L["Groups"]</label>
                                 <input type="number" class="form-control" id="stage-groups-@stage.Id" name="@(locked ? null : "GroupCount")" min="1" max="@CoreConsts.ChampionshipMaxGroups" value="@stage.GroupCount" disabled="@locked">
                             </div>
-                            <div class="col-sm-3 form-group">
+                            <div class="col-xs-6 col-sm-4 form-group">
                                 <label for="stage-legs-@stage.Id">@L["Legs"] @FieldHelp.Tip(L["1: every team plays every other once. 2: twice, with the sides swapped."])</label>
                                 <input type="number" class="form-control" id="stage-legs-@stage.Id" name="@(locked ? null : "Legs")" min="1" max="@CoreConsts.ChampionshipMaxLegs" value="@stage.Legs" disabled="@locked">
                             </div>
                             @if (next != null)
                             {
-                                <div class="col-sm-3 form-group">
+                                <div class="col-xs-6 col-sm-4 form-group">
                                     <label for="stage-qualifiers-@stage.Id">@L["Move on per group"] @FieldHelp.Tip(L["How many teams of each group enter the next stage. 0 for all."])</label>
                                     <input type="number" class="form-control" id="stage-qualifiers-@stage.Id" name="Qualifiers" min="0" max="@CoreConsts.ChampionshipMaxTeams" value="@stage.Qualifiers" readonly="@(next.Generated)">
                                 </div>
-                            }
-                            else
-                            {
-                                <input type="hidden" name="Qualifiers" value="@stage.Qualifiers">
                             }
                         }
                     </div>
                     @if (!stage.IsKnockout)
                     {
-                        <div class="row">
-                            <div class="col-sm-2 col-xs-4 form-group">
+                        if (next == null)
+                        {
+                            <input type="hidden" name="Qualifiers" value="@stage.Qualifiers">
+                        }
+
+                        <div class="row admin-fields">
+                            <div class="col-xs-4 form-group">
                                 <label for="stage-win-@stage.Id">@L["Win"]</label>
                                 <input type="number" class="form-control" id="stage-win-@stage.Id" name="PointsForWin" min="0" max="@CoreConsts.ChampionshipMaxPoints" value="@stage.PointsForWin">
                             </div>
-                            <div class="col-sm-2 col-xs-4 form-group">
+                            <div class="col-xs-4 form-group">
                                 <label for="stage-draw-@stage.Id">@L["Draw"]</label>
                                 <input type="number" class="form-control" id="stage-draw-@stage.Id" name="PointsForDraw" min="0" max="@CoreConsts.ChampionshipMaxPoints" value="@stage.PointsForDraw">
                             </div>
-                            <div class="col-sm-2 col-xs-4 form-group">
+                            <div class="col-xs-4 form-group">
                                 <label for="stage-loss-@stage.Id">@L["Loss"]</label>
                                 <input type="number" class="form-control" id="stage-loss-@stage.Id" name="PointsForLoss" min="0" max="@CoreConsts.ChampionshipMaxPoints" value="@stage.PointsForLoss">
                             </div>
@@ -154,7 +154,7 @@
                             {
                                 var current = index < tiebreakers.Count ? tiebreakers[index] : (ChampionshipTiebreaker?)null;
 
-                                <div class="col-sm-2 col-xs-4 form-group">
+                                <div class="col-xs-12 col-sm-4 form-group">
                                     <label for="stage-tiebreaker-@stage.Id-@index">@L["Tiebreaker {0}", index + 1]</label>
                                     <select class="form-control" id="stage-tiebreaker-@stage.Id-@index" name="tiebreaker">
                                         <option value="">—</option>
@@ -167,21 +167,19 @@
                             }
                         </div>
                     }
-                    <div class="row">
-                        <div class="col-sm-6 form-group">
-                            <label for="stage-rule-@stage.Id">@L["Campaigns"]</label>
-                            <select class="form-control" id="stage-rule-@stage.Id" name="@(locked ? null : "CampaignRule")" disabled="@locked">
-                                @foreach (var rule in Enum.GetValues<ChampionshipCampaignRule>())
+                    else
+                    {
+                        <div class="checkbox">
+                            <label for="stage-third-@stage.Id">
+                                <input type="checkbox" id="stage-third-@stage.Id" name="@(locked ? null : "ThirdPlace")" value="true" checked="@stage.ThirdPlace" disabled="@locked">
+                                @if (!locked)
                                 {
-                                    <option value="@rule" selected="@(rule == stage.CampaignRule)">@ChampionshipTexts.CampaignRule(L, rule)</option>
+                                    <input type="hidden" name="ThirdPlace" value="false">
                                 }
-                            </select>
+                                @L["Third place series"]
+                            </label>
                         </div>
-                        <div class="col-sm-6 form-group">
-                            <label for="stage-maps-@stage.Id">@L["Minimum maps"] @FieldHelp.Tip(L["Only campaigns with at least this many maps can be chosen or drawn. 0 for any."])</label>
-                            <input type="number" class="form-control" id="stage-maps-@stage.Id" name="MinimumMaps" min="0" max="@CoreConsts.ChampionshipMaxMinimumMaps" value="@stage.MinimumMaps">
-                        </div>
-                    </div>
+                    }
                     <div class="checkbox">
                         <label for="stage-veto-@stage.Id">
                             <input type="checkbox" id="stage-veto-@stage.Id" name="Veto" value="true" checked="@stage.Veto">
