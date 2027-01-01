@@ -255,6 +255,25 @@ public class ClipPagesTests
     }
 
     [TestMethod]
+    public async Task TheProgramThatBroadcastsIsRefusedAMomentFarFromNow()
+    {
+        using var factory = await FactoryAsync();
+        var credentials = await factory.CreateServerAsync();
+        var key = await factory.RunAsync(services => services.GetRequiredService<IGameServerService>().RegenerateKeyAsync(credentials.Server.Id, GameServerKey.Broadcast));
+        var tooOld = factory.Clock.UtcNow.AddHours(-WebConsts.BroadcastOldestCaptureInHours).AddMinutes(-1);
+        var tooFarAhead = factory.Clock.UtcNow.AddMinutes(WebConsts.BroadcastCaptureAheadInMinutes + 1);
+
+        using var program = factory.ServerClient(key!);
+
+        var old = await program.PutAsJsonAsync(OnAirApi, new { videoId = BroadcastSamples.Video, capturedAt = tooOld, positionInSeconds = 10.0 });
+        var ahead = await program.PutAsJsonAsync(OnAirApi, new { videoId = BroadcastSamples.Video, capturedAt = tooFarAhead, positionInSeconds = 10.0 });
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, old.StatusCode);
+        Assert.AreEqual(HttpStatusCode.BadRequest, ahead.StatusCode);
+        Assert.IsEmpty(await BroadcastsAsync(factory));
+    }
+
+    [TestMethod]
     public async Task APrivateBroadcastIsNotKept()
     {
         using var factory = await FactoryAsync();

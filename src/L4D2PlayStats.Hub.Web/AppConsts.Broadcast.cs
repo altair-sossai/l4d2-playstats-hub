@@ -39,6 +39,9 @@ public static partial class AppConsts
     public const int BroadcastEarliestPositionInSeconds = -86400;
     public const int BroadcastLatestPositionInSeconds = 172800;
     public const string BroadcastPositionInvalidMessage = "The position of the broadcast must be a number of seconds within the video.";
+    public const int BroadcastOldestCaptureInHours = 48;
+    public const int BroadcastCaptureAheadInMinutes = 5;
+    public const string BroadcastCapturedAtInvalidMessage = "The moment of the broadcast must be within the last 48 hours.";
     public const int YouTubePlayerApiTimeoutInMilliseconds = 10000;
     public const string YouTubeStartParameter = "t";
 }
