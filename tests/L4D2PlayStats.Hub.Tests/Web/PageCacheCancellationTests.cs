@@ -1,7 +1,10 @@
 using System.Net;
+using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Web.Infrastructure.Caching;
+using L4D2PlayStats.Hub.Web.Infrastructure.PublicApi;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -54,5 +57,35 @@ public class PageCacheCancellationTests
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         Assert.AreEqual("page", html);
         await Assert.ThrowsAsync<OperationCanceledException>(() => first);
+    }
+
+    [TestMethod]
+    public async Task NoPolicyMakesAVisitorWaitBehindAnother()
+    {
+        using var factory = new HubWebFactory();
+
+        IOutputCachePolicy[] policies = [new PageCachePolicy(), new ServerSummaryCachePolicy(), new PublicApiCachePolicy()];
+
+        await factory.RunAsync(async services =>
+        {
+            foreach (var policy in policies)
+            {
+                var httpContext = new DefaultHttpContext
+                {
+                    RequestServices = services
+                };
+
+                httpContext.Request.Method = HttpMethods.Get;
+
+                var context = new OutputCacheContext
+                {
+                    HttpContext = httpContext
+                };
+
+                await policy.CacheRequestAsync(context, CancellationToken.None);
+
+                Assert.IsFalse(context.AllowLocking, policy.GetType().Name);
+            }
+        });
     }
 }
