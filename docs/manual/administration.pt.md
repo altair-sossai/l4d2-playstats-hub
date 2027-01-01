@@ -18,8 +18,9 @@ Esta página cobre a visão geral, os servidores de jogo, os módulos, as config
 | Banimentos | [Banimentos > Para administradores](bans.pt.md#para-administradores) |
 | Pedidos de banimento | [Pedidos de banimento > Para administradores](ban-requests.pt.md#para-administradores) |
 | Punições | [Moderação > Punições](moderation.pt.md#punições) |
-| Abandonos de partida | [Regras e abandonos de partida > Para administradores](rules.pt.md#para-administradores) |
-| Regras | [Regras e abandonos de partida > A página Regras](rules.pt.md#a-página-regras) |
+| Abandonos de partida | [Regras, abandonos de partida e ocorrências > Para administradores](rules.pt.md#para-administradores) |
+| Ocorrências | [Regras, abandonos de partida e ocorrências > Fogo amigo e ocorrências](rules.pt.md#fogo-amigo-e-ocorrências) |
+| Regras | [Regras, abandonos de partida e ocorrências > A página Regras](rules.pt.md#a-página-regras) |
 | Clipes | [Clipes > Para administradores](clips.pt.md#para-administradores) |
 | Canais de live | [Canais de live > Analisando os pedidos](streaming-channels.pt.md#analisando-os-pedidos) |
 
@@ -45,7 +46,7 @@ Todas as páginas da administração têm o mesmo menu à esquerda, com a págin
 |---|---|
 | Site | Visão geral, Configurações, Módulos, Administradores, Backup, Regras |
 | Servidores de jogo | Servidores de jogo, Comandos remotos, Conexões de jogadores |
-| Moderação | Banimentos, Pedidos de banimento, Punições, Abandonos de partida, Chat do site, Nomes forçados, Clipes, Canais de live |
+| Moderação | Banimentos, Pedidos de banimento, Punições, Abandonos de partida, Ocorrências, Chat do site, Nomes forçados, Clipes, Canais de live |
 | Ranking | Modos de jogo, Campanhas, Patentes, Ranking da comunidade |
 | Campeonatos | Campeonatos |
 | Loja de skins | Compras, Preços, Catálogo, Configurações da loja |
@@ -142,6 +143,7 @@ O núcleo está sempre ligado: cadastro de servidores de jogo, envio de estatís
 | Fila compartilhada | Uma só fila de jogadores para todos os servidores de jogo, guardada pelo site para o plugin `l4d2_shared_queue`. | | Desligado | O site não responde ao plugin, e cada servidor de jogo mantém uma fila própria. |
 | Clipes | [Clipes](clips.pt.md) das transmissões ao vivo, feitos pelos jogadores com `!clip`. | Servidor ao vivo | Desligado | Sem os itens **Clipes** e **Meus clipes** nos menus, sem a aba Clipes na página do jogador, e o comando responde que os clipes não estão disponíveis. |
 | Abandonos de partida | Tira experiência e bane [quem deixa uma partida](rules.pt.md) e não volta. | Ranking, Bans | Desligado | Os servidores de jogo deixam de observar quem sai. As punições já dadas continuam. |
+| Ocorrências | Contém e registra quem fere o próprio time, e registra quem morre sozinho. [Veja como](rules.pt.md#fogo-amigo-e-ocorrências). | Ranking, Bans | Desligado | Ninguém é contido e nada é registrado a partir da próxima rodada. O que foi registrado, os clipes e as punições continuam. |
 | Regras | A página [Regras](rules.pt.md), com link no menu. | | Desligado | Sem o item **Regras** no menu. O texto continua guardado. |
 | Anti-Cheat | A página com o download e as instruções do Anti-Cheat, e quem precisa usar o Anti-Cheat nos servidores de jogo. | | Desligado | Sem o item **Anti-Cheat** no menu e sem a página **Configurações do Anti-Cheat**. O plugin de anti-cheat não recebe modo nem listas do site. |
 | Campeonatos | Campeonatos com participantes, equipes, draft, fases, chaves, datas e resultados. | | Desligado | Sem o item **Campeonatos** no menu e sem a página **Campeonatos** na administração. Os servidores de jogo não seguem regras de campeonato, e o `l4d2_championship_access` não expulsa ninguém. |

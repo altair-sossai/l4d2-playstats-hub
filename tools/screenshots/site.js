@@ -5,6 +5,7 @@ const { fillBans, bannedPlayers, banReason } = require('./bans');
 const { fillConnections } = require('./connections');
 const { fillClips, firstClip, videoGivenUp } = require('./clips');
 const { fillAbandons, abandoningPlayers } = require('./abandons');
+const { fillIncidents, incidentPlayers } = require('./incidents');
 const { sleep } = require('./cdp');
 
 const phone = 390;
@@ -51,6 +52,7 @@ async function discover(runner) {
 
     vars.bans = bannedPlayers(runner.context.livePlayers);
     vars.abandons = abandoningPlayers(runner.context.livePlayers);
+    vars.incidents = incidentPlayers(runner.context.livePlayers);
 
     return vars;
 }
@@ -130,6 +132,7 @@ function shots(vars, lang) {
     const hideFloating = `$('#connect-icon').remove()`;
     const fillBackup = `$('#Enabled').prop('checked', true); $('#Destination_ContainerUrl').prop('checked', true); $('#ContainerUrl').val('https://example.blob.core.windows.net/hub-backups?sv=2025-01-05&sp=racwdl&sig=example'); $('#ConnectionString').attr('placeholder', 'DefaultEndpointsProtocol=https;AccountName=...;AccountKey=...'); $('.alert').each(function () { this.innerHTML = this.innerHTML.split(' ').map(word => word.endsWith('secrets.key.') ? '/etc/l4d2-playstats-hub/secrets.key.' : word).join(' '); })`;
     const firstLiveServer = `location.href = document.querySelector('a[href^="/servers/"]').getAttribute('href')`;
+    const newestIncident = `location.href = document.querySelector('a[href^="/admin/incidents/"]').getAttribute('href')`;
     const adminPage = (name, path, extra = {}) => ({ name, path, height: adminHeight, full: true, ...extra, before: [hideFloating, ...(extra.before || [])] });
     const adminModal = (name, path, open, extra = {}) => ({ name, path, height: modalHeight, ...extra, before: [hideFloating, open, { sleep: 800 }, ...(extra.before || [])] });
     const editFirst = attribute => `$('[${attribute}]').not('[${attribute}=""]').first().click()`;
@@ -273,7 +276,11 @@ function shots(vars, lang) {
         { before: [{ run: runner => fillAbandons(runner, vars.abandons) }], always: true },
         { name: 'rules', path: '/rules', before: [hideFloating], clip: '.rules-page' },
         { name: 'admin-abandons', path: '/admin/abandons', before: [hideFloating], clip: '.admin-content' },
-        { name: 'admin-abandons-settings', path: '/admin/abandons?tab=settings', before: [hideFloating], clip: '.admin-content' }
+        { name: 'admin-abandons-settings', path: '/admin/abandons?tab=settings', before: [hideFloating], clip: '.admin-content' },
+        { before: [{ run: runner => fillIncidents(runner, vars.incidents) }], always: true },
+        { name: 'admin-incidents', path: '/admin/incidents', before: [hideFloating], clip: '.admin-content' },
+        { name: 'admin-incident', path: '/admin/incidents', before: [{ eval: newestIncident, navigates: true }, hideFloating], clip: '.admin-content' },
+        { name: 'admin-incidents-settings', path: '/admin/incidents?tab=settings', before: [hideFloating], clip: '.admin-content' }
     ];
 }
 

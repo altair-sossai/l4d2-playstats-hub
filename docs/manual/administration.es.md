@@ -18,8 +18,9 @@ Esta página cubre la vista general, los servidores de juego, los módulos, la c
 | Baneos | [Baneos > Para administradores](bans.es.md#para-administradores) |
 | Solicitudes de baneo | [Solicitudes de baneo > Para administradores](ban-requests.es.md#para-administradores) |
 | Castigos | [Moderación > Castigos](moderation.es.md#castigos) |
-| Abandonos de partida | [Reglas y abandonos de partida > Para administradores](rules.es.md#para-administradores) |
-| Reglas | [Reglas y abandonos de partida > La página Reglas](rules.es.md#la-página-reglas) |
+| Abandonos de partida | [Reglas, abandonos de partida e incidencias > Para administradores](rules.es.md#para-administradores) |
+| Incidencias | [Reglas, abandonos de partida e incidencias > Fuego amigo e incidencias](rules.es.md#fuego-amigo-e-incidencias) |
+| Reglas | [Reglas, abandonos de partida e incidencias > La página Reglas](rules.es.md#la-página-reglas) |
 | Clips | [Clips > Para administradores](clips.es.md#para-administradores) |
 | Canales de streaming | [Canales de streaming > Revisar las solicitudes](streaming-channels.es.md#revisar-las-solicitudes) |
 
@@ -45,7 +46,7 @@ Todas las páginas de administración tienen el mismo menú a la izquierda, con 
 |---|---|
 | Sitio | Vista general, Configuración, Módulos, Administradores, Copia de seguridad, Reglas |
 | Servidores de juego | Servidores de juego, Comandos remotos, Conexiones de jugadores |
-| Moderación | Baneos, Solicitudes de baneo, Castigos, Abandonos de partida, Chat del sitio, Nombres forzados, Clips, Canales de streaming |
+| Moderación | Baneos, Solicitudes de baneo, Castigos, Abandonos de partida, Incidencias, Chat del sitio, Nombres forzados, Clips, Canales de streaming |
 | Ranking | Modos de juego, Campañas, Patentes, Ranking de la comunidad |
 | Campeonatos | Campeonatos |
 | Tienda de skins | Compras, Precios, Catálogo, Ajustes de la tienda |
@@ -142,6 +143,7 @@ El núcleo siempre está activado: el registro de servidores de juego, la subida
 | Cola compartida | Una sola cola de jugadores para todos los servidores de juego, guardada por el sitio para el plugin `l4d2_shared_queue`. | | Desactivado | El sitio no responde al plugin, y cada servidor de juego mantiene una cola propia. |
 | Clips | [Clips](clips.es.md) de las transmisiones en vivo, hechos por los jugadores con `!clip`. | Servidor en vivo | Desactivado | Sin **Clips** ni **Mis clips** en los menús, sin la pestaña Clips en la página del jugador, y el comando responde que los clips no están disponibles. |
 | Abandonos de partida | Quita experiencia y banea a [quien deja una partida](rules.es.md) y no vuelve. | Ranking, Bans | Desactivado | Los servidores de juego dejan de vigilar quién sale. Los castigos ya dados siguen. |
+| Incidencias | Detiene y registra a quien hiere a su propio equipo, y registra a quien muere solo. [Mira cómo](rules.es.md#fuego-amigo-e-incidencias). | Ranking, Bans | Desactivado | Nadie es detenido y nada se registra desde la siguiente ronda. Lo registrado, sus clips y los castigos siguen. |
 | Reglas | La página [Reglas](rules.es.md), enlazada en el menú. | | Desactivado | Sin **Reglas** en el menú. El texto se conserva. |
 | Anti-Cheat | La página con la descarga y las instrucciones del Anti-Cheat, y quién debe usar el Anti-Cheat en los servidores de juego. | | Desactivado | No hay elemento **Anti-Cheat** en el menú ni página **Ajustes del Anti-Cheat**. El plugin de anti-cheat no recibe modo ni listas del sitio. |
 | Campeonatos | Campeonatos con participantes, equipos, draft, fases, cuadros, fechas y resultados. | | Desactivado | No hay elemento **Campeonatos** en el menú ni página **Campeonatos** en la administración. Los servidores de juego no siguen reglas de campeonato, y `l4d2_championship_access` no expulsa a nadie. |

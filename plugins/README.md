@@ -2,7 +2,7 @@
 
 🌐 **English** | [Português](README.pt.md) | [Español](README.es.md)
 
-The thirteen SourceMod plugins that connect a Left 4 Dead 2 server to L4D2 PlayStats Hub. To install them, copy everything inside the `left4dead2` folder of this directory (or of the release zip) into the `left4dead2` folder of your game server, then set two values in `cfg/playstats.cfg`. For a guided walk-through, from registering the server on the site to the first match, see [Connecting a game server](../docs/game-server.md).
+The fourteen SourceMod plugins that connect a Left 4 Dead 2 server to L4D2 PlayStats Hub. To install them, copy everything inside the `left4dead2` folder of this directory (or of the release zip) into the `left4dead2` folder of your game server, then set two values in `cfg/playstats.cfg`. For a guided walk-through, from registering the server on the site to the first match, see [Connecting a game server](../docs/game-server.md).
 
 ## Contents
 
@@ -62,6 +62,7 @@ The `.smx` files in the repository are always the result of compiling the source
 | `l4d2_broadcast_accounts` | Reads from the site the broadcast account of this server, the Steam account that broadcasts its matches from inside the game as a spectator (**Broadcast account (optional)** on the page of the server in the administration), when the map starts, when the server leaves hibernation and every five minutes. It tells the other plugins which client is that account, so `l4d2_shared_queue` (1.2.0) and `l4d2_server_redirect` (1.3.0) leave it out. Since 1.1.0 it also protects the account: it gives it an entry among the SourceMod admins with no permission and immunity 101, above the highest the site gives an administrator (100), so `sm_kick`, `sm_ban`, `sm_votekick`, `sm_voteban` and every command that respects immunity refuse it as a target, and `sm_kickspecs` of the match modes leaves it on the server; and it blocks the kick vote of the game (`callvote Kick`) against it. A root admin and the server console can still remove it. Since 1.2.0 it keeps the account among the spectators, putting it back at once when a command or another plugin moves it to a team, and disconnects it after it has been the only player on the server for `l4d2_broadcast_alone_timeout` seconds, so the server is left empty. It keeps a copy in `addons/sourcemod/data/l4d2_broadcast_accounts_<port>.txt` and uses it while the site cannot be reached. Only for a server with a broadcast account. | None | REST in Pawn |
 | `l4d2_clip` | `!clip` keeps the moment of the match as a clip of the player on the site: a stretch of the live broadcast of the server on YouTube. The text after the command is the description, and `/clip` keeps the command out of the chat. The site decides who can use it, how long the clip is and the limits, and the player reads the answer in the chat. With `l4d2_broadcast_accounts` loaded, it also tells the site whom the broadcast was watching. | [Clips](../docs/modules.md#clips) | REST in Pawn |
 | `l4d2_abandon` | Watches who leaves a match in progress. Who does not come back in time is sent to the site, which takes the experience and bans. A connection loss has more time, and kicks, server failures, substitutes and matches already short or over do not count. `!sub` asks for a substitute, `!accept` takes the place and `!endmatch` votes to end the match. It leaves championship games out. | [Match abandons](../docs/modules.md#match-abandons) | REST in Pawn, left4dhooks, `readyup` |
+| `l4d2_incidents` | Adds up the damage of each player on the own team in the round, also on who is down: it warns on the screen and, at the limit, their shots stop hurting the team. Sends to the site each of these cases and each death or fall with nobody behind it, with the hits, the last contacts with the infected, the path, the players and the chat around the moment. | [Incidents](../docs/modules.md#incidents) | REST in Pawn, left4dhooks, `readyup` |
 
 Only `l4d2_playstats_sync` is required. Each of the others works without the rest; delete the `.smx` of a plugin you do not want before you copy the folder, or after.
 
@@ -71,12 +72,12 @@ Only `l4d2_playstats_sync` is required. Each of the others works without the res
 |---|---|---|---|
 | Left 4 Dead 2 dedicated server | All | No | SteamCMD, app 222860 |
 | Metamod:Source and SourceMod 1.12 | All | Yes | <https://www.sourcemod.net/downloads.php?branch=stable> |
-| REST in Pawn extension 1.3 (`rip.ext`) | All thirteen | **No, you add it** | <https://github.com/ErikMinekus/sm-ripext/releases> |
-| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_abandon` | Yes | <https://github.com/SilvDev/Left4DHooks/releases> |
+| REST in Pawn extension 1.3 (`rip.ext`) | All fourteen | **No, you add it** | <https://github.com/ErikMinekus/sm-ripext/releases> |
+| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_abandon`, `l4d2_incidents` | Yes | <https://github.com/SilvDev/Left4DHooks/releases> |
 | `l4d2_playstats` | The statistics files that `l4d2_playstats_sync` uploads | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `readyup`, `pause`, `l4d_boss_percent`, `l4d2_hybrid_scoremod` or `l4d2_hybrid_scoremod_zone`, `l4d2_skill_detect` | Optional: extra live data in `l4d2_gameinfo_sync` (ready-up, pauses, boss percents, bonus, skeets and other events) | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `l4d2_mix`, `l4d2_anti_cheat` | Optional: the "mix started" event and the anti-cheat status in `l4d2_gameinfo_sync`; `l4d2_mix` also stops `l4d2_shared_queue` from arranging the teams during a mix | No | [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server) |
-| `readyup` | `l4d2_shared_queue`, `l4d2_abandon` | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
+| `readyup` | `l4d2_shared_queue`, `l4d2_abandon`, `l4d2_incidents` | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `lerpmonitor` | Optional: `l4d2_shared_queue` leaves players with a lerp outside `sm_min_lerp` and `sm_max_lerp` out of the teams, and `l4d2_abandon` does not let them take a place with `!accept` and counts a move to the spectators for a refused lerp as the player's own | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | Skin models and materials, and a FastDL for them and for the patent sprites (the sprites come in this package) | `l4d2_show_patent_icon`, `l4d2_weapon_skins` | No | [l4d2-zone-server-assets](https://github.com/altair-sossai/l4d2-zone-server-assets), see [Weapon skin and patent files](#weapon-skin-and-patent-files) |
 | A game server registered on the site | All | No | The site: **Administration → Game servers** |
@@ -100,14 +101,14 @@ Copy the folder as it is: `l4d2_gameinfo_sync`, `l4d2_weapon_skins`, `l4d2_bans`
 
 ## Settings
 
-Every setting of the thirteen plugins is in `cfg/playstats.cfg`, with an explanation above each line. Only the first part of that file has to change; the rest is turned off with `//` and shows the default value. `l4d2_championship_access`, `l4d2_clip` and `l4d2_abandon` have no setting of their own besides `playstats_url` and `playstats_token`.
+Every setting of the fourteen plugins is in `cfg/playstats.cfg`, with an explanation above each line. Only the first part of that file has to change; the rest is turned off with `//` and shows the default value. `l4d2_championship_access`, `l4d2_clip`, `l4d2_abandon` and `l4d2_incidents` have no setting of their own besides `playstats_url` and `playstats_token`.
 
 You must set:
 
 | Cvar | Plugin | Default | Values | What to do |
 |---|---|---|---|---|
-| `playstats_url` | All thirteen | empty | Address of the site with `https://` or `http://`, without a slash at the end | Paste the line the site shows |
-| `playstats_token` | All thirteen | empty | `<identifier>:<key>`, as the site shows it | Paste the line the site shows. Keep it secret |
+| `playstats_url` | All fourteen | empty | Address of the site with `https://` or `http://`, without a slash at the end | Paste the line the site shows |
+| `playstats_token` | All fourteen | empty | `<identifier>:<key>`, as the site shows it | Paste the line the site shows. Keep it secret |
 | `sm_stats_writestats` | `l4d2_playstats` (Competitive Rework) | `0` | `0` off, `1` write the statistics files, `2` also write readable tables | Keep the `1` that `cfg/playstats.cfg` sets, unless a match mode already sets it |
 
 You may change (each line is off in the file, and the plugin uses the default):
@@ -170,6 +171,7 @@ sm plugins load l4d2_admins.smx
 sm plugins load optional/l4d2_broadcast_accounts.smx
 sm plugins load optional/l4d2_clip.smx
 sm plugins load optional/l4d2_abandon.smx
+sm plugins load optional/l4d2_incidents.smx
 sm plugins load optional/l4d2_shared_queue.smx
 sm plugins load optional/l4d2_championship_access.smx
 ```
@@ -183,6 +185,8 @@ Load `l4d2_broadcast_accounts` only on a server with a broadcast account, in a c
 Load `l4d2_clip` only with the **Clips** module on, on a server whose matches are broadcast on YouTube, after `l4d2_broadcast_accounts`. It is not in the suggested lines either.
 
 Load `l4d2_abandon` only with the **Match abandons** module on, after `l4d2_broadcast_accounts`. It is not in the suggested lines either. `l4d2_afk_to_spec`, `l4d2_early_victory` and `l4d2_vote_kick` of l4d2-zone-server are optional for it.
+
+Load `l4d2_incidents` only with the **Incidents** module on, after `l4d2_clip`, which tells the site whom the broadcast was watching in the clip of an incident. It is not in the suggested lines either.
 
 Without those lines the nine plugins in `optional/` never load, and the four in `addons/sourcemod/plugins/` stop when a match mode loads.
 
@@ -324,6 +328,7 @@ Every request carries the header `Authorization: <playstats_token>`. SteamID64 v
 | `l4d2_broadcast_accounts` | `GET /api/broadcast-accounts` when the configuration files have run, when the server leaves hibernation and every five minutes |
 | `l4d2_clip` | `POST /api/clips` when a player writes the command, and `PUT /api/clips/{id}/camera` once, after the last second the clip can have |
 | `l4d2_abandon` | `GET /api/abandons/settings` when a map starts, and `POST /api/abandons` when a player did not come back in time |
+| `l4d2_incidents` | `GET /api/incidents/settings` when a map starts and when a round goes live, and `POST /api/incidents` 15 seconds after an incident |
 | `l4d2-anti-cheat` (separate, 1.7.0 or newer, with `l4d2_web_url` and `playstats_token`; 1.8.0 or newer for the `enforce` of the championships) | `GET /api/anti-cheat-access/server`, `PUT /api/anti-cheat-access/server/mode`, `POST /api/anti-cheat-access/server/{list}`, `DELETE /api/anti-cheat-access/server/{list}?player=<steamid>` |
 
 The heartbeat is sent when the configuration files have run, then every 30 seconds while the server is not hibernating, and right after `playstats_url` or `playstats_token` changes. Only one heartbeat is in flight at a time, with the default timeouts of REST in Pawn (10 seconds to connect, 30 in total). It carries the value of `l4d2_server_id` as `serverId`, which the site compares with the identifier of the token.
@@ -352,9 +357,11 @@ Since 1.2.0 the plugin also acts on the account itself. When the account changes
 
 `l4d2_clip` sends `{"communityId":"7656...","name":"...","team":2,"description":"..."}`, one request at a time for each player; since 1.0.1 the next one of that player waits 3 seconds after an answer, or the `waitInSeconds` of a `Cooldown`, and until then the plugin answers by itself. The answer is `{"status":"Created","id":12,"secondsBefore":45,"secondsAfter":15,"cameraBefore":120,"cameraAfter":60}`, or another `status` with the reason: `NoBroadcast`, `Cooldown` (with `waitInSeconds`), `LimitReached` (with `maximum`) or `SpectatorsNotAllowed`; `404` means the module is off. With `l4d2_broadcast_accounts` loaded, the plugin checks every second whom the broadcast account watches and, after the clip, sends the stretches of `cameraBefore` and `cameraAfter` seconds around the command, in seconds from it: `{"stretches":[{"communityId":"7656...","from":-40,"to":12.5}]}`.
 
-`l4d2_abandon` sends `{"communityId":"7656...","name":"...","map":"...","kind":"Quit","secondsAgo":300}`, where `kind` is `Quit`, `Spectators`, `Away` or `ConnectionLost`. The answer is `{"outcome":"Applied","step":1,"points":150,"banInHours":24}`; `outcome` can also be `Recorded` (the module only records), `Repeated` (the same abandon was already sent) or `Excused` (the player was already banned). While the site does not answer, it sends again every 30 seconds. `sm_abandon_status`, in the server console, shows who has to stay in the match and who is out. When the last player leaves, who still had to come back is kept in `addons/sourcemod/data/l4d2_abandon_<port>.txt`, for a server that restarts when it is empty.
+`l4d2_abandon` sends `{"communityId":"7656...","name":"...","map":"...","kind":"Quit","secondsAgo":300}`, where `kind` is `Quit`, `Spectators`, `Away` or `ConnectionLost`. The answer is `{"outcome":"Applied","step":1,"points":150,"banInHours":48}`; `outcome` can also be `Recorded` (the module only records), `Repeated` (the same abandon was already sent) or `Excused` (the player was already banned). While the site does not answer, it sends again every 30 seconds. `sm_abandon_status`, in the server console, shows who has to stay in the match and who is out. When the last player leaves, who still had to come back is kept in `addons/sourcemod/data/l4d2_abandon_<port>.txt`, for a server that restarts when it is empty.
 
 Since 1.0.3 a place counts as taken after 3 seconds on a team. While every place of both teams is taken, a player who is out of the team and on the server has no place to go back to, whatever took that player out: the plugin stops waiting, does not ask the player to return, and the time does not come back if a place opens later. Whoever takes a place in a match in progress, with or without `!accept`, has to stay from then on, and who takes one again starts with the whole time. A move to the spectators for a setting of the player's own game counts like `!s`: a lerp that `lerpmonitor` refused, rates that `ratemonitor` refused (with `rm_countermeasure 2`), both known by the move coming in the same frame as the player's settings, and the third person that `l4d_thirdpersonshoulderblock` blocks, which the plugin asks the player's game about (`c_thirdpersonshoulder`). The three are optional and read where they are loaded; a move by an administrator or by a mix is still not an abandon.
+
+`l4d2_incidents` sends `{"communityId":"7656...","name":"...","map":"...","kind":"TeamDamage","secondsAgo":15,"details":{...}}`, where `kind` is `TeamDamage`, `Death` or `Fall`. It counts the damage that reached the health, from the moment the round goes live, and keeps the count by SteamID64. The shots are blocked before they become damage, because `l4d2_godframes_control_merge` deals the damage of the shotguns in a way that no plugin can block. A death counts when no player and no infected did it: a fall, a `trigger_hurt`, a kill command or own damage; who was already down is left out. The answer is `{"outcome":"Recorded","id":1,"clipId":0,...}`. While the site does not answer, it sends again every 30 seconds, and what is left when the plugin is unloaded is kept in `addons/sourcemod/data/l4d2_incidents_<port>.json`.
 
 The shared code is in `scripting/include/l4d2_playstats_hub.inc`: the shared cvars, the request with the token (`PlayStatsHub_CreateShortRequest` gives up after 3 seconds to connect or 5 in all), the address of the site as the chat shows it, and the heartbeat.
 
@@ -376,7 +383,7 @@ Linux and macOS:
 SPCOMP=~/sourcemod/addons/sourcemod/scripting/spcomp64 ./build.sh
 ```
 
-Both compile every `.sp` file in `left4dead2/addons/sourcemod/scripting/` straight into `left4dead2/addons/sourcemod/plugins/`, and `l4d2_abandon`, `l4d2_broadcast_accounts`, `l4d2_championship_access`, `l4d2_clip`, `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_server_redirect`, `l4d2_shared_queue` and `l4d2_show_patent_icon` into its `optional/` folder. Commit the `.smx` files together with the sources. The standard SourceMod include files are taken from the `include` folder next to the compiler; set `SOURCEMOD_INCLUDE` if they are somewhere else.
+Both compile every `.sp` file in `left4dead2/addons/sourcemod/scripting/` straight into `left4dead2/addons/sourcemod/plugins/`, and `l4d2_abandon`, `l4d2_broadcast_accounts`, `l4d2_championship_access`, `l4d2_clip`, `l4d2_incidents`, `l4d2_playstats_sync`, `l4d2_ranking`, `l4d2_server_redirect`, `l4d2_shared_queue` and `l4d2_show_patent_icon` into its `optional/` folder. Commit the `.smx` files together with the sources. The standard SourceMod include files are taken from the `include` folder next to the compiler; set `SOURCEMOD_INCLUDE` if they are somewhere else.
 
 The build is reproducible: the same sources and the same compiler give the same bytes on Windows and Linux. To get there, the scripts compile in a temporary folder with relative include paths, fix the compile date and time that SourceMod embeds (`__DATE__` and `__TIME__`), write the plugins uncompressed (`-z0`, because zlib does not compress the same way on every system) and every plugin sets its stack size with `#pragma dynamic` (otherwise the compiler's estimate changes from one run to the next). Each plugin is also compiled once with `-E`, so any warning fails the build.
 

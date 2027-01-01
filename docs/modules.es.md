@@ -20,6 +20,7 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 - [Administradores de los servidores](#administradores-de-los-servidores)
 - [Clips](#clips)
 - [Abandonos de partida](#abandonos-de-partida)
+- [Incidencias](#incidencias)
 - [Reglas](#reglas)
 - [Canales de streaming](#canales-de-streaming)
 - [Cola compartida](#cola-compartida)
@@ -50,12 +51,13 @@ Para qué sirve cada módulo de L4D2 PlayStats Hub, qué hace, quién lo usa y q
 | [Administradores de los servidores](#administradores-de-los-servidores) | Los administradores de los servidores de juego, con sus flags de SourceMod y su inmunidad. | Desactivado | | `l4d2_admins` |
 | [Clips](#clips) | Momentos de las transmisiones en vivo, marcados por los jugadores con `!clip`. | Desactivado | Servidor en vivo | `l4d2_clip` |
 | [Abandonos de partida](#abandonos-de-partida) | Castiga, por regla, a quien deja una partida y no vuelve. | Desactivado | Ranking, Bans | `l4d2_abandon` |
+| [Incidencias](#incidencias) | Detiene y registra a quien hiere a su propio equipo, y registra a quien muere solo. | Desactivado | Ranking, Bans | `l4d2_incidents` |
 | [Reglas](#reglas) | Una página pública con las reglas de los servidores. | Desactivado | | |
 | [Canales de streaming](#canales-de-streaming) | Los canales donde los jugadores transmiten en vivo, mostrados mientras juegan. | Desactivado | | Ninguno |
 | [Cola compartida](#cola-compartida) | Una sola cola de jugadores para todos los servidores de juego. | Desactivado | | `l4d2_shared_queue`, en lugar de `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | La página del Anti-Cheat y quién debe usarlo. | Desactivado | | El plugin del Anti-Cheat, un proyecto aparte |
 
-Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los trece plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
+Todo servidor de juego necesita también `l4d2_playstats_sync`, que envía los archivos de estadísticas. Los catorce plugins de este repositorio están descritos en la [guía de los plugins](../plugins/README.es.md).
 
 ## Activar o desactivar un módulo
 
@@ -292,12 +294,26 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 | Para qué sirve | Quita experiencia y banea, por regla y sin que nadie decida, a quien deja una partida en curso y no vuelve a tiempo. |
 | Por defecto | Desactivado, y empieza solo registrando |
 | Necesita | Los módulos [Ranking](#ranking-y-estadísticas) y [Baneos](#baneos) y el plugin `l4d2_abandon`. |
-| Manual | [Reglas y abandonos de partida](manual/rules.es.md) |
+| Manual | [Reglas, abandonos de partida e incidencias](manual/rules.es.md) |
 
 - **Los jugadores** tienen unos minutos para volver, piden un sustituto con `!sub` y votan para terminar la partida con `!endmatch`.
 - **Los administradores** eligen los tiempos y los castigos, ven cada abandono y deshacen uno equivocado en **Administración > Abandonos de partida**.
 
 ![Los abandonos de partida en el área de administración](images/es/admin-abandons.webp)
+
+## Incidencias
+
+| | |
+|---|---|
+| Para qué sirve | Detiene a quien sigue hiriendo a su propio equipo en una ronda, y registra el fuego amigo y las muertes sin nadie detrás, con todo lo que el juego vio en torno al momento. |
+| Por defecto | Desactivado, y empieza solo registrando |
+| Necesita | Los módulos [Ranking](#ranking-y-estadísticas) y [Baneos](#baneos) y el plugin `l4d2_incidents`. |
+| Manual | [Reglas, abandonos de partida e incidencias](manual/rules.es.md#fuego-amigo-e-incidencias) |
+
+- **Los jugadores** ven un aviso en pantalla antes del límite. Por encima, sus disparos ya no hieren al equipo hasta que termina la ronda.
+- **Los administradores** eligen los límites y los castigos, abren cada incidencia con su clip y deciden en **Administración > Incidencias**. Una muerte nunca se castiga sola.
+
+![Una incidencia en el área de administración](images/es/admin-incident.webp)
 
 ## Reglas
 
@@ -306,12 +322,12 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 | Para qué sirve | Una página pública, enlazada en el menú, con las reglas de los servidores. |
 | Por defecto | Desactivado |
 | Necesita | Nada. |
-| Manual | [Reglas y abandonos de partida](manual/rules.es.md) |
+| Manual | [Reglas, abandonos de partida e incidencias](manual/rules.es.md) |
 
 ![La página Reglas](images/es/rules.webp)
 
 - **Los administradores** escriben el texto en cada idioma en **Administración > Reglas**.
-- **Los visitantes** lo leen en su idioma. Con los abandonos de partida activados, la página también los explica, con los valores en vigor.
+- **Los visitantes** lo leen en su idioma. Con los abandonos de partida o las incidencias activados, la página también los explica, con los valores en vigor.
 
 ## Canales de streaming
 

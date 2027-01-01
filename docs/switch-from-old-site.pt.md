@@ -160,6 +160,7 @@ Copie tudo o que está dentro da pasta `left4dead2` dos plugins (no zip da relea
 | `addons/sourcemod/plugins/optional/l4d2_broadcast_accounts.smx` | Nada: ele é novo. Serve só a um servidor que tem uma conta de transmissão, a conta Steam que transmite as partidas dele de dentro do jogo (veja [Conectando um servidor de jogo](game-server.pt.md#passo-5-carregue-os-plugins-nos-seus-modos-de-partida)). |
 | `addons/sourcemod/plugins/optional/l4d2_clip.smx` | Nada: ele é novo. Serve ao módulo [Clipes](modules.pt.md#clipes), só num servidor com as partidas transmitidas no YouTube (veja [Conectando um servidor de jogo](game-server.pt.md#passo-5-carregue-os-plugins-nos-seus-modos-de-partida)). |
 | `addons/sourcemod/plugins/optional/l4d2_abandon.smx` | Nada: ele é novo. Serve ao módulo [Abandonos de partida](modules.pt.md#abandonos-de-partida) (veja [Conectando um servidor de jogo](game-server.pt.md#passo-5-carregue-os-plugins-nos-seus-modos-de-partida)). |
+| `addons/sourcemod/plugins/optional/l4d2_incidents.smx` | Nada: ele é novo. Serve ao módulo [Ocorrências](modules.pt.md#ocorrências) (veja [Conectando um servidor de jogo](game-server.pt.md#passo-5-carregue-os-plugins-nos-seus-modos-de-partida)). |
 | `addons/sourcemod/translations/**` | Os textos das versões antigas. Copie junto com os arquivos `.smx`: os textos do ranking mudaram. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | As mesmas armas e skins. |
 | `addons/sourcemod/scripting/**` | Os fontes, usados só para compilar. |

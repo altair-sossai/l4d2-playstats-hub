@@ -65,7 +65,7 @@ Um jogador tem um banimento ativo para cada uma delas, então uma semana sem cha
 
 | Aba | O que mostra |
 |---|---|
-| Ativos | Os banimentos em vigor, com o jogador, o que impede, o motivo e o fim. **Detalhes** abre uma janela com tudo sobre o banimento: o dia, quem baniu (um administrador, **Servidor** para um banimento dado pelo console ou por um plugin, **Votação**, **Regra automática** para um [abandono de partida](rules.pt.md), ou **Importado**, com o comando e o servidor embaixo) e as **Tentativas** do jogador de entrar depois do banimento. |
+| Ativos | Os banimentos em vigor, com o jogador, o que impede, o motivo e o fim. **Detalhes** abre uma janela com tudo sobre o banimento: o dia, quem baniu (um administrador, **Servidor** para um banimento dado pelo console ou por um plugin, **Votação**, **Regra automática** para um [abandono de partida](rules.pt.md) ou por fogo amigo, ou **Importado**, com o comando e o servidor embaixo) e as **Tentativas** do jogador de entrar depois do banimento. |
 | Encerrados | Os banimentos que expiraram ou foram retirados. **Detalhes** diz quem os retirou e por quê. Nada é apagado: este é o histórico. |
 | Alertas | Contas que compartilham um endereço IP com uma conta banida e não foram banidas. **Detalhes** tem os botões de banir e ignorar. Veja [Contas relacionadas e alertas](#contas-relacionadas-e-alertas). |
 
@@ -96,7 +96,7 @@ O plugin `l4d2_bans` não acrescenta comandos. Ele escuta os banimentos do Sourc
 | Um plugin que bane, como o `l4d2_mix` quando um jogador abandona o mix | Um banimento mostrado como **Servidor**, com o comando do plugin. É um banimento normal, listado como os outros. |
 | `sm_unban <steamid>` | Libera o acesso aos servidores. O que mais o banimento impede continua impedido. |
 
-Um banimento dado por um [abandono de partida](rules.pt.md) aparece como **Regra automática**. Tirá-lo aqui deixa o abandono contado e a experiência perdida: para devolver a experiência e tirar o banimento juntos, desfaça o abandono em **Administração > Abandonos de partida**.
+Um banimento dado por um [abandono de partida](rules.pt.md) aparece como **Regra automática**. Tirá-lo aqui deixa o abandono contado e a experiência perdida: para devolver a experiência e tirar o banimento juntos, desfaça o abandono em **Administração > Abandonos de partida**. O mesmo vale para um banimento de **Administração > Ocorrências**: descarte a ocorrência lá.
 
 Banir de novo um jogador que já está banido dos servidores substitui o fim e o motivo desse banimento. Quando o banimento também impede outras coisas, elas seguem em um banimento próprio, com o motivo e o fim que tinham. Só os banimentos por Steam ID são guardados; um banimento por endereço IP (`sm_banip`) é aplicado pelo servidor, mas não chega ao site.
 

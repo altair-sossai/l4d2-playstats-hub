@@ -20,6 +20,7 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 - [Administradores dos servidores](#administradores-dos-servidores)
 - [Clipes](#clipes)
 - [Abandonos de partida](#abandonos-de-partida)
+- [Ocorrências](#ocorrências)
 - [Regras](#regras)
 - [Canais de live](#canais-de-live)
 - [Fila compartilhada](#fila-compartilhada)
@@ -50,12 +51,13 @@ Para que serve cada módulo do L4D2 PlayStats Hub, o que ele faz, quem usa e do 
 | [Administradores dos servidores](#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado | | `l4d2_admins` |
 | [Clipes](#clipes) | Momentos das transmissões ao vivo, marcados pelos jogadores com `!clip`. | Desligado | Servidor ao vivo | `l4d2_clip` |
 | [Abandonos de partida](#abandonos-de-partida) | Pune, por regra, quem deixa uma partida e não volta. | Desligado | Ranking, Bans | `l4d2_abandon` |
+| [Ocorrências](#ocorrências) | Contém e registra quem fere o próprio time, e registra quem morre sozinho. | Desligado | Ranking, Bans | `l4d2_incidents` |
 | [Regras](#regras) | Uma página pública com as regras dos servidores. | Desligado | | |
 | [Canais de live](#canais-de-live) | Os canais onde os jogadores fazem live, mostrados enquanto eles jogam. | Desligado | | Nenhum |
 | [Fila compartilhada](#fila-compartilhada) | Uma só fila de jogadores para todos os servidores de jogo. | Desligado | | `l4d2_shared_queue`, no lugar do `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado | | O plugin do Anti-Cheat, um projeto separado |
 
-Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os treze plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
+Todo servidor de jogo também precisa do `l4d2_playstats_sync`, que envia os arquivos de estatísticas. Os quatorze plugins deste repositório estão descritos no [guia dos plugins](../plugins/README.pt.md).
 
 ## Ligando e desligando um módulo
 
@@ -292,12 +294,26 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 | Para que serve | Tira experiência e bane, por regra e sem ninguém decidir, quem deixa uma partida em andamento e não volta a tempo. |
 | Padrão | Desligado, e começa só registrando |
 | Precisa de | Os módulos [Ranking](#ranking-e-estatísticas) e [Banimentos](#banimentos) e o plugin `l4d2_abandon`. |
-| Manual | [Regras e abandonos de partida](manual/rules.pt.md) |
+| Manual | [Regras, abandonos de partida e ocorrências](manual/rules.pt.md) |
 
 - **Jogadores** têm alguns minutos para voltar, pedem um substituto com `!sub` e votam para encerrar a partida com `!endmatch`.
 - **Administradores** escolhem os tempos e as punições, veem cada abandono e desfazem um errado em **Administração > Abandonos de partida**.
 
 ![Os abandonos de partida na área de administração](images/pt/admin-abandons.webp)
+
+## Ocorrências
+
+| | |
+|---|---|
+| Para que serve | Contém quem continua ferindo o próprio time numa rodada, e registra o fogo amigo e as mortes sem ninguém por trás, com tudo o que o jogo viu em torno do momento. |
+| Padrão | Desligado, e começa só registrando |
+| Precisa de | Os módulos [Ranking](#ranking-e-estatísticas) e [Banimentos](#banimentos) e o plugin `l4d2_incidents`. |
+| Manual | [Regras, abandonos de partida e ocorrências](manual/rules.pt.md#fogo-amigo-e-ocorrências) |
+
+- **Jogadores** veem um aviso na tela antes do limite. Acima dele, os tiros deles não ferem mais o time até o fim da rodada.
+- **Administradores** escolhem os limites e as punições, abrem cada ocorrência com o clipe e decidem em **Administração > Ocorrências**. Uma morte nunca é punida sozinha.
+
+![Uma ocorrência na área de administração](images/pt/admin-incident.webp)
 
 ## Regras
 
@@ -306,12 +322,12 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 | Para que serve | Uma página pública, com link no menu, com as regras dos servidores. |
 | Padrão | Desligado |
 | Precisa de | Nada. |
-| Manual | [Regras e abandonos de partida](manual/rules.pt.md) |
+| Manual | [Regras, abandonos de partida e ocorrências](manual/rules.pt.md) |
 
 ![A página Regras](images/pt/rules.webp)
 
 - **Administradores** escrevem o texto em cada idioma em **Administração > Regras**.
-- **Visitantes** leem no seu idioma. Com os abandonos de partida ligados, a página também os explica, com os valores em vigor.
+- **Visitantes** leem no seu idioma. Com os abandonos de partida ou as ocorrências ligados, a página também os explica, com os valores em vigor.
 
 ## Canais de live
 

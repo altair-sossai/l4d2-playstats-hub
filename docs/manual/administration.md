@@ -18,8 +18,9 @@ This page covers the overview, the game servers, the modules, the settings, the 
 | Bans | [Bans > For administrators](bans.md#for-administrators) |
 | Ban requests | [Ban requests > For administrators](ban-requests.md#for-administrators) |
 | Punishments | [Moderation > Punishments](moderation.md#punishments) |
-| Match abandons | [Rules and match abandons > For administrators](rules.md#for-administrators) |
-| Rules | [Rules and match abandons > The Rules page](rules.md#the-rules-page) |
+| Match abandons | [Rules, match abandons and incidents > For administrators](rules.md#for-administrators) |
+| Incidents | [Rules, match abandons and incidents > Friendly fire and incidents](rules.md#friendly-fire-and-incidents) |
+| Rules | [Rules, match abandons and incidents > The Rules page](rules.md#the-rules-page) |
 | Clips | [Clips > For administrators](clips.md#for-administrators) |
 | Streaming channels | [Streaming channels > Reviewing the requests](streaming-channels.md#reviewing-the-requests) |
 
@@ -45,7 +46,7 @@ Every administration page has the same menu on the left, with the page you are o
 |---|---|
 | Site | Overview, Settings, Modules, Administrators, Backup, Rules |
 | Game servers | Game servers, Remote commands, Player connections |
-| Moderation | Bans, Ban requests, Punishments, Match abandons, Site chat, Forced names, Clips, Streaming channels |
+| Moderation | Bans, Ban requests, Punishments, Match abandons, Incidents, Site chat, Forced names, Clips, Streaming channels |
 | Ranking | Game modes, Campaigns, Patents, Community ranking |
 | Championships | Championships |
 | Skin shop | Purchases, Prices, Catalog, Shop settings |
@@ -142,6 +143,7 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 | Shared queue | One queue of players for every game server, kept by the site for the `l4d2_shared_queue` plugin. | | Off | The site does not answer the plugin, and each game server keeps a queue of its own. |
 | Clips | [Clips](clips.md) of the live broadcasts, made by the players with `!clip`. | Live server | Off | No **Clips** and **My clips** menu items, no Clips tab on the player page, and the command answers that the clips are not available. |
 | Match abandons | Takes experience and bans [who leaves a match](rules.md) and does not come back. | Ranking, Bans | Off | The game servers stop watching who leaves. The punishments already given stay. |
+| Incidents | Stops and records who hurts the own team, and records who dies alone. [See how](rules.md#friendly-fire-and-incidents). | Ranking, Bans | Off | Nobody is stopped and nothing is recorded from the next round on. What was recorded, its clips and the punishments stay. |
 | Rules | The [Rules](rules.md) page, linked in the menu. | | Off | No **Rules** menu item. The text is kept. |
 | Anti-Cheat | The page with the Anti-Cheat download and instructions, and who must use the Anti-Cheat on the game servers. | | Off | No **Anti-Cheat** menu item and no **Anti-Cheat settings** page. The anti-cheat plugin gets no mode or lists from the site. |
 | Championships | Championships with participants, teams, draft, stages, brackets, dates and results. | | Off | No **Championships** menu item and no **Championships** page in the administration. The game servers follow no rules of a championship, and `l4d2_championship_access` kicks nobody. |

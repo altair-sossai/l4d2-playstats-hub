@@ -109,6 +109,7 @@ Um teste falha quando o modelo e as migrations do banco de dados em uso não bat
   |---|---|
   | Uma lista com páginas | `Page<T>` (`Page<T>.Of` corta uma lista já em memória, `ToPageAsync` uma consulta), `PaginationModel.Of` e a partial `_Pagination` |
   | Uma caixa de busca | `_SearchForm`, com o botão que limpa a busca, ou `_SearchBox` dentro de um formulário com outros filtros |
+  | Uma regra que tira experiência e bane por degraus | `PenaltySettings`, `PenaltyLadder` e `IPenaltyService` no core; `_PenaltySteps` para os campos, `_PenaltyStatus` para a etiqueta e `Rules/_PenaltyCost` para a página Regras |
   | Uma janela | `_ModalClose` no cabeçalho e `_ModalFooter` para Cancelar e o botão que salva; `_DetailsButton` e `_DetailsModal` para os detalhes de uma linha |
   | Um endereço do site | Os helpers `*Urls`, montados com `QueryUrl`, que deixa de fora valores vazios e a página 1; `Request.SiteUrl(site)` para o endereço completo |
   | O nome de um jogador | `DisplayNames.Apply`, ou `DisplayNames.NameOrId` quando o jogador sem nome mostra o SteamID64 |

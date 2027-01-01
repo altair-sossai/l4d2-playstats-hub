@@ -1,10 +1,10 @@
-# Reglas y abandonos de partida
+# Reglas, abandonos de partida e incidencias
 
 🌐 [English](rules.md) | [Português](rules.pt.md) | **Español**
 
 La página **Reglas** (`/rules`), enlazada en el menú, les dice a los jugadores qué se espera de ellos en los servidores de juego. Los **abandonos de partida** son la primera regla que el sitio aplica por sí mismo: quien deja una partida y no vuelve pierde experiencia y queda baneado por un tiempo, sin que nadie decida caso por caso.
 
-Son dos módulos, desactivados por defecto: **Reglas** y **Abandonos de partida**. Un administrador los activa en **Administración > Módulos**. Los abandonos necesitan los módulos de ranking y de [bans](bans.es.md), y el plugin `l4d2_abandon` en los servidores de juego.
+Son tres módulos, desactivados por defecto: **Reglas**, **Abandonos de partida** e [**Incidencias**](#fuego-amigo-e-incidencias). Un administrador los activa en **Administración > Módulos**. Los abandonos necesitan los módulos de ranking y de [bans](bans.es.md), y el plugin `l4d2_abandon` en los servidores de juego.
 
 ## Contenido
 
@@ -13,6 +13,7 @@ Son dos módulos, desactivados por defecto: **Reglas** y **Abandonos de partida*
 - [Salir sin abandonar](#salir-sin-abandonar)
 - [Cuánto cuesta un abandono](#cuánto-cuesta-un-abandono)
 - [Para administradores](#para-administradores)
+- [Fuego amigo e incidencias](#fuego-amigo-e-incidencias)
 - [Conviene saber](#conviene-saber)
 
 ## La página Reglas
@@ -60,8 +61,8 @@ Los juegos de campeonato quedan fuera.
 
 | Abandono | Experiencia | Ban de los servidores |
 |---|---|---|
-| 1.º | -150 | 1 día |
-| 2.º | -300 | 2 días |
+| 1.º | -150 | 2 días |
+| 2.º | -300 | 3 días |
 | 3.º en adelante | -500 | 1 semana |
 
 - Los abandonos de todos los servidores de juego cuentan juntos.
@@ -88,11 +89,53 @@ Los juegos de campeonato quedan fuera.
 | Caída de conexión (min) | 10 | Nunca menor que el tiempo de arriba. |
 | Días para reiniciar | 30 | Cuándo la cuenta vuelve al primero. |
 | Votos para terminar (%) | 60 | De los jugadores en los equipos. De 51 a 100. |
-| Experiencia perdida y ban, en horas | 150 y 24, 300 y 48, 500 y 168 | Para el 1.º, el 2.º y el 3.er abandono en adelante. `0` omite esa parte. |
+| Experiencia perdida y ban, en horas | 150 y 48, 300 y 72, 500 y 168 | Para el 1.º, el 2.º y el 3.er abandono en adelante. `0` omite esa parte. |
 
 Los servidores de juego leen los tiempos cuando empieza un mapa. El castigo usa los valores del momento en que el abandono llega al sitio.
 
 Los servidores de juego necesitan el plugin `l4d2_abandon`. Consulta [Conectar un servidor de juego](../game-server.es.md#paso-5-carga-los-plugins-en-tus-modos-de-partida).
+
+## Fuego amigo e incidencias
+
+Con el módulo **Incidencias** activado, y el plugin `l4d2_incidents` en los servidores de juego, se vigilan dos cosas desde que una ronda empieza hasta que termina.
+
+**Fuego amigo.** El daño de cada jugador a sus compañeros se suma durante toda la ronda, también a quien ya está caído o tiene poca vida, y salir y volver no lo borra. El fuego no cuenta, ni los disparos a quien está atrapado por un infectado.
+
+| Daño en la ronda | Qué pasa |
+|---|---|
+| 20 | Un aviso en la pantalla del jugador, que nadie más ve |
+| 30 | Los disparos del jugador ya no hieren al equipo hasta que termina la ronda, y el caso va al sitio |
+
+**Muertes y caídas.** Un superviviente que muere sin que nadie lo cause queda registrado: una caída, un lugar mortal del mapa, el comando kill o daño propio. También una caída que solo derriba. Nada de esto se castiga solo, porque la mayoría son accidentes.
+
+**Administración > Incidencias** (`/admin/incidents`) tiene tres pestañas: **Fuego amigo**, **Muertes y caídas** y **Configuración**.
+
+![Las incidencias en el área de administración](../images/es/admin-incidents.webp)
+
+El botón de una fila abre la incidencia, con:
+
+- el clip del momento, cuando el servidor se estaba transmitiendo y el módulo **Clips** está activado. Solo lo ve la administración, y no se avisa al jugador;
+- quién fue alcanzado, con qué y cómo; o, en una muerte, las señales de un accidente o de algo hecho a propósito: un infectado empujando o atrapando al jugador, un salto, la vida, cuántos compañeros estaban de pie;
+- el lugar, el camino de los últimos 10 segundos, quién estaba jugando, y los disparos y el chat segundo a segundo;
+- la decisión: **Fue a propósito: castigar** quita la experiencia y banea según los pasos de la configuración, y **Fue un accidente: descartar** devuelve lo que se quitó.
+
+![Una incidencia](../images/es/admin-incident.webp)
+
+**Configuración**:
+
+![La configuración de las incidencias](../images/es/admin-incidents-settings.webp)
+
+| Ajuste | Por defecto | Qué hace |
+|---|---|---|
+| Qué hacer por encima del límite | Solo registrar | Vale para el fuego amigo. En ambos casos los disparos dejan de herir al equipo; lo que solo se registra nunca cuenta después. |
+| Daño para avisar | 20 | `0` para no avisar. |
+| Daño para detener | 30 | Desde aquí los disparos ya no hieren al equipo en la ronda. |
+| Días para reiniciar | 30 | Cuándo la cuenta vuelve a la primera. |
+| Muertes y caídas sin que nadie lo cause | Activado | Desactivado, solo se registra el fuego amigo. |
+| Un clip de cada incidencia | Activado | Necesita el módulo **Clips** y una transmisión. |
+| Experiencia perdida y baneo, en horas | 150 y 48, 300 y 72, 500 y 168 | Para la 1.ª, la 2.ª y la 3.ª vez en adelante. Cada tipo de incidencia tiene su propia cuenta. |
+
+Los servidores de juego leen los ajustes cuando empieza un mapa y cuando empieza una ronda.
 
 ## Conviene saber
 
