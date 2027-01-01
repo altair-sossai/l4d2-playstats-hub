@@ -23,11 +23,8 @@ public class NameRequestService(HubDbContext dbContext, HubState hubState, ICloc
 {
     public Task<Page<NameRequest>> PageAsync(PlayerSearch search, int page, int size, CancellationToken cancellationToken = default)
     {
-        var query =
-            from request in dbContext.NameRequests.AsNoTracking()
-            join profile in dbContext.PlayerProfiles.AsNoTracking() on request.CommunityId equals profile.CommunityId into profiles
-            from profile in profiles.DefaultIfEmpty()
-            select new { Request = request, request.CommunityId, request.Name, Current = profile == null ? null : profile.DisplayName };
+        var query = dbContext.NameRequests.AsNoTracking()
+            .LeftJoin(dbContext.PlayerProfiles.AsNoTracking(), request => request.CommunityId, profile => profile.CommunityId, (request, profile) => new { Request = request, request.CommunityId, request.Name, Current = profile == null ? null : profile.DisplayName });
 
         return Ordered(search.Apply(query, row => row.CommunityId, row => row.Name, row => row.Current).Select(row => row.Request)).ToPageAsync(page, size, cancellationToken);
     }

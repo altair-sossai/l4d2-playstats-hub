@@ -31,11 +31,8 @@ public class StreamChannelService(HubDbContext dbContext, HubState hubState, ICl
 
     public async Task<Page<StreamChannelRow>> PageAsync(StreamChannelsQuery query, int page, int size, CancellationToken cancellationToken = default)
     {
-        var rows =
-            from channel in dbContext.StreamChannels.AsNoTracking()
-            join profile in dbContext.PlayerProfiles.AsNoTracking() on channel.CommunityId equals profile.CommunityId into profiles
-            from profile in profiles.DefaultIfEmpty()
-            select new { Row = channel, channel.CommunityId, Name = profile == null ? null : profile.DisplayName, Approved = channel.Channel, Requested = channel.RequestedChannel };
+        var rows = dbContext.StreamChannels.AsNoTracking()
+            .LeftJoin(dbContext.PlayerProfiles.AsNoTracking(), channel => channel.CommunityId, profile => profile.CommunityId, (channel, profile) => new { Row = channel, channel.CommunityId, Name = profile == null ? null : profile.DisplayName, Approved = channel.Channel, Requested = channel.RequestedChannel });
 
         if (query.WaitingOnly)
             rows = rows.Where(row => row.Row.Request != null);
