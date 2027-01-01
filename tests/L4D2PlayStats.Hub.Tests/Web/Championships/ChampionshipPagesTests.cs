@@ -262,6 +262,34 @@ public partial class ChampionshipPagesTests
     }
 
     [TestMethod]
+    public async Task ACaptainIsToldWhatTheSiteDrawsBeforeAcceptingADateCloserThanTheLimit()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+
+        var (slug, seriesId, _) = await KnockoutAsync(factory);
+        var area = $"/championships/{slug}/captain";
+        var series = $"{area}/series/{seriesId}";
+
+        using var captainA = factory.Client(FirstPlayer);
+        using var viceB = factory.Client(FirstPlayer + 3);
+
+        await HubWebFactory.PostFormAsync(captainA, area, $"{series}/proposals", new Dictionary<string, string> { ["date"] = DateTime.UtcNow.AddDays(10).ToString("yyyy-MM-ddT21:00") });
+
+        var withAFarDate = await viceB.GetStringAsync(area);
+
+        Assert.Contains("With less than 24 hours to the date, the site draws the campaigns still missing as soon as the series is scheduled", withAFarDate);
+        Assert.Contains("Accept this date? When both teams accept the same date, the series is scheduled for it.", withAFarDate);
+        Assert.DoesNotContain("It is so close", withAFarDate);
+
+        await HubWebFactory.PostFormAsync(captainA, area, $"{series}/proposals", new Dictionary<string, string> { ["date"] = DateTime.UtcNow.AddHours(20).ToString("yyyy-MM-ddTHH:mm") });
+
+        var withACloseDate = await viceB.GetStringAsync(area);
+
+        Assert.Contains("Accept this date? It is so close that the site draws the campaigns still missing as soon as the series is scheduled.", withACloseDate);
+        Assert.Contains("Accept this date? When both teams accept the same date, the series is scheduled for it.", withACloseDate);
+    }
+
+    [TestMethod]
     public async Task TheMatchPageShowsTheChampionshipOfItsGame()
     {
         using var factory = await ChampionshipWeb.FactoryAsync();

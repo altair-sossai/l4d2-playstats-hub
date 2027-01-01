@@ -83,6 +83,14 @@
                 </div>
                 <div class="modal-body">
                     <p class="text-muted">@L["The series is scheduled when both teams accept the same date. Your proposal is already accepted by your team."]</p>
+                    @if (championship.PickDeadlines && !vetoesDone)
+                    {
+                        <p class="text-warning"><span class="glyphicon glyphicon-time" aria-hidden="true"></span> @L["With less than {0} hours to the date, the site draws the vetoes still missing as soon as the series is scheduled: veto before agreeing on a date that close.", Math.Max(championship.VetoHoursBefore, championship.PickHoursBefore)]</p>
+                    }
+                    @if (championship.PickDeadlines && stage.CampaignRule == ChampionshipCampaignRule.Picks && ChampionshipPickDeadlines.PicksMissing(series).Count > 0)
+                    {
+                        <p class="text-warning"><span class="glyphicon glyphicon-time" aria-hidden="true"></span> @L["With less than {0} hours to the date, the site draws the campaigns still missing as soon as the series is scheduled: choose them before agreeing on a date that close.", championship.PickHoursBefore]</p>
+                    }
                     @if (proposals.Count == 0)
                     {
                         <p class="text-muted">@L["No date was proposed yet."]</p>
@@ -96,6 +104,8 @@
                                 var mineProposal = proposal.TeamId == team.Id;
                                 var myAnswer = teamA ? proposal.TeamAAnswer : proposal.TeamBAnswer;
                                 var theirAnswer = teamA ? proposal.TeamBAnswer : proposal.TeamAAnswer;
+                                var vetoesAtOnce = ChampionshipPickDeadlines.VetoesDrawnAtOnce(championship, stage, series, proposal.DateUtc, view.NowUtc);
+                                var picksAtOnce = ChampionshipPickDeadlines.PicksDrawnAtOnce(championship, stage, series, proposal.DateUtc, view.NowUtc);
 
                                 <tr class="@(proposal.Confirmed ? "success" : proposal.Refused ? "text-muted" : null)">
                                     <td>
@@ -115,7 +125,7 @@
                                         {
                                             <form method="post" asp-antiforgery="true" action="@Model.Url/series/@series.Id/proposals/@proposal.Id/answer">
                                                 <input type="hidden" name="@AppConsts.AdminTabQuery" value="@tab" data-admin-tab-field/>
-                                                <button type="submit" name="accept" value="true" class="btn btn-success btn-xs" disabled="@(myAnswer == ChampionshipAnswer.Accepted)" data-confirm="@L["Accept this date? When both teams accept the same date, the series is scheduled for it."]">@L["Accept"]</button>
+                                                <button type="submit" name="accept" value="true" class="btn btn-success btn-xs" disabled="@(myAnswer == ChampionshipAnswer.Accepted)" data-confirm="@AcceptQuestion(vetoesAtOnce, picksAtOnce)">@L["Accept"]</button>
                                                 <button type="submit" name="accept" value="false" class="btn btn-default btn-xs" disabled="@(myAnswer == ChampionshipAnswer.Refused)" data-confirm="@L["Refuse this date? The other team needs to propose another one."]">@L["Refuse"]</button>
                                             </form>
                                         }
@@ -245,6 +255,17 @@
             ChampionshipAnswer.Accepted => "✔ " + L["Accepted"].Value,
             ChampionshipAnswer.Refused => "✖ " + L["Refused"].Value,
             _ => L["Waiting"].Value
+        };
+    }
+
+    private string AcceptQuestion(bool vetoesAtOnce, bool picksAtOnce)
+    {
+        return (vetoesAtOnce, picksAtOnce) switch
+        {
+            (true, true) => L["Accept this date? It is so close that the site draws the vetoes and the campaigns still missing as soon as the series is scheduled."].Value,
+            (true, false) => L["Accept this date? It is so close that the site draws the vetoes still missing as soon as the series is scheduled."].Value,
+            (false, true) => L["Accept this date? It is so close that the site draws the campaigns still missing as soon as the series is scheduled."].Value,
+            _ => L["Accept this date? When both teams accept the same date, the series is scheduled for it."].Value
         };
     }
 }

@@ -3,6 +3,7 @@ using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
@@ -294,6 +295,41 @@ public class ChampionshipPickDeadlineTests
         Assert.AreEqual(saved, after.UpdatedAtUtc);
         Assert.IsNull(series.TeamBVetoCampaignId);
         Assert.IsTrue(series.Games.Where(game => game.Number > 1).All(game => game.CampaignId == null));
+    }
+
+    [TestMethod]
+    public async Task ADateCloserThanALimitIsKnownToBeDrawnAtOnceBeforeItIsSet()
+    {
+        using var hub = new TestHub();
+
+        var (_, seriesId) = await SeriesAsync(hub);
+        var now = hub.Clock.UtcNow;
+        var (loaded, stage, series) = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().SeriesAsync(seriesId));
+
+        Assert.IsFalse(ChampionshipPickDeadlines.VetoesDrawnAtOnce(loaded, stage, series, now.AddHours(72).AddMinutes(1), now));
+        Assert.IsTrue(ChampionshipPickDeadlines.VetoesDrawnAtOnce(loaded, stage, series, now.AddHours(72), now));
+        Assert.IsFalse(ChampionshipPickDeadlines.PicksDrawnAtOnce(loaded, stage, series, now.AddHours(24).AddMinutes(1), now));
+        Assert.IsTrue(ChampionshipPickDeadlines.PicksDrawnAtOnce(loaded, stage, series, now.AddHours(24), now));
+
+        await ScheduleAsync(hub, seriesId, now.AddHours(20));
+
+        Assert.AreEqual(1, await DrawAsync(hub));
+
+        (loaded, stage, series) = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().SeriesAsync(seriesId));
+
+        Assert.IsTrue(series.TeamAVetoDrawn && series.TeamBVetoDrawn);
+        Assert.IsTrue(series.Games.All(game => game.CampaignId != null));
+        Assert.IsFalse(ChampionshipPickDeadlines.VetoesDrawnAtOnce(loaded, stage, series, now.AddHours(20), now));
+        Assert.IsFalse(ChampionshipPickDeadlines.PicksDrawnAtOnce(loaded, stage, series, now.AddHours(20), now));
+
+        var (withoutLimits, otherSeriesId) = await SeriesAsync(hub);
+
+        await SettingsAsync(hub, withoutLimits.Id, false, 72, 24);
+
+        (loaded, stage, series) = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().SeriesAsync(otherSeriesId));
+
+        Assert.IsFalse(ChampionshipPickDeadlines.VetoesDrawnAtOnce(loaded, stage, series, now.AddHours(20), now));
+        Assert.IsFalse(ChampionshipPickDeadlines.PicksDrawnAtOnce(loaded, stage, series, now.AddHours(20), now));
     }
 
     private static async Task<(Championship Championship, int SeriesId)> SeriesAsync(TestHub hub)

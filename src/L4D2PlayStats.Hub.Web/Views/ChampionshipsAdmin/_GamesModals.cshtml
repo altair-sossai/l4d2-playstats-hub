@@ -6,7 +6,8 @@
     var built = view.Stages.Where(stage => stage.Generated).ToList();
     var campaigns = view.AdminCampaigns;
     var returnUrl = QueryUrl.Build(Model.Url, (AppConsts.AdminTabQuery, AppConsts.ChampionshipAdminGamesTab), (AppConsts.ChampionshipStageQuery, Model.StageFilter), (AppConsts.ChampionshipGamesPageQuery, Model.Series.Number));
-    var championshipServer = Model.ServerName(Model.Championship.ServerId);
+    var championship = Model.Championship;
+    var championshipServer = Model.ServerName(championship.ServerId);
 }
 
 <div class="modal fade" id="games-deadline-modal" tabindex="-1" role="dialog" aria-labelledby="games-deadline-title">
@@ -92,7 +93,7 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-sm-6 form-group">
-                                <label for="series-date-@series.Id">@L["Scheduled for"]</label>
+                                <label for="series-date-@series.Id">@L["Scheduled for"] @(championship.PickDeadlines ? FieldHelp.Tip(L["A date closer than the time limits of the captains ({0} hours for the vetoes, {1} for the campaigns) makes the site draw what is still missing within a minute.", Math.Max(championship.VetoHoursBefore, championship.PickHoursBefore), championship.PickHoursBefore]) : null)</label>
                                 <input type="datetime-local" class="form-control" id="series-date-@series.Id" name="scheduledAt" value="@ChampionshipDates.Input(series.ScheduledAtUtc, view.TimeZone)">
                             </div>
                             <div class="col-sm-6 form-group">

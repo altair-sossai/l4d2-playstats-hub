@@ -77,11 +77,40 @@ public static class ChampionshipPickDeadlines
                && (VetoMissing(series, true) || VetoMissing(series, false));
     }
 
+    /// <summary>
+    /// Whether the site would draw vetoes as soon as the series were scheduled for this date: the limit would
+    /// already be past, so the captains would have no time to veto.
+    /// </summary>
+    public static bool VetoesDrawnAtOnce(Championship championship, ChampionshipStage stage, ChampionshipSeries series, DateTime scheduledAtUtc, DateTime nowUtc)
+    {
+        return Draws(championship)
+               && stage.Veto
+               && !Started(series)
+               && (VetoMissing(series, true) || VetoMissing(series, false))
+               && scheduledAtUtc.AddHours(-Math.Max(championship.VetoHoursBefore, championship.PickHoursBefore)) <= nowUtc;
+    }
+
+    /// <summary>
+    /// The same for the campaigns the teams still have to choose.
+    /// </summary>
+    public static bool PicksDrawnAtOnce(Championship championship, ChampionshipStage stage, ChampionshipSeries series, DateTime scheduledAtUtc, DateTime nowUtc)
+    {
+        return Draws(championship)
+               && stage.CampaignRule == ChampionshipCampaignRule.Picks
+               && PicksMissing(series).Count > 0
+               && scheduledAtUtc.AddHours(-championship.PickHoursBefore) <= nowUtc;
+    }
+
     private static bool Applies(Championship championship, ChampionshipSeries series)
     {
-        return championship is { PickDeadlines: true, Status: ChampionshipStatus.Running, CaptainsPaused: false }
+        return Draws(championship)
                && series is { Finished: false, Walkover: false, Bye: false, ScheduledAtUtc: not null }
                && series.HasTeams;
+    }
+
+    private static bool Draws(Championship championship)
+    {
+        return championship is { PickDeadlines: true, Status: ChampionshipStatus.Running, CaptainsPaused: false };
     }
 
     private static DateTime? At(Championship championship, ChampionshipSeries series, int hoursBefore)
