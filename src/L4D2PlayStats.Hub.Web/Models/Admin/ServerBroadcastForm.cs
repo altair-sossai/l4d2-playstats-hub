@@ -11,6 +11,7 @@ public class ServerBroadcastForm
     public int? MinimumPlayers { get; set; }
     public int? StartAfterSeconds { get; set; }
     public int? StopAfterSeconds { get; set; }
+    public int? MaximumPerMatch { get; set; }
     public int? DelayInSeconds { get; set; }
     public BroadcastVideoQuality? VideoQuality { get; set; }
     public BroadcastFramesPerSecond? FramesPerSecond { get; set; }

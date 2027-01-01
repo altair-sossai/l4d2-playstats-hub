@@ -14,6 +14,7 @@ public class ServerBroadcastFormValidator : AbstractValidator<ServerBroadcastFor
         RuleFor(form => form.MinimumPlayers).Range(Core.AppConsts.GameServerBroadcastMinPlayers, Core.AppConsts.GameServerBroadcastMaxPlayers, AppConsts.ServerBroadcastPlayersInvalidMessage);
         RuleFor(form => form.StartAfterSeconds).Range(Core.AppConsts.GameServerBroadcastMinStartAfterInSeconds, Core.AppConsts.GameServerBroadcastMaxStartAfterInSeconds, AppConsts.ServerBroadcastStartAfterInvalidMessage);
         RuleFor(form => form.StopAfterSeconds).Range(Core.AppConsts.GameServerBroadcastMinStopAfterInSeconds, Core.AppConsts.GameServerBroadcastMaxStopAfterInSeconds, AppConsts.ServerBroadcastStopAfterInvalidMessage);
+        RuleFor(form => form.MaximumPerMatch).Range(Core.AppConsts.GameServerBroadcastMinPerMatch, Core.AppConsts.GameServerBroadcastMaxPerMatch, AppConsts.ServerBroadcastMaximumPerMatchInvalidMessage);
         RuleFor(form => form.DelayInSeconds).Range(Core.AppConsts.GameServerBroadcastMinDelayInSeconds, Core.AppConsts.GameServerBroadcastMaxDelayInSeconds, AppConsts.ServerBroadcastDelayInvalidMessage);
         RuleFor(form => form.VideoQuality).IsInEnum().WithMessage(AppConsts.ServerBroadcastValueInvalidMessage);
         RuleFor(form => form.FramesPerSecond).IsInEnum().WithMessage(AppConsts.ServerBroadcastValueInvalidMessage);

@@ -162,6 +162,7 @@ public class AdminController(
                 MinimumPlayers = form.MinimumPlayers,
                 StartAfterSeconds = form.StartAfterSeconds,
                 StopAfterSeconds = form.StopAfterSeconds,
+                MaximumPerMatch = form.MaximumPerMatch,
                 DelayInSeconds = form.DelayInSeconds,
                 VideoQuality = form.VideoQuality,
                 FramesPerSecond = form.FramesPerSecond,

@@ -153,6 +153,17 @@ public class ValidatorTests
     }
 
     [TestMethod]
+    [DataRow(null, null)]
+    [DataRow(1, null)]
+    [DataRow(10, null)]
+    [DataRow(0, WebConsts.ServerBroadcastMaximumPerMatchInvalidMessage)]
+    [DataRow(11, WebConsts.ServerBroadcastMaximumPerMatchInvalidMessage)]
+    public void TheBroadcastOfAServerTakesItsBroadcastsPerMatchWithinTheirLimits(int? maximumPerMatch, string? expected)
+    {
+        Assert.AreEqual(expected, Error(new ServerBroadcastFormValidator(), new ServerBroadcastForm { MaximumPerMatch = maximumPerMatch }));
+    }
+
+    [TestMethod]
     [DataRow(null, null, null, null)]
     [DataRow(BroadcastVideoQuality.Hd720, BroadcastFramesPerSecond.Fps30, 2000, null)]
     [DataRow(BroadcastVideoQuality.FullHd1080, BroadcastFramesPerSecond.Fps60, 20000, null)]
@@ -179,6 +190,7 @@ public class ValidatorTests
         Assert.Contains($"from {CoreConsts.GameServerBroadcastMinPlayers} to {CoreConsts.GameServerBroadcastMaxPlayers},", WebConsts.ServerBroadcastPlayersInvalidMessage);
         Assert.Contains($"from {CoreConsts.GameServerBroadcastMinStartAfterInSeconds} to {CoreConsts.GameServerBroadcastMaxStartAfterInSeconds},", WebConsts.ServerBroadcastStartAfterInvalidMessage);
         Assert.Contains($"from {CoreConsts.GameServerBroadcastMinStopAfterInSeconds} to {CoreConsts.GameServerBroadcastMaxStopAfterInSeconds},", WebConsts.ServerBroadcastStopAfterInvalidMessage);
+        Assert.Contains($"from {CoreConsts.GameServerBroadcastMinPerMatch} to {CoreConsts.GameServerBroadcastMaxPerMatch},", WebConsts.ServerBroadcastMaximumPerMatchInvalidMessage);
         Assert.Contains($"from {CoreConsts.GameServerBroadcastMinDelayInSeconds} to {CoreConsts.GameServerBroadcastMaxDelayInSeconds} seconds", WebConsts.ServerBroadcastDelayInvalidMessage);
         Assert.Contains($"from {CoreConsts.GameServerBroadcastMinVideoBitrateInKbps} to {CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps} kbps", WebConsts.ServerBroadcastVideoBitrateInvalidMessage);
     }
@@ -194,6 +206,7 @@ public class ValidatorTests
         Assert.Contains($" {CoreConsts.GameServerBroadcastMinPlayers} a {CoreConsts.GameServerBroadcastMaxPlayers},", translations[WebConsts.ServerBroadcastPlayersInvalidMessage]);
         Assert.Contains($" {CoreConsts.GameServerBroadcastMinStartAfterInSeconds} a {CoreConsts.GameServerBroadcastMaxStartAfterInSeconds},", translations[WebConsts.ServerBroadcastStartAfterInvalidMessage]);
         Assert.Contains($" {CoreConsts.GameServerBroadcastMinStopAfterInSeconds} a {CoreConsts.GameServerBroadcastMaxStopAfterInSeconds},", translations[WebConsts.ServerBroadcastStopAfterInvalidMessage]);
+        Assert.Contains($" {CoreConsts.GameServerBroadcastMinPerMatch} a {CoreConsts.GameServerBroadcastMaxPerMatch},", translations[WebConsts.ServerBroadcastMaximumPerMatchInvalidMessage]);
         Assert.Contains($" {CoreConsts.GameServerBroadcastMinDelayInSeconds} a {CoreConsts.GameServerBroadcastMaxDelayInSeconds} ", translations[WebConsts.ServerBroadcastDelayInvalidMessage]);
         Assert.Contains($" {CoreConsts.GameServerBroadcastMinVideoBitrateInKbps} a {CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps} kbps", translations[WebConsts.ServerBroadcastVideoBitrateInvalidMessage]);
     }

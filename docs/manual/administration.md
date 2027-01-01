@@ -118,6 +118,7 @@ The rest of the tab is for the program that broadcasts the matches of this serve
 | Video quality | 1080p | The size of the video of the broadcast: **720p** (1280x720) or **1080p** (1920x1080). |
 | Frames per second | 60 | How many frames the video of the broadcast has each second: **30** or **60**. |
 | Bitrate (kbps) | Automatic | How much data the video of the broadcast uses each second. From 2000 to 20000. Empty uses the bitrate of the quality and the frames per second chosen: 4000 for 720p at 30, 6000 for 720p at 60, 8000 for 1080p at 30 and 12000 for 1080p at 60. Measured on the machine of the project, 1080p only looks better than 720p from about 9000 kbps; below that, choose 720p. |
+| Max. per match | 3 | How many broadcasts a match can have: the first one and the ones opened after YouTube ended one in the middle of the match. After the last one, the rest of the match is not broadcast. From 1 to 10. |
 
 **Save** saves the account and these values together: a text that is not a Steam account, or a value outside its range, is refused and nothing is saved. None of these values is in the [public API](../public-api.md).
 

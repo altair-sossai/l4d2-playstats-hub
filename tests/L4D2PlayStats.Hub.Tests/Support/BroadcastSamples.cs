@@ -17,7 +17,7 @@ public static class BroadcastSamples
     public const string Map = "c8m3_sewers";
     public const string Campaign = "No Mercy";
 
-    public static Task<GameServer?> SetBroadcastAsync(this IServiceProvider services, int serverId, long? communityId = null, bool enabled = false, string? title = null, BroadcastPrivacy privacy = BroadcastPrivacy.Public, int? minimumPlayers = null, int? startAfterSeconds = null, int? stopAfterSeconds = null, int? delayInSeconds = null, BroadcastVideoQuality? videoQuality = null, BroadcastFramesPerSecond? framesPerSecond = null, int? videoBitrateInKbps = null)
+    public static Task<GameServer?> SetBroadcastAsync(this IServiceProvider services, int serverId, long? communityId = null, bool enabled = false, string? title = null, BroadcastPrivacy privacy = BroadcastPrivacy.Public, int? minimumPlayers = null, int? startAfterSeconds = null, int? stopAfterSeconds = null, int? maximumPerMatch = null, int? delayInSeconds = null, BroadcastVideoQuality? videoQuality = null, BroadcastFramesPerSecond? framesPerSecond = null, int? videoBitrateInKbps = null)
     {
         var options = new ServerBroadcastOptions
         {
@@ -28,6 +28,7 @@ public static class BroadcastSamples
             MinimumPlayers = minimumPlayers,
             StartAfterSeconds = startAfterSeconds,
             StopAfterSeconds = stopAfterSeconds,
+            MaximumPerMatch = maximumPerMatch,
             DelayInSeconds = delayInSeconds,
             VideoQuality = videoQuality,
             FramesPerSecond = framesPerSecond,
