@@ -31,16 +31,18 @@ O menu no topo de cada página leva aos recursos. Um recurso que o administrador
 | Servidor | A partida em andamento nos seus servidores de jogo. | [Servidor ao vivo](live-server.pt.md) |
 | Skins | A loja de skins de armas. | [Loja de skins de armas](skin-shop.pt.md) |
 | Anti-Cheat | A página que oferece o programa Anti-Cheat e diz a um jogador logado se ele precisa usá-lo. | [Anti-Cheat](anti-cheat.pt.md) |
+| Regras | As regras dos servidores e o que acontece com quem deixa uma partida. | [Regras e abandonos de partida](rules.pt.md) |
 | Mais > Jogadores | Todos os jogadores do período, com uma visão geral ou os totais de qualquer estatística, para qualquer temporada, ano ou todo o período. | [Jogadores](players.pt.md) |
 | Mais > Patentes | Os níveis de patente. | [Patentes](patents.pt.md) |
 | Mais > Banimentos | Os jogadores banidos dos servidores de jogo agora. | [Banimentos](bans.pt.md) |
+| Mais > Clipes | Os momentos das transmissões que os jogadores guardaram com `!clip`. | [Clipes](clips.pt.md) |
 | Mais > Comandos | Todos os comandos dos servidores de jogo, com exemplos. | [Comandos do servidor de jogo](commands.pt.md) |
 | Admin | A área de administração, só para administradores. | [Administração](administration.pt.md) |
 | Estrelas | Quantas estrelas o jogador logado pode gastar na loja. | [Loja de skins de armas](skin-shop.pt.md) |
 | Sino | O que aconteceu que diz respeito ao jogador logado, com as não lidas contadas. | [Notificações](notifications.pt.md) |
 | Torre | A área do capitão, para o capitão ou vice-capitão de um campeonato. | [Campeonatos > A área do capitão](championships.pt.md#a-área-do-capitão) |
 | Avatar | A página do jogador logado. | [Jogadores](players.pt.md) |
-| Configurações (engrenagem) | Tema, idioma, login e logout. | [Idiomas, temas e celulares](languages-and-themes.pt.md) |
+| Configurações (engrenagem) | Tema, idioma, login e logout e, para um jogador logado, **Meu nome**, **Meus clipes** e **Meus canais**. | [Idiomas, temas e celulares](languages-and-themes.pt.md), [Moderação > Nomes forçados](moderation.pt.md#nomes-forçados), [Clipes](clips.pt.md), [Canais de live](streaming-channels.pt.md) |
 
 O login é feito com a Steam. Os visitantes não precisam fazer login para ver o ranking, as partidas ou o servidor ao vivo. O login é necessário para comprar skins, votar no ranking da comunidade, usar o chat do site, pedir para participar de um campeonato e liderar uma equipe, receber notificações e administrar o site.
 
@@ -87,10 +89,10 @@ O login é feito com a Steam. Os visitantes não precisam fazer login para ver o
 
 | Quem | Pode |
 |---|---|
-| Qualquer visitante | Ver o ranking, as partidas, os jogadores, as patentes, o servidor ao vivo, o ranking da comunidade, o catálogo da loja, os campeonatos, os banimentos, a página de comandos e a página do Anti-Cheat. |
-| Um jogador logado | Tudo o que está acima, e também: comprar e equipar skins, votar no ranking da comunidade (depois de partidas suficientes), escrever no chat do site, pedir para participar de um campeonato e ler as notificações. |
+| Qualquer visitante | Ver o ranking, as partidas, os jogadores, as patentes, o servidor ao vivo, o ranking da comunidade, o catálogo da loja, os campeonatos, os banimentos, os clipes abertos a todos, as regras, a página de comandos e a página do Anti-Cheat. |
+| Um jogador logado | Tudo o que está acima, e também: comprar e equipar skins, votar no ranking da comunidade (depois de partidas suficientes), escrever no chat do site, pedir para participar de um campeonato, pedir o banimento de um jogador, guardar e cuidar dos próprios clipes, adicionar seus canais de live, pedir um nome novo e ler as notificações. |
 | Um capitão ou vice-capitão | Tudo o que está acima, e também a área do capitão: o draft, o nome, a tag e a bandeira da equipe, as datas, os vetos e as campanhas. |
-| Um administrador do site | Tudo o que está acima, e também: a área de administração, punições, edição do placar de um mapa, troca de jogador em uma partida, skins de presente, reembolsos, campeonatos, banimentos, banimentos do chat, nomes forçados e comandos remotos. |
+| Um administrador do site | Tudo o que está acima, e também: a área de administração, punições, edição do placar de um mapa, troca de jogador em uma partida, skins de presente, reembolsos, campeonatos, banimentos, pedidos de banimento, banimentos do chat, nomes forçados, canais de live, clipes, abandonos de partida, as regras e comandos remotos. |
 | Um administrador dos servidores de jogo | O que um jogador logado pode, e também as flags do SourceMod e a imunidade escolhidas no site, em todos os servidores de jogo, pelo plugin `l4d2_admins` e o módulo [Administradores dos servidores](administration.pt.md#administradores-dos-servidores-de-jogo). Sem acesso à área de administração. Uma conta pode ser administradora dos dois. |
 
 O primeiro administrador é a conta Steam que conclui a [configuração inicial](first-run.pt.md). Outros administradores são adicionados em [Administração > Administradores](administration.pt.md#administradores).

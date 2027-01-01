@@ -31,16 +31,18 @@ The menu at the top of every page leads to the features. A feature the administr
 | Server | The match in progress on your game servers. | [Live server](live-server.md) |
 | Skins | The weapon skin shop. | [Weapon skin shop](skin-shop.md) |
 | Anti-Cheat | The page that offers the Anti-Cheat program and tells a signed-in player whether they must use it. | [Anti-Cheat](anti-cheat.md) |
+| Rules | The rules of the servers and what happens to who leaves a match. | [Rules and match abandons](rules.md) |
 | More > Players | Every player of the period, with an overview or the totals of any statistic, for any season, year or all time. | [Players](players.md) |
 | More > Patents | The patent levels. | [Patents](patents.md) |
 | More > Bans | The players banned from the game servers now. | [Bans](bans.md) |
+| More > Clips | The moments of the broadcasts the players kept with `!clip`. | [Clips](clips.md) |
 | More > Commands | Every command of the game servers, with examples. | [Game server commands](commands.md) |
 | Admin | The administration area, for administrators only. | [Administration](administration.md) |
 | Stars | How many stars the signed-in player can spend in the shop. | [Weapon skin shop](skin-shop.md) |
 | Bell | What happened that concerns the signed-in player, with the unread ones counted. | [Notifications](notifications.md) |
 | Tower | The captain area, for a captain or vice-captain of a championship. | [Championships > The captain area](championships.md#the-captain-area) |
 | Avatar | The page of the signed-in player. | [Players](players.md) |
-| Settings (gear) | Theme, language, sign in and sign out. | [Languages, themes and phones](languages-and-themes.md) |
+| Settings (gear) | Theme, language, sign in and sign out and, for a signed-in player, **My name**, **My clips** and **My channels**. | [Languages, themes and phones](languages-and-themes.md), [Moderation > Forced names](moderation.md#forced-names), [Clips](clips.md), [Streaming channels](streaming-channels.md) |
 
 Signing in is done with Steam. Visitors do not need to sign in to see the ranking, the matches or the live server. Signing in is needed to buy skins, to vote in the community ranking, to use the site chat, to ask to join a championship and lead a team, to receive notifications, and to administer the site.
 
@@ -87,10 +89,10 @@ The game server always calls the site. The site never connects to the game serve
 
 | Who | Can |
 |---|---|
-| Any visitor | See the ranking, the matches, the players, the patents, the live server, the community ranking, the shop catalog, the championships, the bans, the commands page and the Anti-Cheat page. |
-| A signed-in player | Everything above, plus: buy and equip skins, vote in the community ranking (after enough matches), write in the site chat, ask to join a championship, and read the notifications. |
+| Any visitor | See the ranking, the matches, the players, the patents, the live server, the community ranking, the shop catalog, the championships, the bans, the clips open to everyone, the rules, the commands page and the Anti-Cheat page. |
+| A signed-in player | Everything above, plus: buy and equip skins, vote in the community ranking (after enough matches), write in the site chat, ask to join a championship, ask for the ban of a player, keep and manage their clips, add their streaming channels, ask for a new name, and read the notifications. |
 | A captain or vice-captain | Everything above, plus the captain area: the draft, the name, tag and flag of the team, the dates, vetoes and campaigns. |
-| An administrator of the site | Everything above, plus: the administration area, punishments, editing the score of a map, replacing a player in a match, giving skins as gifts, refunds, championships, bans, chat bans, forced names and remote commands. |
+| An administrator of the site | Everything above, plus: the administration area, punishments, editing the score of a map, replacing a player in a match, giving skins as gifts, refunds, championships, bans, ban requests, chat bans, forced names, streaming channels, clips, match abandons, the rules and remote commands. |
 | An administrator of the game servers | What a signed-in player can, plus the SourceMod flags and immunity chosen on the site, on every game server, through the `l4d2_admins` plugin and the [Game server administrators](administration.md#game-server-administrators) module. No access to the administration area. An account can be an administrator of both. |
 
 The first administrator is the Steam account that finishes the [first-run setup](first-run.md). More administrators are added in [Administration > Administrators](administration.md#administrators).
