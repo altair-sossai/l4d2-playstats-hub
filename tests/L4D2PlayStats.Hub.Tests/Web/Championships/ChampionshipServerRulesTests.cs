@@ -335,8 +335,8 @@ public class ChampionshipServerRulesTests
     [TestMethod]
     public async Task WithoutTheFinaleACampaignOfFiveMapsEndsOnTheFourthMap()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
-        var night = DateTime.UtcNow.AddHours(-3);
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
+        var night = FixedClockHubWebFactory.Now.AddHours(-3);
         var setup = await SetupAsync(factory, night.AddMinutes(30), "Dark Carnival");
 
         await SettingsAsync(factory, setup.Championship, form => form.PlayFinale = false);
@@ -365,8 +365,8 @@ public class ChampionshipServerRulesTests
     [TestMethod]
     public async Task WithoutTheFinaleACampaignOfFourMapsIsPlayedWhole()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
-        var night = DateTime.UtcNow.AddHours(-3);
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
+        var night = FixedClockHubWebFactory.Now.AddHours(-3);
         var setup = await SetupAsync(factory, night.AddMinutes(30));
 
         await SettingsAsync(factory, setup.Championship, form => form.PlayFinale = false);
@@ -390,8 +390,8 @@ public class ChampionshipServerRulesTests
     [TestMethod]
     public async Task ASeriesWithoutTheFinaleEndsTheGameAlreadyOnTheMapBeforeIt()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
-        var night = DateTime.UtcNow.AddHours(-3);
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
+        var night = FixedClockHubWebFactory.Now.AddHours(-3);
         var setup = await SetupAsync(factory, night.AddMinutes(30), "Dark Carnival");
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
@@ -419,8 +419,8 @@ public class ChampionshipServerRulesTests
     [TestMethod]
     public async Task TheFinaleOfTheSeriesWinsOverTheChampionship()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
-        var night = DateTime.UtcNow.AddHours(-3);
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
+        var night = FixedClockHubWebFactory.Now.AddHours(-3);
         var setup = await SetupAsync(factory, night.AddMinutes(30), "Dark Carnival");
 
         await SettingsAsync(factory, setup.Championship, form => form.PlayFinale = false);

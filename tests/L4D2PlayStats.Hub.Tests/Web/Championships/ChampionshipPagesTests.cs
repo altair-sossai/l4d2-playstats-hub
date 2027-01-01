@@ -292,12 +292,12 @@ public partial class ChampionshipPagesTests
     [TestMethod]
     public async Task TheMatchPageShowsTheChampionshipOfItsGame()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
 
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
 
-        var night = DateTime.UtcNow.AddDays(-1);
+        var night = FixedClockHubWebFactory.Now.AddDays(-1);
         var first = StatisticsBuilder.Map("c2m1_highway", night, 1, 300, 200);
 
         await HubWebFactory.UploadAsync(server, first);

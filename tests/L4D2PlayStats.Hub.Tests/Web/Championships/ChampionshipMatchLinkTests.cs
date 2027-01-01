@@ -16,9 +16,9 @@ public class ChampionshipMatchLinkTests
     [TestMethod]
     public async Task AMatchOfTheServerIsLinkedByItselfAndTheGameEndsAfterTheLastMap()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
 
-        var night = DateTime.UtcNow.AddHours(-3);
+        var night = FixedClockHubWebFactory.Now.AddHours(-3);
         var first = StatisticsBuilder.Map("c1m1_hotel", night, 1, 300, 200);
         var (championshipId, gameId) = await SetupAsync(factory, first, "Dead Center", night.AddMinutes(40), 1);
 
@@ -72,9 +72,9 @@ public class ChampionshipMatchLinkTests
     [TestMethod]
     public async Task AGameThatEndsEarlyIsClosedAfterTheMinutesWithoutStatisticsOrByTheAdministrator()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
 
-        var night = DateTime.UtcNow.AddHours(-2);
+        var night = FixedClockHubWebFactory.Now.AddHours(-2);
         var first = StatisticsBuilder.Map("c2m1_highway", night, 1, 300, 200);
         var (championshipId, gameId) = await SetupAsync(factory, first, "Dark Carnival", night, 3);
         var credentials = await factory.CreateServerAsync();
@@ -91,7 +91,7 @@ public class ChampionshipMatchLinkTests
             var dbContext = services.GetRequiredService<HubDbContext>();
             var game = await dbContext.ChampionshipGames.SingleAsync(item => item.Id == gameId);
 
-            game.LastStatisticsAtUtc = DateTime.UtcNow.AddMinutes(-61);
+            game.LastStatisticsAtUtc = FixedClockHubWebFactory.Now.AddMinutes(-61);
             await dbContext.SaveChangesAsync();
         });
 
@@ -149,9 +149,9 @@ public class ChampionshipMatchLinkTests
     [TestMethod]
     public async Task AMatchIsNotLinkedOutsideTheHoursOfToleranceNorWithAnotherCampaignNorWhenTheOptionIsOff()
     {
-        using var factory = await ChampionshipWeb.FactoryAsync();
+        using var factory = await ChampionshipWeb.FixedClockFactoryAsync();
 
-        var night = DateTime.UtcNow.AddHours(-30);
+        var night = FixedClockHubWebFactory.Now.AddHours(-30);
         var first = StatisticsBuilder.Map("c1m1_hotel", night, 1, 300, 200);
         var (championshipId, gameId) = await SetupAsync(factory, first, "Dead Center", night.AddHours(8), 1);
         var credentials = await factory.CreateServerAsync();
