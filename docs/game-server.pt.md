@@ -77,7 +77,7 @@ Os dois têm uma pasta chamada `left4dead2` com a mesma estrutura da pasta do jo
 | `addons/sourcemod/configs/weapon_skins.cfg` | As armas e skins do plugin de skins. |
 | `cfg/playstats.cfg` | Suas configurações. Você o edita no próximo passo. |
 
-Os oito plugins de `optional/` só carregam com um modo de partida (passo 5), que é onde os servidores com o Competitive Rework já os guardam. Para que o site veja o servidor enquanto nenhuma partida está sendo jogada, o passo 4 também carrega o `l4d2_playstats_sync` pelo `cfg/server.cfg`.
+Os plugins de `optional/` só carregam com um modo de partida (passo 5), que é onde os servidores com o Competitive Rework já os guardam. Para que o site veja o servidor enquanto nenhuma partida está sendo jogada, o passo 4 também carrega o `l4d2_playstats_sync` pelo `cfg/server.cfg`.
 
 O `l4d2_playstats_sync.smx` é o único de que todo servidor precisa. Apague o `.smx` dos plugins que você não quer:
 

@@ -77,7 +77,7 @@ Both have a folder named `left4dead2` laid out like the game folder of the serve
 | `addons/sourcemod/configs/weapon_skins.cfg` | The weapons and skins of the skins plugin. |
 | `cfg/playstats.cfg` | Your settings. You edit it in the next step. |
 
-The eight plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
+The plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
 
 `l4d2_playstats_sync.smx` is the only one every server needs. Delete the `.smx` of the plugins you do not want:
 
