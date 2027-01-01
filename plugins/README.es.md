@@ -72,7 +72,7 @@ Solo `l4d2_playstats_sync` es obligatorio. Cada uno de los demás funciona sin l
 | Servidor dedicado de Left 4 Dead 2 | Todos | No | SteamCMD, app 222860 |
 | Metamod:Source y SourceMod 1.12 | Todos | Sí | <https://www.sourcemod.net/downloads.php?branch=stable> |
 | Extensión REST in Pawn 1.3 (`rip.ext`) | Los trece | **No, la agregas tú** | <https://github.com/ErikMinekus/sm-ripext/releases> |
-| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue` | Sí | <https://github.com/SilvDev/Left4DHooks/releases> |
+| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_abandon` | Sí | <https://github.com/SilvDev/Left4DHooks/releases> |
 | `l4d2_playstats` | Los archivos de estadísticas que sube `l4d2_playstats_sync` | Sí, en `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `readyup`, `pause`, `l4d_boss_percent`, `l4d2_hybrid_scoremod` o `l4d2_hybrid_scoremod_zone`, `l4d2_skill_detect` | Opcional: más datos en vivo en `l4d2_gameinfo_sync` (ready-up, pausas, porcentajes de los jefes, bonus, skeets y otros eventos) | Sí, en `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `l4d2_mix`, `l4d2_anti_cheat` | Opcional: el evento "mix started" y el estado del anti-cheat en `l4d2_gameinfo_sync`; `l4d2_mix` también impide que `l4d2_shared_queue` arme los equipos durante un mix | No | [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server) |
@@ -382,7 +382,7 @@ La compilación es reproducible: las mismas fuentes y el mismo compilador dan lo
 
 `./build.sh --check` (o `./build.ps1 -Check`) compila en la carpeta temporal y falla si un `.smx` del repositorio falta, es distinto del resultado, no tiene fuente, o no está en su carpeta. El workflow `Plugins` lo ejecuta en cada push y pull request que toca `plugins/`, con SourceMod 1.12.0.7260 verificado con su SHA-256, y guarda la carpeta `left4dead2` como artefacto de la ejecución. El workflow de versiones ejecuta la misma verificación y empaqueta la carpeta `left4dead2` del repositorio, esta guía, la licencia y el aviso en `l4d2-playstats-hub-plugins.zip`.
 
-Reglas del código: sin comentarios, constantes como `#define` al inicio del archivo, y los archivos include de terceros se quedan exactamente como vinieron.
+Reglas del código: comentarios solo para el porqué que el código no muestra, constantes como `#define` al inicio del archivo, y los archivos include de terceros se quedan exactamente como vinieron.
 
 ## Probado en un servidor de juego
 

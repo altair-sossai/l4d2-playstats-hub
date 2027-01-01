@@ -72,7 +72,7 @@ Only `l4d2_playstats_sync` is required. Each of the others works without the res
 | Left 4 Dead 2 dedicated server | All | No | SteamCMD, app 222860 |
 | Metamod:Source and SourceMod 1.12 | All | Yes | <https://www.sourcemod.net/downloads.php?branch=stable> |
 | REST in Pawn extension 1.3 (`rip.ext`) | All thirteen | **No, you add it** | <https://github.com/ErikMinekus/sm-ripext/releases> |
-| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue` | Yes | <https://github.com/SilvDev/Left4DHooks/releases> |
+| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_abandon` | Yes | <https://github.com/SilvDev/Left4DHooks/releases> |
 | `l4d2_playstats` | The statistics files that `l4d2_playstats_sync` uploads | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `readyup`, `pause`, `l4d_boss_percent`, `l4d2_hybrid_scoremod` or `l4d2_hybrid_scoremod_zone`, `l4d2_skill_detect` | Optional: extra live data in `l4d2_gameinfo_sync` (ready-up, pauses, boss percents, bonus, skeets and other events) | Yes, in `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `l4d2_mix`, `l4d2_anti_cheat` | Optional: the "mix started" event and the anti-cheat status in `l4d2_gameinfo_sync`; `l4d2_mix` also stops `l4d2_shared_queue` from arranging the teams during a mix | No | [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server) |
@@ -382,7 +382,7 @@ The build is reproducible: the same sources and the same compiler give the same 
 
 `./build.sh --check` (or `./build.ps1 -Check`) compiles into the temporary folder and fails if a committed `.smx` is missing, different from the result, has no source, or is not in its folder. The `Plugins` workflow runs it on every push and pull request that touches `plugins/`, with SourceMod 1.12.0.7260 checked against its SHA-256, and keeps the `left4dead2` folder as an artifact of the run. The release workflow runs the same check and packs the committed `left4dead2` folder, this guide, the license and the notice into `l4d2-playstats-hub-plugins.zip`.
 
-Code rules: no comments, constants as `#define` at the top of the file, and third-party include files stay exactly as they came.
+Code rules: comments only for the why the code does not show, constants as `#define` at the top of the file, and third-party include files stay exactly as they came.
 
 ## Tested on a game server
 

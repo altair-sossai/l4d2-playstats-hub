@@ -72,7 +72,7 @@ Só o `l4d2_playstats_sync` é obrigatório. Cada um dos outros funciona sem os 
 | Servidor dedicado de Left 4 Dead 2 | Todos | Não | SteamCMD, app 222860 |
 | Metamod:Source e SourceMod 1.12 | Todos | Sim | <https://www.sourcemod.net/downloads.php?branch=stable> |
 | Extensão REST in Pawn 1.3 (`rip.ext`) | Os treze | **Não, você adiciona** | <https://github.com/ErikMinekus/sm-ripext/releases> |
-| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue` | Sim | <https://github.com/SilvDev/Left4DHooks/releases> |
+| Left 4 DHooks Direct (`left4dhooks`) | `l4d2_gameinfo_sync`, `l4d2_ranking`, `l4d2_show_patent_icon`, `l4d2_shared_queue`, `l4d2_championship_access`, `l4d2_abandon` | Sim | <https://github.com/SilvDev/Left4DHooks/releases> |
 | `l4d2_playstats` | Os arquivos de estatísticas que o `l4d2_playstats_sync` envia | Sim, em `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `readyup`, `pause`, `l4d_boss_percent`, `l4d2_hybrid_scoremod` ou `l4d2_hybrid_scoremod_zone`, `l4d2_skill_detect` | Opcionais: dados extras ao vivo no `l4d2_gameinfo_sync` (ready-up, pausas, porcentagens dos chefes, bônus, skeets e outros eventos) | Sim, em `plugins/optional/` | [L4D2 Competitive Rework](https://github.com/SirPlease/L4D2-Competitive-Rework) |
 | `l4d2_mix`, `l4d2_anti_cheat` | Opcionais: o evento "mix iniciado" e o status do anti-cheat no `l4d2_gameinfo_sync`; o `l4d2_mix` também impede o `l4d2_shared_queue` de montar os times durante um mix | Não | [l4d2-zone-server](https://github.com/altair-sossai/l4d2-zone-server) |
@@ -382,7 +382,7 @@ A compilação é reproduzível: os mesmos fontes e o mesmo compilador geram os 
 
 `./build.sh --check` (ou `./build.ps1 -Check`) compila na pasta temporária e falha se um `.smx` do repositório está faltando, é diferente do resultado, não tem fonte, ou não está na sua pasta. O workflow `Plugins` roda essa verificação em todo push e pull request que mexe em `plugins/`, com o SourceMod 1.12.0.7260 conferido pelo SHA-256, e guarda a pasta `left4dead2` como artefato da execução. O workflow de release roda a mesma verificação e empacota a pasta `left4dead2` do repositório, este guia, a licença e o aviso em `l4d2-playstats-hub-plugins.zip`.
 
-Regras de código: sem comentários, constantes como `#define` no topo do arquivo, e os arquivos include de terceiros ficam exatamente como vieram.
+Regras de código: comentários só para o porquê que o código não mostra, constantes como `#define` no topo do arquivo, e os arquivos include de terceiros ficam exatamente como vieram.
 
 ## Testado em um servidor de jogo
 
