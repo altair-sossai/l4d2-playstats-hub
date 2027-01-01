@@ -15,6 +15,7 @@ public class Ban
     public int? RelatedToBanId { get; set; }
     public int? ReportId { get; set; }
     public int? AbandonId { get; set; }
+    public int? IncidentId { get; set; }
     public long? CreatedByCommunityId { get; set; }
     public string? CreatedByName { get; set; }
     public DateTime CreatedAtUtc { get; set; }

@@ -8,6 +8,12 @@ namespace L4D2PlayStats.Hub.Core.Modules.Clips.Services.Contracts;
 public interface IClipService
 {
     Task<ClipRequestResult> RequestAsync(GameServer server, ClipCommand command, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    ///     Keeps a moment for the administration, without the limits of the players and without telling them. Null when the server has no broadcast.
+    /// </summary>
+    Task<Clip?> RecordAsync(GameServer server, ClipCommand command, DateTime moment, CancellationToken cancellationToken = default);
+
     Task<bool> SetCameraAsync(GameServer server, int clipId, IReadOnlyCollection<CameraStretch> stretches, CancellationToken cancellationToken = default);
     Task<int> PrepareAsync(CancellationToken cancellationToken = default);
     Task<Clip?> FindAsync(int clipId, CancellationToken cancellationToken = default);

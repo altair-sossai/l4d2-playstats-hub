@@ -1,10 +1,10 @@
-# Rules and match abandons
+# Rules, match abandons and incidents
 
 🌐 **English** | [Português](rules.pt.md) | [Español](rules.es.md)
 
 The **Rules** page (`/rules`), linked in the menu, tells the players what is expected of them on the game servers. The **match abandons** are the first rule the site applies by itself: who leaves a match and does not come back loses experience and is banned for a while, with nobody deciding case by case.
 
-These are two modules, off by default: **Rules** and **Match abandons**. An administrator turns them on in **Administration > Modules**. The abandons need the ranking and the [bans](bans.md) modules, and the `l4d2_abandon` plugin on the game servers.
+These are three modules, off by default: **Rules**, **Match abandons** and [**Incidents**](#friendly-fire-and-incidents). An administrator turns them on in **Administration > Modules**. The abandons need the ranking and the [bans](bans.md) modules, and the `l4d2_abandon` plugin on the game servers.
 
 ## Contents
 
@@ -13,6 +13,7 @@ These are two modules, off by default: **Rules** and **Match abandons**. An admi
 - [Leaving without an abandon](#leaving-without-an-abandon)
 - [What an abandon costs](#what-an-abandon-costs)
 - [For administrators](#for-administrators)
+- [Friendly fire and incidents](#friendly-fire-and-incidents)
 - [Good to know](#good-to-know)
 
 ## The Rules page
@@ -60,8 +61,8 @@ Championship games are left out.
 
 | Abandon | Experience | Ban from the servers |
 |---|---|---|
-| 1st | -150 | 1 day |
-| 2nd | -300 | 2 days |
+| 1st | -150 | 2 days |
+| 2nd | -300 | 3 days |
 | 3rd and the next ones | -500 | 1 week |
 
 - The abandons of every game server count together.
@@ -88,11 +89,53 @@ Championship games are left out.
 | Connection loss (min) | 10 | Never less than the time above. |
 | Days to start over | 30 | When the count goes back to the first. |
 | Votes to end (%) | 60 | Of the players on the teams. From 51 to 100. |
-| Experience lost and ban, in hours | 150 and 24, 300 and 48, 500 and 168 | For the 1st, the 2nd and the 3rd abandon on. `0` skips that part. |
+| Experience lost and ban, in hours | 150 and 48, 300 and 72, 500 and 168 | For the 1st, the 2nd and the 3rd abandon on. `0` skips that part. |
 
 The game servers read the times when a map starts. The punishment uses the values of the moment when the abandon reaches the site.
 
 The game servers need the `l4d2_abandon` plugin. See [Connecting a game server](../game-server.md#step-5-load-the-plugins-in-your-match-modes).
+
+## Friendly fire and incidents
+
+With the **Incidents** module on, and the `l4d2_incidents` plugin on the game servers, two things are watched from the moment a round goes live until it ends.
+
+**Friendly fire.** The damage of each player on teammates adds up during the whole round, also on who is already down or has little health, and leaving and coming back does not clear it. Fire does not count, nor shots on who is held by an infected.
+
+| Damage in the round | What happens |
+|---|---|
+| 20 | A warning on the screen of the player, and nobody else sees it |
+| 30 | The shots of the player no longer hurt the team until the round ends, and the case goes to the site |
+
+**Deaths and falls.** A survivor who dies with nobody doing it is recorded: a fall, a deadly place of the map, the kill command or own damage. So is a fall that only downs. Nothing of this is punished by itself, since most of them are accidents.
+
+**Administration > Incidents** (`/admin/incidents`) has three tabs: **Friendly fire**, **Deaths and falls** and **Settings**.
+
+![The incidents in the administration area](../images/en/admin-incidents.webp)
+
+The button of a row opens the incident, with:
+
+- the clip of the moment, when the server was being broadcast and the **Clips** module is on. Only the administration sees it, and the player is not told;
+- who was hit, with what and how; or, in a death, the signs of an accident or of something done on purpose: an infected pushing or holding the player, a jump, the health, how many teammates were standing;
+- the place, the path of the last 10 seconds, who was playing, and the hits and the chat second by second;
+- the decision: **It was on purpose: punish** takes the experience and bans by the steps of the settings, and **It was an accident: discard** gives back what was taken.
+
+![An incident](../images/en/admin-incident.webp)
+
+**Settings**:
+
+![The settings of the incidents](../images/en/admin-incidents-settings.webp)
+
+| Setting | Default | What it does |
+|---|---|---|
+| What to do above the limit | Only record it | Applies to the friendly fire. In both cases the shots stop hurting the team; what is only recorded never counts later. |
+| Damage to warn | 20 | `0` for no warning. |
+| Damage to stop | 30 | From here on the shots no longer hurt the team in the round. |
+| Days to start over | 30 | When the count goes back to the first. |
+| Deaths and falls with nobody doing it | On | Turned off, only the friendly fire is recorded. |
+| A clip of each incident | On | Needs the **Clips** module and a broadcast. |
+| Experience lost and ban, in hours | 150 and 48, 300 and 72, 500 and 168 | For the 1st, the 2nd and the 3rd time on. Each kind of incident has its own count. |
+
+The game servers read the settings when a map starts and when a round goes live.
 
 ## Good to know
 

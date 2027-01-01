@@ -160,6 +160,7 @@ Copy everything inside the `left4dead2` folder of the plugins (in the release zi
 | `addons/sourcemod/plugins/optional/l4d2_broadcast_accounts.smx` | Nothing: it is new. It serves only a server that has a broadcast account, the Steam account that broadcasts its matches from inside the game (see [Connecting a game server](game-server.md#step-5-load-the-plugins-in-your-match-modes)). |
 | `addons/sourcemod/plugins/optional/l4d2_clip.smx` | Nothing: it is new. It serves the [Clips](modules.md#clips) module, only on a server whose matches are broadcast on YouTube (see [Connecting a game server](game-server.md#step-5-load-the-plugins-in-your-match-modes)). |
 | `addons/sourcemod/plugins/optional/l4d2_abandon.smx` | Nothing: it is new. It serves the [Match abandons](modules.md#match-abandons) module (see [Connecting a game server](game-server.md#step-5-load-the-plugins-in-your-match-modes)). |
+| `addons/sourcemod/plugins/optional/l4d2_incidents.smx` | Nothing: it is new. It serves the [Incidents](modules.md#incidents) module (see [Connecting a game server](game-server.md#step-5-load-the-plugins-in-your-match-modes)). |
 | `addons/sourcemod/translations/**` | The texts of the old versions. Copy them together with the `.smx` files: the ranking texts changed. |
 | `addons/sourcemod/configs/weapon_skins.cfg` | The same weapons and skins. |
 | `addons/sourcemod/scripting/**` | The sources, only used to compile. |

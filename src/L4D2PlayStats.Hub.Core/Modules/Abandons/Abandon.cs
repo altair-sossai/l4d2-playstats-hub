@@ -1,4 +1,5 @@
 using L4D2PlayStats.Hub.Core.Modules.Abandons.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Penalties.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Abandons;
@@ -12,7 +13,7 @@ public class Abandon
     public GameServer? GameServer { get; set; }
     public string? Map { get; set; }
     public AbandonKind Kind { get; set; }
-    public AbandonStatus Status { get; set; }
+    public PenaltyStatus Status { get; set; }
     public DateTime LeftAtUtc { get; set; }
     public DateTime CreatedAtUtc { get; set; }
     public int Step { get; set; }

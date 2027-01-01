@@ -63,7 +63,8 @@ static const char g_sPlayStatsHubPlugins[][] =
     "l4d2_championship_access",
     "l4d2_broadcast_accounts",
     "l4d2_clip",
-    "l4d2_abandon"
+    "l4d2_abandon",
+    "l4d2_incidents"
 };
 
 static ConVar g_hPlayStatsHubUrl;

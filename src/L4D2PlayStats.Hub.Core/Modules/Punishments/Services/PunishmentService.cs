@@ -80,6 +80,7 @@ public class PunishmentService(HubDbContext dbContext, HubState hubState, IClock
             CommunityId = communityId,
             Status = PunishmentStatus.Active,
             AbandonId = details.AbandonId,
+            IncidentId = details.IncidentId,
             CreatedByCommunityId = actor,
             CreatedAtUtc = clock.UtcNow
         };

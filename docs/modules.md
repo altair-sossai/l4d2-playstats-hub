@@ -20,6 +20,7 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 - [Game server administrators](#game-server-administrators)
 - [Clips](#clips)
 - [Match abandons](#match-abandons)
+- [Incidents](#incidents)
 - [Rules](#rules)
 - [Streaming channels](#streaming-channels)
 - [Shared queue](#shared-queue)
@@ -50,12 +51,13 @@ What each module of L4D2 PlayStats Hub is for, what it does, who uses it and wha
 | [Game server administrators](#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off | | `l4d2_admins` |
 | [Clips](#clips) | Moments of the live broadcasts, marked by the players with `!clip`. | Off | Live server | `l4d2_clip` |
 | [Match abandons](#match-abandons) | Punishes, by rule, who leaves a match and does not come back. | Off | Ranking, Bans | `l4d2_abandon` |
+| [Incidents](#incidents) | Stops and records who hurts the own team, and records who dies alone. | Off | Ranking, Bans | `l4d2_incidents` |
 | [Rules](#rules) | A public page with the rules of the servers. | Off | | |
 | [Streaming channels](#streaming-channels) | The channels where the players stream, shown while they play. | Off | | None |
 | [Shared queue](#shared-queue) | One queue of players for every game server. | Off | | `l4d2_shared_queue`, instead of `l4d2_queue` |
 | [Anti-Cheat](#anti-cheat) | The Anti-Cheat page and who must use it. | Off | | The anti-cheat plugin, a separate project |
 
-Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The thirteen plugins of this repository are described in [the plugins guide](../plugins/README.md).
+Every game server also needs `l4d2_playstats_sync`, which sends the statistics files. The fourteen plugins of this repository are described in [the plugins guide](../plugins/README.md).
 
 ## Turning a module on or off
 
@@ -292,12 +294,26 @@ The games are normal matches of the server: they count for the ranking like any 
 | What it is for | Takes experience and bans, by rule and without anyone deciding, who leaves a match in progress and does not come back in time. |
 | Default | Off, and it starts by only recording |
 | Needs | The [Ranking](#ranking-and-statistics) and [Bans](#bans) modules and the `l4d2_abandon` plugin. |
-| Manual | [Rules and match abandons](manual/rules.md) |
+| Manual | [Rules, match abandons and incidents](manual/rules.md) |
 
 - **Players** have some minutes to come back, ask for a substitute with `!sub` and vote to end the match with `!endmatch`.
 - **Administrators** choose the times and the punishments, see each abandon and undo a wrong one in **Administration > Match abandons**.
 
 ![The match abandons in the administration area](images/en/admin-abandons.webp)
+
+## Incidents
+
+| | |
+|---|---|
+| What it is for | Stops who keeps hurting the own team in a round, and records the friendly fire and the deaths with nobody behind them, with everything the game saw around the moment. |
+| Default | Off, and it starts by only recording |
+| Needs | The [Ranking](#ranking-and-statistics) and [Bans](#bans) modules and the `l4d2_incidents` plugin. |
+| Manual | [Rules, match abandons and incidents](manual/rules.md#friendly-fire-and-incidents) |
+
+- **Players** see a warning on the screen before the limit. Above it, their shots no longer hurt the team until the round ends.
+- **Administrators** choose the limits and the punishments, open each incident with its clip and decide in **Administration > Incidents**. A death is never punished by itself.
+
+![An incident in the administration area](images/en/admin-incident.webp)
 
 ## Rules
 
@@ -306,12 +322,12 @@ The games are normal matches of the server: they count for the ranking like any 
 | What it is for | A public page, linked in the menu, with the rules of the servers. |
 | Default | Off |
 | Needs | Nothing. |
-| Manual | [Rules and match abandons](manual/rules.md) |
+| Manual | [Rules, match abandons and incidents](manual/rules.md) |
 
 ![The Rules page](images/en/rules.webp)
 
 - **Administrators** write the text in each language in **Administration > Rules**.
-- **Visitors** read it in their language. With the match abandons on, the page also explains them, with the values in force.
+- **Visitors** read it in their language. With the match abandons or the incidents on, the page also explains them, with the values in force.
 
 ## Streaming channels
 

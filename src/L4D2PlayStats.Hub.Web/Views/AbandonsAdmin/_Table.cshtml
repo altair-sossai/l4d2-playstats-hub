@@ -21,7 +21,7 @@
             </td>
             <td class="text-center vertical-align-middle">@Display.DateTime(abandon.LeftAtUtc, Model.TimeZone)</td>
             <td class="vertical-align-middle hide-mobile">@L[AbandonDisplay.Kind(abandon.Kind)]</td>
-            <td class="text-center vertical-align-middle hide-mobile">@await Html.PartialAsync("_Status", abandon.Status)</td>
+            <td class="text-center vertical-align-middle hide-mobile">@await Html.PartialAsync("_PenaltyStatus", abandon.Status)</td>
             <td class="text-center vertical-align-middle slim">
                 @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel(template, name))
                 <template id="@template">

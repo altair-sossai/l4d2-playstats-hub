@@ -1,0 +1,12 @@
+"Phrases"
+{
+    "Warning"
+    {
+        "#format"    "{1:d},{2:d}"
+        "en"         "Friendly fire: {1} of {2} in this round. Watch your shots."
+    }
+    "Stopped"
+    {
+        "en"    "Too much friendly fire: your shots no longer hurt your team this round."
+    }
+}

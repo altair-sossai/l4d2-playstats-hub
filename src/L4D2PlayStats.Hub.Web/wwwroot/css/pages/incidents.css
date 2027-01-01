@@ -1,0 +1,25 @@
+.incident-table {
+    margin-bottom: 0;
+}
+
+    .incident-table code {
+        white-space: normal;
+    }
+
+.incident-path > span {
+    display: block;
+}
+
+.incident-undo {
+    margin-top: 15px;
+}
+
+.incident-moments {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+    .incident-moments > p {
+        margin-bottom: 6px;
+        overflow-wrap: anywhere;
+    }

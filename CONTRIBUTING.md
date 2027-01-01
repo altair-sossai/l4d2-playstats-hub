@@ -109,6 +109,7 @@ A test fails when the model and the migrations of the database in use do not mat
   |---|---|
   | A list in pages | `Page<T>` (`Page<T>.Of` cuts a list already in memory, `ToPageAsync` a query), `PaginationModel.Of` and the `_Pagination` partial |
   | A search box | `_SearchForm`, with the button that clears the search, or `_SearchBox` inside a form with other filters |
+  | A rule that takes experience and bans by steps | `PenaltySettings`, `PenaltyLadder` and `IPenaltyService` in the core; `_PenaltySteps` for the fields, `_PenaltyStatus` for the label and `Rules/_PenaltyCost` for the Rules page |
   | A window | `_ModalClose` for the header and `_ModalFooter` for Cancel and the button that saves; `_DetailsButton` and `_DetailsModal` for the details of a row |
   | An address of the site | The `*Urls` helpers, built with `QueryUrl`, which leaves out empty values and page 1; `Request.SiteUrl(site)` for the full address |
   | The name of a player | `DisplayNames.Apply`, or `DisplayNames.NameOrId` when a player without a name shows the SteamID64 |

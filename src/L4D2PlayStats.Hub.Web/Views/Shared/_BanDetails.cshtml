@@ -39,7 +39,7 @@
             }
         </dd>
     </div>
-    @if (!Model.Administration || ban.Source != BanSource.Site || ban.AbandonId != null || !string.IsNullOrWhiteSpace(ban.CreatedByName))
+    @if (!Model.Administration || ban.Source != BanSource.Site || ban.AbandonId != null || ban.IncidentId != null || !string.IsNullOrWhiteSpace(ban.CreatedByName))
     {
         <div>
             <dt>@L["Banned by"]</dt>

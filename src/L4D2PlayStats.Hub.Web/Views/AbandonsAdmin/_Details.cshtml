@@ -13,7 +13,7 @@
 <dl class="details-list">
     <div>
         <dt>@L["Status"]</dt>
-        <dd>@await Html.PartialAsync("_Status", abandon.Status)</dd>
+        <dd>@await Html.PartialAsync("_PenaltyStatus", abandon.Status)</dd>
     </div>
     <div>
         <dt>@L["How"]</dt>
@@ -29,11 +29,11 @@
     </div>
     <div>
         <dt>@L["Abandon in a row"]</dt>
-        <dd>@abandon.Step@(abandon.Step == CoreConsts.AbandonLastStep ? "+" : null)</dd>
+        <dd>@abandon.Step@(abandon.Step == CoreConsts.PenaltyLastStep ? "+" : null)</dd>
     </div>
     <div>
-        <dt>@(abandon.Status == AbandonStatus.Recorded ? L["Punishment it would have"] : L["Punishment"])</dt>
-        <dd>-@Display.Number(abandon.Points) XP · @AbandonDisplay.Ban(abandon.BanInHours, L)</dd>
+        <dt>@(abandon.Status == PenaltyStatus.Recorded ? L["Punishment it would have"] : L["Punishment"])</dt>
+        <dd>-@Display.Number(abandon.Points) XP · @PenaltyDisplay.Ban(abandon.BanInHours, L)</dd>
     </div>
     @if (abandon.RevokedAtUtc != null)
     {
@@ -50,13 +50,13 @@
         }
     }
 </dl>
-@if (abandon.Status != AbandonStatus.Revoked)
+@if (abandon.Status != PenaltyStatus.Revoked)
 {
     <form method="post" asp-antiforgery="true" action="@AppConsts.AbandonsAdminUrl/@abandon.Id/undo" data-confirm="@L["Undo this abandon? The player gets the experience back, the ban is lifted and it stops counting."]">
         <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
         <div class="form-group" style="margin-top: 12px">
             <label>@L["Why"]</label>
-            <input class="form-control" name="reason" type="text" maxlength="@CoreConsts.AbandonRevocationReasonMaxLength" placeholder="@L["Optional"]">
+            <input class="form-control" name="reason" type="text" maxlength="@CoreConsts.PenaltyRevocationReasonMaxLength" placeholder="@L["Optional"]">
         </div>
         <button class="btn btn-default btn-block" type="submit">
             <span class="glyphicon glyphicon-ok-circle"></span> @L["Undo the abandon"]

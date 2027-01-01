@@ -9,6 +9,7 @@ using L4D2PlayStats.Hub.Core.Modules.Bans.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Extensions;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Models;
 using L4D2PlayStats.Hub.Core.Modules.Bans.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Penalties.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Players.Models;
 using L4D2PlayStats.Hub.Core.Modules.Punishments;
 using L4D2PlayStats.Hub.Core.Modules.Punishments.Enums;
@@ -40,7 +41,7 @@ public class AbandonServiceTests
     {
         using var hub = await HubAsync();
         var server = await ServerAsync(hub);
-        var expected = new[] { (1, 150, 24), (2, 300, 48), (3, 500, 168), (3, 500, 168) };
+        var expected = new[] { (1, 150, 48), (2, 300, 72), (3, 500, 168), (3, 500, 168) };
 
         foreach (var (step, points, hours) in expected)
         {
@@ -48,14 +49,14 @@ public class AbandonServiceTests
             var ban = (await BansAsync(hub)).Last();
             var punishment = (await PunishmentsAsync(hub)).Last();
 
-            Assert.AreEqual(AbandonOutcome.Applied, result.Outcome);
+            Assert.AreEqual(PenaltyOutcome.Applied, result.Outcome);
             Assert.AreEqual(step, result.Abandon!.Step);
             Assert.AreEqual(points, punishment.Points);
             Assert.AreEqual(Reason, punishment.Reason);
             Assert.AreEqual(result.Abandon.Id, punishment.AbandonId);
             Assert.AreEqual(hub.Clock.UtcNow.AddHours(hours), ban.EndsAtUtc);
             Assert.AreEqual(BanScopes.Servers, ban.Scopes);
-            Assert.AreEqual(BanOrigin.AbandonRule, ban.Origin());
+            Assert.AreEqual(BanOrigin.AutomaticRule, ban.Origin());
 
             hub.Clock.Advance(TimeSpan.FromHours(hours + 1));
         }
@@ -99,13 +100,13 @@ public class AbandonServiceTests
         hub.Clock.Advance(TimeSpan.FromHours(1));
         var second = await ReportAsync(hub, server);
 
-        Assert.AreEqual(AbandonOutcome.Recorded, first.Outcome);
+        Assert.AreEqual(PenaltyOutcome.Recorded, first.Outcome);
         Assert.AreEqual(2, second.Abandon!.Step);
         Assert.AreEqual(300, second.Abandon.Points);
         Assert.IsEmpty(await BansAsync(hub));
         Assert.IsEmpty(await PunishmentsAsync(hub));
 
-        await SaveAsync(hub, new AbandonSettings { Mode = AbandonMode.Apply });
+        await SaveAsync(hub, new AbandonSettings { Mode = PenaltyMode.Apply });
         hub.Clock.Advance(TimeSpan.FromHours(1));
 
         Assert.AreEqual(1, (await ReportAsync(hub, server)).Abandon!.Step);
@@ -121,7 +122,7 @@ public class AbandonServiceTests
         hub.Clock.Advance(TimeSpan.FromSeconds(61));
         var again = await ReportAsync(hub, server, secondsAgo: 360);
 
-        Assert.AreEqual(AbandonOutcome.Repeated, again.Outcome);
+        Assert.AreEqual(PenaltyOutcome.Repeated, again.Outcome);
         Assert.AreEqual(first.Abandon!.Id, again.Abandon!.Id);
         Assert.HasCount(1, await BansAsync(hub));
         Assert.HasCount(1, await PunishmentsAsync(hub));
@@ -149,7 +150,7 @@ public class AbandonServiceTests
 
         var result = await ReportAsync(hub, server);
 
-        Assert.AreEqual(AbandonOutcome.Excused, result.Outcome);
+        Assert.AreEqual(PenaltyOutcome.Excused, result.Outcome);
         Assert.IsNull(result.Abandon);
         Assert.IsEmpty(await PunishmentsAsync(hub));
         Assert.HasCount(1, await BansAsync(hub));
@@ -163,7 +164,7 @@ public class AbandonServiceTests
 
         await hub.RunAsync(services => services.GetRequiredService<IBanService>().AddAsync(new BanRequest(Player, null, null, "Spam") { Scopes = BanScopes.SiteChat }, Admin));
 
-        Assert.AreEqual(AbandonOutcome.Applied, (await ReportAsync(hub, server)).Outcome);
+        Assert.AreEqual(PenaltyOutcome.Applied, (await ReportAsync(hub, server)).Outcome);
         Assert.HasCount(2, await BansAsync(hub));
     }
 
@@ -183,7 +184,7 @@ public class AbandonServiceTests
 
         Assert.AreEqual(BanStatus.Lifted, ban.Status(hub.Clock.UtcNow));
         Assert.AreEqual(PunishmentStatus.Revoked, punishment.Status);
-        Assert.AreEqual(AbandonStatus.Revoked, undone.Status);
+        Assert.AreEqual(PenaltyStatus.Revoked, undone.Status);
         Assert.AreEqual("The server had a problem", undone.RevocationReason);
         Assert.AreEqual(Admin.CommunityId, undone.RevokedByCommunityId);
 
@@ -197,7 +198,7 @@ public class AbandonServiceTests
     {
         using var hub = await HubAsync(new AbandonSettings
         {
-            Mode = AbandonMode.Apply,
+            Mode = PenaltyMode.Apply,
             FirstBanInHours = 0,
             SecondPoints = 0
         });
@@ -299,7 +300,7 @@ public class AbandonServiceTests
     {
         var hub = new TestHub();
 
-        await SaveAsync(hub, settings ?? new AbandonSettings { Mode = AbandonMode.Apply });
+        await SaveAsync(hub, settings ?? new AbandonSettings { Mode = PenaltyMode.Apply });
 
         return hub;
     }

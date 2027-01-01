@@ -3,9 +3,9 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using L4D2PlayStats.Hub.Core.Data;
 using L4D2PlayStats.Hub.Core.Modules.Abandons;
-using L4D2PlayStats.Hub.Core.Modules.Abandons.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Abandons.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Bans;
+using L4D2PlayStats.Hub.Core.Modules.Penalties.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Servers.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
@@ -26,7 +26,7 @@ public class AbandonPagesTests
     [TestMethod]
     public async Task TheGameServerReadsTheTimesAndSendsAnAbandonThatBansThePlayer()
     {
-        using var factory = await FactoryAsync(AbandonMode.Apply);
+        using var factory = await FactoryAsync(PenaltyMode.Apply);
         using var gameServer = factory.ServerClient(await factory.CreateServerAsync());
 
         var settings = await gameServer.GetFromJsonAsync<JsonElement>(SettingsApi);
@@ -41,7 +41,7 @@ public class AbandonPagesTests
         Assert.AreEqual("Applied", answer.GetProperty("outcome").GetString());
         Assert.AreEqual(1, answer.GetProperty("step").GetInt32());
         Assert.AreEqual(150, answer.GetProperty("points").GetInt32());
-        Assert.AreEqual(24, answer.GetProperty("banInHours").GetInt32());
+        Assert.AreEqual(48, answer.GetProperty("banInHours").GetInt32());
 
         var ban = await gameServer.GetStringAsync($"/api/bans/{HubWebFactory.Player}");
 
@@ -67,7 +67,7 @@ public class AbandonPagesTests
     [TestMethod]
     public async Task OnlyAGameServerWithTheModuleOnCanSendAnAbandon()
     {
-        using var factory = await FactoryAsync(AbandonMode.Apply);
+        using var factory = await FactoryAsync(PenaltyMode.Apply);
         using var gameServer = factory.ServerClient(await factory.CreateServerAsync());
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
@@ -87,7 +87,7 @@ public class AbandonPagesTests
     [DataRow(true, false)]
     public async Task TheAbandonsNeedTheBansAndTheRanking(bool bans, bool ranking)
     {
-        using var factory = await FactoryAsync(AbandonMode.Apply);
+        using var factory = await FactoryAsync(PenaltyMode.Apply);
         using var gameServer = factory.ServerClient(await factory.CreateServerAsync());
 
         await factory.SaveAsync(new ModuleSettings { Abandons = true, Bans = bans, Ranking = ranking });
@@ -98,7 +98,7 @@ public class AbandonPagesTests
     [TestMethod]
     public async Task AnAdministratorSeesAnAbandonAndUndoesIt()
     {
-        using var factory = await FactoryAsync(AbandonMode.Apply);
+        using var factory = await FactoryAsync(PenaltyMode.Apply);
         using var gameServer = factory.ServerClient(await factory.CreateServerAsync());
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
@@ -108,7 +108,7 @@ public class AbandonPagesTests
         var page = WebUtility.HtmlDecode(await administrator.GetStringAsync(AdminPage));
 
         Assert.Contains("Lost the connection", page);
-        Assert.Contains("-150 XP · 1 day", page);
+        Assert.Contains("-150 XP · 2 days", page);
         Assert.DoesNotContain("only being recorded", page);
         Assert.Contains("Automatic rule", await administrator.GetStringAsync("/admin/bans"));
 
@@ -140,7 +140,7 @@ public class AbandonPagesTests
 
         var saved = await factory.RunAsync(services => services.GetRequiredService<ISettingsService>().GetAsync<AbandonSettings>());
 
-        Assert.AreEqual(AbandonMode.Apply, saved.Mode);
+        Assert.AreEqual(PenaltyMode.Apply, saved.Mode);
         Assert.AreEqual(7, saved.MinutesToReturn);
         Assert.AreEqual(7, saved.MinutesToReturnAfterConnectionLoss);
         Assert.AreEqual(100, saved.FirstPoints);
@@ -149,7 +149,7 @@ public class AbandonPagesTests
         Assert.AreEqual(75, saved.EndMatchPercentage);
     }
 
-    private static async Task<HubWebFactory> FactoryAsync(AbandonMode? mode)
+    private static async Task<HubWebFactory> FactoryAsync(PenaltyMode? mode)
     {
         var factory = new HubWebFactory();
 

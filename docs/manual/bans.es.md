@@ -65,7 +65,7 @@ Un jugador tiene un baneo activo para cada una, así que una semana sin chat y u
 
 | Pestaña | Qué muestra |
 |---|---|
-| Activos | Los baneos vigentes, con el jugador, qué impide, el motivo y el fin. **Detalles** abre una ventana con todo sobre el baneo: el día, quién baneó (un administrador, **Servidor** para un baneo dado desde la consola o por un plugin, **Votación**, **Regla automática** para un [abandono de partida](rules.es.md), o **Importado**, con el comando y el servidor debajo) y los **Intentos** del jugador de entrar después del baneo. |
+| Activos | Los baneos vigentes, con el jugador, qué impide, el motivo y el fin. **Detalles** abre una ventana con todo sobre el baneo: el día, quién baneó (un administrador, **Servidor** para un baneo dado desde la consola o por un plugin, **Votación**, **Regla automática** para un [abandono de partida](rules.es.md) o por fuego amigo, o **Importado**, con el comando y el servidor debajo) y los **Intentos** del jugador de entrar después del baneo. |
 | Terminados | Los baneos que expiraron o fueron levantados. **Detalles** dice quién los levantó y por qué. Nada se borra: este es el historial. |
 | Alertas | Cuentas que comparten una dirección IP con una cuenta baneada y no fueron baneadas. **Detalles** tiene los botones para banear e ignorar. Ver [Cuentas relacionadas y alertas](#cuentas-relacionadas-y-alertas). |
 
@@ -96,7 +96,7 @@ El plugin `l4d2_bans` no añade comandos. Escucha los baneos de SourceMod, así 
 | Un plugin que banea, como `l4d2_mix` cuando un jugador abandona el mix | Un baneo mostrado como **Servidor**, con el comando del plugin. Es un baneo normal, listado como los demás. |
 | `sm_unban <steamid>` | Libera el acceso a los servidores. Lo demás que impide el baneo sigue impedido. |
 
-Un baneo dado por un [abandono de partida](rules.es.md) aparece como **Regla automática**. Quitarlo aquí deja el abandono contado y la experiencia perdida: para devolver la experiencia y quitar el baneo juntos, deshaz el abandono en **Administración > Abandonos de partida**.
+Un baneo dado por un [abandono de partida](rules.es.md) aparece como **Regla automática**. Quitarlo aquí deja el abandono contado y la experiencia perdida: para devolver la experiencia y quitar el baneo juntos, deshaz el abandono en **Administración > Abandonos de partida**. Lo mismo vale para un baneo de **Administración > Incidencias**: descarta la incidencia allí.
 
 Banear otra vez a un jugador que ya está baneado de los servidores reemplaza el fin y el motivo de ese baneo. Cuando el baneo también impide otras cosas, siguen en un baneo propio, con el motivo y el fin que tenían. Solo se guardan los baneos por Steam ID; un baneo por dirección IP (`sm_banip`) lo aplica el servidor, pero no llega al sitio.
 

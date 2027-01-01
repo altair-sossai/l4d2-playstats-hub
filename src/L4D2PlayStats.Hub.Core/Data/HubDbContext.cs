@@ -7,6 +7,7 @@ using L4D2PlayStats.Hub.Core.Modules.Campaigns;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Clips;
 using L4D2PlayStats.Hub.Core.Modules.GameModes;
+using L4D2PlayStats.Hub.Core.Modules.Incidents;
 using L4D2PlayStats.Hub.Core.Modules.Matches;
 using L4D2PlayStats.Hub.Core.Modules.Notifications;
 using L4D2PlayStats.Hub.Core.Modules.Players;
@@ -71,6 +72,7 @@ public class HubDbContext(DbContextOptions<HubDbContext> options, HubState? hubS
     public DbSet<Broadcast> Broadcasts => Set<Broadcast>();
     public DbSet<Clip> Clips => Set<Clip>();
     public DbSet<Abandon> Abandons => Set<Abandon>();
+    public DbSet<Incident> Incidents => Set<Incident>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {

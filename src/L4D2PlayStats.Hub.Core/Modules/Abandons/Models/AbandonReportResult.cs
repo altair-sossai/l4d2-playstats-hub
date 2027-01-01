@@ -1,5 +1,5 @@
-using L4D2PlayStats.Hub.Core.Modules.Abandons.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Penalties.Enums;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Abandons.Models;
 
-public record AbandonReportResult(AbandonOutcome Outcome, Abandon? Abandon = null);
+public record AbandonReportResult(PenaltyOutcome Outcome, Abandon? Abandon = null);
