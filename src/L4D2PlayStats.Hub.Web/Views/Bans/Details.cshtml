@@ -1,0 +1,184 @@
+@model BanStoryModel
+@inject ISettingsService Settings
+@{
+    var modules = await Settings.GetAsync<ModuleSettings>();
+    var story = Model.Story;
+    var ban = Model.Ban;
+    var active = Model.Status == BanStatus.Active;
+    var cut = Model.Video?.Cut;
+    var cause = BanDisplay.Cause(story);
+    var sentences = BanDisplay.Sentences(story, Model.Name, L);
+    var details = story.Incident?.ReadDetails();
+    var step = story.Abandon?.Step ?? story.Incident?.Step;
+    var points = story.Abandon?.Points ?? story.Incident?.Points;
+    var hours = story.Abandon?.BanInHours ?? story.Incident?.BanInHours;
+    var rule = story.Abandon != null ? AppConsts.RulesAbandonsUrl : story.Incident != null ? AppConsts.RulesTeamDamageUrl : null;
+
+    ViewData["PageMetadata"] = new PageMetadata
+    {
+        Title = L["Ban of {0}", Model.Name],
+        Description = ban.Reason ?? L["No reason given"].Value,
+        Image = PlayerLinks.Avatar(ban.CommunityId),
+        ImageAlt = Model.Name,
+        NoIndex = true
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/bans-index.css" asp-append-version="true"/>
+}
+
+@if (cut != null)
+{
+    @section Scripts {
+        @await Html.PartialAsync("_ClipPlayerScripts", Model.Video)
+    }
+}
+
+<ol class="breadcrumb">
+    <li><a href="@AppConsts.BansUrl">@L["Bans"]</a></li>
+    <li class="active">@Model.Name</li>
+</ol>
+
+<div class="clip-author">
+    <img src="@AppConsts.AvatarUrl@ban.CommunityId" alt="" onerror="imgOnError(this)"/>
+    <div>
+        <a href="@PlayerUrls.Details(ban.CommunityId)"><strong>@Model.Name</strong></a><br/>
+        <small class="text-muted">@SteamIds.DisplaySteamId(ban.CommunityId)</small>
+    </div>
+    <div class="clip-author-side">
+        <span class="label label-default ban-cause"><span class="glyphicon glyphicon-@cause.Icon"></span> @L[cause.Label]</span>
+    </div>
+</div>
+
+<div class="alert @(active ? "alert-danger" : "alert-success") ban-end">
+    @if (!active)
+    {
+        <strong>@L["This ban is over."]</strong>
+    }
+    else if (ban.EndsAtUtc == null)
+    {
+        <strong>@L["Permanent ban: it has no end date."]</strong>
+    }
+    else
+    {
+        <strong>@L["Banned until {0}", Display.DateTime(ban.EndsAtUtc.Value, Model.TimeZone)]</strong>
+        <span>@L["{0} left", Display.TimeLeft(ban.EndsAtUtc.Value, Model.Now)]@(Model.Mine ? $". {L["It ends by itself: after that, just join again."].Value}" : null)</span>
+    }
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        @if (cut != null)
+        {
+            @await Html.PartialAsync("_ClipPlayer", Model.Video)
+        }
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["Why this ban was given"]</h3>
+            </div>
+            <div class="panel-body ban-story">
+                <p><strong>@(string.IsNullOrWhiteSpace(ban.Reason) ? L["No reason given"].Value : ban.Reason)</strong></p>
+                @foreach (var sentence in sentences)
+                {
+                    <p>@sentence</p>
+                }
+                @if (story.Report != null)
+                {
+                    <blockquote class="ban-story-request">@LinkedText.Of(story.Report.Reason)</blockquote>
+                    <p><a href="@BanReportUrls.Details(story.Report.Id)">@L["See the request and the votes"]</a></p>
+                }
+                @if (sentences.Count == 0)
+                {
+                    <p class="text-muted">@L["This ban did not come from a rule of the site, so the reason above is all there is about it."]</p>
+                }
+                @if (Model.NotBroadcast)
+                {
+                    <p class="text-muted">@L["The match was not being broadcast, so there is no video of the moment."]</p>
+                }
+                @if (rule != null && modules.IsEnabled(HubModule.Rules))
+                {
+                    <p><a href="@rule"><span class="glyphicon glyphicon-book"></span> @L["Read the rule"]</a></p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["Details"]</h3>
+            </div>
+            <div class="panel-body">
+                <dl class="details-list">
+                    @if (!ban.Scopes.HasFlag(BanScopes.Servers) || Model.Mine)
+                    {
+                        <div>
+                            <dt>@L["Blocked from"]</dt>
+                            <dd>@await Html.PartialAsync("_BanScopeLabels", ban.Scopes)</dd>
+                        </div>
+                    }
+                    @if (story.HappenedAtUtc != null)
+                    {
+                        <div>
+                            <dt>@L["It happened on"]</dt>
+                            <dd>@Display.DateTime(story.HappenedAtUtc.Value, Model.TimeZone)</dd>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(story.ServerName))
+                    {
+                        <div>
+                            <dt>@L["Server"]</dt>
+                            <dd>@story.ServerName</dd>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(story.Map))
+                    {
+                        <div>
+                            <dt>@L["Map"]</dt>
+                            <dd>@(Model.Campaign == null ? story.Map : $"{Model.Campaign} ({story.Map})")</dd>
+                        </div>
+                    }
+                    @if (details != null)
+                    {
+                        <div>
+                            <dt>@L["Incidents.Round"]</dt>
+                            <dd>@(details.SecondHalf ? L["second half"] : L["first half"]), @L["{0} after it started", Display.VideoPosition(details.SecondsOfRound)]</dd>
+                        </div>
+                    }
+                    @if (cut != null)
+                    {
+                        <div>
+                            <dt>@L["Broadcast"]</dt>
+                            <dd><a href="@YouTubeUrls.Watch(cut.VideoId, cut.Start)" target="_blank" rel="noopener">@L["Watch from {0} on YouTube", Display.VideoPosition(cut.Start)]</a></dd>
+                        </div>
+                    }
+                    @if (step != null)
+                    {
+                        <div>
+                            <dt>@L["How many times"]</dt>
+                            <dd>@L[BanDisplay.Turn(step.Value)]</dd>
+                        </div>
+                        <div>
+                            <dt>@L["Punishment"]</dt>
+                            <dd>-@Display.Number(points!.Value) XP · @PenaltyDisplay.Ban(hours!.Value, L)</dd>
+                        </div>
+                    }
+                    <div>
+                        <dt>@L["Banned on"]</dt>
+                        <dd>@Display.DateTime(ban.CreatedAtUtc, Model.TimeZone)</dd>
+                    </div>
+                    <div>
+                        <dt>@L["Ends"]</dt>
+                        <dd>@(ban.EndsAtUtc == null ? L["Permanent"].Value : Display.DateTime(ban.EndsAtUtc.Value, Model.TimeZone))</dd>
+                    </div>
+                    <div>
+                        <dt>@L["Banned by"]</dt>
+                        <dd>@await Html.PartialAsync("_BannedBy", Model)</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

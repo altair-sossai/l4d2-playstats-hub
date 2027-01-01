@@ -30,6 +30,13 @@ public static class Display
         return elapsed.TotalHours >= 1 ? $"{(int)elapsed.TotalHours}h {elapsed.Minutes:00}m" : $"{elapsed.Minutes}m";
     }
 
+    public static string VideoPosition(int seconds)
+    {
+        var position = TimeSpan.FromSeconds(seconds);
+
+        return position.TotalHours >= 1 ? $"{(int)position.TotalHours}:{position.Minutes:00}:{position.Seconds:00}" : $"{position.Minutes}:{position.Seconds:00}";
+    }
+
     public static string TimeLeft(DateTime end, DateTime now)
     {
         var left = end > now ? end - now : TimeSpan.Zero;

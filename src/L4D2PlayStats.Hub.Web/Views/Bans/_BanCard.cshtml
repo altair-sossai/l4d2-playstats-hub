@@ -1,0 +1,37 @@
+@model BanStoryModel
+@{
+    var ban = Model.Ban;
+    var cause = BanDisplay.Cause(Model.Story);
+    var cut = Model.Video?.Cut;
+    var place = string.Join(" · ", new[] { Model.Campaign ?? Model.Story.Map, Model.Story.ServerName }.Where(text => !string.IsNullOrEmpty(text)));
+}
+<article class="panel panel-default ban-card @(Model.Mine ? "ban-card-mine" : null)" data-community-id="@ban.CommunityId">
+    <a href="@PlayerUrls.Details(ban.CommunityId)" title="@Model.Name" class="ban-card-avatar">
+        <img src="@AppConsts.AvatarUrl@ban.CommunityId" alt="@Model.Name" onerror="imgOnError(this)"/>
+    </a>
+    <div class="ban-card-body">
+        <div class="ban-card-head">
+            <a href="@PlayerUrls.Details(ban.CommunityId)"><strong>@Model.Name</strong></a>
+            @if (ban.Scopes.HasFlag(BanScopes.Servers))
+            {
+                <span class="label label-default ban-cause"><span class="glyphicon glyphicon-@cause.Icon"></span> @L[cause.Label]</span>
+            }
+            else
+            {
+                @await Html.PartialAsync("_BanScopeLabels", ban.Scopes)
+            }
+        </div>
+        <p class="ban-card-reason">@(string.IsNullOrWhiteSpace(ban.Reason) ? L["No reason given"].Value : ban.Reason)</p>
+        <small class="text-muted">@L["Banned on"] @Display.DateTime(ban.CreatedAtUtc, Model.TimeZone)@(place.Length == 0 ? null : $" · {place}")</small>
+    </div>
+    <div class="ban-card-end">
+        @await Html.PartialAsync("_BanEnd", Model)
+    </div>
+    <div class="ban-card-actions">
+        <a class="btn btn-primary btn-sm" href="@BanUrls.Page(ban.Id)"><span class="glyphicon glyphicon-@(cut == null ? "list-alt" : "film")"></span> @(cut == null ? L["See the details"] : L["See the clip and the details"])</a>
+        @if (cut != null)
+        {
+            <a class="btn btn-default btn-sm" href="@YouTubeUrls.Watch(cut.VideoId, cut.Start)" target="_blank" rel="noopener" title="@L["Opens the broadcast on YouTube at the moment it happened"]"><img src="~/imgs/streams/youtube.svg" alt="" class="clip-icon"/> @L["Broadcast at {0}", Display.VideoPosition(cut.Start)]</a>
+        }
+    </div>
+</article>

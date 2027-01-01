@@ -3,23 +3,6 @@
     margin: 0 auto 10px;
 }
 
-.bans-avatar {
-    width: 40px;
-    border-radius: 5px;
-    margin: 2px;
-}
-
-.bans-sub,
-.ban-sub {
-    display: block;
-    font-size: 12px;
-    opacity: .7;
-}
-
-.bans-reason {
-    overflow-wrap: anywhere;
-}
-
 .bans-ask {
     max-width: 720px;
     margin: 0 auto 20px;
@@ -36,18 +19,114 @@
     }
 
 .bans-mine {
-    max-width: 720px;
-    margin: 0 auto 15px;
+    margin-bottom: 25px;
 }
 
-.bans-mine-row {
-    margin-top: 6px;
+.ban-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 6px 16px;
+    margin-bottom: 10px;
+    padding: 12px 15px;
+}
+
+.ban-card-mine {
+    border-color: #ee5f5b;
+}
+
+.ban-card-avatar > img {
+    width: 56px;
+    border-radius: 5px;
+}
+
+.ban-card-body {
     overflow-wrap: anywhere;
 }
 
-@media screen and (max-width: 700px) {
-    #table-bans .slim {
-        width: 1px;
-        white-space: nowrap;
+.ban-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.ban-card-reason {
+    margin: 2px 0;
+}
+
+.ban-cause > .glyphicon {
+    margin-right: 3px;
+}
+
+.ban-card-end {
+    min-width: 120px;
+    text-align: center;
+}
+
+    .ban-card-end > strong,
+    .ban-card-end > small {
+        display: block;
     }
+
+.ban-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 190px;
+}
+
+.ban-sub {
+    display: block;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.ban-end > strong {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.ban-story {
+    overflow-wrap: anywhere;
+}
+
+    .ban-story > :last-child {
+        margin-bottom: 0;
+    }
+
+.ban-story-request {
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+@media screen and (max-width: 991px) {
+    .ban-card {
+        grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .ban-card-avatar {
+        align-self: start;
+    }
+
+    .ban-card-end,
+    .ban-card-actions {
+        grid-column: 1 / -1;
+    }
+
+    .ban-card-end {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
+        text-align: left;
+    }
+
+    .ban-card-actions {
+        flex-flow: row wrap;
+    }
+
+        .ban-card-actions > .btn {
+            flex: 1 1 150px;
+        }
 }
