@@ -3,6 +3,8 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using L4D2PlayStats.Hub.Tests.Support.Championships;
 using Microsoft.Extensions.DependencyInjection;
@@ -110,6 +112,30 @@ public class ChampionshipBroadcastsTests
 
         Assert.Contains("\"streamUrl\":\"https://www.twitch.tv/example\"", api);
         Assert.Contains("\"broadcasts\":[{\"title\":\"Official Twitch\",\"url\":\"https://www.twitch.tv/example\"},{\"title\":\"YouTube PT\",\"url\":\"https://www.youtube.com/@example\"}]", api);
+    }
+
+    [TestMethod]
+    public async Task TheCalendarFileLinksToThePublicAddressOfTheSite()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+        using var visitor = factory.Client();
+
+        var (_, slug, seriesId) = await SetupAsync(factory, TimeSpan.FromDays(2));
+        var file = $"/championships/{slug}/series/{seriesId}/calendar.ics";
+
+        Assert.Contains($"URL:http://localhost/championships/{slug}/series/{seriesId}", await visitor.GetStringAsync(file));
+
+        await factory.RunAsync(async services =>
+        {
+            var settings = services.GetRequiredService<ISettingsService>();
+            var site = await settings.GetAsync<SiteSettings>();
+
+            site.PublicUrl = "https://cup.example/";
+
+            await settings.SaveAsync(site);
+        });
+
+        Assert.Contains($"URL:https://cup.example/championships/{slug}/series/{seriesId}", await visitor.GetStringAsync(file));
     }
 
     private static Task<(int Id, string Slug, int SeriesId)> SetupAsync(HubWebFactory factory, TimeSpan startsIn)
