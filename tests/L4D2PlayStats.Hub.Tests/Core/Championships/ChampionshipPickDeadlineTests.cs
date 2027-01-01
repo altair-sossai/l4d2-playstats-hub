@@ -268,6 +268,34 @@ public class ChampionshipPickDeadlineTests
         Assert.IsTrue(Series(await LoadAsync(hub, championship.Id), seriesId).Games.All(game => game.CampaignId != null));
     }
 
+    [TestMethod]
+    public async Task TheDrawSavesNothingWhenThereIsNothingItCanDraw()
+    {
+        using var hub = new TestHub();
+
+        var (championship, seriesId) = await SeriesAsync(hub);
+        var campaigns = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().CampaignsAsync());
+        var date = hub.Clock.UtcNow.AddDays(5);
+        var games = Series(await LoadAsync(hub, championship.Id), seriesId).Games.OrderBy(game => game.Number).ToList();
+
+        await ScheduleAsync(hub, seriesId, date);
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().VetoAsync(seriesId, campaigns[0].Id, CaptainA));
+        await ResultAsync(hub, games[0].Id, 600, 400);
+
+        hub.Clock.UtcNow = date.AddHours(-24);
+
+        var saved = (await LoadAsync(hub, championship.Id)).UpdatedAtUtc;
+
+        Assert.AreEqual(0, await DrawAsync(hub));
+
+        var after = await LoadAsync(hub, championship.Id);
+        var series = Series(after, seriesId);
+
+        Assert.AreEqual(saved, after.UpdatedAtUtc);
+        Assert.IsNull(series.TeamBVetoCampaignId);
+        Assert.IsTrue(series.Games.Where(game => game.Number > 1).All(game => game.CampaignId == null));
+    }
+
     private static async Task<(Championship Championship, int SeriesId)> SeriesAsync(TestHub hub)
     {
         var championship = await CreateAsync(hub, "Cup", Knockout());

@@ -453,12 +453,13 @@ public class ChampionshipSeriesService(
             .Join(dbContext.ChampionshipStages, series => series.StageId, stage => stage.Id, (series, stage) => new { Series = series, stage.ChampionshipId, stage.Veto, stage.CampaignRule })
             .Where(item => item.Veto && (item.Series.TeamAVetoCampaignId == null || item.Series.TeamBVetoCampaignId == null)
                            || item.CampaignRule == ChampionshipCampaignRule.Picks && dbContext.ChampionshipGames.Any(game => game.SeriesId == item.Series.Id && game.CampaignId == null && game.Status == ChampionshipGameStatus.Pending))
-            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Series.Id, item.Series.ScheduledAtUtc, championship.Status, championship.PickDeadlines, championship.CaptainsPaused, championship.VetoHoursBefore, championship.PickHoursBefore })
+            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Series.Id, item.Series.ScheduledAtUtc, VetoMissing = item.Veto && (item.Series.TeamAVetoCampaignId == null || item.Series.TeamBVetoCampaignId == null), championship.Status, championship.PickDeadlines, championship.CaptainsPaused, championship.VetoHoursBefore, championship.PickHoursBefore })
             .Where(item => item.Status == ChampionshipStatus.Running && item.PickDeadlines && !item.CaptainsPaused)
             .ToListAsync(cancellationToken);
 
+        // With both vetoes made, only the limit of the campaigns is left: the series is not loaded before it.
         var seriesIds = candidates
-            .Where(item => item.ScheduledAtUtc!.Value.AddHours(-Math.Max(item.VetoHoursBefore, item.PickHoursBefore)) <= now)
+            .Where(item => item.ScheduledAtUtc!.Value.AddHours(-(item.VetoMissing ? Math.Max(item.VetoHoursBefore, item.PickHoursBefore) : item.PickHoursBefore)) <= now)
             .Select(item => item.Id)
             .ToList();
 
@@ -476,6 +477,7 @@ public class ChampionshipSeriesService(
 
             var campaigns = await loader.CampaignsAsync(cancellationToken);
             var title = Title(championship, stage, series);
+            var draws = 0;
 
             if (ChampionshipPickDeadlines.VetoDue(championship, stage, series, now))
                 foreach (var teamA in new[] { true, false }.Where(teamA => ChampionshipPickDeadlines.VetoMissing(series, teamA)))
@@ -487,6 +489,7 @@ public class ChampionshipSeriesService(
 
                     log.Add(championship.Id, null, "The time to veto ran out and the site drew the veto of {0} in {1}", TeamName(championship, teamId), title);
                     notify.VetoDrawn(championship, series, teamId);
+                    draws++;
                 }
 
             var vetoesDone = !stage.Veto || series.TeamAVetoCampaignId != null && series.TeamBVetoCampaignId != null;
@@ -499,12 +502,17 @@ public class ChampionshipSeriesService(
 
                     log.Add(championship.Id, null, "The time to choose ran out and the site drew the campaign of game {0} for {1} in {2}", game.Number, TeamName(championship, game.PickedByTeamId), title);
                     notify.PickDrawn(championship, series, game);
+                    draws++;
                 }
 
-            await ApplyAsync(championship, series, cancellationToken);
-            await dbContext.SaveChangesAsync(cancellationToken);
+            if (draws > 0)
+            {
+                await ApplyAsync(championship, series, cancellationToken);
+                await dbContext.SaveChangesAsync(cancellationToken);
+                changed++;
+            }
+
             dbContext.ChangeTracker.Clear();
-            changed++;
         }
 
         return changed;
