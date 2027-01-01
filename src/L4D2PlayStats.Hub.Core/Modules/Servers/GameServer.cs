@@ -18,6 +18,7 @@ public class GameServer
     public int? BroadcastMinimumPlayers { get; set; }
     public int? BroadcastStartAfterSeconds { get; set; }
     public int? BroadcastStopAfterSeconds { get; set; }
+    public int? BroadcastMaximumPerMatch { get; set; }
     public BroadcastVideoQuality? BroadcastVideoQuality { get; set; }
     public BroadcastFramesPerSecond? BroadcastFramesPerSecond { get; set; }
     public int? BroadcastVideoBitrateInKbps { get; set; }

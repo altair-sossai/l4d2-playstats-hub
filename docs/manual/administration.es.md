@@ -114,6 +114,7 @@ El resto de la pestaña es para el programa que transmite las partidas de este s
 | Jugadores necesarios para transmitir (opcional) | 4 | Cuántos jugadores, supervivientes e infectados juntos, necesita el servidor para que empiece una transmisión. De 1 a 30. |
 | Segundos antes de que empiece la transmisión (opcional) | 30 | Cuánto tiempo debe tener el servidor esos jugadores antes de que el programa entre en él. De 0 a 600. |
 | Segundos antes de que termine la transmisión (opcional) | 300 | Cuánto tiempo debe estar el servidor sin esos jugadores antes de que termine la transmisión, para que una pausa o un cambio de mapa no la termine. De 30 a 3600. |
+| Transmisiones por partida, como máximo (opcional) | 3 | Cuántas transmisiones puede tener una partida: la primera y las abiertas después de que YouTube terminó una en medio de la partida. Después de la última, el resto de la partida no se transmite. De 1 a 10. |
 | Retraso de la transmisión, en segundos (opcional) | 60 | Cuánto tiempo detrás del juego lo muestra la transmisión, para que nadie que la vea pueda decirle a un equipo dónde está el otro. De 60 a 900. No es el retraso de la página en vivo, que la pestaña **Página del servidor en vivo** de los servidores de juego define para todos los servidores. |
 | Calidad del video de la transmisión | 1080p | El tamaño del video de la transmisión: **720p** (1280x720) o **1080p** (1920x1080). |
 | Fotogramas por segundo de la transmisión | 60 | Cuántos fotogramas tiene el video de la transmisión por segundo: **30** o **60**. |

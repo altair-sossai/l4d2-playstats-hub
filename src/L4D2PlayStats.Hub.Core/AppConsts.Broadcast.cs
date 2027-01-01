@@ -18,6 +18,9 @@ public static partial class AppConsts
     public const int GameServerBroadcastMinStopAfterInSeconds = 30;
     public const int GameServerBroadcastMaxStopAfterInSeconds = 3600;
     public const int GameServerBroadcastDefaultStopAfterInSeconds = 300;
+    public const int GameServerBroadcastMinPerMatch = 1;
+    public const int GameServerBroadcastMaxPerMatch = 10;
+    public const int GameServerBroadcastDefaultPerMatch = 3;
     public const BroadcastVideoQuality GameServerBroadcastDefaultVideoQuality = BroadcastVideoQuality.FullHd1080;
     public const int GameServerBroadcastHd720VideoWidth = 1280;
     public const int GameServerBroadcastHd720VideoHeight = 720;

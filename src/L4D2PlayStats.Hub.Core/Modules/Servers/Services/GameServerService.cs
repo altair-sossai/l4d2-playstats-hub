@@ -132,6 +132,7 @@ public class GameServerService(HubDbContext dbContext, HubState hubState, IGameS
         server.BroadcastMinimumPlayers = options.MinimumPlayers;
         server.BroadcastStartAfterSeconds = options.StartAfterSeconds;
         server.BroadcastStopAfterSeconds = options.StopAfterSeconds;
+        server.BroadcastMaximumPerMatch = options.MaximumPerMatch;
         server.BroadcastDelayInSeconds = options.DelayInSeconds;
         server.BroadcastVideoQuality = options.VideoQuality;
         server.BroadcastFramesPerSecond = options.FramesPerSecond;

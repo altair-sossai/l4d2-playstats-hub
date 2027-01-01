@@ -2428,6 +2428,9 @@ namespace L4D2PlayStats.Hub.Migrations.SqlServer.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int?>("BroadcastMaximumPerMatch")
+                        .HasColumnType("int");
+
                     b.Property<int?>("BroadcastMinimumPlayers")
                         .HasColumnType("int");
 
