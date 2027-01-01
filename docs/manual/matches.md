@@ -21,7 +21,7 @@ Every match played on your game servers has a page with the teams, the score of 
 
 ## The match list
 
-**Last matches** lists the matches, newest first.
+**Games** in the menu opens **Last matches**, the list of the matches, newest first.
 
 ![The match list](../images/en/matches.webp)
 

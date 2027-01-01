@@ -21,7 +21,7 @@ Toda partida jogada nos seus servidores de jogo tem uma página com as equipes, 
 
 ## A lista de partidas
 
-**Últimos jogos** lista as partidas, das mais recentes para as mais antigas.
+**Jogos** no menu abre **Últimos jogos**, a lista das partidas, das mais recentes para as mais antigas.
 
 ![A lista de partidas](../images/pt/matches.webp)
 
