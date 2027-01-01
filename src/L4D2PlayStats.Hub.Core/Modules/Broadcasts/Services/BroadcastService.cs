@@ -39,11 +39,15 @@ public class BroadcastService(HubDbContext dbContext, HubState hubState, IClock 
             // The program repeats the same mark at every report while the stream stays open. A stream that fails and opens again
             // sends the same images later, so the last position is the one that counts.
             if (mark == null)
-                broadcast.Marks.Add(new BroadcastMark
-                {
-                    CapturedAtUtc = position.CapturedAtUtc,
-                    PositionInSeconds = position.PositionInSeconds
-                });
+            {
+                // A mark is new only when the stream opens again: past the limit it is not a broadcast any more.
+                if (broadcast.Marks.Count < AppConsts.BroadcastMaxMarks)
+                    broadcast.Marks.Add(new BroadcastMark
+                    {
+                        CapturedAtUtc = position.CapturedAtUtc,
+                        PositionInSeconds = position.PositionInSeconds
+                    });
+            }
             else if (!IsClose(position.PositionInSeconds - mark.PositionInSeconds))
                 mark.PositionInSeconds = position.PositionInSeconds;
 
