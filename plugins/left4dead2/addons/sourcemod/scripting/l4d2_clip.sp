@@ -34,7 +34,7 @@ public Plugin myinfo =
     name        = "L4D2 - Clip",
     author      = "Altair Sossai",
     description = "Keeps a moment of the live broadcast of the match as a clip of the player on L4D2 PlayStats Hub",
-    version     = "1.0.1",
+    version     = "1.1.0",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -54,6 +54,14 @@ bool
     g_bPending[MAXPLAYERS + 1] = { false, ... };
 
 int g_iNextRequest[MAXPLAYERS + 1];
+
+public APLRes AskPluginLoad2(Handle myself, bool late, char[] error, int err_max)
+{
+    CreateNative("L4D2Clip_SendCamera", Native_SendCamera);
+    RegPluginLibrary("l4d2_clip");
+
+    return APLRes_Success;
+}
 
 public void OnPluginStart()
 {
@@ -296,13 +304,26 @@ bool GetWatchedPlayer(char[] steamId, int maxlength)
     return false;
 }
 
+any Native_SendCamera(Handle plugin, int numParams)
+{
+    ScheduleCamera(GetNativeCell(1), GetNativeCell(2), GetNativeCell(3), GetNativeCell(4));
+
+    return 0;
+}
+
 void ScheduleCamera(int id, float moment, int before, int after)
 {
     if (!g_bBroadcastAccountsIsAvailable)
         return;
 
+    // A clip that is not asked with !clip may come well after its moment
+    float wait = moment + float(after) + WATCH_INTERVAL - GetEngineTime();
+
+    if (wait < WATCH_INTERVAL)
+        wait = WATCH_INTERVAL;
+
     DataPack pack;
-    CreateDataTimer(float(after) + WATCH_INTERVAL, Camera_Timer, pack);
+    CreateDataTimer(wait, Camera_Timer, pack);
 
     pack.WriteCell(id);
     pack.WriteFloat(moment);

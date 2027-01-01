@@ -1,0 +1,11 @@
+"Phrases"
+{
+    "Warning"
+    {
+        "pt"    "Fogo amigo: {1} de {2} nesta rodada. Cuidado com os tiros."
+    }
+    "Stopped"
+    {
+        "pt"    "Fogo amigo demais: seus tiros não ferem mais o time nesta rodada."
+    }
+}
