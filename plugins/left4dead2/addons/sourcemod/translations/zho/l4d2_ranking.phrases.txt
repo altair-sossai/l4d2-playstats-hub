@@ -12,4 +12,8 @@
     {
         "zho"    "L4D2 | 玩家排名"
     }
+    "CommandsPanelTitle"
+    {
+        "zho"    "L4D2 | 伺服器指令"
+    }
 }

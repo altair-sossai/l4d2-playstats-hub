@@ -57,6 +57,10 @@
         "#format"    "{1:.1f},{2:.1f},{3:.1f}"
         "chi"        "你的 lerp ({olive}{1}ms{default}) 无效。请在申请名额前将其调整到 {olive}{2}ms{default} 至 {olive}{3}ms{default} 之间。"
     }
+    "ChampionshipGame"
+    {
+        "chi"    "这是锦标赛比赛：队列已关闭，由各队自行决定谁上场。请从{olive}队伍菜单{default}加入你的队伍。"
+    }
     "SlotFilled"
     {
         "#format"    "{1:N}"

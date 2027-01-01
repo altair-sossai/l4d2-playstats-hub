@@ -12,4 +12,8 @@
     {
         "chi"    "L4D2 | 玩家排名"
     }
+    "CommandsPanelTitle"
+    {
+        "chi"    "L4D2 | 服务器指令"
+    }
 }

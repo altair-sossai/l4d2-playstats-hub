@@ -57,6 +57,10 @@
         "#format"    "{1:.1f},{2:.1f},{3:.1f}"
         "zho"        "你的 lerp ({olive}{1}ms{default}) 無效。請在申請名額前將其調整到 {olive}{2}ms{default} 至 {olive}{3}ms{default} 之間。"
     }
+    "ChampionshipGame"
+    {
+        "zho"    "這是錦標賽比賽：隊列已關閉，由各隊自行決定誰上場。請從{olive}隊伍選單{default}加入你的隊伍。"
+    }
     "SlotFilled"
     {
         "#format"    "{1:N}"
