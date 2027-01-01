@@ -3,6 +3,8 @@ const live = require('./live');
 const { fillChampionships, slugs } = require('./championships');
 const { fillBans, bannedPlayers, banReason } = require('./bans');
 const { fillConnections } = require('./connections');
+const { fillClips, firstClip, videoGivenUp } = require('./clips');
+const { fillAbandons, abandoningPlayers } = require('./abandons');
 const { sleep } = require('./cdp');
 
 const phone = 390;
@@ -48,6 +50,7 @@ async function discover(runner) {
     vars.newAdmin = runner.context.livePlayers[5] || [vars.player, ''];
 
     vars.bans = bannedPlayers(runner.context.livePlayers);
+    vars.abandons = abandoningPlayers(runner.context.livePlayers);
 
     return vars;
 }
@@ -261,7 +264,16 @@ function shots(vars, lang) {
         { name: 'notifications-bell', path: '/players', height: 720, before: [hideFloating, `$('.nav-notifications').addClass('open')`] },
         { name: 'notifications', path: '/notifications', before: [hideFloating], full: true, maxHeight: 1000 },
         { name: 'phone-championship', width: phone, path: cup, before: [hideFloating], full: true, maxHeight: 1400 },
-        { name: 'phone-bans', width: phone, path: '/bans' }
+        { name: 'phone-bans', width: phone, path: '/bans' },
+        { before: [{ run: runner => fillClips(runner, vars.servers[0], player) }], always: true },
+        { name: 'clips', path: '/clips', before: [hideFloating], clip: '.admin-header, .clip-cards' },
+        { name: 'clip', user: player, path: '/clips/mine', before: [{ eval: firstClip, navigates: true }, { wait: videoGivenUp }, hideFloating], clip: '.clip-player ~ .panel, .clip-player ~ .row .panel' },
+        { name: 'player-clips', path: `/player/${player}`, before: [hideFloating, tab('clips')], clip: '#player-tabs, #clips' },
+        { name: 'admin-clips', path: '/admin/clips', before: [hideFloating], clip: '.admin-content' },
+        { before: [{ run: runner => fillAbandons(runner, vars.abandons) }], always: true },
+        { name: 'rules', path: '/rules', before: [hideFloating], clip: '.rules-page' },
+        { name: 'admin-abandons', path: '/admin/abandons', before: [hideFloating], clip: '.admin-content' },
+        { name: 'admin-abandons-settings', path: '/admin/abandons?tab=settings', before: [hideFloating], clip: '.admin-content' }
     ];
 }
 

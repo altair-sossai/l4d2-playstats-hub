@@ -21,6 +21,8 @@ The administration writes the text in **Administration > Rules** (`/admin/rules`
 
 With the match abandons on, the page starts with that rule, written by the site with the values in force, so it never disagrees with the settings.
 
+![The Rules page](../images/en/rules.webp)
+
 ## What an abandon is
 
 The rule starts when the first map goes live with both teams complete, and goes on until the end of the match.
@@ -73,7 +75,11 @@ Championship games are left out.
 
 **Match abandons** lists each abandon. Open a row with the eye button to see the details or to undo it: the player gets the experience back, the ban is lifted and the abandon stops counting.
 
+![The match abandons in the administration area](../images/en/admin-abandons.webp)
+
 **Settings**:
+
+![The settings of the match abandons](../images/en/admin-abandons-settings.webp)
 
 | Setting | Default | What it does |
 |---|---|---|

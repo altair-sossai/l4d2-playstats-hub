@@ -278,6 +278,8 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 | Necesita | El módulo [Servidor en vivo](#servidor-en-vivo), el plugin `l4d2_clip` y [l4d2-match-stream](https://github.com/altair-sossai/l4d2-match-stream), el programa que transmite las partidas del servidor. |
 | Manual | [Clips](manual/clips.es.md) |
 
+![La lista pública de clips](images/es/clips.webp)
+
 - **Los jugadores** escriben `!clip` en el juego. En **Mis clips** ajustan el principio y el final, escriben una descripción y eligen si todos pueden verlo.
 - **Los visitantes** ven los clips mostrados a todos en **Más > Clips** y en la página de cada jugador.
 - **Los administradores** ven todos los clips, quitan los impropios y eligen la duración, los límites y quién puede usar el comando en **Administración > Clips**.
@@ -295,6 +297,8 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 - **Los jugadores** tienen unos minutos para volver, piden un sustituto con `!sub` y votan para terminar la partida con `!endmatch`.
 - **Los administradores** eligen los tiempos y los castigos, ven cada abandono y deshacen uno equivocado en **Administración > Abandonos de partida**.
 
+![Los abandonos de partida en el área de administración](images/es/admin-abandons.webp)
+
 ## Reglas
 
 | | |
@@ -303,6 +307,8 @@ Los juegos son partidas normales del servidor: cuentan para el ranking como cual
 | Por defecto | Desactivado |
 | Necesita | Nada. |
 | Manual | [Reglas y abandonos de partida](manual/rules.es.md) |
+
+![La página Reglas](images/es/rules.webp)
 
 - **Los administradores** escriben el texto en cada idioma en **Administración > Reglas**.
 - **Los visitantes** lo leen en su idioma. Con los abandonos de partida activados, la página también los explica, con los valores en vigor.

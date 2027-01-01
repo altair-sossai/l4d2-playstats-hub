@@ -40,11 +40,15 @@ In **Your clip**, only the author changes:
 
 Below the video, **The moment** shows the match and the players of each team, and **On camera** whom the broadcast was watching, and for how long. **Chat and events** shows what was written and what happened in those seconds.
 
+![Your clip, the moment and the chat on the page of a clip](../images/en/clip.webp)
+
 ## Where the clips are shown
 
 - **More > Clips** (`/clips`): the clips shown to everyone, the newest first, with a search by player, SteamID, map and description.
 - **The page of the player**: a **Clips** tab with the clips the player shows to everyone.
 - **My clips** (`/clips/mine`), in the settings menu (the gear): all of yours, also the ones only you see.
+
+![The public list of clips](../images/en/clips.webp)
 
 A clip only its author can watch opens for nobody else besides the administrators, unless a [ban request](ban-requests.md) shows it.
 
@@ -62,6 +66,8 @@ With the **Ban requests** module on, a signed-in player has the **Ask for a ban*
 **Administration > Clips** (`/admin/clips`) has two tabs.
 
 **Clips** lists every clip, also the ones only their authors see. Open a row with the eye button to see the details, open the clip or remove it. The reason of a removal is optional, and the player sees it in the notification.
+
+![The clips in the administration area](../images/en/admin-clips.webp)
 
 **Settings**:
 
