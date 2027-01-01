@@ -5,6 +5,7 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -241,6 +242,30 @@ public class ChampionshipPickDeadlineTests
         Assert.IsTrue(series.TeamAVetoDrawn);
         Assert.IsTrue(series.TeamBVetoDrawn);
         Assert.IsTrue(series.Games.All(game => game.CampaignId != null));
+    }
+
+    [TestMethod]
+    public async Task NothingIsDrawnWhileTheSiteIsInReadOnlyMode()
+    {
+        using var hub = new TestHub();
+
+        var (championship, seriesId) = await SeriesAsync(hub);
+
+        await ScheduleAsync(hub, seriesId, hub.Clock.UtcNow.AddHours(1));
+        await PauseTests.PauseAsync(hub, SiteAction.Everything);
+
+        Assert.AreEqual(0, await DrawAsync(hub));
+
+        var series = Series(await LoadAsync(hub, championship.Id), seriesId);
+
+        Assert.IsNull(series.TeamAVetoCampaignId);
+        Assert.IsNull(series.TeamBVetoCampaignId);
+        Assert.IsTrue(series.Games.All(game => game.CampaignId == null));
+
+        await PauseTests.ResumeAsync(hub, SiteAction.Everything);
+
+        Assert.AreEqual(1, await DrawAsync(hub));
+        Assert.IsTrue(Series(await LoadAsync(hub, championship.Id), seriesId).Games.All(game => game.CampaignId != null));
     }
 
     private static async Task<(Championship Championship, int SeriesId)> SeriesAsync(TestHub hub)

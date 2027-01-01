@@ -6,6 +6,8 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services;
@@ -13,6 +15,7 @@ namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 public class ChampionshipSeriesService(
     HubDbContext dbContext,
     IClock clock,
+    IActionPauseService pauseService,
     IChampionshipLoadService loader,
     IChampionshipProgressService progress,
     IChampionshipLogService log,
@@ -439,6 +442,10 @@ public class ChampionshipSeriesService(
 
     public async Task<int> DrawLateChoicesAsync(CancellationToken cancellationToken = default)
     {
+        // In read-only mode the captains cannot act, so the site does not choose in their place either.
+        if (await pauseService.IsPausedAsync(SiteAction.ChampionshipCaptains, cancellationToken))
+            return 0;
+
         var now = clock.UtcNow;
         var until = now.AddHours(AppConsts.ChampionshipMaxPickHoursBefore);
         var candidates = await dbContext.ChampionshipSeries.AsNoTracking()
