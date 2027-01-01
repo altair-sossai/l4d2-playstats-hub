@@ -149,6 +149,46 @@ public class ChampionshipPickDeadlineTests
     }
 
     [TestMethod]
+    public async Task AVetoTheAdministrationSavesAsItWasKeepsItsDrawnMarkAndLeavesNoHistory()
+    {
+        using var hub = new TestHub();
+
+        var (championship, seriesId) = await SeriesAsync(hub);
+        var campaigns = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().CampaignsAsync());
+        var date = hub.Clock.UtcNow.AddDays(5);
+
+        await ScheduleAsync(hub, seriesId, date);
+
+        hub.Clock.UtcNow = date.AddHours(-72);
+
+        Assert.AreEqual(1, await DrawAsync(hub));
+
+        var drawn = Series(await LoadAsync(hub, championship.Id), seriesId);
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, drawn.TeamAVetoCampaignId, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, false, drawn.TeamBVetoCampaignId, Admin));
+
+        var series = Series(await LoadAsync(hub, championship.Id), seriesId);
+
+        Assert.AreEqual(drawn.TeamAVetoCampaignId, series.TeamAVetoCampaignId);
+        Assert.AreEqual(drawn.TeamBVetoCampaignId, series.TeamBVetoCampaignId);
+        Assert.IsTrue(series.TeamAVetoDrawn);
+        Assert.IsTrue(series.TeamBVetoDrawn);
+        Assert.AreEqual(0, await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipLogs.CountAsync(log => log.ChampionshipId == championship.Id && log.Text == "Set a veto in {0}")));
+
+        var other = campaigns.First(campaign => campaign.Id != drawn.TeamAVetoCampaignId && campaign.Id != drawn.TeamBVetoCampaignId).Id;
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, other, Admin));
+
+        series = Series(await LoadAsync(hub, championship.Id), seriesId);
+
+        Assert.AreEqual(other, series.TeamAVetoCampaignId);
+        Assert.IsFalse(series.TeamAVetoDrawn);
+        Assert.IsTrue(series.TeamBVetoDrawn);
+        Assert.AreEqual(1, await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipLogs.CountAsync(log => log.ChampionshipId == championship.Id && log.Text == "Set a veto in {0}")));
+    }
+
+    [TestMethod]
     public async Task APausedChampionshipRefusesTheSeriesActionsOfTheCaptainsAndNotOfTheAdministration()
     {
         using var hub = new TestHub();

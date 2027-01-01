@@ -281,6 +281,11 @@ public class ChampionshipSeriesService(
     public async Task SetVetoAsync(int seriesId, bool teamA, int? campaignId, long? by, CancellationToken cancellationToken = default)
     {
         var (championship, stage, series) = await loader.SeriesAsync(seriesId, cancellationToken);
+        var current = teamA ? series.TeamAVetoCampaignId : series.TeamBVetoCampaignId;
+
+        // The window of the series sends both vetoes on every save: a veto that stays the same keeps who made it.
+        if (campaignId == current)
+            return;
 
         if (campaignId != null && series.Games.Any(game => game.CampaignId == campaignId))
             throw new ChampionshipException("This campaign is already chosen for a game of the series.");
