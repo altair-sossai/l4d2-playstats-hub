@@ -19,7 +19,6 @@
 #define STATUS_COMMAND "sm_abandon_status"
 #define LERPMONITOR_LIBRARY "lerpmonitor"
 #define BROADCAST_ACCOUNTS_LIBRARY "l4d2_broadcast_accounts"
-#define AFK_LIBRARY "l4d2_afk_to_spec"
 #define CHAMPIONSHIP_GAME_CVAR "l4d2_championship_game"
 #define PENDING_FILE "data/l4d2_abandon_%d.txt"
 #define PENDING_LIFETIME 3600
@@ -41,6 +40,10 @@
 #define SECONDS_OF_A_COLLECTIVE_EXIT 60
 #define SECONDS_BEFORE_THE_END 30
 #define LOST_CONNECTIONS_OF_A_FAILURE 3
+#define SMALLEST_END_MATCH_PERCENTAGE 51
+#define COUNTERMEASURE_SPECTATORS 2
+#define NO_STORED_LERP -1.0
+#define NO_TICK -1
 
 #define ABANDON_TAG "{orange}[%t]{default} %t", "Tag"
 
@@ -104,17 +107,20 @@ float g_flChoseSpectators[MAXPLAYERS + 1],
 bool g_bSubstituted[MAXPLAYERS + 1],
      g_bVotedToEnd[MAXPLAYERS + 1];
 
-int g_iNextRequest[MAXPLAYERS + 1];
+int g_iNextRequest[MAXPLAYERS + 1],
+    g_iSecondsPlaying[MAXPLAYERS + 1],
+    g_iSettingsChangedTick[MAXPLAYERS + 1],
+    g_iWentToSpectatorsTick[MAXPLAYERS + 1];
 
 bool g_bLerpMonitorIsAvailable = false,
      g_bBroadcastAccountsIsAvailable = false,
-     g_bAfkIsAvailable = false,
      g_bAnswered = false,
      g_bActive = false,
      g_bApplies = false,
      g_bMatch = false,
      g_bReleased = false,
      g_bMapChecked = false,
+     g_bPlacesTaken = false,
      g_bSending = false,
      g_bFailing = false;
 
@@ -128,7 +134,7 @@ public Plugin myinfo =
     name        = "L4D2 - Abandon",
     author      = "Altair Sossai",
     description = "Tells L4D2 PlayStats Hub who left a match and did not come back in time, and lets the players ask for a substitute or end the match",
-    version     = "1.0.1",
+    version     = "1.0.3",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -148,10 +154,10 @@ public void OnPluginStart()
     AddCommandListener(Spectate_Callback, "sm_spectate");
     AddCommandListener(Spectate_Callback, "sm_spec");
     AddCommandListener(Spectate_Callback, "sm_s");
+    // caster_system moves whoever types it to the spectators
+    AddCommandListener(Spectate_Callback, "sm_cast");
     AddCommandListener(Spectate_Callback, "go_away_from_keyboard");
     AddCommandListener(JoinTeam_Callback, "jointeam");
-    AddCommandListener(Slot_Callback, "sm_slot");
-    AddCommandListener(Slot_Callback, "sm_vaga");
 
     RegConsoleCmd("sm_sub", SubstituteCmd, "Asks for a spectator to take your place in the match");
     RegConsoleCmd("sm_substituto", SubstituteCmd, "Asks for a spectator to take your place in the match");
@@ -184,7 +190,6 @@ public void OnAllPluginsLoaded()
 {
     g_bLerpMonitorIsAvailable = LibraryExists(LERPMONITOR_LIBRARY);
     g_bBroadcastAccountsIsAvailable = LibraryExists(BROADCAST_ACCOUNTS_LIBRARY);
-    g_bAfkIsAvailable = LibraryExists(AFK_LIBRARY);
 }
 
 public void OnLibraryAdded(const char[] name)
@@ -203,8 +208,6 @@ void SetLibrary(const char[] name, bool available)
         g_bLerpMonitorIsAvailable = available;
     else if (StrEqual(name, BROADCAST_ACCOUNTS_LIBRARY))
         g_bBroadcastAccountsIsAvailable = available;
-    else if (StrEqual(name, AFK_LIBRARY))
-        g_bAfkIsAvailable = available;
 }
 
 public void OnMapStart()
@@ -242,6 +245,12 @@ public void OnClientPutInServer(int client)
     RememberSteamId(client);
 }
 
+// lerpmonitor and ratemonitor move a player in the frame in which the settings they refuse arrive
+public void OnClientSettingsChanged(int client)
+{
+    g_iSettingsChangedTick[client] = GetGameTickCount();
+}
+
 // Not validated by Steam yet, so that who is coming back is known while still connecting
 void RememberSteamId(int client)
 {
@@ -253,9 +262,11 @@ void ForgetClient(int client)
 {
     g_flChoseSpectators[client] = -CHOICE_LIFETIME;
     g_flMovedForBeingAway[client] = -CHOICE_LIFETIME;
+    g_iSettingsChangedTick[client] = NO_TICK;
     g_bSubstituted[client] = false;
     g_bVotedToEnd[client] = false;
     g_iNextRequest[client] = 0;
+    g_iSecondsPlaying[client] = 0;
 }
 
 /* =============================================================================
@@ -321,10 +332,10 @@ public void L4D2EarlyVictory_OnMatchDecided(bool surrendered)
     g_bReleased = true;
 }
 
-void Bind(int client)
+bool Bind(int client)
 {
     if (g_sSteamId[client][0] == '\0')
-        return;
+        return false;
 
     g_bMatch = true;
 
@@ -337,7 +348,7 @@ void Bind(int client)
         g_aParticipants.GetArray(index, player);
 
         if (!player.decided)
-            return;
+            return false;
 
         g_aParticipants.Erase(index);
     }
@@ -348,6 +359,8 @@ void Bind(int client)
     GetClientName(client, bound.name, sizeof(bound.name));
 
     g_aParticipants.PushArray(bound);
+
+    return true;
 }
 
 // Who left before still has to come back to the server in time, unless the match was played to
@@ -493,7 +506,10 @@ void PlayerTeam_Event(Event event, const char[] name, bool dontBroadcast)
 
     // Why the player was moved is only known after ChangeClientTeam returns
     if (IsPlayerClient(client) && IsRuleOn())
+    {
+        g_iWentToSpectatorsTick[client] = GetGameTickCount();
         RequestFrame(WentToSpectators_Frame, userId);
+    }
 }
 
 void WentToSpectators_Frame(int userId)
@@ -515,15 +531,75 @@ void WentToSpectators_Frame(int userId)
 
     float now = GetGameTime();
 
+    // The rates themselves prove nothing: specrates writes its own over them in that same frame
+    bool ownSettings = g_iSettingsChangedTick[client] == g_iWentToSpectatorsTick[client];
+    bool refusedLerp = ownSettings && HasRefusedLerp(client);
+    ConVar rateCountermeasure = FindConVar("rm_countermeasure");
+
+    // ratemonitor registers no library: its setting tells that it is loaded and that it moves a player
+    bool refusedRates = ownSettings && rateCountermeasure != null && rateCountermeasure.IntValue == COUNTERMEASURE_SPECTATORS;
+
     if (now - g_flMovedForBeingAway[client] < CHOICE_LIFETIME)
         StartAbsence(index, Absence_Away);
     else if (now - g_flChoseSpectators[client] < CHOICE_LIFETIME)
         StartAbsence(index, Absence_Spectators);
+    else if (refusedLerp || refusedRates)
+    {
+        LogMessage("%s (%s) was moved to the spectators for the %s of the player's own game", player.name, player.steamId, refusedLerp ? "lerp" : "rates");
+        StartAbsence(index, Absence_Spectators);
+    }
     else
     {
         LogMessage("%s (%s) was moved to the spectators by someone else and is not expected back", player.name, player.steamId);
         Excuse(index, Absence_Spectators);
+
+        ConVar thirdPersonBlock = FindConVar("l4d_tpsblock_enabled");
+        ConVar thirdPersonMove = FindConVar("l4d_tpsblock_action");
+
+        // l4d_thirdpersonshoulderblock tells nobody whom it moves: only the player's own game can say
+        if (thirdPersonBlock != null && thirdPersonBlock.BoolValue && thirdPersonMove.BoolValue)
+            QueryClientConVar(client, "c_thirdpersonshoulder", ThirdPerson_Answer);
     }
+}
+
+// lerpmonitor keeps the last lerp it took from the player: another one is a change it refused. It
+// keeps none while it has not seen the player on a team in this map, as right after the map loads
+bool HasRefusedLerp(int client)
+{
+    if (!g_bLerpMonitorIsAvailable)
+        return false;
+
+    float lerp = LM_GetStoredLerpTime(client);
+
+    return lerp != NO_STORED_LERP && lerp != LM_GetCurrentLerpTime(client);
+}
+
+// The answer comes after the player was excused: with the third person on, the move was the player's own
+void ThirdPerson_Answer(QueryCookie cookie, int client, ConVarQueryResult result, const char[] name, const char[] value)
+{
+    if (result != ConVarQuery_Okay || StrEqual(value, "false") || StrEqual(value, "0"))
+        return;
+
+    if (!IsPlayerClient(client) || GetClientTeam(client) != L4D_TEAM_SPECTATOR)
+        return;
+
+    int index = FindParticipant(g_sSteamId[client]);
+    if (index == NOT_FOUND)
+        return;
+
+    Participant player;
+    g_aParticipants.GetArray(index, player);
+
+    if (!player.excused || player.kind != Absence_Spectators)
+        return;
+
+    LogMessage("%s (%s) was moved to the spectators for the third person of the player's own game", player.name, player.steamId);
+
+    player.decided = false;
+    player.excused = false;
+    g_aParticipants.SetArray(index, player);
+
+    StartAbsence(index, Absence_Spectators);
 }
 
 Action Spectate_Callback(int client, const char[] command, int args)
@@ -541,8 +617,6 @@ Action JoinTeam_Callback(int client, const char[] command, int args)
 
     if (StringToInt(team) == L4D_TEAM_SPECTATOR || StrEqual(team, "spectator", false))
         Spectate_Callback(client, command, args);
-    else
-        Slot_Callback(client, command, args);
 
     return Plugin_Continue;
 }
@@ -619,7 +693,8 @@ void TellToReturn(Participant player, int minutes)
 {
     int client = FindClient(player.steamId);
 
-    if (g_bApplies && client != NOT_FOUND && IsClientInGame(client))
+    // With the teams complete there is no place to go back to
+    if (g_bApplies && client != NOT_FOUND && IsClientInGame(client) && !AreTeamsFull())
         CPrintToChat(client, ABANDON_TAG, "ReturnToTheTeam", minutes);
 }
 
@@ -641,6 +716,7 @@ Action Tick_Timer(Handle timer)
     }
 
     RemindSpectators();
+    FollowPlaces();
 
     Participant player;
 
@@ -658,6 +734,37 @@ Action Tick_Timer(Handle timer)
     }
 
     return Plugin_Continue;
+}
+
+// A place is taken after SECONDS_PLAYING_TO_RETURN on the team, as going to the spectators again swaps
+// the team for a moment. Whoever takes one in a match has to stay like who started it: a friend who
+// sat only to free the player who left would be an escape
+void FollowPlaces()
+{
+    g_bPlacesTaken = AreTeamsFull();
+
+    for (int client = 1; client <= MaxClients; client++)
+    {
+        if (!IsPlayerClient(client) || !IsPlaying(GetClientTeam(client)))
+        {
+            g_iSecondsPlaying[client] = 0;
+            continue;
+        }
+
+        g_iSecondsPlaying[client]++;
+
+        if (g_iSecondsPlaying[client] < SECONDS_PLAYING_TO_RETURN)
+            g_bPlacesTaken = false;
+    }
+
+    if (!g_bPlacesTaken || !g_bMatch)
+        return;
+
+    for (int client = 1; client <= MaxClients; client++)
+    {
+        if (g_iSecondsPlaying[client] > 0 && Bind(client))
+            LogMessage("%N (%s) took a place and counts in the match from now on", client, g_sSteamId[client]);
+    }
 }
 
 void FollowPresence(int index, Participant player)
@@ -683,7 +790,7 @@ void FollowPresence(int index, Participant player)
     }
 
     // Someone who is in the spectators without having left has no place to go back to
-    if (IsClientInGame(client) && !g_bSubstituted[client] && GetClientTeam(client) == L4D_TEAM_SPECTATOR && AreTeamsFull())
+    if (IsClientInGame(client) && !g_bSubstituted[client] && GetClientTeam(client) == L4D_TEAM_SPECTATOR && g_bPlacesTaken)
         g_aParticipants.Erase(index);
 }
 
@@ -716,9 +823,10 @@ void FollowAbsence(int index, Participant player)
 
         player.secondsPlaying = 0;
 
-        if (HasNoPlaceToReturn(client, player))
+        // Whatever took the player out, the place now belongs to who is in it
+        if (g_bPlacesTaken)
         {
-            LogMessage("%s (%s) came back and has no place in the match", player.name, player.steamId);
+            LogMessage("%s (%s) is out of the team and has no place in the match: the teams are complete", player.name, player.steamId);
             g_aParticipants.Erase(index);
             return;
         }
@@ -764,33 +872,6 @@ void FollowAbsence(int index, Participant player)
         LogMessage("%s (%s) did not come back in time, but is excused (%s, server full for %d of %d seconds)", player.name, player.steamId, player.leftShort ? "left with a player missing" : "left with the teams complete", player.secondsFull, player.secondsOut);
     else
         PushReport(player);
-}
-
-bool HasNoPlaceToReturn(int client, Participant player)
-{
-    if (!AreTeamsFull())
-        return false;
-
-    return player.leftServer || (player.kind == Absence_Away && g_bAfkIsAvailable && L4D2Afk_IsPresent(client));
-}
-
-// Who tries to go back and finds the teams complete has no place left
-Action Slot_Callback(int client, const char[] command, int args)
-{
-    if (!IsPlayerClient(client) || IsPlaying(GetClientTeam(client)) || !AreTeamsFull())
-        return Plugin_Continue;
-
-    int index = FindParticipant(g_sSteamId[client]);
-    if (index == NOT_FOUND)
-        return Plugin_Continue;
-
-    Participant player;
-    g_aParticipants.GetArray(index, player);
-
-    if (player.kind != Absence_None && !player.decided)
-        g_aParticipants.Erase(index);
-
-    return Plugin_Continue;
 }
 
 void Return(int index, Participant player)
@@ -1127,12 +1208,23 @@ void Settings_Response(HTTPResponse response, any value)
 
     JSONObject settings = view_as<JSONObject>(response.Data);
 
+    int minutesToReturn = settings.GetInt("minutesToReturn");
+    int minutesToReturnAfterConnectionLoss = settings.GetInt("minutesToReturnAfterConnectionLoss");
+    int endMatchPercentage = settings.GetInt("endMatchPercentage");
+
+    // No time to come back would make every absence an abandon, and a minority could end the match
+    if (minutesToReturn < 1 || minutesToReturnAfterConnectionLoss < 1 || endMatchPercentage < SMALLEST_END_MATCH_PERCENTAGE || endMatchPercentage > 100)
+    {
+        LogError("The site sent settings of the abandons that cannot be used (%d and %d minutes to come back, %d%% to end the match); %s", minutesToReturn, minutesToReturnAfterConnectionLoss, endMatchPercentage, g_bActive ? "the last ones stay" : "nothing is watched until it sends others");
+        return;
+    }
+
     g_bAnswered = true;
     g_bActive = true;
     g_bApplies = settings.GetBool("applies");
-    g_iSecondsToReturn = settings.GetInt("minutesToReturn") * 60;
-    g_iSecondsToReturnAfterConnectionLoss = settings.GetInt("minutesToReturnAfterConnectionLoss") * 60;
-    g_iEndMatchPercentage = settings.GetInt("endMatchPercentage");
+    g_iSecondsToReturn = minutesToReturn * 60;
+    g_iSecondsToReturnAfterConnectionLoss = minutesToReturnAfterConnectionLoss * 60;
+    g_iEndMatchPercentage = endMatchPercentage;
 }
 
 void PushReport(Participant player)
@@ -1346,6 +1438,10 @@ void LoadPending()
         }
 
         if (position == NOT_FOUND || now - numbers[1] > PENDING_LIFETIME)
+            continue;
+
+        // A kind without a name cannot be sent, and would hold every abandon behind it
+        if (numbers[0] < view_as<int>(Absence_Quit) || numbers[0] > view_as<int>(Absence_ConnectionLost))
             continue;
 
         int name = BreakString(line[position], player.map, sizeof(player.map));
