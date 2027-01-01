@@ -29,7 +29,7 @@ public class MatchesAdminController(
         var types = type ?? [];
         var urls = url ?? [];
         var channels = channel ?? [];
-        var links = urls.Select((address, index) => new RecordingLink(types.ElementAtOrDefault(index), address ?? string.Empty, channels.ElementAtOrDefault(index))).ToList();
+        var links = urls.Select((address, index) => new RecordingLink(index < types.Length ? types[index] : (RecordingLinkType)(-1), address ?? string.Empty, channels.ElementAtOrDefault(index))).ToList();
 
         return RunAsync<MatchRecordingLinkException>(() => SaveLinksAsync(id, links, cancellationToken), () => Redirect(MatchLinks.Page(id)));
     }

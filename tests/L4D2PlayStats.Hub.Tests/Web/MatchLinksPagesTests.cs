@@ -160,6 +160,20 @@ public class MatchLinksPagesTests
         Assert.IsEmpty(await LinksAsync(factory));
     }
 
+    [TestMethod]
+    public async Task ALinkWithoutATypeIsRefused()
+    {
+        using var factory = await FactoryWithAMatchAsync();
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        var match = await MatchAsync(factory);
+        var fields = new List<KeyValuePair<string, string>> { new("url", $"https://youtu.be/{BroadcastSamples.Video}") };
+
+        await HubWebFactory.PostFormAsync(administrator, $"/matches/{match.Id}", $"/admin/matches/{match.Id}/links", fields);
+
+        Assert.IsEmpty(await LinksAsync(factory));
+    }
+
     private static Task<HttpResponseMessage> SaveAsync(HttpClient administrator, int matchId, params (string Type, string Url, string Channel)[] links)
     {
         var fields = links.SelectMany(link => new KeyValuePair<string, string>[] { new("type", link.Type), new("url", link.Url), new("channel", link.Channel) }).ToList();
