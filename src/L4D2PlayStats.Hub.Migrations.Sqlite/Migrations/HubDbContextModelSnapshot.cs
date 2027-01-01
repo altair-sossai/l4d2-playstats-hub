@@ -384,6 +384,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("IncidentId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime?>("LastAttemptAtUtc")
                         .HasColumnType("TEXT");
 
@@ -1453,6 +1456,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("Automatic")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("BroadcastId")
                         .HasColumnType("INTEGER");
 
@@ -1695,6 +1701,81 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("GameModeRules");
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Incidents.Incident", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("BanInHours")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("ClipId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("GameServerId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("HappenedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Map")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RevocationReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("RevokedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("RevokedByCommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RevokedByName")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Step")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClipId");
+
+                    b.HasIndex("GameServerId");
+
+                    b.HasIndex("Kind", "HappenedAtUtc");
+
+                    b.HasIndex("CommunityId", "Kind", "HappenedAtUtc");
+
+                    b.ToTable("Incidents", (string)null);
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Live.PlayerConnection", b =>
@@ -2166,6 +2247,9 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<long?>("CreatedByCommunityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("IncidentId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("MatchId")
@@ -3049,6 +3133,24 @@ namespace L4D2PlayStats.Hub.Migrations.Sqlite.Migrations
                         .HasForeignKey("ClipId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Incidents.Incident", b =>
+                {
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Clips.Clip", "Clip")
+                        .WithMany()
+                        .HasForeignKey("ClipId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("L4D2PlayStats.Hub.Core.Modules.Servers.GameServer", "GameServer")
+                        .WithMany()
+                        .HasForeignKey("GameServerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Clip");
+
+                    b.Navigation("GameServer");
                 });
 
             modelBuilder.Entity("L4D2PlayStats.Hub.Core.Modules.Matches.Match", b =>

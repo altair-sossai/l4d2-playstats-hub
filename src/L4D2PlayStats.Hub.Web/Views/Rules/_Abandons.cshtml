@@ -2,12 +2,6 @@
 @{
     var settings = Model.Abandons!;
     var rageQuit = Display.Number(Math.Abs(Model.RageQuitPoints));
-    var steps = new[]
-    {
-        (Title: L["1st time"].Value, Penalty: settings.Penalty(1)),
-        (Title: L["2nd time"].Value, Penalty: settings.Penalty(2)),
-        (Title: L["3rd time on"].Value, Penalty: settings.Penalty(3))
-    };
     var cases = new[]
     {
         (Case: L["You left, went to the spectators or were moved there for being away or for your own lerp, rates or third person, and came back within {0} minutes", settings.MinutesToReturn].Value, Result: L["Nothing happens"].Value, Punished: false),
@@ -27,7 +21,7 @@
         <h4 class="panel-title">@L["Do not leave the match halfway"]</h4>
     </div>
     <div class="panel-body">
-        @if (settings.Mode == AbandonMode.RecordOnly)
+        @if (settings.Mode == PenaltyMode.RecordOnly)
         {
             <div class="alert alert-info">@L["This rule is being tested: the abandons are recorded, but nobody loses experience or is banned yet."]</div>
         }
@@ -51,17 +45,7 @@
         </table>
 
         <h5>@L["What an abandon costs"]</h5>
-        <div class="rules-steps">
-            @foreach (var step in steps)
-            {
-                <div class="rules-step">
-                    <span>@step.Title</span>
-                    <strong>-@Display.Number(step.Penalty.Points) XP</strong>
-                    <strong>@AbandonDisplay.Ban(step.Penalty.BanInHours, L)</strong>
-                    <small>@L["away from the servers"]</small>
-                </div>
-            }
-        </div>
+        @await Html.PartialAsync("_PenaltyCost", settings)
         <p>@L["The abandons of every server count together. After {0} days without one, the count starts over.", settings.DaysToForget]</p>
 
         <h5>@L["Need to leave? Do it right"]</h5>

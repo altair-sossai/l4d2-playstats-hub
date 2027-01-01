@@ -19,6 +19,7 @@ public class ModuleSettings
     public bool Queue { get; set; }
     public bool Clips { get; set; }
     public bool Abandons { get; set; }
+    public bool Incidents { get; set; }
     public bool Rules { get; set; }
 
     public bool IsEnabled(HubModule module)
@@ -40,6 +41,7 @@ public class ModuleSettings
             HubModule.Queue => Queue,
             HubModule.Clips => Clips && LiveServer,
             HubModule.Abandons => Abandons && Bans && Ranking,
+            HubModule.Incidents => Incidents && Bans && Ranking,
             HubModule.Rules => Rules,
             _ => false
         };

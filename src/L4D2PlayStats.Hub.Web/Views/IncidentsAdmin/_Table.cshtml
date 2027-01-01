@@ -1,0 +1,52 @@
+@model IncidentListModel
+<div class="admin-toolbar">
+    @await Html.PartialAsync("_SearchForm", new SearchFormModel(AppConsts.IncidentsAdminUrl, Model.Search, L["Player or Steam ID"].Value, Model.Tab))
+</div>
+@if (Model.Incidents.Total == 0)
+{
+    <div class="admin-empty">@(string.IsNullOrEmpty(Model.Search) ? L["Nothing was recorded yet."] : L["No incident matches the search."])</div>
+}
+else
+{
+    <table class="table table-striped table-hover table-bordered table-condensed admin-table" style="margin-bottom: 0">
+        <thead>
+        <tr>
+            <th>@L["Player"]</th>
+            <th class="text-center hide-mobile">@L["When"]</th>
+            <th>@L["What happened"]</th>
+            <th class="text-center hide-mobile">@L["Status"]</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var incident in Model.Incidents.Items)
+        {
+            var details = incident.ReadDetails();
+
+            <tr data-incident-id="@incident.Id">
+                <td class="vertical-align-middle">
+                    <a href="@PlayerUrls.Details(incident.CommunityId)" target="_blank">@DisplayNames.NameOrId(incident.CommunityId, incident.Name)</a>
+                </td>
+                <td class="text-center vertical-align-middle hide-mobile">@Display.DateTime(incident.HappenedAtUtc, Model.TimeZone)</td>
+                <td class="vertical-align-middle">
+                    @if (incident.Kind == IncidentKind.TeamDamage)
+                    {
+                        @L["{0} of damage", details.Damage]<br/>
+                        <small class="text-muted">@IncidentDisplay.Victims(details)</small>
+                    }
+                    else
+                    {
+                        @L[IncidentDisplay.Kind(incident.Kind)]<text>: </text>@L[IncidentDisplay.Cause(details.Cause)]<br/>
+                        <small class="text-muted">@(details.LastPush() == null ? L["No infected acting on the player"] : L["An infected was acting on the player"])</small>
+                    }
+                </td>
+                <td class="text-center vertical-align-middle hide-mobile">@await Html.PartialAsync("_PenaltyStatus", incident.Status)</td>
+                <td class="text-center vertical-align-middle slim">
+                    <a class="btn btn-default btn-sm" href="@IncidentUrls.Page(incident.Id)" title="@L["Details"]" aria-label="@L["Details"]"><span class="glyphicon glyphicon-@(incident.ClipId == null ? "list-alt" : "film")"></span></a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @await Html.PartialAsync("_Pagination", PaginationModel.Of(Model.Incidents, number => IncidentUrls.Admin(Model.Tab, Model.Search, number)))
+}

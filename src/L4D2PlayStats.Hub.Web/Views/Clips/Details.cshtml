@@ -4,7 +4,7 @@
 @{
     var clip = Model.Clip;
     var name = DisplayNames.NameOrId(clip.CommunityId, clip.Name);
-    var title = L["Clip by {0}", name].Value;
+    var title = clip.Automatic ? L["Incident of {0}", name].Value : L["Clip by {0}", name].Value;
     var teams = new[] { (LiveTeam.Survivor, L["Survivors"].Value), (LiveTeam.Infected, L["Infecteds"].Value), (LiveTeam.Spectator, L["Spectators"].Value) };
 
     ViewData["PageMetadata"] = new PageMetadata

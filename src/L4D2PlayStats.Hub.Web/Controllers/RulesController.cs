@@ -1,5 +1,6 @@
 using System.Globalization;
 using L4D2PlayStats.Hub.Core.Modules.Abandons.Settings;
+using L4D2PlayStats.Hub.Core.Modules.Incidents.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Rules.Settings;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
@@ -27,6 +28,7 @@ public class RulesController(ISettingsService settingsService) : Controller
         {
             Text = rules.For(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName),
             Abandons = modules.IsEnabled(HubModule.Abandons) ? await settingsService.GetAsync<AbandonSettings>(cancellationToken) : null,
+            Incidents = modules.IsEnabled(HubModule.Incidents) ? await settingsService.GetAsync<IncidentSettings>(cancellationToken) : null,
             RageQuitPoints = ranking.RageQuit
         });
     }

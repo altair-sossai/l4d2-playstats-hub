@@ -23,7 +23,7 @@
                 <small class="text-muted">@Display.DateTime(clip.MomentAtUtc, Model.TimeZone)</small>
             </td>
             <td class="text-center vertical-align-middle hide-mobile">
-                @await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only the author"].Value))
+                @await Html.PartialAsync("_ClipVisibility", (clip.Published, (clip.Automatic ? L["Only the administration"] : L["Only the author"]).Value))
             </td>
             <td class="text-center vertical-align-middle slim">
                 @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel(template, $"{name} · {clip.Place}"))

@@ -6,6 +6,7 @@ using L4D2PlayStats.Hub.Core.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Core.Infrastructure.Helpers;
 using L4D2PlayStats.Hub.Core.Infrastructure.Models;
 using L4D2PlayStats.Hub.Core.Modules.BanReports.Queries.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Broadcasts;
 using L4D2PlayStats.Hub.Core.Modules.Campaigns.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Clips.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Clips.Exceptions;
@@ -53,23 +54,11 @@ public class ClipService(
                 Status = ClipRequestStatus.SpectatorsNotAllowed
             };
 
-        var status = presence.GetStatus(server);
-
-        if (status.BroadcastVideoId == null)
-            return new ClipRequestResult
-            {
-                Status = ClipRequestStatus.NoBroadcast
-            };
-
-        var state = liveServerStore.For(server.Id);
-        var snapshot = state.Undelayed();
-        var catalog = await campaignService.GetCatalogAsync(cancellationToken);
-        var map = Text.Clip(status.Signal?.Map, AppConsts.MapNameMaxLength);
-        var campaign = Text.Clip(LiveServerFacts.Campaign(catalog, map), AppConsts.CampaignNameMaxLength);
+        var scene = await SceneAsync(server, cancellationToken);
 
         await using (await hubState.LockAsync(cancellationToken))
         {
-            var broadcast = await dbContext.Broadcasts.FirstOrDefaultAsync(item => item.GameServerId == server.Id && item.VideoId == status.BroadcastVideoId && item.Marks.Any(), cancellationToken);
+            var broadcast = await BroadcastAsync(server, scene, cancellationToken);
 
             if (broadcast == null)
                 return new ClipRequestResult
@@ -77,10 +66,8 @@ public class ClipService(
                     Status = ClipRequestStatus.NoBroadcast
                 };
 
-            var last = await dbContext.Clips
-                .Where(item => item.CommunityId == command.CommunityId)
-                .MaxAsync(item => (DateTime?)item.MomentAtUtc, cancellationToken);
-
+            var own = dbContext.Clips.Where(item => item.CommunityId == command.CommunityId && !item.Automatic);
+            var last = await own.MaxAsync(item => (DateTime?)item.MomentAtUtc, cancellationToken);
             var wait = last?.AddSeconds(settings.CooldownInSeconds) - moment;
 
             if (wait > TimeSpan.Zero)
@@ -93,7 +80,7 @@ public class ClipService(
             }
 
             // The matches of a night share one broadcast, and the campaign tells one from the next.
-            if (settings.MaximumPerMatch > 0 && await dbContext.Clips.CountAsync(item => item.CommunityId == command.CommunityId && item.BroadcastId == broadcast.Id && item.Campaign == campaign, cancellationToken) >= settings.MaximumPerMatch)
+            if (settings.MaximumPerMatch > 0 && await own.CountAsync(item => item.BroadcastId == broadcast.Id && item.Campaign == scene.Campaign, cancellationToken) >= settings.MaximumPerMatch)
             {
                 return new ClipRequestResult
                 {
@@ -102,31 +89,9 @@ public class ClipService(
                 };
             }
 
-            var clip = new Clip
-            {
-                Broadcast = broadcast,
-                CommunityId = command.CommunityId,
-                Name = Text.Clip(command.Name, AppConsts.LivePlayerNameMaxLength),
-                MomentAtUtc = moment,
-                SecondsBefore = settings.SecondsBefore,
-                SecondsAfter = settings.SecondsAfter,
-                Description = Text.Clip(command.Description, AppConsts.ClipDescriptionMaxLength),
-                PublishedAtUtc = settings.PublishedAtOnce ? moment : null,
-                ReadyAtUtc = ReadyAt(server, settings, moment),
-                Map = map,
-                Campaign = campaign,
-                ConfigurationName = Text.Clip(LiveServerFacts.Configuration(status, snapshot), AppConsts.ConfigurationNameMaxLength),
-                SecondHalf = snapshot.Round?.InSecondHalfOfRound,
-                SurvivorScore = snapshot.Scoreboard?.SurvivorScore,
-                InfectedScore = snapshot.Scoreboard?.InfectedScore,
-                Players =
-                [
-                    .. Players(snapshot.Survivors, LiveTeam.Survivor),
-                    .. Players(snapshot.Infecteds, LiveTeam.Infected),
-                    .. Players(snapshot.Spectators, LiveTeam.Spectator)
-                ]
-            };
+            var clip = Build(server, broadcast, scene, command, settings, moment);
 
+            clip.PublishedAtUtc = settings.PublishedAtOnce ? moment : null;
             dbContext.Clips.Add(clip);
 
             await dbContext.SaveChangesAsync(cancellationToken);
@@ -136,6 +101,29 @@ public class ClipService(
                 Status = ClipRequestStatus.Created,
                 Clip = clip
             };
+        }
+    }
+
+    public async Task<Clip?> RecordAsync(GameServer server, ClipCommand command, DateTime moment, CancellationToken cancellationToken = default)
+    {
+        var settings = await settingsService.GetAsync<ClipSettings>(cancellationToken);
+        var scene = await SceneAsync(server, cancellationToken);
+
+        await using (await hubState.LockAsync(cancellationToken))
+        {
+            var broadcast = await BroadcastAsync(server, scene, cancellationToken);
+
+            if (broadcast == null)
+                return null;
+
+            var clip = Build(server, broadcast, scene, command, settings, moment);
+
+            clip.Automatic = true;
+            dbContext.Clips.Add(clip);
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+
+            return clip;
         }
     }
 
@@ -183,6 +171,10 @@ public class ClipService(
                 clip.Prepared = true;
                 clip.Feed = ClipTimeline.Write(Feed(clip, settings));
 
+                // The player does not learn of a clip made by the site: it is for the administration to judge what happened.
+                if (clip.Automatic)
+                    continue;
+
                 notifications.Send(clip.CommunityId, new NotificationMessage(NotificationTopic.Clips, "Your clip of {0} is ready: watch it, describe it and choose who can see it.", $"{AppConsts.ClipsPath}/{clip.Id}", clip.Place));
             }
 
@@ -212,7 +204,7 @@ public class ClipService(
 
     public Task<Page<Clip>> OfPlayerAsync(long communityId, int page, int size, CancellationToken cancellationToken = default)
     {
-        return NewestAsync(Listed().Where(clip => clip.CommunityId == communityId), page, size, cancellationToken);
+        return NewestAsync(Listed().Where(clip => clip.CommunityId == communityId && !clip.Automatic), page, size, cancellationToken);
     }
 
     public Task<Page<Clip>> PublishedOfPlayerAsync(long communityId, int page, int size, CancellationToken cancellationToken = default)
@@ -283,9 +275,11 @@ public class ClipService(
             var clip = await dbContext.Clips.Include(item => item.Broadcast).FirstOrDefaultAsync(item => item.Id == clipId, cancellationToken) ?? throw new ClipException(AppConsts.ClipNotFoundMessage);
 
             dbContext.Clips.Remove(clip);
-            notifications.Send(clip.CommunityId, clean == null
-                ? new NotificationMessage(NotificationTopic.Clips, "The administration removed your clip of {0}.", AppConsts.ClipsMinePath, clip.Place)
-                : new NotificationMessage(NotificationTopic.Clips, "The administration removed your clip of {0}: {1}", AppConsts.ClipsMinePath, clip.Place, clean));
+
+            if (!clip.Automatic)
+                notifications.Send(clip.CommunityId, clean == null
+                    ? new NotificationMessage(NotificationTopic.Clips, "The administration removed your clip of {0}.", AppConsts.ClipsMinePath, clip.Place)
+                    : new NotificationMessage(NotificationTopic.Clips, "The administration removed your clip of {0}: {1}", AppConsts.ClipsMinePath, clip.Place, clean));
 
             await dbContext.SaveChangesAsync(cancellationToken);
         }
@@ -295,7 +289,7 @@ public class ClipService(
 
     private async Task<Clip> ChangeableAsync(int clipId, long communityId, CancellationToken cancellationToken)
     {
-        var clip = await dbContext.Clips.FirstOrDefaultAsync(item => item.Id == clipId && item.CommunityId == communityId, cancellationToken) ?? throw new ClipException(AppConsts.ClipNotFoundMessage);
+        var clip = await dbContext.Clips.FirstOrDefaultAsync(item => item.Id == clipId && item.CommunityId == communityId && !item.Automatic, cancellationToken) ?? throw new ClipException(AppConsts.ClipNotFoundMessage);
 
         if (await banReportClipQuery.HoldingAsync(clipId, communityId, cancellationToken) != null)
             throw new ClipException(AppConsts.ClipInBanRequestMessage);
@@ -305,7 +299,7 @@ public class ClipService(
 
     private IQueryable<Clip> OfAccused(long requesterId, long accusedId)
     {
-        return Listed().Where(clip => clip.Prepared && (clip.PublishedAtUtc != null || clip.CommunityId == requesterId) && clip.Players.Any(player => player.CommunityId == accusedId));
+        return Listed().Where(clip => clip.Prepared && (clip.PublishedAtUtc != null || (clip.CommunityId == requesterId && !clip.Automatic)) && clip.Players.Any(player => player.CommunityId == accusedId));
     }
 
     private IQueryable<Clip> Complete()
@@ -343,6 +337,61 @@ public class ClipService(
             .OrderByDescending(clip => clip.MomentAtUtc)
             .ThenByDescending(clip => clip.Id)
             .ToPageAsync(page, size, cancellationToken);
+    }
+
+    private async Task<ClipScene> SceneAsync(GameServer server, CancellationToken cancellationToken)
+    {
+        var status = presence.GetStatus(server);
+        var state = liveServerStore.For(server.Id);
+        var snapshot = state.Undelayed();
+        var catalog = await campaignService.GetCatalogAsync(cancellationToken);
+        var map = Text.Clip(status.Signal?.Map, AppConsts.MapNameMaxLength);
+
+        return new ClipScene
+        {
+            Snapshot = snapshot,
+            VideoId = status.BroadcastVideoId,
+            Map = map,
+            Campaign = Text.Clip(LiveServerFacts.Campaign(catalog, map), AppConsts.CampaignNameMaxLength),
+            ConfigurationName = Text.Clip(LiveServerFacts.Configuration(status, snapshot), AppConsts.ConfigurationNameMaxLength)
+        };
+    }
+
+    private async Task<Broadcast?> BroadcastAsync(GameServer server, ClipScene scene, CancellationToken cancellationToken)
+    {
+        if (scene.VideoId == null)
+            return null;
+
+        return await dbContext.Broadcasts.FirstOrDefaultAsync(item => item.GameServerId == server.Id && item.VideoId == scene.VideoId && item.Marks.Any(), cancellationToken);
+    }
+
+    private Clip Build(GameServer server, Broadcast broadcast, ClipScene scene, ClipCommand command, ClipSettings settings, DateTime moment)
+    {
+        var snapshot = scene.Snapshot;
+
+        return new Clip
+        {
+            Broadcast = broadcast,
+            CommunityId = command.CommunityId,
+            Name = Text.Clip(command.Name, AppConsts.LivePlayerNameMaxLength),
+            MomentAtUtc = moment,
+            SecondsBefore = settings.SecondsBefore,
+            SecondsAfter = settings.SecondsAfter,
+            Description = Text.Clip(command.Description, AppConsts.ClipDescriptionMaxLength),
+            ReadyAtUtc = ReadyAt(server, settings, moment),
+            Map = scene.Map,
+            Campaign = scene.Campaign,
+            ConfigurationName = scene.ConfigurationName,
+            SecondHalf = snapshot.Round?.InSecondHalfOfRound,
+            SurvivorScore = snapshot.Scoreboard?.SurvivorScore,
+            InfectedScore = snapshot.Scoreboard?.InfectedScore,
+            Players =
+            [
+                .. Players(snapshot.Survivors, LiveTeam.Survivor),
+                .. Players(snapshot.Infecteds, LiveTeam.Infected),
+                .. Players(snapshot.Spectators, LiveTeam.Spectator)
+            ]
+        };
     }
 
     private DateTime ReadyAt(GameServer server, ClipSettings settings, DateTime moment)

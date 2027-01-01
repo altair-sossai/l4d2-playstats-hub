@@ -67,7 +67,7 @@ public class ClipsController(IClipService clipService, IClipViewService viewServ
             return NotFound();
 
         var clip = player.Clip;
-        var mine = currentUser.ItIsMe(clip.CommunityId);
+        var mine = currentUser.ItIsMe(clip.CommunityId) && !clip.Automatic;
 
         if (!mine && !(clip.Published && clip.Prepared) && !await currentUser.IsAdministratorAsync() && !await banReportClipQuery.IsPublicAsync(clipId, cancellationToken))
             return NotFound();

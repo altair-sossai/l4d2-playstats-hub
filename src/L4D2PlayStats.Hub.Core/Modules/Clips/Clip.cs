@@ -13,6 +13,7 @@ public class Clip
     public int SecondsBefore { get; set; }
     public int SecondsAfter { get; set; }
     public string? Description { get; set; }
+    public bool Automatic { get; set; }
     public DateTime? PublishedAtUtc { get; set; }
     public DateTime ReadyAtUtc { get; set; }
     public bool Prepared { get; set; }

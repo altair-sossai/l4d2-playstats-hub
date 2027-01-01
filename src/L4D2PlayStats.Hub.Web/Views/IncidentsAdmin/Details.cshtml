@@ -1,0 +1,205 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model IncidentPageModel
+@{
+    var incident = Model.Incident;
+    var details = Model.Details;
+    var damage = incident.Kind == IncidentKind.TeamDamage;
+    var name = DisplayNames.NameOrId(incident.CommunityId, incident.Name);
+    var moments = IncidentDisplay.Moments(details, L);
+
+    ViewData["Title"] = $"{L["Incidents"].Value} · {name}";
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/incidents.css" asp-append-version="true"/>
+}
+
+@if (Model.Video != null)
+{
+    @section Scripts {
+        @await Html.PartialAsync("_ClipPlayerScripts", Model.Video)
+    }
+}
+
+<div class="admin-header">
+    <h3>@L[IncidentDisplay.Kind(incident.Kind)]@(damage ? $": {L["{0} of damage", details.Damage].Value}" : null)</h3>
+    <a class="btn btn-default btn-sm" href="@IncidentUrls.Admin(damage ? AppConsts.IncidentsDamageTab : AppConsts.IncidentsDeathsTab, null, 1)"><span class="glyphicon glyphicon-arrow-left"></span> @L["Back to the list"]</a>
+</div>
+
+<div class="clip-author">
+    <img src="@AppConsts.AvatarUrl@incident.CommunityId" alt="" onerror="imgOnError(this)"/>
+    <div>
+        <a href="@PlayerUrls.Details(incident.CommunityId)"><strong>@name</strong></a><br/>
+        <small class="text-muted">@Display.DateTime(incident.HappenedAtUtc, Model.TimeZone) · @incident.GameServer!.Name@(incident.Map == null ? null : $" · {incident.Map}")</small>
+    </div>
+    <div class="clip-author-side">@await Html.PartialAsync("_PenaltyStatus", incident.Status)</div>
+</div>
+
+@if (Model.Video != null)
+{
+    @await Html.PartialAsync("_ClipPlayer", Model.Video)
+    <p><a href="@ClipUrls.Page(incident.ClipId!.Value)" target="_blank">@L["Open the clip, with who was on camera"]</a></p>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@(damage ? L["Who was hit"] : L["Accident or on purpose?"])</h3>
+            </div>
+            @if (damage)
+            {
+                <table class="table table-condensed incident-table">
+                    <thead>
+                    <tr>
+                        <th>@L["Player"]</th>
+                        <th class="text-right">@L["Damage"]</th>
+                        <th class="text-right">@L["Hits"]</th>
+                        <th class="text-right">@L["Already down"]</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var victim in details.Hits.GroupBy(hit => hit.CommunityId).OrderByDescending(group => group.Sum(hit => hit.Damage)))
+                    {
+                        <tr>
+                            <td>@victim.Last().Name</td>
+                            <td class="text-right">@victim.Sum(hit => hit.Damage)</td>
+                            <td class="text-right">@victim.Count()</td>
+                            <td class="text-right">@victim.Where(hit => hit.Down).Sum(hit => hit.Damage)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                @if (details.BlockedHits > 0)
+                {
+                    <div class="panel-body">@L["After the shots stopped hurting, the player hit the team {0} more times.", details.BlockedHits]</div>
+                }
+            }
+            else
+            {
+                <ul class="list-group">
+                    @foreach (var sign in IncidentDisplay.Signs(details, L))
+                    {
+                        <li class="list-group-item"><span class="glyphicon @(sign.Suspicious ? "glyphicon-alert text-danger" : "glyphicon-minus text-muted")"></span> @sign.Text</li>
+                    }
+                </ul>
+                <div class="panel-footer text-muted">@L["The marked lines point to something done on purpose. None of them proves it alone."]</div>
+            }
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["The moment"]</h3>
+            </div>
+            <table class="table table-condensed incident-table">
+                <tbody>
+                @if (!damage)
+                {
+                    <tr>
+                        <th>@L["Cause"]</th>
+                        <td>@L[IncidentDisplay.Cause(details.Cause)]@(string.IsNullOrEmpty(details.Source) ? null : $" ({details.Source})")</td>
+                    </tr>
+                }
+                <tr>
+                    <th>@L["Round"]</th>
+                    <td>@(details.SecondHalf ? L["second half"] : L["first half"]), @L["{0} after it started", $"{details.SecondsOfRound / 60}:{details.SecondsOfRound % 60:00}"]@(details.Progress > 0 ? $", {L["{0}% of the map", details.Progress].Value}" : null)</td>
+                </tr>
+                <tr>
+                    <th>@L["Place"] @FieldHelp.Tip(L["Paste it in the console of a local game on the same map, with sv_cheats 1, to see the place."])</th>
+                    <td><code>setpos @details.X @details.Y @details.Z</code> @await Html.PartialAsync("_CopyButton", $"setpos {details.X} {details.Y} {details.Z}")</td>
+                </tr>
+                @if (!damage && details.Path.Count > 0)
+                {
+                    <tr>
+                        <th>@L["Path before it"]</th>
+                        <td class="incident-path">
+                            @foreach (var step in details.Path)
+                            {
+                                <span>@IncidentDisplay.Offset(step.Seconds) <small class="text-muted">@step.X @step.Y @step.Z · @L["{0} of health", step.Health]@(step.OnGround ? null : $" · {L["in the air"].Value}")</small></span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["Who was playing"]</h3>
+            </div>
+            <table class="table table-condensed incident-table">
+                <thead>
+                <tr>
+                    <th>@L["Player"]</th>
+                    <th>@L["State"]</th>
+                    <th class="text-right">@L["Health"]</th>
+                    <th class="text-right">@L["Distance"]</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var player in details.Players.OrderBy(player => player.Team).ThenBy(player => player.Distance))
+                {
+                    <tr>
+                        <td><span class="@(player.Team == LiveTeam.Infected ? "text-danger" : "text-info")">@player.Name</span>@(player.Infected == null ? null : $" ({player.Infected})")</td>
+                        <td>@L[IncidentDisplay.State(player.State)]</td>
+                        <td class="text-right">@player.Health</td>
+                        <td class="text-right">@player.Distance</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["Decision"]</h3>
+            </div>
+            <div class="panel-body">
+                @if (incident.Status == PenaltyStatus.Applied)
+                {
+                    <p>@L["Punishment"]: <strong>-@Display.Number(incident.Points) XP · @PenaltyDisplay.Ban(incident.BanInHours, L)</strong></p>
+                }
+                @if (incident.RevokedAtUtc != null)
+                {
+                    <p>@L["Undone on"] @Display.DateTime(incident.RevokedAtUtc.Value, Model.TimeZone)@(string.IsNullOrWhiteSpace(incident.RevokedByName) ? null : $", {L["by {0}", DisplayNames.Apply(incident.RevokedByCommunityId, incident.RevokedByName)!].Value}")@(string.IsNullOrWhiteSpace(incident.RevocationReason) ? null : $": {incident.RevocationReason}")</p>
+                }
+                @if (incident.Status == PenaltyStatus.Recorded)
+                {
+                    <form method="post" asp-antiforgery="true" action="@IncidentUrls.Page(incident.Id)/punish" data-confirm="@L["Punish this player? They lose experience and are banned from the servers, by the steps of the settings."]">
+                        <button class="btn btn-danger btn-block" type="submit"><span class="glyphicon glyphicon-ban-circle"></span> @L["It was on purpose: punish"]</button>
+                    </form>
+                }
+                @if (incident.Status != PenaltyStatus.Revoked)
+                {
+                    <form method="post" asp-antiforgery="true" class="incident-undo" action="@IncidentUrls.Page(incident.Id)/undo" data-confirm="@L["Discard this incident? What was taken from the player is given back, and it stops counting."]">
+                        <div class="form-group">
+                            <label for="reason">@L["Why"]</label>
+                            <input class="form-control" id="reason" name="reason" type="text" maxlength="@CoreConsts.PenaltyRevocationReasonMaxLength" placeholder="@L["Optional"]">
+                        </div>
+                        <button class="btn btn-default btn-block" type="submit"><span class="glyphicon glyphicon-ok-circle"></span> @L["It was an accident: discard"]</button>
+                    </form>
+                }
+            </div>
+        </div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">@L["Second by second"]</h3>
+            </div>
+            <div class="panel-body incident-moments">
+                @if (moments.Count == 0)
+                {
+                    <span class="text-muted">@L["Nothing else was seen around the moment."]</span>
+                }
+                @foreach (var moment in moments)
+                {
+                    <p><small class="text-muted clip-offset">@IncidentDisplay.Offset(moment.Seconds)</small> <span class="glyphicon glyphicon-@moment.Icon text-muted"></span> @moment.Text</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

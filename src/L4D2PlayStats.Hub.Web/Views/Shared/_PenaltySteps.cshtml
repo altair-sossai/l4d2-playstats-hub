@@ -1,0 +1,28 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model PenaltyStepsModel
+@{
+    var settings = Model.Settings;
+
+    var steps = new[]
+    {
+        (Title: Model.FirstTitle, Points: nameof(settings.FirstPoints), PointsValue: settings.FirstPoints, Ban: nameof(settings.FirstBanInHours), BanValue: settings.FirstBanInHours),
+        (Title: Model.SecondTitle, Points: nameof(settings.SecondPoints), PointsValue: settings.SecondPoints, Ban: nameof(settings.SecondBanInHours), BanValue: settings.SecondBanInHours),
+        (Title: Model.ThirdTitle, Points: nameof(settings.ThirdPoints), PointsValue: settings.ThirdPoints, Ban: nameof(settings.ThirdBanInHours), BanValue: settings.ThirdBanInHours)
+    };
+}
+@foreach (var step in steps)
+{
+    <fieldset>
+        <legend class="h5"><strong>@step.Title</strong></legend>
+        <div class="row">
+            <div class="col-xs-6 form-group">
+                <label for="@step.Points">@L["Experience lost"]</label>
+                <input class="form-control" id="@step.Points" name="@step.Points" type="number" min="0" max="@CoreConsts.MaxScore" value="@step.PointsValue">
+            </div>
+            <div class="col-xs-6 form-group">
+                <label for="@step.Ban">@L["Ban, in hours"] @FieldHelp.Tip(L["24 is one day and 168 is one week. 0 for no ban."])</label>
+                <input class="form-control" id="@step.Ban" name="@step.Ban" type="number" min="0" max="@CoreConsts.PenaltyLongestBanInHours" value="@step.BanValue">
+            </div>
+        </div>
+    </fieldset>
+}

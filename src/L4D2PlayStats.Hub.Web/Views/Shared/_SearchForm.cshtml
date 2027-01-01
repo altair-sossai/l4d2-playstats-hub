@@ -1,8 +1,12 @@
 @model SearchFormModel
 <form method="get" class="admin-filters" action="@Model.Url">
+    @if (Model.Tab != null)
+    {
+        <input type="hidden" name="@AppConsts.AdminTabQuery" value="@Model.Tab">
+    }
     @await Html.PartialAsync("_SearchBox", new SearchBoxModel(Model.Search, Model.Placeholder))
     @if (!string.IsNullOrEmpty(Model.Search))
     {
-        <a class="btn btn-link" href="@Model.Url">@L["Clear filters"]</a>
+        <a class="btn btn-link" href="@(Model.Tab == null ? Model.Url : AdminTabs.Url(Model.Url, Model.Tab))">@L["Clear filters"]</a>
     }
 </form>

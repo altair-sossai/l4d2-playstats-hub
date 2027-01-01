@@ -17,5 +17,6 @@ public enum HubModule
     Queue,
     Clips,
     Abandons,
+    Incidents,
     Rules
 }

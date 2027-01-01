@@ -1,0 +1,109 @@
+@using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts
+@model IncidentsAdminModel
+@{
+    ViewData["Title"] = L["Incidents"].Value;
+
+    var settings = Model.Settings;
+
+    var tabs = new AdminTabsModel(
+    [
+        new AdminTab(AppConsts.IncidentsDamageTab, L["Friendly fire"].Value, "screenshot"),
+        new AdminTab(AppConsts.IncidentsDeathsTab, L["Deaths and falls"].Value, "arrow-down"),
+        new AdminTab(AppConsts.IncidentsSettingsTab, L["Settings"].Value, "cog")
+    ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.IncidentsDamageTab, AppConsts.IncidentsDeathsTab, AppConsts.IncidentsSettingsTab));
+}
+
+@section Styles {
+    @await Html.PartialAsync("_AdminStyles")
+    @await Html.PartialAsync("_AdministrationStyles")
+}
+
+<div class="admin-header">
+    <h3>@L["Incidents"]</h3>
+</div>
+
+@await Html.PartialAsync("_AdminTabs", tabs)
+
+<div class="tab-content">
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.IncidentsDamageTab)" id="@AdminTabs.PaneId(AppConsts.IncidentsDamageTab)">
+        @if (settings.TeamDamageMode == PenaltyMode.RecordOnly)
+        {
+            <div class="alert alert-info">@L["The friendly fire is only being recorded: nobody loses experience or is banned by the rule yet. When the list looks right, turn the punishments on in Settings."]</div>
+        }
+        <p class="text-muted">@L["The players whose shots stopped hurting the team, for passing {0} of damage on teammates in one round.", settings.DamageToStop]</p>
+        @await Html.PartialAsync("_Table", new IncidentListModel(Model.Damage, AppConsts.IncidentsDamageTab, Model.Search, Model.TimeZone))
+    </div>
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.IncidentsDeathsTab)" id="@AdminTabs.PaneId(AppConsts.IncidentsDeathsTab)">
+        <p class="text-muted">@L["The survivors who died or were downed with nobody doing it to them: falls, the kill command and own damage. Nothing here is punished by itself: open one, watch the clip and decide."]</p>
+        @await Html.PartialAsync("_Table", new IncidentListModel(Model.Deaths, AppConsts.IncidentsDeathsTab, Model.Search, Model.TimeZone))
+    </div>
+    <div role="tabpanel" class="@AdminTabs.Pane(tabs, AppConsts.IncidentsSettingsTab)" id="@AdminTabs.PaneId(AppConsts.IncidentsSettingsTab)">
+        <form method="post" asp-antiforgery="true" action="@AppConsts.IncidentsAdminUrl/settings">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["Friendly fire"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label for="TeamDamageMode">@L["What to do above the limit"] @FieldHelp.Tip(L["In both cases the shots of the player stop hurting the team until the end of the round. What is only recorded never counts against the player later."])</label>
+                                <select class="form-control" id="TeamDamageMode" name="TeamDamageMode">
+                                    <option value="@PenaltyMode.RecordOnly" selected="@(settings.TeamDamageMode == PenaltyMode.RecordOnly)">@L["Only record it, with no punishment"]</option>
+                                    <option value="@PenaltyMode.Apply" selected="@(settings.TeamDamageMode == PenaltyMode.Apply)">@L["Record it and punish"]</option>
+                                </select>
+                            </div>
+                            <div class="row admin-fields">
+                                <div class="col-xs-6 form-group">
+                                    <label for="DamageToWarn">@L["Damage to warn"] @FieldHelp.Tip(L["The player sees a hint on the screen when they reach this damage on teammates in the round. 0 for no hint."])</label>
+                                    <input class="form-control" id="DamageToWarn" name="DamageToWarn" type="number" min="0" max="@CoreConsts.IncidentLargestDamage" value="@settings.DamageToWarn">
+                                </div>
+                                <div class="col-xs-6 form-group">
+                                    <label for="DamageToStop">@L["Damage to stop"] @FieldHelp.Tip(L["From this damage on, the shots of the player no longer hurt the team in the round, and the incident is recorded. Fire does not count, nor shots on who is held by an infected."])</label>
+                                    <input class="form-control" id="DamageToStop" name="DamageToStop" type="number" min="1" max="@CoreConsts.IncidentLargestDamage" value="@settings.DamageToStop">
+                                </div>
+                                <div class="col-xs-6 form-group">
+                                    <label for="DaysToForget">@L["Days to start over"] @FieldHelp.Tip(L["After this many days without a punishment for the same reason, the next one counts as the first again."])</label>
+                                    <input class="form-control" id="DaysToForget" name="DaysToForget" type="number" min="1" max="@CoreConsts.PenaltyLongestDaysToForget" value="@settings.DaysToForget">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["What is recorded"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="checkbox">
+                                <label for="Deaths">
+                                    <input type="checkbox" id="Deaths" name="Deaths" value="true" checked="@settings.Deaths">
+                                    <input type="hidden" name="Deaths" value="false">
+                                    @L["Deaths and falls with nobody doing it"] @FieldHelp.Tip(L["Falls, the kill command and own damage, with everything the game saw around the moment."])
+                                </label>
+                            </div>
+                            <div class="checkbox">
+                                <label for="Clips">
+                                    <input type="checkbox" id="Clips" name="Clips" value="true" checked="@settings.Clips">
+                                    <input type="hidden" name="Clips" value="false">
+                                    @L["A clip of each incident"] @FieldHelp.Tip(L["Made when the server is being broadcast and the clips are on. Only the administration sees it, and the player is not told."])
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">@L["Punishments"]</h3>
+                        </div>
+                        <div class="panel-body">
+                            <p class="text-muted">@L["They serve the rule of the friendly fire and the incidents you decide to punish. Each kind of incident has its own count."]</p>
+                            @await Html.PartialAsync("_PenaltySteps", new PenaltyStepsModel(settings, L["1st time"].Value, L["2nd time"].Value, L["3rd time on"].Value))
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @await Html.PartialAsync("_FormSaveButton")
+        </form>
+    </div>
+</div>

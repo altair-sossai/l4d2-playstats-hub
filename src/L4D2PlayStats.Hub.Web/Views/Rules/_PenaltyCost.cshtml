@@ -1,0 +1,20 @@
+@model PenaltySettings
+@{
+    var steps = new[]
+    {
+        (Title: L["1st time"].Value, Penalty: Model.Penalty(1)),
+        (Title: L["2nd time"].Value, Penalty: Model.Penalty(2)),
+        (Title: L["3rd time on"].Value, Penalty: Model.Penalty(3))
+    };
+}
+<div class="rules-steps">
+    @foreach (var step in steps)
+    {
+        <div class="rules-step">
+            <span>@step.Title</span>
+            <strong>-@Display.Number(step.Penalty.Points) XP</strong>
+            <strong>@PenaltyDisplay.Ban(step.Penalty.BanInHours, L)</strong>
+            <small>@L["away from the servers"]</small>
+        </div>
+    }
+</div>

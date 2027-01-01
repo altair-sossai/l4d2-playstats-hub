@@ -1,0 +1,27 @@
+@model IncidentSettings
+<div class="panel panel-default" id="friendly-fire">
+    <div class="panel-heading">
+        <h4 class="panel-title">@L["Do not hurt your own team"]</h4>
+    </div>
+    <div class="panel-body">
+        @if (Model.TeamDamageMode == PenaltyMode.RecordOnly)
+        {
+            <div class="alert alert-info">@L["This rule is being tested: the friendly fire is recorded, but nobody loses experience or is banned by it yet."]</div>
+        }
+        <p>@L["The servers add up the damage you do to teammates in each round, also when they are already down. Fire does not count, nor shots on who is held by an infected."]</p>
+        <ul>
+            @if (Model.DamageToWarn > 0)
+            {
+                <li>@L["At {0} of damage, you see a warning on the screen.", Model.DamageToWarn]</li>
+            }
+            <li>@L["At {0} of damage, your shots stop hurting the team until the end of the round, and the case goes to the site.", Model.DamageToStop]</li>
+        </ul>
+        @if (Model.Deaths)
+        {
+            <p>@L["Dying on purpose to harm the team, with a jump or the kill command, is also recorded. The administration looks at each case before punishing."]</p>
+        }
+        <h5>@L["What it costs"]</h5>
+        @await Html.PartialAsync("_PenaltyCost", Model)
+        <p class="text-muted" style="margin-bottom: 0">@L["After {0} days without a case, the count starts over.", Model.DaysToForget]</p>
+    </div>
+</div>

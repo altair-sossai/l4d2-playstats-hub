@@ -1,9 +1,9 @@
-@model AbandonStatus
-@if (Model == AbandonStatus.Applied)
+@model PenaltyStatus
+@if (Model == PenaltyStatus.Applied)
 {
     <span class="label label-danger">@L["Punished"]</span>
 }
-else if (Model == AbandonStatus.Revoked)
+else if (Model == PenaltyStatus.Revoked)
 {
     <span class="label label-default">@L["Undone"]</span>
 }

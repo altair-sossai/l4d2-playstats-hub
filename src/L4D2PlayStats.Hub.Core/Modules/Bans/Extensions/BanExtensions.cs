@@ -28,10 +28,13 @@ public static class BanExtensions
             return BanOrigin.Import;
 
         if (ban.AbandonId != null)
-            return BanOrigin.AbandonRule;
+            return BanOrigin.AutomaticRule;
 
         if (!string.IsNullOrWhiteSpace(ban.CreatedByName))
             return BanOrigin.Administrator;
+
+        if (ban.IncidentId != null)
+            return BanOrigin.AutomaticRule;
 
         if (ban.Command == AppConsts.BanVoteCommand)
             return BanOrigin.Vote;

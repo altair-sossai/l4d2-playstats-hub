@@ -17,7 +17,7 @@
     </div>
     <div>
         <dt>@L["Who can watch"]</dt>
-        <dd>@await Html.PartialAsync("_ClipVisibility", (clip.Published, L["Only the author"].Value))</dd>
+        <dd>@await Html.PartialAsync("_ClipVisibility", (clip.Published, (clip.Automatic ? L["Only the administration"] : L["Only the author"]).Value))</dd>
     </div>
     <div>
         <dt>@L["Moment"]</dt>
@@ -39,7 +39,7 @@
 <a class="btn btn-default btn-block" href="@ClipUrls.Page(clip.Id)" target="_blank">
     <span class="glyphicon glyphicon-film"></span> @L["Open the clip"]
 </a>
-<form class="clip-decision" method="post" asp-antiforgery="true" action="@AppConsts.ClipsAdminUrl/@clip.Id/remove" data-confirm="@L["Remove this clip? It cannot be undone, and the player is told about it."]">
+<form class="clip-decision" method="post" asp-antiforgery="true" action="@AppConsts.ClipsAdminUrl/@clip.Id/remove" data-confirm="@(clip.Automatic ? L["Remove this clip? It cannot be undone."] : L["Remove this clip? It cannot be undone, and the player is told about it."])">
     <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
     <div class="form-group">
         <label>@L["Reason of the removal"]</label>

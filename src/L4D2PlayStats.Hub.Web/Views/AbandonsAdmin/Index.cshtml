@@ -8,12 +8,6 @@
         new AdminTab(AppConsts.AbandonsListTab, L["Match abandons"].Value, "log-out"),
         new AdminTab(AppConsts.AbandonsSettingsTab, L["Settings"].Value, "cog")
     ], AdminTabs.Active(Context.Request.Query[AppConsts.AdminTabQuery], AppConsts.AbandonsListTab, AppConsts.AbandonsSettingsTab));
-    var steps = new[]
-    {
-        (Title: L["1st abandon"].Value, Points: nameof(settings.FirstPoints), PointsValue: settings.FirstPoints, Ban: nameof(settings.FirstBanInHours), BanValue: settings.FirstBanInHours),
-        (Title: L["2nd abandon"].Value, Points: nameof(settings.SecondPoints), PointsValue: settings.SecondPoints, Ban: nameof(settings.SecondBanInHours), BanValue: settings.SecondBanInHours),
-        (Title: L["3rd abandon and the next ones"].Value, Points: nameof(settings.ThirdPoints), PointsValue: settings.ThirdPoints, Ban: nameof(settings.ThirdBanInHours), BanValue: settings.ThirdBanInHours)
-    };
 }
 
 @section Styles {
@@ -26,7 +20,7 @@
     <h3>@L["Match abandons"]</h3>
 </div>
 
-@if (settings.Mode == AbandonMode.RecordOnly)
+@if (settings.Mode == PenaltyMode.RecordOnly)
 {
     <div class="alert alert-info">@L["The abandons are only being recorded: nobody loses experience or is banned yet. When the list looks right, turn the punishments on in Settings."]</div>
 }
@@ -64,8 +58,8 @@
                             <div class="form-group">
                                 <label for="Mode">@L["What to do with an abandon"] @FieldHelp.Tip(L["Only recording lets you check who would be punished before it counts. The abandons recorded this way never count against the player later."])</label>
                                 <select class="form-control" id="Mode" name="Mode">
-                                    <option value="@AbandonMode.RecordOnly" selected="@(settings.Mode == AbandonMode.RecordOnly)">@L["Only record it, with no punishment"]</option>
-                                    <option value="@AbandonMode.Apply" selected="@(settings.Mode == AbandonMode.Apply)">@L["Record it and punish"]</option>
+                                    <option value="@PenaltyMode.RecordOnly" selected="@(settings.Mode == PenaltyMode.RecordOnly)">@L["Only record it, with no punishment"]</option>
+                                    <option value="@PenaltyMode.Apply" selected="@(settings.Mode == PenaltyMode.Apply)">@L["Record it and punish"]</option>
                                 </select>
                             </div>
                             <div class="row admin-fields">
@@ -79,7 +73,7 @@
                                 </div>
                                 <div class="col-xs-6 col-sm-4 col-md-6 form-group">
                                     <label for="DaysToForget">@L["Days to start over"] @FieldHelp.Tip(L["After this many days without an abandon, the next one counts as the first again."])</label>
-                                    <input class="form-control" id="DaysToForget" name="DaysToForget" type="number" min="1" max="@CoreConsts.AbandonLongestDaysToForget" value="@settings.DaysToForget">
+                                    <input class="form-control" id="DaysToForget" name="DaysToForget" type="number" min="1" max="@CoreConsts.PenaltyLongestDaysToForget" value="@settings.DaysToForget">
                                 </div>
                                 <div class="col-xs-6 col-sm-4 col-md-6 form-group">
                                     <label for="EndMatchPercentage">@L["Votes to end (%)"] @FieldHelp.Tip(L["How many of the players on the teams must write !endmatch for everyone to be free to leave. 60% of 8 players is 5."])</label>
@@ -96,22 +90,7 @@
                         </div>
                         <div class="panel-body">
                             <p class="text-muted">@L["The experience already includes the loss of the rage quit: when the match shows one for the same player, it is not taken twice."]</p>
-                            @foreach (var step in steps)
-                            {
-                                <fieldset>
-                                    <legend class="h5"><strong>@step.Title</strong></legend>
-                                    <div class="row">
-                                        <div class="col-xs-6 form-group">
-                                            <label for="@step.Points">@L["Experience lost"]</label>
-                                            <input class="form-control" id="@step.Points" name="@step.Points" type="number" min="0" max="@CoreConsts.MaxScore" value="@step.PointsValue">
-                                        </div>
-                                        <div class="col-xs-6 form-group">
-                                            <label for="@step.Ban">@L["Ban, in hours"] @FieldHelp.Tip(L["24 is one day and 168 is one week. 0 for no ban."])</label>
-                                            <input class="form-control" id="@step.Ban" name="@step.Ban" type="number" min="0" max="@CoreConsts.AbandonLongestBanInHours" value="@step.BanValue">
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            }
+                            @await Html.PartialAsync("_PenaltySteps", new PenaltyStepsModel(settings, L["1st abandon"].Value, L["2nd abandon"].Value, L["3rd abandon and the next ones"].Value))
                         </div>
                     </div>
                 </div>
