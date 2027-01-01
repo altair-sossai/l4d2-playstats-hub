@@ -87,7 +87,7 @@ public class PatentsAdminTests
     [TestMethod]
     public async Task TheGameServerGetsTheLevelsOfTheNewScale()
     {
-        using var factory = new HubWebFactory();
+        using var factory = new FixedClockHubWebFactory();
 
         await factory.CompleteSetupAsync();
         await factory.SaveAsync(new ModuleSettings { Ranking = true });

@@ -14,7 +14,7 @@ public class PeriodGroupingTests
     [TestMethod]
     public async Task ThePlayerPagesOfferTheSeasonsOfThisYearAndOneEntryPerYear()
     {
-        using var factory = new HubWebFactory();
+        using var factory = new FixedClockHubWebFactory();
         using var client = factory.Client();
 
         var (now, before, oldSeason) = await TwoYearsAsync(factory);
@@ -51,7 +51,7 @@ public class PeriodGroupingTests
     [TestMethod]
     public async Task TheMatchesListFiltersByYear()
     {
-        using var factory = new HubWebFactory();
+        using var factory = new FixedClockHubWebFactory();
         using var client = factory.Client();
 
         var (now, before, oldSeason) = await TwoYearsAsync(factory);
@@ -75,7 +75,7 @@ public class PeriodGroupingTests
     [TestMethod]
     public async Task TheMatchesListAndThePlayerPageNameTheSeasonLikeThePeriodSelector()
     {
-        using var factory = new HubWebFactory();
+        using var factory = new FixedClockHubWebFactory();
         using var client = factory.Client();
 
         var (now, _, _) = await TwoYearsAsync(factory);
@@ -95,7 +95,7 @@ public class PeriodGroupingTests
     [TestMethod]
     public async Task ThePlayersPageOffersTheSeasonsOfThisYearLikeTheRankingAndAnOldSeasonStillOpens()
     {
-        using var factory = new HubWebFactory();
+        using var factory = new FixedClockHubWebFactory();
         using var client = factory.Client();
 
         var (_, before, oldSeason) = await TwoYearsAsync(factory);
@@ -136,7 +136,7 @@ public class PeriodGroupingTests
     [TestMethod]
     public async Task ThePlayerPagesOfferAllTime()
     {
-        using var factory = new HubWebFactory();
+        using var factory = new FixedClockHubWebFactory();
         using var client = factory.Client();
 
         await TwoYearsAsync(factory);
@@ -155,7 +155,7 @@ public class PeriodGroupingTests
     [TestMethod]
     public async Task TheHomeRankingLetsTheVisitorChooseThePeriod()
     {
-        using var factory = new HubWebFactory();
+        using var factory = new FixedClockHubWebFactory();
         using var client = factory.Client();
 
         var (now, before, _) = await TwoYearsAsync(factory);
@@ -215,14 +215,14 @@ public class PeriodGroupingTests
         Assert.IsGreaterThan(community, matches);
     }
 
-    private static async Task<(DateTime Now, DateTime Before, int OldSeason)> TwoYearsAsync(HubWebFactory factory)
+    private static async Task<(DateTime Now, DateTime Before, int OldSeason)> TwoYearsAsync(FixedClockHubWebFactory factory)
     {
         await factory.CompleteSetupAsync();
 
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
 
-        var now = DateTime.Now.Date.AddHours(-3);
+        var now = FixedClockHubWebFactory.Now.Date.AddHours(-3);
         var before = now.AddMonths(-14);
 
         await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c5m1_waterfront", before, 1, 300, 200));
