@@ -16,16 +16,6 @@ public static class ChampionshipFinales
         return finale || campaignMaps <= MinimumMapsWithoutFinale ? campaignMaps : campaignMaps - 1;
     }
 
-    public static ChampionshipFinale Of(bool? playFinale)
-    {
-        return playFinale switch
-        {
-            true => ChampionshipFinale.With,
-            false => ChampionshipFinale.Without,
-            _ => ChampionshipFinale.Championship
-        };
-    }
-
     public static bool? Value(ChampionshipFinale finale)
     {
         return finale switch
