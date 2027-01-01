@@ -37,6 +37,7 @@ The rule starts when the first map goes live with both teams complete, and goes 
 | The server was full most of the time, or went down | No abandon |
 | Most of the players left at once, or three or more lost the connection at once | No abandon |
 | The match was played to the end, given up by a team or ended by vote | Everyone is free to leave |
+| The map before the finale ended, in a campaign with five maps or more, and the finale has not started | Everyone is free to leave, until it goes live |
 | Had already left when the match was given up or ended by vote | Still has to come back to the server in time |
 
 Coming back to a team that is already complete also counts as coming back: the player has no place left, and is free. A player who reconnects has at least 2 minutes to join a team.

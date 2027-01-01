@@ -17,6 +17,7 @@
         (Case: L["You took a place in a match in progress"].Value, Result: L["The match counts on you from then on"].Value, Punished: true),
         (Case: L["You left a match that was already missing someone who did not come back"].Value, Result: L["No ban. The rage quit still costs {0} XP", rageQuit].Value, Punished: false),
         (Case: L["You were kicked, or the server went down or was full when you tried to come back"].Value, Result: L["Nothing happens"].Value, Punished: false),
+        (Case: L["The map before the finale ended, in a campaign with five maps or more, and the finale has not started"].Value, Result: L["Everyone is free to leave"].Value, Punished: false),
         (Case: L["The match ended: played to the end, given up by a team or ended by the players with !endmatch"].Value, Result: L["Everyone is free to leave"].Value, Punished: false),
         (Case: L["You had already left when a team gave up or the players ended the match"].Value, Result: L["You still have to come back to the server in time"].Value, Punished: true)
     };

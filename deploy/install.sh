@@ -97,10 +97,6 @@ install_application() {
   chmod +x "${staging}/${EXECUTABLE}"
   chown -R root:root "${staging}"
 
-  if systemctl list-unit-files "${NAME}.service" >/dev/null 2>&1 && systemctl is-active --quiet "${NAME}"; then
-    systemctl stop "${NAME}"
-  fi
-
   if ! id "${SERVICE_USER}" >/dev/null 2>&1; then
     useradd --system --home-dir "${DATA_DIR}" --shell /usr/sbin/nologin "${SERVICE_USER}"
   fi
@@ -174,7 +170,7 @@ EOF
 
   SOCKET_UNIT="${NAME}.socket"
 
-  if [ -n "${previous}" ] && [ "${previous}" != "$(cat "${SOCKET_FILE}")" ]; then
+  if [ "${previous}" != "$(cat "${SOCKET_FILE}")" ]; then
     SOCKET_CHANGED=1
   fi
 }
