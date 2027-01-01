@@ -275,7 +275,7 @@ playstats_ingame_url "http://203.0.113.10:5080"
 
 Cuando `playstats_ingame_url` está vacío, el plugin usa `playstats_url`. No uses una dirección HTTPS ni una que redirija a HTTPS: el panel queda vacío. [Instalar en un VPS Linux](install-linux.es.md#la-dirección-usada-dentro-del-juego) explica qué dirección usar.
 
-La dirección que los jugadores leen en el chat, en el aviso del ranking y en el enlace de la tienda de skins, es `playstats_public_url`; cuando está vacío, los plugins muestran `playstats_url`. Ponla cuando los plugins llegan al sitio por una dirección IP pero los jugadores lo conocen por un nombre:
+La dirección que los jugadores leen en el chat (el aviso del ranking, el enlace de la tienda de skins y la dirección de un clip) y en el mensaje que recibe un jugador baneado es `playstats_public_url`; cuando está vacío, los plugins muestran `playstats_url`. Ponla cuando los plugins llegan al sitio por una dirección IP pero los jugadores lo conocen por un nombre:
 
 ```text
 playstats_public_url "https://stats.example.com"
