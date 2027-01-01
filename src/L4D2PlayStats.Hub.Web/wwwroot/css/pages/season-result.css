@@ -1,0 +1,418 @@
+/* The home page also opens inside the game, in a browser without flexbox, grid, custom properties and object-fit: see docs/in-game-browser.md. */
+
+.season-starting {
+    display: block;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.season-head {
+    margin: 20px 0 15px;
+}
+
+.season-head h2 {
+    margin: 0 0 5px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.season-row {
+    margin-right: -8px;
+    margin-left: -8px;
+}
+
+.season-row > div {
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+.season-player {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.season-player-photo,
+.season-player-who {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.season-player-photo {
+    position: relative;
+}
+
+.season-player-photo a img {
+    border-radius: 5px;
+}
+
+.season-medal {
+    position: absolute;
+}
+
+.season-player-who small,
+.season-player-who a,
+.season-player-rank {
+    display: block;
+}
+
+.season-player-who a {
+    overflow: hidden;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.season-stat {
+    float: left;
+    padding-right: 8px;
+}
+
+.season-stat strong,
+.season-stat span,
+.season-stat em {
+    display: block;
+}
+
+.season-stat strong {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.season-stat span,
+.season-stat em {
+    font-size: 12px;
+}
+
+.season-stat span {
+    opacity: .85;
+}
+
+.season-stat em {
+    color: #f5c451;
+    font-style: normal;
+    font-weight: bold;
+}
+
+.season-champion {
+    margin-bottom: 16px;
+    padding: 26px;
+    border: 2px solid #e0a526;
+    border-radius: 5px;
+    background-color: #2b2516;
+    background-image: -webkit-linear-gradient(left, #4f3c12, #1b1a17 75%);
+    background-image: linear-gradient(to right, #4f3c12, #1b1a17 75%);
+    color: #f4f1e8;
+}
+
+.season-champion .season-player-photo {
+    width: 172px;
+}
+
+.season-champion .season-player-photo a img {
+    width: 148px;
+    height: 148px;
+    border: 3px solid #f5c451;
+}
+
+.season-champion .season-medal {
+    bottom: -8px;
+    left: 112px;
+    width: 52px;
+}
+
+.season-champion .season-player-who small {
+    color: #f5c451;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.season-champion .season-player-who a {
+    margin: 2px 0 8px;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.season-champion .season-player-rank {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.season-champion .season-player-rank img {
+    width: 40px;
+    margin-right: 4px;
+}
+
+.season-champion .season-stats {
+    margin-top: 20px;
+}
+
+.season-champion .season-stat {
+    width: 25%;
+    height: 72px;
+}
+
+.season-champion .season-stat strong {
+    font-size: 28px;
+}
+
+.season-runner-up {
+    margin-bottom: 16px;
+    padding: 16px;
+}
+
+.season-runner-up-2 {
+    border-color: #a9b4c0;
+}
+
+.season-runner-up-3 {
+    border-color: #b9773f;
+}
+
+.season-runner-up .season-player-photo {
+    width: 104px;
+}
+
+.season-runner-up .season-player-photo a img {
+    width: 84px;
+    height: 84px;
+}
+
+.season-runner-up .season-medal {
+    bottom: -6px;
+    left: 60px;
+    width: 34px;
+}
+
+.season-runner-up .season-player-who a {
+    font-size: 21px;
+}
+
+.season-runner-up .season-player-rank img {
+    width: 28px;
+    margin-right: 2px;
+}
+
+.season-runner-up .season-stats {
+    margin-top: 14px;
+}
+
+.season-runner-up .season-stat {
+    width: 33.33%;
+    height: 50px;
+}
+
+.season-section {
+    margin: 14px 0 12px;
+}
+
+.season-section h3 {
+    display: inline-block;
+    margin: 0 12px 0 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.season-highlight {
+    min-height: 181px;
+    margin-bottom: 16px;
+    padding: 12px;
+}
+
+.season-highlight h4 {
+    overflow: hidden;
+    margin: 0 0 10px;
+    color: #f0ad4e;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.theme-light .season-highlight h4 {
+    color: #9a5b00;
+}
+
+.season-highlight-leader {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.season-highlight-photo,
+.season-highlight-who,
+.season-highlight-value {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.season-highlight-photo {
+    width: 58px;
+}
+
+.season-highlight-photo img {
+    width: 48px;
+    height: 48px;
+    border-radius: 5px;
+}
+
+.season-highlight-who a,
+.season-highlight-who small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.season-highlight-who a {
+    font-weight: bold;
+}
+
+.season-highlight-who small,
+.season-highlight-value small {
+    opacity: .8;
+}
+
+.season-highlight-value {
+    width: 86px;
+    text-align: right;
+}
+
+.season-highlight-value strong,
+.season-highlight-value small {
+    display: block;
+}
+
+.season-highlight-value strong {
+    font-size: 22px;
+    line-height: 1.1;
+}
+
+.season-highlight ul {
+    margin: 12px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid rgba(127, 127, 127, .25);
+    font-size: 13px;
+}
+
+.season-highlight li {
+    overflow: hidden;
+    height: 28px;
+    line-height: 28px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.season-highlight li strong {
+    float: right;
+    margin-left: 8px;
+}
+
+.season-highlight li span {
+    margin-right: 4px;
+    opacity: .75;
+}
+
+.season-highlight li img {
+    width: 22px;
+    height: 22px;
+    margin-right: 4px;
+    border-radius: 3px;
+}
+
+.season-table > tbody > tr > td {
+    vertical-align: middle;
+}
+
+.season-table > tbody > tr > .season-table-photo {
+    width: 1px;
+    padding: 2px;
+}
+
+.season-table-photo img {
+    width: 36px;
+    height: 36px;
+    max-width: none;
+    border-radius: 5px;
+}
+
+.season-full-ranking {
+    margin-top: 16px;
+}
+
+@media (min-width: 992px) {
+    .season-champion {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .season-champion > .season-player,
+    .season-champion > .season-stats {
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    .season-champion > .season-player {
+        width: 46%;
+    }
+
+    .season-champion .season-player-photo,
+    .season-champion .season-player-who {
+        display: block;
+    }
+
+    .season-champion .season-player-photo {
+        float: left;
+    }
+
+    .season-champion .season-player-who {
+        overflow: hidden;
+        padding-top: 20px;
+    }
+
+    .season-runner-up .season-stat {
+        width: 16.66%;
+    }
+}
+
+@media (max-width: 700px) {
+    .season-champion {
+        padding: 16px;
+    }
+
+    .season-champion .season-player-photo {
+        width: 122px;
+    }
+
+    .season-champion .season-player-photo a img {
+        width: 104px;
+        height: 104px;
+    }
+
+    .season-champion .season-medal {
+        left: 76px;
+        width: 42px;
+    }
+
+    .season-champion .season-player-who a {
+        font-size: 24px;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+
+    .season-champion .season-stat {
+        width: 50%;
+        height: 68px;
+    }
+
+    .season-section small {
+        display: block;
+        margin-top: 4px;
+    }
+
+    .season-highlight {
+        min-height: 0;
+    }
+}

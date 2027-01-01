@@ -53,6 +53,8 @@ public static partial class AppConsts
     public const int RankingVisiblePlayers = 50;
     public const int RankingListedPlayers = 100;
     public const int RankingMaxListedPlayers = 500;
+    public const int RankingHighlightMinimumGames = 20;
+    public const int RankingHighlightMaxMinimumGames = 500;
     public const int LastMatchesPageSize = 50;
     public const int PlayerRecentMatches = 50;
     public const int MatchListMinSize = 10;

@@ -85,9 +85,9 @@ Os jogos de campeonato ficam de fora.
 |---|---|---|
 | O que fazer com um abandono | Só registrar | Enquanto só registra, ninguém é punido: use para conferir a lista antes. Os abandonos registrados assim nunca contam depois. |
 | Minutos para voltar | 5 | Para quem saiu, foi para os espectadores ou estava ausente. |
-| Minutos para voltar depois de perder a conexão | 10 | Nunca menor que o tempo acima. |
-| Dias sem abandono para zerar a contagem | 30 | Quando a contagem volta ao primeiro. |
-| Votos para encerrar a partida, em % | 60 | Dos jogadores nos times. De 51 a 100. |
+| Queda de conexão (min) | 10 | Nunca menor que o tempo acima. |
+| Dias para zerar | 30 | Quando a contagem volta ao primeiro. |
+| Votos para encerrar (%) | 60 | Dos jogadores nos times. De 51 a 100. |
 | Experiência perdida e ban, em horas | 150 e 24, 300 e 48, 500 e 168 | Para o 1º, o 2º e o 3º abandono em diante. `0` pula aquela parte. |
 
 Os servidores de jogo leem os tempos quando um mapa começa. A punição usa os valores do momento em que o abandono chega ao site.

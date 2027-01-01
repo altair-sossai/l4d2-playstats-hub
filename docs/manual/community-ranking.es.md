@@ -100,15 +100,15 @@ Cada campo tiene un **?** junto a su nombre: al pasar el ratón muestra una expl
 
 | Ajuste | Qué hace | Predeterminado |
 |---|---|---|
-| Mínimo de partidas para votar | Partidas que un jugador tiene que haber jugado, en todas las temporadas, para votar. | 10 |
+| Partidas para votar | Partidas que un jugador tiene que haber jugado, en todas las temporadas, para votar. | 10 |
 | Votos por día | Respuestas que cada votante puede dar por día, "No lo conozco" incluida. Como mínimo 1. | 20 |
-| Máximo de comparaciones del mismo jugador por votante | Cuántas veces cada votante puede juzgar al mismo jugador. Después ese jugador ya no se le ofrece a ese votante, así que un votante no puede decidir la puntuación de alguien que le cae bien o mal. Los votos dados antes se mantienen. 0 es sin límite. | 5 |
-| Mínimo de partidas para ser comparado y aparecer en la lista | Partidas que un jugador tiene que haber jugado, en todas las temporadas, para que se ofrezca para comparar y para aparecer en el ranking de la comunidad. | 1 |
-| Máximo de días desde la última partida para ser comparado | Un jugador cuya última partida es más antigua que esto deja de ofrecerse para comparar, pero sigue en el ranking de la comunidad. 0 es sin límite. | 0 |
-| Otros nombres mostrados en cada tarjeta de la votación | Hasta esta cantidad de otros nombres que el jugador usó en las partidas aparecen debajo del nombre en la tarjeta de la votación, del más usado al menos usado, para que los votantes reconozcan a quien cambió de nombre. 0 los oculta. Como máximo 10. | 4 |
-| Mínimo de comparaciones para aparecer en la lista | Comparaciones que un jugador necesita para aparecer en el ranking de la comunidad. | 5 |
+| Votos por jugador | Cuántas veces cada votante puede juzgar al mismo jugador. Después ese jugador ya no se le ofrece a ese votante, así que un votante no puede decidir la puntuación de alguien que le cae bien o mal. Los votos dados antes se mantienen. 0 es sin límite. | 5 |
+| Partidas para aparecer | Partidas que un jugador tiene que haber jugado, en todas las temporadas, para que se ofrezca para comparar y para aparecer en el ranking de la comunidad. | 1 |
+| Días sin jugar | Un jugador cuya última partida es más antigua que esto deja de ofrecerse para comparar, pero sigue en el ranking de la comunidad. 0 es sin límite. | 0 |
+| Otros nombres | Hasta esta cantidad de otros nombres que el jugador usó en las partidas aparecen debajo del nombre en la tarjeta de la votación, del más usado al menos usado, para que los votantes reconozcan a quien cambió de nombre. 0 los oculta. Como máximo 10. | 4 |
+| Mínimo de comparaciones | Comparaciones que un jugador necesita para aparecer en el ranking de la comunidad. | 5 |
 | Mostrar quién votó en los últimos votos | Muestra el nombre y el avatar de cada votante en la página Últimos votos. Desactivado, cada voto muestra solo "Un jugador votó". | Activado |
-| Máximo de jugadores en el ranking | El ranking de la comunidad muestra como máximo esta cantidad de jugadores, de la puntuación más alta hacia abajo. 0 muestra a todos. | 100 |
+| Jugadores en la lista | El ranking de la comunidad muestra como máximo esta cantidad de jugadores, de la puntuación más alta hacia abajo. 0 muestra a todos. | 100 |
 | Puntuación inicial | El centro de la escala: la puntuación de un jugador que nunca fue comparado. | 1500 |
 
 Las puntuaciones se calculan de nuevo con todos los votos en cada voto nuevo. **Reconstruir las puntuaciones** lo hace en el momento, por ejemplo después de cambiar la puntuación inicial.

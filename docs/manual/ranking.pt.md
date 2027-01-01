@@ -44,10 +44,11 @@ Acima da tabela:
 - **Período exibido** abre o [seletor de período](#escolhendo-o-período).
 - **Próximo reset em N dia(s)** diz quando a temporada atual termina e o ranking recomeça.
 - **Ver rankings anteriores** abre a [lista de jogadores](players.pt.md#a-lista-de-jogadores): do ano atual quando a temporada atual está sendo mostrada; se não, do período mostrado. Lá dá para escolher uma temporada do ano atual, qualquer ano ou todo o período.
+- **Resultado da última temporada** abre o [resultado](seasons-and-history.pt.md#o-resultado-de-uma-temporada) da temporada que terminou por último. Com uma temporada passada selecionada, **Resultado desta temporada** abre o resultado dela.
 
 Os primeiros 50 jogadores aparecem; **Mostrar mais...** mostra o resto dos 100 melhores. A lista completa de jogadores do período está na página [Jogadores](players.pt.md).
 
-No início de uma temporada, antes da primeira partida ranqueada, a página mostra, em vez disso, os 6 melhores da última temporada encerrada.
+No início de uma temporada, antes da primeira partida ranqueada, a página mostra, em vez disso, o [resultado da última temporada](seasons-and-history.pt.md#o-resultado-de-uma-temporada).
 
 ## Escolhendo o período
 
@@ -131,7 +132,7 @@ Os jogadores são ordenados por experiência. Quando dois jogadores têm a mesma
 | Pontos por vitória, derrota e rage quit | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 85, −80, −150 |
 | Pontos para cada MVP de SI e cada MVP de CI | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 8, 6 |
 | Pontos para cada tank wipe | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 50 |
-| Mínimo de partidas para aparecer no ranking | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 0 |
+| Mínimo de partidas | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 0 |
 | Quais modos de jogo contam, de quantos mapas uma partida precisa e quanto cada um precisa durar | [Modos de jogo](game-modes-and-campaigns.pt.md#modos-de-jogo) | 4v4 com pelo menos 2 mapas de 3 minutos ou mais |
 | Duração da temporada | [Configurações > Temporadas](administration.pt.md#temporadas) | 2 meses |
 

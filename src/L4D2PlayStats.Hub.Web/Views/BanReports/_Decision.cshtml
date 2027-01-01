@@ -109,9 +109,11 @@
                     </div>
                     <div class="modal-body">
                         <p class="text-muted">@L["Everyone reads the request, who made it and the ban you propose here."]</p>
-                        <div class="form-group">
-                            <label for="ban-report-hours">@L["Hours of a vote"]</label>
-                            <input class="form-control" id="ban-report-hours" name="hours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" required value="@Model.Settings.VotingHours">
+                        <div class="row admin-fields">
+                            <div class="col-xs-6 col-sm-4 form-group">
+                                <label for="ban-report-hours">@L["Hours of a vote"]</label>
+                                <input class="form-control" id="ban-report-hours" name="hours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" required value="@Model.Settings.VotingHours">
+                            </div>
                         </div>
                         @await Html.PartialAsync("_BanScopes", new BanScopesModel("ban-report-open", Model.Available, report.Scopes))
                         @await Html.PartialAsync("_BanDuration", "ban-report-open")

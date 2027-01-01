@@ -16,6 +16,7 @@ public class RankingSettings : INormalizable
     public int DefaultPunishment { get; set; } = AppConsts.PlayerDefaultPunishment;
     public int HomeVisiblePlayers { get; set; } = AppConsts.RankingVisiblePlayers;
     public int HomeListedPlayers { get; set; } = AppConsts.RankingListedPlayers;
+    public int HighlightMinimumGames { get; set; } = AppConsts.RankingHighlightMinimumGames;
     public int MatchesPerPage { get; set; } = AppConsts.LastMatchesPageSize;
     public int PlayerRecentMatches { get; set; } = AppConsts.PlayerRecentMatches;
 
@@ -28,6 +29,7 @@ public class RankingSettings : INormalizable
         DefaultPunishment = Math.Clamp(DefaultPunishment, 1, AppConsts.MaxScore);
         HomeListedPlayers = Math.Clamp(HomeListedPlayers, 1, AppConsts.RankingMaxListedPlayers);
         HomeVisiblePlayers = Math.Clamp(HomeVisiblePlayers, 1, HomeListedPlayers);
+        HighlightMinimumGames = Math.Clamp(HighlightMinimumGames, 1, AppConsts.RankingHighlightMaxMinimumGames);
         MatchesPerPage = Math.Clamp(MatchesPerPage, AppConsts.MatchListMinSize, AppConsts.MatchListMaxSize);
         PlayerRecentMatches = Math.Clamp(PlayerRecentMatches, AppConsts.MatchListMinSize, AppConsts.MatchListMaxSize);
     }

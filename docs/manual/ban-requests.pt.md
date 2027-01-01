@@ -75,14 +75,14 @@ A aba **Configurações** de **Administração → Pedidos de banimento**:
 
 | Configuração | Padrão |
 |---|---|
-| Pedidos abertos por jogador | 2 |
-| Mínimo de partidas para pedir um banimento | 0 (uma partida com ou contra o jogador é sempre necessária) |
-| Dias antes de pedir de novo sobre o mesmo jogador | 30 |
+| Pedidos abertos | 2 |
+| Partidas para pedir | 0 (uma partida com ou contra o jogador é sempre necessária) |
+| Dias para pedir de novo | 30 |
 | Horas de uma votação | 72 |
 | Quando uma votação termina: no fim do prazo, ou ao atingir o mínimo de votos (conferido a cada minuto), quando só os primeiros votos decidem | No fim do prazo |
 | Mínimo de votos | 10 |
 | Votos a favor para aprovar | 60% |
-| Mínimo de partidas para votar | 1 |
+| Partidas para votar | 1 |
 | Mostrar quem votou e como | Ligado |
 
 Um novo término, mínimo de votos ou porcentagem vale para as próximas votações. Marque **Mudar também as votações em andamento** antes de salvar para aplicá-lo a elas, exceto a uma votação sobre você.

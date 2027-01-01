@@ -1,4 +1,27 @@
 {
   "Learn about {0} ranks, levels, and experience requirements.": "Conoce las patentes, los niveles y los requisitos de experiencia de {0}.",
-  "The patent system in our service takes into account the amount of XP the player has earned during games in the current season. The system resets at the end of each season, which lasts {0} month(s).": "El sistema de patentes de nuestro servicio tiene en cuenta la cantidad de XP que el jugador ha obtenido en las partidas de la temporada actual. El sistema se reinicia al final de cada temporada, que dura {0} mes(es)."
+  "The patent system in our service takes into account the amount of XP the player has earned during games in the current season. The system resets at the end of each season, which lasts {0} month(s).": "El sistema de patentes de nuestro servicio tiene en cuenta la cantidad de XP que el jugador ha obtenido en las partidas de la temporada actual. El sistema se reinicia al final de cada temporada, que dura {0} mes(es).",
+  "Season result": "Resultado de la temporada",
+  "Season champion": "Campeón de la temporada",
+  "Season highlights": "Destacados de la temporada",
+  "Result of the last season": "Resultado de la última temporada",
+  "Result of this season": "Resultado de esta temporada",
+  "Link to this season": "Enlace de esta temporada",
+  "The new season has started. Its ranking shows here after the first match.": "La nueva temporada ya empezó. Su ranking aparece aquí después de la primera partida.",
+  "{0} is the champion of the season. See the ranking and the highlights of the season.": "{0} es el campeón de la temporada. Mira el ranking y los destacados de la temporada.",
+  "{0} games": "{0} partidas",
+  "No. {0} of the season": "{0}º de la temporada",
+  "From No. {0} to No. {1}": "Del {0}º al {1}º lugar",
+  "#{0} in the ranking": "#{0} en el ranking",
+  "Ordinal.{0}": "{0}º",
+  "SI MVP": "MVP de SI",
+  "CI MVP": "MVP de CI",
+  "Wins in a row": "Victorias seguidas",
+  "times": "veces",
+  "per game": "por partida",
+  "in total": "en total",
+  "in a row": "seguidas",
+  "Averages per game: only players with {0} or more games": "Promedios por partida: solo quienes tienen {0} partidas o más",
+  "Games for averages": "Partidas para promedios",
+  "Games (wins plus losses) a player needs in the season to appear in the highlights measured per game, such as damage to the Tank. It keeps a player with a single good game from leading them. 20 by default; 1 includes everyone.": "Partidas (victorias más derrotas) que el jugador necesita en la temporada para aparecer en los destacados medidos por partida, como el daño al Tank. Evita que alguien con una sola buena partida los lidere. 20 por defecto; 1 incluye a todos."
 }

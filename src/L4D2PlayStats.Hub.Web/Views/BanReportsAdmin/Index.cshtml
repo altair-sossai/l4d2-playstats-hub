@@ -58,17 +58,19 @@
                             <h3 class="panel-title">@L["Ban requests"]</h3>
                         </div>
                         <div class="panel-body">
-                            <div class="form-group">
-                                <label for="OpenPerPlayer">@L["Open requests per player"] @FieldHelp.Tip(L["How many requests the same player can have open at once. When one is closed, the player can open another."])</label>
-                                <input class="form-control" id="OpenPerPlayer" name="OpenPerPlayer" type="number" min="1" max="@CoreConsts.BanReportMaxOpenPerPlayer" value="@settings.OpenPerPlayer">
-                            </div>
-                            <div class="form-group">
-                                <label for="MinimumMatchesToAsk">@L["Minimum matches to ask for a ban"] @FieldHelp.Tip(L["Matches of all seasons. 0 for no minimum: the player still needs at least one match with or against the other player."])</label>
-                                <input class="form-control" id="MinimumMatchesToAsk" name="MinimumMatchesToAsk" type="number" min="0" value="@settings.MinimumMatchesToAsk">
-                            </div>
-                            <div class="form-group" style="margin-bottom: 0">
-                                <label for="DaysBetween">@L["Days before asking again about the same player"] @FieldHelp.Tip(L["After a request is refused or the vote does not approve it, nobody can ask for the ban of that player for this many days. 0 for no wait."])</label>
-                                <input class="form-control" id="DaysBetween" name="DaysBetween" type="number" min="0" max="@CoreConsts.BanReportMaxDaysBetween" value="@settings.DaysBetween">
+                            <div class="row admin-fields">
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="OpenPerPlayer">@L["Open requests"] @FieldHelp.Tip(L["How many requests the same player can have open at once. When one is closed, the player can open another."])</label>
+                                    <input class="form-control" id="OpenPerPlayer" name="OpenPerPlayer" type="number" min="1" max="@CoreConsts.BanReportMaxOpenPerPlayer" value="@settings.OpenPerPlayer">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="MinimumMatchesToAsk">@L["Matches to ask"] @FieldHelp.Tip(L["Matches of all seasons. 0 for no minimum: the player still needs at least one match with or against the other player."])</label>
+                                    <input class="form-control" id="MinimumMatchesToAsk" name="MinimumMatchesToAsk" type="number" min="0" value="@settings.MinimumMatchesToAsk">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="DaysBetween">@L["Days to ask again"] @FieldHelp.Tip(L["After a request is refused or the vote does not approve it, nobody can ask for the ban of that player for this many days. 0 for no wait."])</label>
+                                    <input class="form-control" id="DaysBetween" name="DaysBetween" type="number" min="0" max="@CoreConsts.BanReportMaxDaysBetween" value="@settings.DaysBetween">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -79,9 +81,23 @@
                             <h3 class="panel-title">@L["Voting"]</h3>
                         </div>
                         <div class="panel-body">
-                            <div class="form-group">
-                                <label for="VotingHours">@L["Hours of a vote"] @FieldHelp.Tip(L["Suggested when you open a vote; you can change it for each one."])</label>
-                                <input class="form-control" id="VotingHours" name="VotingHours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" value="@settings.VotingHours">
+                            <div class="row admin-fields">
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="VotingHours">@L["Hours of a vote"] @FieldHelp.Tip(L["Suggested when you open a vote; you can change it for each one."])</label>
+                                    <input class="form-control" id="VotingHours" name="VotingHours" type="number" min="1" max="@CoreConsts.BanReportMaxVotingHours" value="@settings.VotingHours">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="MinimumVotes">@L["Minimum votes"] @FieldHelp.Tip(L["With fewer votes than this the vote does not approve the ban. The votes in progress keep theirs, unless you choose to change them below."])</label>
+                                    <input class="form-control" id="MinimumVotes" name="MinimumVotes" type="number" min="1" value="@settings.MinimumVotes">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="MinimumPercent">@L["Votes in favor (%)"] @FieldHelp.Tip(L["Percentage of votes in favor needed to approve the ban. The votes in progress keep theirs, unless you choose to change them below."])</label>
+                                    <input class="form-control" id="MinimumPercent" name="MinimumPercent" type="number" min="1" max="@CoreConsts.BanReportMaxPercent" value="@settings.MinimumPercent">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="MinimumMatchesToVote">@L["Matches to vote"] @FieldHelp.Tip(L["A player needs at least this many matches, counted over all seasons, ranked or not, to vote."])</label>
+                                    <input class="form-control" id="MinimumMatchesToVote" name="MinimumMatchesToVote" type="number" min="0" value="@settings.MinimumMatchesToVote">
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label for="EndsAtMinimumVotes">@L["When a vote ends"] @FieldHelp.Tip(L["At the deadline, every vote waits for its hours. With the minimum votes, it ends as soon as it has them, and only the first votes decide. The votes in progress keep theirs, unless you choose to change them below."])</label>
@@ -89,18 +105,6 @@
                                     <option value="false" selected="@(!settings.EndsAtMinimumVotes)">@L["At the deadline"]</option>
                                     <option value="true" selected="@settings.EndsAtMinimumVotes">@L["With the minimum votes, or at the deadline"]</option>
                                 </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="MinimumVotes">@L["Minimum votes"] @FieldHelp.Tip(L["With fewer votes than this the vote does not approve the ban. The votes in progress keep theirs, unless you choose to change them below."])</label>
-                                <input class="form-control" id="MinimumVotes" name="MinimumVotes" type="number" min="1" value="@settings.MinimumVotes">
-                            </div>
-                            <div class="form-group">
-                                <label for="MinimumPercent">@L["Votes in favor to approve (%)"] @FieldHelp.Tip(L["Percentage of votes in favor needed to approve the ban. The votes in progress keep theirs, unless you choose to change them below."])</label>
-                                <input class="form-control" id="MinimumPercent" name="MinimumPercent" type="number" min="1" max="@CoreConsts.BanReportMaxPercent" value="@settings.MinimumPercent">
-                            </div>
-                            <div class="form-group">
-                                <label for="MinimumMatchesToVote">@L["Minimum matches to vote"] @FieldHelp.Tip(L["A player needs at least this many matches, counted over all seasons, ranked or not, to vote."])</label>
-                                <input class="form-control" id="MinimumMatchesToVote" name="MinimumMatchesToVote" type="number" min="0" value="@settings.MinimumMatchesToVote">
                             </div>
                             <div class="checkbox">
                                 <label for="applyToOpenVotes">

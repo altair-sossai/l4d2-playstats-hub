@@ -100,15 +100,15 @@ Each field has a **?** next to its name: hovering it shows a short explanation, 
 
 | Setting | What it does | Default |
 |---|---|---|
-| Minimum matches to vote | Matches a player must have played, over all seasons, to vote. | 10 |
+| Matches to vote | Matches a player must have played, over all seasons, to vote. | 10 |
 | Votes per day | Answers each voter can give per day, "I don't know" included. At least 1. | 20 |
-| Maximum comparisons of the same player per voter | How many times each voter can judge the same player. Then that player is no longer offered to that voter, so one voter cannot decide the rating of someone they like or dislike. Votes given before are kept. 0 means no limit. | 5 |
-| Minimum matches to be compared and listed | Matches a player must have played, over all seasons, to be offered for comparison and to appear in the community ranking. | 1 |
-| Maximum days since the last match to be compared | A player whose last match is older than this is no longer offered for comparison, but stays in the community ranking. 0 means no limit. | 0 |
-| Other names shown on each voting card | Up to this many other names the player used in matches appear under the name on the voting card, the most used first, so voters recognize who changed names. 0 hides them. At most 10. | 4 |
-| Minimum comparisons to be listed | Comparisons a player needs to appear in the community ranking. | 5 |
+| Votes per player | How many times each voter can judge the same player. Then that player is no longer offered to that voter, so one voter cannot decide the rating of someone they like or dislike. Votes given before are kept. 0 means no limit. | 5 |
+| Matches to appear | Matches a player must have played, over all seasons, to be offered for comparison and to appear in the community ranking. | 1 |
+| Days without playing | A player whose last match is older than this is no longer offered for comparison, but stays in the community ranking. 0 means no limit. | 0 |
+| Other names | Up to this many other names the player used in matches appear under the name on the voting card, the most used first, so voters recognize who changed names. 0 hides them. At most 10. | 4 |
+| Minimum comparisons | Comparisons a player needs to appear in the community ranking. | 5 |
 | Show who voted in the latest votes | Shows the name and the avatar of each voter on the Latest votes page. Off, each vote shows only "A player voted". | On |
-| Maximum players in the ranking | The community ranking shows at most this many players, from the highest rating down. 0 shows everyone. | 100 |
+| Players listed | The community ranking shows at most this many players, from the highest rating down. 0 shows everyone. | 100 |
 | Initial rating | The middle of the scale: the rating of a player who was never compared. | 1500 |
 
 The ratings are calculated again from every vote after each new vote. **Rebuild the ratings** does it right away, for example after changing the initial rating.

@@ -68,21 +68,23 @@
                                     <option value="@AbandonMode.Apply" selected="@(settings.Mode == AbandonMode.Apply)">@L["Record it and punish"]</option>
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label for="MinutesToReturn">@L["Minutes to come back"] @FieldHelp.Tip(L["For who leaves the server, goes to the spectators or is moved there for being away. Coming back in this time is not an abandon."])</label>
-                                <input class="form-control" id="MinutesToReturn" name="MinutesToReturn" type="number" min="1" max="@CoreConsts.AbandonLongestReturnInMinutes" value="@settings.MinutesToReturn">
-                            </div>
-                            <div class="form-group">
-                                <label for="MinutesToReturnAfterConnectionLoss">@L["Minutes to come back after losing the connection"] @FieldHelp.Tip(L["For a crash of the game, the internet or the power. Never less than the time above."])</label>
-                                <input class="form-control" id="MinutesToReturnAfterConnectionLoss" name="MinutesToReturnAfterConnectionLoss" type="number" min="1" max="@CoreConsts.AbandonLongestReturnInMinutes" value="@settings.MinutesToReturnAfterConnectionLoss">
-                            </div>
-                            <div class="form-group">
-                                <label for="DaysToForget">@L["Days without an abandon to start over"] @FieldHelp.Tip(L["After this many days without an abandon, the next one counts as the first again."])</label>
-                                <input class="form-control" id="DaysToForget" name="DaysToForget" type="number" min="1" max="@CoreConsts.AbandonLongestDaysToForget" value="@settings.DaysToForget">
-                            </div>
-                            <div class="form-group" style="margin-bottom: 0">
-                                <label for="EndMatchPercentage">@L["Votes to end the match, in %"] @FieldHelp.Tip(L["How many of the players on the teams must write !endmatch for everyone to be free to leave. 60% of 8 players is 5."])</label>
-                                <input class="form-control" id="EndMatchPercentage" name="EndMatchPercentage" type="number" min="@CoreConsts.AbandonSmallestEndMatchPercentage" max="100" value="@settings.EndMatchPercentage">
+                            <div class="row admin-fields">
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="MinutesToReturn">@L["Minutes to come back"] @FieldHelp.Tip(L["For who leaves the server, goes to the spectators or is moved there for being away. Coming back in this time is not an abandon."])</label>
+                                    <input class="form-control" id="MinutesToReturn" name="MinutesToReturn" type="number" min="1" max="@CoreConsts.AbandonLongestReturnInMinutes" value="@settings.MinutesToReturn">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="MinutesToReturnAfterConnectionLoss">@L["Connection loss (min)"] @FieldHelp.Tip(L["Minutes to come back after a crash of the game, the internet or the power. Never less than the other time."])</label>
+                                    <input class="form-control" id="MinutesToReturnAfterConnectionLoss" name="MinutesToReturnAfterConnectionLoss" type="number" min="1" max="@CoreConsts.AbandonLongestReturnInMinutes" value="@settings.MinutesToReturnAfterConnectionLoss">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="DaysToForget">@L["Days to start over"] @FieldHelp.Tip(L["After this many days without an abandon, the next one counts as the first again."])</label>
+                                    <input class="form-control" id="DaysToForget" name="DaysToForget" type="number" min="1" max="@CoreConsts.AbandonLongestDaysToForget" value="@settings.DaysToForget">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 col-md-6 form-group">
+                                    <label for="EndMatchPercentage">@L["Votes to end (%)"] @FieldHelp.Tip(L["How many of the players on the teams must write !endmatch for everyone to be free to leave. 60% of 8 players is 5."])</label>
+                                    <input class="form-control" id="EndMatchPercentage" name="EndMatchPercentage" type="number" min="@CoreConsts.AbandonSmallestEndMatchPercentage" max="100" value="@settings.EndMatchPercentage">
+                                </div>
                             </div>
                         </div>
                     </div>

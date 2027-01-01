@@ -44,10 +44,11 @@ Encima de la tabla:
 - **Período mostrado** abre el [selector de período](#elegir-el-período).
 - **Próximo reinicio en N día(s)** indica cuándo termina la temporada actual y el ranking vuelve a empezar.
 - **Ver rankings anteriores** abre la [lista de jugadores](players.es.md#la-lista-de-jugadores): del año actual cuando se muestra la temporada actual; si no, del período mostrado. Allí puedes elegir una temporada del año actual, cualquier año o todo el tiempo.
+- **Resultado de la última temporada** abre el [resultado](seasons-and-history.es.md#el-resultado-de-una-temporada) de la temporada que terminó por último. Con una temporada pasada seleccionada, **Resultado de esta temporada** abre su resultado.
 
 Se muestran los primeros 50 jugadores; **Mostrar más...** muestra el resto del top 100. La lista completa de jugadores del período está en la página [Jugadores](players.es.md).
 
-Al inicio de una temporada, antes de la primera partida de ranking, la página muestra en su lugar el top 6 de la última temporada terminada.
+Al inicio de una temporada, antes de la primera partida de ranking, la página muestra en su lugar el [resultado de la última temporada](seasons-and-history.es.md#el-resultado-de-una-temporada).
 
 ## Elegir el período
 
@@ -131,7 +132,7 @@ Los jugadores se ordenan por experiencia. Cuando dos jugadores tienen la misma e
 | Puntos por victoria, derrota y rage quit | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 85, −80, −150 |
 | Puntos por cada MVP de SI y cada MVP de CI | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 8, 6 |
 | Puntos por cada tank wipe | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 50 |
-| Mínimo de partidas para aparecer en el ranking | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 0 |
+| Mínimo de partidas | [Configuración > Puntos del ranking](administration.es.md#puntos-del-ranking) | 0 |
 | Qué modos de juego cuentan, cuántos mapas necesita una partida y cuánto debe durar cada uno | [Modos de juego](game-modes-and-campaigns.es.md#modos-de-juego) | 4v4 con al menos 2 mapas de 3 minutos o más |
 | Duración de la temporada | [Configuración > Temporadas](administration.es.md#temporadas) | 2 meses |
 

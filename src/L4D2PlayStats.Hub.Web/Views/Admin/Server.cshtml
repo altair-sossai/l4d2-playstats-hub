@@ -111,72 +111,71 @@
                                 </label>
                             </div>
                             <div class="form-group">
-                                <label for="BroadcastAccount">@L["Broadcast account (optional)"]</label>
+                                <label for="BroadcastAccount">@L["Broadcast account (optional)"] @FieldHelp.Tip(L["The Steam account that broadcasts the matches of this server from inside the game: its SteamID or the link of its profile. On this server it stays a spectator, out of the queue and off the live server page, and it can enter during championship games."])</label>
                                 <input class="form-control" id="BroadcastAccount" name="account" value="@server.BroadcastCommunityId" maxlength="200">
-                                <p class="help-block">@L["The Steam account that broadcasts the matches of this server from inside the game: its SteamID or the link of its profile. On this server it stays a spectator, out of the queue and off the live server page, and it can enter during championship games."]</p>
                             </div>
                             <div class="form-group">
                                 <label for="BroadcastTitle">@L["Title of the broadcast (optional)"]</label>
                                 <input class="form-control" id="BroadcastTitle" name="title" value="@server.BroadcastTitle" maxlength="@CoreConsts.GameServerBroadcastTitleMaxLength" placeholder="@CoreConsts.GameServerBroadcastDefaultTitle">
                                 <p class="help-block">@L["The title on YouTube: {0} becomes the name of the campaign, {1} the score, {2} the name of this server and {3} the day and time the broadcast started. Empty uses {4}.", "{campaign}", "{score}", "{server}", "{date}", CoreConsts.GameServerBroadcastDefaultTitle]</p>
                             </div>
-                            <div class="form-group">
-                                <label for="BroadcastPrivacy">@L["Who can watch the broadcast"]</label>
-                                <select class="form-control" id="BroadcastPrivacy" name="privacy">
-                                    <option value="@BroadcastPrivacy.Public" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Public)">@L["Public: listed on the channel"]</option>
-                                    <option value="@BroadcastPrivacy.Unlisted" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Unlisted)">@L["Unlisted: only who has the link"]</option>
-                                    <option value="@BroadcastPrivacy.Private" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Private)">@L["Private: only the owner of the channel"]</option>
-                                </select>
+                            <div class="row admin-fields">
+                                <div class="col-xs-12 col-sm-8 form-group">
+                                    <label for="BroadcastPrivacy">@L["Who can watch the broadcast"]</label>
+                                    <select class="form-control" id="BroadcastPrivacy" name="privacy">
+                                        <option value="@BroadcastPrivacy.Public" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Public)">@L["Public: listed on the channel"]</option>
+                                        <option value="@BroadcastPrivacy.Unlisted" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Unlisted)">@L["Unlisted: only who has the link"]</option>
+                                        <option value="@BroadcastPrivacy.Private" selected="@(server.BroadcastPrivacy == BroadcastPrivacy.Private)">@L["Private: only the owner of the channel"]</option>
+                                    </select>
+                                </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="BroadcastDelayInSeconds">@L["Delay (s)"] @FieldHelp.Tip(L["How far behind the game the broadcast shows it, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty uses {2}. It is not the delay of the live page.", CoreConsts.GameServerBroadcastMinDelayInSeconds, CoreConsts.GameServerBroadcastMaxDelayInSeconds, CoreConsts.GameServerBroadcastDefaultDelayInSeconds])</label>
+                                    <input class="form-control" id="BroadcastDelayInSeconds" name="delayInSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinDelayInSeconds" max="@CoreConsts.GameServerBroadcastMaxDelayInSeconds" value="@server.BroadcastDelayInSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultDelayInSeconds">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="BroadcastMinimumPlayers">@L["Players needed to broadcast (optional)"]</label>
-                                <input class="form-control" id="BroadcastMinimumPlayers" name="minimumPlayers" type="number" min="@CoreConsts.GameServerBroadcastMinPlayers" max="@CoreConsts.GameServerBroadcastMaxPlayers" value="@server.BroadcastMinimumPlayers" placeholder="@CoreConsts.GameServerBroadcastDefaultPlayers">
-                                <p class="help-block">@L["How many players, survivors and infected together, the server needs for a broadcast to start, from {0} to {1}. Empty uses {2}.", CoreConsts.GameServerBroadcastMinPlayers, CoreConsts.GameServerBroadcastMaxPlayers, CoreConsts.GameServerBroadcastDefaultPlayers]</p>
+                            <div class="row admin-fields">
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="BroadcastMinimumPlayers">@L["Minimum players"] @FieldHelp.Tip(L["How many players, survivors and infected together, the server needs for a broadcast to start, from {0} to {1}. Empty uses {2}.", CoreConsts.GameServerBroadcastMinPlayers, CoreConsts.GameServerBroadcastMaxPlayers, CoreConsts.GameServerBroadcastDefaultPlayers])</label>
+                                    <input class="form-control" id="BroadcastMinimumPlayers" name="minimumPlayers" type="number" min="@CoreConsts.GameServerBroadcastMinPlayers" max="@CoreConsts.GameServerBroadcastMaxPlayers" value="@server.BroadcastMinimumPlayers" placeholder="@CoreConsts.GameServerBroadcastDefaultPlayers">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="BroadcastStartAfterSeconds">@L["Starts after (s)"] @FieldHelp.Tip(L["How long the server must have those players before the program joins it, from {0} to {1} seconds. Empty uses {2}.", CoreConsts.GameServerBroadcastMinStartAfterInSeconds, CoreConsts.GameServerBroadcastMaxStartAfterInSeconds, CoreConsts.GameServerBroadcastDefaultStartAfterInSeconds])</label>
+                                    <input class="form-control" id="BroadcastStartAfterSeconds" name="startAfterSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinStartAfterInSeconds" max="@CoreConsts.GameServerBroadcastMaxStartAfterInSeconds" value="@server.BroadcastStartAfterSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultStartAfterInSeconds">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="BroadcastStopAfterSeconds">@L["Ends after (s)"] @FieldHelp.Tip(L["How long the server must be without those players before the broadcast ends, from {0} to {1} seconds, so that a pause or a change of map does not end it. Empty uses {2}.", CoreConsts.GameServerBroadcastMinStopAfterInSeconds, CoreConsts.GameServerBroadcastMaxStopAfterInSeconds, CoreConsts.GameServerBroadcastDefaultStopAfterInSeconds])</label>
+                                    <input class="form-control" id="BroadcastStopAfterSeconds" name="stopAfterSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinStopAfterInSeconds" max="@CoreConsts.GameServerBroadcastMaxStopAfterInSeconds" value="@server.BroadcastStopAfterSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultStopAfterInSeconds">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="BroadcastStartAfterSeconds">@L["Seconds before the broadcast starts (optional)"]</label>
-                                <input class="form-control" id="BroadcastStartAfterSeconds" name="startAfterSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinStartAfterInSeconds" max="@CoreConsts.GameServerBroadcastMaxStartAfterInSeconds" value="@server.BroadcastStartAfterSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultStartAfterInSeconds">
-                                <p class="help-block">@L["How long the server must have those players before the program joins it, from {0} to {1} seconds. Empty uses {2}.", CoreConsts.GameServerBroadcastMinStartAfterInSeconds, CoreConsts.GameServerBroadcastMaxStartAfterInSeconds, CoreConsts.GameServerBroadcastDefaultStartAfterInSeconds]</p>
-                            </div>
-                            <div class="form-group">
-                                <label for="BroadcastStopAfterSeconds">@L["Seconds before the broadcast ends (optional)"]</label>
-                                <input class="form-control" id="BroadcastStopAfterSeconds" name="stopAfterSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinStopAfterInSeconds" max="@CoreConsts.GameServerBroadcastMaxStopAfterInSeconds" value="@server.BroadcastStopAfterSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultStopAfterInSeconds">
-                                <p class="help-block">@L["How long the server must be without those players before the broadcast ends, from {0} to {1} seconds, so that a pause or a change of map does not end it. Empty uses {2}.", CoreConsts.GameServerBroadcastMinStopAfterInSeconds, CoreConsts.GameServerBroadcastMaxStopAfterInSeconds, CoreConsts.GameServerBroadcastDefaultStopAfterInSeconds]</p>
-                            </div>
-                            <div class="form-group">
-                                <label for="BroadcastMaximumPerMatch">@L["Broadcasts per match, at most (optional)"]</label>
-                                <input class="form-control" id="BroadcastMaximumPerMatch" name="maximumPerMatch" type="number" min="@CoreConsts.GameServerBroadcastMinPerMatch" max="@CoreConsts.GameServerBroadcastMaxPerMatch" value="@server.BroadcastMaximumPerMatch" placeholder="@CoreConsts.GameServerBroadcastDefaultPerMatch">
-                                <p class="help-block">@L["How many broadcasts a match can have, from {0} to {1}: the first one and the ones opened after YouTube ended one in the middle of the match. After the last one, the rest of the match is not broadcast. Empty uses {2}.", CoreConsts.GameServerBroadcastMinPerMatch, CoreConsts.GameServerBroadcastMaxPerMatch, CoreConsts.GameServerBroadcastDefaultPerMatch]</p>
-                            </div>
-                            <div class="form-group">
-                                <label for="BroadcastDelayInSeconds">@L["Delay of the broadcast, in seconds (optional)"]</label>
-                                <input class="form-control" id="BroadcastDelayInSeconds" name="delayInSeconds" type="number" min="@CoreConsts.GameServerBroadcastMinDelayInSeconds" max="@CoreConsts.GameServerBroadcastMaxDelayInSeconds" value="@server.BroadcastDelayInSeconds" placeholder="@CoreConsts.GameServerBroadcastDefaultDelayInSeconds">
-                                <p class="help-block">@L["How far behind the game the broadcast shows it, from {0} to {1} seconds, so that nobody watching the broadcast can tell a team where the other team is. Empty uses {2}. It is not the delay of the live page.", CoreConsts.GameServerBroadcastMinDelayInSeconds, CoreConsts.GameServerBroadcastMaxDelayInSeconds, CoreConsts.GameServerBroadcastDefaultDelayInSeconds]</p>
-                            </div>
-                            <div class="form-group">
-                                <label for="BroadcastVideoQuality">@L["Video quality of the broadcast"]</label>
-                                <select class="form-control" id="BroadcastVideoQuality" name="videoQuality">
-                                    <option value="" selected="@(server.BroadcastVideoQuality == null)">@L["Default ({0})", $"{BroadcastVideo.Height(null)}p"]</option>
-                                    @foreach (var quality in Enum.GetValues<BroadcastVideoQuality>())
-                                    {
-                                        <option value="@quality" selected="@(server.BroadcastVideoQuality == quality)">@(BroadcastVideo.Height(quality))p (@(BroadcastVideo.Width(quality))x@(BroadcastVideo.Height(quality)))</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="BroadcastFramesPerSecond">@L["Frames per second of the broadcast"]</label>
-                                <select class="form-control" id="BroadcastFramesPerSecond" name="framesPerSecond">
-                                    <option value="" selected="@(server.BroadcastFramesPerSecond == null)">@L["Default ({0})", BroadcastVideo.FramesPerSecond(null)]</option>
-                                    @foreach (var framesPerSecond in Enum.GetValues<BroadcastFramesPerSecond>())
-                                    {
-                                        <option value="@framesPerSecond" selected="@(server.BroadcastFramesPerSecond == framesPerSecond)">@BroadcastVideo.FramesPerSecond(framesPerSecond)</option>
-                                    }
-                                </select>
-                            </div>
-                            <div class="form-group" style="margin-bottom: 0">
-                                <label for="BroadcastVideoBitrateInKbps">@L["Video bitrate of the broadcast, in kbps (optional)"]</label>
-                                <input class="form-control" id="BroadcastVideoBitrateInKbps" name="videoBitrateInKbps" type="number" min="@CoreConsts.GameServerBroadcastMinVideoBitrateInKbps" max="@CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps" value="@server.BroadcastVideoBitrateInKbps">
-                                <p class="help-block" style="margin-bottom: 0">@L["How much data the video of the broadcast uses each second, from {0} to {1} kbps. Empty uses the bitrate of the quality and the frames per second chosen: {2} for 720p at 30, {3} for 720p at 60, {4} for 1080p at 30 and {5} for 1080p at 60.", CoreConsts.GameServerBroadcastMinVideoBitrateInKbps, CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps, CoreConsts.GameServerBroadcastHd720Fps30VideoBitrateInKbps, CoreConsts.GameServerBroadcastHd720Fps60VideoBitrateInKbps, CoreConsts.GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps, CoreConsts.GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps]</p>
+                            <div class="row admin-fields">
+                                <div class="col-xs-12 col-sm-8 form-group">
+                                    <label for="BroadcastVideoQuality">@L["Video quality"]</label>
+                                    <select class="form-control" id="BroadcastVideoQuality" name="videoQuality">
+                                        <option value="" selected="@(server.BroadcastVideoQuality == null)">@L["Default ({0})", $"{BroadcastVideo.Height(null)}p"]</option>
+                                        @foreach (var quality in Enum.GetValues<BroadcastVideoQuality>())
+                                        {
+                                            <option value="@quality" selected="@(server.BroadcastVideoQuality == quality)">@(BroadcastVideo.Height(quality))p (@(BroadcastVideo.Width(quality))x@(BroadcastVideo.Height(quality)))</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="BroadcastFramesPerSecond">@L["Frames per second"]</label>
+                                    <select class="form-control" id="BroadcastFramesPerSecond" name="framesPerSecond">
+                                        <option value="" selected="@(server.BroadcastFramesPerSecond == null)">@L["Default ({0})", BroadcastVideo.FramesPerSecond(null)]</option>
+                                        @foreach (var framesPerSecond in Enum.GetValues<BroadcastFramesPerSecond>())
+                                        {
+                                            <option value="@framesPerSecond" selected="@(server.BroadcastFramesPerSecond == framesPerSecond)">@BroadcastVideo.FramesPerSecond(framesPerSecond)</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="BroadcastVideoBitrateInKbps">@L["Bitrate (kbps)"] @FieldHelp.Tip(L["How much data the video of the broadcast uses each second, from {0} to {1} kbps. Empty uses the bitrate of the quality and the frames per second chosen: {2} for 720p at 30, {3} for 720p at 60, {4} for 1080p at 30 and {5} for 1080p at 60.", CoreConsts.GameServerBroadcastMinVideoBitrateInKbps, CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps, CoreConsts.GameServerBroadcastHd720Fps30VideoBitrateInKbps, CoreConsts.GameServerBroadcastHd720Fps60VideoBitrateInKbps, CoreConsts.GameServerBroadcastFullHd1080Fps30VideoBitrateInKbps, CoreConsts.GameServerBroadcastFullHd1080Fps60VideoBitrateInKbps])</label>
+                                    <input class="form-control" id="BroadcastVideoBitrateInKbps" name="videoBitrateInKbps" type="number" min="@CoreConsts.GameServerBroadcastMinVideoBitrateInKbps" max="@CoreConsts.GameServerBroadcastMaxVideoBitrateInKbps" value="@server.BroadcastVideoBitrateInKbps">
+                                </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="BroadcastMaximumPerMatch">@L["Max. per match"] @FieldHelp.Tip(L["How many broadcasts a match can have, from {0} to {1}: the first one and the ones opened after YouTube ended one in the middle of the match. After the last one, the rest of the match is not broadcast. Empty uses {2}.", CoreConsts.GameServerBroadcastMinPerMatch, CoreConsts.GameServerBroadcastMaxPerMatch, CoreConsts.GameServerBroadcastDefaultPerMatch])</label>
+                                    <input class="form-control" id="BroadcastMaximumPerMatch" name="maximumPerMatch" type="number" min="@CoreConsts.GameServerBroadcastMinPerMatch" max="@CoreConsts.GameServerBroadcastMaxPerMatch" value="@server.BroadcastMaximumPerMatch" placeholder="@CoreConsts.GameServerBroadcastDefaultPerMatch">
+                                </div>
                             </div>
                         </div>
                     </div>

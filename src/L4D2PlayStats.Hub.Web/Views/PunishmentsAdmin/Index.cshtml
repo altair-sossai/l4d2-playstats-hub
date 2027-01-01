@@ -138,9 +138,11 @@
                     <label for="punishment-reason" class="sr-only">@L["Reason"]</label>
                     <textarea class="form-control" id="punishment-reason" name="reason" rows="2" maxlength="@CoreConsts.PunishmentReasonMaxLength" placeholder="@L["Why is the player punished?"]"></textarea>
                 </div>
-                <div class="form-group" style="margin-bottom: 0">
-                    <label for="punishment-match">@L["Match"] @FieldHelp.Tip(L["Optional. The number of the match where it happened, as in the address of the match page."])</label>
-                    <input class="form-control" id="punishment-match" name="matchId" type="number" min="1">
+                <div class="row admin-fields">
+                    <div class="col-xs-6 col-sm-4 form-group">
+                        <label for="punishment-match">@L["Match"] @FieldHelp.Tip(L["Optional. The number of the match where it happened, as in the address of the match page."])</label>
+                        <input class="form-control" id="punishment-match" name="matchId" type="number" min="1">
+                    </div>
                 </div>
             </div>
             @await Html.PartialAsync("_ModalFooter", new ModalFooterModel(L["Save"].Value, "floppy-disk", "btn-primary"))

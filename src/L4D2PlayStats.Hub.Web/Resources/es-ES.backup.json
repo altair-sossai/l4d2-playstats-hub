@@ -31,7 +31,7 @@
   "Only with a connection string. The container is created when it does not exist.": "Solo con una cadena de conexión. El contenedor se crea si no existe.",
   "Every, in hours": "Cada, en horas",
   "Backups to keep": "Copias a conservar",
-  "File name prefix": "Prefijo del nombre del archivo",
+  "File prefix": "Prefijo del archivo",
   "Files are named prefix-yyyyMMdd-HHmmss.zip, in UTC. After each backup, the oldest files with the same prefix are deleted beyond the number to keep.": "Los archivos se llaman prefijo-yyyyMMdd-HHmmss.zip, en UTC. Después de cada copia, se borran los archivos más antiguos con el mismo prefijo que pasen de la cantidad a conservar.",
   "Recent backups": "Copias recientes",
   "No backup was made yet.": "Todavía no se hizo ninguna copia.",

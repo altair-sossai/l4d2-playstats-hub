@@ -15,7 +15,6 @@
 @section Styles {
     @await Html.PartialAsync("_AdminStyles")
     @await Html.PartialAsync("_AdministrationStyles")
-    <link rel="stylesheet" href="~/css/pages/site-chat-admin-index.css" asp-append-version="true"/>
 }
 
 <div class="admin-header">
@@ -99,24 +98,18 @@
                             </h3>
                         </div>
                         <div class="panel-body">
-                            <div class="row cb-limits">
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="GlobalCooldownInSeconds">@L["Seconds between any two messages"] @FieldHelp.More(L["After any message from the site, nobody can send another one to the same game server for this many seconds."], L["Seconds between any two messages"], L["It is a pause shared by everyone on the same game server, so the game chat is not flooded when many people write at once. Each game server has its own pause.\nAdministrators are not held by it.\n0 turns it off."])</label>
-                                        <input class="form-control" id="GlobalCooldownInSeconds" name="GlobalCooldownInSeconds" type="number" min="0" max="@CoreConsts.SiteChatMaxCooldownInSeconds" value="@Model.Limits.GlobalCooldownInSeconds">
-                                    </div>
+                            <div class="row admin-fields">
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="GlobalCooldownInSeconds">@L["General pause (s)"] @FieldHelp.More(L["After any message from the site, nobody can send another one to the same game server for this many seconds."], L["Seconds between any two messages"], L["It is a pause shared by everyone on the same game server, so the game chat is not flooded when many people write at once. Each game server has its own pause.\nAdministrators are not held by it.\n0 turns it off."])</label>
+                                    <input class="form-control" id="GlobalCooldownInSeconds" name="GlobalCooldownInSeconds" type="number" min="0" max="@CoreConsts.SiteChatMaxCooldownInSeconds" value="@Model.Limits.GlobalCooldownInSeconds">
                                 </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="UserCooldownInSeconds">@L["Seconds between two messages of the same player"] @FieldHelp.More(L["After sending a message, the same player waits this many seconds before sending another one to that game server."], L["Seconds between two messages of the same player"], L["It stops one player from sending a message after another. It works together with the pause between any two messages: a message goes out only when both pauses are over.\nAdministrators are not held by it.\n0 turns it off."])</label>
-                                        <input class="form-control" id="UserCooldownInSeconds" name="UserCooldownInSeconds" type="number" min="0" max="@CoreConsts.SiteChatMaxCooldownInSeconds" value="@Model.Limits.UserCooldownInSeconds">
-                                    </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="UserCooldownInSeconds">@L["Pause per player (s)"] @FieldHelp.More(L["After sending a message, the same player waits this many seconds before sending another one to that game server."], L["Seconds between two messages of the same player"], L["It stops one player from sending a message after another. It works together with the pause between any two messages: a message goes out only when both pauses are over.\nAdministrators are not held by it.\n0 turns it off."])</label>
+                                    <input class="form-control" id="UserCooldownInSeconds" name="UserCooldownInSeconds" type="number" min="0" max="@CoreConsts.SiteChatMaxCooldownInSeconds" value="@Model.Limits.UserCooldownInSeconds">
                                 </div>
-                                <div class="col-sm-4">
-                                    <div class="form-group">
-                                        <label for="MaxMessageLength">@L["Maximum characters per message"] @FieldHelp.Tip(L["Longer messages are refused. The game chat does not take more than 200 characters."])</label>
-                                        <input class="form-control" id="MaxMessageLength" name="MaxMessageLength" type="number" min="@CoreConsts.SiteChatMinMessageLength" max="@CoreConsts.SiteChatMaxMessageLength" value="@Model.Limits.MaxMessageLength">
-                                    </div>
+                                <div class="col-xs-6 col-sm-4 form-group">
+                                    <label for="MaxMessageLength">@L["Maximum characters"] @FieldHelp.Tip(L["Longer messages are refused. The game chat does not take more than 200 characters."])</label>
+                                    <input class="form-control" id="MaxMessageLength" name="MaxMessageLength" type="number" min="@CoreConsts.SiteChatMinMessageLength" max="@CoreConsts.SiteChatMaxMessageLength" value="@Model.Limits.MaxMessageLength">
                                 </div>
                             </div>
                         </div>

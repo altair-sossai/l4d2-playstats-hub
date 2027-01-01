@@ -3,6 +3,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
+using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Infrastructure.Localization;
 using L4D2PlayStats.Hub.Web.Models.Players;
 using L4D2PlayStats.Hub.Web.Models.Ranking;
@@ -40,7 +41,19 @@ public class HomeController(
             Ranking = [.. board.Players.Select(player => new RankingModel(localizer, player))],
             NextResetIn = board.NextResetInDays,
             Period = selected,
-            LastHistory = board.Players.Count == 0 && selected.IsCurrent ? await rankingHistoryService.LastAsync(cancellationToken) : null
+            LastSeason = selected.IsCurrent ? await rankingHistoryService.LastAsync(cancellationToken) : null
         });
+    }
+
+    [HttpGet(AppConsts.SeasonResultUrl + "/{periodId}")]
+    [RequireModule(HubModule.Ranking)]
+    [OutputCache(PolicyName = AppConsts.PageCachePolicy)]
+    public async Task<IActionResult> Season(string periodId, CancellationToken cancellationToken)
+    {
+        ViewBag.Home = AppConsts.ActiveMenu;
+
+        var result = await rankingHistoryService.FinishedSeasonAsync(periodId, cancellationToken);
+
+        return result == null ? NotFound() : View(result);
     }
 }

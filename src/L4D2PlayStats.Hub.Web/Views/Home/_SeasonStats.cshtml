@@ -1,0 +1,15 @@
+@model IReadOnlyList<SeasonStat>
+
+<div class="season-stats clearfix">
+    @foreach (var stat in Model)
+    {
+        <div class="season-stat">
+            <strong>@stat.Value</strong>
+            <span>@L[stat.Title]</span>
+            @if (stat.Place != null)
+            {
+                <em>@L["No. {0} of the season", stat.Place]</em>
+            }
+        </div>
+    }
+</div>

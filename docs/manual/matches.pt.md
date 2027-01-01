@@ -106,7 +106,7 @@ Uma exclusão é tudo ou nada: se falhar ou for cortada no meio, nada é excluí
 
 O servidor de jogo envia um arquivo de estatísticas por mapa. O site junta os arquivos em partidas com estas regras:
 
-1. Os arquivos são separados por servidor de jogo, por temporada e por configuração e tamanho de equipe. Uma partida nunca mistura dois servidores, duas temporadas ou duas configurações. Arquivos de um servidor de jogo com mais de 6 horas de intervalo (a configuração **Horas sem arquivos que separam duas partidas**, em [Configurações](administration.pt.md#pontos-do-ranking)) também começam uma nova partida.
+1. Os arquivos são separados por servidor de jogo, por temporada e por configuração e tamanho de equipe. Uma partida nunca mistura dois servidores, duas temporadas ou duas configurações. Arquivos de um servidor de jogo com mais de 6 horas de intervalo (a configuração **Horas entre partidas**, em [Configurações](administration.pt.md#pontos-do-ranking)) também começam uma nova partida.
 2. Mapas da mesma campanha jogados em ordem formam uma partida. `c2m1_highway` seguido de `c2m2_fairgrounds` é uma partida. Se o próximo arquivo for um mapa de outra campanha, ou da mesma campanha fora de ordem, começa uma nova partida.
 3. Quais mapas pertencem a qual campanha, e em que ordem, vem da [lista de campanhas](game-modes-and-campaigns.pt.md#campanhas). Campanhas personalizadas podem ser adicionadas lá.
 4. Um mapa que terminou 0 a 0 é ignorado. Um mapa que aparece duas vezes seguidas é contado uma vez.

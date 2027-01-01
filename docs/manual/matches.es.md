@@ -106,7 +106,7 @@ Una eliminación es todo o nada: si falla o se corta a la mitad, no elimina nada
 
 El servidor de juego envía un archivo de estadísticas por mapa. El sitio los une en partidas con estas reglas:
 
-1. Los archivos se separan por servidor de juego, por temporada, y por configuración y tamaño de equipo. Una partida nunca mezcla dos servidores, dos temporadas ni dos configuraciones. Los archivos de un servidor de juego separados por más de 6 horas (el ajuste **Horas sin archivos que separan dos partidas**, en [Configuración](administration.es.md#puntos-del-ranking)) también empiezan una partida nueva.
+1. Los archivos se separan por servidor de juego, por temporada, y por configuración y tamaño de equipo. Una partida nunca mezcla dos servidores, dos temporadas ni dos configuraciones. Los archivos de un servidor de juego separados por más de 6 horas (el ajuste **Horas entre partidas**, en [Configuración](administration.es.md#puntos-del-ranking)) también empiezan una partida nueva.
 2. Los mapas de la misma campaña jugados en orden forman una partida. `c2m1_highway` seguido de `c2m2_fairgrounds` es una partida. Si el siguiente archivo es un mapa de otra campaña, o de la misma campaña fuera de orden, empieza una partida nueva.
 3. Qué mapas pertenecen a qué campaña, y en qué orden, sale de la [lista de campañas](game-modes-and-campaigns.es.md#campañas). Ahí se pueden agregar campañas personalizadas.
 4. Un mapa que terminó 0 a 0 se ignora. Un mapa que aparece dos veces seguidas se cuenta una vez.

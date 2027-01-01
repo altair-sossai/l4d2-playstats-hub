@@ -1,0 +1,13 @@
+@model SeasonResultModel
+
+@{
+    ViewData["PageMetadata"] = new PageMetadata
+    {
+        Title = $"{L["Season result"].Value} - {Model.Period.Label(L)}",
+        Description = L["{0} is the champion of the season. See the ranking and the highlights of the season.", Model.Champion.MainName],
+        Image = $"{AppConsts.AvatarUrl}{Model.Champion.CommunityId}",
+        ImageAlt = Model.Champion.MainName
+    };
+}
+
+@await Html.PartialAsync("_SeasonResult", Model)

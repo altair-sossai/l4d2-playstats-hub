@@ -75,14 +75,14 @@ The **Settings** tab of **Administration → Ban requests**:
 
 | Setting | Default |
 |---|---|
-| Open requests per player | 2 |
-| Minimum matches to ask for a ban | 0 (one match with or against the player is always needed) |
-| Days before asking again about the same player | 30 |
+| Open requests | 2 |
+| Matches to ask | 0 (one match with or against the player is always needed) |
+| Days to ask again | 30 |
 | Hours of a vote | 72 |
 | When a vote ends: at the deadline, or with the minimum votes (checked once a minute), so that only the first votes decide | At the deadline |
 | Minimum votes | 10 |
 | Votes in favor to approve | 60% |
-| Minimum matches to vote | 1 |
+| Matches to vote | 1 |
 | Show who voted and how | On |
 
 A new way to end, minimum of votes or percentage applies to the next votes. Tick **Also change the votes in progress** before saving to apply it to them as well, except to a vote about yourself.

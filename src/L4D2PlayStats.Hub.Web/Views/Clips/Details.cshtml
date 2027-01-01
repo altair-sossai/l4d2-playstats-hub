@@ -81,11 +81,11 @@ else if (Model.Mine)
                     <input class="form-control" id="Description" name="Description" type="text" maxlength="@CoreConsts.ClipDescriptionMaxLength" value="@clip.Description" placeholder="@L["What happened in this moment?"]">
                 </div>
                 <div class="row">
-                    <div class="col-sm-6 form-group">
+                    <div class="col-xs-6 form-group">
                         <label for="SecondsBefore">@L["Seconds before the moment"] @FieldHelp.Tip(L["The moment is when you wrote !clip. The video above starts again with the new seconds, so you can check before saving."])</label>
                         <input class="form-control" id="SecondsBefore" name="SecondsBefore" type="number" min="0" max="@Model.MaximumSecondsBefore" value="@clip.SecondsBefore" required>
                     </div>
-                    <div class="col-sm-6 form-group">
+                    <div class="col-xs-6 form-group">
                         <label for="SecondsAfter">@L["Seconds after the moment"]</label>
                         <input class="form-control" id="SecondsAfter" name="SecondsAfter" type="number" min="0" max="@Model.MaximumSecondsAfter" value="@clip.SecondsAfter" required>
                     </div>

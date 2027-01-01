@@ -111,14 +111,14 @@ El resto de la pestaña es para el programa que transmite las partidas de este s
 | Transmitir las partidas de este servidor | Desactivado | Mientras está activado, el programa entra en el servidor y sale al aire cuando empieza una partida. Desactivarlo durante una transmisión la termina, como cuando la partida acaba. |
 | Título de la transmisión (opcional) | `{campaign} {score} \| {server}` | El título en YouTube: `{campaign}` se convierte en el nombre de la campaña, `{score}` en el marcador, `{server}` en el nombre del servidor y `{date}` en el día y la hora en que empezó la transmisión. Hasta 100 caracteres. |
 | Quién puede ver la transmisión | Pública | **Pública** muestra la transmisión en el canal, **No listada** la deja para quien tiene el enlace, y **Privada** para el dueño del canal; el video de una transmisión privada no aparece en la [página del servidor](live-server.es.md). |
-| Jugadores necesarios para transmitir (opcional) | 4 | Cuántos jugadores, supervivientes e infectados juntos, necesita el servidor para que empiece una transmisión. De 1 a 30. |
-| Segundos antes de que empiece la transmisión (opcional) | 30 | Cuánto tiempo debe tener el servidor esos jugadores antes de que el programa entre en él. De 0 a 600. |
-| Segundos antes de que termine la transmisión (opcional) | 300 | Cuánto tiempo debe estar el servidor sin esos jugadores antes de que termine la transmisión, para que una pausa o un cambio de mapa no la termine. De 30 a 3600. |
-| Transmisiones por partida, como máximo (opcional) | 3 | Cuántas transmisiones puede tener una partida: la primera y las abiertas después de que YouTube terminó una en medio de la partida. Después de la última, el resto de la partida no se transmite. De 1 a 10. |
-| Retraso de la transmisión, en segundos (opcional) | 60 | Cuánto tiempo detrás del juego lo muestra la transmisión, para que nadie que la vea pueda decirle a un equipo dónde está el otro. De 60 a 900. No es el retraso de la página en vivo, que la pestaña **Página del servidor en vivo** de los servidores de juego define para todos los servidores. |
-| Calidad del video de la transmisión | 1080p | El tamaño del video de la transmisión: **720p** (1280x720) o **1080p** (1920x1080). |
-| Fotogramas por segundo de la transmisión | 60 | Cuántos fotogramas tiene el video de la transmisión por segundo: **30** o **60**. |
-| Tasa de bits del video de la transmisión, en kbps (opcional) | Automática | Cuántos datos usa el video de la transmisión por segundo. De 2000 a 20000. Vacío usa la tasa de bits de la calidad y de los fotogramas por segundo elegidos: 4000 para 720p a 30, 6000 para 720p a 60, 8000 para 1080p a 30 y 12000 para 1080p a 60. Medido en la máquina del proyecto, 1080p solo se ve mejor que 720p a partir de unos 9000 kbps; por debajo, elige 720p. |
+| Mínimo de jugadores | 4 | Cuántos jugadores, supervivientes e infectados juntos, necesita el servidor para que empiece una transmisión. De 1 a 30. |
+| Empieza tras (s) | 30 | Cuánto tiempo debe tener el servidor esos jugadores antes de que el programa entre en él. De 0 a 600. |
+| Termina tras (s) | 300 | Cuánto tiempo debe estar el servidor sin esos jugadores antes de que termine la transmisión, para que una pausa o un cambio de mapa no la termine. De 30 a 3600. |
+| Retraso (s) | 60 | Cuánto tiempo detrás del juego lo muestra la transmisión, para que nadie que la vea pueda decirle a un equipo dónde está el otro. De 60 a 900. No es el retraso de la página en vivo, que la pestaña **Página del servidor en vivo** de los servidores de juego define para todos los servidores. |
+| Calidad del video | 1080p | El tamaño del video de la transmisión: **720p** (1280x720) o **1080p** (1920x1080). |
+| Fotogramas por segundo | 60 | Cuántos fotogramas tiene el video de la transmisión por segundo: **30** o **60**. |
+| Tasa de bits (kbps) | Automática | Cuántos datos usa el video de la transmisión por segundo. De 2000 a 20000. Vacío usa la tasa de bits de la calidad y de los fotogramas por segundo elegidos: 4000 para 720p a 30, 6000 para 720p a 60, 8000 para 1080p a 30 y 12000 para 1080p a 60. Medido en la máquina del proyecto, 1080p solo se ve mejor que 720p a partir de unos 9000 kbps; por debajo, elige 720p. |
+| Máx. por partida | 3 | Cuántas transmisiones puede tener una partida: la primera y las abiertas después de que YouTube terminó una en medio de la partida. Después de la última, el resto de la partida no se transmite. De 1 a 10. |
 
 **Guardar** guarda la cuenta y estos valores juntos: un texto que no es una cuenta de Steam, o un valor fuera de su rango, se rechaza y no se guarda nada. Ninguno de estos valores está en la [API pública](../public-api.es.md).
 
@@ -191,16 +191,17 @@ Para detener una acción y mantener visible el módulo, usa una [pausa](pauses.e
 | Victoria | 85 | Experiencia por una partida ganada. |
 | Derrotas | −80 | Experiencia por una partida perdida. |
 | Rage quit | −150 | Experiencia por salir de una partida antes del final. Reemplaza todo lo demás de esa partida. |
-| MVP en daño a infectados especiales, por ronda | 8 | Experiencia por cada premio de MVP de SI. |
-| MVP en infectados comunes, por ronda | 6 | Experiencia por cada premio de MVP de CI. |
-| Tank wipe, por ronda | 50 | Experiencia por cada [tank wipe](ranking.es.md#tank-wipes). 0 no da ninguna. |
-| Mínimo de partidas para aparecer en el ranking | 0 | Partidas (victorias más derrotas) que un jugador necesita para aparecer en la lista. |
-| Jugadores en el ranking de la página de inicio | 100 | Cuántos jugadores, como máximo, lista el ranking de la página de inicio y de las temporadas anteriores, hasta 500. |
-| Jugadores mostrados antes de Mostrar más | 50 | Cuántos de ellos aparecen antes de **Mostrar más**. |
-| Partidas por página en Últimas partidas | 50 | De 10 a 200. |
-| Partidas recientes en la página del jugador | 50 | De 10 a 200. |
-| Castigo predeterminado, en puntos | 150 | El valor que ya viene rellenado al castigar a un jugador en [Moderación > Castigos](moderation.es.md#castigos). |
-| Horas sin archivos que separan dos partidas | 6 | Los archivos de un servidor de juego más separados que esto pertenecen a partidas distintas. Vale para las partidas nuevas, o para todas después de **Reprocesar todas las partidas**. |
+| MVP de SI | 8 | Experiencia por cada premio de MVP de SI. |
+| MVP de CI | 6 | Experiencia por cada premio de MVP de CI. |
+| Tank wipe | 50 | Experiencia por cada [tank wipe](ranking.es.md#tank-wipes). 0 no da ninguna. |
+| Mínimo de partidas | 0 | Partidas (victorias más derrotas) que un jugador necesita para aparecer en la lista. |
+| Jugadores en la lista | 100 | Cuántos jugadores, como máximo, lista el ranking de la página de inicio y de las temporadas anteriores, hasta 500. |
+| Visibles al inicio | 50 | Cuántos de ellos aparecen antes de **Mostrar más**. |
+| Partidas para promedios | 20 | Partidas que el jugador necesita en la temporada para aparecer en los destacados medidos por partida del [resultado de una temporada](seasons-and-history.es.md#el-resultado-de-una-temporada), de 1 a 500. 1 incluye a todos. |
+| Partidas por página | 50 | De 10 a 200. |
+| Partidas del jugador | 50 | De 10 a 200. |
+| Castigo predeterminado | 150 | El valor que ya viene rellenado al castigar a un jugador en [Moderación > Castigos](moderation.es.md#castigos). |
+| Horas entre partidas | 6 | Los archivos de un servidor de juego más separados que esto pertenecen a partidas distintas. Vale para las partidas nuevas, o para todas después de **Reprocesar todas las partidas**. |
 | Conservar las partidas jugadas en mapas que no están en la lista de campañas | Activado | Consulta [Partidas > Cómo los archivos se convierten en partidas](matches.es.md#cómo-los-archivos-se-convierten-en-partidas). |
 
 ![La pestaña Puntos del ranking](../images/es/admin-settings-ranking.webp)
@@ -214,7 +215,7 @@ Los puntos se aplican a todas las temporadas de inmediato, incluidas las pasadas
 | Ajuste | Valor predeterminado | Qué hace |
 |---|---|---|
 | Quién puede ver las cuentas relacionadas | Todos | **Todos** muestra el panel [Cuentas relacionadas](players.es.md#cuentas-relacionadas) a cada visitante, como hacía el sitio antiguo. **Solo administradores** lo oculta a los visitantes y a los jugadores que no son administradores, en la página del jugador y en la página de un jugador que no está en el ranking. |
-| Meses para guardar las conexiones de los jugadores | 3 | Las conexiones que no se ven desde hace más tiempo que esto, con sus direcciones IP, se borran todos los días. De 1 a 60. |
+| Meses de conexiones | 3 | Las conexiones que no se ven desde hace más tiempo que esto, con sus direcciones IP, se borran todos los días. De 1 a 60. |
 
 Este ajuste solo afecta al sitio. El plugin `l4d2_gameinfo_sync` sigue anunciando las cuentas relacionadas en el chat del juego mientras `gameinfo_related_accounts_chat` esté en `1`; ponlo en `0` en `cfg/playstats.cfg` para sacarlas también del chat. Los administradores siempre ven las conexiones en [Moderación > Conexiones de jugadores](moderation.es.md#conexiones-de-jugadores).
 
@@ -230,8 +231,8 @@ Las claves del canal de YouTube al que se transmiten las partidas, para el progr
 | Refresh token | El refresh token del canal. Nunca se vuelve a escribir en la página: un campo vacío mantiene el guardado. |
 | Quitar las claves de YouTube guardadas | Borra los tres valores. |
 | Mostrar un botón de YouTube en las partidas que fueron transmitidas | Activado por defecto. El botón abre el video donde empieza la partida, en [Últimas partidas](matches.es.md#la-lista-de-partidas), en la página de la partida y en la página de un jugador. Solo aparece en las transmisiones hechas desde que el sitio guarda la posición del video, y un video eliminado de YouTube deja el botón sin video. |
-| Segundos mostrados antes del comienzo de la partida | Cuánto del video viene antes del comienzo de la partida cuando el botón lo abre. De 0 a 300, 5 por defecto. |
-| Ajuste de la posición, en segundos | Mueve el comienzo de todas las partidas y de todos los [clips](clips.es.md) en el video, también los ya hechos: un número positivo cuando empiezan demasiado pronto, uno negativo cuando empiezan demasiado tarde. De -60 a 60, 0 por defecto. |
+| Segundos antes | Cuánto del video viene antes del comienzo de la partida cuando el botón lo abre. De 0 a 300, 5 por defecto. |
+| Ajuste (s) | Mueve el comienzo de todas las partidas y de todos los [clips](clips.es.md) en el video, también los ya hechos: un número positivo cuando empiezan demasiado pronto, uno negativo cuando empiezan demasiado tarde. De -60 a 60, 0 por defecto. |
 
 El client secret y el refresh token se guardan cifrados, con la [clave de secretos](backups-and-updates.es.md#la-clave-de-secretos). Nunca salen del sitio: cuando el programa tiene que crear, renombrar o terminar una transmisión, se lo pide al sitio, el sitio le pide a Google un acceso que dura cerca de una hora, y solo ese acceso va al programa. El sitio guarda ese acceso en memoria y entrega el mismo hasta cinco minutos antes de que expire, así que a Google se le pregunta cerca de una vez por hora; un acceso solo se entrega con las claves con las que se pidió, así que después de que las claves cambian el sitio le pregunta a Google de nuevo. Cada acceso entregado se escribe en el log del sitio con el servidor y la dirección que lo pidió, nunca con el propio acceso. Los programas de una misma dirección pueden hacer 60 solicitudes por minuto en total, sea cual sea el servidor; por encima de eso el sitio responde `429` con los segundos de espera en `Retry-After`.
 
@@ -293,7 +294,7 @@ El sitio sube un zip de sus datos a un contenedor de Azure Storage cada pocas ho
 | Contenedor | Solo con una cadena de conexión. El contenedor se crea si no existe. |
 | Cada, en horas | De 1 a 168. 8 por defecto. |
 | Copias a conservar | De 1 a 1000. 30 por defecto. Después de cada copia se borran los archivos más antiguos que pasen de este número. |
-| Prefijo del nombre del archivo | El comienzo del nombre de los archivos, `hub-backup` por defecto. Solo se cuentan y se borran los archivos con este prefijo. |
+| Prefijo del archivo | El comienzo del nombre de los archivos, `hub-backup` por defecto. Solo se cuentan y se borran los archivos con este prefijo. |
 
 ![La pestaña Azure Storage](../images/es/admin-backup-storage.webp)
 

@@ -34,4 +34,9 @@ public class FakeRankingService(int count) : IRankingService
     {
         return Task.FromResult(_players);
     }
+
+    public Task<int> CountSeasonMatchesAsync(int seasonId, CancellationToken cancellationToken = default)
+    {
+        return Task.FromResult(0);
+    }
 }

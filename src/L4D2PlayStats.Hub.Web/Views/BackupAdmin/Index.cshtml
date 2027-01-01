@@ -274,17 +274,17 @@ else
                                 <p class="help-block">@L["Only with a connection string. The container is created when it does not exist."]</p>
                             </div>
 
-                            <div class="row">
-                                <div class="col-sm-4 form-group">
+                            <div class="row admin-fields">
+                                <div class="col-xs-6 col-sm-4 form-group">
                                     <label for="IntervalInHours">@L["Every, in hours"] @FieldHelp.Tip(L["Hours between two automatic backups, from 1 to 168, which is one week. 8 by default. A backup that fails is tried again 30 minutes later."])</label>
                                     <input class="form-control" id="IntervalInHours" name="IntervalInHours" type="number" min="@CoreConsts.BackupMinIntervalInHours" max="@CoreConsts.BackupMaxIntervalInHours" value="@settings.IntervalInHours" required>
                                 </div>
-                                <div class="col-sm-4 form-group">
+                                <div class="col-xs-6 col-sm-4 form-group">
                                     <label for="Keep">@L["Backups to keep"] @FieldHelp.Tip(L["How many backup files to keep, from 1 to 1000. 30 by default. After each backup, the oldest files with the same prefix beyond this number are deleted."])</label>
                                     <input class="form-control" id="Keep" name="Keep" type="number" min="@CoreConsts.BackupMinKeep" max="@CoreConsts.BackupMaxKeep" value="@settings.Keep" required>
                                 </div>
-                                <div class="col-sm-4 form-group">
-                                    <label for="Prefix">@L["File name prefix"] @FieldHelp.Tip(L["The start of the file names, hub-backup by default: letters, numbers, dots, hyphens and underscores, up to 60 characters. Only files with this prefix are counted and deleted, so other files in the container are left alone."])</label>
+                                <div class="col-xs-12 col-sm-4 form-group">
+                                    <label for="Prefix">@L["File prefix"] @FieldHelp.Tip(L["The start of the file names, hub-backup by default: letters, numbers, dots, hyphens and underscores, up to 60 characters. Only files with this prefix are counted and deleted, so other files in the container are left alone."])</label>
                                     <input class="form-control admin-mono" id="Prefix" name="Prefix" value="@settings.Prefix" maxlength="@CoreConsts.BackupPrefixMaxLength">
                                 </div>
                             </div>

@@ -73,17 +73,17 @@ Com o módulo **Pedidos de banimento** ligado, um jogador logado tem o botão **
 
 | Configuração | Padrão | O que faz |
 |---|---|---|
-| Segundos antes do comando | 45 | Quanto do que veio antes do comando um clipe novo guarda. |
-| Segundos depois do comando | 15 | Quanto do que veio depois dele um clipe novo guarda. |
-| Máximo de segundos antes, à escolha do autor | 120 | Até onde o autor pode recuar o começo. |
-| Máximo de segundos depois, à escolha do autor | 60 | Até onde o autor pode avançar o fim. |
+| Segundos antes | 45 | Quanto do que veio antes do comando um clipe novo guarda. |
+| Segundos depois | 15 | Quanto do que veio depois dele um clipe novo guarda. |
+| Máximo antes | 120 | Até onde o autor pode recuar o começo. |
+| Máximo depois | 60 | Até onde o autor pode avançar o fim. |
 | Quem pode assistir a um clipe novo | Só o autor | Se um clipe novo espera o autor mostrá-lo a todos. |
-| Segundos entre dois clipes de um jogador | 60 | `0` para não esperar. |
-| Clipes de um jogador em uma partida | 10 | `0` para não ter limite. |
+| Segundos entre clipes | 60 | `0` para não esperar. |
+| Clipes por partida | 10 | `0` para não ter limite. |
 | Espectadores podem fazer clipes | Sim | Se o comando também atende quem só assiste. |
-| Espera extra pelo vídeo, em segundos | 30 | Somada ao atraso da transmissão, pelo tempo que o YouTube leva para liberar o vídeo. |
+| Espera extra (s) | 30 | Somada ao atraso da transmissão, pelo tempo que o YouTube leva para liberar o vídeo. |
 
-Quando os clipes começam cedo ou tarde demais no vídeo, o **Ajuste da posição, em segundos** corrige todos de uma vez. Ele fica em **Configurações > Transmissões**, porque também serve ao botão do YouTube das partidas. Veja [Transmissões](administration.pt.md#transmissões).
+Quando os clipes começam cedo ou tarde demais no vídeo, o **Ajuste (s)** corrige todos de uma vez. Ele fica em **Configurações > Transmissões**, porque também serve ao botão do YouTube das partidas. Veja [Transmissões](administration.pt.md#transmissões).
 
 Os servidores de jogo precisam do plugin `l4d2_clip`. Veja [Conectando um servidor de jogo](../game-server.pt.md#passo-5-carregue-os-plugins-nos-seus-modos-de-partida).
 

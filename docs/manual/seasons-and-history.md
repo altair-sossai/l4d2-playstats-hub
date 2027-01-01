@@ -11,6 +11,7 @@ The ranking is played in seasons. At the start of each season everybody starts a
 - [How seasons work](#how-seasons-work)
 - [The period selector](#the-period-selector)
 - [History](#history)
+- [The result of a season](#the-result-of-a-season)
 - [Years and all time](#years-and-all-time)
 - [Changing the season length](#changing-the-season-length)
 - [What happens at the end of a season](#what-happens-at-the-end-of-a-season)
@@ -44,6 +45,15 @@ Choosing a period changes every number on the page: positions, wins, MVPs and th
 
 The final ranking of a past season, of a year or of all time is in the [players list](players.md#the-players-list): choose the period (a season of the current year, any year or all time; an older season opens from its address) and keep the **Overview**, which shows the wins, losses, games, MVP awards, tank wipes, win rate and rage quits of each player in the order of the ranking. The players list replaced the old History page; its addresses, such as `/history/all-time` or `/history/2025`, open the players list of the same period.
 
+## The result of a season
+
+Every finished season with ranked matches has a page with its result, at an address that does not change and can be shared: `/seasons/` followed by the year and the month in which it started, such as `/seasons/2026-11`. The ranking page links to it, and shows the same result until the first ranked match of a new season. It has:
+
+- the champion, with the numbers of the season; a number among the three best of the season says so, such as **No. 2 of the season**;
+- the second and the third places;
+- the highlights: the three best players in SI MVP, CI MVP, damage to the Tank, tank wipes, skeets, damage to SI, damage as infected (Tank damage is not included) and longest win streak. The damages are averages per game, so that whoever played the most does not lead all of them, and only count players with 20 games or more; the administrator changes this number in [Settings > Ranking points](administration.md#ranking-points). A highlight nobody qualifies for is not shown;
+- the players from No. 4 to No. 10, and a button to the full ranking.
+
 ## Years and all time
 
 The ranking of a year uses every ranked match whose last map was played in that calendar year. All time uses every ranked match ever recorded.
@@ -58,7 +68,7 @@ The length is changed in [Settings > Seasons](administration.md#seasons). The ch
 
 Nothing has to be done by hand. When the clock of the site passes the end of the season:
 
-- the ranking of the new season starts empty, and the first page shows the top 6 of the season that just ended until the first ranked match is played;
+- the ranking of the new season starts empty, and the first page shows the [result](#the-result-of-a-season) of the season that just ended until the first ranked match is played;
 - the punishments of the old season keep counting in its ranking, its year and all time, and the new season starts without them;
 - if the [skin shop](skin-shop.md#refunds-at-the-end-of-a-season) refunds skins at the end of a season, every skin bought before the new season is refunded and the stars return to their owners.
 
