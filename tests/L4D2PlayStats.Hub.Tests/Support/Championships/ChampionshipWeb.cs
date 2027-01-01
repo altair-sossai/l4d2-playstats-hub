@@ -7,18 +7,26 @@ namespace L4D2PlayStats.Hub.Tests.Support.Championships;
 
 public static class ChampionshipWeb
 {
-    public static async Task<HubWebFactory> FactoryAsync()
+    public static Task<HubWebFactory> FactoryAsync()
     {
-        var factory = new HubWebFactory();
+        return SetUpAsync(new HubWebFactory());
+    }
 
-        await factory.CompleteSetupAsync();
-        await factory.SaveAsync(new ModuleSettings { Ranking = true, LiveServer = true, Championships = true });
-
-        return factory;
+    public static Task<HubWebFactory> FixedClockFactoryAsync()
+    {
+        return SetUpAsync(new FixedClockHubWebFactory());
     }
 
     public static Task<Championship> LoadAsync(HubWebFactory factory, int id)
     {
         return factory.RunAsync(async services => (await services.GetRequiredService<IChampionshipLoadService>().LoadAsync(id, false))!);
+    }
+
+    private static async Task<HubWebFactory> SetUpAsync(HubWebFactory factory)
+    {
+        await factory.CompleteSetupAsync();
+        await factory.SaveAsync(new ModuleSettings { Ranking = true, LiveServer = true, Championships = true });
+
+        return factory;
     }
 }

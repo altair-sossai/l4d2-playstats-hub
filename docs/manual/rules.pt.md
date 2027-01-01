@@ -21,6 +21,8 @@ A administração escreve o texto em **Administração > Regras** (`/admin/rules
 
 Com os abandonos de partida ligados, a página começa por essa regra, escrita pelo próprio site com os valores em vigor, e por isso nunca discorda das configurações.
 
+![A página Regras](../images/pt/rules.webp)
+
 ## O que é um abandono
 
 A regra começa quando o primeiro mapa entra em jogo com os dois times completos, e vai até o fim da partida.
@@ -73,7 +75,11 @@ Os jogos de campeonato ficam de fora.
 
 **Abandonos de partida** lista cada abandono. Abra uma linha com o botão do olho para ver os detalhes ou desfazer: o jogador recebe a experiência de volta, o ban é retirado e o abandono deixa de contar.
 
+![Os abandonos de partida na área de administração](../images/pt/admin-abandons.webp)
+
 **Configurações**:
+
+![As configurações dos abandonos de partida](../images/pt/admin-abandons-settings.webp)
 
 | Configuração | Padrão | O que faz |
 |---|---|---|

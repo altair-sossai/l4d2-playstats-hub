@@ -386,7 +386,7 @@ Code rules: comments only for the why the code does not show, constants as `#def
 
 ## Tested on a game server
 
-The plugins run on the game server of [l4d2.com.br](https://l4d2.com.br/), a Linux server based on L4D2 Competitive Rework, since 19 November 2026, and `l4d2_bans` since 28 November 2026. `l4d2_championship_access` 1.0.0 has run there since 11 December 2026. `l4d2_shared_queue` 1.0.0 has run there since 8 December 2026. `l4d2_shared_queue` 1.1.0 and `l4d2_championship_access` 1.1.1 were tried on 14 December 2026 on a local Windows game server with ZoneMod, with bots in the place of most players, and have not been through a real championship game yet. The build is checked on Windows and Linux, and the plugins compile without warnings. Not tried yet: the other plugins on a Windows game server, and a server without L4D2 Competitive Rework. The exact wording of SourceMod's own messages may change with its version, so this guide describes them instead of quoting them.
+The plugins run on the game servers of [l4d2.com.br](https://l4d2.com.br/), Linux servers based on L4D2 Competitive Rework. Some of them were also tried on a local Windows game server with ZoneMod, with bots in the place of most players. The build is checked on Windows and Linux, and the plugins compile without warnings. Not tried yet: a server without L4D2 Competitive Rework. The exact wording of SourceMod's own messages may change with its version, so this guide describes them instead of quoting them.
 
 ## License
 

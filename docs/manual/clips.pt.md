@@ -40,11 +40,15 @@ Em **Seu clipe**, só o autor muda:
 
 Abaixo do vídeo, **O momento** mostra a partida e os jogadores de cada time, e **Na câmera** quem a transmissão estava mostrando, e por quanto tempo. **Chat e eventos** mostra o que foi escrito e o que aconteceu naqueles segundos.
 
+![Seu clipe, o momento e o chat na página de um clipe](../images/pt/clip.webp)
+
 ## Onde os clipes aparecem
 
 - **Mais > Clipes** (`/clips`): os clipes mostrados a todos, os mais novos primeiro, com uma busca por jogador, SteamID, mapa e descrição.
 - **A página do jogador**: uma aba **Clipes** com os clipes que o jogador mostra a todos.
 - **Meus clipes** (`/clips/mine`), no menu de configurações (a engrenagem): todos os seus, também os que só você vê.
+
+![A lista pública de clipes](../images/pt/clips.webp)
 
 Um clipe que só o autor pode assistir não abre para mais ninguém além dos administradores, a não ser que um [pedido de banimento](ban-requests.pt.md) o mostre.
 
@@ -62,6 +66,8 @@ Com o módulo **Pedidos de banimento** ligado, um jogador logado tem o botão **
 **Administração > Clipes** (`/admin/clips`) tem duas abas.
 
 **Clipes** lista todos os clipes, também os que só os autores veem. Abra uma linha com o botão do olho para ver os detalhes, abrir o clipe ou removê-lo. O motivo da remoção é opcional, e o jogador o vê na notificação.
+
+![Os clipes na área de administração](../images/pt/admin-clips.webp)
 
 **Configurações**:
 

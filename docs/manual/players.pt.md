@@ -113,6 +113,8 @@ Os jogos disputados em cada campanha no período, da mais jogada para a menos jo
 
 ## Aba Clipes
 
+![A aba de clipes](../images/pt/player-clips.webp)
+
 Os [clipes](clips.pt.md) que o jogador mostra para todos, dos mais recentes para os mais antigos. Só aparece quando o módulo de clipes está ligado e o jogador tem um clipe assim; na sua própria página ela está sempre lá.
 
 ## Aba Skins

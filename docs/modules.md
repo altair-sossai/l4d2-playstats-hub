@@ -278,6 +278,8 @@ The games are normal matches of the server: they count for the ranking like any 
 | Needs | The [Live server](#live-server) module, the `l4d2_clip` plugin and [l4d2-match-stream](https://github.com/altair-sossai/l4d2-match-stream), the program that broadcasts the matches of the server. |
 | Manual | [Clips](manual/clips.md) |
 
+![The public list of clips](images/en/clips.webp)
+
 - **Players** write `!clip` in the game. In **My clips** they adjust the start and the end, write a description and choose whether everyone can watch.
 - **Visitors** see the clips shown to everyone in **More > Clips** and on the page of each player.
 - **Administrators** see every clip, remove the improper ones and choose the length, the limits and who can use the command in **Administration > Clips**.
@@ -295,6 +297,8 @@ The games are normal matches of the server: they count for the ranking like any 
 - **Players** have some minutes to come back, ask for a substitute with `!sub` and vote to end the match with `!endmatch`.
 - **Administrators** choose the times and the punishments, see each abandon and undo a wrong one in **Administration > Match abandons**.
 
+![The match abandons in the administration area](images/en/admin-abandons.webp)
+
 ## Rules
 
 | | |
@@ -303,6 +307,8 @@ The games are normal matches of the server: they count for the ranking like any 
 | Default | Off |
 | Needs | Nothing. |
 | Manual | [Rules and match abandons](manual/rules.md) |
+
+![The Rules page](images/en/rules.webp)
 
 - **Administrators** write the text in each language in **Administration > Rules**.
 - **Visitors** read it in their language. With the match abandons on, the page also explains them, with the values in force.

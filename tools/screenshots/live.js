@@ -102,4 +102,4 @@ async function dequeueCommands(base, token) {
     await call(base, token, 'GET', '/api/game-info/server-command/dequeue');
 }
 
-module.exports = { heartbeat, feed, dequeueCommands };
+module.exports = { call, heartbeat, feed, dequeueCommands };

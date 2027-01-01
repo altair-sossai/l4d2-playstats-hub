@@ -113,6 +113,8 @@ Los juegos jugados en cada campaña en el período, de la más jugada a la menos
 
 ## Pestaña Clips
 
+![La pestaña de clips](../images/es/player-clips.webp)
+
 Los [clips](clips.es.md) que el jugador muestra a todos, del más reciente al más antiguo. Se muestra solo cuando el módulo de clips está activado y el jugador tiene un clip así; en tu propia página siempre está.
 
 ## Pestaña Skins

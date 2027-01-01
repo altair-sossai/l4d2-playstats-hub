@@ -137,6 +137,7 @@
                                 {
                                     <div class="col-sm-6 form-group">
                                         <label for="series-@field-@series.Id">@L["Veto of {0}", team]</label>
+                                        <input type="hidden" name="@(field)Shown" value="@current">
                                         <select class="form-control" id="series-@field-@series.Id" name="@field">
                                             <option value="">—</option>
                                             @foreach (var campaign in campaigns)

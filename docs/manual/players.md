@@ -113,6 +113,8 @@ The games played in each campaign in the period, from the most played, with wins
 
 ## Clips tab
 
+![The clips tab](../images/en/player-clips.webp)
+
 The [clips](clips.md) the player shows to everyone, the newest first. Shown only when the clips module is on and the player has such a clip; on your own page it is always there.
 
 ## Skins tab
