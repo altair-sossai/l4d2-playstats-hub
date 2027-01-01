@@ -15,6 +15,7 @@ Cada jugador que jugó en tus servidores de juego tiene una página con sus resu
 - [Pestaña General](#pestaña-general)
 - [Datos de Steam](#datos-de-steam)
 - [Pestaña Campañas](#pestaña-campañas)
+- [Pestaña Clips](#pestaña-clips)
 - [Pestaña Skins](#pestaña-skins)
 - [Pestaña Relaciones](#pestaña-relaciones)
 - [Pestañas de votos de la comunidad](#pestañas-de-votos-de-la-comunidad)
@@ -36,7 +37,7 @@ La lista tiene los mismos jugadores que el ranking del período, todos y no solo
 
 ## La página del jugador
 
-Haz clic en un jugador en cualquier parte del sitio para abrir su página: el ranking, las partidas, el servidor en vivo, el ranking de la comunidad y las páginas de administración llevan todos a ella, nunca directo a Steam. Tiene un selector de período, un botón **Comparar...** y hasta seis pestañas.
+Haz clic en un jugador en cualquier parte del sitio para abrir su página: el ranking, las partidas, el servidor en vivo, el ranking de la comunidad y las páginas de administración llevan todos a ella, nunca directo a Steam. Tiene un selector de período, un botón **Comparar...** y hasta ocho pestañas.
 
 Cuando el módulo del ranking de la comunidad está activado, un cuadro debajo del avatar muestra la posición del jugador en el [ranking de la comunidad](community-ranking.es.md) y la puntuación, o **Todavía fuera del ranking de la comunidad** con el número de comparaciones. No cambia con el período, porque el ranking de la comunidad no se reinicia con la temporada. Cuando se comparan dos jugadores, cada uno tiene su cuadro.
 
@@ -109,6 +110,10 @@ Cada 10 minutos el sitio lee hasta 100 jugadores: primero los que nunca se leyer
 ![La pestaña de campañas](../images/es/player-campaigns.webp)
 
 Los juegos jugados en cada campaña en el período, de la más jugada a la menos, con victorias, empates, derrotas y rage quits. Aquí los empates cuentan como juegos, y un rage quit cuenta como derrota.
+
+## Pestaña Clips
+
+Los [clips](clips.es.md) que el jugador muestra a todos, del más reciente al más antiguo. Se muestra solo cuando el módulo de clips está activado y el jugador tiene un clip así; en tu propia página siempre está.
 
 ## Pestaña Skins
 

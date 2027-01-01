@@ -202,22 +202,22 @@ public class ClipService(
 
     public Task<Page<Clip>> PageAsync(PlayerSearch search, int page, int size, CancellationToken cancellationToken = default)
     {
-        return NewestAsync(Matching(Complete(), search), page, size, cancellationToken);
+        return NewestAsync(Matching(Listed(), search), page, size, cancellationToken);
     }
 
     public Task<Page<Clip>> PublishedPageAsync(PlayerSearch search, int page, int size, CancellationToken cancellationToken = default)
     {
-        return NewestAsync(Matching(Published(Complete()), search), page, size, cancellationToken);
+        return NewestAsync(Matching(Published(Listed()), search), page, size, cancellationToken);
     }
 
     public Task<Page<Clip>> OfPlayerAsync(long communityId, int page, int size, CancellationToken cancellationToken = default)
     {
-        return NewestAsync(Complete().Where(clip => clip.CommunityId == communityId), page, size, cancellationToken);
+        return NewestAsync(Listed().Where(clip => clip.CommunityId == communityId), page, size, cancellationToken);
     }
 
     public Task<Page<Clip>> PublishedOfPlayerAsync(long communityId, int page, int size, CancellationToken cancellationToken = default)
     {
-        return NewestAsync(Published(Complete()).Where(clip => clip.CommunityId == communityId), page, size, cancellationToken);
+        return NewestAsync(Published(Listed()).Where(clip => clip.CommunityId == communityId), page, size, cancellationToken);
     }
 
     public Task<Page<Clip>> OfAccusedAsync(long requesterId, long accusedId, int page, int size, CancellationToken cancellationToken = default)
@@ -305,7 +305,7 @@ public class ClipService(
 
     private IQueryable<Clip> OfAccused(long requesterId, long accusedId)
     {
-        return Complete().Where(clip => clip.Prepared && (clip.PublishedAtUtc != null || clip.CommunityId == requesterId) && clip.Players.Any(player => player.CommunityId == accusedId));
+        return Listed().Where(clip => clip.Prepared && (clip.PublishedAtUtc != null || clip.CommunityId == requesterId) && clip.Players.Any(player => player.CommunityId == accusedId));
     }
 
     private IQueryable<Clip> Complete()
@@ -316,6 +316,14 @@ public class ClipService(
             .Include(clip => clip.Broadcast)
             .ThenInclude(broadcast => broadcast.Marks)
             .Include(clip => clip.Players);
+    }
+
+    // A list shows neither the cut of the video nor who was playing, so it leaves the marks and the players in the database.
+    private IQueryable<Clip> Listed()
+    {
+        return dbContext.Clips
+            .AsNoTracking()
+            .Include(clip => clip.Broadcast);
     }
 
     // A clip made during a match would tell the visitors what the site still holds back, so it waits until it is prepared.

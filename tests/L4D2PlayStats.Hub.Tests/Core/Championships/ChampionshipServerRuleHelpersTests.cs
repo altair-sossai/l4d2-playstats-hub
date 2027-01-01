@@ -28,9 +28,9 @@ public class ChampionshipServerRuleHelpersTests
         Assert.IsFalse(ChampionshipFinales.Plays(championship, new ChampionshipSeries()));
         Assert.IsTrue(ChampionshipFinales.Plays(championship, new ChampionshipSeries { PlayFinale = true }));
         Assert.IsFalse(ChampionshipFinales.Plays(new Championship(), new ChampionshipSeries { PlayFinale = false }));
-
-        foreach (var finale in Enum.GetValues<ChampionshipFinale>())
-            Assert.AreEqual(finale, ChampionshipFinales.Of(ChampionshipFinales.Value(finale)));
+        Assert.IsNull(ChampionshipFinales.Value(ChampionshipFinale.Championship));
+        Assert.AreEqual(true, ChampionshipFinales.Value(ChampionshipFinale.With));
+        Assert.AreEqual(false, ChampionshipFinales.Value(ChampionshipFinale.Without));
     }
 
     [TestMethod]

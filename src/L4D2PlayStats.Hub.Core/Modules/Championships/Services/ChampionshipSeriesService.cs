@@ -6,6 +6,8 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Pauses.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services;
@@ -13,6 +15,7 @@ namespace L4D2PlayStats.Hub.Core.Modules.Championships.Services;
 public class ChampionshipSeriesService(
     HubDbContext dbContext,
     IClock clock,
+    IActionPauseService pauseService,
     IChampionshipLoadService loader,
     IChampionshipProgressService progress,
     IChampionshipLogService log,
@@ -281,6 +284,11 @@ public class ChampionshipSeriesService(
     public async Task SetVetoAsync(int seriesId, bool teamA, int? campaignId, long? by, CancellationToken cancellationToken = default)
     {
         var (championship, stage, series) = await loader.SeriesAsync(seriesId, cancellationToken);
+        var current = teamA ? series.TeamAVetoCampaignId : series.TeamBVetoCampaignId;
+
+        // The window of the series sends both vetoes on every save: a veto that stays the same keeps who made it.
+        if (campaignId == current)
+            return;
 
         if (campaignId != null && series.Games.Any(game => game.CampaignId == campaignId))
             throw new ChampionshipException("This campaign is already chosen for a game of the series.");
@@ -434,6 +442,10 @@ public class ChampionshipSeriesService(
 
     public async Task<int> DrawLateChoicesAsync(CancellationToken cancellationToken = default)
     {
+        // In read-only mode the captains cannot act, so the site does not choose in their place either.
+        if (await pauseService.IsPausedAsync(SiteAction.ChampionshipCaptains, cancellationToken))
+            return 0;
+
         var now = clock.UtcNow;
         var until = now.AddHours(AppConsts.ChampionshipMaxPickHoursBefore);
         var candidates = await dbContext.ChampionshipSeries.AsNoTracking()
@@ -441,12 +453,13 @@ public class ChampionshipSeriesService(
             .Join(dbContext.ChampionshipStages, series => series.StageId, stage => stage.Id, (series, stage) => new { Series = series, stage.ChampionshipId, stage.Veto, stage.CampaignRule })
             .Where(item => item.Veto && (item.Series.TeamAVetoCampaignId == null || item.Series.TeamBVetoCampaignId == null)
                            || item.CampaignRule == ChampionshipCampaignRule.Picks && dbContext.ChampionshipGames.Any(game => game.SeriesId == item.Series.Id && game.CampaignId == null && game.Status == ChampionshipGameStatus.Pending))
-            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Series.Id, item.Series.ScheduledAtUtc, championship.Status, championship.PickDeadlines, championship.CaptainsPaused, championship.VetoHoursBefore, championship.PickHoursBefore })
+            .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.Series.Id, item.Series.ScheduledAtUtc, VetoMissing = item.Veto && (item.Series.TeamAVetoCampaignId == null || item.Series.TeamBVetoCampaignId == null), championship.Status, championship.PickDeadlines, championship.CaptainsPaused, championship.VetoHoursBefore, championship.PickHoursBefore })
             .Where(item => item.Status == ChampionshipStatus.Running && item.PickDeadlines && !item.CaptainsPaused)
             .ToListAsync(cancellationToken);
 
+        // With both vetoes made, only the limit of the campaigns is left: the series is not loaded before it.
         var seriesIds = candidates
-            .Where(item => item.ScheduledAtUtc!.Value.AddHours(-Math.Max(item.VetoHoursBefore, item.PickHoursBefore)) <= now)
+            .Where(item => item.ScheduledAtUtc!.Value.AddHours(-(item.VetoMissing ? Math.Max(item.VetoHoursBefore, item.PickHoursBefore) : item.PickHoursBefore)) <= now)
             .Select(item => item.Id)
             .ToList();
 
@@ -464,6 +477,7 @@ public class ChampionshipSeriesService(
 
             var campaigns = await loader.CampaignsAsync(cancellationToken);
             var title = Title(championship, stage, series);
+            var draws = 0;
 
             if (ChampionshipPickDeadlines.VetoDue(championship, stage, series, now))
                 foreach (var teamA in new[] { true, false }.Where(teamA => ChampionshipPickDeadlines.VetoMissing(series, teamA)))
@@ -475,6 +489,7 @@ public class ChampionshipSeriesService(
 
                     log.Add(championship.Id, null, "The time to veto ran out and the site drew the veto of {0} in {1}", TeamName(championship, teamId), title);
                     notify.VetoDrawn(championship, series, teamId);
+                    draws++;
                 }
 
             var vetoesDone = !stage.Veto || series.TeamAVetoCampaignId != null && series.TeamBVetoCampaignId != null;
@@ -487,12 +502,17 @@ public class ChampionshipSeriesService(
 
                     log.Add(championship.Id, null, "The time to choose ran out and the site drew the campaign of game {0} for {1} in {2}", game.Number, TeamName(championship, game.PickedByTeamId), title);
                     notify.PickDrawn(championship, series, game);
+                    draws++;
                 }
 
-            await ApplyAsync(championship, series, cancellationToken);
-            await dbContext.SaveChangesAsync(cancellationToken);
+            if (draws > 0)
+            {
+                await ApplyAsync(championship, series, cancellationToken);
+                await dbContext.SaveChangesAsync(cancellationToken);
+                changed++;
+            }
+
             dbContext.ChangeTracker.Clear();
-            changed++;
         }
 
         return changed;

@@ -18,6 +18,10 @@ Esta página cobre a visão geral, os servidores de jogo, os módulos, as config
 | Banimentos | [Banimentos > Para administradores](bans.pt.md#para-administradores) |
 | Pedidos de banimento | [Pedidos de banimento > Para administradores](ban-requests.pt.md#para-administradores) |
 | Punições | [Moderação > Punições](moderation.pt.md#punições) |
+| Abandonos de partida | [Regras e abandonos de partida > Para administradores](rules.pt.md#para-administradores) |
+| Regras | [Regras e abandonos de partida > A página Regras](rules.pt.md#a-página-regras) |
+| Clipes | [Clipes > Para administradores](clips.pt.md#para-administradores) |
+| Canais de live | [Canais de live > Analisando os pedidos](streaming-channels.pt.md#analisando-os-pedidos) |
 
 Um item cujo módulo está desligado não aparece no menu.
 
@@ -133,6 +137,7 @@ O núcleo está sempre ligado: cadastro de servidores de jogo, envio de estatís
 | Comandos remotos | Comandos enviados pelos administradores do site para um servidor de jogo. | Servidor ao vivo | Desligado | Sem a página **Comandos remotos** e sem terminal na página ao vivo. |
 | Loja de skins de armas | Estrelas, compras, presentes e skins equipadas. | Ranking | Desligado | Sem o item **Skins** no menu, sem estrelas na barra do menu, sem a aba Skins na página do jogador. O servidor de jogo não recebe skins. |
 | Ranking da comunidade | Votação em duplas e o ranking dela. | | Desligado | Sem o item **Comunidade** no menu. |
+| Canais de live | Os [canais](streaming-channels.pt.md) onde os jogadores fazem live, aprovados pela administração e mostrados enquanto eles jogam. | | Desligado | Sem a página **Meus canais** e sem a página **Canais de live** na administração. Os canais não aparecem nas páginas dos jogadores nem na página ao vivo. |
 | Fila compartilhada | Uma só fila de jogadores para todos os servidores de jogo, guardada pelo site para o plugin `l4d2_shared_queue`. | | Desligado | O site não responde ao plugin, e cada servidor de jogo mantém uma fila própria. |
 | Clipes | [Clipes](clips.pt.md) das transmissões ao vivo, feitos pelos jogadores com `!clip`. | Servidor ao vivo | Desligado | Sem os itens **Clipes** e **Meus clipes** nos menus, sem a aba Clipes na página do jogador, e o comando responde que os clipes não estão disponíveis. |
 | Abandonos de partida | Tira experiência e bane [quem deixa uma partida](rules.pt.md) e não volta. | Ranking, Bans | Desligado | Os servidores de jogo deixam de observar quem sai. As punições já dadas continuam. |

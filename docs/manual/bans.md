@@ -65,7 +65,7 @@ A player has one active ban for each of them, so a week without chat and a perma
 
 | Tab | What it shows |
 |---|---|
-| Active | The bans in force, with the player, what it blocks, the reason and the end. **Details** opens a window with everything about the ban: the day, who banned (an administrator, **Server** for a ban given from the console or by a plugin, **Vote**, or **Imported**, with the command and the server below) and the **Attempts** of the player to join after the ban. |
+| Active | The bans in force, with the player, what it blocks, the reason and the end. **Details** opens a window with everything about the ban: the day, who banned (an administrator, **Server** for a ban given from the console or by a plugin, **Vote**, **Automatic rule** for a [match abandon](rules.md), or **Imported**, with the command and the server below) and the **Attempts** of the player to join after the ban. |
 | Ended | The bans that expired or were lifted. **Details** says who lifted them and why. Nothing is deleted: this is the history. |
 | Alerts | Accounts that share an IP address with a banned account and were not banned. **Details** has the buttons to ban or ignore. See [Related accounts and alerts](#related-accounts-and-alerts). |
 
@@ -95,6 +95,8 @@ The `l4d2_bans` plugin does not add commands. It listens to the bans of SourceMo
 | A ban vote (`sm_voteban`) | A ban shown as **Vote**. |
 | A plugin that bans, such as `l4d2_mix` when a player abandons the mix | A ban shown as **Server**, with the command of the plugin. It is a normal ban, listed like the others. |
 | `sm_unban <steamid>` | Lifts the access to the servers. What else the ban blocks stays blocked. |
+
+A ban given for a [match abandon](rules.md) is shown as **Automatic rule**. Lifting it here leaves the abandon counted and the experience taken: to give the experience back and lift the ban together, undo the abandon in **Administration > Match abandons**.
 
 Banning a player who is already banned from the servers replaces the end and the reason of that ban. When the ban also blocks other things, they go on in a ban of their own, with the reason and the end they had. Only bans by Steam ID are kept; a ban by IP address (`sm_banip`) is applied by the server but does not reach the site.
 

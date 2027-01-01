@@ -10,10 +10,11 @@
     };
     var cases = new[]
     {
-        (Case: L["You left, went to the spectators or were moved there for being away, and came back within {0} minutes", settings.MinutesToReturn].Value, Result: L["Nothing happens"].Value, Punished: false),
+        (Case: L["You left, went to the spectators or were moved there for being away or for your own lerp, rates or third person, and came back within {0} minutes", settings.MinutesToReturn].Value, Result: L["Nothing happens"].Value, Punished: false),
         (Case: L["You did not come back in {0} minutes", settings.MinutesToReturn].Value, Result: L["Abandon"].Value, Punished: true),
         (Case: L["The game, the internet or the power failed: you have {0} minutes to come back", settings.MinutesToReturnAfterConnectionLoss].Value, Result: L["Abandon only after that"].Value, Punished: true),
-        (Case: L["You asked for a substitute with !sub and someone took your place"].Value, Result: L["No ban. The rage quit still costs {0} XP", rageQuit].Value, Punished: false),
+        (Case: L["Someone took your place while you were out, with or without !sub"].Value, Result: L["No ban. The rage quit still costs {0} XP", rageQuit].Value, Punished: false),
+        (Case: L["You took a place in a match in progress"].Value, Result: L["The match counts on you from then on"].Value, Punished: true),
         (Case: L["You left a match that was already missing someone who did not come back"].Value, Result: L["No ban. The rage quit still costs {0} XP", rageQuit].Value, Punished: false),
         (Case: L["You were kicked, or the server went down or was full when you tried to come back"].Value, Result: L["Nothing happens"].Value, Punished: false),
         (Case: L["The map before the finale ended, in a campaign with five maps or more, and the finale has not started"].Value, Result: L["Everyone is free to leave"].Value, Punished: false),

@@ -68,6 +68,9 @@ El texto de cada notificación se muestra en el idioma que eligió el jugador, y
 | Se define o se quita un nombre forzado | Ese jugador. |
 | Un jugador pide un nuevo nombre, o cancela la solicitud | Los administradores. |
 | Se aprueba o se rechaza una solicitud de un nuevo nombre | El jugador que la pidió. |
+| Un jugador pide añadir, cambiar, ocultar o borrar un [canal de streaming](streaming-channels.es.md) | Los administradores. |
+| Se aprueba o se rechaza una solicitud sobre un canal de streaming, o la administración quita un canal | El jugador del canal. |
+| El video de un [clip](clips.es.md) está listo, o la administración quita un clip | El autor del clip. |
 | Se regala o se reembolsa una skin | Ese jugador. |
 | Empieza una nueva temporada | Todos. La primera temporada, creada al configurar el sitio, no envía este aviso. |
 | La copia de seguridad automática falla, o falla su verificación | Los administradores. Una copia iniciada a mano muestra su resultado en la pantalla. |

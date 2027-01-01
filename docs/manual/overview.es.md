@@ -31,16 +31,18 @@ El menú de arriba de cada página lleva a las funciones. Una función que el ad
 | Servidor | La partida en curso en tus servidores de juego. | [Servidor en vivo](live-server.es.md) |
 | Skins | La tienda de skins de armas. | [Tienda de skins de armas](skin-shop.es.md) |
 | Anti-Cheat | La página que ofrece el programa Anti-Cheat y le dice a un jugador que inició sesión si debe usarlo. | [Anti-Cheat](anti-cheat.es.md) |
+| Reglas | Las reglas de los servidores y qué pasa con quien deja una partida. | [Reglas y abandonos de partida](rules.es.md) |
 | Más > Jugadores | Todos los jugadores del período, con una vista general o los totales de cualquier estadística, para cualquier temporada, año o todo el tiempo. | [Jugadores](players.es.md) |
 | Más > Patentes | Los niveles de patente. | [Patentes](patents.es.md) |
 | Más > Baneos | Los jugadores baneados de los servidores de juego ahora. | [Baneos](bans.es.md) |
+| Más > Clips | Los momentos de las transmisiones que los jugadores guardaron con `!clip`. | [Clips](clips.es.md) |
 | Más > Comandos | Todos los comandos de los servidores de juego, con ejemplos. | [Comandos del servidor de juego](commands.es.md) |
 | Admin | El área de administración, solo para administradores. | [Administración](administration.es.md) |
 | Estrellas | Cuántas estrellas puede gastar en la tienda el jugador que inició sesión. | [Tienda de skins de armas](skin-shop.es.md) |
 | Campana | Lo que ocurrió que le concierne al jugador que inició sesión, con las no leídas contadas. | [Notificaciones](notifications.es.md) |
 | Torre | El área del capitán, para el capitán o vicecapitán de un campeonato. | [Campeonatos > El área del capitán](championships.es.md#el-área-del-capitán) |
 | Avatar | La página del jugador que inició sesión. | [Jugadores](players.es.md) |
-| Configuración (engranaje) | Tema, idioma, iniciar y cerrar sesión. | [Idiomas, temas y teléfonos](languages-and-themes.es.md) |
+| Configuración (engranaje) | Tema, idioma, iniciar y cerrar sesión y, para un jugador que inició sesión, **Mi nombre**, **Mis clips** y **Mis canales**. | [Idiomas, temas y teléfonos](languages-and-themes.es.md), [Moderación > Nombres forzados](moderation.es.md#nombres-forzados), [Clips](clips.es.md), [Canales de streaming](streaming-channels.es.md) |
 
 El inicio de sesión se hace con Steam. Los visitantes no necesitan iniciar sesión para ver el ranking, las partidas o el servidor en vivo. Hay que iniciar sesión para comprar skins, votar en el ranking de la comunidad, usar el chat del sitio, pedir participar en un campeonato y liderar un equipo, recibir notificaciones y administrar el sitio.
 
@@ -87,10 +89,10 @@ El servidor de juego siempre llama al sitio. El sitio nunca se conecta al servid
 
 | Quién | Puede |
 |---|---|
-| Cualquier visitante | Ver el ranking, las partidas, los jugadores, las patentes, el servidor en vivo, el ranking de la comunidad, el catálogo de la tienda, los campeonatos, los baneos, la página de comandos y la página del Anti-Cheat. |
-| Un jugador que inició sesión | Todo lo anterior, y además: comprar y equipar skins, votar en el ranking de la comunidad (después de suficientes partidas), escribir en el chat del sitio, pedir participar en un campeonato y leer las notificaciones. |
+| Cualquier visitante | Ver el ranking, las partidas, los jugadores, las patentes, el servidor en vivo, el ranking de la comunidad, el catálogo de la tienda, los campeonatos, los baneos, los clips abiertos a todos, las reglas, la página de comandos y la página del Anti-Cheat. |
+| Un jugador que inició sesión | Todo lo anterior, y además: comprar y equipar skins, votar en el ranking de la comunidad (después de suficientes partidas), escribir en el chat del sitio, pedir participar en un campeonato, pedir el baneo de un jugador, guardar y gestionar sus clips, añadir sus canales de streaming, pedir un nombre nuevo y leer las notificaciones. |
 | Un capitán o vicecapitán | Todo lo anterior, y además el área del capitán: el draft, el nombre, el tag y la bandera del equipo, las fechas, los vetos y las campañas. |
-| Un administrador del sitio | Todo lo anterior, y además: el área de administración, los castigos, editar el marcador de un mapa, cambiar un jugador en una partida, regalar skins, los reembolsos, los campeonatos, los baneos, los baneos del chat, los nombres forzados y los comandos remotos. |
+| Un administrador del sitio | Todo lo anterior, y además: el área de administración, los castigos, editar el marcador de un mapa, cambiar un jugador en una partida, regalar skins, los reembolsos, los campeonatos, los baneos, las solicitudes de baneo, los baneos del chat, los nombres forzados, los canales de streaming, los clips, los abandonos de partida, las reglas y los comandos remotos. |
 | Un administrador de los servidores de juego | Lo que puede un jugador que inició sesión, y además las flags de SourceMod y la inmunidad elegidas en el sitio, en todos los servidores de juego, mediante el plugin `l4d2_admins` y el módulo [Administradores de los servidores](administration.es.md#administradores-de-los-servidores-de-juego). Sin acceso al área de administración. Una cuenta puede ser administradora de ambos. |
 
 El primer administrador es la cuenta de Steam que termina la [configuración inicial](first-run.es.md). Los demás administradores se agregan en [Administración > Administradores](administration.es.md#administradores).

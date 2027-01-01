@@ -37,9 +37,12 @@ Este repositório reúne a lógica para que qualquer dono de servidor possa roda
 - **Campeonatos.** Participantes que pedem para jogar, equipes formadas por draft, roleta ou potes, fases de pontos corridos e mata-mata, uma área do capitão para datas, vetos e campanhas, e resultados ligados às partidas do servidor.
 - **Banimentos.** Os banimentos de todos os servidores de jogo em uma lista pública, com os dados no jogo chegando sozinhos e alertas de contas relacionadas.
 - **Anti-Cheat.** A página que oferece o Anti-Cheat e quem precisa usá-lo nos servidores de jogo.
+- **Transmissões e clipes.** Enquanto o [l4d2-match-stream](https://github.com/altair-sossai/l4d2-match-stream) transmite uma partida no YouTube, a página do servidor mostra o vídeo, e `!clip` no jogo guarda um momento dela com a partida, o chat e os eventos.
+- **Regras e abandonos de partida.** Uma página pública com as regras dos servidores, e uma regra que tira experiência e bane quem deixa uma partida e não volta.
+- **Canais de live.** Os jogadores mostram os canais onde fazem live, depois que a administração aprova cada um.
 - **Notificações.** Um sino avisa cada jogador do que diz respeito a ele: campeonatos, séries, punições, banimentos, presentes.
 - **Dentro do jogo.** O `!ranking` abre o ranking no navegador do próprio jogo, e `!comandos` / `!commands` abrem os comandos do servidor.
-- **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos, os pedidos de banimento, os administradores dos servidores, a fila compartilhada e o Anti-Cheat. Veja [Módulos](#módulos).
+- **Módulos.** O administrador liga ou desliga o ranking, o servidor ao vivo, o chat do site, os comandos remotos, a loja de skins, o ranking da comunidade, os campeonatos, os banimentos, os pedidos de banimento, os administradores dos servidores, os clipes, os abandonos de partida, as regras, os canais de live, a fila compartilhada e o Anti-Cheat. Veja [Módulos](#módulos).
 - **Configuração guiada.** Um assistente de primeira configuração e uma página de status que mostra se cada servidor de jogo está conectado e o que está faltando.
 - **API pública.** O ranking, os jogadores, as partidas, os campeonatos, os servidores ao vivo e mais em JSON, somente leitura e sem chave, com uma referência interativa em `/api/docs`. Veja o [guia da API pública](docs/public-api.pt.md).
 - **Três idiomas.** Inglês, português e espanhol.
@@ -61,6 +64,10 @@ Cada recurso abaixo é um módulo que o administrador liga ou desliga. O [guia d
 | [Banimentos](docs/modules.pt.md#banimentos) | Os jogadores banidos dos servidores de jogo. | Desligado |
 | [Pedidos de banimento](docs/modules.pt.md#pedidos-de-banimento) | Os jogadores pedem um banimento, e a comunidade vota. | Desligado |
 | [Administradores dos servidores](docs/modules.pt.md#administradores-dos-servidores) | Os administradores dos servidores de jogo, com as flags do SourceMod e a imunidade. | Desligado |
+| [Clipes](docs/modules.pt.md#clipes) | Momentos das transmissões ao vivo, marcados pelos jogadores com `!clip`. | Desligado |
+| [Abandonos de partida](docs/modules.pt.md#abandonos-de-partida) | Pune, por regra, quem deixa uma partida e não volta. | Desligado |
+| [Regras](docs/modules.pt.md#regras) | Uma página pública com as regras dos servidores. | Desligado |
+| [Canais de live](docs/modules.pt.md#canais-de-live) | Os canais onde os jogadores fazem live, mostrados enquanto eles jogam. | Desligado |
 | [Fila compartilhada](docs/modules.pt.md#fila-compartilhada) | Uma só fila de jogadores para todos os servidores de jogo. | Desligado |
 | [Anti-Cheat](docs/modules.pt.md#anti-cheat) | A página do Anti-Cheat e quem precisa usá-lo. | Desligado |
 

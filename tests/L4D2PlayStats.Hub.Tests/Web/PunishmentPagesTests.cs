@@ -90,7 +90,7 @@ public class PunishmentPagesTests
         using var factory = await CreateAsync();
         using var administrator = factory.Client(HubWebFactory.Administrator);
 
-        var future = await PostAsync(administrator, "save", new Dictionary<string, string> { ["communityId"] = StatisticsBuilder.PlayerA1.ToString(), ["points"] = "30", ["reason"] = Reason, ["appliesAt"] = DateTime.UtcNow.AddDays(2).ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture) });
+        var future = await PostAsync(administrator, "save", new Dictionary<string, string> { ["communityId"] = StatisticsBuilder.PlayerA1.ToString(), ["points"] = "30", ["reason"] = Reason, ["appliesAt"] = FixedClockHubWebFactory.Now.AddDays(2).ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture) });
         var noReason = await PostAsync(administrator, "save", new Dictionary<string, string> { ["communityId"] = StatisticsBuilder.PlayerA1.ToString(), ["points"] = "30", ["reason"] = " ", ["appliesAt"] = Yesterday() });
         var unknownMatch = await PostAsync(administrator, "save", new Dictionary<string, string> { ["communityId"] = StatisticsBuilder.PlayerA1.ToString(), ["points"] = "30", ["reason"] = Reason, ["appliesAt"] = Yesterday(), ["matchId"] = "987654" });
         var missing = await PostAsync(administrator, "revoke", new Dictionary<string, string> { ["id"] = "987654" });
@@ -144,7 +144,7 @@ public class PunishmentPagesTests
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
 
-        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c5m1_waterfront", DateTime.UtcNow.AddHours(3), 1, 300, 200));
+        await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c5m1_waterfront", FixedClockHubWebFactory.Now.AddHours(3), 1, 300, 200));
 
         using var matches = JsonDocument.Parse(await administrator.GetStringAsync($"{Admin}/matches"));
         var appliesAt = matches.RootElement.GetProperty("matches")[0].GetProperty("appliesAt").GetString()!;
@@ -178,14 +178,14 @@ public class PunishmentPagesTests
 
     private static async Task<HubWebFactory> CreateAsync()
     {
-        var factory = new HubWebFactory();
+        var factory = new FixedClockHubWebFactory();
 
         await factory.CompleteSetupAsync();
 
         var credentials = await factory.CreateServerAsync();
         using var server = factory.ServerClient(credentials);
 
-        var night = DateTime.UtcNow.Date.AddDays(-1).AddHours(12);
+        var night = FixedClockHubWebFactory.Now.Date.AddDays(-1).AddHours(12);
 
         await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m1_highway", night, 1, 300, 200));
         await HubWebFactory.UploadAsync(server, StatisticsBuilder.Map("c2m2_fairgrounds", night.AddMinutes(15), 2, 600, 500));
@@ -229,6 +229,6 @@ public class PunishmentPagesTests
 
     private static string Yesterday()
     {
-        return DateTime.UtcNow.AddDays(-1).ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture);
+        return FixedClockHubWebFactory.Now.AddDays(-1).ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture);
     }
 }

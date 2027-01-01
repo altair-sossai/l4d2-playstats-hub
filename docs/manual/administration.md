@@ -18,6 +18,10 @@ This page covers the overview, the game servers, the modules, the settings, the 
 | Bans | [Bans > For administrators](bans.md#for-administrators) |
 | Ban requests | [Ban requests > For administrators](ban-requests.md#for-administrators) |
 | Punishments | [Moderation > Punishments](moderation.md#punishments) |
+| Match abandons | [Rules and match abandons > For administrators](rules.md#for-administrators) |
+| Rules | [Rules and match abandons > The Rules page](rules.md#the-rules-page) |
+| Clips | [Clips > For administrators](clips.md#for-administrators) |
+| Streaming channels | [Streaming channels > Reviewing the requests](streaming-channels.md#reviewing-the-requests) |
 
 An item whose module is off is not in the menu.
 
@@ -133,6 +137,7 @@ The core is always on: game server registration, statistics upload, Steam sign-i
 | Remote commands | Commands sent by administrators from the site to a game server. | Live server | Off | No **Remote commands** page and no terminal on the live page. |
 | Weapon skin shop | Stars, purchases, gifts and equipped skins. | Ranking | Off | No **Skins** menu item, no stars in the menu bar, no Skins tab on the player page. The game server gets no skins. |
 | Community ranking | Pairwise voting and its ranking. | | Off | No **Community** menu item. |
+| Streaming channels | The [channels](streaming-channels.md) where the players stream, approved by the administration and shown while they play. | | Off | No **My channels** page and no **Streaming channels** page in the administration. The channels are not shown on the player pages or on the live page. |
 | Shared queue | One queue of players for every game server, kept by the site for the `l4d2_shared_queue` plugin. | | Off | The site does not answer the plugin, and each game server keeps a queue of its own. |
 | Clips | [Clips](clips.md) of the live broadcasts, made by the players with `!clip`. | Live server | Off | No **Clips** and **My clips** menu items, no Clips tab on the player page, and the command answers that the clips are not available. |
 | Match abandons | Takes experience and bans [who leaves a match](rules.md) and does not come back. | Ranking, Bans | Off | The game servers stop watching who leaves. The punishments already given stay. |

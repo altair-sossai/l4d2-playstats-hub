@@ -25,6 +25,7 @@
 #define ADDRESS_LENGTH 256
 #define WATCH_INTERVAL 1.0
 #define HISTORY_DURATION 900.0
+#define SECONDS_BETWEEN_REQUESTS 3
 
 #define CLIP_TAG "%t %t", "Tag"
 
@@ -33,7 +34,7 @@ public Plugin myinfo =
     name        = "L4D2 - Clip",
     author      = "Altair Sossai",
     description = "Keeps a moment of the live broadcast of the match as a clip of the player on L4D2 PlayStats Hub",
-    version     = "1.0.0",
+    version     = "1.0.1",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -49,7 +50,10 @@ ArrayList g_hStretches;
 
 bool
     g_bBroadcastAccountsIsAvailable = false,
+    g_bFailing = false,
     g_bPending[MAXPLAYERS + 1] = { false, ... };
+
+int g_iNextRequest[MAXPLAYERS + 1];
 
 public void OnPluginStart()
 {
@@ -84,12 +88,20 @@ public void OnLibraryRemoved(const char[] name)
 public void OnClientPutInServer(int client)
 {
     g_bPending[client] = false;
+    g_iNextRequest[client] = 0;
 }
 
 Action Clip_Command(int client, int args)
 {
     if (client == 0 || !IsClientInGame(client) || IsFakeClient(client) || g_bPending[client])
         return Plugin_Handled;
+
+    int wait = g_iNextRequest[client] - GetTime();
+    if (wait > 0)
+    {
+        SayNumber(client, "Cooldown", wait);
+        return Plugin_Handled;
+    }
 
     char steamId[STEAM_ID_LENGTH];
     if (!GetClientAuthId(client, AuthId_SteamID64, steamId, sizeof(steamId)))
@@ -137,10 +149,14 @@ void Clip_Response(HTTPResponse response, DataPack pack)
     delete pack;
 
     if (client > 0)
+    {
         g_bPending[client] = false;
+        g_iNextRequest[client] = GetTime() + SECONDS_BETWEEN_REQUESTS;
+    }
 
     if (response.Status == HTTPStatus_NotFound)
     {
+        g_bFailing = false;
         Say(client, "Unavailable");
         return;
     }
@@ -148,10 +164,15 @@ void Clip_Response(HTTPResponse response, DataPack pack)
     char status[STATUS_LENGTH];
     if (response.Status != HTTPStatus_OK || !PlayStatsHub_ReadString(response, "status", status, sizeof(status)))
     {
-        LogError("The site did not take a clip (HTTP %d)", response.Status);
+        if (!g_bFailing)
+            LogError("The site did not take a clip (HTTP %d); the next failures are not written until it answers again", response.Status);
+
+        g_bFailing = true;
         Say(client, "Failed");
         return;
     }
+
+    g_bFailing = false;
 
     JSONObject answer = view_as<JSONObject>(response.Data);
 
@@ -165,7 +186,14 @@ void Clip_Response(HTTPResponse response, DataPack pack)
     }
 
     if (StrEqual(status, "Cooldown"))
-        SayNumber(client, "Cooldown", answer.GetInt("waitInSeconds"));
+    {
+        int wait = answer.GetInt("waitInSeconds");
+
+        if (client > 0 && wait > SECONDS_BETWEEN_REQUESTS)
+            g_iNextRequest[client] = GetTime() + wait;
+
+        SayNumber(client, "Cooldown", wait);
+    }
     else if (StrEqual(status, "LimitReached"))
         SayNumber(client, "LimitReached", answer.GetInt("maximum"));
     else if (StrEqual(status, "SpectatorsNotAllowed"))

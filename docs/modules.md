@@ -289,7 +289,7 @@ The games are normal matches of the server: they count for the ranking like any 
 |---|---|
 | What it is for | Takes experience and bans, by rule and without anyone deciding, who leaves a match in progress and does not come back in time. |
 | Default | Off, and it starts by only recording |
-| Needs | The [Ranking](#ranking) and [Bans](#bans) modules and the `l4d2_abandon` plugin. |
+| Needs | The [Ranking](#ranking-and-statistics) and [Bans](#bans) modules and the `l4d2_abandon` plugin. |
 | Manual | [Rules and match abandons](manual/rules.md) |
 
 - **Players** have some minutes to come back, ask for a substitute with `!sub` and vote to end the match with `!endmatch`.

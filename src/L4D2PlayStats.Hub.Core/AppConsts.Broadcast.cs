@@ -38,4 +38,5 @@ public static partial class AppConsts
     public const int MatchVideoLongestLeadInSeconds = 300;
     public const int BroadcastVideoIdMaxLength = 20;
     public const double BroadcastMarkToleranceInSeconds = 1;
+    public const int BroadcastMaxMarks = 500;
 }

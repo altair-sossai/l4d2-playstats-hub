@@ -37,9 +37,12 @@ This repository brings the logic together so that any server owner can run the s
 - **Championships.** Participants who ask to join, teams formed by a draft, a roulette or pots, round robin and knockout stages, a captain area for dates, vetoes and campaigns, and results linked to the matches of the server.
 - **Bans.** The bans of every game server in one public list, with the ones given in the game arriving by themselves and alerts of related accounts.
 - **Anti-Cheat.** The page that offers the Anti-Cheat, and who must use it on the game servers.
+- **Broadcasts and clips.** While [l4d2-match-stream](https://github.com/altair-sossai/l4d2-match-stream) broadcasts a match on YouTube, the page of the server shows the video, and `!clip` in the game keeps a moment of it with the match, the chat and the events.
+- **Rules and match abandons.** A public page with the rules of the servers, and a rule that takes experience and bans who leaves a match and does not come back.
+- **Streaming channels.** Players show the channels where they stream, after the administration approves each one.
 - **Notifications.** A bell tells each player what concerns them: championships, series, punishments, bans, gifts.
 - **Inside the game.** `!ranking` opens the ranking in the game's own browser, and `!comandos` / `!commands` open the commands of the server.
-- **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans, the ban requests, the game server administrators, the shared queue and the Anti-Cheat on or off. See [Modules](#modules).
+- **Modules.** The administrator turns the ranking, the live server, the site chat, the remote commands, the skin shop, the community ranking, the championships, the bans, the ban requests, the game server administrators, the clips, the match abandons, the rules, the streaming channels, the shared queue and the Anti-Cheat on or off. See [Modules](#modules).
 - **Guided setup.** A first-run wizard, and a status page that shows whether each game server is connected and what is missing.
 - **Public API.** The ranking, the players, the matches, the championships, the live servers and more in JSON, read-only and with no key, with an interactive reference at `/api/docs`. See the [public API guide](docs/public-api.md).
 - **Three languages.** English, Portuguese and Spanish.
@@ -61,6 +64,10 @@ Each feature below is a module the administrator turns on or off. The [modules g
 | [Bans](docs/modules.md#bans) | The players banned from the game servers. | Off |
 | [Ban requests](docs/modules.md#ban-requests) | Players ask for a ban, and the community votes. | Off |
 | [Game server administrators](docs/modules.md#game-server-administrators) | The administrators of the game servers, with their SourceMod flags and immunity. | Off |
+| [Clips](docs/modules.md#clips) | Moments of the live broadcasts, marked by the players with `!clip`. | Off |
+| [Match abandons](docs/modules.md#match-abandons) | Punishes, by rule, who leaves a match and does not come back. | Off |
+| [Rules](docs/modules.md#rules) | A public page with the rules of the servers. | Off |
+| [Streaming channels](docs/modules.md#streaming-channels) | The channels where the players stream, shown while they play. | Off |
 | [Shared queue](docs/modules.md#shared-queue) | One queue of players for every game server. | Off |
 | [Anti-Cheat](docs/modules.md#anti-cheat) | The Anti-Cheat page and who must use it. | Off |
 

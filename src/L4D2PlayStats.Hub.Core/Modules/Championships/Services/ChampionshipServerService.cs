@@ -61,7 +61,7 @@ public class ChampionshipServerService(
         return null;
     }
 
-    private async Task<List<Candidate>> CandidatesAsync(DateTime now, CancellationToken cancellationToken)
+    private async Task<List<ChampionshipServerCandidate>> CandidatesAsync(DateTime now, CancellationToken cancellationToken)
     {
         var from = now.AddHours(-AppConsts.ChampionshipMaxServerHoursAfter);
         var until = now.AddMinutes(AppConsts.ChampionshipMaxServerMinutesBefore);
@@ -73,7 +73,7 @@ public class ChampionshipServerService(
             .Join(dbContext.ChampionshipStages, series => series.StageId, stage => stage.Id, (series, stage) => new { series, stage.ChampionshipId })
             .Join(dbContext.Championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new { item.series, championship })
             .Where(item => item.championship.Status == ChampionshipStatus.Running)
-            .Select(item => new Candidate(
+            .Select(item => new ChampionshipServerCandidate(
                 item.series.Id,
                 item.series.ScheduledAtUtc,
                 item.series.TeamAId,
@@ -111,7 +111,7 @@ public class ChampionshipServerService(
         return true;
     }
 
-    private async Task<ChampionshipServerSession> SessionAsync(Candidate candidate, int serverId, CancellationToken cancellationToken)
+    private async Task<ChampionshipServerSession> SessionAsync(ChampionshipServerCandidate candidate, int serverId, CancellationToken cancellationToken)
     {
         var championship = await dbContext.Championships.AsNoTracking()
             .Where(item => item.Id == candidate.ChampionshipId)
@@ -163,6 +163,4 @@ public class ChampionshipServerService(
 
         return ([.. members.Where(member => member.TeamId == teamAId).Select(member => member.CommunityId)], [.. members.Where(member => member.TeamId == teamBId).Select(member => member.CommunityId)]);
     }
-
-    private sealed record Candidate(int SeriesId, DateTime? ScheduledAtUtc, int TeamAId, int TeamBId, int? SeriesServerId, bool InProgress, int ChampionshipId, int? ChampionshipServerId, int MinutesBefore, int HoursAfter, int PlayersPerGame);
 }

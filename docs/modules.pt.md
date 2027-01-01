@@ -289,7 +289,7 @@ Os jogos são partidas normais do servidor: contam para o ranking como qualquer 
 |---|---|
 | Para que serve | Tira experiência e bane, por regra e sem ninguém decidir, quem deixa uma partida em andamento e não volta a tempo. |
 | Padrão | Desligado, e começa só registrando |
-| Precisa de | Os módulos [Ranking](#ranking) e [Bans](#bans) e o plugin `l4d2_abandon`. |
+| Precisa de | Os módulos [Ranking](#ranking-e-estatísticas) e [Banimentos](#banimentos) e o plugin `l4d2_abandon`. |
 | Manual | [Regras e abandonos de partida](manual/rules.pt.md) |
 
 - **Jogadores** têm alguns minutos para voltar, pedem um substituto com `!sub` e votam para encerrar a partida com `!endmatch`.

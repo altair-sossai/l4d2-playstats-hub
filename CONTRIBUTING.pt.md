@@ -112,6 +112,8 @@ Um teste falha quando o modelo e as migrations do banco de dados em uso não bat
   | Uma janela | `_ModalClose` no cabeçalho e `_ModalFooter` para Cancelar e o botão que salva; `_DetailsButton` e `_DetailsModal` para os detalhes de uma linha |
   | Um endereço do site | Os helpers `*Urls`, montados com `QueryUrl`, que deixa de fora valores vazios e a página 1; `Request.SiteUrl(site)` para o endereço completo |
   | O nome de um jogador | `DisplayNames.Apply`, ou `DisplayNames.NameOrId` quando o jogador sem nome mostra o SteamID64 |
+  | Links de vídeos e demos | `RecordingLinks` para as regras, `_RecordingLinkList` com `recording-links.js` para editá-los e `_RecordingLinkIcon` para um botão |
+  | O vídeo de um clipe | `IClipViewService.VideoAsync`, a partial `_ClipPlayer` e, nos scripts da página, `_ClipPlayerScripts` |
   | Uma ação do jogador conectado | `RunSignedInAsync` de `HubControllerBase`, que mostra a mensagem da exceção do módulo |
 - As páginas administrativas usam `[Authorize(Policy = AppConsts.AdministratorPolicy)]` e ficam em `/admin`.
 - A página inicial e a página Comandos também abrem dentro do jogo (`!ranking`, `!comandos`, `!commands`), em um navegador de 2012. Veja em [docs/in-game-browser.pt.md](docs/in-game-browser.pt.md) o que ele suporta.

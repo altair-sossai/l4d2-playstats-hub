@@ -77,7 +77,7 @@ Both have a folder named `left4dead2` laid out like the game folder of the serve
 | `addons/sourcemod/configs/weapon_skins.cfg` | The weapons and skins of the skins plugin. |
 | `cfg/playstats.cfg` | Your settings. You edit it in the next step. |
 
-The eight plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
+The plugins in `optional/` load only with a match mode (step 5), where Competitive Rework servers already keep them. So that the site sees the server while no match is being played, step 4 also loads `l4d2_playstats_sync` from `cfg/server.cfg`.
 
 `l4d2_playstats_sync.smx` is the only one every server needs. Delete the `.smx` of the plugins you do not want:
 
@@ -275,7 +275,7 @@ playstats_ingame_url "http://203.0.113.10:5080"
 
 When `playstats_ingame_url` is empty, the plugin uses `playstats_url`. Do not use an HTTPS address or one that redirects to HTTPS: the panel stays empty. [Installing on a Linux VPS](install-linux.md#the-address-used-inside-the-game) explains which address to use.
 
-The address players read in chat, in the ranking hint and in the skin shop link, is `playstats_public_url`; when it is empty, the plugins show `playstats_url`. Set it when the plugins reach the site by an IP address but players know it by a name:
+The address players read in chat (the ranking hint, the skin shop link and the address of a clip) and in the message a banned player gets is `playstats_public_url`; when it is empty, the plugins show `playstats_url`. Set it when the plugins reach the site by an IP address but players know it by a name:
 
 ```text
 playstats_public_url "https://stats.example.com"

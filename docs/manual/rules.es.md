@@ -27,12 +27,13 @@ La regla empieza cuando el primer mapa entra en juego con los dos equipos comple
 
 | Qué pasó | Resultado |
 |---|---|
-| Salió del servidor, fue a los espectadores o lo movieron allí por ausencia, y volvió en hasta 5 minutos | Nada |
+| Salió del servidor, fue a los espectadores o lo movieron allí por ausencia o por el lerp, las tasas o la tercera persona de su propio juego, y volvió en hasta 5 minutos | Nada |
 | No volvió en 5 minutos | Abandono |
 | Perdió la conexión: el juego, internet o la luz | Abandono solo después de 10 minutos |
-| Pidió un sustituto, y alguien tomó el lugar | No es abandono |
+| Alguien tomó el lugar mientras el jugador estaba fuera, con o sin `!sub`, y los dos equipos están completos | No es abandono |
+| Tomó el lugar de alguien en una partida en curso, con o sin `!accept` | Tiene que quedarse desde entonces, como quien empezó la partida |
 | Salió de una partida a la que ya le faltaba alguien que no volvió | No es abandono |
-| Lo expulsaron, o lo movió a los espectadores otra persona | No es abandono |
+| Lo expulsaron, o lo movió a los espectadores un administrador o un mix | No es abandono |
 | El servidor estuvo lleno la mayor parte del tiempo, o se cayó | No es abandono |
 | La mayoría de los jugadores salió de golpe, o tres o más perdieron la conexión a la vez | No es abandono |
 | La partida se jugó hasta el final, se rindió un equipo o se terminó por voto | Todos pueden salir |
@@ -47,7 +48,7 @@ Los juegos de campeonato quedan fuera.
 
 | Comando | Qué hace |
 |---|---|
-| `!sub` | Pide un sustituto. Se avisa a los espectadores, una vez por minuto, hasta que alguien acepte. |
+| `!sub` | Pide un sustituto. Se avisa a los espectadores, cada 3 minutos, hasta que alguien acepte. |
 | `!accept` | Un espectador toma el lugar de quien pidió primero. Desde ese momento la partida cuenta para él. |
 | `!endmatch` | Vota para terminar la partida. Con el 60 % de los jugadores en los equipos, todos pueden salir. El mapa no cambia. |
 

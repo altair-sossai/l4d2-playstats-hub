@@ -63,7 +63,7 @@ public Plugin myinfo =
 	name = "L4D2 Weapon Skins",
 	author = "Altair Sossai",
 	description = "Lets players use the custom weapon skins they bought in the skin shop, downloaded through FastDL",
-	version = "4.1.3",
+	version = "4.1.4",
 	url = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -155,6 +155,8 @@ float g_fDroppedTime[MAX_WEAPON_ENTITIES];
 
 int g_iAllowDownload[MAXPLAYERS + 1] = { -1, ... };
 int g_iDownloadFilter[MAXPLAYERS + 1] = { -1, ... };
+
+bool g_bWalletPending[MAXPLAYERS + 1];
 
 public void OnPluginStart()
 {
@@ -429,7 +431,7 @@ Action Command_Skin(int client, int args)
 	{
 		CReplyToCommand(client, "%T %T", "Tag", client, IsEnabled() ? "StatusOn" : "StatusOff", client);
 
-		if (client > 0)
+		if (client > 0 && IsEnabled())
 		{
 			RequestWallet(client);
 		}
@@ -1341,6 +1343,11 @@ int CountOwnedSkins(const char[] steamId)
 
 void RequestWallet(int client)
 {
+	if (g_bWalletPending[client])
+	{
+		return;
+	}
+
 	char steamId[32];
 	if (!GetSteamId(client, steamId, sizeof(steamId)))
 	{
@@ -1356,6 +1363,7 @@ void RequestWallet(int client)
 		return;
 	}
 
+	g_bWalletPending[client] = true;
 	request.Get(OnWalletResponse, GetClientUserId(client));
 }
 
@@ -1366,6 +1374,8 @@ void OnWalletResponse(HTTPResponse response, any userId)
 	{
 		return;
 	}
+
+	g_bWalletPending[client] = false;
 
 	if (response.Status != HTTPStatus_OK || !PlayStatsHub_HasJson(response))
 	{
@@ -1465,6 +1475,7 @@ public void OnClientConnected(int client)
 {
 	g_iAllowDownload[client] = -1;
 	g_iDownloadFilter[client] = -1;
+	g_bWalletPending[client] = false;
 
 	if (IsFakeClient(client))
 	{

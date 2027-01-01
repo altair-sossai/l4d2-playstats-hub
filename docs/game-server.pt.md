@@ -77,7 +77,7 @@ Os dois têm uma pasta chamada `left4dead2` com a mesma estrutura da pasta do jo
 | `addons/sourcemod/configs/weapon_skins.cfg` | As armas e skins do plugin de skins. |
 | `cfg/playstats.cfg` | Suas configurações. Você o edita no próximo passo. |
 
-Os oito plugins de `optional/` só carregam com um modo de partida (passo 5), que é onde os servidores com o Competitive Rework já os guardam. Para que o site veja o servidor enquanto nenhuma partida está sendo jogada, o passo 4 também carrega o `l4d2_playstats_sync` pelo `cfg/server.cfg`.
+Os plugins de `optional/` só carregam com um modo de partida (passo 5), que é onde os servidores com o Competitive Rework já os guardam. Para que o site veja o servidor enquanto nenhuma partida está sendo jogada, o passo 4 também carrega o `l4d2_playstats_sync` pelo `cfg/server.cfg`.
 
 O `l4d2_playstats_sync.smx` é o único de que todo servidor precisa. Apague o `.smx` dos plugins que você não quer:
 
@@ -275,7 +275,7 @@ playstats_ingame_url "http://203.0.113.10:5080"
 
 Quando `playstats_ingame_url` está vazio, o plugin usa `playstats_url`. Não use um endereço HTTPS nem um que redirecione para HTTPS: o painel fica vazio. [Instalando em uma VPS Linux](install-linux.pt.md#o-endereço-usado-dentro-do-jogo) explica qual endereço usar.
 
-O endereço que os jogadores leem no chat, na dica do ranking e no link da loja de skins, é o `playstats_public_url`; quando ele está vazio, os plugins mostram o `playstats_url`. Defina-o quando os plugins acessam o site por um endereço IP, mas os jogadores o conhecem por um nome:
+O endereço que os jogadores leem no chat (a dica do ranking, o link da loja de skins e o endereço de um clipe) e na mensagem que um jogador banido recebe é o `playstats_public_url`; quando ele está vazio, os plugins mostram o `playstats_url`. Defina-o quando os plugins acessam o site por um endereço IP, mas os jogadores o conhecem por um nome:
 
 ```text
 playstats_public_url "https://stats.example.com"

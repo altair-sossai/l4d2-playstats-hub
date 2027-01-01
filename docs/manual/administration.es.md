@@ -18,6 +18,10 @@ Esta página cubre la vista general, los servidores de juego, los módulos, la c
 | Baneos | [Baneos > Para administradores](bans.es.md#para-administradores) |
 | Solicitudes de baneo | [Solicitudes de baneo > Para administradores](ban-requests.es.md#para-administradores) |
 | Castigos | [Moderación > Castigos](moderation.es.md#castigos) |
+| Abandonos de partida | [Reglas y abandonos de partida > Para administradores](rules.es.md#para-administradores) |
+| Reglas | [Reglas y abandonos de partida > La página Reglas](rules.es.md#la-página-reglas) |
+| Clips | [Clips > Para administradores](clips.es.md#para-administradores) |
+| Canales de streaming | [Canales de streaming > Revisar las solicitudes](streaming-channels.es.md#revisar-las-solicitudes) |
 
 Un elemento cuyo módulo está desactivado no aparece en el menú.
 
@@ -133,6 +137,7 @@ El núcleo siempre está activado: el registro de servidores de juego, la subida
 | Comandos remotos | Comandos que los administradores envían desde el sitio a un servidor de juego. | Servidor en vivo | Desactivado | No hay página **Comandos remotos** ni terminal en la página en vivo. |
 | Tienda de skins de armas | Estrellas, compras, regalos y skins equipadas. | Ranking | Desactivado | No hay elemento **Skins** en el menú, ni estrellas en la barra del menú, ni pestaña Skins en la página del jugador. El servidor de juego no recibe skins. |
 | Ranking de la comunidad | Votación por parejas y su ranking. | | Desactivado | No hay elemento **Comunidad** en el menú. |
+| Canales de streaming | Los [canales](streaming-channels.es.md) donde los jugadores transmiten en vivo, aprobados por la administración y mostrados mientras juegan. | | Desactivado | Sin la página **Mis canales** ni la página **Canales de streaming** en la administración. Los canales no se muestran en las páginas de los jugadores ni en la página en vivo. |
 | Cola compartida | Una sola cola de jugadores para todos los servidores de juego, guardada por el sitio para el plugin `l4d2_shared_queue`. | | Desactivado | El sitio no responde al plugin, y cada servidor de juego mantiene una cola propia. |
 | Clips | [Clips](clips.es.md) de las transmisiones en vivo, hechos por los jugadores con `!clip`. | Servidor en vivo | Desactivado | Sin **Clips** ni **Mis clips** en los menús, sin la pestaña Clips en la página del jugador, y el comando responde que los clips no están disponibles. |
 | Abandonos de partida | Quita experiencia y banea a [quien deja una partida](rules.es.md) y no vuelve. | Ranking, Bans | Desactivado | Los servidores de juego dejan de vigilar quién sale. Los castigos ya dados siguen. |

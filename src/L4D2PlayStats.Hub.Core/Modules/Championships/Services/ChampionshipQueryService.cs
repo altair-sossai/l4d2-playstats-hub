@@ -61,18 +61,25 @@ public class ChampionshipQueryService(HubDbContext dbContext, IPlayerNameService
         return result.Values.OrderByDescending(statistics => statistics.Totals.MvpSiDamage + statistics.Totals.MvpCommon).ThenByDescending(statistics => statistics.Totals.SiDamage).ToList();
     }
 
-    public async Task<ChampionshipMatchLink?> MatchLinkAsync(int matchId, CancellationToken cancellationToken = default)
+    public Task<ChampionshipMatchLink?> MatchLinkAsync(int matchId, CancellationToken cancellationToken = default)
     {
-        var link = await (
-                from game in dbContext.ChampionshipGames.AsNoTracking()
-                join series in dbContext.ChampionshipSeries on game.SeriesId equals series.Id
-                join stage in dbContext.ChampionshipStages on series.StageId equals stage.Id
-                join championship in dbContext.Championships on stage.ChampionshipId equals championship.Id
-                where game.MatchId == matchId && championship.Status != ChampionshipStatus.Draft
-                select new { championship.Name, championship.Slug, Stage = stage.Name, SeriesId = series.Id, game.Number })
-            .FirstOrDefaultAsync(cancellationToken);
+        return MatchGameAsync(matchId, dbContext.Championships.Where(championship => championship.Status != ChampionshipStatus.Draft), cancellationToken);
+    }
 
-        return link == null ? null : new ChampionshipMatchLink(link.Name, link.Slug, link.Stage, link.SeriesId, link.Number);
+    // A game holds its match in a draft championship too, so whoever deletes matches has to see it there.
+    public Task<ChampionshipMatchLink?> MatchGameAsync(int matchId, CancellationToken cancellationToken = default)
+    {
+        return MatchGameAsync(matchId, dbContext.Championships, cancellationToken);
+    }
+
+    private Task<ChampionshipMatchLink?> MatchGameAsync(int matchId, IQueryable<Championship> championships, CancellationToken cancellationToken)
+    {
+        return dbContext.ChampionshipGames.AsNoTracking()
+            .Where(game => game.MatchId == matchId)
+            .Join(dbContext.ChampionshipSeries, game => game.SeriesId, series => series.Id, (game, series) => new { game.Number, SeriesId = series.Id, series.StageId })
+            .Join(dbContext.ChampionshipStages, item => item.StageId, stage => stage.Id, (item, stage) => new { item.Number, item.SeriesId, Stage = stage.Name, stage.ChampionshipId })
+            .Join(championships, item => item.ChampionshipId, championship => championship.Id, (item, championship) => new ChampionshipMatchLink(championship.Name, championship.Slug, item.Stage, item.SeriesId, item.Number))
+            .FirstOrDefaultAsync(cancellationToken);
     }
 
     public Task<ChampionshipTeamFlag?> FlagAsync(int teamId, CancellationToken cancellationToken = default)

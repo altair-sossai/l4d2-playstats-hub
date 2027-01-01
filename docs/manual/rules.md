@@ -27,12 +27,13 @@ The rule starts when the first map goes live with both teams complete, and goes 
 
 | What happened | Result |
 |---|---|
-| Left the server, went to the spectators or was moved there for being away, and came back within 5 minutes | Nothing |
+| Left the server, went to the spectators or was moved there for being away or for the lerp, the rates or the third person of the player's own game, and came back within 5 minutes | Nothing |
 | Did not come back in 5 minutes | Abandon |
 | Lost the connection: the game, the internet or the power | Abandon only after 10 minutes |
-| Asked for a substitute, and someone took the place | No abandon |
+| Someone took the place while the player was out, with or without `!sub`, and both teams are complete | No abandon |
+| Took a place in a match in progress, with or without `!accept` | Has to stay from then on, like who started the match |
 | Left a match that was already missing someone who did not come back | No abandon |
-| Was kicked, or moved to the spectators by someone else | No abandon |
+| Was kicked, or moved to the spectators by an administrator or by a mix | No abandon |
 | The server was full most of the time, or went down | No abandon |
 | Most of the players left at once, or three or more lost the connection at once | No abandon |
 | The match was played to the end, given up by a team or ended by vote | Everyone is free to leave |
@@ -47,7 +48,7 @@ Championship games are left out.
 
 | Command | What it does |
 |---|---|
-| `!sub` | Asks for a substitute. The spectators are told, once a minute, until someone accepts. |
+| `!sub` | Asks for a substitute. The spectators are told, every 3 minutes, until someone accepts. |
 | `!accept` | A spectator takes the place of who asked first. From then on the match counts for them. |
 | `!endmatch` | Votes to end the match. With 60% of the players on the teams, everyone is free to leave. The map does not change. |
 

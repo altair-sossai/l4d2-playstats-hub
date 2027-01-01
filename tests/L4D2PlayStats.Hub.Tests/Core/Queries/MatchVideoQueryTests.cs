@@ -8,6 +8,7 @@ using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using CoreConsts = L4D2PlayStats.Hub.Core.AppConsts;
 
 namespace L4D2PlayStats.Hub.Tests.Core.Queries;
 
@@ -153,6 +154,20 @@ public class MatchVideoQueryTests
         Assert.AreEqual(hub.Clock.UtcNow.AddSeconds(-110), first.RecordedUntilUtc);
         Assert.AreEqual(hub.Clock.UtcNow.AddSeconds(-90), second.RecordedUntilUtc);
         Assert.AreEqual(first.Id, second.Id);
+    }
+
+    [TestMethod]
+    public async Task ABroadcastKeepsNoMoreMarksThanTheLimit()
+    {
+        using var hub = new TestHub();
+        var server = (await hub.CreateServerAsync()).Server;
+        var marks = Enumerable.Range(0, CoreConsts.BroadcastMaxMarks).Select(minute => (OnAir.AddMinutes(minute), 0.0)).ToArray();
+
+        await BroadcastAsync(hub, server, OnAir, marks);
+        await hub.RunAsync(services => services.OnAirAsync(server, OnAir.AddMinutes(CoreConsts.BroadcastMaxMarks), 0));
+        var kept = await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().Broadcasts.SelectMany(broadcast => broadcast.Marks).CountAsync());
+
+        Assert.AreEqual(CoreConsts.BroadcastMaxMarks, kept);
     }
 
     private static StatisticsBuilder Map(string map, DateTime night, DateTime startUtc)

@@ -153,6 +153,52 @@ public partial class ChampionshipChecklistTests
     }
 
     [TestMethod]
+    public async Task ACaptainOfAnotherSeriesAndAStrangerCannotVetoOrChooseInASeries()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+
+        var (slug, series) = await KnockoutAsync(factory, 4);
+        var seriesId = series[0];
+        var otherSeriesId = series[1];
+        var area = $"/championships/{slug}/captain";
+        var (captainOfTheOther, gameId, campaignId) = await factory.RunAsync(async services =>
+        {
+            var dbContext = services.GetRequiredService<HubDbContext>();
+            var other = await dbContext.ChampionshipSeries.AsNoTracking().SingleAsync(item => item.Id == otherSeriesId);
+            var team = await dbContext.ChampionshipTeams.AsNoTracking().SingleAsync(item => item.Id == other.TeamAId);
+            var game = await dbContext.ChampionshipGames.AsNoTracking().SingleAsync(item => item.SeriesId == seriesId && item.Number == 1);
+            var campaigns = await services.GetRequiredService<IChampionshipLoadService>().CampaignsAsync();
+
+            return (team.CaptainCommunityId!.Value, game.Id, campaigns[0].Id.ToString());
+        });
+        var fields = new Dictionary<string, string> { ["campaignId"] = campaignId };
+
+        using var captain = factory.Client(captainOfTheOther);
+        using var stranger = factory.Client(Stranger);
+
+        var veto = await HubWebFactory.PostFormAsync(captain, area, $"{area}/series/{seriesId}/veto", fields);
+
+        Assert.AreEqual(HttpStatusCode.Redirect, veto.StatusCode);
+        Assert.Contains("Only the captain or the vice-captain of the teams of this series can do this.", await captain.GetStringAsync(area));
+
+        var pick = await HubWebFactory.PostFormAsync(captain, area, $"{area}/series/{seriesId}/games/{gameId}/pick", fields);
+
+        Assert.AreEqual(HttpStatusCode.Redirect, pick.StatusCode);
+        Assert.Contains("Only the captain or the vice-captain of the teams of this series can do this.", await captain.GetStringAsync(area));
+
+        var page = $"/championships/{slug}";
+
+        Assert.AreEqual(HttpStatusCode.NotFound, (await HubWebFactory.PostFormAsync(stranger, page, $"{area}/series/{seriesId}/veto", fields)).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await HubWebFactory.PostFormAsync(stranger, page, $"{area}/series/{seriesId}/games/{gameId}/pick", fields)).StatusCode);
+
+        var saved = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipSeries.AsNoTracking().Include(item => item.Games).SingleAsync(item => item.Id == seriesId));
+
+        Assert.IsNull(saved.TeamAVetoCampaignId);
+        Assert.IsNull(saved.TeamBVetoCampaignId);
+        Assert.IsTrue(saved.Games.All(game => game.CampaignId == null));
+    }
+
+    [TestMethod]
     public async Task TheBannerShowsOnlyTheNearestScheduledGameAndOpensItOnThePageOfTheChampionship()
     {
         using var factory = await ChampionshipWeb.FactoryAsync();

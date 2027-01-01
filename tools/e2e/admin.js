@@ -16,7 +16,7 @@ async function as(browser, user, width = desktop, address = null) {
 }
 
 async function ok(browser, label) {
-    const state = await browser.eval(`(() => { const entry = performance.getEntriesByType('navigation')[0]; const alert = document.querySelector('.main-container > .alert-danger:not(.player-ban)'); return { status: entry ? entry.responseStatus : 200, error: alert ? alert.innerText.trim() : null }; })()`);
+    const state = await browser.eval(`(() => { const entry = performance.getEntriesByType('navigation')[0]; const alert = document.querySelector('.main-container > .alert-danger:not(.player-ban):not(.bans-mine)'); return { status: entry ? entry.responseStatus : 200, error: alert ? alert.innerText.trim() : null }; })()`);
 
     expect(!state.status || state.status < 400, `${label} answered ${state.status}`);
     expect(!state.error, `${label} showed the error: ${state.error}`);

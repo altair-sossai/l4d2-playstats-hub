@@ -7,7 +7,8 @@ const watched = fixtures.players[5];
 const edited = `E2E edited while waiting ${'long'.repeat(60)}`;
 const secondsAfter = 5;
 const secondsOnTheAir = 300;
-const secondsOnTheAirWithEveryMatch = 400 * 86400;
+// The site refuses a moment of more than 48 hours ago, so this broadcast is as long as it accepts and takes the last matches.
+const secondsOnTheAirWithTheLastMatches = 47 * 3600;
 const videoPosition = 100;
 const readyTimeout = 120000;
 const checkTimeout = 240000;
@@ -198,7 +199,7 @@ function clipChecks(context) {
                 await as(browser, null, desktop, '/clips');
                 expect(await browser.eval(`!document.querySelector('.clip-card')`), 'The removed clip is still on the site');
 
-                await putOnAir(context, token, video, 0, secondsOnTheAirWithEveryMatch);
+                await putOnAir(context, token, video, 0, secondsOnTheAirWithTheLastMatches);
                 await matchVideos(browser);
             }
         }

@@ -15,6 +15,7 @@ Every player who played on your game servers has a page with their results, thei
 - [General tab](#general-tab)
 - [Steam data](#steam-data)
 - [Campaigns tab](#campaigns-tab)
+- [Clips tab](#clips-tab)
 - [Skins tab](#skins-tab)
 - [Relations tab](#relations-tab)
 - [Community votes tabs](#community-votes-tabs)
@@ -36,7 +37,7 @@ The list has the same players as the ranking of the period, all of them and not 
 
 ## The player page
 
-Click a player anywhere on the site to open their page: the ranking, the matches, the live server, the community ranking and the administration pages all link to it, never straight to Steam. It has a period selector, a **Compare...** button, and up to six tabs.
+Click a player anywhere on the site to open their page: the ranking, the matches, the live server, the community ranking and the administration pages all link to it, never straight to Steam. It has a period selector, a **Compare...** button, and up to eight tabs.
 
 When the community ranking module is on, a box under the avatar shows the position of the player in the [community ranking](community-ranking.md) and the rating, or **Not in the community ranking yet** with the number of comparisons. It does not change with the period, since the community ranking does not reset with the season. When two players are compared, each one has a box.
 
@@ -109,6 +110,10 @@ Every 10 minutes the site reads up to 100 players: first the ones never read, th
 ![The campaigns tab](../images/en/player-campaigns.webp)
 
 The games played in each campaign in the period, from the most played, with wins, draws, losses and rage quits. Draws count as games here, and a rage quit counts as a loss.
+
+## Clips tab
+
+The [clips](clips.md) the player shows to everyone, the newest first. Shown only when the clips module is on and the player has such a clip; on your own page it is always there.
 
 ## Skins tab
 

@@ -1,4 +1,5 @@
 using System.Text;
+using L4D2PlayStats.Hub.Core.Infrastructure.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Championships;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Exceptions;
@@ -6,10 +7,12 @@ using L4D2PlayStats.Hub.Core.Modules.Championships.Queries.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.Settings.Services.Contracts;
 using L4D2PlayStats.Hub.Web.Helpers;
 using L4D2PlayStats.Hub.Web.Infrastructure.Authentication.Contracts;
 using L4D2PlayStats.Hub.Web.Infrastructure.Branding;
+using L4D2PlayStats.Hub.Web.Infrastructure.Extensions;
 using L4D2PlayStats.Hub.Web.Infrastructure.Filters;
 using L4D2PlayStats.Hub.Web.Models.Championships;
 using L4D2PlayStats.Hub.Web.Services.Contracts;
@@ -28,7 +31,9 @@ public class ChampionshipsController(
     IChampionshipQueryService queryService,
     IChampionshipJoinService joinService,
     ChampionshipImageStore imageStore,
+    ISettingsService settingsService,
     ISiteClock siteClock,
+    IClock clock,
     ICurrentUser currentUser) : HubControllerBase
 {
     [HttpGet(AppConsts.ChampionshipFlagsUrl + "/{teamId:int}")]
@@ -172,14 +177,15 @@ public class ChampionshipsController(
         var model = await viewService.PageAsync(championship, AppConsts.ChampionshipGamesTab, series, cancellationToken);
         var start = series.ScheduledAtUtc.Value;
         var title = $"{model.TeamName(series.TeamAId)} x {model.TeamName(series.TeamBId)} - {championship.Name}";
-        var url = $"{Request.Scheme}://{Request.Host}{ChampionshipUrls.Series(championship.Slug, series.Id)}";
+        var site = await settingsService.GetAsync<SiteSettings>(cancellationToken);
+        var url = $"{Request.SiteUrl(site)}{ChampionshipUrls.Series(championship.Slug, series.Id)}";
         var calendar = new StringBuilder()
             .AppendLine("BEGIN:VCALENDAR")
             .AppendLine("VERSION:2.0")
             .AppendLine("PRODID:-//L4D2 PlayStats//Championships//EN")
             .AppendLine("BEGIN:VEVENT")
             .AppendLine($"UID:championship-series-{series.Id}@{Request.Host.Host}")
-            .AppendLine($"DTSTAMP:{ChampionshipDates.Calendar(DateTime.UtcNow)}")
+            .AppendLine($"DTSTAMP:{ChampionshipDates.Calendar(clock.UtcNow)}")
             .AppendLine($"DTSTART:{ChampionshipDates.Calendar(start)}")
             .AppendLine($"DTEND:{ChampionshipDates.Calendar(start.AddMinutes(AppConsts.ChampionshipCalendarDurationInMinutes))}")
             .AppendLine($"SUMMARY:{Escape(title)}")

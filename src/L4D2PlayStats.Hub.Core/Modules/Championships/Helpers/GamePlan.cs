@@ -1,5 +1,3 @@
-using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
-
 namespace L4D2PlayStats.Hub.Core.Modules.Championships.Helpers;
 
 public static class GamePlan
@@ -18,10 +16,5 @@ public static class GamePlan
             return null;
 
         return game.Number % 2 == 1;
-    }
-
-    public static bool TeamPicks(ChampionshipStage stage, ChampionshipGame game, int bestOf)
-    {
-        return stage.CampaignRule == ChampionshipCampaignRule.Picks && PickedByTeamA(game, bestOf) != null;
     }
 }

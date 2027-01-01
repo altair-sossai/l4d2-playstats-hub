@@ -21,7 +21,7 @@ Every match played on your game servers has a page with the teams, the score of 
 
 ## The match list
 
-**Last matches** lists the matches, newest first.
+**Games** in the menu opens **Last matches**, the list of the matches, newest first.
 
 ![The match list](../images/en/matches.webp)
 
@@ -100,7 +100,7 @@ A window says what is deleted and asks for confirmation. The statistics files of
 
 A match that is the result of a [championship](championships.md) game cannot be deleted: the button is disabled and says which game it is. In the administration of the championship, set that game to **Not played yet** or type its result, then delete the match.
 
-A deletion cannot be undone; only a [backup](backups-and-updates.md#restoring) taken before it brings the files back. A punishment given for a deleted match stays, without the link to the match. Skins already bought stay with the player; their stars go down and never below zero.
+A deletion is all or nothing: one that fails or is cut in the middle deletes nothing. Once done it cannot be undone; only a [backup](backups-and-updates.md#restoring) taken before it brings the files back. A punishment given for a deleted match stays, without the link to the match. Skins already bought stay with the player; their stars go down and never below zero.
 
 ## How files become matches
 

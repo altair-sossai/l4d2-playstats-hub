@@ -73,6 +73,7 @@
   "The clip needs the SteamID64 of a player.": "O clipe precisa do SteamID64 de um jogador.",
   "The clip needs the team of the player in the game.": "O clipe precisa do time do jogador no jogo.",
   "The position of the broadcast must be a number of seconds within the video.": "A posição da transmissão deve ser um número de segundos dentro do vídeo.",
+  "The moment of the broadcast must be within the last 48 hours.": "O momento da transmissão deve estar nas últimas 48 horas.",
   "The clip was not found.": "O clipe não foi encontrado.",
   "The clip is too short: choose more seconds before or after the moment.": "O clipe está curto demais: escolha mais segundos antes ou depois do momento.",
   "Your clip of {0} is ready: watch it, describe it and choose who can see it.": "O seu clipe de {0} está pronto: assista, descreva e escolha quem pode ver.",
