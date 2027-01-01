@@ -5,14 +5,7 @@
 <p class="text-center text-muted">@L["Players on this list cannot join the game servers until the ban ends."]</p>
 
 <form method="get" action="@AppConsts.BansUrl" class="bans-search">
-    <div class="input-group">
-        <input class="form-control input-sm" name="q" type="search" value="@Model.Search" placeholder="@L["Name, Steam ID or reason"]" aria-label="@L["Name, Steam ID or reason"]">
-        <span class="input-group-btn">
-            <button class="btn btn-default btn-sm" type="submit" title="@L["Search"]" aria-label="@L["Search"]">
-                <span class="glyphicon glyphicon-search"></span>
-            </button>
-        </span>
-    </div>
+    @await Html.PartialAsync("_SearchBox", new SearchBoxModel(Model.Search, L["Name, Steam ID or reason"].Value))
 </form>
 
 @if (Model.Bans.Total == 0)
