@@ -3,7 +3,7 @@ bots:
     user_agent_regex: (?i:discordbot|whatsapp|telegrambot|twitterbot|slackbot|facebookexternalhit|linkedinbot)
     action: ALLOW
   - name: player-comparisons
-    path_regex: ^/player/\d+/\d+/?$
+    path_regex: (?i)^/player/\d+/\d+/?$
     action: CHALLENGE
     challenge:
       algorithm: fast

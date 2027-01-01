@@ -55,7 +55,7 @@ server {
         proxy_set_header X-Forwarded-Host $host;
     }
 
-    location /theme/ {
+    location ~* ^/theme/ {
         valid_referers server_names;
 
         if ($invalid_referer) {
