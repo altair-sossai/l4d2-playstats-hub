@@ -13,7 +13,7 @@ public interface IChampionshipSeriesService
     Task SetCampaignAsync(int gameId, int? campaignId, long? by, CancellationToken cancellationToken = default);
     Task PickAsync(int gameId, int campaignId, long communityId, CancellationToken cancellationToken = default);
     Task VetoAsync(int seriesId, int campaignId, long communityId, CancellationToken cancellationToken = default);
-    Task SetVetoAsync(int seriesId, bool teamA, int? campaignId, long? by, CancellationToken cancellationToken = default);
+    Task SetVetoAsync(int seriesId, bool teamA, int? shownCampaignId, int? campaignId, long? by, CancellationToken cancellationToken = default);
     Task WalkoverAsync(int seriesId, int? winnerTeamId, long? by, CancellationToken cancellationToken = default);
     Task<int> DrawDecidersAsync(CancellationToken cancellationToken = default);
     Task<int> DrawLateChoicesAsync(CancellationToken cancellationToken = default);

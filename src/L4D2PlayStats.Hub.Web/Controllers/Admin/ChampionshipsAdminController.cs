@@ -409,7 +409,7 @@ public class ChampionshipsAdminController(
     }
 
     [HttpPost("{id:int}/series/{seriesId:int}")]
-    public async Task<IActionResult> SaveSeries(int id, int seriesId, string? scheduledAt, string? deadline, string? notes, int? winnerTeamId, int? teamAVeto, int? teamBVeto, bool veto, int? serverId, ChampionshipFinale finale, string? returnUrl, CancellationToken cancellationToken)
+    public async Task<IActionResult> SaveSeries(int id, int seriesId, string? scheduledAt, string? deadline, string? notes, int? winnerTeamId, int? teamAVeto, int? teamBVeto, int? teamAVetoShown, int? teamBVetoShown, bool veto, int? serverId, ChampionshipFinale finale, string? returnUrl, CancellationToken cancellationToken)
     {
         var zone = await siteClock.ZoneAsync(cancellationToken);
 
@@ -422,8 +422,8 @@ public class ChampionshipsAdminController(
 
             if (veto)
             {
-                await seriesService.SetVetoAsync(seriesId, true, teamAVeto is > 0 ? teamAVeto : null, Me, cancellationToken);
-                await seriesService.SetVetoAsync(seriesId, false, teamBVeto is > 0 ? teamBVeto : null, Me, cancellationToken);
+                await seriesService.SetVetoAsync(seriesId, true, teamAVetoShown is > 0 ? teamAVetoShown : null, teamAVeto is > 0 ? teamAVeto : null, Me, cancellationToken);
+                await seriesService.SetVetoAsync(seriesId, false, teamBVetoShown is > 0 ? teamBVetoShown : null, teamBVeto is > 0 ? teamBVeto : null, Me, cancellationToken);
             }
 
             await seriesService.WalkoverAsync(seriesId, winnerTeamId is > 0 ? winnerTeamId : null, Me, cancellationToken);

@@ -281,12 +281,16 @@ public class ChampionshipSeriesService(
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task SetVetoAsync(int seriesId, bool teamA, int? campaignId, long? by, CancellationToken cancellationToken = default)
+    public async Task SetVetoAsync(int seriesId, bool teamA, int? shownCampaignId, int? campaignId, long? by, CancellationToken cancellationToken = default)
     {
+        // The window of the series sends both vetoes on every save, each with the one it showed when it opened: a veto
+        // the administrator did not change stays as it is, also when a captain vetoed while the window was open.
+        if (campaignId == shownCampaignId)
+            return;
+
         var (championship, stage, series) = await loader.SeriesAsync(seriesId, cancellationToken);
         var current = teamA ? series.TeamAVetoCampaignId : series.TeamBVetoCampaignId;
 
-        // The window of the series sends both vetoes on every save: a veto that stays the same keeps who made it.
         if (campaignId == current)
             return;
 

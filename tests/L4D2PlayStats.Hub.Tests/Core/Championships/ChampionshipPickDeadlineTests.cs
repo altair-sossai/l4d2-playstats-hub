@@ -132,7 +132,7 @@ public class ChampionshipPickDeadlineTests
 
         await Assert.ThrowsExactlyAsync<ChampionshipException>(() => hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().VetoAsync(seriesId, campaigns[1].Id, CaptainB)));
 
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, false, campaigns[1].Id, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, false, null, campaigns[1].Id, Admin));
 
         var games = Series(await LoadAsync(hub, championship.Id), seriesId).Games.OrderBy(game => game.Number).ToList();
 
@@ -167,8 +167,8 @@ public class ChampionshipPickDeadlineTests
 
         var drawn = Series(await LoadAsync(hub, championship.Id), seriesId);
 
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, drawn.TeamAVetoCampaignId, Admin));
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, false, drawn.TeamBVetoCampaignId, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, drawn.TeamAVetoCampaignId, drawn.TeamAVetoCampaignId, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, false, drawn.TeamBVetoCampaignId, drawn.TeamBVetoCampaignId, Admin));
 
         var series = Series(await LoadAsync(hub, championship.Id), seriesId);
 
@@ -180,13 +180,40 @@ public class ChampionshipPickDeadlineTests
 
         var other = campaigns.First(campaign => campaign.Id != drawn.TeamAVetoCampaignId && campaign.Id != drawn.TeamBVetoCampaignId).Id;
 
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, other, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, drawn.TeamAVetoCampaignId, other, Admin));
 
         series = Series(await LoadAsync(hub, championship.Id), seriesId);
 
         Assert.AreEqual(other, series.TeamAVetoCampaignId);
         Assert.IsFalse(series.TeamAVetoDrawn);
         Assert.IsTrue(series.TeamBVetoDrawn);
+        Assert.AreEqual(1, await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipLogs.CountAsync(log => log.ChampionshipId == championship.Id && log.Text == "Set a veto in {0}")));
+    }
+
+    [TestMethod]
+    public async Task AVetoMadeWhileTheWindowOfTheSeriesWasOpenSurvivesItsSave()
+    {
+        using var hub = new TestHub();
+
+        var (championship, seriesId) = await SeriesAsync(hub);
+        var campaigns = await hub.RunAsync(services => services.GetRequiredService<IChampionshipLoadService>().CampaignsAsync());
+
+        await ScheduleAsync(hub, seriesId, hub.Clock.UtcNow.AddDays(5));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().VetoAsync(seriesId, campaigns[0].Id, CaptainA));
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, null, null, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, null, campaigns[0].Id, Admin));
+
+        var kept = Series(await LoadAsync(hub, championship.Id), seriesId);
+
+        Assert.AreEqual(campaigns[0].Id, kept.TeamAVetoCampaignId);
+        Assert.AreEqual(0, await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipLogs.CountAsync(log => log.ChampionshipId == championship.Id && log.Text == "Set a veto in {0}")));
+
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, null, campaigns[1].Id, Admin));
+
+        var changed = Series(await LoadAsync(hub, championship.Id), seriesId);
+
+        Assert.AreEqual(campaigns[1].Id, changed.TeamAVetoCampaignId);
         Assert.AreEqual(1, await hub.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipLogs.CountAsync(log => log.ChampionshipId == championship.Id && log.Text == "Set a veto in {0}")));
     }
 
@@ -207,7 +234,7 @@ public class ChampionshipPickDeadlineTests
         await Assert.ThrowsExactlyAsync<ChampionshipException>(() => hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().PickAsync(games[0].Id, campaigns[1].Id, CaptainA)));
         await Assert.ThrowsExactlyAsync<ChampionshipException>(() => hub.RunAsync(services => services.GetRequiredService<IChampionshipScheduleService>().ProposeAsync(seriesId, date.AddDays(1), CaptainA)));
 
-        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, campaigns[0].Id, Admin));
+        await hub.RunAsync(services => services.GetRequiredService<IChampionshipSeriesService>().SetVetoAsync(seriesId, true, null, campaigns[0].Id, Admin));
 
         Assert.AreEqual(campaigns[0].Id, Series(await LoadAsync(hub, championship.Id), seriesId).TeamAVetoCampaignId);
     }

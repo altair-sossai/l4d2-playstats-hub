@@ -268,6 +268,38 @@ public partial class ChampionshipChecklistTests
         Assert.Contains("In 4 days", shown);
     }
 
+    [TestMethod]
+    public async Task TheWindowOfTheSeriesKeepsAVetoACaptainMadeWhileItWasOpen()
+    {
+        using var factory = await ChampionshipWeb.FactoryAsync();
+
+        var (slug, series) = await KnockoutAsync(factory, 2);
+        var seriesId = series[0];
+        var area = $"/championships/{slug}/captain";
+        var championshipId = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().Championships.Where(championship => championship.Slug == slug).Select(championship => championship.Id).SingleAsync());
+        var games = $"/admin/championships/{championshipId}?tab=games";
+
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+        using var captainA = factory.Client(FirstPlayer);
+
+        var window = await administrator.GetStringAsync(games);
+        var tasks = await captainA.GetStringAsync(area);
+        var campaignId = Regex.Match(tasks, $"id=\"captain-veto-{seriesId}\">\\s*<option value=\"(\\d+)\"").Groups[1].Value;
+
+        await HubWebFactory.PostFormAsync(captainA, area, $"{area}/series/{seriesId}/veto", new Dictionary<string, string> { ["campaignId"] = campaignId });
+
+        var fields = new Dictionary<string, string> { ["veto"] = "true", ["teamAVeto"] = string.Empty, ["teamAVetoShown"] = string.Empty, ["teamBVeto"] = string.Empty, ["teamBVetoShown"] = string.Empty };
+        var saved = await HubWebFactory.PostFormAsync(administrator, games, $"/admin/championships/{championshipId}/series/{seriesId}", fields);
+        var vetoed = await factory.RunAsync(services => services.GetRequiredService<HubDbContext>().ChampionshipSeries.Where(item => item.Id == seriesId).Select(item => item.TeamAVetoCampaignId).SingleAsync());
+        var reopened = await administrator.GetStringAsync(games);
+
+        Assert.Contains("<input type=\"hidden\" name=\"teamAVetoShown\">", window);
+        Assert.Contains("<input type=\"hidden\" name=\"teamBVetoShown\">", window);
+        Assert.AreEqual(HttpStatusCode.Redirect, saved.StatusCode);
+        Assert.AreEqual(int.Parse(campaignId), vetoed);
+        Assert.Contains($"name=\"teamAVetoShown\" value=\"{campaignId}\"", reopened);
+    }
+
     private static async Task<(string Slug, List<int> Series)> KnockoutAsync(HubWebFactory factory, int teams, bool veto = true)
     {
         return await factory.RunAsync(async services =>
