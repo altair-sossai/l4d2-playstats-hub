@@ -24,7 +24,7 @@ public Plugin myinfo =
     name        = "L4D2 - Championship access",
     author      = "Altair Sossai",
     description = "Keeps the server of a championship game for the players of both teams and the staff of the championship, as L4D2 PlayStats Hub says",
-    version     = "1.1.1",
+    version     = "1.1.2",
     url         = "https://github.com/altair-sossai/l4d2-playstats-hub"
 };
 
@@ -32,7 +32,8 @@ ConVar g_cvGame;
 
 bool g_bActive,
      g_bInterrupted,
-     g_bUnanswered;
+     g_bUnanswered,
+     g_bPending;
 
 char g_sChampionship[NAME_LENGTH],
      g_sFirstMap[MAP_LENGTH];
@@ -123,18 +124,24 @@ Action Command_Status(int args)
 
 void Sync()
 {
-    HTTPRequest request = PlayStatsHub_CreateRequest(ACCESS_PATH);
+    if (g_bPending)
+        return;
+
+    HTTPRequest request = PlayStatsHub_CreateShortRequest(ACCESS_PATH);
     if (request == null)
     {
         KeepLastAnswer(0);
         return;
     }
 
+    g_bPending = true;
     request.Get(Access_Response);
 }
 
 void Access_Response(HTTPResponse response, any value)
 {
+    g_bPending = false;
+
     JSONObject result = response.Status == HTTPStatus_OK && PlayStatsHub_HasJson(response) ? view_as<JSONObject>(response.Data) : null;
     if (result == null || !result.HasKey("active"))
     {
@@ -145,6 +152,12 @@ void Access_Response(HTTPResponse response, any value)
     if (!result.GetBool("active"))
     {
         Open();
+        return;
+    }
+
+    if (!result.HasKey("players"))
+    {
+        KeepLastAnswer(view_as<int>(response.Status));
         return;
     }
 
