@@ -13,22 +13,22 @@
                 <h3 class="panel-title"><span class="glyphicon glyphicon-user"></span> @L["Teams and players"]</h3>
             </div>
             <div class="panel-body">
-                <div class="row">
-                    <div class="col-sm-6 form-group">
+                <div class="row admin-fields">
+                    <div class="col-xs-6 form-group">
                         <label for="PlayersPerGame">@L["Players per game"]</label>
                         <input type="number" class="form-control" id="PlayersPerGame" name="PlayersPerGame" min="1" max="@CoreConsts.ChampionshipMaxPlayersPerGame" value="@championship.PlayersPerGame">
                     </div>
-                    <div class="col-sm-6 form-group">
+                    <div class="col-xs-6 form-group">
                         <label for="RosterSize">@L["Players per team"] @FieldHelp.Tip(L["The most players a team can have, counting the substitutes."])</label>
                         <input type="number" class="form-control" id="RosterSize" name="RosterSize" min="1" max="@CoreConsts.ChampionshipMaxRoster" value="@championship.RosterSize">
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-sm-6 form-group">
+                <div class="row admin-fields">
+                    <div class="col-xs-6 form-group">
                         <label for="MaxParticipants">@L["Places"] @FieldHelp.Tip(L["The most participants the championship takes. Empty for no limit."])</label>
                         <input type="number" class="form-control" id="MaxParticipants" name="MaxParticipants" min="0" value="@championship.MaxParticipants">
                     </div>
-                    <div class="col-sm-6 form-group">
+                    <div class="col-xs-12 col-sm-6 form-group">
                         <label for="DraftMethod">@L["Team formation"] @FieldHelp.More(L["How the players are placed in the teams."], L["Team formation"], L["Manual: the administration puts each player in a team.\nRoulette: each spin draws a team among the ones with fewest players and a player without a team.\nPots: the participants are split in pots, and each team gets one player of each pot; the player of the first pot becomes the captain.\nSnake draft: the captains are drawn in an order and choose one player each, in the order A, B, C, D and then D, C, B, A.\nLinear draft: the same, always in the order A, B, C, D."])</label>
                         <select class="form-control" id="DraftMethod" name="DraftMethod">
                             @foreach (var method in Enum.GetValues<ChampionshipDraftMethod>())
@@ -69,13 +69,13 @@
                         @FieldHelp.More(L["When a match arrives from a server, it is linked to the game with the same campaign, both teams on opposite sides and a date near the time of the match."], L["Link the matches by themselves"], L["The game needs a date and a campaign. The match is linked when its campaign is the campaign of the game, at least half of the players of each team are in it on opposite sides, and it started within the hours of tolerance before or after the date of the series.\nWhile the match is played, the game shows In progress with the score of the maps played, and the standings and the bracket do not change.\nThe game ends when every map of the campaign is played, when no statistics arrive for the minutes set below (a game that ends early, such as on the third map), or when an administrator clicks End the game in the window of the game. Only then the winner moves on.\nA match unlinked by an administrator is not linked again to that game."])
                     </label>
                 </div>
-                <div class="row">
-                    <div class="col-sm-6 form-group" style="margin-bottom: 0">
+                <div class="row admin-fields">
+                    <div class="col-xs-6 form-group">
                         <label for="AutoLinkHours">@L["Hours of tolerance"] @FieldHelp.Tip(L["How many hours before or after the date of the series the match can start, for a game that is late or early."])</label>
                         <input type="number" class="form-control" id="AutoLinkHours" name="AutoLinkHours" min="1" max="@CoreConsts.ChampionshipMaxAutoLinkHours" value="@championship.AutoLinkHours">
                     </div>
-                    <div class="col-sm-6 form-group" style="margin-bottom: 0">
-                        <label for="AutoCloseMinutes">@L["End after (minutes)"] @FieldHelp.Tip(L["A game in progress ends after this many minutes without new statistics of its match."])</label>
+                    <div class="col-xs-6 form-group">
+                        <label for="AutoCloseMinutes">@L["End after (min)"] @FieldHelp.Tip(L["A game in progress ends after this many minutes without new statistics of its match."])</label>
                         <input type="number" class="form-control" id="AutoCloseMinutes" name="AutoCloseMinutes" min="@CoreConsts.ChampionshipMinAutoCloseMinutes" max="@CoreConsts.ChampionshipMaxAutoCloseMinutes" value="@championship.AutoCloseMinutes">
                     </div>
                 </div>
@@ -88,8 +88,8 @@
         <h3 class="panel-title"><span class="glyphicon glyphicon-play"></span> @L["Games"]</h3>
     </div>
     <div class="panel-body">
-        <div class="row">
-            <div class="col-sm-6 form-group">
+        <div class="row admin-fields">
+            <div class="col-xs-6 col-sm-3 form-group">
                 <label for="SuggestedWeekday">@L["Suggested day"] @FieldHelp.Tip(L["Only a suggestion, shown on the page of the championship and to the captains when they propose a date. The captains can choose another day and time."])</label>
                 <select class="form-control" id="SuggestedWeekday" name="SuggestedWeekday">
                     <option value="">@L["Any day"]</option>
@@ -99,18 +99,16 @@
                     }
                 </select>
             </div>
-            <div class="col-sm-6 form-group">
+            <div class="col-xs-6 col-sm-3 form-group">
                 <label for="suggestedTime">@L["Suggested time"] @FieldHelp.Tip(L["In the time zone of the site: {0}. Empty for no suggestion.", Model.Page.TimeZone.Id])</label>
                 <input type="time" class="form-control" id="suggestedTime" name="suggestedTime" value="@ChampionshipDates.TimeInput(championship.SuggestedMinute)">
             </div>
-        </div>
-        <div class="row">
-            <div class="col-sm-6 form-group">
-                <label for="NextGameBannerDays">@L["Banner of the next game (days before)"] @FieldHelp.Tip(L["How many days before a scheduled series the banner with the next game appears at the top of every page of the site. Only the nearest game of all the championships is shown. 0 turns it off for this championship."])</label>
+            <div class="col-xs-6 col-sm-3 form-group">
+                <label for="NextGameBannerDays">@L["Banner (days before)"] @FieldHelp.Tip(L["How many days before a scheduled series the banner with the next game appears at the top of every page of the site. Only the nearest game of all the championships is shown. 0 turns it off for this championship."])</label>
                 <input type="number" class="form-control" id="NextGameBannerDays" name="NextGameBannerDays" min="0" max="@CoreConsts.ChampionshipMaxNextGameBannerDays" value="@championship.NextGameBannerDays">
             </div>
-            <div class="col-sm-6 form-group">
-                <label for="BroadcastMinutesBefore">@L["Highlight the broadcasts (minutes before)"] @FieldHelp.Tip(L["How many minutes before the date of a series its broadcasts stand out on the banner of the site, the next game and the page of the series. They stay highlighted until the game ends or {0} hours after the date. 0 highlights them only from the time of the game.", CoreConsts.ChampionshipNextGameLiveHours])</label>
+            <div class="col-xs-6 col-sm-3 form-group">
+                <label for="BroadcastMinutesBefore">@L["Broadcasts (min before)"] @FieldHelp.Tip(L["How many minutes before the date of a series its broadcasts stand out on the banner of the site, the next game and the page of the series. They stay highlighted until the game ends or {0} hours after the date. 0 highlights them only from the time of the game.", CoreConsts.ChampionshipNextGameLiveHours])</label>
                 <input type="number" class="form-control" id="BroadcastMinutesBefore" name="BroadcastMinutesBefore" min="0" max="@CoreConsts.ChampionshipMaxBroadcastMinutesBefore" value="@championship.BroadcastMinutesBefore">
             </div>
         </div>
@@ -144,13 +142,13 @@
                 @FieldHelp.More(L["The captains have until the hours set below before the date of each series to veto and to choose their campaigns. After that, the site draws what is still missing."], L["Deadlines of the captains"], L["The time limits are counted back from the date of the series, so they only start once the date is set. The captain area shows each team until when it can veto and choose.\nWhen the time to veto ends, the site draws the veto of each team that did not veto, among the campaigns it could still veto. When the time to choose ends, the site draws the campaign of each game whose team did not choose, among the campaigns that team could still choose, and the teams can no longer change their campaigns. The deciding game is still drawn as soon as both campaigns are set.\nThe captains of both teams get a notification and the history of the championship keeps each draw. The administration can still change any veto or campaign on the Games tab. Nothing is drawn while the actions of the captains are paused."])
             </label>
         </div>
-        <div class="row">
-            <div class="col-sm-6 form-group" style="margin-bottom: 0">
-                <label for="VetoHoursBefore">@L["Vetoes until (hours before)"] @FieldHelp.Tip(L["How many hours before the date of the series the vetoes close. It cannot be less than the time of the campaigns, so the teams still have time to choose after the vetoes."])</label>
+        <div class="row admin-fields">
+            <div class="col-xs-6 col-sm-3 form-group">
+                <label for="VetoHoursBefore">@L["Vetoes (hours before)"] @FieldHelp.Tip(L["How many hours before the date of the series the vetoes close. It cannot be less than the time of the campaigns, so the teams still have time to choose after the vetoes."])</label>
                 <input type="number" class="form-control" id="VetoHoursBefore" name="VetoHoursBefore" min="0" max="@CoreConsts.ChampionshipMaxPickHoursBefore" value="@championship.VetoHoursBefore">
             </div>
-            <div class="col-sm-6 form-group" style="margin-bottom: 0">
-                <label for="PickHoursBefore">@L["Campaigns until (hours before)"] @FieldHelp.Tip(L["How many hours before the date of the series the teams can still choose and change their campaigns."])</label>
+            <div class="col-xs-6 col-sm-3 form-group">
+                <label for="PickHoursBefore">@L["Campaigns (hours before)"] @FieldHelp.Tip(L["How many hours before the date of the series the teams can still choose and change their campaigns."])</label>
                 <input type="number" class="form-control" id="PickHoursBefore" name="PickHoursBefore" min="0" max="@CoreConsts.ChampionshipMaxPickHoursBefore" value="@championship.PickHoursBefore">
             </div>
         </div>

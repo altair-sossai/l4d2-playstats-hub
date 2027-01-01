@@ -73,17 +73,17 @@ With the **Ban requests** module on, a signed-in player has the **Ask for a ban*
 
 | Setting | Default | What it does |
 |---|---|---|
-| Seconds before the command | 45 | How much of what came before the command a new clip keeps. |
-| Seconds after the command | 15 | How much of what came after it a new clip keeps. |
-| Most seconds before, chosen by the author | 120 | How far back the author can take the start. |
-| Most seconds after, chosen by the author | 60 | How far ahead the author can take the end. |
+| Seconds before | 45 | How much of what came before the command a new clip keeps. |
+| Seconds after | 15 | How much of what came after it a new clip keeps. |
+| Maximum before | 120 | How far back the author can take the start. |
+| Maximum after | 60 | How far ahead the author can take the end. |
 | Who can watch a new clip | Only the author | Whether a new clip waits for its author to show it to everyone. |
-| Seconds between two clips of a player | 60 | `0` for no wait. |
-| Clips of a player in a match | 10 | `0` for no limit. |
+| Seconds between clips | 60 | `0` for no wait. |
+| Clips per match | 10 | `0` for no limit. |
 | Spectators can make clips | Yes | Whether the command also answers who only watches. |
-| Extra wait for the video, in seconds | 30 | Added to the delay of the broadcast, for the time YouTube takes to make the video available. |
+| Extra wait (s) | 30 | Added to the delay of the broadcast, for the time YouTube takes to make the video available. |
 
-When the clips start too early or too late in the video, **Adjustment of the position, in seconds** corrects all of them at once. It is in **Settings > Broadcasts**, because it also serves the YouTube button of the matches. See [Broadcasts](administration.md#broadcasts).
+When the clips start too early or too late in the video, **Adjustment (s)** corrects all of them at once. It is in **Settings > Broadcasts**, because it also serves the YouTube button of the matches. See [Broadcasts](administration.md#broadcasts).
 
 The game servers need the `l4d2_clip` plugin. See [Connecting a game server](../game-server.md#step-5-load-the-plugins-in-your-match-modes).
 

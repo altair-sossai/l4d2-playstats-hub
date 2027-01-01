@@ -75,14 +75,14 @@ La pestaña **Configuración** de **Administración → Solicitudes de baneo**:
 
 | Ajuste | Predeterminado |
 |---|---|
-| Solicitudes abiertas por jugador | 2 |
-| Mínimo de partidas para pedir un baneo | 0 (siempre hace falta una partida con o contra el jugador) |
-| Días antes de volver a pedir sobre el mismo jugador | 30 |
+| Solicitudes abiertas | 2 |
+| Partidas para pedir | 0 (siempre hace falta una partida con o contra el jugador) |
+| Días para pedir de nuevo | 30 |
 | Horas de una votación | 72 |
 | Cuándo termina una votación: al final del plazo, o al alcanzar el mínimo de votos (se comprueba cada minuto), cuando solo deciden los primeros votos | Al final del plazo |
 | Mínimo de votos | 10 |
 | Votos a favor para aprobar | 60% |
-| Mínimo de partidas para votar | 1 |
+| Partidas para votar | 1 |
 | Mostrar quién votó y cómo | Activado |
 
 Un nuevo término, mínimo de votos o porcentaje vale para las próximas votaciones. Marca **Cambiar también las votaciones en curso** antes de guardar para aplicarlo a ellas, salvo a una votación sobre ti.

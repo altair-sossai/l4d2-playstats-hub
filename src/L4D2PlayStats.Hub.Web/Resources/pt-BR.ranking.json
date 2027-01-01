@@ -22,6 +22,6 @@
   "in total": "no total",
   "in a row": "seguidas",
   "Averages per game: only players with {0} or more games": "Médias por jogo: só quem tem {0} jogos ou mais",
-  "Games for the averages of the season highlights": "Jogos para as médias dos destaques da temporada",
+  "Games for averages": "Jogos para médias",
   "Games (wins plus losses) a player needs in the season to appear in the highlights measured per game, such as damage to the Tank. It keeps a player with a single good game from leading them. 20 by default; 1 includes everyone.": "Jogos (vitórias mais derrotas) que o jogador precisa ter na temporada para aparecer nos destaques medidos por jogo, como o dano ao Tank. Evita que alguém com um único jogo bom lidere esses destaques. 20 por padrão; 1 inclui todos."
 }

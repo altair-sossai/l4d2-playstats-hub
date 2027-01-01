@@ -294,7 +294,7 @@ Authorization: <el token del servidor>
 | Respuesta | Cuándo |
 |---|---|
 | `200` con `survivors`, `infected` y `survivorsChance` | Todos los jugadores están en el ranking de la comunidad. |
-| `409` con `error: "unranked"` y `players` | Algunos jugadores no están en el ranking de la comunidad: tienen menos comparaciones que **Mínimo de comparaciones para aparecer en la lista**. El mix no empieza. |
+| `409` con `error: "unranked"` y `players` | Algunos jugadores no están en el ranking de la comunidad: tienen menos comparaciones que **Mínimo de comparaciones**. El mix no empieza. |
 | `400` | La lista está vacía, es impar, tiene más de 16, repite un jugador o tiene un SteamID64 inválido. |
 | `404` | El módulo del ranking de la comunidad está desactivado. |
 

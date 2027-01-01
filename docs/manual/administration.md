@@ -111,13 +111,13 @@ The rest of the tab is for the program that broadcasts the matches of this serve
 | Broadcast the matches of this server | Off | While it is on, the program joins the server and goes on air when a match starts. Turning it off during a broadcast ends it, as when the match ends. |
 | Title of the broadcast (optional) | `{campaign} {score} \| {server}` | The title on YouTube: `{campaign}` becomes the name of the campaign, `{score}` the score, `{server}` the name of the server and `{date}` the day and time the broadcast started. Up to 100 characters. |
 | Who can watch the broadcast | Public | **Public** lists the broadcast on the channel, **Unlisted** leaves it to who has the link, and **Private** to the owner of the channel; the video of a private broadcast does not appear on the [page of the server](live-server.md). |
-| Players needed to broadcast (optional) | 4 | How many players, survivors and infected together, the server needs for a broadcast to start. From 1 to 30. |
-| Seconds before the broadcast starts (optional) | 30 | How long the server must have those players before the program joins it. From 0 to 600. |
-| Seconds before the broadcast ends (optional) | 300 | How long the server must be without those players before the broadcast ends, so that a pause or a change of map does not end it. From 30 to 3600. |
-| Delay of the broadcast, in seconds (optional) | 60 | How far behind the game the broadcast shows it, so that nobody watching it can tell a team where the other team is. From 60 to 900. It is not the delay of the live page, which the **Live server page** tab of the game servers sets for every server. |
-| Video quality of the broadcast | 1080p | The size of the video of the broadcast: **720p** (1280x720) or **1080p** (1920x1080). |
-| Frames per second of the broadcast | 60 | How many frames the video of the broadcast has each second: **30** or **60**. |
-| Video bitrate of the broadcast, in kbps (optional) | Automatic | How much data the video of the broadcast uses each second. From 2000 to 20000. Empty uses the bitrate of the quality and the frames per second chosen: 4000 for 720p at 30, 6000 for 720p at 60, 8000 for 1080p at 30 and 12000 for 1080p at 60. Measured on the machine of the project, 1080p only looks better than 720p from about 9000 kbps; below that, choose 720p. |
+| Minimum players | 4 | How many players, survivors and infected together, the server needs for a broadcast to start. From 1 to 30. |
+| Starts after (s) | 30 | How long the server must have those players before the program joins it. From 0 to 600. |
+| Ends after (s) | 300 | How long the server must be without those players before the broadcast ends, so that a pause or a change of map does not end it. From 30 to 3600. |
+| Delay (s) | 60 | How far behind the game the broadcast shows it, so that nobody watching it can tell a team where the other team is. From 60 to 900. It is not the delay of the live page, which the **Live server page** tab of the game servers sets for every server. |
+| Video quality | 1080p | The size of the video of the broadcast: **720p** (1280x720) or **1080p** (1920x1080). |
+| Frames per second | 60 | How many frames the video of the broadcast has each second: **30** or **60**. |
+| Bitrate (kbps) | Automatic | How much data the video of the broadcast uses each second. From 2000 to 20000. Empty uses the bitrate of the quality and the frames per second chosen: 4000 for 720p at 30, 6000 for 720p at 60, 8000 for 1080p at 30 and 12000 for 1080p at 60. Measured on the machine of the project, 1080p only looks better than 720p from about 9000 kbps; below that, choose 720p. |
 
 **Save** saves the account and these values together: a text that is not a Steam account, or a value outside its range, is refused and nothing is saved. None of these values is in the [public API](../public-api.md).
 
@@ -190,17 +190,17 @@ To stop one action and keep the module visible, use a [pause](pauses.md). **Read
 | Win | 85 | Experience for a won match. |
 | Loss | −80 | Experience for a lost match. |
 | Rage quit | −150 | Experience for leaving a match before the end. It replaces everything else from that match. |
-| MVP in special infected damage, per round | 8 | Experience for each SI MVP award. |
-| MVP in common infected, per round | 6 | Experience for each CI MVP award. |
-| Tank wipe, per round | 50 | Experience for each [tank wipe](ranking.md#tank-wipes). 0 gives none. |
-| Minimum matches to appear in the ranking | 0 | Games (wins plus losses) a player needs to be listed. |
-| Players in the ranking of the home page | 100 | How many players the ranking of the home page and of previous seasons lists at most, up to 500. |
-| Players shown before Show more | 50 | How many of them appear before **Show more**. |
-| Games for the averages of the season highlights | 20 | Games a player needs in the season to appear in the highlights measured per game of the [result of a season](seasons-and-history.md#the-result-of-a-season), from 1 to 500. 1 includes everyone. |
-| Matches per page in Last matches | 50 | From 10 to 200. |
-| Recent matches on the player page | 50 | From 10 to 200. |
-| Default punishment, in points | 150 | The value already filled in when punishing a player in [Moderation > Punishments](moderation.md#punishments). |
-| Hours without files that split two matches | 6 | Files of a game server further apart than this belong to different matches. Applies to new matches, or to all of them after **Reprocess all matches**. |
+| SI MVP | 8 | Experience for each SI MVP award. |
+| CI MVP | 6 | Experience for each CI MVP award. |
+| Tank wipe | 50 | Experience for each [tank wipe](ranking.md#tank-wipes). 0 gives none. |
+| Minimum matches | 0 | Games (wins plus losses) a player needs to be listed. |
+| Players listed | 100 | How many players the ranking of the home page and of previous seasons lists at most, up to 500. |
+| Visible at first | 50 | How many of them appear before **Show more**. |
+| Games for averages | 20 | Games a player needs in the season to appear in the highlights measured per game of the [result of a season](seasons-and-history.md#the-result-of-a-season), from 1 to 500. 1 includes everyone. |
+| Matches per page | 50 | From 10 to 200. |
+| Matches of the player | 50 | From 10 to 200. |
+| Default punishment | 150 | The value already filled in when punishing a player in [Moderation > Punishments](moderation.md#punishments). |
+| Hours between matches | 6 | Files of a game server further apart than this belong to different matches. Applies to new matches, or to all of them after **Reprocess all matches**. |
 | Keep matches played on maps that are not in the campaign list | On | See [Matches > How files become matches](matches.md#how-files-become-matches). |
 
 ![The Ranking points tab](../images/en/admin-settings-ranking.webp)
@@ -214,7 +214,7 @@ The points apply to every season right away, past seasons included, because the 
 | Setting | Default | What it does |
 |---|---|---|
 | Who can see related accounts | Everyone | **Everyone** shows the [Related accounts](players.md#related-accounts) panel to every visitor, as the old site did. **Administrators only** hides it from visitors and players who are not administrators, on the player page and on the page of a player who is not ranked. |
-| Months to keep the player connections | 3 | Connections not seen for longer than this, with the IP addresses, are deleted every day. From 1 to 60. |
+| Months of connections | 3 | Connections not seen for longer than this, with the IP addresses, are deleted every day. From 1 to 60. |
 
 This setting covers the site only. The `l4d2_gameinfo_sync` plugin still announces related accounts in the game chat while `gameinfo_related_accounts_chat` is `1`; set it to `0` in `cfg/playstats.cfg` to keep them out of the chat too. Administrators always see the connections in [Moderation > Player connections](moderation.md#player-connections).
 
@@ -230,8 +230,8 @@ The keys of the YouTube channel the matches are broadcast to, for the program th
 | Refresh token | The refresh token of the channel. It is never written back to the page: an empty field keeps the saved one. |
 | Remove the saved YouTube keys | Clears the three values. |
 | Show a YouTube button on the matches that were broadcast | On by default. The button opens the video where the match starts, in [Last matches](matches.md#the-match-list), on the page of the match and on the page of a player. Only broadcasts made since the site keeps the position of the video have it, and a video removed from YouTube leaves the button without a video. |
-| Seconds shown before the start of the match | How much of the video comes before the start of the match when the button opens it. From 0 to 300, 5 by default. |
-| Adjustment of the position, in seconds | Moves the start of every match and of every [clip](clips.md) in the video, also the ones already made: a positive number when they start too early, a negative one when they start too late. From -60 to 60, 0 by default. |
+| Seconds before | How much of the video comes before the start of the match when the button opens it. From 0 to 300, 5 by default. |
+| Adjustment (s) | Moves the start of every match and of every [clip](clips.md) in the video, also the ones already made: a positive number when they start too early, a negative one when they start too late. From -60 to 60, 0 by default. |
 
 The client secret and the refresh token are saved encrypted, with the [secrets key](backups-and-updates.md#the-secrets-key). They never leave the site: when the program has to create, rename or end a broadcast, it asks the site, the site asks Google for an access that lasts about one hour, and only that access goes to the program. The site keeps that access in memory and gives the same one until five minutes before it expires, so Google is asked about once an hour; an access is only given with the keys it was asked with, so after the keys change the site asks Google again. Each access given is written to the log of the site with the server and the address that asked, never with the access itself. The programs at the same address can make 60 requests a minute together, whatever the server; past that the site answers `429` with the seconds to wait in `Retry-After`.
 
@@ -293,7 +293,7 @@ The site uploads a zip of its data to an Azure Storage container every few hours
 | Container | Only with a connection string. The container is created when it does not exist. |
 | Every, in hours | From 1 to 168. 8 by default. |
 | Backups to keep | From 1 to 1000. 30 by default. After each backup the oldest files beyond this number are deleted. |
-| File name prefix | The start of the file names, `hub-backup` by default. Only files with this prefix are counted and deleted. |
+| File prefix | The start of the file names, `hub-backup` by default. Only files with this prefix are counted and deleted. |
 
 ![The Azure Storage tab](../images/en/admin-backup-storage.webp)
 

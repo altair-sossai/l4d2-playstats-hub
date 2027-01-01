@@ -132,7 +132,7 @@ Os jogadores são ordenados por experiência. Quando dois jogadores têm a mesma
 | Pontos por vitória, derrota e rage quit | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 85, −80, −150 |
 | Pontos para cada MVP de SI e cada MVP de CI | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 8, 6 |
 | Pontos para cada tank wipe | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 50 |
-| Mínimo de partidas para aparecer no ranking | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 0 |
+| Mínimo de partidas | [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking) | 0 |
 | Quais modos de jogo contam, de quantos mapas uma partida precisa e quanto cada um precisa durar | [Modos de jogo](game-modes-and-campaigns.pt.md#modos-de-jogo) | 4v4 com pelo menos 2 mapas de 3 minutos ou mais |
 | Duração da temporada | [Configurações > Temporadas](administration.pt.md#temporadas) | 2 meses |
 

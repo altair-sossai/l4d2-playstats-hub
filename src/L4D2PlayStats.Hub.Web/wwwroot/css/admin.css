@@ -214,6 +214,17 @@
         margin-left: auto;
     }
 
+.admin-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+    .admin-fields::before,
+    .admin-fields::after {
+        display: none;
+    }
+
 .admin-form-actions {
     clear: both;
     margin: 4px 0 20px;

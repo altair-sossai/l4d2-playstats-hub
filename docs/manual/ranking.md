@@ -132,7 +132,7 @@ Players are ordered by experience. When two players have the same experience, th
 | Points for a win, a loss and a rage quit | [Settings > Ranking points](administration.md#ranking-points) | 85, −80, −150 |
 | Points for each SI MVP and each CI MVP | [Settings > Ranking points](administration.md#ranking-points) | 8, 6 |
 | Points for each tank wipe | [Settings > Ranking points](administration.md#ranking-points) | 50 |
-| Minimum matches to appear in the ranking | [Settings > Ranking points](administration.md#ranking-points) | 0 |
+| Minimum matches | [Settings > Ranking points](administration.md#ranking-points) | 0 |
 | Which game modes count, how many maps a match needs and how long each one must last | [Game modes](game-modes-and-campaigns.md#game-modes) | 4v4 with at least 2 maps of 3 minutes or more |
 | Season length | [Settings > Seasons](administration.md#seasons) | 2 months |
 

@@ -85,9 +85,9 @@ Championship games are left out.
 |---|---|---|
 | What to do with an abandon | Only record it | While it only records, nobody is punished: use it to check the list first. The abandons recorded this way never count later. |
 | Minutes to come back | 5 | For who left, went to the spectators or was away. |
-| Minutes to come back after losing the connection | 10 | Never less than the time above. |
-| Days without an abandon to start over | 30 | When the count goes back to the first. |
-| Votes to end the match, in % | 60 | Of the players on the teams. From 51 to 100. |
+| Connection loss (min) | 10 | Never less than the time above. |
+| Days to start over | 30 | When the count goes back to the first. |
+| Votes to end (%) | 60 | Of the players on the teams. From 51 to 100. |
 | Experience lost and ban, in hours | 150 and 24, 300 and 48, 500 and 168 | For the 1st, the 2nd and the 3rd abandon on. `0` skips that part. |
 
 The game servers read the times when a map starts. The punishment uses the values of the moment when the abandon reaches the site.
