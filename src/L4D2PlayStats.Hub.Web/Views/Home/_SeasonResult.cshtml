@@ -1,0 +1,110 @@
+@model SeasonResultModel
+@inject ICurrentUser CurrentUser
+@inject ISettingsService Settings
+
+@{
+    var site = await Settings.GetAsync<SiteSettings>();
+    var url = PlayerUrls.SeasonResult(Model.Season);
+    var runnersUp = Model.Players.Skip(1).Take(AppConsts.SeasonPodiumPlayers - 1).ToList();
+    var others = Model.Players.Skip(AppConsts.SeasonPodiumPlayers).Take(AppConsts.SeasonResultPlayers - AppConsts.SeasonPodiumPlayers).ToList();
+}
+
+<link rel="stylesheet" href="~/css/pages/season-result.css" asp-append-version="true"/>
+
+<div class="season-head">
+    <h2>@L["Season result"]</h2>
+    <p>
+        @Model.Period.Label(L) ·
+        @L["{0} games", Model.Matches.ToString("N0")] ·
+        @L["{0} players", Model.Players.Count.ToString("N0")] ·
+        <a href="@url" class="text-underline">@L["Link to this season"]</a>@await Html.PartialAsync("_CopyButton", $"{Context.Request.SiteUrl(site)}{url}")
+    </p>
+</div>
+
+<div class="season-champion">
+    @await Html.PartialAsync("_SeasonPodiumPlayer", Model.Champion)
+    @await Html.PartialAsync("_SeasonStats", SeasonStats.Champion(Model))
+</div>
+
+@if (runnersUp.Count > 0)
+{
+    <div class="row season-row">
+        @foreach (var player in runnersUp)
+        {
+            <div class="col-sm-6">
+                <div class="panel panel-default season-runner-up season-runner-up-@player.Position">
+                    @await Html.PartialAsync("_SeasonPodiumPlayer", player)
+                    @await Html.PartialAsync("_SeasonStats", SeasonStats.RunnerUp(player))
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.Highlights.Count > 0)
+{
+    <div class="season-section">
+        <h3>@L["Season highlights"]</h3>
+        @if (Model.Highlights.Any(highlight => highlight.Column.PerGame))
+        {
+            <small>@L["Averages per game: only players with {0} or more games", Model.HighlightMinimumGames]</small>
+        }
+    </div>
+
+    <div class="row season-row">
+        @foreach (var highlight in Model.Highlights)
+        {
+            <div class="col-sm-6 col-md-3">
+                @await Html.PartialAsync("_SeasonHighlight", highlight)
+            </div>
+        }
+    </div>
+}
+
+@if (others.Count > 0)
+{
+    <div class="season-section">
+        <h3>@L["From No. {0} to No. {1}", others[0].Position, others[^1].Position]</h3>
+    </div>
+
+    <table class="table table-striped table-hover table-bordered table-condensed season-table">
+        <thead>
+        <tr>
+            <th class="text-center">#</th>
+            <th colspan="2">@L["Player"]</th>
+            <th class="text-center">XP</th>
+            <th class="text-center">@L["Wins"]</th>
+            <th class="text-center hide-mobile">@L["Loss"]</th>
+            <th class="text-center hide-mobile">@L["Win rate"]</th>
+            <th class="text-center hide-mobile">@L["SI MVP"]</th>
+            <th class="text-center hide-mobile">@L["CI MVP"]</th>
+            <th class="text-center hide-mobile">@L["Tank wipes"]</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var player in others)
+        {
+            <tr class="@(CurrentUser.ItIsMe(player.CommunityId) ? "it-is-me" : null)">
+                <td class="text-center">#@player.Position</td>
+                <td class="season-table-photo">
+                    <a href="@PlayerUrls.Details(player.CommunityId)">
+                        <img src="@AppConsts.AvatarUrl@player.CommunityId" alt="" loading="lazy" onerror="imgOnError(this)"/>
+                    </a>
+                </td>
+                <td><a href="@PlayerUrls.Details(player.CommunityId)" title="@player.MainName">@player.MainName.TruncatePlayerName()</a></td>
+                <td class="text-center">@player.Experience.ToString("N0")</td>
+                <td class="text-center">@player.Wins.ToString("N0")</td>
+                <td class="text-center hide-mobile">@player.Loss.ToString("N0")</td>
+                <td class="text-center hide-mobile">@player.WinRate.ToString("P0")</td>
+                <td class="text-center hide-mobile">@player.MvpSiDamage.ToString("N0")</td>
+                <td class="text-center hide-mobile">@player.MvpCommon.ToString("N0")</td>
+                <td class="text-center hide-mobile">@player.TankWipes.ToString("N0")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<div class="text-center season-full-ranking">
+    <a href="@PlayerUrls.Summary(null, false, PlayerUrls.SeasonQuery(Model.Season.Id))" class="btn btn-primary btn-sm">@L["View full ranking"]</a>
+</div>

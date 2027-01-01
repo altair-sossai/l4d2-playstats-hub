@@ -33,13 +33,18 @@
     @await Html.PartialAsync("_VoteInvite", new VoteInviteModel(true, false))
 }
 
-@if (Model.Ranking.Count == 0 && Model.LastHistory != null)
+@if (Model.Ranking.Count == 0 && Model.LastSeason != null)
 {
-    <div style="margin-top: 15px">
-        @await Html.PartialAsync("_PeriodSelector", new PlayerPeriodSelectorModel(Model.Period, query => string.IsNullOrEmpty(query) ? "/" : $"/?{query}"))
+    <div class="row" style="margin-top: 15px">
+        <div class="col-sm-6">
+            @await Html.PartialAsync("_PeriodSelector", new PlayerPeriodSelectorModel(Model.Period, query => string.IsNullOrEmpty(query) ? "/" : $"/?{query}"))
+        </div>
+        <div class="col-sm-6">
+            <small class="text-right season-starting">@L["The new season has started. Its ranking shows here after the first match."]</small>
+        </div>
     </div>
 
-    @await Html.PartialAsync("_LastRankingTopSix", Model.LastHistory)
+    @await Html.PartialAsync("_SeasonResult", Model.LastSeason)
 }
 else
 {
@@ -54,6 +59,11 @@ else
                 @if (Model.Period.IsCurrent)
                 {
                     @string.Format(L["Next reset in {0} day(s)"].Value, Model.NextResetIn)
+                    <text>|</text>
+                }
+                @if (Model.FinishedSeason != null && (Model.Period.IsCurrent || Model.Ranking.Count > 0))
+                {
+                    <a href="@PlayerUrls.SeasonResult(Model.FinishedSeason)">@(Model.Period.IsCurrent ? L["Result of the last season"] : L["Result of this season"])</a>
                     <text>|</text>
                 }
                 <a href="@PlayerUrls.Summary(null, false, Model.Period.IsCurrent ? PlayerUrls.YearQuery(Model.Period.CurrentSeason.StartsAt.Year) : Model.Period.Query)">@L["View previous rankings"]</a>

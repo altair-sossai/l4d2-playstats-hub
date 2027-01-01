@@ -44,10 +44,11 @@ Encima de la tabla:
 - **Período mostrado** abre el [selector de período](#elegir-el-período).
 - **Próximo reinicio en N día(s)** indica cuándo termina la temporada actual y el ranking vuelve a empezar.
 - **Ver rankings anteriores** abre la [lista de jugadores](players.es.md#la-lista-de-jugadores): del año actual cuando se muestra la temporada actual; si no, del período mostrado. Allí puedes elegir una temporada del año actual, cualquier año o todo el tiempo.
+- **Resultado de la última temporada** abre el [resultado](seasons-and-history.es.md#el-resultado-de-una-temporada) de la temporada que terminó por último. Con una temporada pasada seleccionada, **Resultado de esta temporada** abre su resultado.
 
 Se muestran los primeros 50 jugadores; **Mostrar más...** muestra el resto del top 100. La lista completa de jugadores del período está en la página [Jugadores](players.es.md).
 
-Al inicio de una temporada, antes de la primera partida de ranking, la página muestra en su lugar el top 6 de la última temporada terminada.
+Al inicio de una temporada, antes de la primera partida de ranking, la página muestra en su lugar el [resultado de la última temporada](seasons-and-history.es.md#el-resultado-de-una-temporada).
 
 ## Elegir el período
 

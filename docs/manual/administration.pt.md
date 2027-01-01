@@ -196,6 +196,7 @@ Para parar uma ação e manter o módulo visível, use uma [pausa](pauses.pt.md)
 | Mínimo de partidas para aparecer no ranking | 0 | Jogos (vitórias mais derrotas) de que um jogador precisa para aparecer na lista. |
 | Jogadores no ranking da página inicial | 100 | Quantos jogadores, no máximo, o ranking da página inicial e das temporadas anteriores lista, até 500. |
 | Jogadores mostrados antes de Mostrar mais | 50 | Quantos deles aparecem antes de **Mostrar mais**. |
+| Jogos para as médias dos destaques da temporada | 20 | Jogos que o jogador precisa ter na temporada para aparecer nos destaques medidos por jogo do [resultado de uma temporada](seasons-and-history.pt.md#o-resultado-de-uma-temporada), de 1 a 500. 1 inclui todos. |
 | Partidas por página em Últimos jogos | 50 | De 10 a 200. |
 | Partidas recentes na página do jogador | 50 | De 10 a 200. |
 | Punição padrão, em pontos | 150 | O valor que já vem preenchido ao punir um jogador em [Moderação > Punições](moderation.pt.md#punições). |

@@ -1,0 +1,29 @@
+@model RankingPlayer
+
+@{
+    var patent = Model.Patents.For(Model.Experience);
+    var url = PlayerUrls.Details(Model.CommunityId);
+    var (title, medal) = Model.Position switch
+    {
+        1 => (L["Season champion"], "first-place.png"),
+        2 => (L["Second place"], "second-place.png"),
+        _ => (L["Third place"], "third-place.png")
+    };
+}
+
+<div class="season-player">
+    <div class="season-player-photo">
+        <a href="@url">
+            <img src="@AppConsts.AvatarUrl@Model.CommunityId" alt="@Model.MainName" onerror="imgOnError(this)"/>
+        </a>
+        <img src="~/imgs/@medal" alt="" class="season-medal"/>
+    </div>
+    <div class="season-player-who">
+        <small>@title</small>
+        <a href="@url" title="@Model.MainName">@Model.MainName.TruncatePlayerName()</a>
+        <span class="season-player-rank">
+            <img src="@patent.Image" alt="@patent.FullName" title="@patent.FullName" data-toggle="tooltip" data-placement="top"/>
+            @Model.Experience.ToString("N0") XP
+        </span>
+    </div>
+</div>

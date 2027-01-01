@@ -1,0 +1,33 @@
+@model SeasonHighlight
+
+@{
+    var leader = Model.Leaders[0];
+}
+
+<div class="panel panel-default season-highlight">
+    <h4>@L[Model.Column.Title]</h4>
+    <div class="season-highlight-leader">
+        <a href="@PlayerUrls.Details(leader.CommunityId)" class="season-highlight-photo">
+            <img src="@AppConsts.AvatarUrl@leader.CommunityId" alt="" loading="lazy" onerror="imgOnError(this)"/>
+        </a>
+        <div class="season-highlight-who">
+            <a href="@PlayerUrls.Details(leader.CommunityId)" title="@leader.MainName">@leader.MainName.TruncatePlayerName()</a>
+            <small>@L["#{0} in the ranking", leader.Position]</small>
+        </div>
+        <div class="season-highlight-value">
+            <strong>@Model.Column.Value(leader).ToString("N0")</strong>
+            <small>@L[Model.Column.Unit]</small>
+        </div>
+    </div>
+    <ul class="list-unstyled">
+        @foreach (var (index, player) in Model.Leaders.Index().Skip(1))
+        {
+            <li>
+                <strong>@Model.Column.Value(player).ToString("N0")</strong>
+                <span>@L["Ordinal.{0}", index + 1]</span>
+                <img src="@AppConsts.AvatarUrl@player.CommunityId" alt="" loading="lazy" onerror="imgOnError(this)"/>
+                <a href="@PlayerUrls.Details(player.CommunityId)" title="@player.MainName">@player.MainName.TruncatePlayerName()</a>
+            </li>
+        }
+    </ul>
+</div>

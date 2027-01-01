@@ -1,5 +1,7 @@
 using L4D2PlayStats.Hub.Core.Modules.Players.Helpers;
 using L4D2PlayStats.Hub.Core.Modules.Ranking.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Seasons;
+using L4D2PlayStats.Hub.Web.Models.Ranking;
 
 namespace L4D2PlayStats.Hub.Web.Helpers;
 
@@ -54,6 +56,13 @@ public static class PlayerUrls
     public static string SeasonQuery(int seasonId)
     {
         return $"{AppConsts.PlayerSeasonParameter}={seasonId}";
+    }
+
+    public static string SeasonResult(Season season)
+    {
+        var period = RankingPeriod.ForSeason(season);
+
+        return $"{AppConsts.SeasonResultUrl}/{period.Id}";
     }
 
     public static string AllTimeQuery()

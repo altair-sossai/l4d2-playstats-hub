@@ -39,7 +39,10 @@ public static partial class AppConsts
     public const int LongPlayerNameLength = 15;
     public const int LongPlayerNameVisibleLength = 10;
     public const int PlayerNameVisibleLength = 30;
-    public const int HistoryPodiumPlayers = 6;
+    public const string SeasonResultUrl = "/seasons";
+    public const int SeasonPodiumPlayers = 3;
+    public const int SeasonResultPlayers = 10;
+    public const int SeasonHighlightLeaders = 3;
     public const int LoginCookieInDays = 30;
 
     public const string ResourcesFolder = "Resources";

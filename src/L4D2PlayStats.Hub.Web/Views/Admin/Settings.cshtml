@@ -241,6 +241,10 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="form-group">
+                            <label for="Ranking_HighlightMinimumGames">@L["Games for the averages of the season highlights"] @FieldHelp.Tip(L["Games (wins plus losses) a player needs in the season to appear in the highlights measured per game, such as damage to the Tank. It keeps a player with a single good game from leading them. 20 by default; 1 includes everyone."])</label>
+                            <input class="form-control" id="Ranking_HighlightMinimumGames" name="Ranking.HighlightMinimumGames" type="number" min="1" max="@CoreConsts.RankingHighlightMaxMinimumGames" value="@Model.Ranking.HighlightMinimumGames">
+                        </div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="form-group">

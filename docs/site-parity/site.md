@@ -83,10 +83,10 @@ Status: `done` (same content and look), `adapted` (present, changed for the stat
 | Progress tooltip: level change, maximum patent, last game XP, next level, XP of total, percentage | Models/RankingModel.cs:44-71 | done | |
 | Wins with the tooltip "Wins - N% Win rate" | Index.cshtml:158-162 | done | |
 | Loss, SI MVP, CI MVP, Win rate, Games, Rage quit, each with its tooltip | Index.cshtml:163-192 | done | |
-| With no ranking yet: the top six of the last ranking | Index.cshtml:60-65, Views/Home/_LastRankingTopSix.cshtml | done | |
+| With no ranking yet: the top six of the last ranking | Index.cshtml:60-65, Views/Home/_LastRankingTopSix.cshtml | adapted | Replaced in January 2027 by the [result of the season](../manual/seasons-and-history.md#the-result-of-a-season). |
 | With no ranking and no history: the message "There is no ranking data at the moment..." | Index.cshtml:66-71 | done | |
-| Top six: trophy, header, reference period | _LastRankingTopSix.cshtml:36-61 | adapted | The period text covers a season of any length. |
-| Top six: one panel per player (highlighted if it is the signed-in player), place label by colour, name, round avatar, wins and losses, labels for win rate, SI MVP, CI MVP, games and rage quit | _LastRankingTopSix.cshtml:63-111 | adapted | Tank wipes were added after it. The avatar is square with rounded corners, like every player photo (November 2026). |
+| Top six: trophy, header, reference period | _LastRankingTopSix.cshtml:36-61 | adapted | Replaced in January 2027 by the [result of the season](../manual/seasons-and-history.md#the-result-of-a-season). |
+| Top six: one panel per player (highlighted if it is the signed-in player), place label by colour, name, round avatar, wins and losses, labels for win rate, SI MVP, CI MVP, games and rage quit | _LastRankingTopSix.cshtml:63-111 | adapted | Replaced in January 2027 by the [result of the season](../manual/seasons-and-history.md#the-result-of-a-season). |
 | Top six: "View full ranking" button | _LastRankingTopSix.cshtml:113-115 | done | Opens that season in the overview of the players list. |
 | With the ranking module off | (new) | adapted | A short welcome page; the old site had no modules. |
 | Period selector | (new) | adapted | Hub addition above the table, in the style of the history page. The current season is the default; it also offers the other seasons of the current year, one entry per year and all time. A year and all time show the same table without the patent and XP columns, which belong to a season. |

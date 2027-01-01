@@ -11,6 +11,7 @@ O ranking é disputado em temporadas. No início de cada temporada, todo mundo r
 - [Como as temporadas funcionam](#como-as-temporadas-funcionam)
 - [O seletor de período](#o-seletor-de-período)
 - [Histórico](#histórico)
+- [O resultado de uma temporada](#o-resultado-de-uma-temporada)
 - [Anos e todo o período](#anos-e-todo-o-período)
 - [Mudando a duração da temporada](#mudando-a-duração-da-temporada)
 - [O que acontece no fim de uma temporada](#o-que-acontece-no-fim-de-uma-temporada)
@@ -44,6 +45,15 @@ Escolher um período muda todos os números da página: posições, vitórias, M
 
 O ranking final de uma temporada passada, de um ano ou de todo o período fica na [lista de jogadores](players.pt.md#a-lista-de-jogadores): escolha o período (uma temporada do ano atual, qualquer ano ou todo o período; uma temporada mais antiga abre pelo endereço dela) e mantenha a **Visão geral**, que mostra as vitórias, derrotas, jogos, MVPs, tank wipes, taxa de vitória e rage quits de cada jogador na ordem do ranking. A lista de jogadores substituiu a antiga página Histórico; os endereços dela, como `/history/all-time` ou `/history/2025`, abrem a lista de jogadores do mesmo período.
 
+## O resultado de uma temporada
+
+Cada temporada encerrada com partidas ranqueadas tem uma página com o resultado dela, num endereço que não muda e pode ser compartilhado: `/seasons/` seguido do ano e do mês em que ela começou, como `/seasons/2026-11`. A página do ranking tem um link para ela, e mostra esse mesmo resultado até a primeira partida ranqueada de uma nova temporada. Ela tem:
+
+- o campeão, com os números da temporada; um número entre os três melhores da temporada diz isso, como **2º da temporada**;
+- o segundo e o terceiro lugares;
+- os destaques: os três melhores em MVP de SI, MVP de CI, dano ao Tank, tank wipes, skeets, dano aos SI, dano como infectado (sem o dano de Tank) e maior sequência de vitórias. Os danos são médias por jogo, para que quem jogou mais não lidere todos, e só contam jogadores com 20 jogos ou mais; o administrador muda esse número em [Configurações > Pontos do ranking](administration.pt.md#pontos-do-ranking). Um destaque em que ninguém se encaixa não aparece;
+- os jogadores do 4º ao 10º lugar, e um botão para o ranking completo.
+
 ## Anos e todo o período
 
 O ranking de um ano usa todas as partidas ranqueadas cujo último mapa foi jogado naquele ano. Todo o período usa todas as partidas ranqueadas já registradas.
@@ -58,7 +68,7 @@ A duração é alterada em [Configurações > Temporadas](administration.pt.md#t
 
 Nada precisa ser feito à mão. Quando o relógio do site passa do fim da temporada:
 
-- o ranking da nova temporada começa vazio, e a primeira página mostra os 6 melhores da temporada que acabou de terminar até a primeira partida ranqueada ser jogada;
+- o ranking da nova temporada começa vazio, e a primeira página mostra o [resultado](#o-resultado-de-uma-temporada) da temporada que acabou de terminar até a primeira partida ranqueada ser jogada;
 - as punições da temporada antiga continuam contando no ranking dela, no ano e em todo o período, e a nova temporada começa sem elas;
 - se a [loja de skins](skin-shop.pt.md#reembolsos-no-fim-de-uma-temporada) reembolsa as skins no fim de uma temporada, todas as skins compradas antes da nova temporada são reembolsadas e as estrelas voltam para os donos.
 

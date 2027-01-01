@@ -71,6 +71,11 @@ public class RankingService(
         }, cancellationToken);
     }
 
+    public Task<int> CountSeasonMatchesAsync(int seasonId, CancellationToken cancellationToken = default)
+    {
+        return dbContext.Matches.CountAsync(m => m.SeasonId == seasonId && m.CountsForRanking, cancellationToken);
+    }
+
     private Task<Dictionary<long, int>> PunishmentsAsync(RankingPeriodResult period, CancellationToken cancellationToken)
     {
         return punishmentService.TotalsAsync(period.StartsAt, period.EndsAt, cancellationToken);

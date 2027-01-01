@@ -196,6 +196,7 @@ To stop one action and keep the module visible, use a [pause](pauses.md). **Read
 | Minimum matches to appear in the ranking | 0 | Games (wins plus losses) a player needs to be listed. |
 | Players in the ranking of the home page | 100 | How many players the ranking of the home page and of previous seasons lists at most, up to 500. |
 | Players shown before Show more | 50 | How many of them appear before **Show more**. |
+| Games for the averages of the season highlights | 20 | Games a player needs in the season to appear in the highlights measured per game of the [result of a season](seasons-and-history.md#the-result-of-a-season), from 1 to 500. 1 includes everyone. |
 | Matches per page in Last matches | 50 | From 10 to 200. |
 | Recent matches on the player page | 50 | From 10 to 200. |
 | Default punishment, in points | 150 | The value already filled in when punishing a player in [Moderation > Punishments](moderation.md#punishments). |

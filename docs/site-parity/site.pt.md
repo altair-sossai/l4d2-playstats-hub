@@ -83,10 +83,10 @@ Situação: `done` (mesmo conteúdo e visual), `adapted` (presente, alterado pel
 | Tooltip do progresso: mudança de nível, patente máxima, XP do último jogo, próximo nível, XP do total, percentual | Models/RankingModel.cs:44-71 | done | |
 | Vitórias com o tooltip "Vitórias - N% Taxa de vitória" | Index.cshtml:158-162 | done | |
 | Derrotas, MVP de SI, MVP de CI, Taxa de vitória, Jogos, Rage quit, cada um com o seu tooltip | Index.cshtml:163-192 | done | |
-| Ainda sem ranking: os seis primeiros do último ranking | Index.cshtml:60-65, Views/Home/_LastRankingTopSix.cshtml | done | |
+| Ainda sem ranking: os seis primeiros do último ranking | Index.cshtml:60-65, Views/Home/_LastRankingTopSix.cshtml | adapted | Trocado em janeiro de 2027 pelo [resultado da temporada](../manual/seasons-and-history.pt.md#o-resultado-de-uma-temporada). |
 | Sem ranking e sem histórico: a mensagem "Não existem dados no momento..." | Index.cshtml:66-71 | done | |
-| Seis primeiros: troféu, cabeçalho, período de referência | _LastRankingTopSix.cshtml:36-61 | adapted | O texto do período cobre uma temporada de qualquer duração. |
-| Seis primeiros: um painel por jogador (destacado se for o jogador logado), rótulo de posição por cor, nome, avatar redondo, vitórias e derrotas, rótulos de taxa de vitória, MVP de SI, MVP de CI, jogos e rage quit | _LastRankingTopSix.cshtml:63-111 | adapted | Os tank wipes foram adicionados depois. O avatar é quadrado com cantos arredondados, como toda foto de jogador (novembro de 2026). |
+| Seis primeiros: troféu, cabeçalho, período de referência | _LastRankingTopSix.cshtml:36-61 | adapted | Trocado em janeiro de 2027 pelo [resultado da temporada](../manual/seasons-and-history.pt.md#o-resultado-de-uma-temporada). |
+| Seis primeiros: um painel por jogador (destacado se for o jogador logado), rótulo de posição por cor, nome, avatar redondo, vitórias e derrotas, rótulos de taxa de vitória, MVP de SI, MVP de CI, jogos e rage quit | _LastRankingTopSix.cshtml:63-111 | adapted | Trocado em janeiro de 2027 pelo [resultado da temporada](../manual/seasons-and-history.pt.md#o-resultado-de-uma-temporada). |
 | Seis primeiros: botão "Veja o ranking completo" | _LastRankingTopSix.cshtml:113-115 | done | Abre essa temporada na visão geral da lista de jogadores. |
 | Com o módulo de ranking desligado | (novo) | adapted | Uma página curta de boas-vindas; o site antigo não tinha módulos. |
 | Seletor de período | (novo) | adapted | Acréscimo do hub acima da tabela, no estilo da página de histórico. A temporada atual é o padrão; ele também oferece as outras temporadas do ano atual, um item por ano e todo o período. Um ano e todo o período mostram a mesma tabela sem as colunas de patente e XP, que pertencem a uma temporada. |

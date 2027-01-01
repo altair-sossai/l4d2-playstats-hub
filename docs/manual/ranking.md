@@ -44,10 +44,11 @@ Above the table:
 - **Displayed period** opens the [period selector](#choosing-the-period).
 - **Next reset in N day(s)** says when the current season ends and the ranking starts again.
 - **View previous rankings** opens the [players list](players.md#the-players-list): of the current year when the current season is shown, otherwise of the period shown. There you can choose a season of the current year, any year or all time.
+- **Result of the last season** opens the [result](seasons-and-history.md#the-result-of-a-season) of the season that ended last. With a past season selected, **Result of this season** opens its result.
 
 The first 50 players are shown; **Show more...** shows the rest of the top 100. The full list of players of the period is on the [Players](players.md) page.
 
-At the start of a season, before the first ranked match, the page shows the top 6 of the last finished season instead.
+At the start of a season, before the first ranked match, the page shows the [result of the last season](seasons-and-history.md#the-result-of-a-season) instead.
 
 ## Choosing the period
 
