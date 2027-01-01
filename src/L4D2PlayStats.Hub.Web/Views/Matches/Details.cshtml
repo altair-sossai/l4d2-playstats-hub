@@ -65,7 +65,9 @@
 
 @if (Model.Administrator)
 {
-    @await Html.PartialAsync("_MatchDelete", new MatchDeleteModel(match, campaignName, Model.Card.MatchStart, Model.Statistics.Count, null, championshipLink))
+    var championshipGame = await ChampionshipQueries.MatchGameAsync(match.Id, Context.RequestAborted);
+
+    @await Html.PartialAsync("_MatchDelete", new MatchDeleteModel(match, campaignName, Model.Card.MatchStart, Model.Statistics.Count, null, championshipGame))
     @await Html.PartialAsync("_MatchLinks", Model.Card)
 }
 

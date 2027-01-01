@@ -1,5 +1,9 @@
 using System.Net;
 using L4D2PlayStats.Hub.Core.Data;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Enums;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Models;
+using L4D2PlayStats.Hub.Core.Modules.Championships.Services.Contracts;
+using L4D2PlayStats.Hub.Core.Modules.Settings.Models;
 using L4D2PlayStats.Hub.Core.Modules.StatisticsFiles;
 using L4D2PlayStats.Hub.Tests.Support;
 using Microsoft.EntityFrameworkCore;
@@ -107,6 +111,73 @@ public class MatchDeletePagesTests
         Assert.AreEqual(HttpStatusCode.BadRequest, withoutToken.StatusCode);
         Assert.HasCount(1, await MatchesAsync(factory));
         Assert.HasCount(3, await FilesAsync(factory));
+    }
+
+    [TestMethod]
+    public async Task TheDeleteButtonIsOffWhileAGameHoldsTheMatchEvenInADraftChampionshipOrWithTheModuleOff()
+    {
+        using var factory = await FactoryWithMapsAsync();
+        using var administrator = factory.Client(HubWebFactory.Administrator);
+
+        var match = (await MatchesAsync(factory)).Single();
+        var files = await FilesAsync(factory);
+        var pages = new[] { $"/matches/{match.Id}", $"/matches/{match.Id}/statistics/{files[0].Id}" };
+
+        await factory.SaveAsync(new ModuleSettings { Ranking = true, LiveServer = true, Championships = true });
+        await HoldInADraftChampionshipAsync(factory, match.Id);
+
+        foreach (var page in pages)
+        {
+            var body = await administrator.GetStringAsync(page);
+
+            Assert.Contains("This match is the result of game 1 of a series of Cup.", body);
+            Assert.DoesNotContain($"action=\"/admin/matches/{match.Id}/delete\"", body);
+        }
+
+        await factory.SaveAsync(new ModuleSettings { Ranking = true, LiveServer = true });
+
+        foreach (var page in pages)
+        {
+            var body = await administrator.GetStringAsync(page);
+
+            Assert.Contains("This match is the result of game 1 of a series of Cup.", body);
+            Assert.DoesNotContain($"action=\"/admin/matches/{match.Id}/delete\"", body);
+        }
+
+        var response = await HubWebFactory.PostFormAsync(administrator, pages[0], $"/admin/matches/{match.Id}/delete", NoFields);
+
+        Assert.AreEqual($"/matches/{match.Id}", response.Headers.Location?.OriginalString);
+        Assert.HasCount(1, await MatchesAsync(factory));
+    }
+
+    private static Task HoldInADraftChampionshipAsync(HubWebFactory factory, int matchId)
+    {
+        return factory.RunAsync(async services =>
+        {
+            var championships = services.GetRequiredService<IChampionshipService>();
+            var teams = services.GetRequiredService<IChampionshipTeamService>();
+            var loader = services.GetRequiredService<IChampionshipLoadService>();
+            var players = await services.GetRequiredService<HubDbContext>().MatchPlayers.AsNoTracking().Where(player => player.MatchId == matchId).ToListAsync();
+            var championship = await championships.CreateAsync("Cup", [new ChampionshipStageTemplate("Final", ChampionshipStageType.Knockout, 1, 0, 1, ChampionshipCampaignRule.Manual, ChampionshipSeeding.Seeds)], HubWebFactory.Administrator);
+            var blue = await teams.CreateTeamAsync(championship.Id, "Blue", null, null);
+            var red = await teams.CreateTeamAsync(championship.Id, "Red", null, null);
+
+            foreach (var player in players.Where(player => player.TeamA))
+                await teams.AddMemberAsync(blue.Id, player.CommunityId, null);
+
+            foreach (var player in players.Where(player => player.TeamB))
+                await teams.AddMemberAsync(red.Id, player.CommunityId, null);
+
+            var created = await loader.LoadAsync(championship.Id, false);
+
+            await services.GetRequiredService<IChampionshipStageService>().GenerateAsync(created!.Stages.Single().Id, null);
+
+            var generated = await loader.LoadAsync(championship.Id, false);
+            var game = generated!.Stages.Single().Series.Single().Games.Single(item => item.Number == 1);
+
+            await services.GetRequiredService<IChampionshipSeriesService>().LinkMatchAsync(game.Id, matchId, null);
+            await championships.SetStatusAsync(championship.Id, ChampionshipStatus.Draft, null, null);
+        });
     }
 
     private static FormUrlEncodedContent Form(string token)
