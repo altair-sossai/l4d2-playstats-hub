@@ -114,7 +114,7 @@ Con el módulo **Incidencias** activado, y el plugin `l4d2_incidents` en los ser
 
 El botón de una fila abre la incidencia, con:
 
-- el clip del momento, cuando el servidor se estaba transmitiendo y el módulo **Clips** está activado. Solo lo ve la administración, y no se avisa al jugador;
+- el clip del momento, cuando el servidor se estaba transmitiendo y el módulo **Clips** está activado. Solo lo ve la administración. Cuando el jugador es baneado, la [página del baneo](bans.es.md#la-página-de-un-baneo) muestra el momento a todos;
 - quién fue alcanzado, con qué y cómo; o, en una muerte, las señales de un accidente o de algo hecho a propósito: un infectado empujando o atrapando al jugador, un salto, la vida, cuántos compañeros estaban de pie;
 - el lugar, el camino de los últimos 10 segundos, quién estaba jugando, y los disparos y el chat segundo a segundo;
 - la decisión: **Fue a propósito: castigar** quita la experiencia y banea según los pasos de la configuración, y **Fue un accidente: descartar** devuelve lo que se quitó.

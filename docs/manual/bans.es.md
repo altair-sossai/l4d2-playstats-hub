@@ -25,15 +25,29 @@ El módulo viene apagado en un sitio nuevo. Enciende **Baneos** en **Administrac
 
 ![La lista pública de baneos](../images/es/bans.webp)
 
-**Más → Baneos** abre `/bans`, la lista de los jugadores baneados ahora: el jugador, el motivo, el día del baneo, cuándo termina (o **Permanente**) y quién baneó. La búsqueda encuentra un baneo por nombre, Steam ID o motivo. Con [Solicitudes de baneo](ban-requests.es.md) activado, la misma página tiene el botón **Pedir un baneo** arriba y las pestañas **En votación**, **Solicitudes cerradas** y **Mis solicitudes**. Los baneos terminados no están en esta lista. En un teléfono cada fila muestra la foto, el nombre y el botón **Detalles** como un ojo, que abre una ventana con todo.
+**Más → Baneos** abre `/bans`, la lista de los jugadores baneados ahora, de los más recientes a los más antiguos. Cada baneo muestra el jugador, de dónde vino (fuego amigo, abandono de partida, solicitud de baneo, votación, administración, etc.), el motivo, cuándo y dónde se dio, y cuándo termina y cuánto falta (o **Permanente**). La búsqueda encuentra un baneo por nombre, Steam ID o motivo. Con [Solicitudes de baneo](ban-requests.es.md) activado, la misma página tiene el botón **Pedir un baneo** arriba y las pestañas **En votación**, **Solicitudes cerradas** y **Mis solicitudes**. Los baneos terminados no están en esta lista. Un jugador conectado al sitio que está baneado ve sus propios baneos arriba.
 
 ![La lista pública de baneos en un teléfono](../images/es/phone-bans.webp)
 
-La página de un jugador baneado empieza con un aviso rojo: "*Nombre* está baneado de los servidores hasta *fecha*", o "de forma permanente", con el motivo y un enlace a la lista.
+### La página de un baneo
+
+![La página de un baneo](../images/es/ban.webp)
+
+**Ver el clip y los detalles**, o **Ver los detalles** cuando no hay video, abre la página del baneo (`/bans/{id}`), que cuenta lo que pasó. El sitio la escribe solo con lo que ya sabe:
+
+- **Video**: el momento en la transmisión de la partida, con el módulo [Clips](clips.es.md) activado. **Transmisión en 2:54**, en la lista, abre el mismo momento en YouTube. Nadie necesita hacer un clip: un abandono o una incidencia se encuentra en la transmisión por su hora, y una solicitud de baneo muestra su propio clip, también cuando solo su autor podía verlo.
+- **Por qué se dio este baneo**: en un [abandono de partida](rules.es.md), cómo salió el jugador; en el fuego amigo, el daño y a quién le dio; en una muerte a propósito, lo que registró el juego; en una [solicitud de baneo](ban-requests.es.md) que se publicó, lo que dice y el enlace a los votos. Un baneo dado a mano tiene solo el motivo escrito.
+- **Detalles**: el día, el servidor, el mapa, el momento de la ronda, qué vez es esta, la experiencia perdida, el final y quién baneó.
+
+Cuando la partida no se estaba transmitiendo, la página lo dice y no hay video. El chat de una incidencia queda solo con los administradores, igual que una solicitud que no se publicó.
+
+Cualquiera abre la página de un baneo de los servidores mientras dura. Después de que termina, y en los baneos que impiden otras cosas, solo el jugador baneado y los administradores la abren.
+
+La página de un jugador baneado empieza con un aviso rojo: "*Nombre* está baneado de los servidores hasta *fecha*", o "de forma permanente", con el motivo y un enlace a la página del baneo.
 
 ![El aviso en la página de un jugador baneado](../images/es/player-ban.webp)
 
-Un jugador baneado que intenta entrar en un servidor es expulsado con el motivo y el fin del baneo, en el idioma del juego. No hay forma de disputar un baneo en el sitio.
+Un jugador baneado que intenta entrar en un servidor es expulsado con un mensaje en el idioma del juego: hasta cuándo, el motivo y la dirección de la página del baneo. No hay forma de disputar un baneo en el sitio.
 
 Un jugador conectado al sitio recibe aviso en la campana cuando es baneado y cuando se levanta el baneo (ver [Notificaciones](notifications.es.md)).
 
@@ -104,7 +118,7 @@ El servidor sigue aplicando sus propios baneos como antes, así que un baneo dad
 
 ## Cómo los servidores aplican los baneos
 
-Cuando un jugador se conecta, el plugin consulta al sitio sobre ese jugador, una vez. El sitio responde por un índice, así que el tamaño de la lista no importa, y el servidor no espera la respuesta: la consulta corre en segundo plano. Cuando el jugador está baneado, el plugin lo expulsa con el motivo y también añade el baneo al propio servidor por el tiempo que falta, así que un jugador que se reconecta es rechazado por el servidor sin consultar al sitio otra vez. Cada uno de estos intentos se cuenta en la pestaña **Activos**.
+Cuando un jugador se conecta, el plugin consulta al sitio sobre ese jugador, una vez. El sitio responde por un índice, así que el tamaño de la lista no importa, y el servidor no espera la respuesta: la consulta corre en segundo plano. Cuando el jugador está baneado, el plugin lo expulsa con el motivo y también añade el baneo al propio servidor por el tiempo que falta, así que un jugador que se reconecta es rechazado por el servidor sin consultar al sitio otra vez. Ese rechazo es un mensaje del propio juego, sin el motivo: el mensaje con el motivo, el final y la dirección de la página aparece solo en el primer intento. Cada uno de estos intentos se cuenta en la pestaña **Activos**.
 
 El servidor guarda estos baneos en memoria hasta que se reinicia. Desde la versión 1.0.1 el plugin no los escribe en `cfg/banned_user.cfg`, que varios servidores de juego que comparten una instalación sobrescribirían entre sí; después de un reinicio, se consulta al sitio de nuevo cuando el jugador se conecta.
 

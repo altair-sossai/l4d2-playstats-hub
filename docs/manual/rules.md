@@ -114,7 +114,7 @@ With the **Incidents** module on, and the `l4d2_incidents` plugin on the game se
 
 The button of a row opens the incident, with:
 
-- the clip of the moment, when the server was being broadcast and the **Clips** module is on. Only the administration sees it, and the player is not told;
+- the clip of the moment, when the server was being broadcast and the **Clips** module is on. Only the administration sees it. When the player is banned, the [page of the ban](bans.md#the-page-of-a-ban) shows the moment to everyone;
 - who was hit, with what and how; or, in a death, the signs of an accident or of something done on purpose: an infected pushing or holding the player, a jump, the health, how many teammates were standing;
 - the place, the path of the last 10 seconds, who was playing, and the hits and the chat second by second;
 - the decision: **It was on purpose: punish** takes the experience and bans by the steps of the settings, and **It was an accident: discard** gives back what was taken.

@@ -57,7 +57,7 @@ The bell appears only after you sign in. See [Notifications](notifications.md).
 It counts the notifications you did not open yet. Open them, or use **Mark all as read** at the bottom of the bell. Notifications older than 90 days are deleted.
 
 **I was kicked from the server with a message that I am banned.**
-The message tells the reason and when the ban ends, and **More > Bans** lists every ban. Bans cannot be contested on the site; talk to the administrators of the community. See [Bans](bans.md#for-players).
+The message tells the reason, when the ban ends and the address of its page on the site, which explains what happened and shows the moment when the match was being broadcast. It appears on the first attempt; you also find your ban in **More > Bans**. Bans cannot be contested on the site; talk to the administrators of the community. See [Bans](bans.md#for-players).
 
 **I was kicked with "This server is reserved for the championship game".**
 A championship game is being played on that server, and only the players of both teams and the staff of the championship may join it until the game ends. Try another server of the site. See [How the rules work](championships.md#how-the-rules-work).

@@ -114,7 +114,7 @@ Com o módulo **Ocorrências** ligado, e o plugin `l4d2_incidents` nos servidore
 
 O botão de uma linha abre a ocorrência, com:
 
-- o clipe do momento, quando o servidor estava sendo transmitido e o módulo **Clipes** está ligado. Só a administração vê, e o jogador não é avisado;
+- o clipe do momento, quando o servidor estava sendo transmitido e o módulo **Clipes** está ligado. Só a administração vê. Quando o jogador é banido, a [página do banimento](bans.pt.md#a-página-de-um-banimento) mostra o momento a todos;
 - quem foi atingido, com o quê e como; ou, numa morte, os sinais de acidente ou de algo feito de propósito: um infectado empurrando ou prendendo o jogador, um pulo, a vida, quantos companheiros estavam de pé;
 - o lugar, o caminho dos últimos 10 segundos, quem estava jogando, e os tiros e o chat segundo a segundo;
 - a decisão: **Foi de propósito: punir** tira a experiência e bane pela escada das configurações, e **Foi acidente: descartar** devolve o que foi tirado.

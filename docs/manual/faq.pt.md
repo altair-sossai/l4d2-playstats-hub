@@ -57,7 +57,7 @@ O sino aparece só depois que você entra. Veja [Notificações](notifications.p
 Ele conta as notificações que você ainda não abriu. Abra-as ou use **Marcar todas como lidas** no fim do sino. Notificações com mais de 90 dias são apagadas.
 
 **Fui expulso do servidor com uma mensagem dizendo que estou banido.**
-A mensagem diz o motivo e quando o banimento termina, e **Mais > Banimentos** lista todos os banimentos. Banimentos não podem ser contestados pelo site; fale com os administradores da comunidade. Veja [Banimentos](bans.pt.md#para-jogadores).
+A mensagem diz o motivo, quando o banimento termina e o endereço da página dele no site, que explica o que aconteceu e mostra o momento quando a partida estava sendo transmitida. Ela aparece na primeira tentativa; você também acha o seu banimento em **Mais > Banimentos**. Banimentos não podem ser contestados pelo site; fale com os administradores da comunidade. Veja [Banimentos](bans.pt.md#para-jogadores).
 
 **Fui expulso com "Este servidor está reservado para o jogo do campeonato".**
 Um jogo do campeonato está sendo disputado nesse servidor, e só os jogadores das duas equipes e a equipe do campeonato podem entrar até o jogo terminar. Tente outro servidor do site. Veja [Como as regras funcionam](championships.pt.md#como-as-regras-funcionam).
