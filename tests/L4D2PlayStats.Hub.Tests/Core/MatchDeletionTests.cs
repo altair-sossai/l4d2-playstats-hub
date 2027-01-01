@@ -177,6 +177,37 @@ public class MatchDeletionTests
     }
 
     [TestMethod]
+    public async Task ADeletionCutInTheMiddleDeletesNothing()
+    {
+        using var hub = await ThreeMapsAsync(TimeSpan.FromMinutes(15));
+
+        var match = (await MatchesAsync(hub)).Single();
+        var files = await FilesAsync(hub);
+        var before = await RankingAsync(hub, match.SeasonId);
+
+        await hub.RunAsync(async services =>
+        {
+            using var givenUp = new CancellationTokenSource();
+
+            var dbContext = services.GetRequiredService<HubDbContext>();
+            var statistics = services.GetRequiredService<IStatisticsService>();
+
+            // The request is given up right after the maps left the database, before the match is rebuilt.
+            dbContext.SavedChanges += (_, _) => givenUp.Cancel();
+
+            await Assert.ThrowsAsync<OperationCanceledException>(() => statistics.DeleteFileAsync(files[2].Id, givenUp.Token));
+        });
+
+        var after = (await MatchesAsync(hub)).Single();
+        var ranking = await RankingAsync(hub, match.SeasonId);
+
+        Assert.HasCount(3, await FilesAsync(hub));
+        Assert.AreEqual(match.Id, after.Id);
+        Assert.AreEqual(3, after.MapCount);
+        Assert.AreEqual(before.Sum(p => p.Wins), ranking.Sum(p => p.Wins));
+    }
+
+    [TestMethod]
     public async Task AMatchOrAMapThatDoesNotExistIsNotFound()
     {
         using var hub = await ThreeMapsAsync(TimeSpan.FromMinutes(15));

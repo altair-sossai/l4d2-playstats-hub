@@ -100,7 +100,7 @@ Uma janela diz o que é excluído e pede confirmação. Os arquivos de estatíst
 
 Uma partida que é o resultado de um jogo de [campeonato](championships.pt.md) não pode ser excluída: o botão fica desativado e diz qual é o jogo. Na administração do campeonato, mude esse jogo para **Ainda não disputado** ou digite o resultado dele e depois exclua a partida.
 
-Não dá para desfazer uma exclusão; só um [backup](backups-and-updates.pt.md#restaurando) feito antes dela traz os arquivos de volta. Uma punição dada por uma partida excluída continua valendo, sem o link para a partida. As skins já compradas ficam com o jogador; as estrelas dele diminuem e nunca ficam abaixo de zero.
+Uma exclusão é tudo ou nada: se falhar ou for cortada no meio, nada é excluído. Depois de feita, não dá para desfazer; só um [backup](backups-and-updates.pt.md#restaurando) feito antes dela traz os arquivos de volta. Uma punição dada por uma partida excluída continua valendo, sem o link para a partida. As skins já compradas ficam com o jogador; as estrelas dele diminuem e nunca ficam abaixo de zero.
 
 ## Como os arquivos viram partidas
 

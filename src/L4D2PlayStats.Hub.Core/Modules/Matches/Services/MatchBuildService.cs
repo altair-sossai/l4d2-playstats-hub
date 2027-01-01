@@ -105,6 +105,10 @@ public class MatchBuildService(
             dbContext.Matches.Remove(match);
         }
 
+        // The maps leave and what is left is rebuilt as one change: a deletion cut in the middle, by an error or by a
+        // request that was given up, deletes nothing.
+        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+
         dbContext.StatisticsFiles.RemoveRange(deleted);
         await dbContext.SaveChangesAsync(cancellationToken);
 
@@ -126,10 +130,10 @@ public class MatchBuildService(
         }
 
         await playerRegistryService.RefreshAsync([.. _touched], cancellationToken);
+        await championshipMatchService.SyncAsync(_built.Select(match => match.Id).Where(id => id > 0).ToList(), cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         hubState.DataChanged();
-
-        await championshipMatchService.SyncAsync(_built.Select(match => match.Id).Where(id => id > 0).ToList(), cancellationToken);
     }
 
     public async Task<int> RebuildAllAsync(CancellationToken cancellationToken = default)

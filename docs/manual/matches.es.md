@@ -100,7 +100,7 @@ Una ventana dice lo que se elimina y pide confirmación. Los archivos de estadí
 
 Una partida que es el resultado de un juego de [campeonato](championships.es.md) no se puede eliminar: el botón queda desactivado y dice qué juego es. En la administración del campeonato, cambia ese juego a **Aún no jugado** o escribe su resultado y luego elimina la partida.
 
-Una eliminación no se puede deshacer; solo un [backup](backups-and-updates.es.md#restaurar) hecho antes de ella trae los archivos de vuelta. Una sanción dada por una partida eliminada sigue vigente, sin el enlace a la partida. Las skins ya compradas se quedan con el jugador; sus estrellas bajan y nunca quedan por debajo de cero.
+Una eliminación es todo o nada: si falla o se corta a la mitad, no elimina nada. Una vez hecha no se puede deshacer; solo un [backup](backups-and-updates.es.md#restaurar) hecho antes de ella trae los archivos de vuelta. Una sanción dada por una partida eliminada sigue vigente, sin el enlace a la partida. Las skins ya compradas se quedan con el jugador; sus estrellas bajan y nunca quedan por debajo de cero.
 
 ## Cómo los archivos se convierten en partidas
 
