@@ -102,6 +102,44 @@ public class ClipPagesTests
     }
 
     [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task AClipShownToEveryoneBeforeItIsReadyWaitsForTheBroadcast(bool publishedAtOnce)
+    {
+        using var factory = await FactoryAsync();
+        var credentials = await OnAirAsync(factory);
+
+        using var gameServer = factory.ServerClient(credentials);
+        using var player = factory.Client(HubWebFactory.Player);
+        using var another = factory.Client(long.Parse(OtherPlayer));
+        using var visitor = factory.Client();
+
+        await factory.SaveAsync(new ClipSettings
+        {
+            PublishedAtOnce = publishedAtOnce
+        });
+
+        var answer = await gameServer.PostAsJsonAsync(Api, new { communityId = HubWebFactory.Player.ToString(), name = "Player One", team = 2, description = "double boom" });
+        var created = await answer.Content.ReadFromJsonAsync<JsonElement>();
+        var id = created.GetProperty("id").GetInt32();
+        var clipPage = $"{Page}/{id}";
+
+        if (!publishedAtOnce)
+            await HubWebFactory.PostFormAsync(player, clipPage, clipPage, Edit("the best tank", 20, 10, true));
+
+        Assert.AreEqual(HttpStatusCode.NotFound, (await visitor.GetAsync(clipPage)).StatusCode);
+        Assert.AreEqual(HttpStatusCode.NotFound, (await another.GetAsync(clipPage)).StatusCode);
+        Assert.DoesNotContain(clipPage, await visitor.GetStringAsync(Page));
+        Assert.DoesNotContain(clipPage, await visitor.GetStringAsync(PlayerPage));
+
+        await ReadyAsync(factory);
+
+        Assert.AreEqual(HttpStatusCode.OK, (await visitor.GetAsync(clipPage)).StatusCode);
+        Assert.Contains(clipPage, await visitor.GetStringAsync(Page));
+        Assert.Contains(clipPage, await visitor.GetStringAsync(PlayerPage));
+    }
+
+    [TestMethod]
     public async Task NobodyChangesOrDeletesTheClipOfAnotherPlayer()
     {
         using var factory = await FactoryAsync();
