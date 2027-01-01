@@ -104,7 +104,7 @@ public class IncidentPagesTests
 
         Assert.AreEqual(HttpStatusCode.Redirect, punished.StatusCode);
         Assert.HasCount(1, await BansAsync(factory));
-        Assert.Contains("-150 XP · 1 day", WebUtility.HtmlDecode(await administrator.GetStringAsync(url)));
+        Assert.Contains("-150 XP · 2 days", WebUtility.HtmlDecode(await administrator.GetStringAsync(url)));
 
         await HubWebFactory.PostFormAsync(administrator, url, $"{url}/undo", [new("reason", "Saw the clip")]);
 

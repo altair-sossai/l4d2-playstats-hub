@@ -58,7 +58,7 @@ public class IncidentServiceTests
 
         await ApplyAsync(hub);
 
-        foreach (var (step, points, hours) in new[] { (1, 150, 24), (2, 300, 48), (3, 500, 168), (3, 500, 168) })
+        foreach (var (step, points, hours) in new[] { (1, 150, 48), (2, 300, 72), (3, 500, 168), (3, 500, 168) })
         {
             var result = await ReportAsync(hub, server);
             var bans = await BansAsync(hub);
@@ -116,7 +116,7 @@ public class IncidentServiceTests
         Assert.AreEqual(1, answers.Count(done => done));
         Assert.AreEqual(PenaltyStatus.Applied, incident.Status);
         Assert.AreEqual(1, incident.Step);
-        Assert.AreEqual(hub.Clock.UtcNow.AddHours(24), ban.EndsAtUtc);
+        Assert.AreEqual(hub.Clock.UtcNow.AddHours(48), ban.EndsAtUtc);
         Assert.AreEqual(Admin.CommunityId, ban.CreatedByCommunityId);
         Assert.AreNotEqual(BanOrigin.AutomaticRule, ban.Origin());
         Assert.HasCount(2, await PunishmentsAsync(hub));

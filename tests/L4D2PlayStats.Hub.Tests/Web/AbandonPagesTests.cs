@@ -41,7 +41,7 @@ public class AbandonPagesTests
         Assert.AreEqual("Applied", answer.GetProperty("outcome").GetString());
         Assert.AreEqual(1, answer.GetProperty("step").GetInt32());
         Assert.AreEqual(150, answer.GetProperty("points").GetInt32());
-        Assert.AreEqual(24, answer.GetProperty("banInHours").GetInt32());
+        Assert.AreEqual(48, answer.GetProperty("banInHours").GetInt32());
 
         var ban = await gameServer.GetStringAsync($"/api/bans/{HubWebFactory.Player}");
 
@@ -108,7 +108,7 @@ public class AbandonPagesTests
         var page = WebUtility.HtmlDecode(await administrator.GetStringAsync(AdminPage));
 
         Assert.Contains("Lost the connection", page);
-        Assert.Contains("-150 XP · 1 day", page);
+        Assert.Contains("-150 XP · 2 days", page);
         Assert.DoesNotContain("only being recorded", page);
         Assert.Contains("Automatic rule", await administrator.GetStringAsync("/admin/bans"));
 

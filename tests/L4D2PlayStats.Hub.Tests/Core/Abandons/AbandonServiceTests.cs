@@ -41,7 +41,7 @@ public class AbandonServiceTests
     {
         using var hub = await HubAsync();
         var server = await ServerAsync(hub);
-        var expected = new[] { (1, 150, 24), (2, 300, 48), (3, 500, 168), (3, 500, 168) };
+        var expected = new[] { (1, 150, 48), (2, 300, 72), (3, 500, 168), (3, 500, 168) };
 
         foreach (var (step, points, hours) in expected)
         {
