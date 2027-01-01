@@ -25,15 +25,29 @@ The module is off on a new site. Turn on **Bans** in **Administration → Module
 
 ![The public list of bans](../images/en/bans.webp)
 
-**More → Bans** opens `/bans`, the list of the players banned now: the player, the reason, the day of the ban, when it ends (or **Permanent**) and who banned. The search box finds a ban by name, Steam ID or reason. When [Ban requests](ban-requests.md) is on, the same page has the **Ask for a ban** button at the top and the tabs **Being voted**, **Closed requests** and **My requests**. Bans that ended are not on this list. On a phone each row shows the photo, the name and the **Details** button as an eye, which opens a window with everything.
+**More → Bans** opens `/bans`, the list of the players banned now, the newest first. Each ban shows the player, where it came from (friendly fire, match abandon, ban request, vote, administration and so on), the reason, when and where it was given, and when it ends and how long is left (or **Permanent**). The search box finds a ban by name, Steam ID or reason. When [Ban requests](ban-requests.md) is on, the same page has the **Ask for a ban** button at the top and the tabs **Being voted**, **Closed requests** and **My requests**. Bans that ended are not on this list. A signed-in player who is banned sees the own bans at the top.
 
 ![The public list of bans on a phone](../images/en/phone-bans.webp)
 
-The page of a banned player starts with a red warning: "*Name* is banned from the game servers until *date*", or "permanently", with the reason and a link to the list.
+### The page of a ban
+
+![The page of a ban](../images/en/ban.webp)
+
+**See the clip and the details**, or **See the details** when there is no video, opens the page of the ban (`/bans/{id}`), which tells what happened. The site writes it by itself from what it already knows:
+
+- **Video**: the moment in the broadcast of the match, with the [Clips](clips.md) module on. **Broadcast at 2:54**, on the list, opens the same moment on YouTube. Nobody needs to make a clip: a match abandon or an incident is found in the broadcast by its time, and a ban request shows its own clip, also when only its author could watch it.
+- **Why this ban was given**: for a [match abandon](rules.md), how the player left; for friendly fire, the damage and who was hit; for a death on purpose, what the game recorded; for a [ban request](ban-requests.md) that was published, what it says and the link to the votes. A ban given by hand has only the reason that was written.
+- **Details**: the day, the server, the map, the moment of the round, which time it is, the experience taken, the end and who banned.
+
+When the match was not being broadcast, the page says so and there is no video. The chat of an incident stays with the administrators, and so does a request that was not published.
+
+Anyone can open the page of a ban from the game servers while it lasts. After it ends, and for the bans that block other things, only the banned player and the administrators can.
+
+The page of a banned player starts with a red warning: "*Name* is banned from the game servers until *date*", or "permanently", with the reason and a link to the page of the ban.
 
 ![The warning on the page of a banned player](../images/en/player-ban.webp)
 
-A banned player who tries to join a game server is kicked with the reason and the end of the ban, in the language of the game. There is no way to contest a ban on the site.
+A banned player who tries to join a game server is kicked with a message in the language of the game: until when, the reason and the address of the page of the ban. There is no way to contest a ban on the site.
 
 A signed-in player is told in the bell when banned and when the ban is lifted (see [Notifications](notifications.md)).
 
@@ -104,7 +118,7 @@ The server keeps applying its own bans as before, so a ban given while the site 
 
 ## How the game servers apply the bans
 
-When a player connects, the plugin asks the site about that one player, once. The site answers from an index, so the size of the list does not matter, and the game server does not wait for the answer: the request runs in the background. When the player is banned, the plugin kicks them with the reason and also adds the ban to the server itself for the time that is left, so a player who reconnects is refused by the server without asking the site again. Each of these attempts is counted on the **Active** tab.
+When a player connects, the plugin asks the site about that one player, once. The site answers from an index, so the size of the list does not matter, and the game server does not wait for the answer: the request runs in the background. When the player is banned, the plugin kicks them with the reason and also adds the ban to the server itself for the time that is left, so a player who reconnects is refused by the server without asking the site again. That refusal is a message of the game, without the reason: the message with the reason, the end and the address of the page appears on the first attempt only. Each of these attempts is counted on the **Active** tab.
 
 The server keeps these bans in memory until it restarts. Since version 1.0.1 the plugin does not write them to `cfg/banned_user.cfg`, which several game servers sharing one installation would overwrite in each other; after a restart, the site is asked again when the player connects.
 

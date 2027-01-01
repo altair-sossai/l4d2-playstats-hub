@@ -1,0 +1,18 @@
+@model BanStoryModel
+@{
+    var ends = Model.Ban.EndsAtUtc;
+}
+@if (Model.Status != BanStatus.Active)
+{
+    <span class="label label-success">@(Model.Status == BanStatus.Lifted ? L["Lifted"] : L["Ended"])</span>
+}
+else if (ends == null)
+{
+    <span class="label label-danger">@L["Permanent"]</span>
+}
+else
+{
+    <small class="text-muted">@L["Ends on"]</small>
+    <strong>@Display.DateTime(ends.Value, Model.TimeZone)</strong>
+    <small>@L["{0} left", Display.TimeLeft(ends.Value, Model.Now)]</small>
+}

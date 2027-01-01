@@ -25,15 +25,29 @@ O módulo vem desligado em um site novo. Ligue **Banimentos** em **Administraç�
 
 ![A lista pública de banimentos](../images/pt/bans.webp)
 
-**Mais → Banimentos** abre `/bans`, a lista dos jogadores banidos agora: o jogador, o motivo, o dia do banimento, quando termina (ou **Permanente**) e quem baniu. A busca encontra um banimento por nome, Steam ID ou motivo. Com [Pedidos de banimento](ban-requests.pt.md) ligado, a mesma página tem o botão **Pedir banimento** no topo e as abas **Em votação**, **Pedidos encerrados** e **Meus pedidos**. Banimentos encerrados não aparecem nessa lista. No celular cada linha mostra a foto, o nome e o botão **Detalhes** como um olho, que abre uma janela com tudo.
+**Mais → Banimentos** abre `/bans`, a lista dos jogadores banidos agora, dos mais recentes para os mais antigos. Cada banimento mostra o jogador, de onde ele veio (fogo amigo, abandono de partida, pedido de banimento, votação, administração e assim por diante), o motivo, quando e onde foi dado, e quando termina e quanto falta (ou **Permanente**). A busca encontra um banimento por nome, Steam ID ou motivo. Com [Pedidos de banimento](ban-requests.pt.md) ligado, a mesma página tem o botão **Pedir banimento** no topo e as abas **Em votação**, **Pedidos encerrados** e **Meus pedidos**. Banimentos encerrados não aparecem nessa lista. Um jogador conectado ao site que está banido vê os próprios banimentos no topo.
 
 ![A lista pública de banimentos no celular](../images/pt/phone-bans.webp)
 
-A página de um jogador banido começa com um aviso vermelho: "*Nome* está banido dos servidores até *data*", ou "permanentemente", com o motivo e um link para a lista.
+### A página de um banimento
+
+![A página de um banimento](../images/pt/ban.webp)
+
+**Ver o clipe e os detalhes**, ou **Ver os detalhes** quando não há vídeo, abre a página do banimento (`/bans/{id}`), que conta o que aconteceu. O site a escreve sozinho com o que já sabe:
+
+- **Vídeo**: o momento na transmissão da partida, com o módulo [Clipes](clips.pt.md) ligado. **Live em 2:54**, na lista, abre o mesmo momento no YouTube. Ninguém precisa fazer um clipe: um abandono ou uma ocorrência é achado na transmissão pelo horário, e um pedido de banimento mostra o próprio clipe, mesmo quando só o autor podia assistir.
+- **Por que este banimento foi dado**: em um [abandono de partida](rules.pt.md), como o jogador saiu; no fogo amigo, o dano e quem foi atingido; em uma morte de propósito, o que o jogo registrou; em um [pedido de banimento](ban-requests.pt.md) que foi publicado, o que ele diz e o link para os votos. Um banimento dado à mão tem só o motivo escrito.
+- **Detalhes**: o dia, o servidor, o mapa, o momento da rodada, qual vez é esta, a experiência perdida, o fim e quem baniu.
+
+Quando a partida não estava sendo transmitida, a página diz isso e não há vídeo. O chat de uma ocorrência fica só com os administradores, assim como um pedido que não foi publicado.
+
+Qualquer pessoa abre a página de um banimento dos servidores enquanto ele vale. Depois que termina, e nos banimentos que impedem outras coisas, só o jogador banido e os administradores abrem.
+
+A página de um jogador banido começa com um aviso vermelho: "*Nome* está banido dos servidores até *data*", ou "permanentemente", com o motivo e um link para a página do banimento.
 
 ![O aviso na página de um jogador banido](../images/pt/player-ban.webp)
 
-Um jogador banido que tenta entrar em um servidor é expulso com o motivo e o fim do banimento, no idioma do jogo. Não há como contestar um banimento pelo site.
+Um jogador banido que tenta entrar em um servidor é expulso com uma mensagem no idioma do jogo: até quando, o motivo e o endereço da página do banimento. Não há como contestar um banimento pelo site.
 
 Um jogador conectado ao site é avisado no sino quando é banido e quando o banimento é retirado (veja [Notificações](notifications.pt.md)).
 
@@ -104,7 +118,7 @@ O servidor continua aplicando os próprios banimentos como antes, então um bani
 
 ## Como os servidores aplicam os banimentos
 
-Quando um jogador se conecta, o plugin consulta o site sobre aquele jogador, uma vez. O site responde por um índice, então o tamanho da lista não importa, e o servidor não espera a resposta: a consulta roda em segundo plano. Quando o jogador está banido, o plugin o expulsa com o motivo e também acrescenta o banimento ao próprio servidor pelo tempo que falta, então um jogador que reconecta é recusado pelo servidor sem consultar o site de novo. Cada uma dessas tentativas é contada na aba **Ativos**.
+Quando um jogador se conecta, o plugin consulta o site sobre aquele jogador, uma vez. O site responde por um índice, então o tamanho da lista não importa, e o servidor não espera a resposta: a consulta roda em segundo plano. Quando o jogador está banido, o plugin o expulsa com o motivo e também acrescenta o banimento ao próprio servidor pelo tempo que falta, então um jogador que reconecta é recusado pelo servidor sem consultar o site de novo. Essa recusa é uma mensagem do próprio jogo, sem o motivo: a mensagem com o motivo, o fim e o endereço da página aparece só na primeira tentativa. Cada uma dessas tentativas é contada na aba **Ativos**.
 
 O servidor guarda esses banimentos na memória até reiniciar. Desde a versão 1.0.1 o plugin não os grava no `cfg/banned_user.cfg`, que vários servidores de jogo dividindo uma instalação sobrescreveriam um no outro; depois de um reinício, o site é consultado de novo quando o jogador se conecta.
 

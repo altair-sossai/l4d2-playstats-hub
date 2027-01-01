@@ -57,7 +57,7 @@ La campana aparece solo después de iniciar sesión. Mira [Notificaciones](notif
 Cuenta las notificaciones que aún no abriste. Ábrelas o usa **Marcar todas como leídas** al final de la campana. Las notificaciones con más de 90 días se borran.
 
 **Me expulsaron del servidor con un mensaje de que estoy baneado.**
-El mensaje dice el motivo y cuándo termina el baneo, y **Más > Baneos** lista todos los baneos. Los baneos no se pueden disputar en el sitio; habla con los administradores de la comunidad. Ver [Baneos](bans.es.md#para-jugadores).
+El mensaje dice el motivo, cuándo termina el baneo y la dirección de su página en el sitio, que explica lo que pasó y muestra el momento cuando la partida se estaba transmitiendo. Aparece en el primer intento; también encuentras tu baneo en **Más > Baneos**. Los baneos no se pueden disputar en el sitio; habla con los administradores de la comunidad. Ver [Baneos](bans.es.md#para-jugadores).
 
 **Me expulsaron con "Este servidor está reservado para el partido del campeonato".**
 Se está jugando un partido del campeonato en ese servidor, y solo los jugadores de los dos equipos y el equipo del campeonato pueden entrar hasta que termine. Prueba otro servidor del sitio. Ver [Cómo funcionan las reglas](championships.es.md#cómo-funcionan-las-reglas).

@@ -132,6 +132,7 @@ function shots(vars, lang) {
     const hideFloating = `$('#connect-icon').remove()`;
     const fillBackup = `$('#Enabled').prop('checked', true); $('#Destination_ContainerUrl').prop('checked', true); $('#ContainerUrl').val('https://example.blob.core.windows.net/hub-backups?sv=2025-01-05&sp=racwdl&sig=example'); $('#ConnectionString').attr('placeholder', 'DefaultEndpointsProtocol=https;AccountName=...;AccountKey=...'); $('.alert').each(function () { this.innerHTML = this.innerHTML.split(' ').map(word => word.endsWith('secrets.key.') ? '/etc/l4d2-playstats-hub/secrets.key.' : word).join(' '); })`;
     const firstLiveServer = `location.href = document.querySelector('a[href^="/servers/"]').getAttribute('href')`;
+    const newestBan = `location.href = document.querySelector('.ban-card a[href^="/bans/"]').getAttribute('href')`;
     const newestIncident = `location.href = document.querySelector('a[href^="/admin/incidents/"]').getAttribute('href')`;
     const adminPage = (name, path, extra = {}) => ({ name, path, height: adminHeight, full: true, ...extra, before: [hideFloating, ...(extra.before || [])] });
     const adminModal = (name, path, open, extra = {}) => ({ name, path, height: modalHeight, ...extra, before: [hideFloating, open, { sleep: 800 }, ...(extra.before || [])] });
@@ -279,6 +280,7 @@ function shots(vars, lang) {
         { name: 'admin-abandons-settings', path: '/admin/abandons?tab=settings', before: [hideFloating], clip: '.admin-content' },
         { before: [{ run: runner => fillIncidents(runner, vars.incidents) }], always: true },
         { name: 'admin-incidents', path: '/admin/incidents', before: [hideFloating], clip: '.admin-content' },
+        { name: 'ban', path: '/bans', before: [{ eval: newestBan, navigates: true }, hideFloating], full: true, maxHeight: 1100 },
         { name: 'admin-incident', path: '/admin/incidents', before: [{ eval: newestIncident, navigates: true }, hideFloating], clip: '.admin-content' },
         { name: 'admin-incidents-settings', path: '/admin/incidents?tab=settings', before: [hideFloating], clip: '.admin-content' }
     ];

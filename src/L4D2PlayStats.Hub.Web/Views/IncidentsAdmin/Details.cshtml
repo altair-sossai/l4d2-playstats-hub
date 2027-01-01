@@ -104,7 +104,7 @@
                     </tr>
                 }
                 <tr>
-                    <th>@L["Round"]</th>
+                    <th>@L["Incidents.Round"]</th>
                     <td>@(details.SecondHalf ? L["second half"] : L["first half"]), @L["{0} after it started", $"{details.SecondsOfRound / 60}:{details.SecondsOfRound % 60:00}"]@(details.Progress > 0 ? $", {L["{0}% of the map", details.Progress].Value}" : null)</td>
                 </tr>
                 <tr>

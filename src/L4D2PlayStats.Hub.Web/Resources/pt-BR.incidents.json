@@ -1,4 +1,5 @@
 {
+  "Incidents.Round": "Rodada",
   "The incident needs the SteamID64 of a player.": "A ocorrência precisa do SteamID64 de um jogador.",
   "The incident needs what happened.": "A ocorrência precisa do que aconteceu.",
   "The incident needs its details.": "A ocorrência precisa dos detalhes.",
@@ -73,7 +74,7 @@
   "Deaths and falls with nobody doing it": "Mortes e quedas sem ninguém causar",
   "Falls, the kill command and own damage, with everything the game saw around the moment.": "Quedas, comando kill e dano próprio, com tudo o que o jogo viu em torno do momento.",
   "A clip of each incident": "Um clipe de cada ocorrência",
-  "Made when the server is being broadcast and the clips are on. Only the administration sees it, and the player is not told.": "Feito quando o servidor está sendo transmitido e os clipes estão ligados. Só a administração vê, e o jogador não é avisado.",
+  "Made when the server is being broadcast and the clips are on. Only the administration sees it. When the player is banned, the page of the ban shows the moment to everyone.": "Feito quando o servidor está sendo transmitido e os clipes estão ligados. Só a administração vê. Quando o jogador é banido, a página do banimento mostra o momento a todos.",
   "They serve the rule of the friendly fire and the incidents you decide to punish. Each kind of incident has its own count.": "Valem para a regra do fogo amigo e para as ocorrências que você decidir punir. Cada tipo de ocorrência tem a sua contagem.",
   "Nothing was recorded yet.": "Nada foi registrado ainda.",
   "No incident matches the search.": "Nenhuma ocorrência corresponde à busca.",

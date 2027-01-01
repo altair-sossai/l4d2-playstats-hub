@@ -127,6 +127,47 @@ public class ClipService(
         }
     }
 
+    public async Task<IReadOnlyDictionary<GameMoment, Clip>> CutsAsync(IReadOnlyCollection<GameMoment> moments, CancellationToken cancellationToken = default)
+    {
+        var cuts = new Dictionary<GameMoment, Clip>();
+
+        if (moments.Count == 0)
+            return cuts;
+
+        var settings = await settingsService.GetAsync<ClipSettings>(cancellationToken);
+        var serverIds = moments.Select(moment => moment.GameServerId).Distinct().ToList();
+        var from = moments.Min(moment => moment.HappenedAtUtc).AddSeconds(-AppConsts.GameServerBroadcastMaxDelayInSeconds - settings.AvailabilityMarginInSeconds);
+        var to = moments.Max(moment => moment.HappenedAtUtc);
+
+        var broadcasts = await dbContext.Broadcasts
+            .AsNoTracking()
+            .Include(broadcast => broadcast.GameServer)
+            .Include(broadcast => broadcast.Marks)
+            .Where(broadcast => broadcast.GameServerId != null && serverIds.Contains(broadcast.GameServerId.Value) && broadcast.RecordedUntilUtc >= from && broadcast.Marks.Any(mark => mark.CapturedAtUtc <= to))
+            .ToListAsync(cancellationToken);
+
+        foreach (var moment in moments)
+        {
+            var broadcast = broadcasts
+                .Where(item => item.GameServerId == moment.GameServerId && Shows(item, settings, moment.HappenedAtUtc))
+                .MaxBy(item => item.CreatedAtUtc);
+
+            if (broadcast == null)
+                continue;
+
+            cuts[moment] = new Clip
+            {
+                Broadcast = broadcast,
+                MomentAtUtc = moment.HappenedAtUtc,
+                SecondsBefore = settings.SecondsBefore,
+                SecondsAfter = settings.SecondsAfter,
+                ReadyAtUtc = ReadyAt(broadcast.GameServer!, settings, moment.HappenedAtUtc)
+            };
+        }
+
+        return cuts;
+    }
+
     public async Task<bool> SetCameraAsync(GameServer server, int clipId, IReadOnlyCollection<CameraStretch> stretches, CancellationToken cancellationToken = default)
     {
         var valid = stretches
@@ -392,6 +433,14 @@ public class ClipService(
                 .. Players(snapshot.Spectators, LiveTeam.Spectator)
             ]
         };
+    }
+
+    // While the match is on, the video is behind it: what just happened is not in the broadcast yet, and will be.
+    private static bool Shows(Broadcast broadcast, ClipSettings settings, DateTime moment)
+    {
+        var until = broadcast.RecordedUntilUtc.AddSeconds(broadcast.GameServer!.EffectiveBroadcastDelayInSeconds + settings.AvailabilityMarginInSeconds);
+
+        return until >= moment && broadcast.Marks.Any(mark => mark.CapturedAtUtc <= moment);
     }
 
     private DateTime ReadyAt(GameServer server, ClipSettings settings, DateTime moment)

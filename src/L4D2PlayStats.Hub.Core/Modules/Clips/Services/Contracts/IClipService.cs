@@ -14,6 +14,11 @@ public interface IClipService
     /// </summary>
     Task<Clip?> RecordAsync(GameServer server, ClipCommand command, DateTime moment, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    ///     Cuts each moment out of the broadcast that showed it, without keeping a clip. The moments nobody broadcast are left out.
+    /// </summary>
+    Task<IReadOnlyDictionary<GameMoment, Clip>> CutsAsync(IReadOnlyCollection<GameMoment> moments, CancellationToken cancellationToken = default);
+
     Task<bool> SetCameraAsync(GameServer server, int clipId, IReadOnlyCollection<CameraStretch> stretches, CancellationToken cancellationToken = default);
     Task<int> PrepareAsync(CancellationToken cancellationToken = default);
     Task<Clip?> FindAsync(int clipId, CancellationToken cancellationToken = default);

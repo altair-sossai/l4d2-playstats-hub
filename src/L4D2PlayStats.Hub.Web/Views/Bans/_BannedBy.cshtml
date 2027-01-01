@@ -1,0 +1,13 @@
+@model BanStoryModel
+@if (Model.Story.Report != null)
+{
+    @L["Ban request"]
+}
+else if (Model.Ban.Origin() == BanOrigin.Site)
+{
+    @L["Administration"]
+}
+else
+{
+    @await Html.PartialAsync("_BanOrigin", Model.Ban)
+}

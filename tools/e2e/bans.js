@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const fixtures = require('./fixtures');
 const { sleep } = require('./browser');
-const { closeDetails, detailsOnAPhone, openDetails } = require('./phone');
+const { closeDetails, openDetails } = require('./phone');
 const { as, desktop, expect, noHorizontalScroll, ok, phone, quote, successText } = require('./admin');
 
 const extra = offset => String(BigInt(fixtures.players[0].id) + 100n + BigInt(offset));
@@ -234,7 +234,7 @@ function banChecks(context) {
                 await as(browser, null, desktop, '/bans');
                 await ok(browser, 'The public bans page');
 
-                const listed = await browser.eval(`Array.from(document.querySelectorAll('#table-bans .ban-row')).map(row => row.getAttribute('data-community-id'))`);
+                const listed = await browser.eval(`Array.from(document.querySelectorAll('#ban-cards .ban-card')).map(row => row.getAttribute('data-community-id'))`);
 
                 expect(listed.includes(player.id) && listed.includes(extra(1)), `The public page lists ${JSON.stringify(listed)}`);
                 expect(!listed.includes(extra(0)), 'The public page lists a lifted ban');
@@ -243,7 +243,7 @@ function banChecks(context) {
                 await shot(browser, context, 'bans-public-desktop');
 
                 await browser.open('/bans?q=E2E%20public');
-                expect((await browser.eval(`document.querySelectorAll('#table-bans .ban-row').length`)) === 1, 'Searching the public page does not find the one ban');
+                expect((await browser.eval(`document.querySelectorAll('#ban-cards .ban-card').length`)) === 1, 'Searching the public page does not find the one ban');
 
                 await browser.open(`/player/${player.id}`);
                 await ok(browser, 'The page of a banned player');
@@ -253,13 +253,20 @@ function banChecks(context) {
                 await browser.open(`/player/${fixtures.players[0].id}`);
                 expect(!(await browser.eval(`!!document.querySelector('.player-ban')`)), 'A player who is not banned shows a ban');
 
-                await detailsOnAPhone(browser, '/bans', '#table-bans', 3, 'The public bans');
+                await browser.open('/bans?q=E2E%20public');
+
+                const story = await browser.eval(`document.querySelector('.ban-card-actions .btn-primary').getAttribute('href')`);
+
+                await browser.open(story);
+                await ok(browser, 'The page of a ban');
+                expect(await browser.eval(`document.querySelector('.ban-story').innerText.includes('E2E public reason')`), 'The page of a ban does not show the reason');
+                await shot(browser, context, 'bans-story-desktop');
                 await browser.page.viewport(phone, 844);
 
-                for (const address of ['/bans', `/player/${player.id}`]) {
+                for (const address of ['/bans', story, `/player/${player.id}`]) {
                     await browser.open(address);
                     await noHorizontalScroll(browser, `${address} on a phone`);
-                    await shot(browser, context, `bans-phone-${address === '/bans' ? 'list' : 'player'}`);
+                    await shot(browser, context, `bans-phone-${address === '/bans' ? 'list' : address === story ? 'story' : 'player'}`);
                 }
 
                 for (const language of languages) {

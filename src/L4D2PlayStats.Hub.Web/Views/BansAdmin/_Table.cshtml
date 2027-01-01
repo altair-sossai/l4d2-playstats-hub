@@ -42,7 +42,7 @@
             </td>
             <td class="text-center vertical-align-middle slim">
                 @await Html.PartialAsync("_DetailsButton", new DetailsButtonModel($"ban-details-{ban.Id}", name))
-                <template id="ban-details-@ban.Id">@await Html.PartialAsync("_BanDetails", new BanDetailsModel(ban, name, Model.TimeZone, true))</template>
+                <template id="ban-details-@ban.Id">@await Html.PartialAsync("_BanDetails", new BanDetailsModel(ban, name, Model.TimeZone))</template>
             </td>
         </tr>
     }

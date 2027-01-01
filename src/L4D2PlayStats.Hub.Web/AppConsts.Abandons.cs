@@ -13,5 +13,7 @@ public static partial class AppConsts
     public const string AbandonKindInvalidMessage = "The abandon needs how the player left the match.";
     public const string AbandonNotFoundMessage = "The abandon was not found, or it was already undone.";
     public const string RulesUrl = CoreConsts.RulesPath;
+    public const string RulesAbandonsUrl = RulesUrl + "#abandons";
+    public const string RulesTeamDamageUrl = RulesUrl + "#friendly-fire";
     public const string RulesAdminUrl = "/admin/rules";
 }

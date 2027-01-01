@@ -28,11 +28,23 @@
     @await Html.PartialAsync("_AdminStyles")
     @await Html.PartialAsync("_AdministrationStyles")
     <link rel="stylesheet" href="~/css/pages/details-modal.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/pages/clips.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/pages/bans-index.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/css/pages/ban-reports.css" asp-append-version="true"/>
 }
 
 <h4 class="text-center">@L["Bans"]</h4>
+
+@if (Model.Mine.Count > 0)
+{
+    <section class="bans-mine">
+        <h4><span class="glyphicon glyphicon-ban-circle"></span> @L["You have active bans"]</h4>
+        @foreach (var ban in Model.Mine)
+        {
+            @await Html.PartialAsync("_BanCard", ban)
+        }
+    </section>
+}
 
 @if (requests != null)
 {
@@ -64,21 +76,6 @@
     {
         <div class="alert alert-warning"><strong>@requests.PlayerName</strong>: @L[requests.PlayerObstacle]</div>
     }
-}
-
-@if (Model.Mine.Count > 0)
-{
-    <div class="alert alert-danger bans-mine">
-        <strong><span class="glyphicon glyphicon-ban-circle"></span> @L["You have active bans"]</strong>
-        @foreach (var ban in Model.Mine)
-        {
-            <div class="bans-mine-row">
-                @await Html.PartialAsync("_BanScopeLabels", ban.Scopes)
-                @(string.IsNullOrWhiteSpace(ban.Reason) ? L["No reason given"].Value : ban.Reason)
-                · @(ban.EndsAtUtc == null ? L["Permanent"].Value : L["until {0}", Display.DateTime(ban.EndsAtUtc.Value, Model.TimeZone)].Value)
-            </div>
-        }
-    </div>
 }
 
 @if (requests == null)

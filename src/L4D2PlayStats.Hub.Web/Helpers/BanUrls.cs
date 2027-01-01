@@ -21,6 +21,11 @@ public static class BanUrls
         return QueryUrl.Build(AppConsts.BansAdminUrl, (AppConsts.BansAddQuery, communityId), (AppConsts.BansScopeQuery, Scope(scope)));
     }
 
+    public static string Page(int banId)
+    {
+        return $"{AppConsts.BansUrl}/{banId}";
+    }
+
     public static string Public(string? search, int page)
     {
         return QueryUrl.Build(AppConsts.BansUrl, (AppConsts.SearchQuery, search), (AppConsts.AdminPageQuery, page));
